@@ -1,0 +1,2078 @@
+1	3B anatomi: kökler, dermatomlar ve kaslar
+2	🔇 Ses: kapalı
+3	Ön
+4	Arka
+5	Yan
+6	Omurga
+7	Köke odaklan
+8	Döndür
+9	♂ Erkek
+10	Tekrar
+11	Katmanlar
+12	Deri ve dermatomlar
+13	Saydamlık
+14	Tüm dermatomlar birlikte
+15	Kaslar
+16	Yalnızca kökün kasları
+17	Tendonlar vurgulu (beyaz)
+18	İskelet
+19	Omurilik ve kökler
+20	Periferik sinirler (pleksuslar ve dallar)
+21	Sinir seyri ve ASIA noktası
+22	Etiketler
+23	Katmanlar: dıştan içe soyma
+24	Derinlik
+25	Her şey görünür
+26	Kesitler (BT veya MR gibi)
+27	Düzlem
+28	Kesit yok
+29	Transvers (aksiyel)
+30	Sagital (yan)
+31	Koronal
+32	Konum
+33	Diğer yarıyı tut
+34	Kesite önden bak
+35	Sarı: deri altı yağ ve kas ya da kemik olmayan her şey. Göğüs ve karın için aşağıdaki organları da açın.
+36	Organ sistemleri
+37	İç organları görmek için “Kaslar”ı kapatın. Adını görmek için bir organa veya damara dokunun.
+38	🎧 Eller serbest dinleme
+39	Bir kez “Başlat”a basın ve dinleyin. Kendiliğinden, kas kas devam eder. Ekranı açık tutun; ses aracınızın Bluetooth’undan da çalar.
+40	Bölge
+41	Mod
+42	Öğren: her kasın açıklaması
+43	Sınav: soru, duraklama, cevap
+44	Düşünme süresi
+45	Rastgele sıra
+46	Cevaplarımı dinle (mikrofon, izin verilirse). Komutlar: “sonraki”, “tekrar”, “dur”
+47	Ses
+48	Hız
+49	▶ Başlat
+50	Döndürmek için sürükleyin · yakınlaştırmak için kaydırın veya iki parmakla sıkıştırın · kaydırmak için sağ tık veya iki parmak
+51	3B model yükleniyor…
+52	Her şeyi açıklayan kurallar
+53	ISNCSCI’ye (ASIA) göre dermatomlar ve miyotomlar
+54	Omurilik Yaralanmasının Nörolojik Sınıflaması için Uluslararası Standartlar (ISNCSCI, 2019 revizyonu) her iki tarafta 28 duyu noktasını hafif dokunma ve iğne batırma ile (0 yok, 1 bozulmuş, 2 normal) ve her iki tarafta 10 anahtar kası (0–5) test eder. Kökü 3B görmek için bir satıra dokunun. “Katmanlar”da etiketli haritanın tamamı için “Tüm dermatomlar birlikte”yi açın.
+55	Duyu anahtar noktaları (dermatomlar)
+56	Kök
+57	Anahtar nokta
+58	Eksternal oksipital çıkıntının en az 1 cm lateralinde (veya kulağın 3 cm arkasında)
+59	Supraklaviküler fossa, klavikulanın arkasında, midklaviküler hatta
+60	Akromiyoklaviküler eklemin üzerinde
+61	Dirseğin lateral yüzü, kıvrımın hemen üstünde (antekübital fossanın proksimalinde)
+62	Başparmak proksimal falanksının dorsal yüzü
+63	Orta parmak proksimal falanksının dorsal yüzü
+64	Serçe parmak proksimal falanksının dorsal yüzü
+65	Dirseğin medial yüzü, medial epikondilin hemen üstünde
+66	Aksilla tepesi
+67	3. interkostal aralık, midklaviküler hat
+68	4. interkostal aralık (meme başı hattı)
+69	5. interkostal aralık (T4 ile T6 arasının ortası)
+70	6. interkostal aralık (ksifoid hizası)
+71	7. interkostal aralık
+72	8. interkostal aralık (T6 ile T10 arasının ortası)
+73	9. interkostal aralık
+74	10. interkostal aralık (göbek hizası)
+75	11. interkostal aralık (T10 ile T12 arasının ortası)
+76	İnguinal ligamanın orta noktası
+77	T12 ile L2 arasının ortası
+78	Uyluğun anteromedial yüzü, inguinal ligamanın orta noktasından medial femoral kondile uzanan hattın ortasında
+79	Medial femoral kondil, dizin üstünde
+80	Medial malleol
+81	Ayak sırtı, 3. metatarsofalangeal eklemde
+82	Topuğun lateral yüzü
+83	Popliteal fossanın orta noktası
+84	İskiyal tüberosite veya infragluteal kıvrım
+85	Perianal bölge, mukokutanöz bileşkenin 1 cm’den az lateralinde
+86	Anahtar kaslar (miyotomlar)
+87	Grup
+88	Kas
+89	Test edilen hareket
+90	Dirsek fleksörleri
+91	Biseps, brakiyalis
+92	Dirsek fleksiyonu
+93	El bileği ekstansörleri
+94	Ekstansör karpi radiyalis longus ve brevis
+95	El bileği ekstansiyonu
+96	Dirsek ekstansörleri
+97	Triseps
+98	Dirsek ekstansiyonu
+99	Parmak fleksörleri
+100	Fleksör digitorum profundus (orta parmağın distal falanksı)
+101	Orta parmak ucunun fleksiyonu
+102	Parmak abdüktörleri
+103	Abdüktör digiti minimi
+104	Serçe parmak abdüksiyonu
+105	Kalça fleksörleri
+106	İliopsoas
+107	Kalça fleksiyonu
+108	Diz ekstansörleri
+109	Kuadriseps
+110	Diz ekstansiyonu
+111	Ayak bileği dorsifleksörleri
+112	Tibialis anterior
+113	Dorsifleksiyon
+114	Uzun ayak parmağı ekstansörleri
+115	Ekstansör hallusis longus
+116	Ayak başparmağı ekstansiyonu
+117	Ayak bileği plantar fleksörleri
+118	Gastroknemius, soleus
+119	Plantar fleksiyon
+120	Ayrıca: eksternal anal sfinkterin istemli kasılması (S4–S5) ve derin anal basınç duyusu. Kaynaklar: ASIA/ISCoS ISNCSCI 2019; Moore, Clinically Oriented Anatomy; Gray’s Anatomy.
+121	Özet tablo C1 – Co1
+122	Çıkış
+123	Dermatom
+124	Ana hareket
+125	Anahtar kaslar
+126	Sinirler
+127	Refleks
+128	Dil
+129	Bir kök seçin
+130	3B vücut modeli
+131	Görünümler
+132	Bir kas, sinir, kök veya organ seçildiğinde sesli oku
+133	Erkek ve kadın vücudu arasında geçiş
+134	Kas veya sinir ara…
+135	Kas arama
+136	Kapat
+137	Deri opaklığı
+138	Katmanlar
+139	Kesit düzlemi
+140	Kesit konumu
+141	Düşünme saniyesi
+142	Konuşma hızı
+143	Önceki
+144	Sonraki
+145	Oksipital kemik – C1 (atlas)
+146	Genellikle dermatomu yoktur; esas olarak motor bir köktür.
+147	Baş fleksiyonu (“evet” başı sallama) ve kafatasının stabilizasyonu
+148	Suboksipital sinir (dorsal dal) · Ansa servikalisin üst kökü (hipoglossal sinirle, XII, birlikte seyreder)
+149	Alına uygulanan dirence karşı başı öne eğer (çene göğse).
+150	C1–C2 birlikte boyun fleksiyonunu kontrol eder. Bu seviyedeki yaralanma solunum desteği olmadan genellikle ölümcüldür.
+151	Rektus kapitis kasları
+152	Longus kapitis
+153	Suboksipital kaslar
+154	Geniohyoid
+155	Tirohyoid
+156	Oksipital bölge (başın arkası), kulak arkası, boynun üst kısmı ve mandibula açısı.
+157	Oksipital çıkıntı (en az 1 cm lateralde)
+158	Boynun fleksiyonu, ekstansiyonu ve rotasyonu
+159	Büyük oksipital (dorsal dal) · Küçük oksipital · Büyük aurikular (C2–C3) · Transvers servikal (C2–C3)
+160	Dirence karşı başı sağa–sola çevirir ve öne–arkaya eğer.
+161	Büyük oksipital sinirin irritasyonu → oksipital nevralji: boyundan başın tepesine yükselen ağrı.
+162	Longus kolli
+163	Sternokleidomastoid (XI ile)
+164	İnfrahyoid kaslar
+165	Boynun lateral ve ön yüzü, supraklaviküler fossa.
+166	Supraklaviküler fossa
+167	Boynun lateral fleksiyonu ve skapula elevasyonunun başlangıcı
+168	Frenik (C3–C5) · Supraklaviküler (C3–C4) · Ansa servikalisin alt kökü (C2–C3)
+169	Dirence karşı kulağı omza doğru eğer.
+170	“C3, 4, 5 diyaframı yaşatır”. C3 üzerindeki tam yaralanmada hasta solunum cihazına ihtiyaç duyar.
+171	Trapezius (XI ile)
+172	Splenius kapitis
+173	Levator skapula
+174	Skalen kaslar
+175	Diyafram (C3–C5)
+176	Omzun üstü, klavikulanın üzeri ve sırtın üst kısmı (bir “apolet” gibi).
+177	Akromiyoklaviküler eklemin üstü
+178	Omuz elevasyonu (“omuz silkme”) ve diyafragmatik solunum
+179	Frenik · Supraklaviküler · Dorsal skapular (katkı)
+180	Siz aşağı bastırırken omuzlarını kulaklarına doğru kaldırır.
+181	Diyaframdan kaynaklanan ağrı (ör. safra kesesi, dalak rüptürü) C4 yoluyla omza yansır (Kehr belirtisi).
+182	Diyafram
+183	Trapezius
+184	Kolun lateral yüzü, deltoidin üzeri (“alay arması” bölgesi).
+185	Antekübital fossanın lateral yüzü
+186	Omuz abdüksiyonu (kolu yana kaldırma) ve dirsek fleksiyonu · ASIA: dirsek fleksörleri
+187	Aksiller · Muskulokutanöz · Supraskapular · Dorsal skapular · Uzun torasik (C5–C7)
+188	Biseps (C5–C6)
+189	Siz aşağı bastırırken kollarını yana 90°’de tutar; elinize karşı dirseğini büker.
+190	Üst trunkus yaralanması (Erb felci): kol iç rotasyonda, avuç içi arkaya bakar şekilde sarkar (“garson bahşişi”).
+191	Deltoid
+192	Supraspinatus
+193	İnfraspinatus
+194	Teres minör
+195	Biseps brakii
+196	Brakiyalis
+197	Rhomboidler
+198	Ön kolun lateral yüzü, başparmak ve işaret parmağı.
+199	Başparmak proksimal falanksının dorsali
+200	El bileği ekstansiyonu (bileği yukarı kaldırma) · ASIA: el bileği ekstansörleri
+201	Radial · Muskulokutanöz · Median (kısmen)
+202	Brakioradialis (C6) · Biseps (C5–C6)
+203	Yumruğunu sıkarak, siz aşağı bastırırken bileğini yukarı kaldırır.
+204	C5–C6 disk hernisinde sık etkilenir: başparmağa kadar ağrı ve uyuşma. C6 seviyesi tetraplejide el bileği ekstansiyonu parmakları pasif olarak kapatır (tenodez) ve kavramayı sağlar.
+205	Ekstansör karpi radiyalis longus ve brevis
+206	Brakioradialis
+207	Supinatör
+208	Pronatör teres
+209	Orta parmak (avuç içi ve sırtı) ve ön kolun orta dorsal kısmı.
+210	Orta parmak proksimal falanksının dorsali
+211	Dirsek ekstansiyonu (kolu düzleştirme) · ASIA: dirsek ekstansörleri
+212	Radial · Median · Torakodorsal
+213	Triseps (C7)
+214	Elinizi iterek dirseğini düzleştirir; duvara şınav çeker.
+215	En sık servikal radikülopati (C6–C7 diski): kolun arkasından orta parmağa inen ağrı, zayıf triseps.
+216	Triseps brakii
+217	Fleksör karpi radiyalis
+218	Ekstansör digitorum
+219	Latissimus dorsi
+220	Pektoralis majör
+221	Serçe parmak, elin ve ön kolun alt kısmının medial (ulnar) yüzü.
+222	Serçe parmak proksimal falanksının dorsali
+223	Parmak fleksiyonu – yumruk yapma (kavrama) · ASIA: orta parmak ucunun fleksörü
+224	Median (anterior interosseöz) · Ulnar
+225	— (bazen parmak fleksör refleksi)
+226	Parmaklarınızı sıkıca sıkar; dirence karşı orta parmağının ucunu büker.
+227	C8–T1 yaralanması (Klumpke felci): “pençe el”, sıklıkla Horner sendromu ile.
+228	Fleksör digitorum profundus
+229	Fleksör digitorum superfisiyalis
+230	Fleksör pollisis longus
+231	Fleksör karpi ulnaris
+232	Ön kolun ve dirseğin medial yüzü.
+233	Antekübital fossanın medial (ulnar) yüzü
+234	Parmakları açma ve kapama (abdüksiyon / addüksiyon) · ASIA: abdüktör digiti minimi
+235	Ulnar · Median · 1. interkostal
+236	Parmaklarını yelpaze gibi açar ve siz kapatmaya çalışırken açık tutar; parmakları arasında kâğıt tutar.
+237	Sempatik çıkış T1’de başlar (T1–L2). T1 göze sempatik innervasyonu taşır: yaralanma → Horner sendromu (pitoz, miyozis, anhidroz).
+238	Dorsal interosseöz kaslar
+239	Palmar interosseöz kaslar
+240	Abdüktör digiti minimi
+241	Abdüktör pollisis brevis
+242	Lumbrikal kaslar
+243	Aksilla tepesi, kolun medial yüzü ve klavikulanın altında göğsün üst kısmı.
+244	Aksilla tepesi
+245	Solunum – kaburgaları kaldırma
+246	2. interkostal · İnterkostobrakiyal sinir
+247	“Bant” boyunca pamuk / iğne ile duyu. Motor işlev solunumda görülür (göğüs genişlemesi).
+248	Göğüste C4 doğrudan T2 ile “buluşur”, çünkü C5–T1 köklerinin hepsi kola gitmiştir.
+249	2. aralığın interkostal kasları
+250	Serratus posterior superior
+251	3. interkostal aralık hizasında göğüs.
+252	3. interkostal aralık (midklaviküler hat)
+253	Solunum (interkostal kaslar)
+254	3. interkostal
+255	Torakal sinirler pleksus oluşturmaz: her biri kendi kaburgasını bir “bant” gibi izler.
+256	İnterkostal kaslar
+257	Meme başı hizasında bant.
+258	4. interkostal aralık (meme başı)
+259	4. interkostal
+260	Yer işareti: T4 = meme başları. Omurilik yaralanmasında duyu seviyesini hızla belirlemek için kullanışlıdır.
+261	Meme başlarının hemen altında bant.
+262	T4 ile T6 arasının ortası
+263	Solunum
+264	5. interkostal
+265	T5–T9 büyük splanknik siniri oluşturur (mide, karaciğer, pankreasın sempatik innervasyonu).
+266	Rektus abdominis (üst lifler)
+267	Ksifoid çıkıntı hizasında bant.
+268	Ksifosternal bileşke
+269	Solunum ve gövde fleksiyonunun başlangıcı
+270	6. interkostal
+271	T6 veya üzerinde omurilik yaralanması → otonomik disrefleksi riski (yaralanma seviyesinin altındaki bir uyarana, ör. dolu mesaneye bağlı ani hipertansiyon).
+272	Rektus abdominis (üst kısım)
+273	Ksifoidin altında, kosta kenarı boyunca; arkada skapulanın alt açısı hizasında.
+274	T6 ile T8 arasının ortası
+275	Gövde fleksiyonu (yatarken doğrulma), öksürük
+276	7. interkostal (torakoabdominal)
+277	Sırtüstü: başını ve omuzlarını kaldırır (yarım mekik). Gücü ve göbeğin kayıp kaymadığını izleyin.
+278	T7’den T11’e kadar interkostal sinirler karın duvarına devam eder (torakoabdominal sinirler).
+279	Rektus abdominis
+280	Eksternal oblik
+281	İnternal oblik
+282	Transversus abdominis
+283	Karnın üst kısmı (epigastrium).
+284	T6 ile T10 arasının ortası
+285	Gövde fleksiyonu, karın stabilizasyonu
+286	8. interkostal (torakoabdominal)
+287	Üst abdominal (T8–T9)
+288	Üst karın derisini dıştan içe hafifçe çizin → göbek uyarana doğru kayar.
+289	Yalnızca bir tarafta abdominal reflekslerin kaybı merkezi sinir sistemi lezyonunu düşündürür.
+290	Eksternal ve internal oblik
+291	Göbeğin hemen üstünde bant.
+292	T8 ile T10 arasının ortası
+293	Gövde fleksiyonu ve rotasyonu
+294	9. interkostal
+295	Mide ve duodenum ağrısı epigastriuma yansır (T6–T9).
+296	Göbek hizasında bant.
+297	Göbek
+298	Gövde fleksiyonu, öksürük, ıkınma (karın içi basınç)
+299	10. interkostal
+300	Orta abdominal (T10–T11)
+301	Beevor belirtisi: T10 civarındaki lezyonda hasta başını kaldırınca göbek yukarı kayar. Apandisit ağrısı göbek çevresinde başlar (T10).
+302	Göbeğin altında bant.
+303	T10 ile T12 arasının ortası
+304	Gövde fleksiyonu ve yana eğilme
+305	11. interkostal
+306	Orta / alt abdominal (T10–T12)
+307	T10–L1 böbrek ve üreter ağrısını taşır: kasığa yayılan yan ağrısı.
+308	Suprapubik bölge, inguinal ligamanın üstü.
+309	Gövde fleksiyonu ve yana eğilme, pelvisi kaldırma
+310	Subkostal sinir
+311	Alt abdominal (T11–T12)
+312	T12 son torakal köktür; hemen sonraki dermatom (L1) kasık kıvrımındadır.
+313	Karın kasları (alt lifler)
+314	Kuadratus lumborum
+315	Piramidalis
+316	Kasık, pubik bölge ve inguinal ligamanın hemen altında uyluğun üst iç yüzü.
+317	T12 ile L2 arasının ortası (uyluğun üst ön yüzü)
+318	Kalça fleksiyonu (L2 ile birlikte) ve alt karın stabilizasyonu
+319	İliohipogastrik · İlioinguinal · Genitofemoral (L1–L2)
+320	Kremaster (L1–L2), erkeklerde
+321	Sırtüstü, siz dizin üstüne bastırırken uyluğunu göğsüne doğru kaldırır.
+322	Omurilik L1–L2 omurları hizasında sona erer (konus medullaris). Altında yalnızca kökler, kauda ekina bulunur. Bu yüzden lomber ponksiyon L3–L4 veya L4–L5 seviyesinde yapılır.
+323	İnternal oblik (alt lifler)
+324	Transversus abdominis (alt lifler)
+325	Kremaster
+326	Uyluğun ön yüzü, ortası.
+327	Uyluğun ön yüzünün ortası
+328	Kalça fleksiyonu (dizi kaldırma) · ASIA: kalça fleksörleri
+329	Femoral · Obturator · Lateral femoral kutanöz (L2–L3) · Genitofemoral
+330	Kremaster (L1–L2)
+331	Otururken, siz aşağı bastırırken dizini sandalyeden kaldırır.
+332	Lateral femoral kutanöz sinirin sıkışması (sıkı kemer, obezite) → meraljia parestetika: güçsüzlük olmadan uyluğun dış yüzünde yanma.
+333	Sartorius
+334	Adduktor longus
+335	Adduktor brevis
+336	Grasilis
+337	Pektineus
+338	Uyluğun alt iç yüzü ve dizin medial yüzü.
+339	Medial femoral kondil
+340	Diz ekstansiyonu (bacağı düzleştirme) · ASIA: diz ekstansörleri
+341	Femoral · Obturator
+342	Patella (L3–L4)
+343	Otururken dirence karşı dizini düzleştirir; derin çömelir ve elleri kullanmadan kalkar.
+344	L3 güçsüzlüğü → merdiven çıkmada ve sandalyeden kalkmada zorluk; diz aniden “boşalır”.
+345	Kuadriseps femoris
+346	Adduktorlar
+347	Bacağın medial yüzü, medial malleol ve ayağın medial kenarı.
+348	Ayak bileği dorsifleksiyonu (ayağı kaldırma) · ASIA: ayak bileği dorsifleksörleri
+349	Derin peroneal · Femoral (safen, duyusal) · Superior gluteal · Lumbosakral trunkus (L4–L5)
+350	Patella (esas olarak L4)
+351	Topukları üzerinde yürür; siz ayak sırtına bastırırken ayağını kaldırır.
+352	L4 hem lomber hem sakral pleksusa aittir. L3–L4 diski → azalmış patella refleksi ve bacağın medial yüzünde ağrı.
+353	Tibialis posterior (kısmen)
+354	Tensör fasya lata
+355	Bacağın anterolateral yüzü, ayak sırtı ve ayak başparmağı (1. parmak arası).
+356	Ayak sırtı, 3. metatarsofalangeal eklemde
+357	Ayak başparmağı ekstansiyonu · ASIA: ekstansör hallusis longus · ayrıca kalça abdüksiyonu
+358	Derin peroneal · Ortak peroneal · Superior gluteal · Siyatik
+359	— (bazen medial hamstring)
+360	Parmağınıza karşı ayak başparmağını kaldırır; pelvis “düşmeden” tek ayak üstünde durur (Trendelenburg belirtisi).
+361	En sık lomber radikülopati (L4–L5 diski). Ciddi güçsüzlük → “düşük ayak” ve stepaj yürüyüşü.
+362	Ekstansör hallusis longus
+363	Ekstansör digitorum longus
+364	Gluteus medius
+365	Gluteus minimus
+366	Tibialis posterior
+367	1. sakral foramen
+368	Ayağın lateral kenarı, küçük parmak, topuk, taban ve baldırın posterolateral yüzü.
+369	Topuğun lateral yüzü
+370	Plantar fleksiyon (parmak ucunda durma) · ASIA: ayak bileği plantar fleksörleri · ayrıca ayak eversiyonu
+371	Tibial · Yüzeyel peroneal · İnferior gluteal · Siyatik · Sural (duyusal)
+372	Aşil (S1)
+373	Tek ayak üstünde 10 kez parmak ucuna kalkar; kalçalarını sıkar.
+374	L5–S1 diski → tabana ve küçük parmağa inen siyatalji, azalmış veya kaybolmuş Aşil refleksi.
+375	Gastroknemius
+376	Soleus
+377	Peroneus longus ve brevis
+378	Gluteus maksimus
+379	Hamstring kasları
+380	2. sakral foramen
+381	Uyluğun arka yüzünün ortasında şerit, popliteal fossa ve baldırın üst medial kısmı.
+382	Popliteal fossanın orta noktası
+383	Diz fleksiyonu, ayak parmağı fleksiyonu, kalça ekstansiyonu
+384	Siyatik · Tibial · Posterior femoral kutanöz (S1–S3) · Pudendal (S2–S4) · Pelvik splanknik
+385	Bulbokavernöz ve anal (S2–S4)
+386	Yüzüstü yatarken dirence karşı dizini büker; ayak parmaklarıyla “kavrar”.
+387	Pelvik parasempatik çıkış burada başlar (S2–S4): mesane, rektum, ereksiyon.
+388	Biseps femoris
+389	Semitendinozus
+390	Semimembranozus
+391	Tabanın intrinsik kasları
+392	Eksternal sfinkter (S2–S4)
+393	3. sakral foramen
+394	Kalçanın medial kısmı, iskiyal tüberosite ve gluteal kıvrım çevresi.
+395	İskiyal tüberosite / gluteal kıvrım
+396	Mesane ve bağırsak kontrolü, pelvik taban kasılması
+397	Pudendal · Pelvik splanknik · Posterior femoral kutanöz
+398	Bulbokavernöz ve anal refleks (S2–S4)
+399	Parmakla muayenede sfinkterin istemli kasılması; “eyer” bölgesinde duyu.
+400	“S2, 3, 4 idrarı ve dışkıyı tutar”. Yaralanma → idrar ve dışkı inkontinansı veya retansiyonu, cinsel işlev bozukluğu.
+401	Levator ani
+402	Koksigeus
+403	Eksternal anal sfinkter
+404	Eksternal üretral sfinkter
+405	Mesanenin detrusor kası (parasempatik)
+406	4. sakral foramen
+407	Perianal bölge (dış halka) – “eyer” bölgesinin merkezi.
+408	Perianal, mukokutanöz bileşkeden < 1 cm (S5 ile birlikte)
+409	İdrar ve dışkı kontinansı, cinsel işlev
+410	Pudendal · Pelvik splanknik · Koksigeal pleksus (S4–Co1)
+411	Anal refleks (S2–S4)
+412	Anüsün yanına hafif iğne dokunuşu → sfinkterin görülebilir kasılması.
+413	Kauda ekina sendromu: “eyer” anestezisi, idrar retansiyonu, iki bacakta güçsüzlük. Acil durumdur ve acil cerrahi değerlendirme gerektirir.
+414	Sakral hiatus
+415	Anüs çevresindeki en içteki deri halkası.
+416	Perianal (S4 ile birlikte test edilir)
+417	Eksternal anal sfinktere katkı
+418	Koksigeal pleksus · Anokoksigeal sinirler
+419	Anal refleks
+420	Duyu (hafif dokunma, iğne) ve derin anal basınç duyusu.
+421	Omurilik yaralanmasından sonra S4–S5’te herhangi bir duyu korunmuşsa, yaralanma ASIA’ya göre “inkomplet”tir (daha iyi prognoz).
+422	Sakral hiatus (S5’in altında)
+423	Koksiksin üzerindeki küçük deri alanı.
+424	Önemli hareket yok
+425	Anokoksigeal sinirler
+426	Genellikle ayrıca test edilmez.
+427	Tek koksigeal sinir çifti. 31 çift spinal siniri tamamlar.
+428	Koksigeus (kısmen)
+429	Servikal pleksus
+430	Brakiyal pleksus
+431	İnterkostal sinirler
+432	Lomber pleksus
+433	Sakral pleksus
+434	Koksigeal pleksus
+435	İnferior oblik (göz)
+436	Okülomotor (III)
+437	Göz küresinin elevasyonu ve dışa rotasyonu
+438	İnferior rektus (göz)
+439	Göz küresinin depresyonu
+440	Lateral rektus (göz)
+441	Abdusens (VI)
+442	Göz küresinin abdüksiyonu
+443	Levator palpebra superioris
+444	Üst göz kapağının elevasyonu
+445	Medial rektus (göz)
+446	Göz küresinin addüksiyonu
+447	Superior oblik (göz)
+448	Troklear (IV)
+449	Göz küresinin depresyonu ve içe rotasyonu
+450	Superior rektus (göz)
+451	Göz küresinin elevasyonu
+452	1. lumbrikal (ayak)
+453	Medial plantar
+454	Metatarsofalangeal eklemde fleksiyon
+455	1. plantar interosseöz
+456	Lateral plantar
+457	Ayak parmaklarının addüksiyonu
+458	2. lumbrikal (ayak)
+459	2. plantar interosseöz
+460	3. lumbrikal (ayak)
+461	3. plantar interosseöz
+462	4. lumbrikal (ayak)
+463	Abdüktör digiti minimi (ayak)
+464	Küçük ayak parmağının abdüksiyonu
+465	Fleksör digiti minimi brevis (ayak)
+466	Küçük ayak parmağının fleksiyonu
+467	Fleksör hallusis brevis – lateral baş
+468	Ayak başparmağı fleksiyonu
+469	Gastroknemius – lateral baş
+470	Tibial
+471	Plantar fleksiyon (“parmak ucunda”) ve diz fleksiyonu
+472	Biseps femoris – uzun baş
+473	Siyatik (tibial bölüm)
+474	Kalça ekstansiyonu ve diz fleksiyonu
+475	Fleksör hallusis brevis – medial baş
+476	Gastroknemius – medial baş
+477	Adduktor hallusis – oblik baş
+478	Ayak başparmağı addüksiyonu
+479	Opponens digiti minimi (ayak)
+480	5. metatarsı çeker
+481	Abdüktör hallusis
+482	Ayak başparmağı abdüksiyonu, arkı destekler
+483	Obturator
+484	Kalça addüksiyonu
+485	Adduktor magnus
+486	Obturator ve siyatik
+487	Adduktor minimus
+488	Ekstansör digitorum longus (ayak)
+489	Derin peroneal
+490	Ayak parmağı ekstansiyonu ve ayak bileği dorsifleksiyonu
+491	Ekstansör hallusis brevis
+492	Peroneus brevis
+493	Yüzeyel peroneal
+494	Ayak eversiyonu
+495	Peroneus longus
+496	Ayağın plantar fleksiyonu ve eversiyonu
+497	Peroneus tertius
+498	Ayağın dorsifleksiyonu ve eversiyonu
+499	Kuadratus plantae
+500	Fleksör digitorum longusa yardım eder
+501	Fleksör digitorum brevis (ayak)
+502	Ayak parmağı fleksiyonu
+503	Fleksör digitorum longus (ayak)
+504	Fleksör hallusis longus
+505	Ayak başparmağı fleksiyonu (yürürken itme)
+506	Gemellus inferior
+507	Kuadratus femoris siniri
+508	Kalça dış rotasyonu
+509	Gemellus superior
+510	Obturator internus siniri
+511	İnferior gluteal
+512	Kalça ekstansiyonu ve dış rotasyonu
+513	Superior gluteal
+514	Kalça abdüksiyonu (yürürken pelvisi stabilize eder)
+515	Gluteus minimus
+516	Kalça abdüksiyonu ve iç rotasyonu
+517	Kalça addüksiyonu ve diz fleksiyonu
+518	İliakus
+519	Femoral
+520	Obturator eksternus
+521	Obturator internus
+522	Pektineus
+523	Femoral (ve obturator)
+524	Kalça addüksiyonu ve fleksiyonu
+525	Piriformis
+526	Piriformis siniri
+527	Plantaris
+528	Zayıf plantar fleksiyon
+529	Popliteus
+530	Dizin “kilidini açma”
+531	Psoas majör
+532	Lomber pleksus dalları
+533	Kuadratus femoris
+534	Rektus femoris
+535	Kalça fleksiyonu ve diz ekstansiyonu
+536	Diz fleksiyonu ile birlikte kalça fleksiyonu, abdüksiyonu ve dış rotasyonu (“bağdaş kurma”)
+537	Kalça fleksiyonu, abdüksiyonu ve iç rotasyonu; iliotibial bandı gerer ve ekstansiyondaki dizi stabilize eder
+538	Ayağın dorsifleksiyonu ve inversiyonu
+539	Ayağın plantar fleksiyonu ve inversiyonu
+540	Vastus intermedius
+541	Vastus lateralis
+542	Vastus medialis
+543	Diz ekstansiyonu (son dereceler)
+544	Biseps femoris – kısa baş
+545	Ortak peroneal
+546	Diz fleksiyonu
+547	Adduktor hallusis – transvers baş
+548	Pektoralis majör – abdominal kısım
+549	Medial pektoral
+550	Omuz addüksiyonu ve iç rotasyonu
+551	Pektoralis majör – klaviküler kısım
+552	Lateral pektoral
+553	Omuz fleksiyonu ve addüksiyonu
+554	S4–S5 dalları
+555	Pelvik tabanı destekler
+556	Yüzeyel transvers perine kası
+557	Pudendal
+558	Perine cismini stabilize eder
+559	Eksternal anal sfinkter
+560	Pudendal (inferior rektal sinirler)
+561	Anüsü kapatır
+562	Eksternal interkostaller
+563	Kaburgaları kaldırır (inspirasyon)
+564	Eksternal oblik
+565	Torakoabdominal ve subkostal
+566	Gövdeyi karşı tarafa döndürür, fleksiyon
+567	İliokoksigeus (levator ani)
+568	Levator ani siniri (S4) ve pudendal
+569	Pelvik tabanı kaldırır
+570	En içteki interkostaller
+571	Göğüs duvarını stabilize eder
+572	İnternal interkostaller
+573	Kaburgaları indirir (zorlu ekspirasyon)
+574	Pektoralis minör
+575	Skapulanın depresyonu ve protraksiyonu
+576	Pubokoksigeus (levator ani)
+577	Puborektalis
+578	Kontinans: anorektal açı
+579	Serratus anterior
+580	Uzun torasik
+581	Skapulanın protraksiyonu ve yukarı rotasyonu
+582	Subklavius
+583	Subklavius siniri
+584	Klavikulayı stabilize eder
+585	Transversus torasis
+586	Kosta kıkırdaklarını indirir (ekspirasyon)
+587	Levatores kostarum brevis
+588	Spinal sinirlerin dorsal dalları
+589	Kaburgaları kaldırır
+590	Levatores kostarum longus
+591	Pektoralis majör – sternokostal kısım
+592	Medial ve lateral pektoral
+593	Omzun horizontal addüksiyonu ve iç rotasyonu
+594	Abdüktör digiti minimi (el)
+595	Ulnar
+596	Deltoid – akromiyal (orta) kısım
+597	Aksiller
+598	Omuz abdüksiyonu (15°–90°)
+599	Deltoid – klaviküler (ön) kısım
+600	Omuz fleksiyonu ve iç rotasyonu
+601	Fleksör pollisis brevis
+602	Median ve ulnar
+603	Başparmak fleksiyonu
+604	Fleksör digiti minimi brevis (el)
+605	Serçe parmak fleksiyonu
+606	Ekstansör karpi ulnaris
+607	Posterior interosseöz
+608	El bileği ekstansiyonu ve ulnar deviasyon
+609	Fleksör karpi ulnaris – humeral baş
+610	El bileği fleksiyonu ve ulnar deviasyon
+611	Pronatör teres – humeral baş
+612	Median
+613	Ön kol pronasyonu
+614	Fleksör digitorum superfisiyalis
+615	Parmak fleksiyonu
+616	Triseps brakii – lateral baş
+617	Radial
+618	Biseps brakii – uzun baş
+619	Muskulokutanöz
+620	Dirsek fleksiyonu ve supinasyon
+621	Triseps brakii – uzun baş
+622	Dirsek ekstansiyonu (ve omuz ekstansiyonu)
+623	Triseps brakii – medial baş
+624	Adduktor pollisis – oblik baş
+625	Ulnar sinirin derin dalı
+626	Başparmak addüksiyonu
+627	Opponens digiti minimi (el)
+628	Serçe parmak opozisyonu
+629	Abdüktör pollisis brevis
+630	Başparmak abdüksiyonu
+631	Abdüktör pollisis longus
+632	Ankoneus
+633	Dirsek ekstansiyonuna yardım eder
+634	Orta pozisyonda dirsek fleksiyonu
+635	Korakobrakiyalis
+636	Ekstansör karpi radiyalis brevis
+637	Radial sinirin derin dalı
+638	Ekstansör karpi radiyalis longus
+639	El bileği ekstansiyonu ve radial deviasyon
+640	Ekstansör digiti minimi
+641	Serçe parmak ekstansiyonu
+642	Parmak ekstansiyonu
+643	Ekstansör indisis
+644	İşaret parmağı ekstansiyonu
+645	Ekstansör pollisis brevis
+646	Başparmak ekstansiyonu
+647	Ekstansör pollisis longus
+648	El bileği fleksiyonu ve radial deviasyon
+649	Fleksör digitorum profundus
+650	Anterior interosseöz (median) ve ulnar
+651	Distal falanksların fleksiyonu
+652	Fleksör pollisis longus
+653	Anterior interosseöz (median)
+654	Supraskapular
+655	Omuz dış rotasyonu
+656	Opponens pollisis
+657	Başparmak opozisyonu
+658	Palmaris longus
+659	El bileği fleksiyonu
+660	Pronatör kuadratus
+661	Subskapularis
+662	Üst ve alt subskapular
+663	Omuz iç rotasyonu
+664	Posterior interosseöz (radial)
+665	Ön kol supinasyonu
+666	Omuz abdüksiyonunu başlatır (0°–15°)
+667	Teres majör
+668	Alt subskapular
+669	Omuz ekstansiyonu, addüksiyonu ve iç rotasyonu
+670	Dorsal interosseöz kaslar (el)
+671	Parmak abdüksiyonu
+672	Lumbrikal kaslar (el)
+673	Median (1.–2.), ulnar (3.–4.)
+674	Falanksların ekstansiyonu ile metakarpofalangeal eklemlerde fleksiyon
+675	Parmak addüksiyonu
+676	Biseps brakii – kısa baş
+677	Deltoid – spinal (arka) kısım
+678	Omuz ekstansiyonu ve dış rotasyonu
+679	Fleksör pollisis brevis – yüzeyel baş
+680	Adduktor pollisis – transvers baş
+681	Pronatör teres – ulnar baş
+682	Fleksör karpi ulnaris – ulnar baş
+683	Trapezius – çıkan (alt) kısım
+684	Aksesuar (XI) ve C3–C4
+685	Skapulanın depresyonu ve yukarı rotasyonu
+686	Trapezius – inen (üst) kısım
+687	Skapula elevasyonu (“omuz silkme”)
+688	Rotatores lumborum
+689	Gövde rotasyonu
+690	Rotatores servisis
+691	Boyun rotasyonu
+692	Rotatores torasis
+693	İliokostalis servisis
+694	Boyun ekstansiyonu ve lateral fleksiyonu
+695	İliokostalis lumborum
+696	Gövde ekstansiyonu ve lateral fleksiyonu
+697	İliokostalis torasis
+698	Gövde ekstansiyonu
+699	Levator skapula
+700	Dorsal skapular ve C3–C4
+701	Skapula elevasyonu
+702	Longissimus kapitis
+703	Baş ekstansiyonu ve rotasyonu
+704	Longissimus servisis
+705	Boyun ekstansiyonu
+706	Longissimus torasis
+707	Rhomboid majör
+708	Dorsal skapular
+709	Skapulanın retraksiyonu ve elevasyonu
+710	Rhomboid minör
+711	Skapula retraksiyonu
+712	Semispinalis kapitis
+713	Baş ekstansiyonu
+714	Semispinalis servisis
+715	Semispinalis torasis
+716	Torakal omurganın ekstansiyonu ve rotasyonu
+717	Serratus posterior inferior
+718	Alt kaburgaları indirir
+719	Serratus posterior superior
+720	Spinalis
+721	Spinalis torasis
+722	Spinal sinirlerin dorsal dalları (C2–C4)
+723	Baş ekstansiyonu ve aynı tarafa rotasyon
+724	Splenius servisis
+725	Spinal sinirlerin dorsal dalları (C4–C6)
+726	Lateral lomber intertransversarii
+727	Lomber sinirlerin ventral dalları
+728	Lomber lateral fleksiyon
+729	Medial lomber intertransversarii
+730	Anterior servikal intertransversarii
+731	Servikal sinirlerin ventral dalları
+732	Boyun lateral fleksiyonu
+733	İnterspinales lumborum
+734	Lomber ekstansiyon
+735	İnterspinales torasis
+736	Omurga ekstansiyonu
+737	İnterspinales servisis
+738	Posterior servikal intertransversarii
+739	Trapezius – transvers (orta) kısım
+740	Skapulaların retraksiyonu
+741	Digastrik
+742	Trigeminal (V3) ve fasiyal (VII)
+743	Ağzı açar, hyoidi kaldırır
+744	Longus kolli – alt oblik kısım
+745	C2–C6 ventral dalları
+746	Boyun fleksiyonu
+747	Platisma
+748	Fasiyal (VII)
+749	Boyun derisini gerer
+750	C1 (hipoglossal ile birlikte seyreder)
+751	Hyoid kemiğin elevasyonu
+752	C1–C3 ventral dalları
+753	Baş fleksiyonu
+754	Milohyoid
+755	Trigeminal (V3)
+756	Ağız tabanını kaldırır
+757	Oblikus kapitis inferior
+758	Suboksipital
+759	Baş rotasyonu (atlantoaksiyal eklem)
+760	Oblikus kapitis superior
+761	Baş ekstansiyonu ve lateral fleksiyonu
+762	Omohyoid
+763	Ansa servikalis
+764	Hyoid kemiğin depresyonu
+765	Rektus kapitis anterior
+766	C1–C2 ventral dalları
+767	Rektus kapitis posterior majör
+768	Rektus kapitis posterior minör
+769	Rektus kapitis lateralis
+770	Başın lateral fleksiyonu
+771	Skalenus anterior
+772	C4–C6 ventral dalları
+773	Boyun lateral fleksiyonu, 1. kaburgayı kaldırır
+774	Skalenus medius
+775	C3–C8 ventral dalları
+776	Skalenus posterior
+777	C7–C8 ventral dalları
+778	Boyun lateral fleksiyonu, 2. kaburgayı kaldırır
+779	Sternokleidomastoid
+780	Aksesuar (XI) ve C2–C3
+781	Başı karşı tarafa çevirir ve boynu büker
+782	Sternohyoid
+783	Sternotiroid
+784	Larinksin depresyonu
+785	Stilohyoid
+786	Hyoidi kaldırır ve geriye çeker
+787	Hyoidi indirir, larinksi kaldırır
+788	Longus kolli – üst oblik kısım
+789	Longus kolli – vertikal kısım
+790	Genioglossus
+791	Hipoglossal (XII)
+792	Dilin dışarı çıkarılması
+793	Hyoglossus
+794	Dilin depresyonu
+795	İnferior farinks konstriktörü
+796	Vagus (X): faringeal pleksus, eksternal ve rekürren laringeal
+797	Yutma: alt farinksi daraltır (krikofaringeal kısım üst özofagus sfinkteri olarak çalışır)
+798	Levator veli palatini
+799	Vagus (X)
+800	Yumuşak damağın elevasyonu
+801	Orta farinks konstriktörü
+802	Vagus (X), faringeal pleksus
+803	Yutma: orta farinksi daraltır
+804	Palatofaringeus
+805	Farinksi ve larinksi kaldırır, yutma sırasında nazofarinksi kapatır
+806	Salpingofaringeus
+807	Farinksi kaldırır; yutma sırasında östaki borusunun açılmasına yardım eder
+808	Stilofaringeus
+809	Glossofaringeal (IX), tek kası
+810	Farinksi ve larinksi kaldırır ve genişletir (yutma, konuşma)
+811	Üst farinks konstriktörü
+812	Yutma: üst farinksi daraltır
+813	Tensör veli palatini
+814	Yumuşak damağı gerer
+815	Uvula kası
+816	Uvulayı kısaltır
+817	Ariepiglottik
+818	Larinks girişini kapatır
+819	Lateral krikoaritenoid
+820	Glottis aralığını kapatır
+821	Oblik aritenoid
+822	Aritenoidleri yaklaştırır
+823	Krikotiroid – oblik kısım
+824	Superior laringeal (X)
+825	Ses tellerini gerer
+826	Posterior krikoaritenoid
+827	Glottis aralığını açar (tek abdüktör)
+828	Krikotiroid – düz kısım
+829	Tiroaritenoid
+830	Ses tellerini gevşetir
+831	Vokalis
+832	Ses teli gerginliğini ayarlar
+833	Transvers aritenoid
+834	Frenik
+835	İnspirasyon: kubbe aşağı iner
+836	Lateral pterigoid
+837	Mandibulanın protrüzyonu ve yana hareketi; ağız açmayı başlatır
+838	Medial pterigoid
+839	Mandibulanın elevasyonu ve protrüzyonu (ağzı kapama)
+840	Korrugator supersili
+841	Kaş çatma: kaşları aşağı ve içe çeker
+842	Proserus
+843	Kaşlar arasındaki deriyi aşağı çeker (burun kökünde enine kırışıklıklar)
+844	Nazalis
+845	Burun deliklerini daraltır ve genişletir
+846	Levator labii superioris
+847	Üst dudağın elevasyonu
+848	Levator labii superioris aleque nasi
+849	Üst dudağı kaldırır ve burun deliğini genişletir
+850	Zigomatikus minör
+851	Üst dudağın elevasyonu (hüzün ifadesi)
+852	Levator anguli oris
+853	Ağız köşesinin elevasyonu
+854	Risorius
+855	Ağız köşesini dışa çeker (kapalı dudakla gülümseme)
+856	Depresör anguli oris
+857	Ağız köşesinin depresyonu (hüzün)
+858	Depresör labii inferioris
+859	Alt dudağı aşağı ve dışa çeker
+860	Mentalis
+861	Alt dudağı kaldırır ve öne çıkarır, çeneyi kırıştırır
+862	Oksipitalis
+863	Fasiyal sinirin (VII) posterior aurikular dalı
+864	Saçlı deriyi geriye çeker
+865	Aurikularis anterior
+866	Kulak kepçesini öne çeker
+867	Aurikularis superior
+868	Kulak kepçesini kaldırır
+869	Aurikularis posterior
+870	Kulak kepçesini geriye çeker
+871	Stiloglossus
+872	Dili kaldırır ve geriye çeker
+873	Palatoglossus
+874	Dil kökünü kaldırır, orofaringeal istmusu daraltır
+875	Stapedius
+876	Üzengiyi stabilize eder ve yüksek sesleri azaltır (refleks)
+877	Tensör timpani
+878	Kulak zarını gerer ve yüksek sesleri azaltır
+879	Subkostal kaslar
+880	Kaburgaların depresyonu (ekspirasyon)
+881	Piramidalis
+882	Subkostal (T12)
+883	Linea albayı gerer
+884	Psoas minör
+885	L1 ventral dalı
+886	Lomber omurganın zayıf fleksiyonu (insanların yalnızca %50–60’ında bulunur)
+887	Genitofemoral sinirin genital dalı
+888	Testisi kaldırır (kremaster refleksi)
+889	Derin transvers perine
+890	Perine cismini stabilize eder, pelvik tabanı destekler
+891	Bulbospongiozus
+892	Üretrayı boşaltır; ereksiyon; kadınlarda vajina girişini daraltır
+893	İskiyokavernozus
+894	Ereksiyonu sürdürür
+895	Eksternal üretral sfinkter
+896	Üretranın istemli kapanması (idrar kontinansı)
+897	Palmaris brevis
+898	Ulnar sinirin yüzeyel dalı
+899	Hipotenar çıkıntının derisini kırıştırır, kavramayı iyileştirir
+900	Artikülaris genus
+901	Diz ekstansiyonunda suprapatellar bursayı yukarı çeker
+902	Artikülaris kubiti
+903	Ekstansiyonda dirsek eklem kapsülünü çeker
+904	Torakodorsal
+905	Gövde fleksiyonu
+906	İnternal oblik
+907	Torakoabdominal, iliohipogastrik, ilioinguinal
+908	Gövdeyi aynı tarafa döndürür
+909	Karnı sıkıştırır (“karnı içeri çekme”)
+910	Subkostal ve L1–L4
+911	Gövdenin lateral fleksiyonu
+912	Multifidus
+913	Omurları stabilize eder ve döndürür
+914	Ekstansör digitorum brevis (ayak)
+915	Ayak parmağı ekstansiyonu
+916	Dorsal interosseöz kaslar (ayak)
+917	Ayak parmağı abdüksiyonu
+918	Masseter
+919	Çiğneme: mandibulanın elevasyonu
+920	Temporalis
+921	Mandibulanın elevasyonu
+922	Frontalis
+923	Kaşları kaldırır
+924	Orbikularis okuli
+925	Göz kapaklarını kapatır
+926	Orbikularis oris
+927	Dudakları kapatır
+928	Zigomatikus majör
+929	Gülümseme
+930	Bukkinatör
+931	Yanağı sıkıştırır (ıslık çalma)
+932	Atlas (C1)
+933	Sakrum
+934	Konus medullaris (L1–L2)
+935	Lateral pterigoid lamina ve sfenoidin büyük kanadı
+936	Mandibula kondilinin boynu ve eklem diski
+937	Lateral pterigoid laminanın medial yüzü ve palatin kemiğin piramidal çıkıntısı
+938	Mandibula açısı ve ramusunun medial yüzü
+939	Frontal kemiğin süpersiliyer arkının medial ucu
+940	Kaşın ortasının üzerindeki deri
+941	Nazal kemik ve üst lateral burun kıkırdağı
+942	Kaşlar arasındaki deri (glabella)
+943	Maksilla, köpek dişi ve kesici dişlerin üstünde
+944	Burun sırtı ve burun kanadı
+945	İnfraorbital kenar (infraorbital foramenin üstünde)
+946	Üst dudağın derisi ve kası
+947	Maksillanın frontal çıkıntısı
+948	Burun kanadı ve üst dudak
+949	Zigomatik kemiğin lateral yüzü
+950	Üst dudak
+951	Maksillanın kanin fossası
+952	Ağız köşesi (modiolus)
+953	Parotideomasseterik fasya
+954	Mandibulanın oblik çizgisi
+955	Alt dudağın derisi
+956	Mandibulanın insizal fossası
+957	Çene derisi
+958	Oksipital kemiğin superior nukal çizgisinin lateral üçte ikisi
+959	Epikraniyal aponevroz
+960	Kulak kepçesinin heliksi
+961	Kulak kepçesinin üst kısmı
+962	Temporal kemiğin mastoid çıkıntısı
+963	Kulak kepçesinin arka yüzü
+964	Temporal kemiğin stiloid çıkıntısı
+965	Dilin yanı ve alt yüzü
+966	Palatin aponevroz
+967	Dilin lateral kenarı
+968	Orta kulağın arka duvarındaki piramidal çıkıntı
+969	Üzengi boynu
+970	Östaki borusunun kıkırdak kısmı ve sfenoidin büyük kanadı
+971	Çekiç sapı
+972	Alt kaburgaların açılarına yakın iç yüzü
+973	Üstteki 2. veya 3. kaburganın iç yüzü
+974	Pubis gövdesi ve pubik krista
+975	Linea alba
+976	T12–L1 gövdelerinin lateral yüzleri
+977	İliopubik çıkıntı ve pekten pubis
+978	İnternal obliğin alt kenarı ve inguinal ligament
+979	Spermatik kord fasyası
+980	İskiyal ramusun medial yüzü
+981	Perine cismi
+982	Perine cismi ve medyan rafe
+983	Bulbus ve korpus spongiozum fasyası
+984	İskiyal tüberosite ve iskiyal ramus
+985	Korpus kavernozumun krusu
+986	İnferior pubik ramus
+987	Üretranın çevresi (periüretral)
+988	Fleksör retinakulum ve palmar aponevroz
+989	Avuç içinin ulnar kenarının derisi
+990	Distal femurun ön yüzü
+991	Suprapatellar bursa
+992	Distal humerusun arka yüzü
+993	Dirsek eklem kapsülü
+994	Pterigoid hamulus, pterigomandibular rafe, mandibulanın milohyoid çizgisi, dilin yanı
+995	Oksipital kemiğin faringeal tüberkülü ve medyan faringeal rafe
+996	Stilohyoid ligament, hyoidin büyük ve küçük boynuzları
+997	Medyan faringeal rafe
+998	Tiroid kıkırdağın oblik çizgisi ve krikoid kıkırdağın yanı
+999	Sert damak ve palatin aponevroz
+1000	Farinksin lateral duvarı ve tiroid kıkırdağın arka kenarı
+1001	Östaki borusunun kıkırdak kısmı
+1002	Farinksin lateral duvarında palatofaringeus ile kaynaşır
+1003	Temporal kemiğin stiloid çıkıntısının medial yüzü
+1004	Tiroid kıkırdağın arka ve üst kenarları, palatofaringeus ile birlikte
+1005	Eksternal obliğin aponevrozu
+1006	Humerusun intertüberküler (bisipital) oluğunun lateral dudağı
+1007	Klavikulanın medial yarısı
+1008	Sternum ve 1–6. kosta kıkırdakları
+1009	3–5. kaburgalar
+1010	Skapulanın korakoid çıkıntısı
+1011	1. kaburga ve kıkırdağı
+1012	Klavikulanın alt yüzü
+1013	1–8/9. kaburgaların dış yüzleri
+1014	Skapula medial kenarının ön yüzü
+1015	Klavikulanın lateral üçte biri
+1016	Humerusun deltoid tüberozitesi
+1017	Akromiyon
+1018	Spina skapula
+1019	Skapulanın supraspinöz fossası
+1020	Humerusun büyük tüberkülü (üst faset)
+1021	Skapulanın infraspinöz fossası
+1022	Humerusun büyük tüberkülü (orta faset)
+1023	Skapulanın lateral kenarı (üst 2/3)
+1024	Humerusun büyük tüberkülü (alt faset)
+1025	Skapulanın alt açısı
+1026	İntertüberküler oluğun medial dudağı
+1027	Humerus ortasının medial yüzü
+1028	Oksipital kemik, nukal ligament
+1029	C7–T3 spinöz çıkıntıları
+1030	Akromiyon ve spina skapula
+1031	T4–T12 spinöz çıkıntıları
+1032	Spina skapulanın kökü
+1033	T2–T5 spinöz çıkıntıları
+1034	Skapulanın medial kenarı (spinanın altında)
+1035	C7–T1 spinöz çıkıntıları
+1036	Skapulanın medial kenarı (spina hizasında)
+1037	Skapulanın supraglenoid tüberkülü
+1038	Radius tüberozitesi ve bisipital aponevroz
+1039	Humerusun alt yarısının ön yüzü
+1040	Ulnanın koronoid çıkıntısı ve tüberozitesi
+1041	Skapulanın infraglenoid tüberkülü
+1042	Olekranon
+1043	Humerusun arka yüzü (radial oluğun üstü)
+1044	Humerusun arka yüzü (radial oluğun altı)
+1045	Humerusun lateral epikondili
+1046	Olekranon ve ulnanın lateral yüzü
+1047	Humerusun medial epikondili
+1048	Radiusun lateral yüzünün ortası
+1049	Ulnanın koronoid çıkıntısı
+1050	Ulnanın distal çeyreğinin ön yüzü
+1051	Radiusun distal çeyreğinin ön yüzü
+1052	Humerusun lateral epikondili ve ulnanın supinatör kristası
+1053	Radiusun üst üçte biri
+1054	2. (ve 3.) metakarpın tabanı
+1055	Palmar aponevroz
+1056	Pisiform, hamatum çengeli, 5. metakarpın tabanı
+1057	Olekranon ve ulnanın arka kenarı
+1058	Medial epikondil, koronoid çıkıntı, radius
+1059	2–5. parmakların orta falanksları
+1060	Ulnanın ön ve medial yüzleri, interosseöz membran
+1061	2–5. parmakların distal falanks tabanları
+1062	Radiusun ön yüzü ve interosseöz membran
+1063	Başparmağın distal falanks tabanı
+1064	Humerusun lateral suprakondiler kristası
+1065	Radiusun stiloid çıkıntısı
+1066	2. metakarpın tabanı (dorsal)
+1067	3. metakarpın tabanı (dorsal)
+1068	Lateral epikondil ve ulnanın arka kenarı
+1069	5. metakarpın tabanı
+1070	2–5. parmakların ekstansör yayılımları (orta ve distal falankslar)
+1071	Serçe parmağın ekstansör yayılımı
+1072	Ulnanın arka yüzü ve interosseöz membran
+1073	İşaret parmağının ekstansör yayılımı
+1074	Ulna, radius ve interosseöz membranın arka yüzleri
+1075	1. metakarpın tabanı
+1076	Radiusun arka yüzü ve interosseöz membran
+1077	Başparmağın proksimal falanks tabanı
+1078	Skafoid, trapezyum, fleksör retinakulum
+1079	Başparmağın proksimal falanks tabanı (radial taraf)
+1080	Fleksör retinakulum, trapezyum, trapezoid, kapitatum
+1081	Fleksör retinakulum ve trapezyum
+1082	Trapezyum ve fleksör retinakulum
+1083	1. metakarpın radial kenarı
+1084	Kapitatum ve 2.–3. metakarpların tabanları
+1085	Başparmağın proksimal falanks tabanı (ulnar taraf)
+1086	3. metakarpın palmar yüzü
+1087	Pisiform kemik
+1088	Serçe parmağın proksimal falanks tabanı
+1089	Hamatum çengeli
+1090	5. metakarpın ulnar kenarı
+1091	Fleksör digitorum profundus tendonları
+1092	2–5. parmakların ekstansör yayılımları (radial taraf)
+1093	2., 4. ve 5. metakarplar
+1094	2., 4. ve 5. parmakların proksimal falanksları ve ekstansör yayılımları
+1095	Metakarpların komşu yüzleri
+1096	2–4. parmakların proksimal falanksları
+1097	Sternum manubriumu ve klavikulanın medial üçte biri
+1098	Mastoid çıkıntı ve superior nukal çizgi
+1099	C3–C6 transvers çıkıntılarının anterior tüberkülleri
+1100	1. kaburganın skalen tüberkülü
+1101	C2–C7 transvers çıkıntılarının posterior tüberkülleri
+1102	1. kaburganın üst yüzü
+1103	C4–C6 transvers çıkıntılarının posterior tüberkülleri
+1104	2. kaburganın dış yüzü
+1105	C3–C5 transvers çıkıntıları
+1106	Atlasın anterior tüberkülü
+1107	T1–T3 gövdeleri
+1108	C5–C6 transvers çıkıntıları
+1109	C5–T3 gövdeleri
+1110	C2–C4 gövdeleri
+1111	C3–C6 transvers çıkıntıları
+1112	Oksipital kemiğin baziler kısmı
+1113	Atlasın lateral kitlesi
+1114	Atlasın transvers çıkıntısı
+1115	Oksipital kemiğin juguler çıkıntısı
+1116	Aksisin spinöz çıkıntısı
+1117	İnferior nukal çizgi (lateral kısım)
+1118	Atlasın posterior tüberkülü
+1119	İnferior nukal çizgi (medial kısım)
+1120	Oksipital kemik (nukal çizgiler arasında)
+1121	Nukal ligament, C7–T3 spinöz çıkıntıları
+1122	T3–T6 spinöz çıkıntıları
+1123	C1–C3 transvers çıkıntıları
+1124	C7–T6 transvers çıkıntıları ve C4–C6 artiküler çıkıntıları
+1125	T1–T6 transvers çıkıntıları
+1126	C2–C5 spinöz çıkıntıları
+1127	T6–T10 transvers çıkıntıları
+1128	C6–T4 spinöz çıkıntıları
+1129	T1–T5 transvers çıkıntıları ve C4–C7 artiküler çıkıntıları
+1130	Mastoid çıkıntı
+1131	C2–C6 transvers çıkıntıları
+1132	Sakrum, iliak krista, lomber omurlar
+1133	Torakal omurların transvers çıkıntıları ve 3–12. kaburgalar
+1134	3–6. kaburgaların açıları
+1135	C4–C6 transvers çıkıntıları
+1136	7–12. kaburgaların açıları
+1137	1–6. kaburgaların açıları ve C7 transvers çıkıntısı
+1138	Sakrum ve iliak krista
+1139	6–12. kaburgaların açıları
+1140	L1–L2 ve T11–T12 spinöz çıkıntıları
+1141	T2–T8 spinöz çıkıntıları
+1142	T11–L2 spinöz çıkıntıları
+1143	Servikal omurların transvers çıkıntıları
+1144	Üstteki omurun spinöz çıkıntısının tabanı
+1145	Torakal omurların transvers çıkıntıları
+1146	Lomber omurların mamiller çıkıntıları
+1147	Torakal spinöz çıkıntılar
+1148	Üstteki omurun spinöz çıkıntısı
+1149	C3–T1 spinöz çıkıntıları
+1150	Lomber spinöz çıkıntılar
+1151	Transvers çıkıntıların anterior tüberkülleri
+1152	Üstteki omurun anterior tüberkülü
+1153	Transvers çıkıntıların posterior tüberkülleri
+1154	Üstteki omurun posterior tüberkülü
+1155	Lomber transvers çıkıntılar
+1156	Üstteki omurun transvers çıkıntısı
+1157	Lomber omurların aksesuar çıkıntıları
+1158	Üstteki omurun mamiller çıkıntısı
+1159	C7–T11 transvers çıkıntıları
+1160	Hemen alttaki kaburga
+1161	T7–T10 transvers çıkıntıları
+1162	İki alttaki kaburga
+1163	Sternum manubriumu ve klavikula
+1164	Hyoid kemiğin gövdesi
+1165	Sternum manubriumu
+1166	Tiroid kıkırdağın oblik çizgisi
+1167	Hyoidin büyük boynuzu ve gövdesi
+1168	Skapulanın üst kenarı
+1169	Mandibulanın alt mental spinası
+1170	Mastoid çentik (arka karın)
+1171	Mandibulanın digastrik fossası; hyoide ara tendon
+1172	Mandibulanın milohyoid çizgisi
+1173	Hyoid gövdesi ve medyan rafe
+1174	Pektoralis majör ve deltoidin üzerindeki fasya
+1175	Mandibulanın alt kenarı ve yanağın alt kısmının derisi
+1176	Mandibulanın üst mental spinası
+1177	Dil sırtı ve hyoid gövdesi
+1178	Hyoidin gövdesi ve büyük boynuzu
+1179	Dilin yanı
+1180	Temporal kemiğin petröz kısmı ve östaki borusu
+1181	Sfenoidin skafoid fossası ve östaki borusu
+1182	Palatin aponevroz (hamulus çevresinde)
+1183	Palatin kemiğin posterior nazal spinası
+1184	Uvula mukozası
+1185	Aritenoid kıkırdağın apeksi
+1186	Epiglotun lateral kenarı
+1187	Aritenoidin musküler çıkıntısı
+1188	Karşı aritenoidin apeksi
+1189	Aritenoidin arka yüzü
+1190	Karşı aritenoidin arka yüzü
+1191	Krikoid kıkırdağın arkı
+1192	Krikoid laminanın arka yüzü
+1193	Tiroid kıkırdağın iç yüzü
+1194	Aritenoidin ön yüzü
+1195	Tiroid kıkırdağın açısı
+1196	Aritenoidin vokal çıkıntısı
+1197	Tiroid kıkırdağın alt boynuzu
+1198	Tiroid kıkırdağın alt kenarı
+1199	Ortak tendinöz halka
+1200	Sklera (üstte, korneanın arkasında)
+1201	Sklera (altta)
+1202	Sklera (medialde)
+1203	Sklera (lateralde)
+1204	Sfenoid gövdesi (optik kanalın üstü)
+1205	Sklera (arka üst-lateral kadran), troklea aracılığıyla
+1206	Maksillanın orbital yüzü
+1207	Sklera (arka alt-lateral kadran)
+1208	Sfenoidin küçük kanadı
+1209	Üst göz kapağının derisi ve tarsal plağı
+1210	Ksifoid çıkıntı, 7–12. kaburgalar, L1–L3 (kruslar)
+1211	Santral tendon
+1212	Üstteki kaburganın alt kenarı
+1213	Alttaki kaburganın üst kenarı (lifler aşağı ve öne uzanır)
+1214	Alttaki kaburganın üst kenarı
+1215	Kaburganın iç yüzü
+1216	Üstteki kaburganın iç yüzü
+1217	Alt sternum ve ksifoidin arka yüzü
+1218	2–6. kosta kıkırdakları
+1219	2–5. kaburgalar
+1220	9–12. kaburgalar
+1221	5–12. kaburgaların dış yüzleri
+1222	İliak krista, linea alba, pubik tüberkül (inguinal ligament)
+1223	T12–L5 gövdeleri, intervertebral diskler ve L1–L5 transvers çıkıntıları
+1224	Femurun küçük trokanteri
+1225	İliak fossa
+1226	İskiyal spina
+1227	Alt sakrum ve koksiksin lateral kenarı
+1228	Levator aninin tendinöz arkı ve iskiyal spina
+1229	Koksiks ve anokoksigeal ligament
+1230	Pubisin arka yüzü
+1231	Rektumun arkasında askı (karşı taraf ile birlikte)
+1232	Anokoksigeal ligament
+1233	İskiyal tüberosite
+1234	İliumun arka kısmı, sakrum, koksiks, sakrotüberöz ligament
+1235	Femurun gluteal tüberozitesi ve iliotibial bant
+1236	İliumun dış yüzü (anterior ve posterior gluteal çizgiler arası)
+1237	Büyük trokanterin lateral yüzü
+1238	İliumun dış yüzü (anterior ve inferior gluteal çizgiler arası)
+1239	Büyük trokanterin ön yüzü
+1240	Spina iliaka anterior superior
+1241	İliotibial bant (tibianın Gerdy tüberkülüne)
+1242	Sakrumun ön yüzü
+1243	Büyük trokanterin tepesi
+1244	Obturator membranın ve çevresindeki kemiğin iç yüzü
+1245	Büyük trokanterin medial yüzü
+1246	Büyük trokanter (obturator internus ile birlikte)
+1247	İskiyal tüberosite (üst kısım)
+1248	İskiyal tüberositenin lateral kenarı
+1249	Kuadrat tüberkül (intertrokanterik krista)
+1250	Obturator membranın ve çevresindeki kemiğin dış yüzü
+1251	Femurun trokanterik fossası
+1252	Spina iliaka anterior inferior ve asetabulumun üst kenarı
+1253	Patella tabanı ve patellar ligament aracılığıyla tibia tüberozitesi
+1254	Üst intertrokanterik çizgi, büyük trokanter, gluteal tüberosite ve linea asperanın lateral dudağı
+1255	Patella (lateral kenar) ve patellar ligament aracılığıyla tibia tüberozitesi
+1256	İntertrokanterik çizgi, spiral çizgi, linea asperanın medial dudağı ve medial suprakondiler çizgi
+1257	Patella (medial kenar) ve patellar ligament aracılığıyla tibia tüberozitesi
+1258	Femur cisminin ön ve lateral yüzleri (üst 2/3)
+1259	Üst tibianın medial yüzü (pes anserinus)
+1260	Pekten pubis
+1261	Femurun pektineal çizgisi
+1262	Pubis gövdesi (pubik tüberkülün altı)
+1263	Linea asperanın orta üçte biri
+1264	Pubisin gövdesi ve alt ramusu
+1265	Linea asperanın üst kısmı
+1266	İnferior pubik ramus, iskiyal ramus ve iskiyal tüberosite
+1267	Linea aspera ve adduktor tüberkülü
+1268	Fibula başı
+1269	Linea asperanın lateral dudağı
+1270	Medial tibia kondilinin arka yüzü
+1271	Femurun lateral kondili
+1272	Tibianın arka yüzü (soleal çizginin üstü)
+1273	Lateral tibia kondili, fibulanın ön yüzü, interosseöz membran
+1274	2–5. ayak parmaklarının ekstansör yayılımları
+1275	Fibulanın ön yüzünün ortası ve interosseöz membran
+1276	Ayak başparmağının distal falanks tabanı
+1277	Kalkaneusun dorsal yüzü
+1278	Ayak başparmağının proksimal falanks tabanı
+1279	Kalkaneal tüberosite (Aşil tendonu)
+1280	Femurun medial kondili
+1281	Fibula başı ve üst arka kısmı, tibianın soleal çizgisi
+1282	Femurun lateral suprakondiler çizgisi
+1283	Kalkaneal tüberosite
+1284	Tibianın arka yüzü
+1285	Fibulanın arka yüzü (alt 2/3)
+1286	Kalkaneal tüberositenin medial çıkıntısı
+1287	Ayak başparmağının proksimal falanks tabanı (medial)
+1288	5. ayak parmağının proksimal falanks tabanı
+1289	Kalkaneusun plantar yüzü
+1290	Fleksör digitorum longus tendonu
+1291	Küboid ve lateral kuneiform
+1292	Ayak başparmağının proksimal falanks tabanı (lateral)
+1293	2.–4. metatarsların tabanları
+1294	3–5. ayak parmaklarının metatarsofalangeal ligamentleri
+1295	5. metatarsın tabanı
+1296	Uzun plantar ligament
+1297	5. metatars
+1298	2. ayak parmağının ekstansör yayılımı
+1299	Fleksör digitorum longus tendonları
+1300	3. ayak parmağının ekstansör yayılımı
+1301	4. ayak parmağının ekstansör yayılımı
+1302	5. ayak parmağının ekstansör yayılımı
+1303	3. metatarsın medial yüzü
+1304	3. ayak parmağının proksimal falanks tabanı (medial)
+1305	4. metatarsın medial yüzü
+1306	4. ayak parmağının proksimal falanks tabanı (medial)
+1307	5. metatarsın medial yüzü
+1308	5. ayak parmağının proksimal falanks tabanı (medial)
+1309	C1–C4 transvers çıkıntıları
+1310	Skapulanın üst açısı ve medial kenarı (spinanın üstü)
+1311	Subskapular fossa
+1312	Humerusun küçük tüberkülü
+1313	Tibianın lateral kondili ve lateral yüzünün üst 2/3’ü, interosseöz membran
+1314	Medial kuneiform ve 1. metatarsın tabanı
+1315	Tibia, fibula ve interosseöz membranın arka yüzleri
+1316	Naviküler tüberosite, kuneiformlar, 2.–4. metatarsların tabanları
+1317	Fibula başı ve lateral yüzünün üst 2/3’ü
+1318	Medial kuneiform ve 1. metatarsın tabanı (taban tarafından)
+1319	Fibulanın lateral yüzünün alt 2/3’ü
+1320	5. metatars tabanının tüberozitesi
+1321	Fibulanın ön yüzünün alt üçte biri
+1322	5. metatars tabanının dorsal yüzü
+1323	T7–L5 spinöz çıkıntıları, torakolomber fasya, iliak krista, 9–12. kaburgalar
+1324	Humerusun intertüberküler oluğunun tabanı
+1325	Pubik krista ve pubik simfiz
+1326	Ksifoid çıkıntı ve 5–7. kosta kıkırdakları
+1327	Torakolomber fasya, iliak krista, inguinal ligament
+1328	10–12. kaburgalar, linea alba, pubik krista
+1329	7–12. kosta kıkırdakları, torakolomber fasya, iliak krista
+1330	Linea alba ve pubik krista
+1331	İliak krista
+1332	12. kaburga ve L1–L4 transvers çıkıntıları
+1333	Sakrum, lomber mamiller çıkıntılar, torakal transvers çıkıntılar, C4–C7 servikal artiküler çıkıntılar
+1334	2–4 omur yukarıdaki spinöz çıkıntılar
+1335	Kalkaneusun dorsal yüzü
+1336	Uzun ekstansörün tendonları (2–4. parmaklar)
+1337	Metatarsların komşu yüzleri
+1338	Zigomatik ark
+1339	Mandibula açısı ve ramusunun lateral yüzü
+1340	Temporal fossa ve temporal fasya
+1341	Mandibulanın koronoid çıkıntısı
+1342	Kaş derisi
+1343	Medial orbita kenarı (maksillanın frontal çıkıntısı, lakrimal kemik)
+1344	Orbita ve göz kapakları çevresindeki deri
+1345	Maksilla ve mandibula (orta hatta yakın) ve komşu kaslar
+1346	Dudakların derisi ve mukozası
+1347	Zigomatik kemik
+1348	Ağız köşesi
+1349	Maksilla ve mandibulanın alveoler çıkıntıları, pterigomandibular rafe
+1350	Ağız köşesi ve dudaklar
+1351	Aşil (kalkaneal) tendonu
+1352	Kuadriseps tendonu → patellar ligament
+1353	Triseps tendonu
+1354	Biseps uzun başının tendonu (omuz ekleminin içinde)
+1355	Distal biseps tendonu ve bisipital aponevroz
+1356	Rotator manşet tendonu
+1357	Biseps femoris tendonu (lateral hamstring)
+1358	Pes anserinus (sartorius, grasilis ve semitendinozusun ortak tendonu)
+1359	Semimembranozus tendonu
+1360	Tibialis anterior tendonu
+1361	Tibialis posterior tendonu (medial malleolün arkasında)
+1362	Peroneus tendonu (lateral malleolün arkasında)
+1363	Ayak veya el parmaklarına giden uzun tendon
+1364	Parmak fleksör tendonları (karpal tünel)
+1365	Parmak ekstansör tendonları
+1366	Palmaris longus tendonu
+1367	Bir el bileği kasının tendonu
+1368	Başparmak tendonu (ekstansörler için anatomik enfiye çukuru)
+1369	İliopsoas tendonu
+1370	Büyük trokanterdeki gluteal tendon
+1371	Brakioradialis tendonu
+1372	Boyun fleksiyonu (küçük ön kaslar)
+1373	Baş ve boyun fleksiyonu
+1374	Dirsek fleksiyonu · dirsek fleksörleri
+1375	Omuz abdüksiyonu
+1376	El bileği ekstansiyonu · el bileği ekstansörleri
+1377	Supinasyon
+1378	Dirsek ekstansiyonu · triseps
+1379	Orta parmağın distal falanksının fleksiyonu · fleksör digitorum profundus
+1380	Serçe parmak abdüksiyonu · abdüktör digiti minimi
+1381	Elin intrinsik kasları
+1382	İnterkostal kaslar (solunum)
+1383	Üst karın kasları: gövde fleksiyonu
+1384	Gövde fleksiyonu (rektus abdominis)
+1385	Gövde rotasyonu (oblikler)
+1386	Gövde fleksiyonu (alt karın kasları)
+1387	Yana eğilme (kuadratus lumborum)
+1388	Karın kompresyonu (transversus, internal oblik)
+1389	Kalça fleksiyonu · iliopsoas
+1390	Diz ekstansiyonu · kuadriseps
+1391	Ayak bileği dorsifleksiyonu · tibialis anterior
+1392	Ayak inversiyonu
+1393	Ayak başparmağı ekstansiyonu · ekstansör hallusis longus
+1394	Kalça abdüksiyonu
+1395	Diz fleksiyonu (hamstringler)
+1396	Plantar fleksiyon · gastroknemius, soleus
+1397	Kalça ekstansiyonu (gluteus maksimus)
+1398	Pelvik taban
+1399	Pelvik taban ve eksternal anal sfinkter (istemli kasılma, ISNCSCI)
+1400	Koksigeus (rudimenter)
+1401	Brakiyal pleksus (kökler, trunkuslar, kordlar)
+1402	Frenik sinir
+1403	Dorsal skapular sinir
+1404	Uzun torasik sinir
+1405	Supraskapular sinir
+1406	Medial ve lateral pektoral sinirler
+1407	Torakodorsal sinir
+1408	Subskapular sinirler
+1409	Aksiller sinir
+1410	Muskulokutanöz sinir
+1411	Median sinir
+1412	Ulnar sinir
+1413	Radial sinir
+1414	Posterior interosseöz sinir (radialin derin dalı)
+1415	Radial sinirin yüzeyel dalı (duyusal)
+1416	Lumbosakral pleksus (kökler ve lumbosakral trunkus)
+1417	İliohipogastrik ve ilioinguinal sinirler
+1418	Femoral sinir
+1419	Safen sinir (femoralin duyusal dalı)
+1420	Obturator sinir
+1421	Superior gluteal sinir
+1422	İnferior gluteal sinir
+1423	Siyatik sinir
+1424	Tibial sinir
+1425	Medial plantar sinir
+1426	Lateral plantar sinir
+1427	Ortak peroneal (fibular) sinir
+1428	Derin peroneal sinir
+1429	Yüzeyel peroneal sinir
+1430	Pudendal sinir
+1431	Aşil tendonu
+1432	Kuadriseps tendonu
+1433	Biseps tendonu
+1434	Biseps uzun başının tendonu
+1435	Rotator manşet tendonu (supraspinatus)
+1436	Pes anserinus
+1437	Tibialis posterior tendonu
+1438	Peroneus longus tendonu
+1439	Biseps femoris tendonu
+1440	Parmak fleksör tendonları
+1441	Arterler
+1442	Venler
+1443	Kalp
+1444	Beyin ve kraniyal sinirler
+1445	Solunum
+1446	Sindirim ve karaciğer
+1447	Üriner ve üreme organları
+1448	Endokrin bezler, dalak, timus
+1449	Göz ve duyu organları
+1450	Deri yok
+1451	Yüzeyel kaslar olmadan
+1452	Yüzeyel ve orta kaslar olmadan (derin katman)
+1453	Kas yok: iskelet, sinirler, organlar
+1454	Sagital (orta hat = 0)
+1455	Baş ve yüz
+1456	Boyun
+1457	Omuz ve omuz kuşağı
+1458	Kol
+1459	Ön kol
+1460	El
+1461	Göğüs ve karın
+1462	Sırt
+1463	Pelvis, kalça ve gluteal bölge
+1464	Uyluk
+1465	Bacak
+1466	Ayak
+1467	Gözün ön kamarası
+1468	Anterior etmoidal sinir
+1469	Koroid
+1470	Siliyer cisim (korona)
+1471	Siliyer gangliyon
+1472	Kornea
+1473	Frontal sinir
+1474	Ortak tendinöz halka (Zinn)
+1475	Okülomotor sinirin (III) alt dalı
+1476	İnfratroklear sinir
+1477	İris
+1478	Lakrimal kanalikül
+1479	Lakrimal bez
+1480	Lakrimal sinir
+1481	Lakrimal göl
+1482	Nazolakrimal kanal
+1483	Lens
+1484	Lakrimal kese
+1485	Nazosiliyer sinir
+1486	Nazosiliyer sinirin siliyer gangliyona bağlantı dalı
+1487	Oftalmik sinir (V1)
+1488	Optik sinir (II)
+1489	Posterior etmoidal sinir
+1490	Retina
+1491	Sklera
+1492	Uzun siliyer sinir
+1493	Kısa siliyer sinirler
+1494	Siliyer zonül (Zinn)
+1495	Okülomotor sinirin (III) üst dalı
+1496	Üst tarsal plak
+1497	Supraorbital sinir
+1498	Supratroklear sinir
+1499	Alt tarsal plak
+1500	Troklear sinir (IV)
+1501	Vitreus cismi
+1502	Anterior serebral arter
+1503	Anterior komünikan arter
+1504	Anterior inferior serebellar arter
+1505	Anterior spinal arter
+1506	Anterior koroidal arter
+1507	Anterior temporal arter
+1508	Orta serebral arterin insular kısmı
+1509	Lateral oksipital arterin anterior temporal dalı
+1510	Orta serebral arterin anterolateral santral dalları
+1511	Santral sulkus arteri
+1512	Postsantral sulkus arteri
+1513	Anterior parietal arter
+1514	Presantral sulkus arteri
+1515	Perikallozal arterin kuneal dalı
+1516	Baziler arter
+1517	Orta serebral arterin angular girus dalı
+1518	Anterior koroidal arterin internal kapsül dalı
+1519	Talamogenikülat arter
+1520	Kallozomarjinal arter
+1521	Splenium arteri (korpus kallozum)
+1522	Posterior komünikan arterin hipotalamik dalı
+1523	Lateral oksipital arterin orta temporal dalı
+1524	Kallozomarjinal arterin orta iç frontal dalı
+1525	İnternal karotis arter
+1526	Superior serebellar arterin lateral dalı
+1527	Pontin arterlerin lateral dalı
+1528	Lateral frontobazal arter
+1529	Lateral oksipital arter
+1530	Superior serebellar arterin medial dalı
+1531	Pontin arterlerin medial dalı
+1532	Medial frontobazal arter
+1533	Medial oksipital arter
+1534	Orta serebral arterin sfenoidal kısmı
+1535	Orta serebral arterin orta temporal dalı
+1536	Oftalmik arter
+1537	Kallozomarjinal arterin parasantral dalı
+1538	Perikallozal arter
+1539	Posterior inferior serebellar arter
+1540	Temporal polar arter
+1541	Posterior komünikan arter
+1542	Posterior serebral arterin postkomünikan kısmı
+1543	Posterior parietal arter
+1544	Orta serebral arterin posterior temporal dalı
+1545	Orta serebral arterin alt terminal dalı
+1546	Lateral oksipital arterin posterior temporal dalları
+1547	Talamoperforan arter
+1548	Posterior serebral arterin posteromedial santral dalları
+1549	Kallozomarjinal arterin arka iç frontal dalı
+1550	Posterior serebral arterin prekomünikan kısmı
+1551	Prefrontal arter
+1552	Vertebral arter
+1553	Superior serebellar arter
+1554	Posterior medial koroidal arter
+1555	Superior serebellar arterin üst vermian dalı
+1556	Orta serebral arterin temporooksipital dalı
+1557	Üçüncü ventrikül (beyin)
+1558	Dördüncü ventrikül (beyin)
+1559	Angular girus
+1560	Anterior komissür (beyin)
+1561	Superior kollikulus kolu
+1562	Omuriliğin santral kanalı
+1563	Serebral akuadukt (Sylvius)
+1564	Singulat girus
+1565	Forniks komissürü
+1566	Korpus kallozum
+1567	Habenula
+1568	İnferior frontal girus
+1569	İnferior temporal girus
+1570	İnsula
+1571	İnternal kapsül
+1572	İnterventriküler foramen (Monro)
+1573	Amigdala
+1574	Kaudat çekirdek
+1575	Koroid pleksus
+1576	Forniks
+1577	Globus pallidus
+1578	Hemisferin beyaz cevheri
+1579	Hipokampus
+1580	Hipotalamus
+1581	İnferior kollikulus kolu
+1582	İnferior kollikulus
+1583	İnterpedinküler fossa
+1584	Lamina terminalis
+1585	Lateral genikülat cisim
+1586	Lateral ventrikül (beyin)
+1587	Mamiller cisim
+1588	Medulla oblongata
+1589	Orta beyin
+1590	Optik kiazma
+1591	Optik trakt
+1592	Serebral pedinkül
+1593	Pons
+1594	Putamen
+1595	Talamusun stria medullarisi
+1596	Stria terminalis
+1597	Superior kollikulus
+1598	Tuber sinereum
+1599	Beyincik
+1600	Talamus
+1601	Füziform girus
+1602	Parahipokampal girus
+1603	Orta frontal girus
+1604	Orta temporal girus
+1605	Oksipital lob
+1606	Orbital girusler
+1607	Pineal bez
+1608	Hipofiz bezi
+1609	Postsantral girus (duyusal korteks)
+1610	Posterior komissür (beyin)
+1611	Presantral girus (motor korteks)
+1612	Medial genikülat cisim
+1613	Septum pellusidum
+1614	Superior frontal girus
+1615	Superior parietal lobül
+1616	Superior temporal girus – ön kısım
+1617	Superior temporal girus – arka kısım
+1618	Supramarjinal girus
+1619	Tentoryum serebelli
+1620	Çölyak trunkus
+1621	Portal ven
+1622	Karaciğer – segment IX
+1623	Orta hepatik venin dalı
+1624	Hepatik arterin lober dalı
+1625	Kaudat lobun safra kanalı
+1626	Pankreas
+1627	Pankreas kanalı (Wirsung)
+1628	Portal venin kaudat lob dalı
+1629	Hepatik arterin kaudat lob dalı
+1630	Superior mezenterik arter
+1631	Torasik aorta
+1632	Abdominal aorta
+1633	Bronşiyal arter
+1634	Özofageal arter
+1635	En üst interkostal arter
+1636	Superior epigastrik arter
+1637	İnternal torasik arter
+1638	Lateral torasik arter
+1639	1. posterior interkostal arter
+1640	2. posterior interkostal arter
+1641	Posterior interkostal arterler
+1642	Subkostal arter
+1643	Muskulofrenik arter
+1644	Aksesuar hemiazigos ven
+1645	Anterior interkostal venler
+1646	En üst interkostal ven
+1647	Subkostal ven
+1648	Muskulofrenik ven
+1649	İnternal torasik ven
+1650	Kolonun marjinal arteri
+1651	İleokolik arterin ileal dalı
+1652	Renal arter
+1653	Anterior segmental arter
+1654	Renal arterin üst segmental dalı
+1655	Renal arterin alt segmental dalı
+1656	Renal arterin posterior segmental dalı
+1657	Dorsalis pedis arteri
+1658	Penisin derin dorsal veni
+1659	Lateral sirkumfleks femoral arterin inen dalı
+1660	Distal perforan arter
+1661	Ayağın dorsal venöz arkı
+1662	Anterior tibial arter
+1663	Anterior tibial rekürren arter
+1664	Arkuat arter (ayak)
+1665	Derin plantar arter
+1666	İnen genikülat arter
+1667	Ayağın dorsal dijital arteri
+1668	Femoral arter
+1669	Alt lateral genikülat arter
+1670	Alt medial genikülat arter
+1671	Lateral sirkumfleks femoral arter
+1672	Lateral plantar arter
+1673	Üst lateral genikülat arter
+1674	Lateral tarsal arter
+1675	Medial plantar arter
+1676	Üst medial genikülat arter
+1677	Orta genikülat arter
+1678	Plantar ark
+1679	Popliteal arter
+1680	Posterior tibial arter
+1681	Medial plantar arterin yüzeyel dalı
+1682	Perforan arterler (uyluk)
+1683	Posterior tibial arterin kalkaneal dalları
+1684	Ortak plantar dijital arterler
+1685	Dorsal dijital arterler
+1686	Özel plantar dijital arterler
+1687	Plantar metatarsal arter
+1688	Anterior tibial ven
+1689	Derin femoral ven
+1690	Perforan venler
+1691	Femoral ven
+1692	Büyük safen ven
+1693	Genikülat ven
+1694	Plantar venöz ark dalı
+1695	Popliteal ven
+1696	Posterior tibial ven
+1697	Plantar dijital venler
+1698	Küçük safen ven
+1699	Yüzeyel epigastrik ven
+1700	Plantar venöz ark
+1701	Peroneal ven
+1702	Dorsal dijital venler
+1703	Dorsal metakarpal ven
+1704	Lateral sirkumfleks femoral ven
+1705	Medial sirkumfleks femoral ven
+1706	Plantar metatarsal ven
+1707	Penisin yüzeyel dorsal veni
+1708	İnferior tiroid arter
+1709	Torakoakromiyal arterin akromiyal dalı
+1710	Anterior sirkumfleks humeral arter
+1711	Anterior sirkumfleks humeral ven
+1712	Anterior interosseöz arter
+1713	İnferior ulnar kollateral arter
+1714	Aksiller arter
+1715	Aksiller ven
+1716	Bazilik ven
+1717	Brakiyal arter
+1718	Sefalik ven
+1719	Sirkumfleks skapular arter
+1720	Sirkumfleks skapular ven
+1721	Ortak interosseöz arter
+1722	Kostoservikal trunkus
+1723	Derin brakiyal arter
+1724	Derin servikal arter
+1725	Derin palmar ark
+1726	Elin dorsal venöz ağı
+1727	Derin palmar venöz ark
+1728	Torakoakromiyal arterin deltoid dalı
+1729	Radial arterin dorsal karpal dalı
+1730	Dorsal skapular arter
+1731	Lateral torasik ven
+1732	Median antebrakiyal ven
+1733	Median kübital ven
+1734	Ulnar arterin dorsal karpal dalı
+1735	Palmar metakarpal arter
+1736	Palmar metakarpal ven
+1737	Posterior sirkumfleks humeral arter
+1738	Posterior ulnar rekürren arter
+1739	Radial arter
+1740	Radial rekürren arter
+1741	Radial ven
+1742	Rekürren interosseöz arter
+1743	Subskapular arter
+1744	Subskapular ven
+1745	Yüzeyel palmar ark
+1746	Yüzeyel palmar venöz ark
+1747	Supraskapular ven
+1748	Supraskapular arter
+1749	Torakoakromiyal arter
+1750	Torakodorsal arter
+1751	Torakodorsal ven
+1752	Tiroservikal trunkus
+1753	Yüzeyel servikal arter
+1754	Transvers servikal arter
+1755	Ulnar arter
+1756	Anterior ulnar rekürren arter
+1757	Ulnar ven
+1758	Radial kollateral arter
+1759	Medial brakiyal ven
+1760	İşaret parmağının radial arteri
+1761	1. ortak palmar dijital arter
+1762	2. ortak palmar dijital arter
+1763	3. ortak palmar dijital arter
+1764	Serçe parmağın özel palmar dijital veni
+1765	Ortak palmar dijital ven
+1766	İşaret parmağının özel palmar dijital veni
+1767	Orta parmağın özel palmar dijital veni
+1768	Yüzük parmağının özel palmar dijital veni
+1769	Torakoakromiyal arterin pektoral dalı
+1770	Orta kollateral arter (derin brakiyal arterin dalı)
+1771	İşaret parmağının medial özel palmar dijital arteri
+1772	Orta parmağın lateral özel palmar dijital arteri
+1773	Yüzük parmağının lateral özel palmar dijital arteri
+1774	Serçe parmağın lateral özel palmar dijital arteri
+1775	4. ortak palmar dijital arter
+1776	Prinseps pollisis arteri
+1777	Dorsal metakarpal arterler
+1778	Orta parmağın medial özel palmar dijital arteri
+1779	Yüzük parmağının medial özel palmar dijital arteri
+1780	Superior ulnar kollateral arter
+1781	Karaciğer – segment VII
+1782	Orta hepatik ven
+1783	Hepatik ven
+1784	Pulmoner kapağın ön yaprakçığı
+1785	Mitral kapağın ön yaprakçığı
+1786	Triküspit kapağın ön yaprakçığı
+1787	Ventrikül boşluğu
+1788	Atriyum boşluğu
+1789	Aort kapağının arka yaprakçığı
+1790	Pulmoner kapağın arka yaprakçığı
+1791	Ventrikül duvarı (miyokard)
+1792	Mitral kapağın arka yaprakçığı
+1793	Triküspit kapağın arka yaprakçığı
+1794	Aort kapağının ön yaprakçığı
+1795	Triküspit kapağın septal yaprakçığı
+1796	Atriyum duvarı (kalp)
+1797	Alt lingular bronş
+1798	Medial bazal segmental bronş
+1799	Anterior segmental bronş
+1800	Apikal segmental bronş
+1801	Lateral bazal segmental bronş
+1802	Posterior bazal segmental bronş
+1803	Posterior segmental bronş
+1804	Superior segmental bronş
+1805	Lateral segmental bronş
+1806	Ana bronş
+1807	Medial segmental bronş
+1808	Anterior bazal segmental bronş
+1809	Üst lingular bronş
+1810	Ana bronş (asıl)
+1811	Trakea
+1812	Lateral burun kıkırdağı
+1813	Septal burun kıkırdağı
+1814	Dalak
+1815	Splenik arter
+1816	Özofagus
+1817	Mide
+1818	Apendiks vermiformis
+1819	Çıkan kolon
+1820	İnen kolon
+1821	Serbest tenya koli
+1822	Mezokolik tenya
+1823	Omental tenya
+1824	Rektum
+1825	Transvers kolon
+1826	Duodenum
+1827	İleum – proksimal kısım
+1828	İleum – orta kısım
+1829	İleum – distal kısım
+1830	İleoçekal bileşke
+1831	Jejunum – proksimal kısım
+1832	Jejunum – orta kısım
+1833	Jejunum – distal kısım
+1834	Pankreas parankimi
+1835	Pankreas kanalları
+1836	Sol koroner arterin anterior interventriküler (sol ön inen) dalı
+1837	Anterior interventriküler dalın 1. ön dalı
+1838	Sol ön inen dalın diyagonal dalı
+1839	Anterior interventriküler dalın 3. ön dalı
+1840	Anterior interventriküler dalın konus dalı
+1841	Anterior interventriküler dalın 2. ön dalı
+1842	Koroner arterin sirkumfleks dalı
+1843	Koroner sinüs
+1844	Büyük kardiyak ven
+1845	Anterior interventriküler ven
+1846	Koroner arterin marjinal dalı
+1847	Konus arteri
+1848	Koroner arterin 1. anterior ventriküler dalı
+1849	Orta kardiyak ven
+1850	Koroner arterin posterior interventriküler dalı
+1851	Sol ventrikülün posterior veni
+1852	Marjinal ven (kalp)
+1853	Koroner arterin 1. posterior ventriküler dalı
+1854	Koroner arter
+1855	Küçük kardiyak ven
+1856	Anterior kardiyak ven
+1857	Anterior interventriküler dalın septal dalı
+1858	Posterior interventriküler dalın 1. septal dalı
+1859	Posterior interventriküler dalın 2. septal dalı
+1860	Dil
+1861	Sublingual bez
+1862	Submandibular bez
+1863	Epiglot
+1864	Dış kulak (kulak kepçesi)
+1865	Karaciğerin kaudat lobu
+1866	Safra kesesi
+1867	Karaciğer – segment II
+1868	Karaciğer – segment III
+1869	Karaciğer – segment IV
+1870	Karaciğer – segment V
+1871	Karaciğer – segment VI
+1872	Karaciğer – segment VIII
+1873	Posterior bazal segmental arter
+1874	Lateral bazal segmental arter
+1875	Anterior bazal segmental arter (akciğer)
+1876	Medial bazal segmental arter
+1877	Superior segmental arter
+1878	Alt lingular arter
+1879	Üst lingular arter
+1880	Posterior segmental arter
+1881	Apikal segmental arter
+1882	Pulmoner arter
+1883	Superior pulmoner ven
+1884	Posterior segmental ven
+1885	Anterior segmental ven
+1886	Alt lingular ven
+1887	Apikal segmental ven
+1888	Üst lingular ven
+1889	İnferior pulmoner ven
+1890	Posterior bazal segmental ven
+1891	Lateral bazal segmental ven
+1892	Anterior bazal segmental ven (akciğer)
+1893	Pulmoner trunkus
+1894	Apikal segmental arterin apikal kısmı
+1895	Posterior segmental arterin apikal kısmı
+1896	Posterior segmental arterin arka kısmı
+1897	Üst lob arteri (akciğer)
+1898	Anterior segmental arterin arka dalı
+1899	Anterior segmental arterin ön dalı
+1900	Apikal segmental arterin ön kısmı
+1901	Lateral segmental arterin ön dalı
+1902	Lateral segmental arterin arka dalı
+1903	Medial segmental arterin üst dalı
+1904	Medial segmental arterin alt dalı
+1905	Superior segmental arterin lateral dalı
+1906	Superior segmental arterin medial dalı
+1907	Superior segmental arterin üst dalı
+1908	Anterior bazal segmental arterin lateral dalı
+1909	Anterior bazal segmental arterin bazal dalı
+1910	Lateral bazal segmental arterin lateral dalı
+1911	Posterior bazal segmental arterin medial bazal dalı
+1912	Posterior bazal segmental arterin aksesuar dalı
+1913	Posterior bazal segmental arterin lateral bazal dalı
+1914	Anterior segmental venin alt kısmı
+1915	Anterior segmental venin üst kısmı
+1916	Medial segmental venin üst kısmı
+1917	Apikal segmental venin gövdesi
+1918	Medial segmental venin alt kısmı
+1919	Lateral segmental venin ön kısmı
+1920	Lateral segmental venin arka kısmı
+1921	Apikal segmental venin ön kısmı
+1922	Superior segmental ven
+1923	Medial bazal segmental ven
+1924	Apikal segmental venin apikal kısmı
+1925	Ön üst safra kanalı
+1926	Ön alt safra kanalı
+1927	Portal venin ön üst segmental dalı
+1928	Portal venin ön alt segmental dalı
+1929	Ön alt segmental hepatik arter
+1930	Ön üst segmental hepatik arter
+1931	Ortak hepatik arter
+1932	Ortak hepatik kanal
+1933	Sistik kanal
+1934	Asıl hepatik arter
+1935	Portal ven (karaciğer öncesi kısım)
+1936	Orta hepatik venin ön alt segmental dalı
+1937	Orta hepatik venin medial alt segmental dalı
+1938	Lateral üst safra kanalı
+1939	Lateral alt safra kanalı
+1940	Lateral üst segmental hepatik arter
+1941	Lateral alt segmental hepatik arter
+1942	Kaudat lob kanalı
+1943	Hepatik arter (gövde)
+1944	Hepatik kanal
+1945	Hepatik venin lateral alt segmental dalı
+1946	Hepatik venin lateral üst segmental dalı
+1947	Hepatik venin medial üst segmental dalı
+1948	Portal ven (gövde)
+1949	Medial alt safra kanalı
+1950	Medial üst safra kanalı
+1951	Medial alt segmental hepatik arter
+1952	Medial üst segmental hepatik arter
+1953	Arka alt safra kanalı
+1954	Arka üst safra kanalı
+1955	Portal venin arka alt segmental dalı
+1956	Portal venin arka üst segmental dalı
+1957	Arka alt segmental hepatik arter
+1958	Arka üst segmental hepatik arter
+1959	Hepatik venin arka alt segmental dalı
+1960	Hepatik venin arka üst segmental dalı
+1961	Hepatik venin ön üst segmental dalı
+1962	Portal venin lateral alt segmental dalı
+1963	Portal venin lateral üst segmental dalı
+1964	Portal venin medial üst segmental dalı
+1965	Portal venin medial alt segmental dalı
+1966	Sürrenal (adrenal) bez
+1967	Penisin korpus kavernozumu
+1968	Penisin korpus spongiozumu
+1969	Glans penis
+1970	Duktus deferens
+1971	Epididim
+1972	Seminal vezikül
+1973	Testis
+1974	Prostat
+1975	Üreter
+1976	Böbrek
+1977	Üretra
+1978	İdrar kesesi
+1979	Timus (lob)
+1980	Alt nazal konka
+1981	İnce bağırsak mezenteri
+1982	Mezoapendiks
+1983	Transvers mezokolon
+1984	Kolik arterin çıkan dalı
+1985	Kolik ven
+1986	Anterior inferior pankreatikoduodenal arter
+1987	Anterior çekal arter
+1988	Anterior superior pankreatikoduodenal arter
+1989	Apendiküler arter
+1990	Aort arkı
+1991	Çıkan aorta
+1992	İleokolik arterin çıkan dalı
+1993	İleokolik ven
+1994	Azigos ven
+1995	Brakiyosefalik trunkus
+1996	Aort arkının bronşiyal dalı
+1997	Pankreas kuyruğu arteri
+1998	Çölyak trunkus
+1999	İnen aorta
+2000	Kolik arterin inen dalı
+2001	Dorsal pankreatik arter
+2002	Torasik aortanın özofageal dalları
+2003	Gastroduodenal arter
+2004	Büyük pankreatik arter
+2005	Hemiazigos ven
+2006	İleal arter
+2007	İleal ven
+2008	İleokolik arter
+2009	İnferior vena kava
+2010	İnferior mezenterik arter
+2011	İnferior mezenterik ven
+2012	İnferior pankreatik arter
+2013	İnferior pankreatikoduodenal arter
+2014	İnferior frenik ven
+2015	Renal arterin ön dalı
+2016	Ortak iliak arter
+2017	Ortak iliak ven
+2018	Eksternal iliak arter
+2019	İnferior sürrenal arter
+2020	İnternal iliak arter
+2021	İnternal iliak ven
+2022	Orta sürrenal arter
+2023	Renal arterin arka dalı
+2024	Renal arter (gövde)
+2025	Renal ven
+2026	Subklavyen arter
+2027	Sürrenal ven
+2028	Renal arterin üreterik dalı
+2029	Brakiyosefalik ven
+2030	Ortak karotis arter
+2031	Eksternal iliak ven
+2032	İnternal juguler ven
+2033	Subklavyen ven
+2034	Çıkan lomber ven
+2035	Kolik arter
+2036	Penisin dorsal arteri
+2037	Gastrik arter
+2038	Gastrik ven
+2039	Gastroomental arter
+2040	Gastroomental ven
+2041	İliolomber ven
+2042	İnferior epigastrik arter
+2043	İnferior epigastrik ven
+2044	İnferior gluteal ven
+2045	İnferior frenik arter
+2046	İnternal pudendal ven
+2047	Lateral sakral ven
+2048	Obturator ven
+2049	Yüzeyel epigastrik arter
+2050	Superior epigastrik ven
+2051	Superior gluteal ven
+2052	Testiküler arter
+2053	Testiküler ven
+2054	Kolonun marjinal arteri
+2055	Median sakral ven
+2056	Orta kolik arter
+2057	Orta kolik ven
+2058	Pankreatikoduodenal ven
+2059	Posterior inferior pankreatikoduodenal arter
+2060	Posterior çekal arter
+2061	Posterior superior pankreatikoduodenal arter
+2062	Lomber ven
+2063	Lomber arter
+2064	Sigmoid arter
+2065	Sigmoid ven
+2066	Splenik ven
+2067	Superior mezenterik arter (gövde)
+2068	Superior vena kava
+2069	Superior mezenterik ven
+2070	Superior frenik ven
+2071	Superior rektal arter
+2072	Superior rektal ven
+2073	Meme (meme bezi)
+2074	Uterus
+2075	Over
+2076	Tuba uterina (fallop tüpleri)
+2077	Vajina
+2078	Deri (kadın)
