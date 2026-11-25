@@ -1,0 +1,2078 @@
+1	Anatomie in 3D: Wurzeln, Dermatome und Muskeln
+2	🔇 Ton: aus
+3	Vorne
+4	Hinten
+5	Seitlich
+6	Wirbelsäule
+7	Auf die Wurzel fokussieren
+8	Drehen
+9	♂ Mann
+10	Nochmal
+11	Ebenen
+12	Haut und Dermatome
+13	Transparenz
+14	Alle Dermatome zusammen
+15	Muskeln
+16	Nur die Muskeln der Wurzel
+17	Sehnen hervorgehoben (weiß)
+18	Skelett
+19	Rückenmark und Wurzeln
+20	Periphere Nerven (Plexus und Äste)
+21	Nervenverlauf und ASIA-Punkt
+22	Beschriftungen
+23	Schichten: von außen nach innen abtragen
+24	Tiefe
+25	Alles sichtbar
+26	Schnitte (wie im CT oder MRT)
+27	Ebene
+28	Kein Schnitt
+29	Transversal (axial)
+30	Sagittal (seitlich)
+31	Frontal (koronar)
+32	Position
+33	Die andere Hälfte behalten
+34	Schnitt frontal ansehen
+35	Gelb: Unterhautfett und alles, was weder Muskel noch Knochen ist. Für Brust und Bauch schalte auch die Organe unten ein.
+36	Organsysteme
+37	Für die inneren Organe schalte „Muskeln“ aus. Tippe auf ein Organ oder Gefäß, um seinen Namen zu sehen.
+38	🎧 Freihändig zuhören
+39	Drücke einmal auf „Start“ und hör zu. Es läuft von selbst weiter, Muskel für Muskel. Lass den Bildschirm an; der Ton läuft auch über das Bluetooth im Auto.
+40	Region
+41	Modus
+42	Lernen: Beschreibung jedes Muskels
+43	Quiz: Frage, Pause, Antwort
+44	Bedenkzeit
+45	Zufällige Reihenfolge
+46	Meine Antworten anhören (Mikrofon, falls erlaubt). Befehle: „weiter“, „nochmal“, „stopp“
+47	Stimme
+48	Tempo
+49	▶ Start
+50	Ziehen zum Drehen · Mausrad oder Zwei-Finger-Geste zum Zoomen · Rechtsklick oder zwei Finger zum Verschieben
+51	Dreidimensionales Modell wird geladen…
+52	Regeln, die alles erschließen
+53	Dermatome und Myotome nach ISNCSCI (ASIA)
+54	Die Internationalen Standards zur neurologischen Klassifikation von Rückenmarkverletzungen (ISNCSCI, Revision 2019) prüfen 28 Sensibilitätspunkte pro Seite mit leichter Berührung und Nadelstich (0 fehlend, 1 gestört, 2 normal) sowie 10 Kennmuskeln pro Seite (0–5). Tippe auf eine Zeile, um die Wurzel in 3D zu sehen. Unter „Ebenen“ schalte „Alle Dermatome zusammen“ ein, um die ganze beschriftete Karte zu sehen.
+55	Sensible Schlüsselpunkte (Dermatome)
+56	Wurzel
+57	Schlüsselpunkt
+58	Mindestens 1 cm lateral der Protuberantia occipitalis externa (oder 3 cm hinter dem Ohr)
+59	Fossa supraclavicularis, hinter dem Schlüsselbein, in der Medioklavikularlinie
+60	Über dem Akromioklavikulargelenk
+61	Lateralseite des Ellenbogens, knapp oberhalb der Beugefalte (proximal der Ellenbeuge)
+62	Dorsalseite der Grundphalanx des Daumens
+63	Dorsalseite der Grundphalanx des Mittelfingers
+64	Dorsalseite der Grundphalanx des Kleinfingers
+65	Medialseite des Ellenbogens, knapp oberhalb des Epicondylus medialis
+66	Spitze der Achselhöhle
+67	3. Interkostalraum, Medioklavikularlinie
+68	4. Interkostalraum (Mamillenlinie)
+69	5. Interkostalraum (Mitte zwischen T4 und T6)
+70	6. Interkostalraum (Höhe des Processus xiphoideus)
+71	7. Interkostalraum
+72	8. Interkostalraum (Mitte zwischen T6 und T10)
+73	9. Interkostalraum
+74	10. Interkostalraum (Höhe des Nabels)
+75	11. Interkostalraum (Mitte zwischen T10 und T12)
+76	Mitte des Leistenbandes
+77	Mitte zwischen T12 und L2
+78	Anteromedialer Oberschenkel, in der Mitte der Linie von der Mitte des Leistenbandes zum Condylus medialis femoris
+79	Condylus medialis femoris, oberhalb des Knies
+80	Innenknöchel
+81	Fußrücken am 3. Metatarsophalangealgelenk
+82	Laterale Ferse
+83	Mitte der Kniekehle
+84	Tuber ischiadicum oder Gesäßfalte
+85	Perianal, weniger als 1 cm lateral des mukokutanen Übergangs
+86	Kennmuskeln (Myotome)
+87	Gruppe
+88	Muskel
+89	Geprüfte Bewegung
+90	Ellenbogenbeuger
+91	Bizeps, Brachialis
+92	Ellenbogenbeugung
+93	Handgelenkstrecker
+94	Extensor carpi radialis longus und brevis
+95	Handgelenkstreckung
+96	Ellenbogenstrecker
+97	Trizeps
+98	Ellenbogenstreckung
+99	Fingerbeuger
+100	Flexor digitorum profundus (Endglied des Mittelfingers)
+101	Beugung der Mittelfingerkuppe
+102	Fingerabduktoren
+103	Abductor digiti minimi
+104	Abduktion des Kleinfingers
+105	Hüftbeuger
+106	Iliopsoas
+107	Hüftbeugung
+108	Kniestrecker
+109	Quadrizeps
+110	Kniestreckung
+111	Dorsalextensoren des Sprunggelenks
+112	Tibialis anterior
+113	Dorsalextension
+114	Lange Zehenstrecker
+115	Extensor hallucis longus
+116	Großzehenstreckung
+117	Plantarflexoren des Sprunggelenks
+118	Gastrocnemius, Soleus
+119	Plantarflexion
+120	Zusätzlich: willkürliche Kontraktion des äußeren Analsphinkters (S4–S5) und tiefes anales Druckempfinden. Quellen: ASIA/ISCoS ISNCSCI 2019; Moore, Clinically Oriented Anatomy; Gray’s Anatomy.
+121	Übersichtstabelle C1 – Co1
+122	Austritt
+123	Dermatom
+124	Hauptbewegung
+125	Kennmuskeln
+126	Nerven
+127	Reflex
+128	Sprache · Language
+129	Wurzel wählen
+130	3D-Körpermodell
+131	Ansichten
+132	Vorlesen, wenn du einen Muskel, Nerv, eine Wurzel oder ein Organ wählst
+133	Zwischen männlichem und weiblichem Körper wechseln
+134	Muskel oder Nerv suchen…
+135	Muskelsuche
+136	Schließen
+137	Deckkraft der Haut
+138	Schichten
+139	Schnittebene
+140	Schnittposition
+141	Bedenkzeit in Sekunden
+142	Sprechtempo
+143	Zurück
+144	Weiter
+145	Hinterhauptbein – C1 (Atlas)
+146	Hat meist kein Dermatom; überwiegend motorische Wurzel.
+147	Kopfbeugung (Nicken „ja“) und Stabilisierung des Schädels
+148	N. suboccipitalis (Ramus dorsalis) · Radix superior der Ansa cervicalis (mit dem N. hypoglossus, XII)
+149	Beugt den Kopf nach vorn (Kinn zur Brust) gegen Widerstand an der Stirn.
+150	C1–C2 steuern gemeinsam die Halsbeugung. Eine Verletzung auf dieser Höhe ist ohne Beatmung meist tödlich.
+151	Mm. recti capitis
+152	Longus capitis
+153	Subokzipitale Muskeln
+154	Geniohyoideus
+155	Thyrohyoideus
+156	Hinterhauptregion, hinter dem Ohr, oberer Hals und Kieferwinkel.
+157	Protuberantia occipitalis (mindestens 1 cm lateral)
+158	Beugung, Streckung und Drehung des Halses
+159	N. occipitalis major (Ramus dorsalis) · N. occipitalis minor · N. auricularis magnus (C2–C3) · N. transversus colli (C2–C3)
+160	Dreht den Kopf nach links und rechts und beugt und streckt ihn gegen Widerstand.
+161	Reizung des N. occipitalis major → Okzipitalneuralgie: Schmerz, der vom Nacken zum Scheitel zieht.
+162	Longus colli
+163	Sternocleidomastoideus (mit XI)
+164	Infrahyale Muskeln
+165	Seitlicher und vorderer Hals, Fossa supraclavicularis.
+166	Fossa supraclavicularis
+167	Seitneigung des Halses und Beginn der Schulterblatthebung
+168	N. phrenicus (C3–C5) · Nn. supraclaviculares (C3–C4) · Radix inferior der Ansa cervicalis (C2–C3)
+169	Neigt das Ohr gegen Widerstand zur Schulter.
+170	„C3, 4, 5 halten das Zwerchfell am Leben“. Eine komplette Läsion oberhalb von C3 bedeutet Beatmungspflicht.
+171	Trapezius (mit XI)
+172	Splenius capitis
+173	Levator scapulae
+174	Skalenusmuskeln
+175	Zwerchfell (C3–C5)
+176	Schulterhöhe, über dem Schlüsselbein und am oberen Rücken (wie eine „Epaulette“).
+177	Oberseite des Akromioklavikulargelenks
+178	Schulterhebung („Achselzucken“) und Zwerchfellatmung
+179	N. phrenicus · Nn. supraclaviculares · N. dorsalis scapulae (Anteil)
+180	Zieht die Schultern zu den Ohren, während du nach unten drückst.
+181	Schmerz vom Zwerchfell (z. B. Gallenblase, Milzruptur) strahlt über C4 in die Schulter aus (Kehr-Zeichen).
+182	Zwerchfell
+183	Trapezius
+184	Lateralseite des Oberarms über dem Deltoideus (das „Regimentsabzeichen“-Areal).
+185	Lateralseite der Ellenbeuge
+186	Schulterabduktion (Arm seitlich heben) und Ellenbogenbeugung · ASIA: Ellenbogenbeuger
+187	Axillaris · Musculocutaneus · Suprascapularis · Dorsalis scapulae · Thoracicus longus (C5–C7)
+188	Bizepssehnenreflex (C5–C6)
+189	Hält die Arme in 90° seitlich, während du nach unten drückst; beugt den Ellenbogen gegen deine Hand.
+190	Läsion des oberen Primärstrangs (Erb-Lähmung): der Arm hängt innenrotiert, Handfläche nach hinten („Kellnertrinkgeld-Stellung“).
+191	Deltoideus
+192	Supraspinatus
+193	Infraspinatus
+194	Teres minor
+195	Biceps brachii
+196	Brachialis
+197	Rhomboidei
+198	Lateraler Unterarm, Daumen und Zeigefinger.
+199	Dorsale Grundphalanx des Daumens
+200	Handgelenkstreckung (Handgelenk anheben) · ASIA: Handgelenkstrecker
+201	Radialis · Musculocutaneus · Medianus (teilweise)
+202	Brachioradialisreflex (C6) · Bizepssehnenreflex (C5–C6)
+203	Hebt bei geballter Faust das Handgelenk an, während du nach unten drückst.
+204	Häufig betroffen beim Bandscheibenvorfall C5–C6: Schmerz und Taubheit bis in den Daumen. Bei Tetraplegie auf Höhe C6 schließt die Handgelenkstreckung passiv die Finger (Tenodese) und ermöglicht Greifen.
+205	Extensor carpi radialis longus & brevis
+206	Brachioradialis
+207	Supinator
+208	Pronator teres
+209	Mittelfinger (Handfläche und -rücken) und zentraler dorsaler Unterarm.
+210	Dorsale Grundphalanx des Mittelfingers
+211	Ellenbogenstreckung (Arm strecken) · ASIA: Ellenbogenstrecker
+212	Radialis · Medianus · Thoracodorsalis
+213	Trizepssehnenreflex (C7)
+214	Streckt den Ellenbogen und drückt deine Hand weg; macht einen Liegestütz an der Wand.
+215	Häufigste zervikale Radikulopathie (Bandscheibe C6–C7): Schmerz an der Rückseite des Arms bis zum Mittelfinger, schwacher Trizeps.
+216	Triceps brachii
+217	Flexor carpi radialis
+218	Extensor digitorum
+219	Latissimus dorsi
+220	Pectoralis major
+221	Kleinfinger, ulnare Handkante und distaler Unterarm.
+222	Dorsale Grundphalanx des Kleinfingers
+223	Fingerbeugung – Faustschluss (Greifen) · ASIA: Beuger der Mittelfingerkuppe
+224	Medianus (Interosseus anterior) · Ulnaris
+225	— (manchmal Fingerbeugereflex)
+226	Drückt deine Finger fest; beugt die Mittelfingerkuppe gegen Widerstand.
+227	Läsion C8–T1 (Klumpke-Lähmung): „Krallenhand“, oft mit Horner-Syndrom.
+228	Flexor digitorum profundus
+229	Flexor digitorum superficialis
+230	Flexor pollicis longus
+231	Flexor carpi ulnaris
+232	Medialer Unterarm und Ellenbogen.
+233	Mediale (ulnare) Seite der Ellenbeuge
+234	Finger spreizen und schließen (Abduktion / Adduktion) · ASIA: Abductor digiti minimi
+235	Ulnaris · Medianus · 1. Interkostalnerv
+236	Spreizt die Finger fächerförmig und hält sie offen, während du sie zu schließen versuchst; hält ein Blatt Papier zwischen den Fingern.
+237	Der sympathische Abstrom beginnt bei T1 (T1–L2). T1 führt die Sympathikusversorgung des Auges: Läsion → Horner-Syndrom (Ptosis, Miosis, Anhidrose).
+238	Interossei dorsales
+239	Interossei palmares
+240	Abductor digiti minimi
+241	Abductor pollicis brevis
+242	Lumbricales
+243	Achselspitze, medialer Oberarm und obere Brust unter dem Schlüsselbein.
+244	Spitze der Achselhöhle
+245	Atmung – Rippenhebung
+246	2. Interkostalnerv · N. intercostobrachialis
+247	Sensibilität mit Watte / Nadel entlang des „Gürtels“. Die Motorik zeigt sich an der Atmung (Thoraxexkursion).
+248	Am Thorax grenzt C4 direkt an T2, weil die Wurzeln C5–T1 alle in den Arm gezogen sind.
+249	Interkostalmuskeln des 2. Raums
+250	Serratus posterior superior
+251	Brust auf Höhe des 3. Interkostalraums.
+252	3. Interkostalraum (Medioklavikularlinie)
+253	Atmung (Interkostalmuskeln)
+254	3. Interkostalnerv
+255	Die Thorakalnerven bilden keinen Plexus: Jeder folgt seiner Rippe wie ein „Gürtel“.
+256	Interkostalmuskeln
+257	Gürtel auf Höhe der Brustwarzen.
+258	4. Interkostalraum (Brustwarze)
+259	4. Interkostalnerv
+260	Orientierung: T4 = Brustwarzen. Nützlich, um bei Rückenmarkverletzung schnell das sensible Niveau zu bestimmen.
+261	Gürtel knapp unterhalb der Brustwarzen.
+262	Mitte zwischen T4 und T6
+263	Atmung
+264	5. Interkostalnerv
+265	T5–T9 bilden den N. splanchnicus major (sympathische Versorgung von Magen, Leber und Pankreas).
+266	Rectus abdominis (obere Fasern)
+267	Gürtel auf Höhe des Processus xiphoideus.
+268	Xiphosternalgelenk
+269	Atmung und Beginn der Rumpfbeugung
+270	6. Interkostalnerv
+271	Rückenmarkläsion auf Höhe T6 oder darüber → Gefahr der autonomen Dysreflexie (plötzlicher Bluthochdruck durch einen Reiz unterhalb der Läsion, z. B. volle Blase).
+272	Rectus abdominis (oberer Teil)
+273	Unterhalb des Xiphoids, entlang des Rippenbogens; hinten auf Höhe des Angulus inferior der Scapula.
+274	Mitte zwischen T6 und T8
+275	Rumpfbeugung (Aufrichten aus dem Liegen), Husten
+276	7. Interkostalnerv (thorakoabdominal)
+277	In Rückenlage: hebt Kopf und Schultern (halber Sit-up). Achte auf die Kraft und darauf, ob sich der Nabel verschiebt.
+278	Von T7 bis T11 setzen sich die Interkostalnerven in die Bauchwand fort (thorakoabdominale Nerven).
+279	Rectus abdominis
+280	Obliquus externus abdominis
+281	Obliquus internus abdominis
+282	Transversus abdominis
+283	Oberbauch (Epigastrium).
+284	Mitte zwischen T6 und T10
+285	Rumpfbeugung, Stabilisierung des Bauches
+286	8. Interkostalnerv (thorakoabdominal)
+287	Oberer Bauchhautreflex (T8–T9)
+288	Die Haut des Oberbauchs leicht von außen nach innen bestreichen → der Nabel bewegt sich zum Reiz hin.
+289	Einseitig fehlende Bauchhautreflexe sprechen für eine Läsion des Zentralnervensystems.
+290	Obliquus externus & internus
+291	Gürtel knapp oberhalb des Nabels.
+292	Mitte zwischen T8 und T10
+293	Rumpfbeugung und -drehung
+294	9. Interkostalnerv
+295	Schmerz von Magen und Duodenum wird ins Epigastrium projiziert (T6–T9).
+296	Gürtel auf Höhe des Nabels.
+297	Nabel
+298	Rumpfbeugung, Husten, Pressen (Bauchpresse)
+299	10. Interkostalnerv
+300	Mittlerer Bauchhautreflex (T10–T11)
+301	Beevor-Zeichen: Bei einer Läsion um T10 wandert der Nabel nach oben, wenn der Patient den Kopf hebt. Appendizitisschmerz beginnt um den Nabel (T10).
+302	Gürtel unterhalb des Nabels.
+303	Mitte zwischen T10 und T12
+304	Rumpfbeugung und Seitneigung
+305	11. Interkostalnerv
+306	Mittlerer / unterer Bauchhautreflex (T10–T12)
+307	T10–L1 leiten Schmerz von Nieren und Harnleitern: Flankenschmerz mit Ausstrahlung in die Leiste.
+308	Suprapubische Region, oberhalb des Leistenbandes.
+309	Rumpfbeugung und Seitneigung, Beckenhebung
+310	N. subcostalis
+311	Unterer Bauchhautreflex (T11–T12)
+312	T12 ist die letzte thorakale Wurzel; das nächste Dermatom (L1) liegt bereits in der Leistenbeuge.
+313	Bauchmuskeln (untere Fasern)
+314	Quadratus lumborum
+315	Pyramidalis
+316	Leiste, Schambereich und oberer Innenschenkel knapp unterhalb des Leistenbandes.
+317	Mitte zwischen T12 und L2 (oberer vorderer Oberschenkel)
+318	Hüftbeugung (zusammen mit L2) und Stabilisierung des Unterbauchs
+319	Iliohypogastricus · Ilioinguinalis · Genitofemoralis (L1–L2)
+320	Kremasterreflex (L1–L2), beim Mann
+321	In Rückenlage: zieht den Oberschenkel zur Brust, während du oberhalb des Knies drückst.
+322	Das Rückenmark endet (Conus medullaris) auf Höhe der Wirbel L1–L2. Darunter gibt es nur Wurzeln, die Cauda equina. Deshalb erfolgt die Lumbalpunktion bei L3–L4 oder L4–L5.
+323	Obliquus internus (untere Fasern)
+324	Transversus abdominis (untere Fasern)
+325	Cremaster
+326	Vorderer Oberschenkel, in der Mitte.
+327	Mitte des vorderen Oberschenkels
+328	Hüftbeugung (Knie anheben) · ASIA: Hüftbeuger
+329	Femoralis · Obturatorius · Cutaneus femoris lateralis (L2–L3) · Genitofemoralis
+330	Kremasterreflex (L1–L2)
+331	Hebt im Sitzen das Knie vom Stuhl, während du nach unten drückst.
+332	Kompression des N. cutaneus femoris lateralis (enger Gürtel, Adipositas) → Meralgia paraesthetica: Brennen am äußeren Oberschenkel ohne Schwäche.
+333	Sartorius
+334	Adductor longus
+335	Adductor brevis
+336	Gracilis
+337	Pectineus
+338	Unterer Innenschenkel und Innenseite des Knies.
+339	Condylus medialis femoris
+340	Kniestreckung (Bein strecken) · ASIA: Kniestrecker
+341	Femoralis · Obturatorius
+342	Patellarsehnenreflex (L3–L4)
+343	Streckt im Sitzen das Knie gegen Widerstand; geht tief in die Hocke und steht ohne Hände auf.
+344	L3-Schwäche → Mühe beim Treppensteigen und Aufstehen vom Stuhl; das Knie „knickt“ plötzlich ein.
+345	Quadriceps femoris
+346	Adduktoren
+347	Unterschenkelinnenseite, Innenknöchel und Fußinnenrand.
+348	Dorsalextension im Sprunggelenk (Fuß anheben) · ASIA: Dorsalextensoren des Sprunggelenks
+349	Fibularis profundus · Femoralis (Saphenus, sensibel) · Gluteus superior · Truncus lumbosacralis (L4–L5)
+350	Patellarsehnenreflex (v. a. L4)
+351	Geht auf den Fersen; hebt den Fuß, während du auf den Fußrücken drückst.
+352	L4 gehört sowohl zum Plexus lumbalis als auch zum Plexus sacralis. Bandscheibe L3–L4 → abgeschwächter Patellarsehnenreflex und Schmerz am inneren Unterschenkel.
+353	Tibialis posterior (teilweise)
+354	Tensor fasciae latae
+355	Anterolateraler Unterschenkel, Fußrücken und Großzehe (1. Zwischenzehenraum).
+356	Fußrücken am 3. Metatarsophalangealgelenk
+357	Großzehenstreckung · ASIA: Extensor hallucis longus · auch Hüftabduktion
+358	Fibularis profundus · Fibularis communis · Gluteus superior · Ischiadicus
+359	— (manchmal mediale ischiokrurale Muskeln)
+360	Hebt die Großzehe gegen deinen Finger; steht auf einem Bein, ohne dass das Becken „absackt“ (Trendelenburg-Zeichen).
+361	Häufigste lumbale Radikulopathie (Bandscheibe L4–L5). Starke Schwäche → „Fallfuß“ und Steppergang.
+362	Extensor hallucis longus
+363	Extensor digitorum longus
+364	Gluteus medius
+365	Gluteus minimus
+366	Tibialis posterior
+367	1. Sakralforamen
+368	Fußaußenrand, Kleinzehe, Ferse, Fußsohle und posterolaterale Wade.
+369	Laterale Ferse
+370	Plantarflexion (Zehenstand) · ASIA: Plantarflexoren des Sprunggelenks · auch Fußeversion
+371	Tibialis · Fibularis superficialis · Gluteus inferior · Ischiadicus · Suralis (sensibel)
+372	Achillessehnenreflex (S1)
+373	Geht 10-mal auf einem Bein in den Zehenstand; spannt das Gesäß an.
+374	Bandscheibe L5–S1 → Ischialgie bis in die Fußsohle und Kleinzehe, abgeschwächter oder fehlender Achillessehnenreflex.
+375	Gastrocnemius
+376	Soleus
+377	Fibularis longus & brevis
+378	Gluteus maximus
+379	Ischiokrurale Muskulatur
+380	2. Sakralforamen
+381	Streifen in der Mitte der Oberschenkelrückseite, Kniekehle und obere mediale Wade.
+382	Mitte der Kniekehle
+383	Kniebeugung, Zehenbeugung, Hüftstreckung
+384	Ischiadicus · Tibialis · Cutaneus femoris posterior (S1–S3) · Pudendus (S2–S4) · Nn. splanchnici pelvici
+385	Bulbokavernosus- und Analreflex (S2–S4)
+386	Beugt in Bauchlage das Knie gegen Widerstand; „krallt“ mit den Zehen.
+387	Hier beginnt der parasympathische Beckenabstrom (S2–S4): Blase, Rektum, Erektion.
+388	Biceps femoris
+389	Semitendinosus
+390	Semimembranosus
+391	Kurze Fußmuskeln der Sohle
+392	Äußerer Sphinkter (S2–S4)
+393	3. Sakralforamen
+394	Mediales Gesäß, um das Tuber ischiadicum und die Gesäßfalte.
+395	Tuber ischiadicum / Gesäßfalte
+396	Blasen- und Darmkontrolle, Beckenbodenkontraktion
+397	Pudendus · Nn. splanchnici pelvici · Cutaneus femoris posterior
+398	Bulbokavernosus- und Analreflex (S2–S4)
+399	Willkürliche Sphinkterkontraktion bei der rektalen Untersuchung; Sensibilität im „Reithosen“-Bereich.
+400	„S2, 3, 4 halten Harn und Stuhl zurück“. Läsion → Inkontinenz oder Harn- und Stuhlverhalt, sexuelle Funktionsstörung.
+401	Levator ani
+402	Coccygeus
+403	Sphincter ani externus
+404	Sphincter urethrae externus
+405	Detrusor der Blase (parasympathisch)
+406	4. Sakralforamen
+407	Perianalregion (äußerer Ring) – Zentrum des „Reithosen“-Bereichs.
+408	Perianal, < 1 cm vom mukokutanen Übergang (zusammen mit S5)
+409	Harn- und Stuhlkontinenz, Sexualfunktion
+410	Pudendus · Nn. splanchnici pelvici · Plexus coccygeus (S4–Co1)
+411	Analreflex (S2–S4)
+412	Ein leichter Nadelreiz neben dem Anus → sichtbare Kontraktion des Sphinkters.
+413	Cauda-equina-Syndrom: „Reithosenanästhesie“, Harnverhalt, Schwäche beider Beine. Ein Notfall, der sofort chirurgisch abgeklärt werden muss.
+414	Hiatus sacralis
+415	Der innerste Hautring um den After.
+416	Perianal (zusammen mit S4 geprüft)
+417	Beitrag zum äußeren Analsphinkter
+418	Plexus coccygeus · Nn. anococcygei
+419	Analreflex
+420	Sensibilität (leichte Berührung, Nadel) und tiefes anales Druckempfinden.
+421	Bleibt nach einer Rückenmarkverletzung irgendeine Sensibilität in S4–S5 erhalten, ist die Läsion nach ASIA „inkomplett“ (bessere Prognose).
+422	Hiatus sacralis (unterhalb von S5)
+423	Kleiner Hautbereich über dem Steißbein.
+424	Keine wesentliche Bewegung
+425	Nn. anococcygei
+426	Wird meist nicht gesondert geprüft.
+427	Das einzige Kokzygealnervenpaar. Damit sind die 31 Spinalnervenpaare vollständig.
+428	Coccygeus (teilweise)
+429	Plexus cervicalis
+430	Plexus brachialis
+431	Interkostalnerven
+432	Plexus lumbalis
+433	Plexus sacralis
+434	Plexus coccygeus
+435	Obliquus inferior (Auge)
+436	Oculomotorius (III)
+437	Hebung und Außenrotation des Augapfels
+438	Rectus inferior (Auge)
+439	Senkung des Augapfels
+440	Rectus lateralis (Auge)
+441	Abducens (VI)
+442	Abduktion des Augapfels
+443	Levator palpebrae superioris
+444	Hebung des Oberlids
+445	Rectus medialis (Auge)
+446	Adduktion des Augapfels
+447	Obliquus superior (Auge)
+448	Trochlearis (IV)
+449	Senkung und Innenrotation des Augapfels
+450	Rectus superior (Auge)
+451	Hebung des Augapfels
+452	1. Lumbricalis (Fuß)
+453	Plantaris medialis
+454	Beugung im Metatarsophalangealgelenk
+455	1. Interosseus plantaris
+456	Plantaris lateralis
+457	Adduktion der Zehen
+458	2. Lumbricalis (Fuß)
+459	2. Interosseus plantaris
+460	3. Lumbricalis (Fuß)
+461	3. Interosseus plantaris
+462	4. Lumbricalis (Fuß)
+463	Abductor digiti minimi (Fuß)
+464	Abduktion der Kleinzehe
+465	Flexor digiti minimi brevis (Fuß)
+466	Beugung der Kleinzehe
+467	Flexor hallucis brevis – lateraler Kopf
+468	Großzehenbeugung
+469	Gastrocnemius – lateraler Kopf
+470	Tibialis
+471	Plantarflexion („Zehenstand“) und Kniebeugung
+472	Biceps femoris – langer Kopf
+473	Ischiadicus (tibialer Anteil)
+474	Hüftstreckung und Kniebeugung
+475	Flexor hallucis brevis – medialer Kopf
+476	Gastrocnemius – medialer Kopf
+477	Adductor hallucis – schräger Kopf
+478	Adduktion der Großzehe
+479	Opponens digiti minimi (Fuß)
+480	Zieht am 5. Mittelfußknochen
+481	Abductor hallucis
+482	Abduktion der Großzehe, stützt das Längsgewölbe
+483	Obturatorius
+484	Hüftadduktion
+485	Adductor magnus
+486	Obturatorius und Ischiadicus
+487	Adductor minimus
+488	Extensor digitorum longus (Fuß)
+489	Fibularis profundus
+490	Zehenstreckung und Dorsalextension im Sprunggelenk
+491	Extensor hallucis brevis
+492	Fibularis brevis
+493	Fibularis superficialis
+494	Fußeversion
+495	Fibularis longus
+496	Plantarflexion und Eversion des Fußes
+497	Fibularis tertius
+498	Dorsalextension und Eversion des Fußes
+499	Quadratus plantae
+500	Unterstützt den Flexor digitorum longus
+501	Flexor digitorum brevis (Fuß)
+502	Zehenbeugung
+503	Flexor digitorum longus (Fuß)
+504	Flexor hallucis longus
+505	Großzehenbeugung (Abstoß beim Gehen)
+506	Gemellus inferior
+507	N. musculi quadrati femoris
+508	Außenrotation der Hüfte
+509	Gemellus superior
+510	N. musculi obturatorii interni
+511	Gluteus inferior
+512	Hüftstreckung und Außenrotation
+513	Gluteus superior
+514	Hüftabduktion (stabilisiert das Becken beim Gehen)
+515	Gluteus minimus
+516	Hüftabduktion und Innenrotation
+517	Hüftadduktion und Kniebeugung
+518	Iliacus
+519	Femoralis
+520	Obturatorius externus
+521	Obturatorius internus
+522	Pectineus
+523	Femoralis (und Obturatorius)
+524	Hüftadduktion und -beugung
+525	Piriformis
+526	N. musculi piriformis
+527	Plantaris
+528	Schwache Plantarflexion
+529	Popliteus
+530	„Entriegelt“ das Knie
+531	Psoas major
+532	Äste des Plexus lumbalis
+533	Quadratus femoris
+534	Rectus femoris
+535	Hüftbeugung und Kniestreckung
+536	Hüftbeugung, -abduktion und Außenrotation bei gebeugtem Knie („Schneidersitz“)
+537	Hüftbeugung, -abduktion und Innenrotation; spannt den Tractus iliotibialis und stabilisiert das gestreckte Knie
+538	Dorsalextension und Inversion des Fußes
+539	Plantarflexion und Inversion des Fußes
+540	Vastus intermedius
+541	Vastus lateralis
+542	Vastus medialis
+543	Kniestreckung (letzte Grade)
+544	Biceps femoris – kurzer Kopf
+545	Fibularis communis
+546	Kniebeugung
+547	Adductor hallucis – querer Kopf
+548	Pectoralis major – Pars abdominalis
+549	Pectoralis medialis
+550	Adduktion und Innenrotation der Schulter
+551	Pectoralis major – Pars clavicularis
+552	Pectoralis lateralis
+553	Anteversion und Adduktion der Schulter
+554	Äste von S4–S5
+555	Stützt den Beckenboden
+556	Transversus perinei superficialis
+557	Pudendus
+558	Stabilisiert das Centrum tendineum perinei
+559	Sphincter ani externus
+560	Pudendus (Nn. rectales inferiores)
+561	Verschließt den Anus
+562	Intercostales externi
+563	Heben die Rippen (Einatmung)
+564	Obliquus externus abdominis
+565	Thorakoabdominale Nerven und N. subcostalis
+566	Dreht den Rumpf zur Gegenseite, Beugung
+567	Iliococcygeus (Levator ani)
+568	N. musculi levatoris ani (S4) und Pudendus
+569	Hebt den Beckenboden
+570	Intercostales intimi
+571	Stabilisieren die Brustwand
+572	Intercostales interni
+573	Senken die Rippen (forcierte Ausatmung)
+574	Pectoralis minor
+575	Senkung und Protraktion des Schulterblatts
+576	Pubococcygeus (Levator ani)
+577	Puborectalis
+578	Kontinenz: anorektaler Winkel
+579	Serratus anterior
+580	Thoracicus longus
+581	Protraktion und Aufwärtsrotation des Schulterblatts
+582	Subclavius
+583	N. subclavius
+584	Stabilisiert das Schlüsselbein
+585	Transversus thoracis
+586	Senkt die Rippenknorpel (Ausatmung)
+587	Levatores costarum breves
+588	Rami dorsales der Spinalnerven
+589	Heben die Rippen
+590	Levatores costarum longi
+591	Pectoralis major – Pars sternocostalis
+592	Pectorales medialis und lateralis
+593	Horizontale Adduktion und Innenrotation der Schulter
+594	Abductor digiti minimi (Hand)
+595	Ulnaris
+596	Deltoideus – Pars acromialis (mittlere)
+597	Axillaris
+598	Schulterabduktion (15°–90°)
+599	Deltoideus – Pars clavicularis (vordere)
+600	Anteversion und Innenrotation der Schulter
+601	Flexor pollicis brevis
+602	Medianus und Ulnaris
+603	Daumenbeugung
+604	Flexor digiti minimi brevis (Hand)
+605	Kleinfingerbeugung
+606	Extensor carpi ulnaris
+607	Interosseus posterior
+608	Handgelenkstreckung und Ulnarabduktion
+609	Flexor carpi ulnaris – Caput humerale
+610	Handgelenkbeugung und Ulnarabduktion
+611	Pronator teres – Caput humerale
+612	Medianus
+613	Pronation des Unterarms
+614	Flexor digitorum superficialis
+615	Fingerbeugung
+616	Triceps brachii – lateraler Kopf
+617	Radialis
+618	Biceps brachii – langer Kopf
+619	Musculocutaneus
+620	Ellenbogenbeugung und Supination
+621	Triceps brachii – langer Kopf
+622	Ellenbogenstreckung (und Retroversion der Schulter)
+623	Triceps brachii – medialer Kopf
+624	Adductor pollicis – Caput obliquum
+625	Ramus profundus des Ulnaris
+626	Daumenadduktion
+627	Opponens digiti minimi (Hand)
+628	Opposition des Kleinfingers
+629	Abductor pollicis brevis
+630	Daumenabduktion
+631	Abductor pollicis longus
+632	Anconeus
+633	Unterstützt die Ellenbogenstreckung
+634	Ellenbogenbeugung in Mittelstellung
+635	Coracobrachialis
+636	Extensor carpi radialis brevis
+637	Ramus profundus des Radialis
+638	Extensor carpi radialis longus
+639	Handgelenkstreckung und Radialabduktion
+640	Extensor digiti minimi
+641	Kleinfingerstreckung
+642	Fingerstreckung
+643	Extensor indicis
+644	Zeigefingerstreckung
+645	Extensor pollicis brevis
+646	Daumenstreckung
+647	Extensor pollicis longus
+648	Handgelenkbeugung und Radialabduktion
+649	Flexor digitorum profundus
+650	Interosseus anterior (Medianus) und Ulnaris
+651	Beugung der Endglieder
+652	Flexor pollicis longus
+653	Interosseus anterior (Medianus)
+654	Suprascapularis
+655	Außenrotation der Schulter
+656	Opponens pollicis
+657	Daumenopposition
+658	Palmaris longus
+659	Handgelenkbeugung
+660	Pronator quadratus
+661	Subscapularis
+662	Nn. subscapulares superior und inferior
+663	Innenrotation der Schulter
+664	Interosseus posterior (Radialis)
+665	Supination des Unterarms
+666	Leitet die Schulterabduktion ein (0°–15°)
+667	Teres major
+668	N. subscapularis inferior
+669	Retroversion, Adduktion und Innenrotation der Schulter
+670	Interossei dorsales (Hand)
+671	Fingerabduktion
+672	Lumbricales (Hand)
+673	Medianus (1.–2.), Ulnaris (3.–4.)
+674	Beugung in den Fingergrundgelenken bei Streckung der Fingerglieder
+675	Fingeradduktion
+676	Biceps brachii – kurzer Kopf
+677	Deltoideus – Pars spinalis (hintere)
+678	Retroversion und Außenrotation der Schulter
+679	Flexor pollicis brevis – Caput superficiale
+680	Adductor pollicis – Caput transversum
+681	Pronator teres – Caput ulnare
+682	Flexor carpi ulnaris – Caput ulnare
+683	Trapezius – Pars ascendens (untere)
+684	Accessorius (XI) und C3–C4
+685	Senkung und Aufwärtsrotation des Schulterblatts
+686	Trapezius – Pars descendens (obere)
+687	Hebung des Schulterblatts („Achselzucken“)
+688	Rotatores lumborum
+689	Rumpfdrehung
+690	Rotatores cervicis
+691	Halsdrehung
+692	Rotatores thoracis
+693	Iliocostalis cervicis
+694	Streckung und Seitneigung des Halses
+695	Iliocostalis lumborum
+696	Streckung und Seitneigung des Rumpfes
+697	Iliocostalis thoracis
+698	Rumpfstreckung
+699	Levator scapulae
+700	Dorsalis scapulae und C3–C4
+701	Hebung des Schulterblatts
+702	Longissimus capitis
+703	Kopfstreckung und -drehung
+704	Longissimus cervicis
+705	Halsstreckung
+706	Longissimus thoracis
+707	Rhomboideus major
+708	Dorsalis scapulae
+709	Retraktion und Hebung des Schulterblatts
+710	Rhomboideus minor
+711	Retraktion des Schulterblatts
+712	Semispinalis capitis
+713	Kopfstreckung
+714	Semispinalis cervicis
+715	Semispinalis thoracis
+716	Streckung und Drehung der Brustwirbelsäule
+717	Serratus posterior inferior
+718	Senkt die unteren Rippen
+719	Serratus posterior superior
+720	Spinalis
+721	Spinalis thoracis
+722	Rami dorsales der Spinalnerven (C2–C4)
+723	Kopfstreckung und Drehung zur gleichen Seite
+724	Splenius cervicis
+725	Rami dorsales der Spinalnerven (C4–C6)
+726	Intertransversarii laterales lumborum
+727	Rami ventrales der Lumbalnerven
+728	Lumbale Seitneigung
+729	Intertransversarii mediales lumborum
+730	Intertransversarii anteriores cervicis
+731	Rami ventrales der Zervikalnerven
+732	Seitneigung des Halses
+733	Interspinales lumborum
+734	Lumbale Streckung
+735	Interspinales thoracis
+736	Wirbelsäulenstreckung
+737	Interspinales cervicis
+738	Intertransversarii posteriores cervicis
+739	Trapezius – Pars transversa (mittlere)
+740	Retraktion der Schulterblätter
+741	Digastricus
+742	Trigeminus (V3) und Facialis (VII)
+743	Öffnet den Mund, hebt das Zungenbein
+744	Longus colli – Pars obliqua inferior
+745	Rami ventrales C2–C6
+746	Halsbeugung
+747	Platysma
+748	Facialis (VII)
+749	Spannt die Halshaut
+750	C1 (mit dem Hypoglossus)
+751	Hebung des Zungenbeins
+752	Rami ventrales C1–C3
+753	Kopfbeugung
+754	Mylohyoideus
+755	Trigeminus (V3)
+756	Hebt den Mundboden
+757	Obliquus capitis inferior
+758	Suboccipitalis
+759	Kopfdrehung (Atlantoaxialgelenk)
+760	Obliquus capitis superior
+761	Streckung und Seitneigung des Kopfes
+762	Omohyoideus
+763	Ansa cervicalis
+764	Senkung des Zungenbeins
+765	Rectus capitis anterior
+766	Rami ventrales C1–C2
+767	Rectus capitis posterior major
+768	Rectus capitis posterior minor
+769	Rectus capitis lateralis
+770	Seitneigung des Kopfes
+771	Scalenus anterior
+772	Rami ventrales C4–C6
+773	Seitneigung des Halses, hebt die 1. Rippe
+774	Scalenus medius
+775	Rami ventrales C3–C8
+776	Scalenus posterior
+777	Rami ventrales C7–C8
+778	Seitneigung des Halses, hebt die 2. Rippe
+779	Sternocleidomastoideus
+780	Accessorius (XI) und C2–C3
+781	Dreht den Kopf zur Gegenseite und beugt den Hals
+782	Sternohyoideus
+783	Sternothyroideus
+784	Senkung des Kehlkopfes
+785	Stylohyoideus
+786	Hebt das Zungenbein und zieht es nach hinten
+787	Senkt das Zungenbein, hebt den Kehlkopf
+788	Longus colli – Pars obliqua superior
+789	Longus colli – Pars recta
+790	Genioglossus
+791	Hypoglossus (XII)
+792	Herausstrecken der Zunge
+793	Hyoglossus
+794	Senkung der Zunge
+795	Constrictor pharyngis inferior
+796	Vagus (X): Plexus pharyngeus, N. laryngeus externus und recurrens
+797	Schlucken: verengt den unteren Rachen (die Pars cricopharyngea wirkt als oberer Ösophagussphinkter)
+798	Levator veli palatini
+799	Vagus (X)
+800	Hebung des Gaumensegels
+801	Constrictor pharyngis medius
+802	Vagus (X), Plexus pharyngeus
+803	Schlucken: verengt den mittleren Rachen
+804	Palatopharyngeus
+805	Hebt Rachen und Kehlkopf, verschließt beim Schlucken den Nasenrachen
+806	Salpingopharyngeus
+807	Hebt den Rachen; hilft beim Schlucken, die Ohrtrompete zu öffnen
+808	Stylopharyngeus
+809	Glossopharyngeus (IX), sein einziger Muskel
+810	Hebt und weitet Rachen und Kehlkopf (Schlucken, Sprechen)
+811	Constrictor pharyngis superior
+812	Schlucken: verengt den oberen Rachen
+813	Tensor veli palatini
+814	Spannt das Gaumensegel
+815	Musculus uvulae
+816	Verkürzt das Zäpfchen
+817	Aryepiglotticus
+818	Verschließt den Kehlkopfeingang
+819	Cricoarytenoideus lateralis
+820	Schließt die Stimmritze
+821	Arytenoideus obliquus
+822	Nähert die Aryknorpel einander
+823	Cricothyroideus – Pars obliqua
+824	Laryngeus superior (X)
+825	Spannt die Stimmlippen
+826	Cricoarytenoideus posterior
+827	Öffnet die Stimmritze (der einzige Öffner)
+828	Cricothyroideus – Pars recta
+829	Thyroarytenoideus
+830	Entspannt die Stimmlippen
+831	Vocalis
+832	Feinregulierung der Stimmlippenspannung
+833	Arytenoideus transversus
+834	Phrenicus
+835	Einatmung: die Kuppel senkt sich
+836	Pterygoideus lateralis
+837	Vorschub und Seitwärtsbewegung des Unterkiefers; leitet die Mundöffnung ein
+838	Pterygoideus medialis
+839	Hebung und Vorschub des Unterkiefers (Mundschluss)
+840	Corrugator supercilii
+841	Stirnrunzeln: zieht die Augenbrauen nach unten und innen
+842	Procerus
+843	Zieht die Haut zwischen den Augenbrauen nach unten (Querfalten an der Nasenwurzel)
+844	Nasalis
+845	Verengt und erweitert die Nasenlöcher
+846	Levator labii superioris
+847	Hebung der Oberlippe
+848	Levator labii superioris alaeque nasi
+849	Hebt die Oberlippe und erweitert das Nasenloch
+850	Zygomaticus minor
+851	Hebung der Oberlippe (Ausdruck von Traurigkeit)
+852	Levator anguli oris
+853	Hebung des Mundwinkels
+854	Risorius
+855	Zieht den Mundwinkel nach außen (Lächeln mit geschlossenen Lippen)
+856	Depressor anguli oris
+857	Senkung des Mundwinkels (Traurigkeit)
+858	Depressor labii inferioris
+859	Senkt die Unterlippe und zieht sie nach außen
+860	Mentalis
+861	Hebt und schiebt die Unterlippe vor, runzelt das Kinn
+862	Occipitalis
+863	Ramus auricularis posterior des Facialis (VII)
+864	Zieht die Kopfhaut nach hinten
+865	Auricularis anterior
+866	Zieht die Ohrmuschel nach vorn
+867	Auricularis superior
+868	Hebt die Ohrmuschel
+869	Auricularis posterior
+870	Zieht die Ohrmuschel nach hinten
+871	Styloglossus
+872	Hebt die Zunge und zieht sie zurück
+873	Palatoglossus
+874	Hebt den Zungengrund, verengt die Schlundenge
+875	Stapedius
+876	Stabilisiert den Steigbügel und dämpft laute Geräusche (Reflex)
+877	Tensor tympani
+878	Spannt das Trommelfell und dämpft laute Geräusche
+879	Subcostales
+880	Senkung der Rippen (Ausatmung)
+881	Pyramidalis
+882	Subcostalis (T12)
+883	Spannt die Linea alba
+884	Psoas minor
+885	Ramus ventralis von L1
+886	Schwache Beugung der Lendenwirbelsäule (nur bei 50–60 % der Menschen vorhanden)
+887	Ramus genitalis des Genitofemoralis
+888	Hebt den Hoden (Kremasterreflex)
+889	Transversus perinei profundus
+890	Stabilisiert das Centrum tendineum perinei, stützt den Beckenboden
+891	Bulbospongiosus
+892	Entleert die Harnröhre; Erektion; bei der Frau verengt er den Scheideneingang
+893	Ischiocavernosus
+894	Erhält die Erektion
+895	Sphincter urethrae externus
+896	Willkürlicher Verschluss der Harnröhre (Harnkontinenz)
+897	Palmaris brevis
+898	Ramus superficialis des Ulnaris
+899	Runzelt die Haut des Kleinfingerballens, verbessert den Griff
+900	Articularis genus
+901	Zieht bei der Kniestreckung die Bursa suprapatellaris nach oben
+902	Articularis cubiti
+903	Zieht bei der Streckung die Ellenbogengelenkkapsel
+904	Thoracodorsalis
+905	Rumpfbeugung
+906	Obliquus internus abdominis
+907	Thorakoabdominale Nerven, Iliohypogastricus, Ilioinguinalis
+908	Dreht den Rumpf zur gleichen Seite
+909	Komprimiert den Bauch („Bauch einziehen“)
+910	Subcostalis und L1–L4
+911	Seitneigung des Rumpfes
+912	Multifidus
+913	Stabilisiert und dreht die Wirbel
+914	Extensor digitorum brevis (Fuß)
+915	Zehenstreckung
+916	Interossei dorsales (Fuß)
+917	Zehenabduktion
+918	Masseter
+919	Kauen: Hebung des Unterkiefers
+920	Temporalis
+921	Hebung des Unterkiefers
+922	Frontalis
+923	Hebt die Augenbrauen
+924	Orbicularis oculi
+925	Schließt die Augenlider
+926	Orbicularis oris
+927	Schließt die Lippen
+928	Zygomaticus major
+929	Lächeln
+930	Buccinator
+931	Presst die Wange zusammen (Pfeifen)
+932	Atlas (C1)
+933	Kreuzbein
+934	Conus medullaris (L1–L2)
+935	Lamina lateralis des Processus pterygoideus und großer Keilbeinflügel
+936	Hals des Unterkieferköpfchens und Discus articularis
+937	Innenfläche der Lamina lateralis des Processus pterygoideus und Processus pyramidalis des Gaumenbeins
+938	Innenfläche von Kieferwinkel und Unterkieferast
+939	Mediales Ende des Arcus superciliaris des Stirnbeins
+940	Haut der Augenbrauenmitte
+941	Nasenbein und oberer Seitenknorpel der Nase
+942	Haut zwischen den Augenbrauen (Glabella)
+943	Oberkiefer, oberhalb von Eckzahn und Schneidezähnen
+944	Nasenrücken und Nasenflügel
+945	Infraorbitalrand (oberhalb des Foramen infraorbitale)
+946	Haut und Muskulatur der Oberlippe
+947	Processus frontalis des Oberkiefers
+948	Nasenflügel und Oberlippe
+949	Außenfläche des Jochbeins
+950	Oberlippe
+951	Fossa canina des Oberkiefers
+952	Mundwinkel (Modiolus)
+953	Fascia parotideomasseterica
+954	Linea obliqua des Unterkiefers
+955	Haut der Unterlippe
+956	Fossa incisiva des Unterkiefers
+957	Haut des Kinns
+958	Laterale zwei Drittel der Linea nuchalis superior des Hinterhauptbeins
+959	Galea aponeurotica
+960	Helix der Ohrmuschel
+961	Oberer Teil der Ohrmuschel
+962	Processus mastoideus des Schläfenbeins
+963	Rückfläche der Ohrmuschel
+964	Processus styloideus des Schläfenbeins
+965	Seite und Unterfläche der Zunge
+966	Aponeurosis palatina
+967	Seitenrand der Zunge
+968	Eminentia pyramidalis an der Hinterwand der Paukenhöhle
+969	Hals des Steigbügels
+970	Knorpeliger Teil der Ohrtrompete und großer Keilbeinflügel
+971	Hammergriff
+972	Innenfläche der unteren Rippen nahe ihren Winkeln
+973	Innenfläche der 2. oder 3. darüberliegenden Rippe
+974	Corpus ossis pubis und Crista pubica
+975	Linea alba
+976	Seitenflächen der Wirbelkörper T12–L1
+977	Eminentia iliopubica und Pecten ossis pubis
+978	Unterrand des Obliquus internus und Leistenband
+979	Faszie des Samenstrangs
+980	Innenfläche des Ramus ossis ischii
+981	Centrum tendineum perinei
+982	Centrum tendineum perinei und Raphe mediana
+983	Faszie von Bulbus und Corpus spongiosum
+984	Tuber ischiadicum und Ramus ossis ischii
+985	Crus des Corpus cavernosum
+986	Unterer Schambeinast
+987	Um die Harnröhre (periurethral)
+988	Retinaculum flexorum und Palmaraponeurose
+989	Haut am ulnaren Rand der Handfläche
+990	Vorderfläche des distalen Femurs
+991	Bursa suprapatellaris
+992	Rückfläche des distalen Humerus
+993	Kapsel des Ellenbogengelenks
+994	Hamulus pterygoideus, Raphe pterygomandibularis, Linea mylohyoidea des Unterkiefers, Zungenseite
+995	Tuberculum pharyngeum des Hinterhauptbeins und Raphe pharyngis
+996	Lig. stylohyoideum, großes und kleines Zungenbeinhorn
+997	Raphe pharyngis
+998	Linea obliqua des Schildknorpels und Seite des Ringknorpels
+999	Harter Gaumen und Aponeurosis palatina
+1000	Seitenwand des Rachens und Hinterrand des Schildknorpels
+1001	Knorpeliger Teil der Ohrtrompete
+1002	Verschmilzt mit dem Palatopharyngeus in der Seitenwand des Rachens
+1003	Innenfläche des Processus styloideus des Schläfenbeins
+1004	Hinter- und Oberrand des Schildknorpels, mit dem Palatopharyngeus
+1005	Aponeurose des Obliquus externus
+1006	Crista tuberculi majoris (lateraler Rand des Sulcus intertubercularis) des Humerus
+1007	Mediale Hälfte des Schlüsselbeins
+1008	Brustbein und Rippenknorpel 1–6
+1009	Rippen 3–5
+1010	Processus coracoideus des Schulterblatts
+1011	1. Rippe und ihr Knorpel
+1012	Unterfläche des Schlüsselbeins
+1013	Außenflächen der Rippen 1–8/9
+1014	Vorderfläche des Margo medialis scapulae
+1015	Laterales Drittel des Schlüsselbeins
+1016	Tuberositas deltoidea des Humerus
+1017	Akromion
+1018	Spina scapulae
+1019	Fossa supraspinata des Schulterblatts
+1020	Tuberculum majus des Humerus (obere Facette)
+1021	Fossa infraspinata des Schulterblatts
+1022	Tuberculum majus des Humerus (mittlere Facette)
+1023	Margo lateralis scapulae (obere 2/3)
+1024	Tuberculum majus des Humerus (untere Facette)
+1025	Angulus inferior scapulae
+1026	Crista tuberculi minoris (medialer Rand des Sulcus intertubercularis)
+1027	Innenfläche der Humerusmitte
+1028	Hinterhauptbein, Lig. nuchae
+1029	Dornfortsätze C7–T3
+1030	Akromion und Spina scapulae
+1031	Dornfortsätze T4–T12
+1032	Wurzel der Spina scapulae
+1033	Dornfortsätze T2–T5
+1034	Margo medialis scapulae (unterhalb der Spina)
+1035	Dornfortsätze C7–T1
+1036	Margo medialis scapulae (auf Höhe der Spina)
+1037	Tuberculum supraglenoidale des Schulterblatts
+1038	Tuberositas radii und Aponeurosis bicipitalis
+1039	Vorderfläche der unteren Humerushälfte
+1040	Processus coronoideus und Tuberositas ulnae
+1041	Tuberculum infraglenoidale des Schulterblatts
+1042	Olekranon
+1043	Humerusrückseite (oberhalb des Sulcus nervi radialis)
+1044	Humerusrückseite (unterhalb des Sulcus nervi radialis)
+1045	Epicondylus lateralis humeri
+1046	Seitenfläche von Olekranon und Ulna
+1047	Epicondylus medialis humeri
+1048	Mitte der Außenfläche des Radius
+1049	Processus coronoideus ulnae
+1050	Vorderfläche des distalen Ulnaviertels
+1051	Vorderfläche des distalen Radiusviertels
+1052	Epicondylus lateralis humeri und Crista musculi supinatoris der Ulna
+1053	Oberes Radiusdrittel
+1054	Basis des 2. (und 3.) Mittelhandknochens
+1055	Palmaraponeurose
+1056	Os pisiforme, Hamulus ossis hamati, Basis des 5. Mittelhandknochens
+1057	Olekranon und Hinterrand der Ulna
+1058	Epicondylus medialis, Processus coronoideus, Radius
+1059	Mittelglieder der Finger 2–5
+1060	Vorder- und Innenfläche der Ulna, Membrana interossea
+1061	Basen der Endglieder der Finger 2–5
+1062	Vorderfläche des Radius und Membrana interossea
+1063	Basis des Daumenendglieds
+1064	Crista supracondylaris lateralis des Humerus
+1065	Processus styloideus radii
+1066	Basis des 2. Mittelhandknochens (dorsal)
+1067	Basis des 3. Mittelhandknochens (dorsal)
+1068	Epicondylus lateralis und Hinterrand der Ulna
+1069	Basis des 5. Mittelhandknochens
+1070	Dorsalaponeurosen der Finger 2–5 (Mittel- und Endglied)
+1071	Dorsalaponeurose des Kleinfingers
+1072	Rückfläche der Ulna und Membrana interossea
+1073	Dorsalaponeurose des Zeigefingers
+1074	Rückflächen von Ulna, Radius und Membrana interossea
+1075	Basis des 1. Mittelhandknochens
+1076	Rückfläche des Radius und Membrana interossea
+1077	Basis des Daumengrundglieds
+1078	Os scaphoideum, Os trapezium, Retinaculum flexorum
+1079	Basis des Daumengrundglieds (radiale Seite)
+1080	Retinaculum flexorum, Os trapezium, Os trapezoideum, Os capitatum
+1081	Retinaculum flexorum und Os trapezium
+1082	Os trapezium und Retinaculum flexorum
+1083	Radialer Rand des 1. Mittelhandknochens
+1084	Os capitatum und Basen des 2.–3. Mittelhandknochens
+1085	Basis des Daumengrundglieds (ulnare Seite)
+1086	Palmarfläche des 3. Mittelhandknochens
+1087	Erbsenbein (Os pisiforme)
+1088	Basis des Kleinfingergrundglieds
+1089	Hamulus ossis hamati
+1090	Ulnarer Rand des 5. Mittelhandknochens
+1091	Sehnen des Flexor digitorum profundus
+1092	Dorsalaponeurosen der Finger 2–5 (radiale Seite)
+1093	2., 4. und 5. Mittelhandknochen
+1094	Grundglieder und Dorsalaponeurosen der Finger 2, 4 und 5
+1095	Einander zugewandte Flächen der Mittelhandknochen
+1096	Grundglieder der Finger 2–4
+1097	Manubrium sterni und mediales Drittel des Schlüsselbeins
+1098	Processus mastoideus und Linea nuchalis superior
+1099	Tubercula anteriora der Querfortsätze C3–C6
+1100	Tuberculum musculi scaleni anterioris der 1. Rippe
+1101	Tubercula posteriora der Querfortsätze C2–C7
+1102	Oberfläche der 1. Rippe
+1103	Tubercula posteriora der Querfortsätze C4–C6
+1104	Außenfläche der 2. Rippe
+1105	Querfortsätze C3–C5
+1106	Tuberculum anterius des Atlas
+1107	Wirbelkörper T1–T3
+1108	Querfortsätze C5–C6
+1109	Wirbelkörper C5–T3
+1110	Wirbelkörper C2–C4
+1111	Querfortsätze C3–C6
+1112	Pars basilaris des Hinterhauptbeins
+1113	Massa lateralis des Atlas
+1114	Querfortsatz des Atlas
+1115	Processus jugularis des Hinterhauptbeins
+1116	Dornfortsatz des Axis
+1117	Linea nuchalis inferior (lateraler Teil)
+1118	Tuberculum posterius des Atlas
+1119	Linea nuchalis inferior (medialer Teil)
+1120	Hinterhauptbein (zwischen den Lineae nuchales)
+1121	Lig. nuchae, Dornfortsätze C7–T3
+1122	Dornfortsätze T3–T6
+1123	Querfortsätze C1–C3
+1124	Querfortsätze C7–T6 und Gelenkfortsätze C4–C6
+1125	Querfortsätze T1–T6
+1126	Dornfortsätze C2–C5
+1127	Querfortsätze T6–T10
+1128	Dornfortsätze C6–T4
+1129	Querfortsätze T1–T5 und Gelenkfortsätze C4–C7
+1130	Processus mastoideus
+1131	Querfortsätze C2–C6
+1132	Kreuzbein, Darmbeinkamm, Lendenwirbel
+1133	Querfortsätze der Brustwirbel und Rippen 3–12
+1134	Rippenwinkel 3–6
+1135	Querfortsätze C4–C6
+1136	Rippenwinkel 7–12
+1137	Rippenwinkel 1–6 und Querfortsatz von C7
+1138	Kreuzbein und Darmbeinkamm
+1139	Rippenwinkel 6–12
+1140	Dornfortsätze L1–L2 und T11–T12
+1141	Dornfortsätze T2–T8
+1142	Dornfortsätze T11–L2
+1143	Querfortsätze der Halswirbel
+1144	Basis des Dornfortsatzes des darüberliegenden Wirbels
+1145	Querfortsätze der Brustwirbel
+1146	Processus mamillares der Lendenwirbel
+1147	Thorakale Dornfortsätze
+1148	Dornfortsatz des darüberliegenden Wirbels
+1149	Dornfortsätze C3–T1
+1150	Lumbale Dornfortsätze
+1151	Tubercula anteriora der Querfortsätze
+1152	Tuberculum anterius des darüberliegenden Wirbels
+1153	Tubercula posteriora der Querfortsätze
+1154	Tuberculum posterius des darüberliegenden Wirbels
+1155	Lumbale Querfortsätze
+1156	Querfortsatz des darüberliegenden Wirbels
+1157	Processus accessorii der Lendenwirbel
+1158	Processus mamillaris des darüberliegenden Wirbels
+1159	Querfortsätze C7–T11
+1160	Die unmittelbar darunterliegende Rippe
+1161	Querfortsätze T7–T10
+1162	Die übernächste Rippe darunter
+1163	Manubrium sterni und Schlüsselbein
+1164	Zungenbeinkörper
+1165	Manubrium sterni
+1166	Linea obliqua des Schildknorpels
+1167	Großes Horn und Körper des Zungenbeins
+1168	Margo superior scapulae
+1169	Spina mentalis inferior des Unterkiefers
+1170	Incisura mastoidea (hinterer Bauch)
+1171	Fossa digastrica des Unterkiefers; Zwischensehne zum Zungenbein
+1172	Linea mylohyoidea des Unterkiefers
+1173	Zungenbeinkörper und Raphe mediana
+1174	Faszie über Pectoralis major und Deltoideus
+1175	Unterrand des Unterkiefers und Haut der unteren Wange
+1176	Spina mentalis superior des Unterkiefers
+1177	Zungenrücken und Zungenbeinkörper
+1178	Körper und großes Horn des Zungenbeins
+1179	Zungenseite
+1180	Felsenbein und Ohrtrompete
+1181	Fossa scaphoidea des Keilbeins und Ohrtrompete
+1182	Aponeurosis palatina (um den Hamulus)
+1183	Spina nasalis posterior des Gaumenbeins
+1184	Schleimhaut des Zäpfchens
+1185	Spitze des Aryknorpels
+1186	Seitenrand der Epiglottis
+1187	Processus muscularis des Aryknorpels
+1188	Spitze des gegenseitigen Aryknorpels
+1189	Rückfläche des Aryknorpels
+1190	Rückfläche des gegenseitigen Aryknorpels
+1191	Bogen des Ringknorpels
+1192	Rückfläche der Ringknorpelplatte
+1193	Innenfläche des Schildknorpels
+1194	Vorderfläche des Aryknorpels
+1195	Winkel des Schildknorpels
+1196	Processus vocalis des Aryknorpels
+1197	Unterhorn des Schildknorpels
+1198	Unterrand des Schildknorpels
+1199	Anulus tendineus communis
+1200	Sklera (oben, hinter der Hornhaut)
+1201	Sklera (unten)
+1202	Sklera (medial)
+1203	Sklera (lateral)
+1204	Keilbeinkörper (oberhalb des Canalis opticus)
+1205	Sklera (hinterer oberer lateraler Quadrant), über die Trochlea
+1206	Orbitafläche des Oberkiefers
+1207	Sklera (hinterer unterer lateraler Quadrant)
+1208	Kleiner Keilbeinflügel
+1209	Haut und Tarsus des Oberlids
+1210	Processus xiphoideus, Rippen 7–12, L1–L3 (Zwerchfellschenkel)
+1211	Centrum tendineum
+1212	Unterrand der darüberliegenden Rippe
+1213	Oberrand der darunterliegenden Rippe (Fasern nach unten vorn)
+1214	Oberrand der darunterliegenden Rippe
+1215	Innenfläche der Rippe
+1216	Innenfläche der darüberliegenden Rippe
+1217	Rückfläche des unteren Brustbeins und des Xiphoids
+1218	Rippenknorpel 2–6
+1219	Rippen 2–5
+1220	Rippen 9–12
+1221	Außenflächen der Rippen 5–12
+1222	Darmbeinkamm, Linea alba, Tuberculum pubicum (Leistenband)
+1223	Wirbelkörper T12–L5, Bandscheiben und Querfortsätze L1–L5
+1224	Trochanter minor des Femurs
+1225	Fossa iliaca
+1226	Spina ischiadica
+1227	Seitenrand des unteren Kreuzbeins und des Steißbeins
+1228	Arcus tendineus musculi levatoris ani und Spina ischiadica
+1229	Steißbein und Lig. anococcygeum
+1230	Rückfläche des Schambeins
+1231	Schlinge hinter dem Rektum (mit der Gegenseite)
+1232	Lig. anococcygeum
+1233	Tuber ischiadicum
+1234	Hinteres Darmbein, Kreuzbein, Steißbein, Lig. sacrotuberale
+1235	Tuberositas glutea des Femurs und Tractus iliotibialis
+1236	Außenfläche des Darmbeins (zwischen Linea glutea anterior und posterior)
+1237	Außenfläche des Trochanter major
+1238	Außenfläche des Darmbeins (zwischen Linea glutea anterior und inferior)
+1239	Vorderfläche des Trochanter major
+1240	Spina iliaca anterior superior
+1241	Tractus iliotibialis (zum Tuberculum von Gerdy der Tibia)
+1242	Vorderfläche des Kreuzbeins
+1243	Spitze des Trochanter major
+1244	Innenfläche der Membrana obturatoria und des umgebenden Knochens
+1245	Innenfläche des Trochanter major
+1246	Trochanter major (mit dem Obturatorius internus)
+1247	Tuber ischiadicum (oberer Teil)
+1248	Seitenrand des Tuber ischiadicum
+1249	Tuberculum quadratum (Crista intertrochanterica)
+1250	Außenfläche der Membrana obturatoria und des umgebenden Knochens
+1251	Fossa trochanterica des Femurs
+1252	Spina iliaca anterior inferior und oberer Pfannenrand
+1253	Patellabasis und über das Lig. patellae die Tuberositas tibiae
+1254	Obere Linea intertrochanterica, Trochanter major, Tuberositas glutea und Labium laterale der Linea aspera
+1255	Patella (Seitenrand) und über das Lig. patellae die Tuberositas tibiae
+1256	Linea intertrochanterica, Linea spiralis, Labium mediale der Linea aspera und Linea supracondylaris medialis
+1257	Patella (Innenrand) und über das Lig. patellae die Tuberositas tibiae
+1258	Vorder- und Außenfläche des Femurschafts (obere 2/3)
+1259	Innenfläche der oberen Tibia (Pes anserinus)
+1260	Pecten ossis pubis
+1261	Linea pectinea des Femurs
+1262	Corpus ossis pubis (unterhalb des Tuberculum pubicum)
+1263	Mittleres Drittel der Linea aspera
+1264	Körper und unterer Ast des Schambeins
+1265	Oberer Teil der Linea aspera
+1266	Unterer Schambeinast, Sitzbeinast und Tuber ischiadicum
+1267	Linea aspera und Tuberculum adductorium
+1268	Fibulaköpfchen
+1269	Labium laterale der Linea aspera
+1270	Rückfläche des Condylus medialis tibiae
+1271	Condylus lateralis femoris
+1272	Rückfläche der Tibia (oberhalb der Linea musculi solei)
+1273	Condylus lateralis tibiae, Vorderfläche der Fibula, Membrana interossea
+1274	Dorsalaponeurosen der Zehen 2–5
+1275	Mitte der Vorderfläche der Fibula und Membrana interossea
+1276	Basis des Großzehenendglieds
+1277	Dorsalfläche des Fersenbeins
+1278	Basis des Großzehengrundglieds
+1279	Tuber calcanei (Achillessehne)
+1280	Condylus medialis femoris
+1281	Fibulaköpfchen und obere Fibularückseite, Linea musculi solei der Tibia
+1282	Linea supracondylaris lateralis des Femurs
+1283	Tuber calcanei
+1284	Rückfläche der Tibia
+1285	Rückfläche der Fibula (untere 2/3)
+1286	Processus medialis tuberis calcanei
+1287	Basis des Großzehengrundglieds (medial)
+1288	Basis des Grundglieds der 5. Zehe
+1289	Plantarfläche des Fersenbeins
+1290	Sehne des Flexor digitorum longus
+1291	Os cuboideum und Os cuneiforme laterale
+1292	Basis des Großzehengrundglieds (lateral)
+1293	Basen der Mittelfußknochen 2–4
+1294	Ligg. metatarsophalangea der Zehen 3–5
+1295	Basis des 5. Mittelfußknochens
+1296	Lig. plantare longum
+1297	5. Mittelfußknochen
+1298	Dorsalaponeurose der 2. Zehe
+1299	Sehnen des Flexor digitorum longus
+1300	Dorsalaponeurose der 3. Zehe
+1301	Dorsalaponeurose der 4. Zehe
+1302	Dorsalaponeurose der 5. Zehe
+1303	Innenfläche des 3. Mittelfußknochens
+1304	Basis des Grundglieds der 3. Zehe (medial)
+1305	Innenfläche des 4. Mittelfußknochens
+1306	Basis des Grundglieds der 4. Zehe (medial)
+1307	Innenfläche des 5. Mittelfußknochens
+1308	Basis des Grundglieds der 5. Zehe (medial)
+1309	Querfortsätze C1–C4
+1310	Angulus superior und Margo medialis scapulae (oberhalb der Spina)
+1311	Fossa subscapularis
+1312	Tuberculum minus des Humerus
+1313	Condylus lateralis und obere 2/3 der Außenfläche der Tibia, Membrana interossea
+1314	Os cuneiforme mediale und Basis des 1. Mittelfußknochens
+1315	Rückflächen von Tibia, Fibula und Membrana interossea
+1316	Tuberositas ossis navicularis, Keilbeine, Basen der Mittelfußknochen 2–4
+1317	Fibulaköpfchen und obere 2/3 der Außenfläche der Fibula
+1318	Os cuneiforme mediale und Basis des 1. Mittelfußknochens (von plantar)
+1319	Untere 2/3 der Außenfläche der Fibula
+1320	Tuberositas ossis metatarsi quinti
+1321	Unteres Drittel der Vorderfläche der Fibula
+1322	Dorsalfläche der Basis des 5. Mittelfußknochens
+1323	Dornfortsätze T7–L5, Fascia thoracolumbalis, Darmbeinkamm, Rippen 9–12
+1324	Boden des Sulcus intertubercularis des Humerus
+1325	Crista pubica und Symphyse
+1326	Processus xiphoideus und Rippenknorpel 5–7
+1327	Fascia thoracolumbalis, Darmbeinkamm, Leistenband
+1328	Rippen 10–12, Linea alba, Crista pubica
+1329	Rippenknorpel 7–12, Fascia thoracolumbalis, Darmbeinkamm
+1330	Linea alba und Crista pubica
+1331	Darmbeinkamm
+1332	12. Rippe und Querfortsätze L1–L4
+1333	Kreuzbein, lumbale Processus mamillares, thorakale Querfortsätze, zervikale Gelenkfortsätze C4–C7
+1334	Dornfortsätze 2–4 Wirbel höher
+1335	Dorsalfläche des Fersenbeins
+1336	Sehnen des langen Zehenstreckers (Zehen 2–4)
+1337	Einander zugewandte Flächen der Mittelfußknochen
+1338	Jochbogen
+1339	Außenfläche von Kieferwinkel und Unterkieferast
+1340	Fossa temporalis und Fascia temporalis
+1341	Processus coronoideus des Unterkiefers
+1342	Haut der Augenbrauen
+1343	Medialer Orbitarand (Processus frontalis des Oberkiefers, Tränenbein)
+1344	Haut um die Augenhöhle und an den Lidern
+1345	Ober- und Unterkiefer (nahe der Mittellinie) und benachbarte Muskeln
+1346	Haut und Schleimhaut der Lippen
+1347	Jochbein
+1348	Mundwinkel
+1349	Alveolarfortsätze von Ober- und Unterkiefer, Raphe pterygomandibularis
+1350	Mundwinkel und Lippen
+1351	Achillessehne (Tendo calcaneus)
+1352	Quadrizepssehne → Lig. patellae
+1353	Trizepssehne
+1354	Sehne des langen Bizepskopfes (im Schultergelenk)
+1355	Distale Bizepssehne und Aponeurosis bicipitalis
+1356	Rotatorenmanschettensehne
+1357	Sehne des Biceps femoris (laterale ischiokrurale Muskulatur)
+1358	Pes anserinus (gemeinsame Sehne von Sartorius, Gracilis und Semitendinosus)
+1359	Semimembranosussehne
+1360	Tibialis-anterior-Sehne
+1361	Tibialis-posterior-Sehne (hinter dem Innenknöchel)
+1362	Fibularissehne (hinter dem Außenknöchel)
+1363	Lange Sehne zu den Fingern oder Zehen
+1364	Fingerbeugesehnen (Karpaltunnel)
+1365	Fingerstrecksehnen
+1366	Palmaris-longus-Sehne
+1367	Sehne eines Handgelenkmuskels
+1368	Daumensehne (Tabatière für die Strecker)
+1369	Iliopsoassehne
+1370	Glutealsehne am Trochanter major
+1371	Brachioradialissehne
+1372	Halsbeugung (kleine vordere Muskeln)
+1373	Kopf- und Halsbeugung
+1374	Ellenbogenbeugung · Ellenbogenbeuger
+1375	Schulterabduktion
+1376	Handgelenkstreckung · Handgelenkstrecker
+1377	Supination
+1378	Ellenbogenstreckung · Trizeps
+1379	Beugung des Mittelfingerendglieds · Flexor digitorum profundus
+1380	Kleinfingerabduktion · Abductor digiti minimi
+1381	Kurze Handmuskeln
+1382	Interkostalmuskeln (Atmung)
+1383	Obere Bauchmuskeln: Rumpfbeugung
+1384	Rumpfbeugung (Rectus abdominis)
+1385	Rumpfdrehung (schräge Bauchmuskeln)
+1386	Rumpfbeugung (untere Bauchmuskeln)
+1387	Seitneigung (Quadratus lumborum)
+1388	Bauchpresse (Transversus, Obliquus internus)
+1389	Hüftbeugung · Iliopsoas
+1390	Kniestreckung · Quadrizeps
+1391	Dorsalextension im Sprunggelenk · Tibialis anterior
+1392	Fußinversion
+1393	Großzehenstreckung · Extensor hallucis longus
+1394	Hüftabduktion
+1395	Kniebeugung (ischiokrurale Muskeln)
+1396	Plantarflexion · Gastrocnemius, Soleus
+1397	Hüftstreckung (Gluteus maximus)
+1398	Beckenboden
+1399	Beckenboden und äußerer Analsphinkter (willkürliche Kontraktion, ISNCSCI)
+1400	Coccygeus (rudimentär)
+1401	Plexus brachialis (Wurzeln, Primärstränge, Faszikel)
+1402	Nervus phrenicus
+1403	Nervus dorsalis scapulae
+1404	Nervus thoracicus longus
+1405	Nervus suprascapularis
+1406	Nervi pectorales medialis und lateralis
+1407	Nervus thoracodorsalis
+1408	Nervi subscapulares
+1409	Nervus axillaris
+1410	Nervus musculocutaneus
+1411	Nervus medianus
+1412	Nervus ulnaris
+1413	Nervus radialis
+1414	Nervus interosseus posterior (tiefer Ast des Radialis)
+1415	Oberflächlicher Ast des Nervus radialis (sensibel)
+1416	Plexus lumbosacralis (Wurzeln und Truncus lumbosacralis)
+1417	Nervus iliohypogastricus und ilioinguinalis
+1418	Nervus femoralis
+1419	Nervus saphenus (sensibler Ast des Femoralis)
+1420	Nervus obturatorius
+1421	Nervus gluteus superior
+1422	Nervus gluteus inferior
+1423	Nervus ischiadicus
+1424	Nervus tibialis
+1425	Nervus plantaris medialis
+1426	Nervus plantaris lateralis
+1427	Nervus fibularis communis (peroneus)
+1428	Nervus fibularis profundus
+1429	Nervus fibularis superficialis
+1430	Nervus pudendus
+1431	Achillessehne
+1432	Quadrizepssehne
+1433	Bizepssehne
+1434	Sehne des langen Bizepskopfes
+1435	Rotatorenmanschettensehne (Supraspinatus)
+1436	Pes anserinus
+1437	Tibialis-posterior-Sehne
+1438	Fibularis-longus-Sehne
+1439	Biceps-femoris-Sehne
+1440	Fingerbeugesehnen
+1441	Arterien
+1442	Venen
+1443	Herz
+1444	Gehirn und Hirnnerven
+1445	Atmungssystem
+1446	Verdauungssystem und Leber
+1447	Harn- und Geschlechtsorgane
+1448	Hormondrüsen, Milz, Thymus
+1449	Auge und Sinnesorgane
+1450	Ohne Haut
+1451	Ohne oberflächliche Muskeln
+1452	Ohne oberflächliche und mittlere Muskeln (tiefe Schicht)
+1453	Ohne Muskeln: Skelett, Nerven, Organe
+1454	Sagittal (Mittellinie = 0)
+1455	Kopf und Gesicht
+1456	Hals
+1457	Schulter und Schultergürtel
+1458	Oberarm
+1459	Unterarm
+1460	Hand
+1461	Brust und Bauch
+1462	Rücken
+1463	Becken, Hüfte und Gesäß
+1464	Oberschenkel
+1465	Unterschenkel
+1466	Fuß
+1467	Vordere Augenkammer
+1468	Nervus ethmoidalis anterior
+1469	Aderhaut (Choroidea)
+1470	Ziliarkörper (Corona ciliaris)
+1471	Ganglion ciliare
+1472	Hornhaut (Cornea)
+1473	Nervus frontalis
+1474	Anulus tendineus communis (Zinn-Ring)
+1475	Unterer Ast des Nervus oculomotorius (III)
+1476	Nervus infratrochlearis
+1477	Regenbogenhaut (Iris)
+1478	Tränenkanälchen
+1479	Tränendrüse
+1480	Nervus lacrimalis
+1481	Tränensee
+1482	Tränennasengang
+1483	Linse
+1484	Tränensack
+1485	Nervus nasociliaris
+1486	Verbindungsast des Nervus nasociliaris zum Ganglion ciliare
+1487	Nervus ophthalmicus (V1)
+1488	Nervus opticus (II)
+1489	Nervus ethmoidalis posterior
+1490	Netzhaut (Retina)
+1491	Lederhaut (Sklera)
+1492	Nervus ciliaris longus
+1493	Nervi ciliares breves
+1494	Zonulafasern (Zinn)
+1495	Oberer Ast des Nervus oculomotorius (III)
+1496	Oberer Lidknorpel (Tarsus superior)
+1497	Nervus supraorbitalis
+1498	Nervus supratrochlearis
+1499	Unterer Lidknorpel (Tarsus inferior)
+1500	Nervus trochlearis (IV)
+1501	Glaskörper
+1502	Arteria cerebri anterior
+1503	Arteria communicans anterior
+1504	Arteria inferior anterior cerebelli
+1505	Arteria spinalis anterior
+1506	Arteria choroidea anterior
+1507	Arteria temporalis anterior
+1508	Pars insularis der Arteria cerebri media
+1509	Ramus temporalis anterior der Arteria occipitalis lateralis
+1510	Anterolaterale zentrale Äste der Arteria cerebri media
+1511	Arteria sulci centralis
+1512	Arteria sulci postcentralis
+1513	Arteria parietalis anterior
+1514	Arteria sulci precentralis
+1515	Ramus cuneus der Arteria pericallosa
+1516	Arteria basilaris
+1517	Ast der Arteria cerebri media zum Gyrus angularis
+1518	Ast der Arteria choroidea anterior zur Capsula interna
+1519	Arteria thalamogeniculata
+1520	Arteria callosomarginalis
+1521	Arterie des Spleniums (Balken)
+1522	Hypothalamischer Ast der Arteria communicans posterior
+1523	Ramus temporalis medius der Arteria occipitalis lateralis
+1524	Ramus frontalis medialis intermedius der Arteria callosomarginalis
+1525	Arteria carotis interna
+1526	Lateraler Ast der Arteria superior cerebelli
+1527	Lateraler Ast der Aa. pontis
+1528	Arteria frontobasalis lateralis
+1529	Arteria occipitalis lateralis
+1530	Medialer Ast der Arteria superior cerebelli
+1531	Medialer Ast der Aa. pontis
+1532	Arteria frontobasalis medialis
+1533	Arteria occipitalis medialis
+1534	Pars sphenoidalis der Arteria cerebri media
+1535	Ramus temporalis medius der Arteria cerebri media
+1536	Arteria ophthalmica
+1537	Ramus paracentralis der Arteria callosomarginalis
+1538	Arteria pericallosa
+1539	Arteria inferior posterior cerebelli
+1540	Arteria polaris temporalis
+1541	Arteria communicans posterior
+1542	Pars postcommunicalis der Arteria cerebri posterior
+1543	Arteria parietalis posterior
+1544	Ramus temporalis posterior der Arteria cerebri media
+1545	Unterer Endast der Arteria cerebri media
+1546	Rami temporales posteriores der Arteria occipitalis lateralis
+1547	Arteria thalamoperforans
+1548	Posteromediale zentrale Äste der Arteria cerebri posterior
+1549	Ramus frontalis medialis posterior der Arteria callosomarginalis
+1550	Pars precommunicalis der Arteria cerebri posterior
+1551	Arteria prefrontalis
+1552	Arteria vertebralis
+1553	Arteria superior cerebelli
+1554	Arteria choroidea posterior medialis
+1555	Ramus vermis superior der Arteria superior cerebelli
+1556	Ramus temporooccipitalis der Arteria cerebri media
+1557	Dritter Ventrikel (Gehirn)
+1558	Vierter Ventrikel (Gehirn)
+1559	Gyrus angularis
+1560	Commissura anterior (Gehirn)
+1561	Brachium colliculi superioris
+1562	Zentralkanal des Rückenmarks
+1563	Aquaeductus mesencephali (Sylvius)
+1564	Gyrus cinguli
+1565	Commissura fornicis
+1566	Balken (Corpus callosum)
+1567	Habenula
+1568	Gyrus frontalis inferior
+1569	Gyrus temporalis inferior
+1570	Insel (Insula)
+1571	Capsula interna
+1572	Foramen interventriculare (Monro)
+1573	Mandelkern (Amygdala)
+1574	Nucleus caudatus
+1575	Plexus choroideus
+1576	Fornix
+1577	Globus pallidus
+1578	Weiße Substanz der Hemisphäre
+1579	Hippocampus
+1580	Hypothalamus
+1581	Brachium colliculi inferioris
+1582	Colliculus inferior
+1583	Fossa interpeduncularis
+1584	Lamina terminalis
+1585	Corpus geniculatum laterale
+1586	Seitenventrikel (Gehirn)
+1587	Corpus mamillare
+1588	Medulla oblongata
+1589	Mittelhirn
+1590	Chiasma opticum
+1591	Tractus opticus
+1592	Hirnschenkel (Pedunculus cerebri)
+1593	Brücke (Pons)
+1594	Putamen
+1595	Stria medullaris thalami
+1596	Stria terminalis
+1597	Colliculus superior
+1598	Tuber cinereum
+1599	Kleinhirn
+1600	Thalamus
+1601	Gyrus fusiformis
+1602	Gyrus parahippocampalis
+1603	Gyrus frontalis medius
+1604	Gyrus temporalis medius
+1605	Okzipitallappen
+1606	Gyri orbitales
+1607	Zirbeldrüse
+1608	Hypophyse
+1609	Gyrus postcentralis (sensibler Kortex)
+1610	Commissura posterior (Gehirn)
+1611	Gyrus precentralis (motorischer Kortex)
+1612	Corpus geniculatum mediale
+1613	Septum pellucidum
+1614	Gyrus frontalis superior
+1615	Lobulus parietalis superior
+1616	Gyrus temporalis superior – vorderer Teil
+1617	Gyrus temporalis superior – hinterer Teil
+1618	Gyrus supramarginalis
+1619	Kleinhirnzelt (Tentorium cerebelli)
+1620	Truncus coeliacus
+1621	Pfortader (Vena portae)
+1622	Leber – Segment IX
+1623	Ast der Vena hepatica media
+1624	Lobärer Ast der Arteria hepatica
+1625	Gallengang des Lobus caudatus
+1626	Bauchspeicheldrüse
+1627	Ductus pancreaticus (Wirsung)
+1628	Pfortaderast zum Lobus caudatus
+1629	Ast der Arteria hepatica zum Lobus caudatus
+1630	Arteria mesenterica superior
+1631	Brustaorta
+1632	Bauchaorta
+1633	Arteria bronchialis
+1634	Arteria oesophagea
+1635	Arteria intercostalis suprema
+1636	Arteria epigastrica superior
+1637	Arteria thoracica interna
+1638	Arteria thoracica lateralis
+1639	1. Arteria intercostalis posterior
+1640	2. Arteria intercostalis posterior
+1641	Arteriae intercostales posteriores
+1642	Arteria subcostalis
+1643	Arteria musculophrenica
+1644	Vena hemiazygos accessoria
+1645	Venae intercostales anteriores
+1646	Vena intercostalis suprema
+1647	Vena subcostalis
+1648	Vena musculophrenica
+1649	Vena thoracica interna
+1650	Randarterie des Kolons (Arteria marginalis coli)
+1651	Ramus ilealis der Arteria ileocolica
+1652	Nierenarterie (Arteria renalis)
+1653	Arteria segmenti anterioris
+1654	Oberer Segmentast der Nierenarterie
+1655	Unterer Segmentast der Nierenarterie
+1656	Hinterer Segmentast der Nierenarterie
+1657	Arteria dorsalis pedis
+1658	Vena dorsalis profunda penis
+1659	Absteigender Ast der Arteria circumflexa femoris lateralis
+1660	Distale Arteria perforans
+1661	Arcus venosus dorsalis pedis
+1662	Arteria tibialis anterior
+1663	Arteria recurrens tibialis anterior
+1664	Arteria arcuata (Fuß)
+1665	Arteria plantaris profunda
+1666	Arteria descendens genus
+1667	Arteria digitalis dorsalis pedis
+1668	Arteria femoralis
+1669	Arteria inferior lateralis genus
+1670	Arteria inferior medialis genus
+1671	Arteria circumflexa femoris lateralis
+1672	Arteria plantaris lateralis
+1673	Arteria superior lateralis genus
+1674	Arteria tarsalis lateralis
+1675	Arteria plantaris medialis
+1676	Arteria superior medialis genus
+1677	Arteria media genus
+1678	Arcus plantaris
+1679	Arteria poplitea
+1680	Arteria tibialis posterior
+1681	Oberflächlicher Ast der Arteria plantaris medialis
+1682	Arteriae perforantes (Oberschenkel)
+1683	Rami calcanei der Arteria tibialis posterior
+1684	Arteriae digitales plantares communes
+1685	Arteriae digitales dorsales
+1686	Arteriae digitales plantares propriae
+1687	Arteria metatarsalis plantaris
+1688	Vena tibialis anterior
+1689	Vena profunda femoris
+1690	Venae perforantes
+1691	Vena femoralis
+1692	Vena saphena magna
+1693	Kniegelenkvene
+1694	Ast des Arcus venosus plantaris
+1695	Vena poplitea
+1696	Vena tibialis posterior
+1697	Venae digitales plantares
+1698	Vena saphena parva
+1699	Vena epigastrica superficialis
+1700	Arcus venosus plantaris
+1701	Vena fibularis
+1702	Venae digitales dorsales
+1703	Vena metacarpalis dorsalis
+1704	Vena circumflexa femoris lateralis
+1705	Vena circumflexa femoris medialis
+1706	Vena metatarsalis plantaris
+1707	Vena dorsalis superficialis penis
+1708	Arteria thyroidea inferior
+1709	Ramus acromialis der Arteria thoracoacromialis
+1710	Arteria circumflexa humeri anterior
+1711	Vena circumflexa humeri anterior
+1712	Arteria interossea anterior
+1713	Arteria collateralis ulnaris inferior
+1714	Arteria axillaris
+1715	Vena axillaris
+1716	Vena basilica
+1717	Arteria brachialis
+1718	Vena cephalica
+1719	Arteria circumflexa scapulae
+1720	Vena circumflexa scapulae
+1721	Arteria interossea communis
+1722	Truncus costocervicalis
+1723	Arteria profunda brachii
+1724	Arteria cervicalis profunda
+1725	Arcus palmaris profundus
+1726	Rete venosum dorsale manus
+1727	Tiefer palmarer Venenbogen
+1728	Ramus deltoideus der Arteria thoracoacromialis
+1729	Ramus carpalis dorsalis der Arteria radialis
+1730	Arteria dorsalis scapulae
+1731	Vena thoracica lateralis
+1732	Vena mediana antebrachii
+1733	Vena mediana cubiti
+1734	Ramus carpalis dorsalis der Arteria ulnaris
+1735	Arteria metacarpalis palmaris
+1736	Vena metacarpalis palmaris
+1737	Arteria circumflexa humeri posterior
+1738	Arteria recurrens ulnaris posterior
+1739	Arteria radialis
+1740	Arteria recurrens radialis
+1741	Vena radialis
+1742	Arteria interossea recurrens
+1743	Arteria subscapularis
+1744	Vena subscapularis
+1745	Arcus palmaris superficialis
+1746	Oberflächlicher palmarer Venenbogen
+1747	Vena suprascapularis
+1748	Arteria suprascapularis
+1749	Arteria thoracoacromialis
+1750	Arteria thoracodorsalis
+1751	Vena thoracodorsalis
+1752	Truncus thyrocervicalis
+1753	Arteria cervicalis superficialis
+1754	Arteria transversa colli
+1755	Arteria ulnaris
+1756	Arteria recurrens ulnaris anterior
+1757	Vena ulnaris
+1758	Arteria collateralis radialis
+1759	Vena brachialis medialis
+1760	Arteria radialis indicis
+1761	1. Arteria digitalis palmaris communis
+1762	2. Arteria digitalis palmaris communis
+1763	3. Arteria digitalis palmaris communis
+1764	Vena digitalis palmaris propria des Kleinfingers
+1765	Vena digitalis palmaris communis
+1766	Vena digitalis palmaris propria des Zeigefingers
+1767	Vena digitalis palmaris propria des Mittelfingers
+1768	Vena digitalis palmaris propria des Ringfingers
+1769	Ramus pectoralis der Arteria thoracoacromialis
+1770	Arteria collateralis media (Ast der Arteria profunda brachii)
+1771	Mediale Arteria digitalis palmaris propria des Zeigefingers
+1772	Laterale Arteria digitalis palmaris propria des Mittelfingers
+1773	Laterale Arteria digitalis palmaris propria des Ringfingers
+1774	Laterale Arteria digitalis palmaris propria des Kleinfingers
+1775	4. Arteria digitalis palmaris communis
+1776	Arteria princeps pollicis
+1777	Arteriae metacarpales dorsales
+1778	Mediale Arteria digitalis palmaris propria des Mittelfingers
+1779	Mediale Arteria digitalis palmaris propria des Ringfingers
+1780	Arteria collateralis ulnaris superior
+1781	Leber – Segment VII
+1782	Vena hepatica media
+1783	Lebervene
+1784	Vordere Taschenklappe der Pulmonalklappe
+1785	Vorderes Segel der Mitralklappe
+1786	Vorderes Segel der Trikuspidalklappe
+1787	Kammerhöhle
+1788	Vorhofhöhle
+1789	Hintere Taschenklappe der Aortenklappe
+1790	Hintere Taschenklappe der Pulmonalklappe
+1791	Kammerwand (Myokard)
+1792	Hinteres Segel der Mitralklappe
+1793	Hinteres Segel der Trikuspidalklappe
+1794	Vordere Taschenklappe der Aortenklappe
+1795	Septales Segel der Trikuspidalklappe
+1796	Vorhofwand (Herz)
+1797	Unterer Lingulabronchus
+1798	Medialer basaler Segmentbronchus
+1799	Vorderer Segmentbronchus
+1800	Apikaler Segmentbronchus
+1801	Lateraler basaler Segmentbronchus
+1802	Hinterer basaler Segmentbronchus
+1803	Hinterer Segmentbronchus
+1804	Oberer Segmentbronchus
+1805	Lateraler Segmentbronchus
+1806	Hauptbronchus
+1807	Medialer Segmentbronchus
+1808	Vorderer basaler Segmentbronchus
+1809	Oberer Lingulabronchus
+1810	Hauptbronchus (eigentlicher)
+1811	Luftröhre
+1812	Seitlicher Nasenknorpel
+1813	Nasenscheidewandknorpel
+1814	Milz
+1815	Milzarterie (Arteria splenica)
+1816	Speiseröhre
+1817	Magen
+1818	Wurmfortsatz (Appendix vermiformis)
+1819	Aufsteigender Dickdarm (Colon ascendens)
+1820	Absteigender Dickdarm (Colon descendens)
+1821	Taenia libera
+1822	Taenia mesocolica
+1823	Taenia omentalis
+1824	Mastdarm (Rektum)
+1825	Querkolon (Colon transversum)
+1826	Zwölffingerdarm
+1827	Ileum – proximaler Teil
+1828	Ileum – mittlerer Teil
+1829	Ileum – distaler Teil
+1830	Ileozäkaler Übergang
+1831	Jejunum – proximaler Teil
+1832	Jejunum – mittlerer Teil
+1833	Jejunum – distaler Teil
+1834	Pankreasparenchym
+1835	Pankreasgänge
+1836	Ramus interventricularis anterior (RIVA) der linken Koronararterie
+1837	1. vorderer Ast des Ramus interventricularis anterior
+1838	Diagonalast des Ramus interventricularis anterior
+1839	3. vorderer Ast des Ramus interventricularis anterior
+1840	Konusast des Ramus interventricularis anterior
+1841	2. vorderer Ast des Ramus interventricularis anterior
+1842	Ramus circumflexus der Koronararterie
+1843	Sinus coronarius
+1844	Vena cardiaca magna
+1845	Vena interventricularis anterior
+1846	Ramus marginalis der Koronararterie
+1847	Konusarterie
+1848	1. vorderer Kammerast der Koronararterie
+1849	Vena cardiaca media
+1850	Ramus interventricularis posterior der Koronararterie
+1851	Vena ventriculi sinistri posterior
+1852	Vena marginalis (Herz)
+1853	1. hinterer Kammerast der Koronararterie
+1854	Koronararterie
+1855	Vena cardiaca parva
+1856	Vena cardiaca anterior
+1857	Septumast des Ramus interventricularis anterior
+1858	1. Septumast des Ramus interventricularis posterior
+1859	2. Septumast des Ramus interventricularis posterior
+1860	Zunge
+1861	Unterzungendrüse
+1862	Unterkieferdrüse
+1863	Kehldeckel (Epiglottis)
+1864	Äußeres Ohr (Ohrmuschel)
+1865	Lobus caudatus der Leber
+1866	Gallenblase
+1867	Leber – Segment II
+1868	Leber – Segment III
+1869	Leber – Segment IV
+1870	Leber – Segment V
+1871	Leber – Segment VI
+1872	Leber – Segment VIII
+1873	Hintere basale Segmentarterie
+1874	Laterale basale Segmentarterie
+1875	Vordere basale Segmentarterie (Lunge)
+1876	Mediale basale Segmentarterie
+1877	Obere Segmentarterie
+1878	Untere Lingulaarterie
+1879	Obere Lingulaarterie
+1880	Hintere Segmentarterie
+1881	Apikale Segmentarterie
+1882	Lungenarterie (Arteria pulmonalis)
+1883	Obere Lungenvene
+1884	Hintere Segmentvene
+1885	Vordere Segmentvene
+1886	Untere Lingulavene
+1887	Apikale Segmentvene
+1888	Obere Lingulavene
+1889	Untere Lungenvene
+1890	Hintere basale Segmentvene
+1891	Laterale basale Segmentvene
+1892	Vordere basale Segmentvene (Lunge)
+1893	Truncus pulmonalis
+1894	Apikaler Teil der apikalen Segmentarterie
+1895	Apikaler Teil der hinteren Segmentarterie
+1896	Hinterer Teil der hinteren Segmentarterie
+1897	Oberlappenarterie (Lunge)
+1898	Hinterer Ast der vorderen Segmentarterie
+1899	Vorderer Ast der vorderen Segmentarterie
+1900	Vorderer Teil der apikalen Segmentarterie
+1901	Vorderer Ast der lateralen Segmentarterie
+1902	Hinterer Ast der lateralen Segmentarterie
+1903	Oberer Ast der medialen Segmentarterie
+1904	Unterer Ast der medialen Segmentarterie
+1905	Lateraler Ast der oberen Segmentarterie
+1906	Medialer Ast der oberen Segmentarterie
+1907	Oberer Ast der oberen Segmentarterie
+1908	Lateraler Ast der vorderen basalen Segmentarterie
+1909	Basaler Ast der vorderen basalen Segmentarterie
+1910	Lateraler Ast der lateralen basalen Segmentarterie
+1911	Medialer basaler Ast der hinteren basalen Segmentarterie
+1912	Akzessorischer Ast der hinteren basalen Segmentarterie
+1913	Lateraler basaler Ast der hinteren basalen Segmentarterie
+1914	Unterer Teil der vorderen Segmentvene
+1915	Oberer Teil der vorderen Segmentvene
+1916	Oberer Teil der medialen Segmentvene
+1917	Stamm der apikalen Segmentvene
+1918	Unterer Teil der medialen Segmentvene
+1919	Vorderer Teil der lateralen Segmentvene
+1920	Hinterer Teil der lateralen Segmentvene
+1921	Vorderer Teil der apikalen Segmentvene
+1922	Obere Segmentvene
+1923	Mediale basale Segmentvene
+1924	Apikaler Teil der apikalen Segmentvene
+1925	Vorderer oberer Gallengang
+1926	Vorderer unterer Gallengang
+1927	Vorderer oberer Segmentast der Pfortader
+1928	Vorderer unterer Segmentast der Pfortader
+1929	Vordere untere segmentale Leberarterie
+1930	Vordere obere segmentale Leberarterie
+1931	Arteria hepatica communis
+1932	Ductus hepaticus communis
+1933	Ductus cysticus
+1934	Arteria hepatica propria
+1935	Pfortader (prähepatischer Teil)
+1936	Vorderer unterer Segmentast der Vena hepatica media
+1937	Medialer unterer Segmentast der Vena hepatica media
+1938	Lateraler oberer Gallengang
+1939	Lateraler unterer Gallengang
+1940	Laterale obere segmentale Leberarterie
+1941	Laterale untere segmentale Leberarterie
+1942	Gallengang des Lobus caudatus
+1943	Leberarterie (Stamm)
+1944	Ductus hepaticus
+1945	Lateraler unterer Segmentast der Lebervene
+1946	Lateraler oberer Segmentast der Lebervene
+1947	Medialer oberer Segmentast der Lebervene
+1948	Pfortader (Stamm)
+1949	Medialer unterer Gallengang
+1950	Medialer oberer Gallengang
+1951	Mediale untere segmentale Leberarterie
+1952	Mediale obere segmentale Leberarterie
+1953	Hinterer unterer Gallengang
+1954	Hinterer oberer Gallengang
+1955	Hinterer unterer Segmentast der Pfortader
+1956	Hinterer oberer Segmentast der Pfortader
+1957	Hintere untere segmentale Leberarterie
+1958	Hintere obere segmentale Leberarterie
+1959	Hinterer unterer Segmentast der Lebervene
+1960	Hinterer oberer Segmentast der Lebervene
+1961	Vorderer oberer Segmentast der Lebervene
+1962	Lateraler unterer Segmentast der Pfortader
+1963	Lateraler oberer Segmentast der Pfortader
+1964	Medialer oberer Segmentast der Pfortader
+1965	Medialer unterer Segmentast der Pfortader
+1966	Nebenniere
+1967	Schwellkörper des Penis (Corpus cavernosum)
+1968	Harnröhrenschwellkörper (Corpus spongiosum)
+1969	Eichel (Glans penis)
+1970	Samenleiter
+1971	Nebenhoden
+1972	Bläschendrüse
+1973	Hoden
+1974	Prostata
+1975	Harnleiter
+1976	Niere
+1977	Harnröhre
+1978	Harnblase
+1979	Thymus (Lappen)
+1980	Untere Nasenmuschel
+1981	Dünndarmgekröse (Mesenterium)
+1982	Mesoappendix
+1983	Mesocolon transversum
+1984	Aufsteigender Ast der Arteria colica
+1985	Vena colica
+1986	Arteria pancreaticoduodenalis inferior anterior
+1987	Arteria caecalis anterior
+1988	Arteria pancreaticoduodenalis superior anterior
+1989	Arteria appendicularis
+1990	Aortenbogen
+1991	Aorta ascendens
+1992	Aufsteigender Ast der Arteria ileocolica
+1993	Vena ileocolica
+1994	Vena azygos
+1995	Truncus brachiocephalicus
+1996	Bronchialast des Aortenbogens
+1997	Arteria caudae pancreatis
+1998	Truncus coeliacus
+1999	Aorta descendens
+2000	Absteigender Ast der Arteria colica
+2001	Arteria pancreatica dorsalis
+2002	Ösophagusäste der Brustaorta
+2003	Arteria gastroduodenalis
+2004	Arteria pancreatica magna
+2005	Vena hemiazygos
+2006	Arteria ilealis
+2007	Vena ilealis
+2008	Arteria ileocolica
+2009	Untere Hohlvene (Vena cava inferior)
+2010	Arteria mesenterica inferior
+2011	Vena mesenterica inferior
+2012	Arteria pancreatica inferior
+2013	Arteria pancreaticoduodenalis inferior
+2014	Vena phrenica inferior
+2015	Vorderer Ast der Nierenarterie
+2016	Arteria iliaca communis
+2017	Vena iliaca communis
+2018	Arteria iliaca externa
+2019	Arteria suprarenalis inferior
+2020	Arteria iliaca interna
+2021	Vena iliaca interna
+2022	Arteria suprarenalis media
+2023	Hinterer Ast der Nierenarterie
+2024	Nierenarterie (Stamm)
+2025	Nierenvene
+2026	Arteria subclavia
+2027	Nebennierenvene
+2028	Harnleiterast der Nierenarterie
+2029	Vena brachiocephalica
+2030	Arteria carotis communis
+2031	Vena iliaca externa
+2032	Vena jugularis interna
+2033	Vena subclavia
+2034	Vena lumbalis ascendens
+2035	Arteria colica
+2036	Arteria dorsalis penis
+2037	Arteria gastrica
+2038	Vena gastrica
+2039	Arteria gastroomentalis
+2040	Vena gastroomentalis
+2041	Vena iliolumbalis
+2042	Arteria epigastrica inferior
+2043	Vena epigastrica inferior
+2044	Vena glutea inferior
+2045	Arteria phrenica inferior
+2046	Vena pudenda interna
+2047	Vena sacralis lateralis
+2048	Vena obturatoria
+2049	Arteria epigastrica superficialis
+2050	Vena epigastrica superior
+2051	Vena glutea superior
+2052	Arteria testicularis
+2053	Vena testicularis
+2054	Randarterie des Kolons
+2055	Vena sacralis mediana
+2056	Arteria colica media
+2057	Vena colica media
+2058	Vena pancreaticoduodenalis
+2059	Arteria pancreaticoduodenalis inferior posterior
+2060	Arteria caecalis posterior
+2061	Arteria pancreaticoduodenalis superior posterior
+2062	Vena lumbalis
+2063	Arteria lumbalis
+2064	Arteria sigmoidea
+2065	Vena sigmoidea
+2066	Milzvene (Vena splenica)
+2067	Arteria mesenterica superior (Stamm)
+2068	Obere Hohlvene (Vena cava superior)
+2069	Vena mesenterica superior
+2070	Vena phrenica superior
+2071	Arteria rectalis superior
+2072	Vena rectalis superior
+2073	Brust (Brustdrüse)
+2074	Gebärmutter (Uterus)
+2075	Eierstock
+2076	Eileiter
+2077	Scheide (Vagina)
+2078	Haut (Frau)
