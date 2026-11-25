@@ -1,0 +1,89 @@
+({
+ title:'Raíces espinales en 3D', appTitle:'Anatomía 3D',
+ ordName:(n,p)=>n+'.º nervio espinal '+({C:'cervical',T:'torácico',L:'lumbar',S:'sacro',Co:'coccígeo'})[p],
+ exit:'Salida:', exitLow:'salida', prevRoot:'Raíz anterior', nextRoot:'Raíz siguiente',
+ lblMove:'Movimiento principal · miotoma', lblMus:'Músculos que inerva', lblDerm:'Dermatoma · sensibilidad', lblAsia:'Punto sensitivo clave ASIA',
+ lblNerves:'Nervios', lblReflex:'Reflejo', lblTest:'Cómo se explora', lblNote:'Notas clínicas',
+ grpC:'Nervios cervicales', grpT:'Nervios torácicos', grpL:'Nervios lumbares', grpS:'Nervios sacros', grpCo:'Nervio coccígeo',
+ slow3d:'El modelo 3D tarda en cargar. Revisa la conexión o prueba otro navegador; las fichas y la tabla funcionan con normalidad.',
+ ld1:'Cargando el modelo anatómico (unos 4 MB)…', ld2:'Cargando el modelo anatómico…', ld3:'Preparando músculos, huesos y piel…', ld4:'Conectando con las articulaciones…', ld5:'Dermatomas…',
+ asiaPt:'Punto ASIA', origin:'Origen', insertion:'Inserción',
+ tendIns:'Tendón de inserción del músculo «{0}»', tendOri:'Tendón de origen del músculo «{0}»',
+ phStart:'Posición inicial', phMove:'▶ La acción del músculo', phBack:'Volver', phNeutral:'Posición neutra',
+ myoLbl:'Miotoma · toca para ver el movimiento en 3D', myoKey:'Músculo clave ISNCSCI (grado 0–5)',
+ myoNote:'Los miotomas se superponen: cada músculo suele recibir 2–3 raíces. En la exploración ISNCSCI se valoran 10 músculos clave (C5–T1, L2–S1) en una escala de 0–5 y 28 puntos sensitivos con tacto ligero y pinchazo (0–2).',
+ myotome:'Miotoma', keyMus:'músculo clave ISNCSCI', myoLit:'Se iluminan {0} músculos de esta raíz',
+ left:'izquierda', right:'derecha', schem:'forma esquemática', belongsL:'pertenece al músculo', belongsU:'Pertenece al músculo',
+ noAnim:'el movimiento de este músculo no se simula aquí (cara, ojo, laringe, lengua, movimientos finos de los dedos del pie)',
+ roots:'Raíces', innervates:'Inerva {0} músculos', andOthersN:'y otros {0} (iluminados en el modelo)', andMore:'y otros',
+ sensory:'nervio sensitivo, sin músculos', nervHint:'Solo se muestran los músculos de este nervio; toca uno para ver su movimiento o ✕ para todos los músculos',
+ tendonRe:'tend[oó]n', ldOrg:'Cargando órganos (unos 4 MB)…', orgErr:'Los órganos no se cargaron: ',
+ schemTip:'Forma esquemática: este músculo no está en BodyParts3D', tapMove:'Toca para ver el movimiento', tapNerve:'Toca para iluminar los músculos que inerva', tapSel:'Toca para seleccionar',
+ spRootL:'raíz espinal', dermL:'dermatoma', face:'<b>Cara</b>: inervada por el nervio trigémino (V), no por una raíz espinal', beneath:'Debajo:',
+ loading:'Cargando…', female:'♀ Mujer', male:'♂ Hombre', femBody:'Cuerpo femenino',
+ femDesc:'piel, mamas, útero, ovarios, trompas uterinas y vagina (abre «Aparato urinario y genital»). El esqueleto y los músculos son los del modelo masculino de referencia.',
+ femErr:'El modelo femenino no se cargó: ', surfNow:'Ahora en la superficie',
+ axH:'a {0} cm del suelo', axVert:'aproximadamente a la altura de la vértebra {0}', axSac:'aproximadamente a la altura del sacro',
+ midline:'en la línea media', leftMm:'{0} mm a la izquierda', rightMm:'{0} mm a la derecha', frontMm:'{0} mm anterior', backMm:'{0} mm posterior', musCut:'Músculos en el corte',
+ noVoice:'Este dispositivo no tiene voz en español. Android: Ajustes › Accesibilidad › Síntesis de voz › Google › instalar «Español». iPhone: Ajustes › Accesibilidad › Contenido leído › Voces › Español.',
+ noTTS:'Este navegador no admite la lectura en voz alta.', voiceTest:'Hola. Así suena esta voz.',
+ and:'y', to:'a', rootsLbl:'Raíces', rootLbl:'Raíz', spinalRoot:'Raíz espinal',
+ frac:{'1/2':'la mitad','1/3':'un tercio','2/3':'dos tercios','1/4':'un cuarto','3/4':'tres cuartos'},
+ clRange:'de {0} a {1} grados', clDeg:'{0} grados', or:'o',
+ spAct:'Acción', spNerve:'Nervio', spMove:'Movimiento principal', spDerm:'Dermatoma', spReflex:'Reflejo',
+ sndOn:'🔊 Sonido: sí', sndOff:'🔇 Sonido: no', sndHello:'El sonido está activado. Toca un músculo, un nervio o una raíz para oír su descripción.',
+ allBody:'Todo el cuerpo', allBodyL:'todo el cuerpo', micDenied:'El micrófono no está permitido aquí; sigo con tiempo para pensar.',
+ cmd:{next:'siguiente|adelante|continua|pasa', again:'otra vez|repite|de nuevo', stop:'para|basta|termina|fin', pause:'pausa'},
+ stopw:'el la los las lo un una unos unas de del al a en con por para y o que se raiz raices nervio musculo',
+ qNerve:'¿Qué nervio inerva el músculo {0}?', qAct:'¿Cuál es la acción del músculo {0}?', qOri:'¿Dónde se origina el músculo {0}?', qIns:'¿Dónde se inserta el músculo {0}?', qRoots:'¿Qué raíces espinales inervan el músculo {0}?',
+ thinkAns:'piensa la respuesta…', qRight:'¡Correcto!', qAlmost:'Casi.', qWrong:'No exactamente.', theAns:'La respuesta:',
+ progress:'Has completado {0} de {1}. Seguimos.', doneSay:'Fin de la sección. ¡Muy bien!',
+ start:'▶ Empezar', stop:'■ Detener', stopped:'Detenido.', startSay:'Empezamos: {0}, {1} músculos.',
+ quizIntro:'Oirás una pregunta, tendrás un poco de tiempo para responder en voz alta y después oirás la respuesta correcta.',
+ noSR:'El navegador no tiene reconocimiento de voz',
+ intro:'Gira el cuerpo, haz zoom y elige una raíz. La raíz se ilumina desde la médula espinal hasta el agujero de salida, sigue el trayecto del nervio, colorea su dermatoma y enciende los músculos que inerva (miotoma). Toca cualquiera de los <b id="musCount">…</b> músculos del modelo anatómico real para ver su nervio, sus raíces y el movimiento que realiza.',
+ rule1:`<h3>Por dónde sale cada raíz</h3>
+        <ul>
+          <li><span class="k">C1–C7</span>: <b>por encima</b> de la vértebra del mismo número</li>
+          <li><span class="k">C8</span>: entre C7 y T1 (no tiene vértebra propia)</li>
+          <li><span class="k">T1 y siguientes</span>: <b>por debajo</b> de la vértebra del mismo número</li>
+        </ul>
+        <p style="margin-top:8px">Por eso hay 7 vértebras cervicales pero 8 nervios cervicales. Total: 31 pares (8 C, 12 T, 5 L, 5 S, 1 Co).</p>`,
+ rule2:`<h3>Hernia discal: qué raíz se comprime</h3>
+        <ul>
+          <li>Cuello: C5–C6 → <span class="k">C6</span> · C6–C7 → <span class="k">C7</span></li>
+          <li>Zona lumbar: L4–L5 → <span class="k">L5</span> · L5–S1 → <span class="k">S1</span></li>
+        </ul>
+        <p style="margin-top:8px">En la columna lumbar, la hernia habitual (posterolateral) afecta a la raíz que sale por el nivel <b>siguiente</b>.</p>`,
+ rule3:`<h3>Reflejos para recordar</h3>
+        <ul>
+          <li><span class="k">S1–S2</span> “me ato el zapato” → aquíleo</li>
+          <li><span class="k">L3–L4</span> “pateo la puerta” → rotuliano</li>
+          <li><span class="k">C5–C6</span> “recojo palitos” → bicipital, braquiorradial</li>
+          <li><span class="k">C7–C8</span> “los pongo rectos” → tricipital</li>
+        </ul>`,
+ rule4:`<h3>Referencias en la piel</h3>
+        <ul>
+          <li><span class="k">C4</span> punta del hombro · <span class="k">C6</span> pulgar · <span class="k">C7</span> dedo medio · <span class="k">C8</span> meñique</li>
+          <li><span class="k">T4</span> pezones · <span class="k">T6</span> apófisis xifoides · <span class="k">T10</span> ombligo · <span class="k">T12/L1</span> ingle</li>
+          <li><span class="k">L4</span> maléolo medial · <span class="k">L5</span> dedo gordo del pie · <span class="k">S1</span> quinto dedo y talón</li>
+          <li><span class="k">S3–S5</span> zona “en silla de montar” alrededor del ano</li>
+        </ul>`,
+ rule5:`<h3>Respiración y esfínteres</h3>
+        <ul>
+          <li><span class="k">C3, C4, C5</span> mantienen vivo el diafragma (nervio frénico)</li>
+          <li><span class="k">T1–T12</span> intercostales y abdominales (tos, espiración forzada)</li>
+          <li><span class="k">S2, S3, S4</span> vejiga, intestino, erección (nervios pudendo y esplácnicos pélvicos)</li>
+          <li><span class="k">T1–L2</span> salida simpática</li>
+        </ul>`,
+ rule6:`<h3>Gradación de la fuerza muscular (MRC)</h3>
+        <div class="mrc">
+          <b>0</b><span>Sin contracción</span>
+          <b>1</b><span>Esbozo de contracción, sin movimiento</span>
+          <b>2</b><span>Movimiento sin gravedad</span>
+          <b>3</b><span>Movimiento contra la gravedad</span>
+          <b>4</b><span>Contra resistencia, disminuida</span>
+          <b>5</b><span>Fuerza normal</span>
+        </div>`,
+ foot:'Material educativo. Los dermatomas y miotomas se superponen y varían de una persona a otra; los mapas son esquemáticos y siguen los puntos clave de la clasificación ASIA / ISNCSCI. Los huesos, músculos, piel, vasos y órganos proceden del modelo anatómico <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/" target="_blank" rel="noopener">BodyParts3D</a>, © The Database Center for Life Science, con licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (preparación de mallas: Human Atlas / Dagno). Cuerpo femenino: órganos del Human Reference Atlas 3D Reference Organs, HuBMAP (CC BY 4.0), piel de MakeHuman (CC0), a través de <a href="https://github.com/MervinR07/open-anatomy-3d" target="_blank" rel="noopener">open-anatomy-3d</a> (CC BY 4.0), adaptados a este modelo. El esqueleto y los músculos del cuerpo femenino son los del modelo masculino de referencia. Las mallas se simplificaron y se les añadió un esqueleto de animación; los músculos que faltan en el modelo se muestran de forma esquemática. La médula y las raíces son esquemáticas. Cada músculo suele estar inervado por 2–3 raíces; aquí se muestran las principales. Abreviaturas: C = cervical, T = torácico, L = lumbar, S = sacro, Co = coccígeo.'
+})
