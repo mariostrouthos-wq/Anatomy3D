@@ -49,3 +49,7 @@
 - νεύρο: https://mariostrouthos-wq.github.io/Anatomy3D/#n=rad
 - βλάβη: https://mariostrouthos-wq.github.io/Anatomy3D/#les=n:cpn ή #les=r:L5 ή #les=c:C6
 - κλινικά σενάρια: #case · κουίζ στο 3D: #quiz
+
+## Google Play και App Store
+
+Ο φάκελος `store/` έχει ό,τι χρειάζεται για τα καταστήματα: κείμενα (`store/listing.md`), στιγμιότυπα, πολιτική απορρήτου (`privacy.html`), έργο Capacitor (`store/capacitor/`) και οδηγίες βήμα βήμα στα ελληνικά (`store/STORE.md`).

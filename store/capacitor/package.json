@@ -1,0 +1,22 @@
+{
+  "name": "anatomy3d-app",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Native wrapper (Capacitor) for the Anatomy 3D web app",
+  "type": "module",
+  "scripts": {
+    "prepare-www": "node prepare-www.mjs",
+    "android": "node prepare-www.mjs && npx cap sync android && npx cap open android",
+    "ios": "node prepare-www.mjs && npx cap sync ios && npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/ios": "^8.0.0",
+    "three": "0.170.0",
+    "three-mesh-bvh": "0.8.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0"
+  }
+}

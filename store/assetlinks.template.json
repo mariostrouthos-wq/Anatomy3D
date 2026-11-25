@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.mariostrouthos.anatomy3d",
+    "sha256_cert_fingerprints": ["ΒΑΛΕ_ΕΔΩ_ΤΟ_SHA256_ΑΠΟ_ΤΟ_PLAY_CONSOLE"]
+  }
+}]
