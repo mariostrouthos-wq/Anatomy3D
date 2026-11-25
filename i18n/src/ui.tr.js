@@ -126,5 +126,26 @@
   bpl:['Ağır çekme (motosiklet kazası) veya köklerin omurilikten kopması.','Gevşek, felçli kol; T1 koparsa Horner sendromu (pitoz, miyozis).','Kolun neredeyse tamamında duyu yok.','Biseps, brakioradiyalis ve triseps refleksleri: yok.'],
   erb:['Zor doğum (omuz distosisi) veya omuz üzerine düşme.','«Bahşiş isteyen garson» pozisyonu: omuz addüksiyonda ve iç rotasyonda, dirsek ekstansiyonda, önkol pronasyonda.','Kolun ve önkolun dış yüzünde uyuşukluk.','Biseps ve brakioradiyalis refleksleri: azalmış.'],
   klu:['Kolun ani yukarı çekilmesi (doğum, düşerken tutunma) veya Pancoast tümörü.','Tüm parmaklarda pençe el, elin küçük kaslarında atrofi, sıklıkla Horner sendromu.','Önkolun ve elin iç yüzünde uyuşukluk.','Parmak fleksör refleksi: azalmış.']
- }
+ },
+ lesTabSim:'Simülasyon', lesTabCase:'Klinik vakalar', casePt:'Hasta', caseQ:'Lezyon nerede?', caseHint:'kartta bir cevap seç',
+ caseN:'Vaka {0} / {1}', caseScore:'Doğru: {0} / {1}', caseWrong:'Hayır. Doğrusu: {0}.', caseNext:'Sonraki vaka ▶',
+ cases:[
+  ['Yaşlı bir kadın koltuk altına baskı yapan koltuk değnekleri kullanıyor. Dirseği, el bileğini ve parmakları açamıyor; başparmak yakınında el sırtında uyuşukluk var.','Düşük el ile birlikte zayıf triseps, radial sinirin yukarıda, koltuk altında, triseps dallarından önce hasar gördüğünü gösterir.'],
+  ['Suprakondiler kırığı olan bir kadın. Yumruk yaparken işaret ve orta parmak açık kalıyor. Avuç içinde başparmaktan orta parmağa kadar uyuşukluk var.','«Vaaz eli» ve dıştaki 3½ parmaktaki uyuşukluk median siniri gösterir.'],
+  ['Bütün gün dirseklerini masaya dayıyor. Yüzük ve serçe parmak pençe gibi bükülüyor, başparmak ile işaret parmağı arasında kâğıt tutamıyor ve serçe parmak uyuşuk.','Yalnızca 1½ parmakta uyuşukluk, önkolda yok: ulnar sinir. C8 kökü önkolun iç yüzünü de tutardı.'],
+  ['Omuz çıkığından sonra kolunu yana kaldıramıyor. Omuzun dış yüzünde küçük bir alanda uyuşukluk var.','Aksiller sinir humerusun cerrahi boynunu sarar. Deltoidin üzerindeki küçük uyuşuk alan ipucudur.'],
+  ['Mastektomiden sonra duvarı ittiğinde kürek kemiği göğüs duvarından ayrılıyor. Uyuşukluk yok.','Duyu kaybı olmadan kanatlı skapula: serratus anterioru innerve eden uzun torasik sinir.'],
+  ['Zor doğumdan sonra yenidoğan. Kol iç rotasyonda sarkıyor, dirsek düz ve avuç içi arkaya bakıyor.','«Bahşiş isteyen garson» pozisyonu brakiyal pleksusun üst trunkusunu (C5–C6) gösterir.'],
+  ['Düşerken bir dala tutundu. Şimdi bütün parmaklar pençe şeklinde, önkolun iç yüzü uyuşuk ve aynı tarafta göz kapağı düşük.','Tüm parmaklarda pençe ve Horner sendromu: alt trunkus (C8–T1).'],
+  ['Boyundan başparmağa yayılan ağrı. Dirsek fleksiyonu ve el bileği ekstansiyonunda güçsüzlük; brakioradiyalis refleksi azalmış.','Boyun ağrısı, uyuşuk başparmak ve azalmış brakioradiyalis refleksi: C6 kökü (C5–C6 diski).'],
+  ['Boyundan orta parmağa yayılan ağrı. Zayıf triseps ve azalmış triseps refleksi.','Orta parmak, triseps ve triseps refleksi: C7 kökü, en sık servikal radikülopati.'],
+  ['Saatlerce bacak bacak üstüne oturduktan sonra ayak parmaklarını sürüyor ve yürürken dizini yükseğe kaldırıyor. Ayak sırtı uyuşuk. Aşil refleksi normal, ayağın inversiyonu güçlü.','Güçlü inversiyonla (tibialis posterior, tibial sinir) düşük ayak, L5 kökünü değil ortak peroneal siniri gösterir.'],
+  ['Bacağın dış yüzünden ayak başparmağına yayılan bel ağrısı. Başparmak ekstansiyonu ve kalça abdüksiyonu zayıf; refleksler normal.','Kalça abdüksiyonu (gluteal kaslar) da zayıf: lezyon peroneal sinirde değil L5 kökünde.'],
+  ['Baldırın arkasından ayak tabanının dış kenarına yayılan bel ağrısı. Parmak ucunda duramıyor; Aşil refleksi yok.','Bel ağrısı, ayak tabanı dış kenarında uyuşukluk ve kaybolmuş Aşil refleksi: S1 kökü (L5–S1 diski).'],
+  ['Bacağın iç yüzüne yayılan bel ağrısı. Diz ekstansiyonu ve ayak dorsifleksiyonunda güçsüzlük; patella refleksi azalmış.','Azalmış patella refleksi, zayıf tibialis anterior ve bel ağrısı: L4 kökü. Femoral sinir tibialis anterioru innerve etmez.'],
+  ['Kasıktan kateterizasyondan sonra (hematom) yürürken diz boşalıyor ve uyluğun önü uyuşuk. Patella refleksi yok. Bel ağrısı yok.','Kasık girişiminden sonra uyluk önünde uyuşukluk, zayıf kuadriseps ve bel ağrısı yokluğu: femoral sinir.'],
+  ['Kalçaya yapılan enjeksiyondan sonra sol bacağı üzerinde durduğunda pelvis sağa düşüyor.','Trendelenburg bulgusu zayıf gluteus medius ve minimusu gösterir: superior gluteal sinir.'],
+  ['Sığ suya atladı. Dirseklerini büküyor ve el bileklerini kaldırıyor ama dirseklerini açamıyor, parmaklarını ve bacaklarını oynatamıyor. Başparmağa kadar hissediyor, daha aşağısını değil.','Biseps ve el bileği ekstansörleri çalışıyor, triseps çalışmıyor: en alt normal seviye C6.'],
+  ['Merdivenden düştü. Kollarını normal oynatıyor ama bacaklarını hiç oynatamıyor ve göbeğin altında hiçbir şey hissetmiyor.','Göbek T10 dermatomudur: T10 seviyesinde yaralanma.']
+ ]
 })

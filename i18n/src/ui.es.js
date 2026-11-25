@@ -126,5 +126,26 @@
   bpl:['Tracción grave (accidente de moto) o avulsión de las raíces de la médula.','Brazo flácido y paralizado; si se avulsiona T1, síndrome de Horner (ptosis, miosis).','Sin sensibilidad en casi todo el brazo.','Reflejos bicipital, braquiorradial y tricipital: abolidos.'],
   erb:['Parto difícil (distocia de hombros) o caída sobre el hombro.','Posición de «propina del camarero»: hombro en aducción y rotación interna, codo extendido, antebrazo en pronación.','Hipoestesia en la cara lateral del brazo y del antebrazo.','Reflejos bicipital y braquiorradial: disminuidos.'],
   klu:['Tracción brusca del brazo hacia arriba (parto, agarrarse al caer) o tumor de Pancoast.','Mano en garra de todos los dedos, atrofia de los músculos pequeños de la mano, a menudo síndrome de Horner.','Hipoestesia en la cara medial del antebrazo y de la mano.','Reflejo flexor de los dedos: disminuido.']
- }
+ },
+ lesTabSim:'Simulación', lesTabCase:'Casos clínicos', casePt:'El paciente', caseQ:'¿Dónde está la lesión?', caseHint:'elige una respuesta en la tarjeta',
+ caseN:'Caso {0} de {1}', caseScore:'Aciertos: {0} de {1}', caseWrong:'No. Correcto: {0}.', caseNext:'Siguiente caso ▶',
+ cases:[
+  ['Una mujer mayor usa muletas que presionan la axila. No puede extender el codo, la muñeca ni los dedos y tiene hipoestesia en el dorso de la mano junto al pulgar.','Mano caída junto con tríceps débil indica que el nervio radial está lesionado alto, en la axila, antes de sus ramas al tríceps.'],
+  ['Mujer con fractura supracondílea. Al cerrar el puño, el índice y el medio quedan extendidos. Tiene hipoestesia en la palma desde el pulgar hasta el medio.','La «mano de predicador» y la hipoestesia de los 3½ dedos laterales indican el nervio mediano.'],
+  ['Apoya los codos en el escritorio todo el día. El anular y el meñique se doblan en garra, no sujeta un papel entre el pulgar y el índice y el meñique está dormido.','Hipoestesia solo en 1½ dedos, sin hipoestesia del antebrazo: nervio cubital. La raíz C8 afectaría también el borde medial del antebrazo.'],
+  ['Tras una luxación de hombro no puede separar el brazo del cuerpo. Tiene hipoestesia en una pequeña zona de la cara lateral del hombro.','El nervio axilar rodea el cuello quirúrgico del húmero. La pequeña zona dormida sobre el deltoides es la clave.'],
+  ['Tras una mastectomía, la escápula se separa de la pared torácica al empujar la pared. No hay hipoestesia.','Escápula alada sin alteración sensitiva: nervio torácico largo, que inerva el serrato anterior.'],
+  ['Recién nacido tras un parto difícil. El brazo cuelga en rotación interna, con el codo extendido y la palma mirando hacia atrás.','La posición de «propina del camarero» indica el tronco superior del plexo braquial (C5–C6).'],
+  ['Se agarró a una rama al caer. Ahora todos los dedos están en garra, tiene hipoestesia en el borde medial del antebrazo y el párpado caído del mismo lado.','Garra de todos los dedos y síndrome de Horner: tronco inferior (C8–T1).'],
+  ['Dolor cervical que baja hasta el pulgar. Debilidad de la flexión del codo y de la extensión de la muñeca; reflejo braquiorradial disminuido.','Dolor cervical, pulgar dormido y reflejo braquiorradial disminuido: raíz C6 (disco C5–C6).'],
+  ['Dolor cervical que baja hasta el dedo medio. Tríceps débil y reflejo tricipital disminuido.','Dedo medio, tríceps y reflejo tricipital: raíz C7, la radiculopatía cervical más frecuente.'],
+  ['Tras horas con las piernas cruzadas, arrastra los dedos del pie y levanta mucho la rodilla al caminar. Tiene hipoestesia en el dorso del pie. El reflejo aquíleo es normal y la inversión del pie es fuerte.','Pie caído con inversión fuerte (tibial posterior, nervio tibial) indica el nervio peroneo común y no la raíz L5.'],
+  ['Lumbalgia que baja por la cara lateral de la pierna hasta el dedo gordo. Extensión del dedo gordo débil y abducción de la cadera débil; reflejos normales.','También está débil la abducción de la cadera (glúteos): la lesión está en la raíz L5, no en el nervio peroneo.'],
+  ['Lumbalgia que baja por la pantorrilla hasta el borde lateral de la planta. No puede ponerse de puntillas; falta el reflejo aquíleo.','Dolor lumbar, hipoestesia del borde lateral de la planta y reflejo aquíleo abolido: raíz S1 (disco L5–S1).'],
+  ['Lumbalgia que baja por la cara medial de la pierna. Debilidad de la extensión de la rodilla y de la flexión dorsal del pie; reflejo rotuliano disminuido.','Reflejo rotuliano disminuido con tibial anterior débil y dolor lumbar: raíz L4. El nervio femoral no inerva el tibial anterior.'],
+  ['Tras un cateterismo en la ingle (hematoma), la rodilla cede al caminar y tiene hipoestesia en la cara anterior del muslo. Falta el reflejo rotuliano. No le duele la espalda.','Muslo anterior dormido, cuádriceps débil y sin dolor lumbar tras un procedimiento en la ingle: nervio femoral.'],
+  ['Tras una inyección glútea, al apoyarse en la pierna izquierda la pelvis cae hacia la derecha.','El signo de Trendelenburg indica glúteo medio y menor débiles: nervio glúteo superior.'],
+  ['Se zambulló en aguas poco profundas. Flexiona los codos y levanta las muñecas, pero no extiende los codos ni mueve los dedos ni las piernas. Siente hasta el pulgar, no más abajo.','Bíceps y extensores de la muñeca funcionan, el tríceps no: el último nivel normal es C6.'],
+  ['Se cayó de una escalera. Mueve los brazos con normalidad pero nada las piernas y no siente nada por debajo del ombligo.','El ombligo es el dermatoma T10: lesión en el nivel T10.']
+ ]
 })

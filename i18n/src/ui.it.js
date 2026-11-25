@@ -126,5 +126,26 @@
   bpl:['Trazione grave (incidente in moto) o avulsione delle radici dal midollo.','Braccio flaccido e paralizzato; se T1 è avulsa, sindrome di Horner (ptosi, miosi).','Nessuna sensibilità su quasi tutto il braccio.','Riflessi bicipitale, brachioradiale e tricipitale: assenti.'],
   erb:['Parto difficile (distocia di spalla) o caduta sulla spalla.','Posizione del «cameriere che chiede la mancia»: spalla addotta e ruotata internamente, gomito esteso, avambraccio pronato.','Ipoestesia sul lato esterno del braccio e dell’avambraccio.','Riflessi bicipitale e brachioradiale: ridotti.'],
   klu:['Brusca trazione del braccio verso l’alto (parto, aggrapparsi cadendo) o tumore di Pancoast.','Mano ad artiglio di tutte le dita, atrofia dei piccoli muscoli della mano, spesso sindrome di Horner.','Ipoestesia sul lato mediale dell’avambraccio e della mano.','Riflesso dei flessori delle dita: ridotto.']
- }
+ },
+ lesTabSim:'Simulazione', lesTabCase:'Casi clinici', casePt:'Il paziente', caseQ:'Dov’è la lesione?', caseHint:'scegli una risposta nella scheda',
+ caseN:'Caso {0} di {1}', caseScore:'Corrette: {0} su {1}', caseWrong:'No. Corretta: {0}.', caseNext:'Caso successivo ▶',
+ cases:[
+  ['Un’anziana usa stampelle che premono sull’ascella. Non riesce a estendere gomito, polso e dita e ha ipoestesia sul dorso della mano vicino al pollice.','Mano cadente con tricipite debole significa che il nervo radiale è leso in alto, nell’ascella, prima dei rami per il tricipite.'],
+  ['Donna con frattura sovracondiloidea. Quando chiude il pugno, indice e medio restano estesi. Ha ipoestesia sul palmo dal pollice al medio.','La «mano benedicente» e l’ipoestesia delle 3½ dita laterali indicano il nervo mediano.'],
+  ['Si appoggia sui gomiti alla scrivania tutto il giorno. Anulare e mignolo si piegano ad artiglio, non trattiene un foglio tra pollice e indice e il mignolo è addormentato.','Ipoestesia solo in 1½ dita, senza ipoestesia dell’avambraccio: nervo ulnare. La radice C8 colpirebbe anche il lato mediale dell’avambraccio.'],
+  ['Dopo una lussazione della spalla non riesce ad alzare il braccio di lato. Ha ipoestesia in una piccola area sul lato esterno della spalla.','Il nervo ascellare gira intorno al collo chirurgico dell’omero. La piccola area addormentata sopra il deltoide è la chiave.'],
+  ['Dopo una mastectomia, la scapola si stacca dalla parete toracica quando spinge contro il muro. Non c’è ipoestesia.','Scapola alata senza disturbi sensitivi: nervo toracico lungo, che innerva il dentato anteriore.'],
+  ['Neonato dopo un parto difficile. Il braccio pende ruotato internamente, con il gomito esteso e il palmo rivolto indietro.','La posizione del «cameriere che chiede la mancia» indica il tronco superiore del plesso brachiale (C5–C6).'],
+  ['Si è aggrappato a un ramo cadendo. Ora tutte le dita sono ad artiglio, il lato mediale dell’avambraccio è addormentato e la palpebra è abbassata dallo stesso lato.','Artiglio di tutte le dita e sindrome di Horner: tronco inferiore (C8–T1).'],
+  ['Dolore cervicale che scende fino al pollice. Debolezza della flessione del gomito e dell’estensione del polso; riflesso brachioradiale ridotto.','Dolore cervicale, pollice addormentato e riflesso brachioradiale ridotto: radice C6 (disco C5–C6).'],
+  ['Dolore cervicale che scende fino al dito medio. Tricipite debole e riflesso tricipitale ridotto.','Dito medio, tricipite e riflesso tricipitale: radice C7, la radicolopatia cervicale più frequente.'],
+  ['Dopo ore a gambe accavallate, trascina le dita del piede e alza molto il ginocchio per camminare. Ha ipoestesia sul dorso del piede. Il riflesso achilleo è normale e l’inversione del piede è forte.','Piede cadente con inversione forte (tibiale posteriore, nervo tibiale) indica il nervo peroneo comune e non la radice L5.'],
+  ['Lombalgia che scende sul lato esterno della gamba fino all’alluce. Estensione dell’alluce debole e abduzione dell’anca debole; riflessi normali.','Anche l’abduzione dell’anca (glutei) è debole: la lesione è sulla radice L5, non sul nervo peroneo.'],
+  ['Lombalgia che scende dietro il polpaccio fino al bordo esterno della pianta. Non sta sulle punte; il riflesso achilleo è assente.','Lombalgia, ipoestesia del bordo esterno della pianta e riflesso achilleo assente: radice S1 (disco L5–S1).'],
+  ['Lombalgia che scende sul lato mediale della gamba. Debolezza dell’estensione del ginocchio e della dorsiflessione del piede; riflesso rotuleo ridotto.','Riflesso rotuleo ridotto con tibiale anteriore debole e lombalgia: radice L4. Il nervo femorale non innerva il tibiale anteriore.'],
+  ['Dopo un cateterismo all’inguine (ematoma), il ginocchio cede camminando e la parte anteriore della coscia è addormentata. Il riflesso rotuleo è assente. Niente mal di schiena.','Coscia anteriore addormentata, quadricipite debole e nessuna lombalgia dopo una procedura all’inguine: nervo femorale.'],
+  ['Dopo un’iniezione nel gluteo, quando sta sulla gamba sinistra il bacino cade verso destra.','Il segno di Trendelenburg indica medio e piccolo gluteo deboli: nervo gluteo superiore.'],
+  ['Si è tuffato in acqua bassa. Flette i gomiti e solleva i polsi, ma non estende i gomiti e non muove né le dita né le gambe. Sente fino al pollice, non più giù.','Bicipite ed estensori del polso funzionano, il tricipite no: l’ultimo livello normale è C6.'],
+  ['È caduta da una scala. Muove normalmente le braccia ma per niente le gambe e non sente nulla sotto l’ombelico.','L’ombelico è il dermatomero T10: lesione al livello T10.']
+ ]
 })

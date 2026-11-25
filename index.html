@@ -28,7 +28,7 @@
   var h=document.documentElement; h.lang=L; h.dir=L==='ar'?'rtl':'ltr';
   window.I18N={ui:{},data:{}};
   if(/[?&]collect=1/.test(location.search)) window.__collect=new Set();
-  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=2"><\/script>');
+  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=3"><\/script>');
 })();
 </script>
 <script>
@@ -92,6 +92,27 @@ const UI_EL={
  lesCordRefl:'Στην αρχή χαμένα κάτω από τη βλάβη (νωτιαία καταπληξία)· μετά από μέρες ή εβδομάδες ζωηρά, με κλόνο και θετικό σημείο Babinski.',
  lesCordSens:'Καμία αισθητικότητα κάτω από το δερμοτόμιο {0}, ούτε γύρω από τον πρωκτό (Ι4–Ι5).',
  lesNow:'παράλυτοι μύες: {0} · αδύναμοι: {1}', lesNumbNow:'μπλε: μούδιασμα',
+ lesTabSim:'Προσομοίωση', lesTabCase:'Κλινικά σενάρια', casePt:'Ο ασθενής', caseQ:'Πού είναι η βλάβη;', caseHint:'διάλεξε απάντηση στην κάρτα',
+ caseN:'Σενάριο {0} από {1}', caseScore:'Σωστά: {0} από {1}', caseWrong:'Όχι. Σωστό: {0}.', caseNext:'Επόμενο σενάριο ▶',
+ cases:[
+  ['Ηλικιωμένη χρησιμοποιεί πατερίτσες που πιέζουν τη μασχάλη. Δεν μπορεί να τεντώσει τον αγκώνα, τον καρπό και τα δάχτυλα· έχει μούδιασμα στη ράχη του χεριού κοντά στον αντίχειρα.','Πτώση καρπού μαζί με αδύναμο τρικέφαλο σημαίνει ότι το κερκιδικό πάσχει ψηλά, στη μασχάλη, πριν δώσει κλάδους στον τρικέφαλο.'],
+  ['Γυναίκα με υπερκονδύλιο κάταγμα. Όταν κλείνει τη γροθιά, ο δείκτης και ο μέσος μένουν τεντωμένοι. Έχει μούδιασμα στην παλάμη, από τον αντίχειρα ως τον μέσο.','Το «χέρι ευλογίας» και το μούδιασμα στα 3½ έξω δάχτυλα δείχνουν το μέσο νεύρο.'],
+  ['Ακουμπά συνέχεια τους αγκώνες στο γραφείο. Ο παράμεσος και ο μικρός λυγίζουν σαν νύχι, δεν κρατά χαρτί ανάμεσα στον αντίχειρα και τον δείκτη και έχει μούδιασμα στον μικρό.','Μούδιασμα μόνο στο 1½ δάχτυλο, χωρίς μούδιασμα στο αντιβράχιο: ωλένιο νεύρο. Η ρίζα Α8 θα έπιανε και την έσω πλευρά του αντιβραχίου.'],
+  ['Μετά από εξάρθρημα του ώμου δεν μπορεί να σηκώσει το χέρι στο πλάι. Έχει μούδιασμα σε ένα μικρό σημείο στην έξω πλευρά του ώμου.','Το μασχαλιαίο νεύρο τυλίγεται γύρω από τον χειρουργικό αυχένα του βραχιονίου. Το μικρό μουδιασμένο σημείο πάνω από τον δελτοειδή είναι το κλειδί.'],
+  ['Μετά από μαστεκτομή, η ωμοπλάτη ξεκολλά από το θωρακικό τοίχωμα όταν η ασθενής σπρώχνει τον τοίχο. Δεν έχει μούδιασμα.','Πτερυγοειδής ωμοπλάτη χωρίς αισθητική διαταραχή: μακρύ θωρακικό νεύρο, που νευρώνει τον πρόσθιο οδοντωτό.'],
+  ['Νεογέννητο μετά από δύσκολο τοκετό. Το χέρι κρέμεται σε έσω στροφή, με τον αγκώνα τεντωμένο και την παλάμη να κοιτάζει πίσω.','Η «θέση του σερβιτόρου» δείχνει το άνω στέλεχος του βραχιονίου πλέγματος (Α5–Α6).'],
+  ['Πιάστηκε από ένα κλαδί όταν έπεφτε. Τώρα όλα τα δάχτυλα έχουν σχήμα νυχιού, έχει μούδιασμα στην έσω πλευρά του αντιβραχίου και πεσμένο βλέφαρο στην ίδια πλευρά.','Νύχι σε όλα τα δάχτυλα και σύνδρομο Horner: κάτω στέλεχος (Α8–Θ1).'],
+  ['Πόνος από τον αυχένα που κατεβαίνει ως τον αντίχειρα. Αδυναμία στην κάμψη του αγκώνα και στην έκταση του καρπού· μειωμένο βραχιονοκερκιδικό αντανακλαστικό.','Πόνος από τον αυχένα, μούδιασμα στον αντίχειρα και μειωμένο βραχιονοκερκιδικό: ρίζα Α6 (δίσκος Α5–Α6).'],
+  ['Πόνος από τον αυχένα που κατεβαίνει ως τον μέσο δάχτυλο. Αδύναμος τρικέφαλος και μειωμένο τρικεφαλικό αντανακλαστικό.','Μέσος δάχτυλος, τρικέφαλος και τρικεφαλικό: ρίζα Α7, η πιο συχνή αυχενική ριζοπάθεια.'],
+  ['Μετά από ώρες με σταυρωμένα πόδια, σέρνει τα δάχτυλα του ποδιού και σηκώνει ψηλά το γόνατο για να περπατήσει. Έχει μούδιασμα στη ράχη του ποδιού. Το αχίλλειο είναι φυσιολογικό και η αναστροφή του ποδιού δυνατή.','Πτώση άκρου ποδός με δυνατή αναστροφή (οπίσθιος κνημιαίος, κνημιαίο νεύρο) σημαίνει κοινό περονιαίο νεύρο και όχι ρίζα Ο5.'],
+  ['Πόνος από τη μέση που κατεβαίνει στην έξω πλευρά της κνήμης ως το μεγάλο δάχτυλο. Αδύναμο σήκωμα του μεγάλου δαχτύλου και αδύναμη απαγωγή του ισχίου· τα αντανακλαστικά είναι φυσιολογικά.','Αδύναμη και η απαγωγή του ισχίου (γλουτιαίοι μύες): η βλάβη είναι στη ρίζα Ο5, όχι στο περονιαίο νεύρο.'],
+  ['Πόνος από τη μέση που κατεβαίνει στο πίσω μέρος της γάμπας ως την έξω πλευρά του πέλματος. Δεν μπορεί να σταθεί στις μύτες· το αχίλλειο λείπει.','Πόνος από τη μέση, μούδιασμα στην έξω πλευρά του πέλματος και χαμένο αχίλλειο: ρίζα Ι1 (δίσκος Ο5–Ι1).'],
+  ['Πόνος από τη μέση που κατεβαίνει στην έσω πλευρά της κνήμης. Αδυναμία στην έκταση του γόνατος και στη ραχιαία κάμψη του ποδιού· μειωμένο επιγονατιδικό.','Μειωμένο επιγονατιδικό με αδύναμο πρόσθιο κνημιαίο και πόνο από τη μέση: ρίζα Ο4. Το μηριαίο νεύρο δεν νευρώνει τον πρόσθιο κνημιαίο.'],
+  ['Μετά από καθετηριασμό στη βουβωνική χώρα (αιμάτωμα), το γόνατο λυγίζει στη βάδιση και έχει μούδιασμα στο μπροστινό μέρος του μηρού. Το επιγονατιδικό λείπει. Δεν πονά η μέση.','Μούδιασμα στον πρόσθιο μηρό, αδύναμος τετρακέφαλος και καθόλου πόνος στη μέση μετά από επέμβαση στη βουβωνική χώρα: μηριαίο νεύρο.'],
+  ['Μετά από ένεση στον γλουτό, όταν στέκεται στο αριστερό πόδι η λεκάνη πέφτει προς τα δεξιά.','Το σημείο Trendelenburg δείχνει αδύναμο μέσο και ελάσσονα γλουτιαίο: άνω γλουτιαίο νεύρο.'],
+  ['Βούτηξε σε ρηχά νερά. Λυγίζει τους αγκώνες και σηκώνει τους καρπούς, αλλά δεν τεντώνει τους αγκώνες και δεν κινεί δάχτυλα ούτε πόδια. Νιώθει ως τον αντίχειρα, όχι πιο κάτω.','Ο δικέφαλος και οι εκτείνοντες τον καρπό δουλεύουν, ο τρικέφαλος όχι: το τελευταίο φυσιολογικό επίπεδο είναι το Α6.'],
+  ['Έπεσε από σκάλα. Κινεί κανονικά τα χέρια αλλά καθόλου τα πόδια και δεν νιώθει τίποτα κάτω από τον αφαλό.','Ο αφαλός είναι το δερμοτόμιο Θ10: κάκωση στο επίπεδο Θ10.']
+ ],
  les:{
   ax:['Κάταγμα του χειρουργικού αυχένα του βραχιονίου ή εξάρθρημα του ώμου.','Αδυναμία απαγωγής του ώμου, ατροφία του δελτοειδούς («τετράγωνος» ώμος).','Μούδιασμα στην έξω πλευρά του ώμου, πάνω από τον δελτοειδή.',''],
   mc:['Σπάνια μόνη της· τραύμα ή διάταση στη μασχάλη.','Αδυναμία κάμψης του αγκώνα και υπτιασμού (δικέφαλος, βραχιόνιος).','Μούδιασμα στην έξω πλευρά του αντιβραχίου.','Δικεφαλικό: μειωμένο.'],
@@ -235,6 +256,13 @@ html:not([lang=el]) td.lv small{display:none}
 .les-sel{display:flex;gap:10px;align-items:center;margin:14px 0 6px;font-weight:600;font-size:14px}.les-sel select{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);padding:0 10px;font:inherit;font-weight:500;color:inherit}
 .les-lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin:8px 0 4px}.les-lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
 .now .numb{color:#8db8ff;font-weight:600}
+.les-tabs{display:flex;gap:6px;margin:12px 0 2px}.les-tabs button{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:14px;cursor:pointer}.les-tabs button[aria-selected=true]{background:var(--rc);border-color:var(--rc);color:#fff}
+.case-top{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin:12px 0 0;font-weight:600}
+.case-v .txt{font-size:16.5px;font-weight:600}.case-ql{margin:12px 0 6px}
+.case-opts{display:grid;gap:8px}.case-o{min-height:46px;text-align:start;padding:8px 14px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);font-size:15px;cursor:pointer}
+.case-o:hover:not(:disabled){border-color:var(--rc)}.case-o:disabled{cursor:default;opacity:.65}.case-o.ok{opacity:1;border-color:#1f9d55;background:color-mix(in srgb,#1f9d55 14%,var(--surface))}.case-o.bad{opacity:1;border-color:#d64545;background:color-mix(in srgb,#d64545 12%,var(--surface))}
+.case-res{margin:12px 0 4px;padding:12px 14px;border-radius:12px;font-size:14.5px}.case-res.ok{background:color-mix(in srgb,#1f9d55 12%,var(--surface));border:1px solid #1f9d55}.case-res.bad{background:color-mix(in srgb,#d64545 10%,var(--surface));border:1px solid #d64545}
+.case-next{margin-top:14px;width:100%;min-height:46px;font-weight:700;background:var(--rc);color:#fff;border:0;border-radius:10px;cursor:pointer}
 
 .sec{margin-top:36px}.sec h2{font-size:24px;font-weight:700;margin-bottom:14px}
 .rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -1722,8 +1750,8 @@ function lesNames(set){ const a=[...new Set([...set].map(shortNm))].sort((x,y)=>
 function lesOff(){ if(!LES) return; LES=null; LESN=null; lesBtn.setAttribute('aria-pressed','false');
   NG.forEach((g,i)=>{ nervMesh.geometry.groups[i].materialIndex=0; }); musLabs.clear(); }
 function lesExit(){ lesOff(); nowEl.hidden=true; const c=window.currentRoot(); if(c) select(c); }
-function lesApply(key){ if(!/^[nprc]:/.test(key)) return; orgUnpick(); clearAttach(); if(PLAY) endPlay(); HOLD=[]; nervClear();
-  const [k,id]=key.split(':'); LES=key; lesLast=key; lesBtn.setAttribute('aria-pressed','true');
+function lesApply(key,quiet){ if(!/^[nprc]:/.test(key)) return; orgUnpick(); clearAttach(); if(PLAY) endPlay(); HOLD=[]; nervClear();
+  const [k,id]=key.split(':'); LES=key; if(!quiet) lesLast=key; lesBtn.setAttribute('aria-pressed','true');
   const para=new Set(), weak=new Set(); let bil=false, numb=()=>false, nfam=null;
   if(k==='n'){ musclesOf(id).forEach(m=>para.add(m)); const f=new Set(famOf(id)), T=TER(); numb=v=>T[v]!=null&&f.has(T[v]); nfam=f; }
   else if(k==='p'){ const rs=LES_PL[id]; musclesOf('bpl').forEach(m=>{ const n=m.roots.filter(r=>rs.includes(r)).length; if(n) (n===m.roots.length?para:weak).add(m); });
@@ -1752,14 +1780,13 @@ function lesApply(key){ if(!/^[nprc]:/.test(key)) return; orgUnpick(); clearAtta
   const t=lesTitle(key), I=lesInfo(key);
   nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true;
   nowTxt.innerHTML=`<b>${esc(t)}</b> · ${tx('lesNow',para.size,weak.size)}${nn?` · <span class="numb">${tx('lesNumbNow')}</span>`:''}`;
-  renderLes(key,para,weak,I);
+  if(quiet) return {t,I,para,weak,nn};
+  LMODE='sim'; renderLes(key,para,weak,I);
   if(voiceOn&&!LN&&spkReady) say([clean(t)+'.',clean(I.sign),nn?clean(I.sens):'',clean(I.refl)].filter(Boolean)); }
-function renderLes(key,para,weak,I){ const el=document.getElementById('detail'), C=tx('les');
-  const opt=k=>`<option value="${k}"${k===key?' selected':''}>${esc(lesTitle(k))}</option>`, grp=(lbl,ks)=>`<optgroup label="${esc(lbl)}">${ks.map(opt).join('')}</optgroup>`;
-  el.innerHTML=`<div class="les-h"><h3>🩺 ${tx('lesH')}</h3><button class="nb" id="lesX" aria-label="${tx('lesExit')}">✕</button></div>
-  <label class="les-sel"><span>${tx('lesPick')}</span><select id="lesSel">${grp(tx('lesGrpUL'),LES_UL.map(i=>'n:'+i))}${grp(tx('lesGrpPl'),['p:erb','p:klu','p:bpl'])}${grp(tx('lesGrpLL'),LES_LL.map(i=>'n:'+i))}${grp(tx('lesGrpR'),LES_R.map(i=>'r:'+i))}${grp(tx('lesGrpSC'),LES_SC.map(i=>'c:'+i))}</select></label>
-  <div class="les-lg"><span><i style="background:#5b6472"></i>${tx('lgPara')}</span><span><i style="background:#f2a03d"></i>${tx('lgWeak')}</span><span><i style="background:#2f7df6"></i>${tx('lgNumb')}</span></div>
-  <div class="move"><div class="lbl">${tx('lesSign')}</div><div class="txt">${esc(I.sign)}</div></div>
+const lesHead=()=>`<div class="les-h"><h3>🩺 ${tx('lesH')}</h3><button class="nb" id="lesX" aria-label="${tx('lesExit')}">✕</button></div>
+  <div class="les-tabs" role="tablist"><button type="button" role="tab" data-m="sim" aria-selected="${LMODE==='sim'}">${tx('lesTabSim')}</button><button type="button" role="tab" data-m="case" aria-selected="${LMODE==='case'}">${tx('lesTabCase')}</button></div>`;
+const lesLegend=()=>`<div class="les-lg"><span><i style="background:#5b6472"></i>${tx('lgPara')}</span><span><i style="background:#f2a03d"></i>${tx('lgWeak')}</span><span><i style="background:#2f7df6"></i>${tx('lgNumb')}</span></div>`;
+const lesBody=(I,para,weak)=>`<div class="move"><div class="lbl">${tx('lesSign')}</div><div class="txt">${esc(I.sign)}</div></div>
   <dl class="facts">
     <div class="fact wide"><dt class="lbl">${tx('lesCause')}</dt><dd>${esc(I.cause)}</dd></div>
     <div class="fact"><dt class="lbl">${tx('lesSens')}</dt><dd>${esc(I.sens)}</dd></div>
@@ -1767,11 +1794,52 @@ function renderLes(key,para,weak,I){ const el=document.getElementById('detail'),
     <div class="fact wide"><dt class="lbl">${tx('lesPara')} (${para.size})</dt><dd>${lesNames(para)}</dd></div>
     <div class="fact wide"><dt class="lbl">${tx('lesWeak')} (${weak.size})</dt><dd>${lesNames(weak)}</dd></div>
   </dl>${I.note?`<div class="note"><span class="lbl">${tx('lblNote')}</span>${esc(I.note)}</div>`:''}`;
-  el.querySelector('#lesX').onclick=lesExit; el.querySelector('#lesSel').onchange=e=>lesApply(e.target.value); }
+function lesWire(el){ el.querySelector('#lesX').onclick=lesExit;
+  el.querySelectorAll('.les-tabs button').forEach(b=>b.onclick=()=>{ if(b.dataset.m===LMODE) return; if(b.dataset.m==='case') caseShow(); else lesApply(lesLast); }); }
+function renderLes(key,para,weak,I){ const el=document.getElementById('detail');
+  const opt=k=>`<option value="${k}"${k===key?' selected':''}>${esc(lesTitle(k))}</option>`, grp=(lbl,ks)=>`<optgroup label="${esc(lbl)}">${ks.map(opt).join('')}</optgroup>`;
+  el.innerHTML=lesHead()+`
+  <label class="les-sel"><span>${tx('lesPick')}</span><select id="lesSel">${grp(tx('lesGrpUL'),LES_UL.map(i=>'n:'+i))}${grp(tx('lesGrpPl'),['p:erb','p:klu','p:bpl'])}${grp(tx('lesGrpLL'),LES_LL.map(i=>'n:'+i))}${grp(tx('lesGrpR'),LES_R.map(i=>'r:'+i))}${grp(tx('lesGrpSC'),LES_SC.map(i=>'c:'+i))}</select></label>
+  ${lesLegend()}${lesBody(I,para,weak)}`;
+  lesWire(el); el.querySelector('#lesSel').onchange=e=>lesApply(e.target.value); }
+
+/* ================= 11ε. Κλινικά σενάρια: συμπτώματα → πού είναι η βλάβη → εξήγηση στο 3D ================= */
+// [σωστή βλάβη, τρεις παγίδες]· τα κείμενα (περιστατικό, κλειδί) στο tx('cases') με την ίδια σειρά
+const CASES=[['n:rad','r:C7','n:pin','n:uln'],['n:med','n:uln','r:C6','p:klu'],['n:uln','r:C8','n:med','p:klu'],['n:ax','n:ssc','r:C5','p:erb'],
+ ['n:lth','n:dsc','n:ssc','n:ax'],['p:erb','p:klu','n:ax','n:mc'],['p:klu','n:uln','r:C8','p:erb'],['r:C6','n:mc','n:med','r:C7'],['r:C7','n:rad','r:C6','r:C8'],
+ ['n:cpn','r:L5','n:sci','n:dpn'],['r:L5','n:cpn','r:S1','r:L4'],['r:S1','n:tib','r:L5','n:sci'],['r:L4','n:fem','r:L3','r:L5'],['n:fem','r:L4','n:obt','r:L3'],
+ ['n:sgl','n:igl','n:sci','r:L5'],['c:C6','c:C5','c:C7','r:C6'],['c:T10','c:T6','c:L1','c:T1']];
+var LMODE='sim', CS={order:null,i:0,ok:0,done:0,ans:null,opts:null};
+const shuf=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+function caseNeutral(){ orgUnpick(); clearAttach(); if(PLAY) endPlay(); HOLD=[]; nervClear(); musLabs.clear(); G.path.clear(); dynLabs.clear(); pulse=[];
+  MUSC.forEach(info=>info.parts.forEach(p=>setMat(p,0))); NG.forEach((g,i)=>{ nervMesh.geometry.groups[i].materialIndex=0; });
+  D.forEach(o=>ROOT[o.id].meshes.forEach(m=>{ m.material=nerveM; })); LESN=new Uint8Array(posA.count); paint();
+  ['lyMus','lySkin'].forEach(i=>{ const el=document.getElementById(i); if(!el.checked) el.click(); }); flyTo(v3(VIEWS.front[0]),v3(VIEWS.front[1])); }
+function caseShow(){ if(!CS.order) CS.order=shuf(CASES.map((_,i)=>i));
+  const ci=CS.order[CS.i%CS.order.length], c=CASES[ci], T=tx('cases')[ci];
+  LES='q:'+ci; LMODE='case'; lesBtn.setAttribute('aria-pressed','true'); CS.ans=null; CS.opts=shuf(c); caseNeutral();
+  nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true; nowTxt.innerHTML=`<b>${tx('caseQ')}</b> · <i>${tx('caseHint')}</i>`;
+  renderCase(ci); if(voiceOn&&!LN&&spkReady) say([T[0],tx('caseQ')]); }
+function renderCase(ci){ const el=document.getElementById('detail'), c=CASES[ci], T=tx('cases')[ci], a=CS.ans;
+  let res='';
+  if(a){ const ok=a===c[0];
+    res=`<div class="case-res ${ok?'ok':'bad'}" role="status"><b>${ok?tx('qRight'):tx('caseWrong',esc(lesTitle(c[0])))}</b> ${esc(T[1])}</div>
+    ${lesLegend()}${lesBody(CS.info.I,CS.info.para,CS.info.weak)}`; }
+  el.innerHTML=lesHead()+`<div class="case-top"><span>${tx('caseN',(CS.i%CASES.length)+1,CASES.length)}</span><span>${tx('caseScore',CS.ok,CS.done)}</span></div>
+  <div class="move case-v"><div class="lbl">${tx('casePt')}</div><div class="txt">${esc(T[0])}</div></div>
+  <div class="lbl case-ql">${tx('caseQ')}</div>
+  <div class="case-opts">${CS.opts.map(k=>`<button type="button" class="case-o${a?(k===c[0]?' ok':k===a?' bad':''):''}" data-k="${k}"${a?' disabled':''}>${esc(lesTitle(k))}</button>`).join('')}</div>
+  ${res}${a?`<button type="button" class="vb case-next" id="caseNext">${tx('caseNext')}</button>`:''}`;
+  lesWire(el);
+  el.querySelectorAll('.case-o').forEach(b=>b.onclick=()=>caseAnswer(ci,b.dataset.k));
+  const nx=el.querySelector('#caseNext'); if(nx) nx.onclick=()=>{ CS.i++; caseShow(); el.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'}); }; }
+function caseAnswer(ci,k){ if(CS.ans) return; const c=CASES[ci], ok=k===c[0]; CS.ans=k; CS.done++; if(ok) CS.ok++;
+  CS.info=lesApply(c[0],true); LES='q:'+ci; renderCase(ci);
+  if(voiceOn&&!LN&&spkReady) say([ok?tx('qRight'):clean(tx('caseWrong',lesTitle(c[0]))),clean(tx('cases')[ci][1])]); }
 const lesBtn=document.getElementById('lesBtn'); lesBtn.title=tx('lesTip');
-lesBtn.addEventListener('click',()=>{ if(LES) lesExit(); else lesApply(lesLast); });
+lesBtn.addEventListener('click',()=>{ if(LES) lesExit(); else if(LMODE==='case') caseShow(); else lesApply(lesLast); });
 document.getElementById('nowClose').addEventListener('click',()=>{ if(LES) lesExit(); });
-window.__les={apply:lesApply,off:lesExit,dbg:()=>({T:TER(),P:posA,N:nrmA}),UL:LES_UL,LL:LES_LL,R:LES_R,SC:LES_SC};
+window.__les={apply:lesApply,cs:()=>{ caseShow(); return CS; },ans:k=>caseAnswer(+LES.slice(2),k),CASES,off:lesExit,dbg:()=>({T:TER(),P:posA,N:nrmA}),UL:LES_UL,LL:LES_LL,R:LES_R,SC:LES_SC};
 
 
 { const inp=document.getElementById('musSearch'), dl=document.getElementById('musList');

@@ -126,5 +126,26 @@
   bpl:['Severe traction (motorcycle accident) or avulsion of the roots from the cord.','Flaccid, paralysed arm; if T1 is avulsed, Horner syndrome (ptosis, miosis).','No sensation over almost the whole arm.','Biceps, brachioradialis and triceps reflexes: absent.'],
   erb:['Difficult birth (shoulder dystocia) or a fall onto the shoulder.','“Waiter’s tip” position: shoulder adducted and internally rotated, elbow extended, forearm pronated.','Numbness on the lateral arm and forearm.','Biceps and brachioradialis reflexes: reduced.'],
   klu:['Sudden upward pull of the arm (birth, grabbing to break a fall) or Pancoast tumour.','Claw hand of all fingers, wasting of the small hand muscles, often Horner syndrome.','Numbness on the medial forearm and hand.','Finger flexor reflex: reduced.']
- }
+ },
+ lesTabSim:'Simulation', lesTabCase:'Clinical cases', casePt:'The patient', caseQ:'Where is the lesion?', caseHint:'pick an answer on the card',
+ caseN:'Case {0} of {1}', caseScore:'Correct: {0} of {1}', caseWrong:'No. Correct: {0}.', caseNext:'Next case ▶',
+ cases:[
+  ['An elderly woman uses crutches that press into the armpit. She cannot straighten the elbow, wrist or fingers and has numbness on the back of the hand near the thumb.','Wrist drop together with a weak triceps means the radial nerve is damaged high up, in the axilla, before its branches to the triceps.'],
+  ['A woman with a supracondylar fracture. When she makes a fist, the index and middle fingers stay straight. She has numbness on the palm from the thumb to the middle finger.','The “hand of benediction” and numbness of the lateral 3½ fingers point to the median nerve.'],
+  ['He leans on his elbows at the desk all day. The ring and little fingers curl like a claw, he cannot hold paper between thumb and index finger, and the little finger is numb.','Numbness only in 1½ fingers, with no numbness of the forearm: ulnar nerve. A C8 root lesion would also involve the medial forearm.'],
+  ['After a shoulder dislocation he cannot lift the arm out to the side. He has numbness in a small patch on the outer shoulder.','The axillary nerve winds around the surgical neck of the humerus. The small numb patch over the deltoid is the key.'],
+  ['After a mastectomy, the shoulder blade lifts off the chest wall when she pushes against a wall. There is no numbness.','Winged scapula with no sensory loss: long thoracic nerve, which supplies serratus anterior.'],
+  ['A newborn after a difficult delivery. The arm hangs internally rotated, with the elbow straight and the palm facing backwards.','The “waiter’s tip” position points to the upper trunk of the brachial plexus (C5–C6).'],
+  ['He grabbed a branch while falling. Now all fingers are clawed, the medial forearm is numb and the eyelid droops on the same side.','Claw of all fingers plus Horner syndrome: lower trunk (C8–T1).'],
+  ['Neck pain running down to the thumb. Weak elbow flexion and wrist extension; reduced brachioradialis reflex.','Neck pain, numb thumb and a reduced brachioradialis reflex: C6 root (C5–C6 disc).'],
+  ['Neck pain running down to the middle finger. Weak triceps and a reduced triceps reflex.','Middle finger, triceps and triceps reflex: C7 root, the most common cervical radiculopathy.'],
+  ['After hours with crossed legs, he drags his toes and lifts the knee high to walk. The dorsum of the foot is numb. The ankle reflex is normal and foot inversion is strong.','Foot drop with strong inversion (tibialis posterior, tibial nerve) means the common fibular nerve, not the L5 root.'],
+  ['Low back pain running down the outer leg to the big toe. Weak big-toe extension and weak hip abduction; reflexes are normal.','Hip abduction (gluteal muscles) is weak too: the lesion is at the L5 root, not the fibular nerve.'],
+  ['Low back pain running down the back of the calf to the outer sole. She cannot stand on tiptoe; the ankle reflex is absent.','Back pain, numbness of the outer sole and a lost ankle reflex: S1 root (L5–S1 disc).'],
+  ['Low back pain running down the inner leg. Weak knee extension and ankle dorsiflexion; reduced patellar reflex.','Reduced patellar reflex with a weak tibialis anterior and back pain: L4 root. The femoral nerve does not supply tibialis anterior.'],
+  ['After a groin catheterisation (haematoma), the knee buckles when walking and the front of the thigh is numb. The patellar reflex is absent. No back pain.','Numb anterior thigh, weak quadriceps and no back pain after a groin procedure: femoral nerve.'],
+  ['After a gluteal injection, when he stands on the left leg the pelvis drops to the right.','The Trendelenburg sign shows weak gluteus medius and minimus: superior gluteal nerve.'],
+  ['He dived into shallow water. He can bend the elbows and lift the wrists, but cannot straighten the elbows or move the fingers or legs. He feels down to the thumb, not below.','Biceps and wrist extensors work, triceps does not: the lowest normal level is C6.'],
+  ['She fell from a ladder. She moves her arms normally but not her legs at all, and feels nothing below the navel.','The navel is the T10 dermatome: injury at level T10.']
+ ]
 })

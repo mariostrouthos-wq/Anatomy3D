@@ -126,5 +126,26 @@
   bpl:['Schwerer Zug (Motorradunfall) oder Ausriss der Wurzeln aus dem Rückenmark.','Schlaffer, gelähmter Arm; bei Ausriss von T1 Horner-Syndrom (Ptosis, Miosis).','Keine Sensibilität an fast dem ganzen Arm.','Bizeps-, Radiusperiost- und Trizepsreflex: erloschen.'],
   erb:['Schwierige Geburt (Schulterdystokie) oder Sturz auf die Schulter.','„Kellnerhaltung“: Schulter adduziert und innenrotiert, Ellenbogen gestreckt, Unterarm proniert.','Taubheit an der Außenseite von Ober- und Unterarm.','Bizeps- und Radiusperiostreflex: abgeschwächt.'],
   klu:['Plötzlicher Zug des Arms nach oben (Geburt, Festhalten beim Sturz) oder Pancoast-Tumor.','Krallenhand aller Finger, Atrophie der kleinen Handmuskeln, oft Horner-Syndrom.','Taubheit an der Innenseite von Unterarm und Hand.','Fingerbeugereflex: abgeschwächt.']
- }
+ },
+ lesTabSim:'Simulation', lesTabCase:'Klinische Fälle', casePt:'Der Patient', caseQ:'Wo liegt die Läsion?', caseHint:'wähle eine Antwort auf der Karte',
+ caseN:'Fall {0} von {1}', caseScore:'Richtig: {0} von {1}', caseWrong:'Nein. Richtig: {0}.', caseNext:'Nächster Fall ▶',
+ cases:[
+  ['Eine ältere Frau benutzt Krücken, die in die Achsel drücken. Sie kann Ellenbogen, Handgelenk und Finger nicht strecken und hat Taubheit am Handrücken nahe dem Daumen.','Fallhand zusammen mit schwachem Triceps bedeutet: der N. radialis ist hoch geschädigt, in der Achsel, vor seinen Ästen zum Triceps.'],
+  ['Frau mit suprakondylärer Fraktur. Beim Faustschluss bleiben Zeige- und Mittelfinger gestreckt. Taubheit an der Handfläche vom Daumen bis zum Mittelfinger.','Schwurhand und Taubheit der radialen 3½ Finger sprechen für den N. medianus.'],
+  ['Er stützt sich den ganzen Tag mit den Ellenbogen auf den Schreibtisch. Ring- und Kleinfinger krallen sich, er kann kein Papier zwischen Daumen und Zeigefinger halten, der Kleinfinger ist taub.','Taubheit nur an 1½ Fingern, ohne Taubheit am Unterarm: N. ulnaris. Eine C8-Wurzel würde auch die Innenseite des Unterarms betreffen.'],
+  ['Nach einer Schulterluxation kann er den Arm nicht seitlich heben. Taubheit an einer kleinen Stelle außen an der Schulter.','Der N. axillaris windet sich um das Collum chirurgicum humeri. Die kleine taube Stelle über dem Deltoideus ist der Schlüssel.'],
+  ['Nach einer Mastektomie hebt sich das Schulterblatt von der Brustwand ab, wenn sie gegen eine Wand drückt. Keine Taubheit.','Scapula alata ohne Sensibilitätsstörung: N. thoracicus longus, der den Serratus anterior versorgt.'],
+  ['Neugeborenes nach schwieriger Geburt. Der Arm hängt innenrotiert, der Ellenbogen gestreckt, die Handfläche zeigt nach hinten.','Die „Kellnerhaltung“ spricht für den oberen Truncus des Plexus brachialis (C5–C6).'],
+  ['Er hielt sich im Fallen an einem Ast fest. Jetzt sind alle Finger gekrallt, die Innenseite des Unterarms ist taub und das Augenlid hängt auf derselben Seite.','Krallenstellung aller Finger und Horner-Syndrom: unterer Truncus (C8–T1).'],
+  ['Nackenschmerz, der bis in den Daumen zieht. Schwache Ellenbogenbeugung und Handgelenksstreckung; Radiusperiostreflex abgeschwächt.','Nackenschmerz, tauber Daumen und abgeschwächter Radiusperiostreflex: Wurzel C6 (Bandscheibe C5–C6).'],
+  ['Nackenschmerz, der bis in den Mittelfinger zieht. Schwacher Triceps und abgeschwächter Trizepssehnenreflex.','Mittelfinger, Triceps und Trizepssehnenreflex: Wurzel C7, die häufigste zervikale Radikulopathie.'],
+  ['Nach Stunden mit übergeschlagenen Beinen schleift er die Zehen und hebt beim Gehen das Knie hoch. Der Fußrücken ist taub. Der Achillessehnenreflex ist normal und die Inversion des Fußes kräftig.','Fallfuß mit kräftiger Inversion (Tibialis posterior, N. tibialis) bedeutet N. fibularis communis und nicht die Wurzel L5.'],
+  ['Kreuzschmerz, der an der Außenseite des Unterschenkels bis zur Großzehe zieht. Schwache Großzehenhebung und schwache Hüftabduktion; Reflexe normal.','Auch die Hüftabduktion (Glutealmuskeln) ist schwach: die Läsion liegt an der Wurzel L5, nicht am N. fibularis.'],
+  ['Kreuzschmerz, der hinten über die Wade bis zum äußeren Fußrand zieht. Sie kann nicht auf den Zehenspitzen stehen; der Achillessehnenreflex fehlt.','Kreuzschmerz, Taubheit am äußeren Fußrand und fehlender Achillessehnenreflex: Wurzel S1 (Bandscheibe L5–S1).'],
+  ['Kreuzschmerz, der an der Innenseite des Unterschenkels herabzieht. Schwache Kniestreckung und Dorsalextension des Fußes; Patellarsehnenreflex abgeschwächt.','Abgeschwächter Patellarsehnenreflex mit schwachem Tibialis anterior und Kreuzschmerz: Wurzel L4. Der N. femoralis versorgt den Tibialis anterior nicht.'],
+  ['Nach einer Katheteruntersuchung in der Leiste (Hämatom) knickt das Knie beim Gehen ein und die Vorderseite des Oberschenkels ist taub. Der Patellarsehnenreflex fehlt. Kein Kreuzschmerz.','Tauber vorderer Oberschenkel, schwacher Quadriceps und kein Kreuzschmerz nach einem Eingriff in der Leiste: N. femoralis.'],
+  ['Nach einer Gesäßinjektion sinkt das Becken nach rechts ab, wenn er auf dem linken Bein steht.','Das Trendelenburg-Zeichen zeigt schwache Gluteus medius und minimus: N. gluteus superior.'],
+  ['Er sprang in flaches Wasser. Er beugt die Ellenbogen und hebt die Handgelenke, kann aber die Ellenbogen nicht strecken und weder Finger noch Beine bewegen. Er spürt bis zum Daumen, nicht tiefer.','Biceps und Handgelenkstrecker arbeiten, der Triceps nicht: die unterste normale Höhe ist C6.'],
+  ['Sie fiel von einer Leiter. Sie bewegt die Arme normal, die Beine gar nicht, und spürt unterhalb des Nabels nichts.','Der Nabel ist das Dermatom T10: Läsion auf Höhe T10.']
+ ]
 })

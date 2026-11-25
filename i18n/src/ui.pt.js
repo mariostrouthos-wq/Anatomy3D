@@ -126,5 +126,26 @@
   bpl:['Tração grave (acidente de moto) ou avulsão das raízes da medula.','Braço flácido e paralisado; se T1 for avulsionada, síndrome de Horner (ptose, miose).','Sem sensibilidade em quase todo o braço.','Reflexos bicipital, braquiorradial e tricipital: abolidos.'],
   erb:['Parto difícil (distocia de ombro) ou queda sobre o ombro.','Posição de «gorjeta do garçom»: ombro aduzido e em rotação medial, cotovelo estendido, antebraço pronado.','Dormência na face lateral do braço e do antebraço.','Reflexos bicipital e braquiorradial: diminuídos.'],
   klu:['Tração brusca do braço para cima (parto, agarrar-se ao cair) ou tumor de Pancoast.','Mão em garra de todos os dedos, atrofia dos pequenos músculos da mão, muitas vezes síndrome de Horner.','Dormência na face medial do antebraço e da mão.','Reflexo flexor dos dedos: diminuído.']
- }
+ },
+ lesTabSim:'Simulação', lesTabCase:'Casos clínicos', casePt:'O paciente', caseQ:'Onde está a lesão?', caseHint:'escolha uma resposta no cartão',
+ caseN:'Caso {0} de {1}', caseScore:'Acertos: {0} de {1}', caseWrong:'Não. Correto: {0}.', caseNext:'Próximo caso ▶',
+ cases:[
+  ['Uma idosa usa muletas que pressionam a axila. Não consegue estender o cotovelo, o punho e os dedos e tem dormência no dorso da mão perto do polegar.','Mão caída junto com tríceps fraco significa que o nervo radial foi lesado alto, na axila, antes dos ramos para o tríceps.'],
+  ['Mulher com fratura supracondiliana. Ao fechar a mão, o indicador e o médio ficam estendidos. Tem dormência na palma do polegar ao médio.','A «mão de bênção» e a dormência dos 3½ dedos laterais apontam para o nervo mediano.'],
+  ['Apoia os cotovelos na mesa o dia todo. O anelar e o mínimo dobram em garra, não segura um papel entre o polegar e o indicador e o mínimo está dormente.','Dormência só em 1½ dedo, sem dormência do antebraço: nervo ulnar. A raiz C8 atingiria também a face medial do antebraço.'],
+  ['Após uma luxação do ombro não consegue levantar o braço para o lado. Tem dormência numa pequena área na face lateral do ombro.','O nervo axilar contorna o colo cirúrgico do úmero. A pequena área dormente sobre o deltoide é a chave.'],
+  ['Após uma mastectomia, a escápula se afasta da parede torácica quando ela empurra a parede. Não há dormência.','Escápula alada sem alteração sensitiva: nervo torácico longo, que inerva o serrátil anterior.'],
+  ['Recém-nascido após parto difícil. O braço pende em rotação medial, com o cotovelo estendido e a palma virada para trás.','A posição de «gorjeta do garçom» aponta para o tronco superior do plexo braquial (C5–C6).'],
+  ['Agarrou-se a um galho ao cair. Agora todos os dedos estão em garra, a face medial do antebraço está dormente e a pálpebra caída do mesmo lado.','Garra de todos os dedos e síndrome de Horner: tronco inferior (C8–T1).'],
+  ['Dor cervical que desce até o polegar. Fraqueza da flexão do cotovelo e da extensão do punho; reflexo braquiorradial diminuído.','Dor cervical, polegar dormente e reflexo braquiorradial diminuído: raiz C6 (disco C5–C6).'],
+  ['Dor cervical que desce até o dedo médio. Tríceps fraco e reflexo tricipital diminuído.','Dedo médio, tríceps e reflexo tricipital: raiz C7, a radiculopatia cervical mais comum.'],
+  ['Depois de horas com as pernas cruzadas, arrasta os dedos do pé e levanta muito o joelho para andar. Tem dormência no dorso do pé. O reflexo aquileu é normal e a inversão do pé é forte.','Pé caído com inversão forte (tibial posterior, nervo tibial) significa nervo fibular comum e não raiz L5.'],
+  ['Dor lombar que desce pela face lateral da perna até o hálux. Extensão do hálux fraca e abdução do quadril fraca; reflexos normais.','A abdução do quadril (glúteos) também está fraca: a lesão está na raiz L5, não no nervo fibular.'],
+  ['Dor lombar que desce pela panturrilha até a borda lateral da planta. Não fica na ponta dos pés; o reflexo aquileu está ausente.','Dor lombar, dormência na borda lateral da planta e reflexo aquileu abolido: raiz S1 (disco L5–S1).'],
+  ['Dor lombar que desce pela face medial da perna. Fraqueza da extensão do joelho e da dorsiflexão do pé; reflexo patelar diminuído.','Reflexo patelar diminuído com tibial anterior fraco e dor lombar: raiz L4. O nervo femoral não inerva o tibial anterior.'],
+  ['Após um cateterismo na virilha (hematoma), o joelho falseia ao andar e a frente da coxa está dormente. O reflexo patelar está ausente. Não tem dor lombar.','Coxa anterior dormente, quadríceps fraco e sem dor lombar após procedimento na virilha: nervo femoral.'],
+  ['Após uma injeção no glúteo, quando ele se apoia na perna esquerda a pelve cai para a direita.','O sinal de Trendelenburg mostra glúteo médio e mínimo fracos: nervo glúteo superior.'],
+  ['Mergulhou em água rasa. Flexiona os cotovelos e levanta os punhos, mas não estende os cotovelos nem mexe os dedos ou as pernas. Sente até o polegar, não abaixo.','Bíceps e extensores do punho funcionam, o tríceps não: o último nível normal é C6.'],
+  ['Caiu de uma escada. Mexe os braços normalmente mas não mexe as pernas e não sente nada abaixo do umbigo.','O umbigo é o dermátomo T10: lesão no nível T10.']
+ ]
 })
