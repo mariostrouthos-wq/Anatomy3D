@@ -150,5 +150,8 @@
  ],
  pracBtn:'🩺 Práctica', pracTip:'Práctica clínica: simulación de lesiones, casos clínicos y cuestionario en 3D', pracH:'Práctica clínica',
  qzTab:'Encuéntralo en 3D', qzAsk:'Señala el músculo: {0}', qzHint:'Tócalo en el modelo; gira el cuerpo si hace falta.', qzReg:'Región', qzN:'Pregunta {0}',
- qzRight:'¡Correcto! Este es el músculo «{0}».', qzNo:'No, este es el músculo «{0}».', qzShowMe:'Muéstramelo', qzShown:'El músculo «{0}» es el que está iluminado.', qzNext:'Siguiente músculo ▶', qzNone:'No hay músculos en esta región.'
+ qzRight:'¡Correcto! Este es el músculo «{0}».', qzNo:'No, este es el músculo «{0}».', qzShowMe:'Muéstramelo', qzShown:'El músculo «{0}» es el que está iluminado.', qzNext:'Siguiente músculo ▶', qzNone:'No hay músculos en esta región.',
+ prgH:'📈 Mi progreso', prgOk:'Aciertos', prgLearnt:'Aprendidos', prgSolved:'Resueltos', prgDue:'Para repasar ahora: {0}', prgWrongOnly:'Solo los que he fallado',
+ prgNoWrong:'No tienes errores que repasar. ¡Muy bien!', prgReset:'Reiniciar el progreso', prgSure:'¿Seguro? Toca otra vez para reiniciar',
+ prgNote:'Lo que fallas vuelve pronto; lo que sabes vuelve al cabo de 1, 3 y 7 días. Un músculo cuenta como «aprendido» cuando lo encuentras bien dos veces seguidas. El progreso se guarda solo en este dispositivo.'
 })

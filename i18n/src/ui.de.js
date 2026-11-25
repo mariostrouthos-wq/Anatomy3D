@@ -150,5 +150,8 @@
  ],
  pracBtn:'🩺 Üben', pracTip:'Klinisches Üben: Läsionssimulation, klinische Fälle und 3D-Quiz', pracH:'Klinisches Üben',
  qzTab:'Finde es in 3D', qzAsk:'Zeige den Muskel: {0}', qzHint:'Tippe ihn am Modell an; drehe den Körper, wenn nötig.', qzReg:'Region', qzN:'Frage {0}',
- qzRight:'Richtig! Das ist der {0}.', qzNo:'Nein, das ist der {0}.', qzShowMe:'Zeig es mir', qzShown:'Der {0} ist der hervorgehobene Muskel.', qzNext:'Nächster Muskel ▶', qzNone:'In dieser Region gibt es keine Muskeln.'
+ qzRight:'Richtig! Das ist der {0}.', qzNo:'Nein, das ist der {0}.', qzShowMe:'Zeig es mir', qzShown:'Der {0} ist der hervorgehobene Muskel.', qzNext:'Nächster Muskel ▶', qzNone:'In dieser Region gibt es keine Muskeln.',
+ prgH:'📈 Mein Fortschritt', prgOk:'Richtig', prgLearnt:'Gelernt', prgSolved:'Gelöst', prgDue:'Jetzt zu wiederholen: {0}', prgWrongOnly:'Nur meine Fehler',
+ prgNoWrong:'Keine Fehler zum Wiederholen. Gut gemacht!', prgReset:'Fortschritt zurücksetzen', prgSure:'Sicher? Zum Zurücksetzen noch einmal tippen',
+ prgNote:'Was du falsch beantwortest, kommt bald wieder; was du weißt, kommt nach 1, 3 und 7 Tagen wieder. Ein Muskel gilt als „gelernt“, wenn du ihn zweimal hintereinander richtig findest. Der Fortschritt bleibt auf diesem Gerät.'
 })

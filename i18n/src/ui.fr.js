@@ -150,5 +150,8 @@
  ],
  pracBtn:'🩺 Pratique', pracTip:'Pratique clinique : simulation de lésion, cas cliniques et quiz en 3D', pracH:'Pratique clinique',
  qzTab:'Trouve-le en 3D', qzAsk:'Montre le muscle : {0}', qzHint:'Touche-le sur le modèle ; fais tourner le corps si besoin.', qzReg:'Région', qzN:'Question {0}',
- qzRight:'Bravo ! C’est le muscle « {0} ».', qzNo:'Non, c’est le muscle « {0} ».', qzShowMe:'Montre-moi', qzShown:'Le muscle « {0} » est celui qui est éclairé.', qzNext:'Muscle suivant ▶', qzNone:'Aucun muscle dans cette région.'
+ qzRight:'Bravo ! C’est le muscle « {0} ».', qzNo:'Non, c’est le muscle « {0} ».', qzShowMe:'Montre-moi', qzShown:'Le muscle « {0} » est celui qui est éclairé.', qzNext:'Muscle suivant ▶', qzNone:'Aucun muscle dans cette région.',
+ prgH:'📈 Ma progression', prgOk:'Réussis', prgLearnt:'Appris', prgSolved:'Résolus', prgDue:'À revoir maintenant : {0}', prgWrongOnly:'Seulement mes erreurs',
+ prgNoWrong:'Aucune erreur à revoir. Bravo !', prgReset:'Réinitialiser la progression', prgSure:'Sûr ? Touche encore pour réinitialiser',
+ prgNote:'Ce que tu rates revient vite ; ce que tu sais revient après 1, 3 et 7 jours. Un muscle est « appris » quand tu le trouves deux fois de suite. La progression reste sur cet appareil.'
 })

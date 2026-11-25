@@ -28,7 +28,7 @@
   var h=document.documentElement; h.lang=L; h.dir=L==='ar'?'rtl':'ltr';
   window.I18N={ui:{},data:{}};
   if(/[?&]collect=1/.test(location.search)) window.__collect=new Set();
-  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=4"><\/script>');
+  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=5"><\/script>');
 })();
 </script>
 <script>
@@ -92,6 +92,9 @@ const UI_EL={
  lesCordRefl:'Στην αρχή χαμένα κάτω από τη βλάβη (νωτιαία καταπληξία)· μετά από μέρες ή εβδομάδες ζωηρά, με κλόνο και θετικό σημείο Babinski.',
  lesCordSens:'Καμία αισθητικότητα κάτω από το δερμοτόμιο {0}, ούτε γύρω από τον πρωκτό (Ι4–Ι5).',
  lesNow:'παράλυτοι μύες: {0} · αδύναμοι: {1}', lesNumbNow:'μπλε: μούδιασμα',
+ prgH:'📈 Η πρόοδός μου', prgOk:'Σωστά', prgLearnt:'Μαθημένοι', prgSolved:'Λυμένα', prgDue:'Για επανάληψη τώρα: {0}', prgWrongOnly:'Μόνο όσα έχω κάνει λάθος',
+ prgNoWrong:'Δεν έχεις λάθη για επανάληψη. Μπράβο!', prgReset:'Μηδένισε την πρόοδο', prgSure:'Σίγουρα; Πάτα ξανά για μηδενισμό',
+ prgNote:'Όσα απαντάς λάθος ξαναέρχονται σύντομα· όσα ξέρεις ξαναέρχονται μετά από 1, 3 και 7 ημέρες. «Μαθημένος» είναι ο μυς που βρήκες σωστά δύο φορές στη σειρά. Η πρόοδος μένει σε αυτή τη συσκευή.',
  pracBtn:'🩺 Εξάσκηση', pracTip:'Κλινική εξάσκηση: προσομοίωση βλάβης, κλινικά σενάρια και κουίζ στο 3D', pracH:'Κλινική εξάσκηση',
  qzTab:'Βρες στο 3D', qzAsk:'Δείξε τον μυ: {0}', qzHint:'Πάτα τον πάνω στο μοντέλο· γύρισε το σώμα αν χρειάζεται.', qzReg:'Περιοχή', qzN:'Ερώτηση {0}',
  qzRight:'Σωστά! Αυτός είναι ο μυς «{0}».', qzNo:'Όχι, αυτός είναι ο μυς «{0}».', qzShowMe:'Δείξε μου', qzShown:'Ο μυς «{0}» είναι αυτός που φωτίζεται.', qzNext:'Επόμενος μυς ▶', qzNone:'Δεν υπάρχουν μύες σε αυτή την περιοχή.',
@@ -265,6 +268,11 @@ html:not([lang=el]) td.lv small{display:none}
 .case-opts{display:grid;gap:8px}.case-o{min-height:46px;text-align:start;padding:8px 14px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);font-size:15px;cursor:pointer}
 .case-o:hover:not(:disabled){border-color:var(--rc)}.case-o:disabled{cursor:default;opacity:.65}.case-o.ok{opacity:1;border-color:#1f9d55;background:color-mix(in srgb,#1f9d55 14%,var(--surface))}.case-o.bad{opacity:1;border-color:#d64545;background:color-mix(in srgb,#d64545 12%,var(--surface))}
 .case-res{margin:12px 0 4px;padding:12px 14px;border-radius:12px;font-size:14.5px}.case-res.ok{background:color-mix(in srgb,#1f9d55 12%,var(--surface));border:1px solid #1f9d55}.case-res.bad{background:color-mix(in srgb,#d64545 10%,var(--surface));border:1px solid #d64545}
+.les-chk{display:flex;gap:8px;align-items:center;font-size:14px;margin:4px 0 2px}.les-chk input{width:18px;height:18px;accent-color:var(--rc)}
+.prg{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}.prg summary{cursor:pointer;font-weight:700;font-size:15px;min-height:36px;display:flex;align-items:center}
+.prg table{width:100%;min-width:0;border-collapse:collapse;font-size:13.5px;margin-top:6px}.prg th{text-align:start;font-size:12px;color:var(--muted);font-weight:700;padding:4px 6px 4px 0}.prg td{padding:5px 6px 5px 0;border-top:1px solid var(--line);white-space:nowrap}.prg td:first-child{white-space:normal}.prg tr.all td{border-top:0}
+.prg-bar{display:inline-block;width:56px;height:7px;border-radius:4px;background:var(--line);vertical-align:middle;overflow:hidden}.prg-bar i{display:block;height:100%;background:#1f9d55}
+.prg-n{font-size:13px;color:var(--muted);margin:8px 0 0}.prg-reset{margin-top:10px;min-height:38px;font-size:13.5px}
 .qz-h{font-size:13px;color:var(--muted);margin-top:4px}.qz-b{display:grid;gap:8px;margin-top:12px}.qz-b .case-next{margin-top:0}
 .case-next{margin-top:14px;width:100%;min-height:46px;font-weight:700;background:var(--rc);color:#fff;border:0;border-radius:10px;cursor:pointer}
 
@@ -1807,6 +1815,33 @@ function renderLes(key,para,weak,I){ const el=document.getElementById('detail');
   ${lesLegend()}${lesBody(I,para,weak)}`;
   lesWire(el); el.querySelector('#lesSel').onchange=e=>lesApply(e.target.value); }
 
+/* ================= 11ε0. Πρόοδος και επανάληψη (Leitner): ό,τι απαντάς λάθος ξανάρχεται σύντομα ================= */
+// αποθηκεύεται μόνο σε αυτή τη συσκευή· κλειδιά: ελληνικό όνομα μυός (ίδιο σε όλες τις γλώσσες) και αριθμός σεναρίου
+const PRG=(()=>{ let d=null; try{ d=JSON.parse(localStorage.getItem('v3dProg')); }catch(e){} d=d&&typeof d==='object'?d:{}; d.q=d.q||{}; d.c=d.c||{}; return d; })();
+const prgSave=()=>{ try{ localStorage.setItem('v3dProg',JSON.stringify(PRG)); }catch(e){} };
+const PRG_IV=[0,6e5,864e5,2592e5,6048e5]; // 0, 10 λεπτά, 1, 3 και 7 ημέρες
+function prgRec(kind,key,ok){ const m=PRG[kind], r=m[key]||(m[key]={n:0,ok:0,b:0,d:0}); r.n++; if(ok){ r.ok++; r.b=Math.min(4,r.b+1); } else r.b=0; r.d=Date.now()+PRG_IV[r.b]; prgSave(); }
+// σειρά: λάθη που ήρθε η ώρα τους → επαναλήψεις που ήρθε η ώρα τους → καινούργια → τα υπόλοιπα
+function prgPick(items,kind,keyOf,avoid){ const now=Date.now(), m=PRG[kind], G=[[],[],[],[]];
+  items.forEach(i=>{ if(avoid&&avoid.includes(i)&&items.length>avoid.length) return; const r=m[keyOf(i)]; G[!r?2:r.d>now?3:r.b===0?0:1].push(i); });
+  if(G[0].length&&G[2].length&&Math.random()<0.3) return G[2][Math.floor(Math.random()*G[2].length)];
+  const g=G.find(a=>a.length)||items; return g[Math.floor(Math.random()*g.length)]; }
+const prgDueWrong=(items,kind,keyOf)=>items.filter(i=>{ const r=PRG[kind][keyOf(i)]; return r&&r.b===0; });
+function prgHtml(kind){ let rows='', tot='';
+  if(kind==='q'){ const V=qzVisible(); const regs=[['all',tx('allBody')],...LREG].map(([k,nm])=>{ const L=[...V].filter(i=>k==='all'||regionOf(i)===k); if(!L.length) return '';
+      let n=0,ok=0,le=0; L.forEach(i=>{ const r=PRG.q[i.name]; if(r){ n+=r.n; ok+=r.ok; if(r.b>=2) le++; } }); const pc=Math.round(le/L.length*100);
+      return `<tr${k==='all'?' class="all"':''}><td>${k==='all'?`<b>${esc(nm)}</b>`:esc(nm)}</td><td>${n?`${ok}/${n}`:'–'}</td><td><span class="prg-bar"><i style="width:${pc}%"></i></span> ${le}/${L.length}</td></tr>`; }).join('');
+    rows=regs; tot=prgDueWrong([...V],'q',i=>i.name).length; }
+  else { let le=0,n=0,ok=0; CASES.forEach((_,i)=>{ const r=PRG.c[i]; if(r){ n+=r.n; ok+=r.ok; if(r.b>=1) le++; } });
+    rows=`<tr class="all"><td><b>${tx('lesTabCase')}</b></td><td>${n?`${ok}/${n}`:'–'}</td><td><span class="prg-bar"><i style="width:${Math.round(le/CASES.length*100)}%"></i></span> ${le}/${CASES.length}</td></tr>`;
+    tot=prgDueWrong(CASES.map((_,i)=>i),'c',i=>i).length; }
+  return `<details class="prg"${PRG_OPEN?' open':''}><summary>${tx('prgH')}</summary>
+  <table><thead><tr><th>${tx('qzReg')}</th><th>${tx('prgOk')}</th><th>${tx(kind==='q'?'prgLearnt':'prgSolved')}</th></tr></thead><tbody>${rows}</tbody></table>
+  <p class="prg-n">${tx('prgDue',tot)}</p><p class="prg-n">${tx('prgNote')}</p><button type="button" class="case-o prg-reset" id="prgReset">${tx('prgReset')}</button></details>`; }
+var PRG_OPEN=false;
+function prgWire(el,again){ const d=el.querySelector('details.prg'); if(!d) return; d.ontoggle=()=>{ PRG_OPEN=d.open; };
+  const b=el.querySelector('#prgReset'); b.onclick=()=>{ if(!b.dataset.sure){ b.dataset.sure=1; b.textContent=tx('prgSure'); return; } PRG.q={}; PRG.c={}; prgSave(); again(); }; }
+
 /* ================= 11ε. Κλινικά σενάρια: συμπτώματα → πού είναι η βλάβη → εξήγηση στο 3D ================= */
 // [σωστή βλάβη, τρεις παγίδες]· τα κείμενα (περιστατικό, κλειδί) στο tx('cases') με την ίδια σειρά
 const CASES=[['n:rad','r:C7','n:pin','n:uln'],['n:med','n:uln','r:C6','p:klu'],['n:uln','r:C8','n:med','p:klu'],['n:ax','n:ssc','r:C5','p:erb'],
@@ -1819,8 +1854,8 @@ function caseNeutral(){ orgUnpick(); clearAttach(); if(PLAY) endPlay(); HOLD=[];
   MUSC.forEach(info=>info.parts.forEach(p=>setMat(p,0))); NG.forEach((g,i)=>{ nervMesh.geometry.groups[i].materialIndex=0; });
   D.forEach(o=>ROOT[o.id].meshes.forEach(m=>{ m.material=nerveM; })); LESN=new Uint8Array(posA.count); paint();
   ['lyMus','lySkin'].forEach(i=>{ const el=document.getElementById(i); if(!el.checked) el.click(); }); flyTo(v3(VIEWS.front[0]),v3(VIEWS.front[1])); }
-function caseShow(){ if(!CS.order) CS.order=shuf(CASES.map((_,i)=>i));
-  const ci=CS.order[CS.i%CS.order.length], c=CASES[ci], T=tx('cases')[ci];
+function caseShow(){ CS.last=CS.last||[]; const ci=prgPick(CASES.map((_,i)=>i),'c',i=>i,CS.last); CS.last.push(ci); if(CS.last.length>4) CS.last.shift(); CS.n=(CS.n||0)+1; CS.cur=ci;
+  const c=CASES[ci], T=tx('cases')[ci];
   LES='q:'+ci; LMODE='case'; lesBtn.setAttribute('aria-pressed','true'); CS.ans=null; CS.opts=shuf(c); caseNeutral();
   nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true; nowTxt.innerHTML=`<b>${tx('caseQ')}</b> · <i>${tx('caseHint')}</i>`;
   renderCase(ci); if(voiceOn&&!LN&&spkReady) say([T[0],tx('caseQ')]); }
@@ -1829,15 +1864,15 @@ function renderCase(ci){ const el=document.getElementById('detail'), c=CASES[ci]
   if(a){ const ok=a===c[0];
     res=`<div class="case-res ${ok?'ok':'bad'}" role="status"><b>${ok?tx('qRight'):tx('caseWrong',esc(lesTitle(c[0])))}</b> ${esc(T[1])}</div>
     ${lesLegend()}${lesBody(CS.info.I,CS.info.para,CS.info.weak)}`; }
-  el.innerHTML=lesHead()+`<div class="case-top"><span>${tx('caseN',(CS.i%CASES.length)+1,CASES.length)}</span><span>${tx('caseScore',CS.ok,CS.done)}</span></div>
+  el.innerHTML=lesHead()+`<div class="case-top"><span>${tx('qzN',CS.n)}</span><span>${tx('caseScore',CS.ok,CS.done)}</span></div>
   <div class="move case-v"><div class="lbl">${tx('casePt')}</div><div class="txt">${esc(T[0])}</div></div>
   <div class="lbl case-ql">${tx('caseQ')}</div>
   <div class="case-opts">${CS.opts.map(k=>`<button type="button" class="case-o${a?(k===c[0]?' ok':k===a?' bad':''):''}" data-k="${k}"${a?' disabled':''}>${esc(lesTitle(k))}</button>`).join('')}</div>
-  ${res}${a?`<button type="button" class="vb case-next" id="caseNext">${tx('caseNext')}</button>`:''}`;
-  lesWire(el);
+  ${res}${a?`<button type="button" class="vb case-next" id="caseNext">${tx('caseNext')}</button>`:''}${prgHtml('c')}`;
+  lesWire(el); prgWire(el,()=>renderCase(ci));
   el.querySelectorAll('.case-o').forEach(b=>b.onclick=()=>caseAnswer(ci,b.dataset.k));
   const nx=el.querySelector('#caseNext'); if(nx) nx.onclick=()=>{ CS.i++; caseShow(); el.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'}); }; }
-function caseAnswer(ci,k){ if(CS.ans) return; const c=CASES[ci], ok=k===c[0]; CS.ans=k; CS.done++; if(ok) CS.ok++;
+function caseAnswer(ci,k){ if(CS.ans) return; const c=CASES[ci], ok=k===c[0]; CS.ans=k; CS.done++; if(ok) CS.ok++; prgRec('c',ci,ok);
   CS.info=lesApply(c[0],true); LES='q:'+ci; renderCase(ci);
   if(voiceOn&&!LN&&spkReady) say([ok?tx('qRight'):clean(tx('caseWrong',lesTitle(c[0]))),clean(tx('cases')[ci][1])]); }
 /* ================= 11στ. Κουίζ «Βρες στο 3D»: δείξε τον μυ πάνω στο μοντέλο ================= */
@@ -1847,14 +1882,16 @@ function qzVisible(){ if(QZ.vis) return QZ.vis; const cnt=new Map(), bvh=MU.geo.
   const shoot=(o,d)=>{ r.origin.set(o[0],o[1],o[2]); r.direction.set(d[0],d[1],d[2]); const h=bvh.raycastFirst(r,THREE.DoubleSide); if(!h) return; const hb=bb.raycastFirst(r,THREE.DoubleSide); if(hb&&hb.distance<h.distance) return; const p=partOfFace(h.faceIndex); if(p) cnt.set(p.info,(cnt.get(p.info)||0)+1); };
   for(let y=0.02;y<1.8;y+=st){ for(let x=-0.4;x<=0.4;x+=st){ shoot([x,y,2],[0,0,-1]); shoot([x,y,-2],[0,0,1]); } for(let z=-0.2;z<=0.2;z+=st){ shoot([2,y,z],[-1,0,0]); shoot([-2,y,z],[1,0,0]); } }
   QZ.vis=new Set(MUSC.filter(i=>!i.sch&&((cnt.get(i)||0)>=12||/^Πλατύς ραχιαίος/.test(i.name)))); return QZ.vis; }
+const qzRec=ok=>{ if(QZ.rec) return; QZ.rec=1; prgRec('q',QZ.target.name,ok); };
 const qzPool=()=>{ const V=qzVisible(); return MUSC.filter(i=>V.has(i)&&(QZ.reg==='all'||regionOf(i)===QZ.reg)); };
-function qzNext(){ const pool=qzPool(); QZ.tries=0; QZ.state='ask'; if(!pool.length){ QZ.target=null; return; }
-  const fresh=pool.filter(i=>!QZ.last.includes(i)); const P=fresh.length?fresh:pool; QZ.target=P[Math.floor(Math.random()*P.length)];
+function qzNext(){ const pool=qzPool(); QZ.tries=0; QZ.rec=0; QZ.state='ask'; if(!pool.length){ QZ.target=null; return; }
+  let P=pool; if(QZ.wrongOnly){ const W=prgDueWrong(pool,'q',i=>i.name); if(!W.length){ QZ.target=null; QZ.noWrong=true; return; } P=W; } QZ.noWrong=false;
+  QZ.target=prgPick(P,'q',i=>i.name,QZ.last);
   QZ.last.push(QZ.target); if(QZ.last.length>Math.min(8,pool.length-1)) QZ.last.shift(); QZ.n++; }
 function qzShow(fresh){ LES='z:'; LMODE='quiz'; lesBtn.setAttribute('aria-pressed','true'); caseNeutral();
   const sk=document.getElementById('lySkin'); if(sk.checked) sk.click();
   if(fresh||!QZ.target) qzNext(); qzRender(); qzSay(); }
-function qzSay(){ if(!QZ.target){ nowTxt.innerHTML=esc(tx('qzNone')); return; }
+function qzSay(){ if(!QZ.target){ nowTxt.innerHTML=esc(tx(QZ.noWrong?'prgNoWrong':'qzNone')); return; }
   nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true;
   nowTxt.innerHTML=`<b>${esc(tx('qzAsk',QZ.target.nm))}</b> · <i>${tx('qzHint')}</i>`;
   if(voiceOn&&!LN&&spkReady) say(clean(tx('qzAsk',QZ.target.nm))); }
@@ -1862,20 +1899,21 @@ function qzMark(info,mi){ info.parts.forEach(p=>setMat(p,mi)); }
 function qzReveal(){ const t=QZ.target, p=t.parts.find(q=>q.sg>0)||t.parts[0]; qzMark(t,2); musLabs.clear(); musLabs.add(mkLabel(shortNm(t),'dim mus',p.c));
   focusBox(new THREE.Box3().setFromCenterAndSize(p.c,new THREE.Vector3(0.28,0.28,0.28))); }
 function qzTap(mp){ if(QZ.state!=='ask'||!QZ.target) return; const t=QZ.target, ok=mp.info===t||shortNm(mp.info)===shortNm(t);
-  if(ok){ QZ.state='done'; QZ.done++; if(!QZ.tries) QZ.ok++; qzReveal(); QZ.msg=['ok',tx('qzRight',t.nm)]; }
-  else { QZ.tries++; MUSC.forEach(i=>{ if(i!==t) qzMark(i,0); }); qzMark(mp.info,4); QZ.msg=['bad',tx('qzNo',mp.info.nm)]; if(QZ.tries>=3){ QZ.state='done'; QZ.done++; qzReveal(); QZ.msg=['bad',tx('qzNo',mp.info.nm)+' '+tx('qzShown',t.nm)]; } }
+  if(ok){ QZ.state='done'; QZ.done++; if(!QZ.tries) QZ.ok++; qzRec(!QZ.tries); qzReveal(); QZ.msg=['ok',tx('qzRight',t.nm)]; }
+  else { QZ.tries++; qzRec(false); MUSC.forEach(i=>{ if(i!==t) qzMark(i,0); }); qzMark(mp.info,4); QZ.msg=['bad',tx('qzNo',mp.info.nm)]; if(QZ.tries>=3){ QZ.state='done'; QZ.done++; qzReveal(); QZ.msg=['bad',tx('qzNo',mp.info.nm)+' '+tx('qzShown',t.nm)]; } }
   qzRender(); if(voiceOn&&!LN&&spkReady) say(clean(QZ.msg[1])); }
 function qzRender(){ const el=document.getElementById('detail'), t=QZ.target, m=QZ.msg&&QZ.state!=='ask'||QZ.tries?QZ.msg:null;
   const opts=`<option value="all"${QZ.reg==='all'?' selected':''}>${tx('allBody')}</option>`+LREG.map(([k,n])=>`<option value="${k}"${QZ.reg===k?' selected':''}>${n}</option>`).join('');
   el.innerHTML=lesHead()+`<label class="les-sel"><span>${tx('qzReg')}</span><select id="qzReg">${opts}</select></label>
   <div class="case-top"><span>${tx('qzN',QZ.n)}</span><span>${tx('caseScore',QZ.ok,QZ.done)}</span></div>
-  ${t?`<div class="move case-v"><div class="lbl">${tx('qzTab')}</div><div class="txt">${esc(tx('qzAsk',t.nm))}</div><div class="qz-h">${tx('qzHint')}</div></div>`:`<p>${tx('qzNone')}</p>`}
+  <label class="les-chk"><input type="checkbox" id="qzWrong"${QZ.wrongOnly?' checked':''}> ${tx('prgWrongOnly')}</label>
+  ${t?`<div class="move case-v"><div class="lbl">${tx('qzTab')}</div><div class="txt">${esc(tx('qzAsk',t.nm))}</div><div class="qz-h">${tx('qzHint')}</div></div>`:`<p>${tx(QZ.noWrong?'prgNoWrong':'qzNone')}</p>`}
   ${m?`<div class="case-res ${m[0]}" role="status">${esc(m[1])}</div>`:''}
   ${t&&QZ.state==='done'?`<div class="note"><span class="lbl">${esc(t.nm)}</span>${esc(t.actT)}${t.roots.length?' · '+tx('roots')+' '+rng(t.roots):''} · ${esc(t.nerveT)}</div>`:''}
-  <div class="qz-b">${t&&QZ.state==='ask'?`<button type="button" class="case-o" id="qzShow">${tx('qzShowMe')}</button>`:''}<button type="button" class="vb case-next" id="qzNext">${tx('qzNext')}</button></div>`;
-  lesWire(el);
+  <div class="qz-b">${t&&QZ.state==='ask'?`<button type="button" class="case-o" id="qzShow">${tx('qzShowMe')}</button>`:''}<button type="button" class="vb case-next" id="qzNext">${tx('qzNext')}</button></div>${prgHtml('q')}`;
+  lesWire(el); prgWire(el,qzRender); el.querySelector('#qzWrong').onchange=e=>{ QZ.wrongOnly=e.target.checked; QZ.msg=null; qzShow(true); };
   el.querySelector('#qzReg').onchange=e=>{ QZ.reg=e.target.value; QZ.last=[]; QZ.msg=null; qzShow(true); };
-  const sh=el.querySelector('#qzShow'); if(sh) sh.onclick=()=>{ QZ.state='done'; QZ.done++; qzReveal(); QZ.msg=['bad',tx('qzShown',t.nm)]; qzRender(); };
+  const sh=el.querySelector('#qzShow'); if(sh) sh.onclick=()=>{ QZ.state='done'; QZ.done++; qzRec(false); qzReveal(); QZ.msg=['bad',tx('qzShown',t.nm)]; qzRender(); };
   el.querySelector('#qzNext').onclick=()=>{ QZ.msg=null; MUSC.forEach(i=>qzMark(i,0)); musLabs.clear(); qzNext(); qzRender(); qzSay(); flyTo(v3(VIEWS.front[0]),v3(VIEWS.front[1])); }; }
 const lesBtn=document.getElementById('lesBtn'); lesBtn.title=tx('pracTip');
 lesBtn.addEventListener('click',()=>{ if(LES) lesExit(); else if(LMODE==='case') caseShow(); else if(LMODE==='quiz') qzShow(); else lesApply(lesLast); });

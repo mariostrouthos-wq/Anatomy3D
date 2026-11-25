@@ -150,5 +150,8 @@
  ],
  pracBtn:'🩺 练习', pracTip:'临床练习：损伤模拟、临床病例和三维测验', pracH:'临床练习',
  qzTab:'在 3D 中找', qzAsk:'指出这块肌肉：{0}', qzHint:'在模型上点击它；需要时旋转身体。', qzReg:'区域', qzN:'第 {0} 题',
- qzRight:'正确！这是{0}。', qzNo:'不对，这是{0}。', qzShowMe:'告诉我', qzShown:'高亮的就是{0}。', qzNext:'下一块肌肉 ▶', qzNone:'该区域没有肌肉。'
+ qzRight:'正确！这是{0}。', qzNo:'不对，这是{0}。', qzShowMe:'告诉我', qzShown:'高亮的就是{0}。', qzNext:'下一块肌肉 ▶', qzNone:'该区域没有肌肉。',
+ prgH:'📈 我的进度', prgOk:'答对', prgLearnt:'已掌握', prgSolved:'已解决', prgDue:'现在需要复习：{0}', prgWrongOnly:'只练我答错的',
+ prgNoWrong:'没有需要复习的错题。很好！', prgReset:'重置进度', prgSure:'确定吗？再点一次即重置',
+ prgNote:'答错的题很快会再出现；已掌握的会在 1、3、7 天后再出现。连续两次找对一块肌肉即算“已掌握”。进度只保存在本设备上。'
 })
