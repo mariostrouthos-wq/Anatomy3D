@@ -28,7 +28,7 @@
   var h=document.documentElement; h.lang=L; h.dir=L==='ar'?'rtl':'ltr';
   window.I18N={ui:{},data:{}};
   if(/[?&]collect=1/.test(location.search)) window.__collect=new Set();
-  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=1"><\/script>');
+  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=2"><\/script>');
 })();
 </script>
 <script>
@@ -75,7 +75,48 @@ const UI_EL={
  progress:'Ολοκλήρωσες {0} από {1}. Συνεχίζουμε.', doneSay:'Τέλος της ενότητας. Μπράβο!',
  start:'▶ Έναρξη', stop:'■ Διακοπή', stopped:'Σταμάτησε.', startSay:'Ξεκινάμε: {0}, {1} μύες.',
  quizIntro:'Θα ακούσεις μια ερώτηση, θα έχεις λίγο χρόνο να απαντήσεις φωναχτά και μετά θα ακούσεις τη σωστή απάντηση.',
- noSR:'Ο φυλλομετρητής δεν έχει αναγνώριση φωνής'
+ noSR:'Ο φυλλομετρητής δεν έχει αναγνώριση φωνής',
+ lesBtn:'🩺 Βλάβη', lesTip:'Προσομοίωση βλάβης: νεύρο, ρίζα ή νωτιαίος μυελός', lesH:'Προσομοίωση βλάβης', lesPick:'Βλάβη', lesExit:'Έξοδος από την προσομοίωση',
+ lesGrpUL:'Νεύρα του άνω άκρου', lesGrpLL:'Νεύρα του κάτω άκρου', lesGrpPl:'Βραχιόνιο πλέγμα', lesGrpR:'Ρίζες (ριζοπάθεια)', lesGrpSC:'Νωτιαίος μυελός (πλήρης κάκωση)',
+ lesErb:'Παράλυση Erb (άνω στέλεχος, {0})', lesKlu:'Παράλυση Klumpke (κάτω στέλεχος, {0})', lesBplAll:'Πλήρης βλάβη του βραχιονίου πλέγματος ({0})',
+ lesRootOpt:'Ριζοπάθεια {0}', lesCordOpt:'Κάκωση στο επίπεδο {0}',
+ lesCause:'Συχνή αιτία', lesSign:'Τι βλέπεις', lesRefl:'Αντανακλαστικά', lesSens:'Αισθητικότητα', lesPara:'Παράλυτοι μύες', lesWeak:'Αδύναμοι μύες',
+ lgPara:'παράλυση', lgWeak:'αδυναμία', lgNumb:'μούδιασμα', lesNone:'κανένας',
+ lesSide:'Η βλάβη φαίνεται στην αριστερή πλευρά του ασθενούς· η δεξιά μένει φυσιολογική για σύγκριση.',
+ lesNoSens:'Καμία αισθητική διαταραχή (κινητικό νεύρο).', lesReflNone:'Κανένα βασικό αντανακλαστικό δεν αλλάζει.',
+ lesRootCause:'Συνήθως κήλη του μεσοσπονδύλιου δίσκου {0}.', lesRootSign:'Αδυναμία στην κίνηση: {0}.', lesRootSens:'Μούδιασμα και πόνος που «τρέχει» στο δερμοτόμιο {0}: {1}.', lesRootRefl:'Μειωμένο: {0}.',
+ lesRootNote:'Στη ριζοπάθεια οι μύες αδυνατίζουν αλλά σπάνια παραλύουν, γιατί κάθε μυς παίρνει 2–3 ρίζες.',
+ lesCordCause:'Τροχαίο, πτώση, βουτιά σε ρηχά νερά ή αθλητική κάκωση.', lesTetra:'Τετραπληγία', lesParapl:'Παραπληγία',
+ lesCordSign:'{0}: παράλυση κάτω από το {1} και στις δύο πλευρές· χάνεται ο έλεγχος της ουροδόχου κύστης και του εντέρου.',
+ lesCordDia:'Το διάφραγμα (Α3–Α5) αδυνατίζει: κίνδυνος αναπνευστικής ανεπάρκειας.', lesCordAD:'Κίνδυνος αυτόνομης δυσρεφλεξίας (βλάβη στο Θ6 ή ψηλότερα).',
+ lesCordRefl:'Στην αρχή χαμένα κάτω από τη βλάβη (νωτιαία καταπληξία)· μετά από μέρες ή εβδομάδες ζωηρά, με κλόνο και θετικό σημείο Babinski.',
+ lesCordSens:'Καμία αισθητικότητα κάτω από το δερμοτόμιο {0}, ούτε γύρω από τον πρωκτό (Ι4–Ι5).',
+ lesNow:'παράλυτοι μύες: {0} · αδύναμοι: {1}', lesNumbNow:'μπλε: μούδιασμα',
+ les:{
+  ax:['Κάταγμα του χειρουργικού αυχένα του βραχιονίου ή εξάρθρημα του ώμου.','Αδυναμία απαγωγής του ώμου, ατροφία του δελτοειδούς («τετράγωνος» ώμος).','Μούδιασμα στην έξω πλευρά του ώμου, πάνω από τον δελτοειδή.',''],
+  mc:['Σπάνια μόνη της· τραύμα ή διάταση στη μασχάλη.','Αδυναμία κάμψης του αγκώνα και υπτιασμού (δικέφαλος, βραχιόνιος).','Μούδιασμα στην έξω πλευρά του αντιβραχίου.','Δικεφαλικό: μειωμένο.'],
+  med:['Υψηλή βλάβη: υπερκονδύλιο κάταγμα ή τραύμα στον αγκώνα. Στο σύνδρομο καρπιαίου σωλήνα πάσχουν μόνο οι μύες του θέναρος και τα δάχτυλα.','«Χέρι ευλογίας» όταν προσπαθεί να κλείσει τη γροθιά· δεν κάνει αντίθεση του αντίχειρα («χέρι πιθήκου»), ατροφία του θέναρος.','Μούδιασμα στην παλαμιαία πλευρά του αντίχειρα, του δείκτη, του μέσου και του μισού παράμεσου.',''],
+  uln:['Τραύμα ή πίεση πίσω από τον έσω επικόνδυλο (σύνδρομο αγκωνιαίου σωλήνα).','Ωλένια «γαμψοδακτυλία» στον παράμεσο και τον μικρό· δεν ανοίγει και δεν κλείνει τα δάχτυλα· θετικό σημείο Froment.','Μούδιασμα στον μικρό και στο μισό του παράμεσου.',''],
+  rad:['Υψηλή βλάβη: πίεση στη μασχάλη (πατερίτσα) ή κάταγμα του βραχιονίου.','Πτώση του καρπού και των δαχτύλων· αδυναμία έκτασης του αγκώνα.','Μούδιασμα στη ράχη του χεριού, κοντά στον αντίχειρα, και στο πίσω μέρος του βραχίονα και του αντιβραχίου.','Τρικεφαλικό και βραχιονοκερκιδικό: μειωμένα.'],
+  pin:['Παγίδευση στον υπτιαστή (τόξο του Frohse) ή κάταγμα της κεφαλής της κερκίδας.','Πτώση των δαχτύλων χωρίς πτώση του καρπού· ο καρπός γέρνει προς την κερκίδα στην έκταση.','',''],
+  lth:['Τραύμα στο πλάγιο θωρακικό τοίχωμα, μαστεκτομή ή βαρύ σακίδιο.','Πτερυγοειδής ωμοπλάτη (το έσω χείλος σηκώνεται) όταν σπρώχνει τον τοίχο· δυσκολία να σηκώσει το χέρι πάνω από το κεφάλι.','',''],
+  ssc:['Πίεση στην υπερπλάτια εντομή (κύστη, έλξη, αθλητές βόλεϊ).','Αδυναμία στην αρχή της απαγωγής και στην έξω στροφή· ατροφία του υπερακανθίου και του υπακανθίου.','',''],
+  dsc:['Σπάνια· παγίδευση στον μέσο σκαληνό.','Αδυναμία των ρομβοειδών και του ανελκτήρα της ωμοπλάτης· ήπια πτερυγοειδής ωμοπλάτη.','',''],
+  tdo:['Τραύμα ή χειρουργείο στη μασχάλη.','Αδυναμία έκτασης, προσαγωγής και έσω στροφής του ώμου (πλατύς ραχιαίος).','',''],
+  phr:['Όγκος στο μεσοθωράκιο, χειρουργείο θώρακα ή βλάβη στον αυχένα.','Παράλυση του ημιδιαφράγματος: ψηλά στην ακτινογραφία, παράδοξη κίνηση, δύσπνοια όταν ξαπλώνει.','',''],
+  fem:['Αιμάτωμα στον λαγονοψοΐτη, χειρουργείο ισχίου ή πυέλου.','Αδυναμία έκτασης του γόνατος (τετρακέφαλος)· το γόνατο «λυγίζει» στο περπάτημα, δυσκολία στη σκάλα.','Μούδιασμα στην πρόσθια επιφάνεια του μηρού και στην έσω πλευρά της κνήμης (σαφηνές νεύρο).','Επιγονατιδικό: μειωμένο ή χαμένο.'],
+  obt:['Δύσκολος τοκετός, χειρουργείο ή κάταγμα της πυέλου.','Αδυναμία προσαγωγής του μηρού· περπατά με το πόδι ανοιχτό προς τα έξω.','Μούδιασμα σε μια μικρή περιοχή στην έσω πλευρά του μηρού.','Αντανακλαστικό των προσαγωγών: μειωμένο.'],
+  sgl:['Ένεση στον γλουτό σε λάθος σημείο ή χειρουργείο ισχίου.','Θετικό σημείο Trendelenburg: η λεκάνη πέφτει προς την υγιή πλευρά όταν στέκεται στο άρρωστο πόδι.','',''],
+  igl:['Χειρουργείο ισχίου από πίσω.','Αδυναμία του μεγάλου γλουτιαίου: δυσκολία στη σκάλα και όταν σηκώνεται από την καρέκλα.','',''],
+  sci:['Οπίσθιο εξάρθρημα του ισχίου, κάταγμα της κοτύλης ή ένεση στον γλουτό.','Αδυναμία κάμψης του γόνατος και όλων των μυών κάτω από το γόνατο: πτώση άκρου ποδός.','Μούδιασμα κάτω από το γόνατο, εκτός από την έσω πλευρά της κνήμης.','Αχίλλειο: μειωμένο ή χαμένο.'],
+  tib:['Τραύμα στον ιγνυακό βόθρο· χαμηλά, το σύνδρομο ταρσιαίου σωλήνα.','Αδυναμία πελματιαίας κάμψης και αναστροφής· δεν στέκεται στις μύτες.','Μούδιασμα στο πέλμα και στη φτέρνα.','Αχίλλειο: μειωμένο.'],
+  cpn:['Πίεση στον αυχένα της περόνης (σταυροπόδι, γύψος, κάταγμα).','Πτώση άκρου ποδός και βάδιση «αλόγου» (steppage)· αδυναμία ραχιαίας κάμψης και εκστροφής.','Μούδιασμα στην έξω πλευρά της κνήμης και στη ράχη του ποδιού.','Το αχίλλειο μένει φυσιολογικό.'],
+  dpn:['Σύνδρομο του πρόσθιου διαμερίσματος της κνήμης.','Πτώση άκρου ποδός· η εκστροφή μένει.','Μούδιασμα μόνο ανάμεσα στο μεγάλο και στο δεύτερο δάχτυλο.',''],
+  spn:['Τραύμα ή σύνδρομο του έξω διαμερίσματος της κνήμης.','Αδυναμία εκστροφής του ποδιού.','Μούδιασμα στη ράχη του ποδιού.',''],
+  bpl:['Βαριά έλξη (τροχαίο με μηχανή) ή απόσπαση των ριζών από τον μυελό.','Άτονο, παράλυτο χέρι· αν αποσπαστεί η Θ1, σύνδρομο Horner (πτώση βλεφάρου, μύση).','Χωρίς αισθητικότητα σχεδόν σε όλο το χέρι.','Δικεφαλικό, βραχιονοκερκιδικό και τρικεφαλικό: χαμένα.'],
+  erb:['Δύσκολος τοκετός (δυστοκία ώμων) ή πτώση πάνω στον ώμο.','«Θέση του σερβιτόρου»: ο ώμος σε προσαγωγή και έσω στροφή, ο αγκώνας τεντωμένος, το αντιβράχιο σε πρηνισμό.','Μούδιασμα στην έξω πλευρά του βραχίονα και του αντιβραχίου.','Δικεφαλικό και βραχιονοκερκιδικό: μειωμένα.'],
+  klu:['Απότομο τράβηγμα του χεριού προς τα πάνω (τοκετός, πιάσιμο σε πτώση) ή όγκος Pancoast.','«Γαμψοδακτυλία» σε όλα τα δάχτυλα, ατροφία των μικρών μυών του χεριού, συχνά σύνδρομο Horner.','Μούδιασμα στην έσω πλευρά του αντιβραχίου και του χεριού.','Αντανακλαστικό των καμπτήρων των δαχτύλων: μειωμένο.']
+ }
 };
 const GREEK=/[Ͱ-Ͽἀ-῿]/;
 /* ρίζες: Α5 → C5, Θ1 → T1, Ο4 → L4, Ι1 → S1, Κ1 → Co1 (για τις άλλες γλώσσες) */
@@ -190,6 +231,10 @@ html:not([lang=el]) td.lv small{display:none}
 .mus li{font-size:13.5px;padding:3px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
 .note{margin-top:14px;padding:12px 14px;border-left:3px solid var(--rc);background:var(--bg);border-radius:0 10px 10px 0;font-size:14.5px}
 .note .lbl{display:block;margin-bottom:2px}
+.les-h{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}.les-h h3{flex:1;font-size:20px}
+.les-sel{display:flex;gap:10px;align-items:center;margin:14px 0 6px;font-weight:600;font-size:14px}.les-sel select{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);padding:0 10px;font:inherit;font-weight:500;color:inherit}
+.les-lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin:8px 0 4px}.les-lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.now .numb{color:#8db8ff;font-weight:600}
 
 .sec{margin-top:36px}.sec h2{font-size:24px;font-weight:700;margin-bottom:14px}
 .rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -272,6 +317,7 @@ td.lv small{display:block;font-family:var(--f-mono);font-weight:500;font-size:11
         <button class="vb" data-view="focus">Εστίαση στη ρίζα</button>
         <button class="vb" id="spinBtn" aria-pressed="false">Περιστροφή</button>
         <button class="vb" id="sexBtn" aria-pressed="false" title="Εναλλαγή ανδρικού και γυναικείου σώματος">♂ Άνδρας</button>
+        <button class="vb" id="lesBtn" aria-pressed="false" data-t="lesBtn">🩺 Βλάβη</button>
         </div>
         <input class="srch" id="musSearch" list="musList" placeholder="Βρες μυ ή νεύρο…" aria-label="Αναζήτηση μυός"><datalist id="musList"></datalist>
       </div>
@@ -1253,9 +1299,12 @@ const musBase=new THREE.MeshStandardMaterial({color:0x9c4038, roughness:0.6});
 const musOn=new THREE.MeshStandardMaterial({color:0xff5d48, roughness:0.45, emissive:0x7a1608, emissiveIntensity:0.6});
 const musAct=new THREE.MeshStandardMaterial({color:0xffd166, roughness:0.4, emissive:0xff8a00, emissiveIntensity:0.6});
 const musHide=new THREE.MeshBasicMaterial({visible:false});
+// προσομοίωση βλάβης: παράλυτος (γκρι) και αδύναμος (πορτοκαλί) μυς
+const musPara=new THREE.MeshStandardMaterial({color:0x5b6472, roughness:0.85});
+const musWeak=new THREE.MeshStandardMaterial({color:0xf2a03d, roughness:0.5, emissive:0x7a3a00, emissiveIntensity:0.35});
 const skinM=new THREE.MeshPhysicalMaterial({vertexColors:true, roughness:0.62, clearcoat:0.15, clearcoatRoughness:0.6, transparent:true, opacity:0.45});
 MU.info.forEach(p=>MU.geo.addGroup(p.i0,p.in,0));
-const boneMesh=new THREE.SkinnedMesh(BN.geo,boneM), musMesh=new THREE.SkinnedMesh(MU.geo,[musBase,musOn,musAct,musHide]), skin=new THREE.SkinnedMesh(SK.geo,skinM);
+const boneMesh=new THREE.SkinnedMesh(BN.geo,boneM), musMesh=new THREE.SkinnedMesh(MU.geo,[musBase,musOn,musAct,musHide,musPara,musWeak]), skin=new THREE.SkinnedMesh(SK.geo,skinM);
 [boneMesh,musMesh,skin].forEach(m=>{ m.frustumCulled=false; m.bind(skeleton); if(!m.geometry.boundsTree) m.geometry.computeBoundsTree(); });
 skin.renderOrder=5; G.bone.add(boneMesh); G.mus.add(musMesh); G.skin.add(skin);
 SK.geo.setAttribute('color',new THREE.BufferAttribute(new Float32Array(SK.geo.attributes.position.count*3),3));
@@ -1325,14 +1374,15 @@ function paintMus(id){ musLabs.clear(); HOLD=[];
 /* ================= 10. Επιλογή ρίζας ================= */
 let curId=null, allMode=false;
 function paint(){ const sel=curId?IDS.indexOf(curId):-99;
+  const LN_=LESN&&LESN.length===posA.count?LESN:null;
   for(let v=0;v<posA.count;v++){ const li=LAB[v];
-    if(li===sel) TMP.set(HEX[D[li].reg]); else if(allMode&&li>=0) TMP.setHSL((li*0.381966)%1,0.62,li%2?0.5:0.62); else TMP.copy(SKINC);
+    if(LN_) TMP.copy(LN_[v]?NUMBC:SKINC); else if(li===sel) TMP.set(HEX[D[li].reg]); else if(allMode&&li>=0) TMP.setHSL((li*0.381966)%1,0.62,li%2?0.5:0.62); else TMP.copy(SKINC);
     colA.setXYZ(v,TMP.r,TMP.g,TMP.b); }
   colA.needsUpdate=true; }
 const selCache={}; const selM=col=>{ const k=col.getHexString(); return selCache[k]||(selCache[k]=new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:0.75,roughness:0.35})); };
 let anim=null, lastBox=null, autoFocus=true, ready=false;
 function show(id){
-  curId=id; const d=byId[id], col=new THREE.Color(HEX[d.reg]); viewerEl.style.setProperty('--sel',HEX[d.reg]);
+  if(LES) lesOff(); curId=id; const d=byId[id], col=new THREE.Color(HEX[d.reg]); viewerEl.style.setProperty('--sel',HEX[d.reg]);
   paint(); D.forEach(o=>ROOT[o.id].meshes.forEach(m=>{ m.material=o.id===id?selM(col):nerveM; }));
   G.path.clear(); dynLabs.clear(); pulse=[]; paintMus(id); speakSel('root',id); fillMyo(id);
   const R=ROOT[id], via=viaFor(id), k=KP[id], box=new THREE.Box3();
@@ -1420,7 +1470,7 @@ const TEND=new Float32Array(MU.geo.attributes.position.count), TEND_END=new Int8
 // Τένοντες: ανοιχτόχρωμοι (σαν μαργαριτάρι) πάνω στο ίδιο πλέγμα του μυός
 let tendOn=true; const tendU={value:1};
 MU.geo.setAttribute('tend',new THREE.BufferAttribute(TEND,1));
-[musBase,musOn,musAct].forEach(m=>{ const K0=m===musBase?'0.85':'0.5'; m.onBeforeCompile=sh=>{ sh.uniforms.tendK=tendU;
+[musBase,musOn,musAct,musPara,musWeak].forEach(m=>{ const K0=m===musBase?'0.85':'0.5'; m.onBeforeCompile=sh=>{ sh.uniforms.tendK=tendU;
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute float tend; varying float vTend;').replace('#include <begin_vertex>','#include <begin_vertex>\nvTend=tend;');
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vTend; uniform float tendK;').replace('vec4 diffuseColor = vec4( diffuse, opacity );','vec4 diffuseColor = vec4( diffuse, opacity ); diffuseColor.rgb=mix(diffuseColor.rgb, vec3(0.93,0.90,0.84), clamp(vTend*tendK,0.0,1.0)*'+K0+');'); };
   m.customProgramCacheKey=()=>'tend'; m.needsUpdate=true; });
@@ -1616,7 +1666,7 @@ let nervMesh=null, nervPick=null, nervCur=null;
   nervMesh=new THREE.SkinnedMesh(geo,[nervMat,nervSel]); nervMesh.frustumCulled=false; nervMesh.bind(skeleton); G.pn=new THREE.Group(); G.pn.add(nervMesh); scene.add(G.pn);
   nervPick=new THREE.Group(); fats.forEach(([f,id])=>{ const m=new THREE.Mesh(f,new THREE.MeshBasicMaterial()); m.visible=false; m.userData.nerve=id; nervPick.add(m); }); scene.add(nervPick); }
 function nervClear(){ if(!nervCur) return; NG.forEach((g,i)=>{ nervMesh.geometry.groups[i].materialIndex=0; }); nervCur=null; if(curId) paintMus(curId); else MUSC.forEach(info=>info.parts.forEach(p=>setMat(p,0))); }
-function nervSelect(id){ orgUnpick(); clearAttach(); if(PLAY) endPlay(); HOLD=[]; nervClear(); nervCur=id; const fam=new Set(famOf(id)); setTimeout(()=>speakSel('nerve',id),0);
+function nervSelect(id){ if(LES) lesOff(); orgUnpick(); clearAttach(); if(PLAY) endPlay(); HOLD=[]; nervClear(); nervCur=id; const fam=new Set(famOf(id)); setTimeout(()=>speakSel('nerve',id),0);
   NG.forEach((g,i)=>{ if(fam.has(g.id)) nervMesh.geometry.groups[i].materialIndex=1; });
   const ms=musclesOf(id); MUSC.forEach(info=>info.parts.forEach(p=>setMat(p,ms.includes(info)?1:3)));
   musLabs.clear(); ms.forEach(info=>{ const p=info.parts.find(q=>q.sg>=0)||info.parts[0]; musLabs.add(mkLabel(shortNm(info),'dim mus',p.c)); });
@@ -1625,6 +1675,104 @@ function nervSelect(id){ orgUnpick(); clearAttach(); if(PLAY) endPlay(); HOLD=[]
   nowTxt.innerHTML=`<b>${n.nm}</b> · ${tx('roots')} ${rootsTxt(n.roots)}`+(names.length?` · ${tx('innervates',names.length)}: ${names.slice(0,8).join(tx('sep'))}${names.length>8?' '+tx('andOthersN',names.length-8):''}`:' · '+tx('sensory'))+` <i>· ${tx('nervHint')}</i>`;
   if(!document.getElementById('lyMus').checked) document.getElementById('lyMus').click(); }
 document.getElementById('nowClose').addEventListener('click',()=>{ nervClear(); });
+/* ================= 11δ. Προσομοίωση βλάβης: νεύρο, πλέγμα, ρίζα, νωτιαίος μυελός ================= */
+// Οι μονόπλευρες βλάβες φαίνονται στην αριστερή πλευρά του ασθενούς (x>0)· η δεξιά μένει για σύγκριση.
+const NUMBC=new THREE.Color(0x2f7df6);
+var LES=null, LESN=null, lesLast='n:rad';
+const LES_UL=['ax','mc','med','uln','rad','pin','lth','ssc','dsc','tdo','phr'], LES_LL=['fem','obt','sgl','igl','sci','tib','cpn','dpn','spn'];
+const LES_R=['C5','C6','C7','C8','T1','L2','L3','L4','L5','S1'], LES_SC=['C4','C5','C6','C7','T1','T6','T10','L1'];
+const LES_PL={erb:['C5','C6'],klu:['C8','T1'],bpl:['C5','C6','C7','C8','T1']};
+const DISC={C5:'C4-C5',C6:'C5-C6',C7:'C6-C7',C8:'C7-T1',T1:'T1-T2',L2:'L1-L2',L3:'L2-L3',L4:'L3-L4',L5:'L4-L5',S1:'L5-S1'};
+const discTxt=k=>DISC[k].split('-').map(GR).join('–');
+const LES_DIR={back:[0.3,0.15,-1],side:[1,0.12,0.25],front:[0.3,0.12,1]};
+const LES_VIEW={rad:'back',pin:'back',lth:'back',ssc:'back',dsc:'back',tdo:'back',ax:'side',sgl:'back',igl:'back',sci:'back',tib:'back',cpn:'side',spn:'side','r:C7':'back','r:S1':'back'};
+const plRng=rs=>GR(rs[0])+'–'+GR(rs[rs.length-1]);
+// αισθητική περιοχή κάθε νεύρου πάνω στο δέρμα (προσέγγιση, όπως τα δερμοτόμια)
+function skinNerve(x,y,z,part,ny,nz){ const P=[x,y,z];
+  switch(part){
+    case 'thumb': return nz>0?'med':'srad';
+    case 'palm': case 'fing': { const dx=x-0.262; if(dx<-0.018) return 'uln'; if(nz>0) return 'med'; return part==='fing'&&y<0.745?'med':'srad'; }
+    case 'farm': { const {phi}=segParam(P,ARM.E,ARM.W), c=Math.cos(phi); if(phi>-125*deg&&phi<-55*deg) return 'rad'; if(c>0.2) return 'mc'; if(c<-0.3) return 'bpl'; return null; }
+    case 'uarm': { const {t,phi}=segParam(P,ARM.S,ARM.E), c=Math.cos(phi); if(c>0.2&&t<0.5) return 'ax'; if(c>0.2||(phi>-135*deg&&phi<-45*deg)) return 'rad'; if(c<-0.3) return 'bpl'; return null; }
+    case 'delt': return y<1.395?'ax':null;
+    case 'thigh': { const {t,phi}=segParam(P,LEG.H,LEG.K); if(Math.cos(phi)<-0.6&&t>0.25&&t<0.65) return 'obt'; if(Math.sin(phi)>0.4) return t>0.1?'fem':'ilh'; return null; }
+    case 'leg': case 'calf': { const {t,phi}=segParam(P,LEG.K,LEG.A); if(Math.cos(phi)<-0.35) return 'saph'; if(phi<-35*deg) return t>0.45?'tib':null; return t<0.35?'cpn':'spn'; }
+    case 'foot': case 'heel': { const dx=x-(0.073+(z+0.06)*0.205);
+      if(part==='heel'||z<-0.03) return 'tib'; if(ny<-0.55) return dx<0?'mpl':'lpl';
+      if(dx<-0.02&&z<0.05) return 'saph'; if(dx>0.02) return 'tib'; if(z>0.075&&dx>-0.017&&dx<0.002) return 'dpn'; return 'spn'; }
+    case 'pelvis': case 'abd': return z>0.02&&y<0.95&&y>0.86&&x>0.02?'ilh':null;
+  }
+  return null; }
+let terA=null, terPos=null;
+function TER(){ if(terPos===posA) return terA; terPos=posA; terA=new Array(posA.count).fill(null);
+  for(let v=0;v<posA.count;v++){ const x=posA.getX(v); if(x<=0.001) continue; const y=posA.getY(v), z=posA.getZ(v); nearestPart(x,y,z); terA[v]=skinNerve(x,y,z,PART,nrmA.getY(v),nrmA.getZ(v)); }
+  return terA; }
+const lesTitle=key=>{ const [k,id]=key.split(':');
+  if(k==='n') return NBY[id].nm; if(k==='p') return tx({erb:'lesErb',klu:'lesKlu',bpl:'lesBplAll'}[id],plRng(LES_PL[id]));
+  if(k==='r') return tx('lesRootOpt',GR(id)); return tx('lesCordOpt',GR(id)); };
+function lesInfo(key){ const [k,id]=key.split(':'), C=tx('les');
+  if(k==='n'||k==='p'){ const c=C[id]; return {cause:c[0],sign:c[1],sens:c[2]||tx('lesNoSens'),refl:c[3]||tx('lesReflNone'),note:tx('lesSide')}; }
+  if(k==='r'){ const d=byId[id]; return {cause:tx('lesRootCause',discTxt(id)),sign:tx('lesRootSign',d.move),sens:tx('lesRootSens',d.gr,d.derm),refl:d.reflex&&d.reflex!=='—'?tx('lesRootRefl',d.reflex):tx('lesReflNone'),note:tx('lesRootNote')+' '+tx('lesSide')}; }
+  const li=IDS.indexOf(id); let sign=tx('lesCordSign',li<IDS.indexOf('T1')?tx('lesTetra'):tx('lesParapl'),GR(id));
+  if(li<=IDS.indexOf('C4')) sign+=' '+tx('lesCordDia'); if(li<=IDS.indexOf('T6')) sign+=' '+tx('lesCordAD');
+  return {cause:tx('lesCordCause'),sign,sens:tx('lesCordSens',GR(id)),refl:tx('lesCordRefl'),note:''}; }
+function lesNames(set){ const a=[...new Set([...set].map(shortNm))].sort((x,y)=>(/^\d/.test(x)-/^\d/.test(y))||x.localeCompare(y,LANG));
+  if(!a.length) return esc(tx('lesNone')); const more=a.length>30?`<li>${esc(tx('andOthersN',a.length-30))}</li>`:'';
+  return `<ul class="mus">${a.slice(0,30).map(n=>`<li>${esc(n)}</li>`).join('')}${more}</ul>`; }
+function lesOff(){ if(!LES) return; LES=null; LESN=null; lesBtn.setAttribute('aria-pressed','false');
+  NG.forEach((g,i)=>{ nervMesh.geometry.groups[i].materialIndex=0; }); musLabs.clear(); }
+function lesExit(){ lesOff(); nowEl.hidden=true; const c=window.currentRoot(); if(c) select(c); }
+function lesApply(key){ if(!/^[nprc]:/.test(key)) return; orgUnpick(); clearAttach(); if(PLAY) endPlay(); HOLD=[]; nervClear();
+  const [k,id]=key.split(':'); LES=key; lesLast=key; lesBtn.setAttribute('aria-pressed','true');
+  const para=new Set(), weak=new Set(); let bil=false, numb=()=>false, nfam=null;
+  if(k==='n'){ musclesOf(id).forEach(m=>para.add(m)); const f=new Set(famOf(id)), T=TER(); numb=v=>T[v]!=null&&f.has(T[v]); nfam=f; }
+  else if(k==='p'){ const rs=LES_PL[id]; musclesOf('bpl').forEach(m=>{ const n=m.roots.filter(r=>rs.includes(r)).length; if(n) (n===m.roots.length?para:weak).add(m); });
+    const ls=new Set(rs.map(r=>IDS.indexOf(r))); numb=v=>ls.has(LAB[v]); nfam=new Set(['bpl']); }
+  else if(k==='r'){ MUSC.forEach(m=>{ if(m.roots.includes(id)) weak.add(m); }); const li=IDS.indexOf(id); numb=v=>LAB[v]===li; }
+  else { bil=true; const li=IDS.indexOf(id); MUSC.forEach(m=>{ if(!m.roots.length) return; const n=m.roots.filter(r=>IDS.indexOf(r)>li).length; if(n) (n===m.roots.length?para:weak).add(m); }); numb=v=>LAB[v]>li; }
+  // μύες
+  const box=new THREE.Box3(); musLabs.clear();
+  MUSC.forEach(info=>info.parts.forEach(p=>{ const side=bil||p.sg>0, half=!bil&&p.sg===0; let mi=0;
+    if(para.has(info)) mi=side?4:half?5:0; else if(weak.has(info)) mi=side||half?5:0; setMat(p,mi); if(mi&&!bil) box.expandByPoint(p.c); }));
+  if(!bil&&para.size+weak.size<=16) [...para,...weak].forEach(info=>{ const p=info.parts.find(q=>q.sg>0)||info.parts[0]; musLabs.add(mkLabel(shortNm(info),'dim mus',p.c)); });
+  // δέρμα
+  LESN=new Uint8Array(posA.count); let nn=0;
+  for(let v=0;v<posA.count;v++){ if((bil||posA.getX(v)>0.001)&&numb(v)){ LESN[v]=1; nn++; if(!bil&&nn%7===0) box.expandByPoint(new THREE.Vector3(posA.getX(v),posA.getY(v),posA.getZ(v))); } }
+  // νεύρα και ρίζες
+  NG.forEach((g,i)=>{ nervMesh.geometry.groups[i].materialIndex=nfam&&nfam.has(g.id)&&g.sg===1?1:0; });
+  G.path.clear(); dynLabs.clear(); pulse=[]; D.forEach(o=>ROOT[o.id].meshes.forEach(m=>{ m.material=nerveM; }));
+  if(k==='r'){ const col=new THREE.Color(HEX[byId[id].reg]); ROOT[id].meshes.forEach(m=>{ m.material=selM(col); }); }
+  paint();
+  ['lyMus','lySkin'].forEach(i=>{ const el=document.getElementById(i); if(!el.checked) el.click(); });
+  if(nfam&&!document.getElementById('lyPN').checked) document.getElementById('lyPN').click();
+  if(bil) flyTo(v3(VIEWS.front[0]),v3(VIEWS.front[1]));
+  else if(!box.isEmpty()){ const c=box.getCenter(new THREE.Vector3()), dist=Math.min(3.2,Math.max(0.5,box.getSize(new THREE.Vector3()).length()*1.9+0.25));
+    flyTo(c,c.clone().addScaledVector(v3(LES_DIR[LES_VIEW[id]||LES_VIEW[key]||'front']).normalize(),dist)); }
+  // κείμενα
+  const t=lesTitle(key), I=lesInfo(key);
+  nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true;
+  nowTxt.innerHTML=`<b>${esc(t)}</b> · ${tx('lesNow',para.size,weak.size)}${nn?` · <span class="numb">${tx('lesNumbNow')}</span>`:''}`;
+  renderLes(key,para,weak,I);
+  if(voiceOn&&!LN&&spkReady) say([clean(t)+'.',clean(I.sign),nn?clean(I.sens):'',clean(I.refl)].filter(Boolean)); }
+function renderLes(key,para,weak,I){ const el=document.getElementById('detail'), C=tx('les');
+  const opt=k=>`<option value="${k}"${k===key?' selected':''}>${esc(lesTitle(k))}</option>`, grp=(lbl,ks)=>`<optgroup label="${esc(lbl)}">${ks.map(opt).join('')}</optgroup>`;
+  el.innerHTML=`<div class="les-h"><h3>🩺 ${tx('lesH')}</h3><button class="nb" id="lesX" aria-label="${tx('lesExit')}">✕</button></div>
+  <label class="les-sel"><span>${tx('lesPick')}</span><select id="lesSel">${grp(tx('lesGrpUL'),LES_UL.map(i=>'n:'+i))}${grp(tx('lesGrpPl'),['p:erb','p:klu','p:bpl'])}${grp(tx('lesGrpLL'),LES_LL.map(i=>'n:'+i))}${grp(tx('lesGrpR'),LES_R.map(i=>'r:'+i))}${grp(tx('lesGrpSC'),LES_SC.map(i=>'c:'+i))}</select></label>
+  <div class="les-lg"><span><i style="background:#5b6472"></i>${tx('lgPara')}</span><span><i style="background:#f2a03d"></i>${tx('lgWeak')}</span><span><i style="background:#2f7df6"></i>${tx('lgNumb')}</span></div>
+  <div class="move"><div class="lbl">${tx('lesSign')}</div><div class="txt">${esc(I.sign)}</div></div>
+  <dl class="facts">
+    <div class="fact wide"><dt class="lbl">${tx('lesCause')}</dt><dd>${esc(I.cause)}</dd></div>
+    <div class="fact"><dt class="lbl">${tx('lesSens')}</dt><dd>${esc(I.sens)}</dd></div>
+    <div class="fact"><dt class="lbl">${tx('lesRefl')}</dt><dd>${esc(I.refl)}</dd></div>
+    <div class="fact wide"><dt class="lbl">${tx('lesPara')} (${para.size})</dt><dd>${lesNames(para)}</dd></div>
+    <div class="fact wide"><dt class="lbl">${tx('lesWeak')} (${weak.size})</dt><dd>${lesNames(weak)}</dd></div>
+  </dl>${I.note?`<div class="note"><span class="lbl">${tx('lblNote')}</span>${esc(I.note)}</div>`:''}`;
+  el.querySelector('#lesX').onclick=lesExit; el.querySelector('#lesSel').onchange=e=>lesApply(e.target.value); }
+const lesBtn=document.getElementById('lesBtn'); lesBtn.title=tx('lesTip');
+lesBtn.addEventListener('click',()=>{ if(LES) lesExit(); else lesApply(lesLast); });
+document.getElementById('nowClose').addEventListener('click',()=>{ if(LES) lesExit(); });
+window.__les={apply:lesApply,off:lesExit,dbg:()=>({T:TER(),P:posA,N:nrmA}),UL:LES_UL,LL:LES_LL,R:LES_R,SC:LES_SC};
+
 
 { const inp=document.getElementById('musSearch'), dl=document.getElementById('musList');
   const TSRCH=[['Αχίλλειος τένοντας','Υποκνημίδιος',1],['Τένοντας του τετρακεφάλου','Ορθός μηριαίος',1],['Τένοντας του τρικεφάλου','Τρικέφαλος βραχιόνιος – έξω κεφαλή',1],['Τένοντας του δικεφάλου','Δικέφαλος βραχιόνιος – βραχεία κεφαλή',1],['Τένοντας της μακράς κεφαλής του δικεφάλου','Δικέφαλος βραχιόνιος – μακρά κεφαλή',-1],['Τένοντας του στροφικού πετάλου (υπερακάνθιος)','Υπερακάνθιος',1],['Χήνειος πους','Ημιτενοντώδης',1],['Τένοντας του πρόσθιου κνημιαίου','Πρόσθιος κνημιαίος',1],['Τένοντας του οπίσθιου κνημιαίου','Οπίσθιος κνημιαίος',1],['Τένοντας του μακρού περονιαίου','Μακρός περονιαίος',1],['Τένοντας του δικεφάλου μηριαίου','Δικέφαλος μηριαίος – μακρά κεφαλή',1],['Καμπτήρες τένοντες των δακτύλων','Εν τω βάθει καμπτήρας των δακτύλων',1],['Εκτείνοντες τένοντες των δακτύλων','Εκτείνων τους δακτύλους',1],['Τένοντας του μακρού παλαμικού','Μακρός παλαμικός',1]];
