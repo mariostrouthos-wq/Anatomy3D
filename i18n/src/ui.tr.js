@@ -147,5 +147,8 @@
   ['Kalçaya yapılan enjeksiyondan sonra sol bacağı üzerinde durduğunda pelvis sağa düşüyor.','Trendelenburg bulgusu zayıf gluteus medius ve minimusu gösterir: superior gluteal sinir.'],
   ['Sığ suya atladı. Dirseklerini büküyor ve el bileklerini kaldırıyor ama dirseklerini açamıyor, parmaklarını ve bacaklarını oynatamıyor. Başparmağa kadar hissediyor, daha aşağısını değil.','Biseps ve el bileği ekstansörleri çalışıyor, triseps çalışmıyor: en alt normal seviye C6.'],
   ['Merdivenden düştü. Kollarını normal oynatıyor ama bacaklarını hiç oynatamıyor ve göbeğin altında hiçbir şey hissetmiyor.','Göbek T10 dermatomudur: T10 seviyesinde yaralanma.']
- ]
+ ],
+ pracBtn:'🩺 Pratik', pracTip:'Klinik pratik: lezyon simülasyonu, klinik vakalar ve 3D test', pracH:'Klinik pratik',
+ qzTab:'3D’de bul', qzAsk:'Kası göster: {0}', qzHint:'Model üzerinde ona dokun; gerekirse vücudu çevir.', qzReg:'Bölge', qzN:'Soru {0}',
+ qzRight:'Doğru! Bu kas: {0}.', qzNo:'Hayır, bu kas: {0}.', qzShowMe:'Bana göster', qzShown:'Işıklı olan kas: {0}.', qzNext:'Sonraki kas ▶', qzNone:'Bu bölgede kas yok.'
 })

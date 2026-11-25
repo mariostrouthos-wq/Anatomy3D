@@ -147,5 +147,8 @@
   ['Dopo un’iniezione nel gluteo, quando sta sulla gamba sinistra il bacino cade verso destra.','Il segno di Trendelenburg indica medio e piccolo gluteo deboli: nervo gluteo superiore.'],
   ['Si è tuffato in acqua bassa. Flette i gomiti e solleva i polsi, ma non estende i gomiti e non muove né le dita né le gambe. Sente fino al pollice, non più giù.','Bicipite ed estensori del polso funzionano, il tricipite no: l’ultimo livello normale è C6.'],
   ['È caduta da una scala. Muove normalmente le braccia ma per niente le gambe e non sente nulla sotto l’ombelico.','L’ombelico è il dermatomero T10: lesione al livello T10.']
- ]
+ ],
+ pracBtn:'🩺 Esercizio', pracTip:'Esercizio clinico: simulazione di lesioni, casi clinici e quiz in 3D', pracH:'Esercizio clinico',
+ qzTab:'Trovalo in 3D', qzAsk:'Indica il muscolo: {0}', qzHint:'Toccalo sul modello; ruota il corpo se serve.', qzReg:'Regione', qzN:'Domanda {0}',
+ qzRight:'Giusto! Questo è il muscolo «{0}».', qzNo:'No, questo è il muscolo «{0}».', qzShowMe:'Mostramelo', qzShown:'Il muscolo «{0}» è quello illuminato.', qzNext:'Muscolo successivo ▶', qzNone:'Non ci sono muscoli in questa regione.'
 })

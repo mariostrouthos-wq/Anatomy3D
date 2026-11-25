@@ -147,5 +147,8 @@
   ['Após uma injeção no glúteo, quando ele se apoia na perna esquerda a pelve cai para a direita.','O sinal de Trendelenburg mostra glúteo médio e mínimo fracos: nervo glúteo superior.'],
   ['Mergulhou em água rasa. Flexiona os cotovelos e levanta os punhos, mas não estende os cotovelos nem mexe os dedos ou as pernas. Sente até o polegar, não abaixo.','Bíceps e extensores do punho funcionam, o tríceps não: o último nível normal é C6.'],
   ['Caiu de uma escada. Mexe os braços normalmente mas não mexe as pernas e não sente nada abaixo do umbigo.','O umbigo é o dermátomo T10: lesão no nível T10.']
- ]
+ ],
+ pracBtn:'🩺 Prática', pracTip:'Prática clínica: simulação de lesões, casos clínicos e quiz em 3D', pracH:'Prática clínica',
+ qzTab:'Encontre em 3D', qzAsk:'Mostre o músculo: {0}', qzHint:'Toque nele no modelo; gire o corpo se precisar.', qzReg:'Região', qzN:'Pergunta {0}',
+ qzRight:'Certo! Este é o músculo «{0}».', qzNo:'Não, este é o músculo «{0}».', qzShowMe:'Mostre-me', qzShown:'O músculo «{0}» é o que está iluminado.', qzNext:'Próximo músculo ▶', qzNone:'Não há músculos nesta região.'
 })

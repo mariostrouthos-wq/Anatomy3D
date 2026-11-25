@@ -28,7 +28,7 @@
   var h=document.documentElement; h.lang=L; h.dir=L==='ar'?'rtl':'ltr';
   window.I18N={ui:{},data:{}};
   if(/[?&]collect=1/.test(location.search)) window.__collect=new Set();
-  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=3"><\/script>');
+  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=4"><\/script>');
 })();
 </script>
 <script>
@@ -92,6 +92,9 @@ const UI_EL={
  lesCordRefl:'Στην αρχή χαμένα κάτω από τη βλάβη (νωτιαία καταπληξία)· μετά από μέρες ή εβδομάδες ζωηρά, με κλόνο και θετικό σημείο Babinski.',
  lesCordSens:'Καμία αισθητικότητα κάτω από το δερμοτόμιο {0}, ούτε γύρω από τον πρωκτό (Ι4–Ι5).',
  lesNow:'παράλυτοι μύες: {0} · αδύναμοι: {1}', lesNumbNow:'μπλε: μούδιασμα',
+ pracBtn:'🩺 Εξάσκηση', pracTip:'Κλινική εξάσκηση: προσομοίωση βλάβης, κλινικά σενάρια και κουίζ στο 3D', pracH:'Κλινική εξάσκηση',
+ qzTab:'Βρες στο 3D', qzAsk:'Δείξε τον μυ: {0}', qzHint:'Πάτα τον πάνω στο μοντέλο· γύρισε το σώμα αν χρειάζεται.', qzReg:'Περιοχή', qzN:'Ερώτηση {0}',
+ qzRight:'Σωστά! Αυτός είναι ο μυς «{0}».', qzNo:'Όχι, αυτός είναι ο μυς «{0}».', qzShowMe:'Δείξε μου', qzShown:'Ο μυς «{0}» είναι αυτός που φωτίζεται.', qzNext:'Επόμενος μυς ▶', qzNone:'Δεν υπάρχουν μύες σε αυτή την περιοχή.',
  lesTabSim:'Προσομοίωση', lesTabCase:'Κλινικά σενάρια', casePt:'Ο ασθενής', caseQ:'Πού είναι η βλάβη;', caseHint:'διάλεξε απάντηση στην κάρτα',
  caseN:'Σενάριο {0} από {1}', caseScore:'Σωστά: {0} από {1}', caseWrong:'Όχι. Σωστό: {0}.', caseNext:'Επόμενο σενάριο ▶',
  cases:[
@@ -262,6 +265,7 @@ html:not([lang=el]) td.lv small{display:none}
 .case-opts{display:grid;gap:8px}.case-o{min-height:46px;text-align:start;padding:8px 14px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);font-size:15px;cursor:pointer}
 .case-o:hover:not(:disabled){border-color:var(--rc)}.case-o:disabled{cursor:default;opacity:.65}.case-o.ok{opacity:1;border-color:#1f9d55;background:color-mix(in srgb,#1f9d55 14%,var(--surface))}.case-o.bad{opacity:1;border-color:#d64545;background:color-mix(in srgb,#d64545 12%,var(--surface))}
 .case-res{margin:12px 0 4px;padding:12px 14px;border-radius:12px;font-size:14.5px}.case-res.ok{background:color-mix(in srgb,#1f9d55 12%,var(--surface));border:1px solid #1f9d55}.case-res.bad{background:color-mix(in srgb,#d64545 10%,var(--surface));border:1px solid #d64545}
+.qz-h{font-size:13px;color:var(--muted);margin-top:4px}.qz-b{display:grid;gap:8px;margin-top:12px}.qz-b .case-next{margin-top:0}
 .case-next{margin-top:14px;width:100%;min-height:46px;font-weight:700;background:var(--rc);color:#fff;border:0;border-radius:10px;cursor:pointer}
 
 .sec{margin-top:36px}.sec h2{font-size:24px;font-weight:700;margin-bottom:14px}
@@ -345,7 +349,7 @@ td.lv small{display:block;font-family:var(--f-mono);font-weight:500;font-size:11
         <button class="vb" data-view="focus">Εστίαση στη ρίζα</button>
         <button class="vb" id="spinBtn" aria-pressed="false">Περιστροφή</button>
         <button class="vb" id="sexBtn" aria-pressed="false" title="Εναλλαγή ανδρικού και γυναικείου σώματος">♂ Άνδρας</button>
-        <button class="vb" id="lesBtn" aria-pressed="false" data-t="lesBtn">🩺 Βλάβη</button>
+        <button class="vb" id="lesBtn" aria-pressed="false" data-t="pracBtn">🩺 Εξάσκηση</button>
         </div>
         <input class="srch" id="musSearch" list="musList" placeholder="Βρες μυ ή νεύρο…" aria-label="Αναζήτηση μυός"><datalist id="musList"></datalist>
       </div>
@@ -1783,8 +1787,8 @@ function lesApply(key,quiet){ if(!/^[nprc]:/.test(key)) return; orgUnpick(); cle
   if(quiet) return {t,I,para,weak,nn};
   LMODE='sim'; renderLes(key,para,weak,I);
   if(voiceOn&&!LN&&spkReady) say([clean(t)+'.',clean(I.sign),nn?clean(I.sens):'',clean(I.refl)].filter(Boolean)); }
-const lesHead=()=>`<div class="les-h"><h3>🩺 ${tx('lesH')}</h3><button class="nb" id="lesX" aria-label="${tx('lesExit')}">✕</button></div>
-  <div class="les-tabs" role="tablist"><button type="button" role="tab" data-m="sim" aria-selected="${LMODE==='sim'}">${tx('lesTabSim')}</button><button type="button" role="tab" data-m="case" aria-selected="${LMODE==='case'}">${tx('lesTabCase')}</button></div>`;
+const lesHead=()=>`<div class="les-h"><h3>🩺 ${tx('pracH')}</h3><button class="nb" id="lesX" aria-label="${tx('lesExit')}">✕</button></div>
+  <div class="les-tabs" role="tablist"><button type="button" role="tab" data-m="sim" aria-selected="${LMODE==='sim'}">${tx('lesTabSim')}</button><button type="button" role="tab" data-m="case" aria-selected="${LMODE==='case'}">${tx('lesTabCase')}</button><button type="button" role="tab" data-m="quiz" aria-selected="${LMODE==='quiz'}">${tx('qzTab')}</button></div>`;
 const lesLegend=()=>`<div class="les-lg"><span><i style="background:#5b6472"></i>${tx('lgPara')}</span><span><i style="background:#f2a03d"></i>${tx('lgWeak')}</span><span><i style="background:#2f7df6"></i>${tx('lgNumb')}</span></div>`;
 const lesBody=(I,para,weak)=>`<div class="move"><div class="lbl">${tx('lesSign')}</div><div class="txt">${esc(I.sign)}</div></div>
   <dl class="facts">
@@ -1795,7 +1799,7 @@ const lesBody=(I,para,weak)=>`<div class="move"><div class="lbl">${tx('lesSign')
     <div class="fact wide"><dt class="lbl">${tx('lesWeak')} (${weak.size})</dt><dd>${lesNames(weak)}</dd></div>
   </dl>${I.note?`<div class="note"><span class="lbl">${tx('lblNote')}</span>${esc(I.note)}</div>`:''}`;
 function lesWire(el){ el.querySelector('#lesX').onclick=lesExit;
-  el.querySelectorAll('.les-tabs button').forEach(b=>b.onclick=()=>{ if(b.dataset.m===LMODE) return; if(b.dataset.m==='case') caseShow(); else lesApply(lesLast); }); }
+  el.querySelectorAll('.les-tabs button').forEach(b=>b.onclick=()=>{ if(b.dataset.m===LMODE) return; if(b.dataset.m==='case') caseShow(); else if(b.dataset.m==='quiz') qzShow(); else lesApply(lesLast); }); }
 function renderLes(key,para,weak,I){ const el=document.getElementById('detail');
   const opt=k=>`<option value="${k}"${k===key?' selected':''}>${esc(lesTitle(k))}</option>`, grp=(lbl,ks)=>`<optgroup label="${esc(lbl)}">${ks.map(opt).join('')}</optgroup>`;
   el.innerHTML=lesHead()+`
@@ -1836,10 +1840,47 @@ function renderCase(ci){ const el=document.getElementById('detail'), c=CASES[ci]
 function caseAnswer(ci,k){ if(CS.ans) return; const c=CASES[ci], ok=k===c[0]; CS.ans=k; CS.done++; if(ok) CS.ok++;
   CS.info=lesApply(c[0],true); LES='q:'+ci; renderCase(ci);
   if(voiceOn&&!LN&&spkReady) say([ok?tx('qRight'):clean(tx('caseWrong',lesTitle(c[0]))),clean(tx('cases')[ci][1])]); }
-const lesBtn=document.getElementById('lesBtn'); lesBtn.title=tx('lesTip');
-lesBtn.addEventListener('click',()=>{ if(LES) lesExit(); else if(LMODE==='case') caseShow(); else lesApply(lesLast); });
+/* ================= 11στ. Κουίζ «Βρες στο 3D»: δείξε τον μυ πάνω στο μοντέλο ================= */
+var QZ={reg:'all',n:0,ok:0,done:0,target:null,tries:0,state:'ask',vis:null,last:[]};
+// ποιοι μύες φαίνονται από έξω (ακτίνες από εμπρός, πίσω και τα πλάγια)· οι βαθιοί δεν μπαίνουν στο κουίζ
+function qzVisible(){ if(QZ.vis) return QZ.vis; const cnt=new Map(), bvh=MU.geo.boundsTree, bb=BN.geo.boundsTree, r=new THREE.Ray(), st=0.012;
+  const shoot=(o,d)=>{ r.origin.set(o[0],o[1],o[2]); r.direction.set(d[0],d[1],d[2]); const h=bvh.raycastFirst(r,THREE.DoubleSide); if(!h) return; const hb=bb.raycastFirst(r,THREE.DoubleSide); if(hb&&hb.distance<h.distance) return; const p=partOfFace(h.faceIndex); if(p) cnt.set(p.info,(cnt.get(p.info)||0)+1); };
+  for(let y=0.02;y<1.8;y+=st){ for(let x=-0.4;x<=0.4;x+=st){ shoot([x,y,2],[0,0,-1]); shoot([x,y,-2],[0,0,1]); } for(let z=-0.2;z<=0.2;z+=st){ shoot([2,y,z],[-1,0,0]); shoot([-2,y,z],[1,0,0]); } }
+  QZ.vis=new Set(MUSC.filter(i=>!i.sch&&((cnt.get(i)||0)>=12||/^Πλατύς ραχιαίος/.test(i.name)))); return QZ.vis; }
+const qzPool=()=>{ const V=qzVisible(); return MUSC.filter(i=>V.has(i)&&(QZ.reg==='all'||regionOf(i)===QZ.reg)); };
+function qzNext(){ const pool=qzPool(); QZ.tries=0; QZ.state='ask'; if(!pool.length){ QZ.target=null; return; }
+  const fresh=pool.filter(i=>!QZ.last.includes(i)); const P=fresh.length?fresh:pool; QZ.target=P[Math.floor(Math.random()*P.length)];
+  QZ.last.push(QZ.target); if(QZ.last.length>Math.min(8,pool.length-1)) QZ.last.shift(); QZ.n++; }
+function qzShow(fresh){ LES='z:'; LMODE='quiz'; lesBtn.setAttribute('aria-pressed','true'); caseNeutral();
+  const sk=document.getElementById('lySkin'); if(sk.checked) sk.click();
+  if(fresh||!QZ.target) qzNext(); qzRender(); qzSay(); }
+function qzSay(){ if(!QZ.target){ nowTxt.innerHTML=esc(tx('qzNone')); return; }
+  nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true;
+  nowTxt.innerHTML=`<b>${esc(tx('qzAsk',QZ.target.nm))}</b> · <i>${tx('qzHint')}</i>`;
+  if(voiceOn&&!LN&&spkReady) say(clean(tx('qzAsk',QZ.target.nm))); }
+function qzMark(info,mi){ info.parts.forEach(p=>setMat(p,mi)); }
+function qzReveal(){ const t=QZ.target, p=t.parts.find(q=>q.sg>0)||t.parts[0]; qzMark(t,2); musLabs.clear(); musLabs.add(mkLabel(shortNm(t),'dim mus',p.c));
+  focusBox(new THREE.Box3().setFromCenterAndSize(p.c,new THREE.Vector3(0.28,0.28,0.28))); }
+function qzTap(mp){ if(QZ.state!=='ask'||!QZ.target) return; const t=QZ.target, ok=mp.info===t||shortNm(mp.info)===shortNm(t);
+  if(ok){ QZ.state='done'; QZ.done++; if(!QZ.tries) QZ.ok++; qzReveal(); QZ.msg=['ok',tx('qzRight',t.nm)]; }
+  else { QZ.tries++; MUSC.forEach(i=>{ if(i!==t) qzMark(i,0); }); qzMark(mp.info,4); QZ.msg=['bad',tx('qzNo',mp.info.nm)]; if(QZ.tries>=3){ QZ.state='done'; QZ.done++; qzReveal(); QZ.msg=['bad',tx('qzNo',mp.info.nm)+' '+tx('qzShown',t.nm)]; } }
+  qzRender(); if(voiceOn&&!LN&&spkReady) say(clean(QZ.msg[1])); }
+function qzRender(){ const el=document.getElementById('detail'), t=QZ.target, m=QZ.msg&&QZ.state!=='ask'||QZ.tries?QZ.msg:null;
+  const opts=`<option value="all"${QZ.reg==='all'?' selected':''}>${tx('allBody')}</option>`+LREG.map(([k,n])=>`<option value="${k}"${QZ.reg===k?' selected':''}>${n}</option>`).join('');
+  el.innerHTML=lesHead()+`<label class="les-sel"><span>${tx('qzReg')}</span><select id="qzReg">${opts}</select></label>
+  <div class="case-top"><span>${tx('qzN',QZ.n)}</span><span>${tx('caseScore',QZ.ok,QZ.done)}</span></div>
+  ${t?`<div class="move case-v"><div class="lbl">${tx('qzTab')}</div><div class="txt">${esc(tx('qzAsk',t.nm))}</div><div class="qz-h">${tx('qzHint')}</div></div>`:`<p>${tx('qzNone')}</p>`}
+  ${m?`<div class="case-res ${m[0]}" role="status">${esc(m[1])}</div>`:''}
+  ${t&&QZ.state==='done'?`<div class="note"><span class="lbl">${esc(t.nm)}</span>${esc(t.actT)}${t.roots.length?' · '+tx('roots')+' '+rng(t.roots):''} · ${esc(t.nerveT)}</div>`:''}
+  <div class="qz-b">${t&&QZ.state==='ask'?`<button type="button" class="case-o" id="qzShow">${tx('qzShowMe')}</button>`:''}<button type="button" class="vb case-next" id="qzNext">${tx('qzNext')}</button></div>`;
+  lesWire(el);
+  el.querySelector('#qzReg').onchange=e=>{ QZ.reg=e.target.value; QZ.last=[]; QZ.msg=null; qzShow(true); };
+  const sh=el.querySelector('#qzShow'); if(sh) sh.onclick=()=>{ QZ.state='done'; QZ.done++; qzReveal(); QZ.msg=['bad',tx('qzShown',t.nm)]; qzRender(); };
+  el.querySelector('#qzNext').onclick=()=>{ QZ.msg=null; MUSC.forEach(i=>qzMark(i,0)); musLabs.clear(); qzNext(); qzRender(); qzSay(); flyTo(v3(VIEWS.front[0]),v3(VIEWS.front[1])); }; }
+const lesBtn=document.getElementById('lesBtn'); lesBtn.title=tx('pracTip');
+lesBtn.addEventListener('click',()=>{ if(LES) lesExit(); else if(LMODE==='case') caseShow(); else if(LMODE==='quiz') qzShow(); else lesApply(lesLast); });
 document.getElementById('nowClose').addEventListener('click',()=>{ if(LES) lesExit(); });
-window.__les={apply:lesApply,cs:()=>{ caseShow(); return CS; },ans:k=>caseAnswer(+LES.slice(2),k),CASES,off:lesExit,dbg:()=>({T:TER(),P:posA,N:nrmA}),UL:LES_UL,LL:LES_LL,R:LES_R,SC:LES_SC};
+window.__les={qz:()=>{ qzShow(true); return QZ; },qtap:i=>qzTap(i.parts[0]),MUSC,apply:lesApply,cs:()=>{ caseShow(); return CS; },ans:k=>caseAnswer(+LES.slice(2),k),CASES,off:lesExit,dbg:()=>({T:TER(),P:posA,N:nrmA}),UL:LES_UL,LL:LES_LL,R:LES_R,SC:LES_SC};
 
 
 { const inp=document.getElementById('musSearch'), dl=document.getElementById('musList');
@@ -1952,6 +1993,7 @@ renderer.domElement.addEventListener('pointermove',ev=>{ if(ev.pointerType!=='mo
 renderer.domElement.addEventListener('pointerleave',()=>{ tipEl.style.display='none'; lastEv=null; });
 renderer.domElement.addEventListener('pointerdown',ev=>{ downAt=[ev.clientX,ev.clientY]; });
 renderer.domElement.addEventListener('pointerup',ev=>{ if(!downAt) return; const moved=Math.hypot(ev.clientX-downAt[0],ev.clientY-downAt[1]); downAt=null; if(moved>(ev.pointerType==='touch'?12:5)) return; if(innerWidth<700){ const L=document.getElementById('layers'); if(L&&L.open) L.open=false; }
+  if(LES&&LES[0]==='z'){ const h=pick(ev); if(h&&h.mp) qzTap(h.mp); return; }
   if(PLAY) endPlay(); const h=pick(ev);
   if(h&&h.what==='nerve'){ nervSelect(h.nid); return; }
   if(h&&h.what==='org'){ orgPick(h.oi); return; }

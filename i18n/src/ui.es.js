@@ -147,5 +147,8 @@
   ['Tras una inyección glútea, al apoyarse en la pierna izquierda la pelvis cae hacia la derecha.','El signo de Trendelenburg indica glúteo medio y menor débiles: nervio glúteo superior.'],
   ['Se zambulló en aguas poco profundas. Flexiona los codos y levanta las muñecas, pero no extiende los codos ni mueve los dedos ni las piernas. Siente hasta el pulgar, no más abajo.','Bíceps y extensores de la muñeca funcionan, el tríceps no: el último nivel normal es C6.'],
   ['Se cayó de una escalera. Mueve los brazos con normalidad pero nada las piernas y no siente nada por debajo del ombligo.','El ombligo es el dermatoma T10: lesión en el nivel T10.']
- ]
+ ],
+ pracBtn:'🩺 Práctica', pracTip:'Práctica clínica: simulación de lesiones, casos clínicos y cuestionario en 3D', pracH:'Práctica clínica',
+ qzTab:'Encuéntralo en 3D', qzAsk:'Señala el músculo: {0}', qzHint:'Tócalo en el modelo; gira el cuerpo si hace falta.', qzReg:'Región', qzN:'Pregunta {0}',
+ qzRight:'¡Correcto! Este es el músculo «{0}».', qzNo:'No, este es el músculo «{0}».', qzShowMe:'Muéstramelo', qzShown:'El músculo «{0}» es el que está iluminado.', qzNext:'Siguiente músculo ▶', qzNone:'No hay músculos en esta región.'
 })

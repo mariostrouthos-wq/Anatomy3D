@@ -147,5 +147,8 @@
   ['After a gluteal injection, when he stands on the left leg the pelvis drops to the right.','The Trendelenburg sign shows weak gluteus medius and minimus: superior gluteal nerve.'],
   ['He dived into shallow water. He can bend the elbows and lift the wrists, but cannot straighten the elbows or move the fingers or legs. He feels down to the thumb, not below.','Biceps and wrist extensors work, triceps does not: the lowest normal level is C6.'],
   ['She fell from a ladder. She moves her arms normally but not her legs at all, and feels nothing below the navel.','The navel is the T10 dermatome: injury at level T10.']
- ]
+ ],
+ pracBtn:'🩺 Practice', pracTip:'Clinical practice: lesion simulation, clinical cases and a 3D quiz', pracH:'Clinical practice',
+ qzTab:'Find it in 3D', qzAsk:'Show the muscle: {0}', qzHint:'Tap it on the model; rotate the body if needed.', qzReg:'Region', qzN:'Question {0}',
+ qzRight:'Correct! This is {0}.', qzNo:'No, this is {0}.', qzShowMe:'Show me', qzShown:'{0} is the highlighted muscle.', qzNext:'Next muscle ▶', qzNone:'There are no muscles in this region.'
 })

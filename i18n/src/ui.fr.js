@@ -147,5 +147,8 @@
   ['Après une injection fessière, quand il se tient sur la jambe gauche, le bassin tombe vers la droite.','Le signe de Trendelenburg montre un moyen et un petit fessier faibles : nerf glutéal supérieur.'],
   ['Il a plongé en eau peu profonde. Il fléchit les coudes et relève les poignets, mais ne tend pas les coudes et ne bouge ni les doigts ni les jambes. Il sent jusqu’au pouce, pas plus bas.','Biceps et extenseurs du poignet fonctionnent, pas le triceps : le dernier niveau normal est C6.'],
   ['Elle est tombée d’une échelle. Elle bouge normalement les bras mais pas du tout les jambes et ne sent rien sous le nombril.','Le nombril correspond au dermatome T10 : lésion au niveau T10.']
- ]
+ ],
+ pracBtn:'🩺 Pratique', pracTip:'Pratique clinique : simulation de lésion, cas cliniques et quiz en 3D', pracH:'Pratique clinique',
+ qzTab:'Trouve-le en 3D', qzAsk:'Montre le muscle : {0}', qzHint:'Touche-le sur le modèle ; fais tourner le corps si besoin.', qzReg:'Région', qzN:'Question {0}',
+ qzRight:'Bravo ! C’est le muscle « {0} ».', qzNo:'Non, c’est le muscle « {0} ».', qzShowMe:'Montre-moi', qzShown:'Le muscle « {0} » est celui qui est éclairé.', qzNext:'Muscle suivant ▶', qzNone:'Aucun muscle dans cette région.'
 })

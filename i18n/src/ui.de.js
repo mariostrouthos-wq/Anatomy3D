@@ -147,5 +147,8 @@
   ['Nach einer Gesäßinjektion sinkt das Becken nach rechts ab, wenn er auf dem linken Bein steht.','Das Trendelenburg-Zeichen zeigt schwache Gluteus medius und minimus: N. gluteus superior.'],
   ['Er sprang in flaches Wasser. Er beugt die Ellenbogen und hebt die Handgelenke, kann aber die Ellenbogen nicht strecken und weder Finger noch Beine bewegen. Er spürt bis zum Daumen, nicht tiefer.','Biceps und Handgelenkstrecker arbeiten, der Triceps nicht: die unterste normale Höhe ist C6.'],
   ['Sie fiel von einer Leiter. Sie bewegt die Arme normal, die Beine gar nicht, und spürt unterhalb des Nabels nichts.','Der Nabel ist das Dermatom T10: Läsion auf Höhe T10.']
- ]
+ ],
+ pracBtn:'🩺 Üben', pracTip:'Klinisches Üben: Läsionssimulation, klinische Fälle und 3D-Quiz', pracH:'Klinisches Üben',
+ qzTab:'Finde es in 3D', qzAsk:'Zeige den Muskel: {0}', qzHint:'Tippe ihn am Modell an; drehe den Körper, wenn nötig.', qzReg:'Region', qzN:'Frage {0}',
+ qzRight:'Richtig! Das ist der {0}.', qzNo:'Nein, das ist der {0}.', qzShowMe:'Zeig es mir', qzShown:'Der {0} ist der hervorgehobene Muskel.', qzNext:'Nächster Muskel ▶', qzNone:'In dieser Region gibt es keine Muskeln.'
 })
