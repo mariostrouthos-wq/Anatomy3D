@@ -28,7 +28,7 @@
   var h=document.documentElement; h.lang=L; h.dir=L==='ar'?'rtl':'ltr';
   window.I18N={ui:{},data:{}};
   if(/[?&]collect=1/.test(location.search)) window.__collect=new Set();
-  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=11"><\/script>');
+  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=12"><\/script>');
 })();
 </script>
 <script>
@@ -172,7 +172,22 @@ const UI_EL={
  romPhH:"Φάσεις (Kapandji)",
  romPh:{"f1": "Κάμψη στην ωμοβραχιόνια άρθρωση: πρόσθιος δελτοειδής, κορακοβραχιόνιος, κλειδική μοίρα του μείζονα θωρακικού.", "f2": "Η ωμοπλάτη στρέφεται προς τα πάνω: τραπεζοειδής και πρόσθιος οδοντωτός.", "f3": "Η σπονδυλική στήλη βοηθά: αύξηση της οσφυϊκής λόρδωσης (ορθωτήρες της σπονδυλικής στήλης).", "a1": "Απαγωγή στην ωμοβραχιόνια άρθρωση: δελτοειδής και υπερακάνθιος (ο υπερακάνθιος κυρίως στην αρχή).", "a2": "Η ωμοπλάτη στρέφεται προς τα πάνω: τραπεζοειδής και πρόσθιος οδοντωτός. Ο βραχίονας στρέφεται προς τα έξω για να περάσει το μείζον βραχιόνιο όγκωμα κάτω από το ακρώμιο.", "a3": "Η σπονδυλική στήλη γέρνει προς την αντίθετη πλευρά (ορθωτήρες της αντίθετης πλευράς). Με τα δύο χέρια πάνω: αύξηση της οσφυϊκής λόρδωσης."},
  romM:{"flex": "Κάμψη", "ext": "Έκταση", "extf": "Έκταση (από πλήρη κάμψη)", "abd": "Απαγωγή", "add": "Προσαγωγή", "er": "Έξω στροφή", "ir": "Έσω στροφή", "pron": "Πρηνισμός", "sup": "Υπτιασμός", "rd": "Κερκιδική απόκλιση", "ud": "Ωλένια απόκλιση", "df": "Ραχιαία κάμψη", "pf": "Πελματιαία κάμψη", "inv": "Αναστροφή", "ev": "Εκστροφή", "lat": "Πλάγια κάμψη", "rot": "Στροφή", "hab": "Οριζόντια απαγωγή", "had": "Οριζόντια προσαγωγή"},
- romN:{"shFlex": "Οι φάσεις είναι το κλασικό σχήμα του Kapandji: στην πραγματικότητα η ωμοπλάτη αρχίζει να στρέφεται νωρίτερα και οι φάσεις επικαλύπτονται. Στο μοντέλο κινείται μόνο ο βραχίονας.", "shAbd": "Ο υπερακάνθιος είναι πιο σημαντικός στις πρώτες ~15°, ο δελτοειδής δουλεύει σε όλο το εύρος. Οι φάσεις είναι το κλασικό σχήμα του Kapandji: στην πραγματικότητα η ωμοπλάτη αρχίζει να στρέφεται ήδη από τις ~30° (ωμοβραχιόνιος ρυθμός περίπου 2:1). Στο μοντέλο κινείται μόνο ο βραχίονας.", "shRot": "Εδώ ο βραχίονας είναι δίπλα στο σώμα και ο αγκώνας σε 90°. Στη γωνιομέτρηση ο ώμος είναι συνήθως σε 90° απαγωγή.", "faMid": "Αγκώνας σε 90°. Αφετηρία (0°) είναι η μέση θέση, με τον αντίχειρα προς τα πάνω. Το μοντέλο δεν μπορεί να στρίψει το αντιβράχιο, οπότε εδώ φωτίζονται μόνο οι μύες.", "fromFlex": "Ξεκινά από πλήρη κάμψη και επιστρέφει στις 0°, για να φανεί ποιοι μύες κάνουν την έκταση.", "hipFlex": "Με λυγισμένο γόνατο: με τεντωμένο γόνατο οι οπίσθιοι μηριαίοι περιορίζουν την κάμψη στις ~90°.", "hipAdd": "Στη μέτρηση το άλλο σκέλος μετακινείται, για να μην εμποδίζει.", "knFlex": "Ο ιγνυακός «ξεκλειδώνει» το γόνατο στην αρχή της κάμψης.", "latIpsi": "Δουλεύουν κυρίως οι μύες της πλευράς προς την οποία γέρνει το σώμα.", "neckRot": "Στροφή προς τη μία πλευρά: στερνοκλειδομαστοειδής της αντίθετης πλευράς και σπληνοειδής της ίδιας.", "trRot": "Στροφή προς τη μία πλευρά: έξω λοξός της αντίθετης πλευράς μαζί με τον έσω λοξό της ίδιας.", "shHor": "Αφετηρία (0°) ο ώμος σε 90° απαγωγή, με τον βραχίονα στο πλάι. Η ωμοπλάτη πλησιάζει τη σπονδυλική στήλη (τραπεζοειδής, ρομβοειδείς) ή απομακρύνεται (πρόσθιος οδοντωτός)."}
+ romN:{"shFlex": "Οι φάσεις είναι το κλασικό σχήμα του Kapandji: στην πραγματικότητα η ωμοπλάτη αρχίζει να στρέφεται νωρίτερα και οι φάσεις επικαλύπτονται. Στο μοντέλο κινείται μόνο ο βραχίονας.", "shAbd": "Ο υπερακάνθιος είναι πιο σημαντικός στις πρώτες ~15°, ο δελτοειδής δουλεύει σε όλο το εύρος. Οι φάσεις είναι το κλασικό σχήμα του Kapandji: στην πραγματικότητα η ωμοπλάτη αρχίζει να στρέφεται ήδη από τις ~30° (ωμοβραχιόνιος ρυθμός περίπου 2:1). Στο μοντέλο κινείται μόνο ο βραχίονας.", "shRot": "Εδώ ο βραχίονας είναι δίπλα στο σώμα και ο αγκώνας σε 90°. Στη γωνιομέτρηση ο ώμος είναι συνήθως σε 90° απαγωγή.", "faMid": "Αγκώνας σε 90°. Αφετηρία (0°) είναι η μέση θέση, με τον αντίχειρα προς τα πάνω. Το μοντέλο δεν μπορεί να στρίψει το αντιβράχιο, οπότε εδώ φωτίζονται μόνο οι μύες.", "fromFlex": "Ξεκινά από πλήρη κάμψη και επιστρέφει στις 0°, για να φανεί ποιοι μύες κάνουν την έκταση.", "hipFlex": "Με λυγισμένο γόνατο: με τεντωμένο γόνατο οι οπίσθιοι μηριαίοι περιορίζουν την κάμψη στις ~90°.", "hipAdd": "Στη μέτρηση το άλλο σκέλος μετακινείται, για να μην εμποδίζει.", "knFlex": "Ο ιγνυακός «ξεκλειδώνει» το γόνατο στην αρχή της κάμψης.", "latIpsi": "Δουλεύουν κυρίως οι μύες της πλευράς προς την οποία γέρνει το σώμα.", "neckRot": "Στροφή προς τη μία πλευρά: στερνοκλειδομαστοειδής της αντίθετης πλευράς και σπληνοειδής της ίδιας.", "trRot": "Στροφή προς τη μία πλευρά: έξω λοξός της αντίθετης πλευράς μαζί με τον έσω λοξό της ίδιας.", "shHor": "Αφετηρία (0°) ο ώμος σε 90° απαγωγή, με τον βραχίονα στο πλάι. Η ωμοπλάτη πλησιάζει τη σπονδυλική στήλη (τραπεζοειδής, ρομβοειδείς) ή απομακρύνεται (πρόσθιος οδοντωτός)."},
+ prnBtn:"🖨️ Φυλλάδια",
+ prnH:"Φυλλάδια για εκτύπωση ή PDF",
+ prnIntro:"Διάλεξε τι θέλεις. Κάθε φυλλάδιο είναι σελίδα A4, στη γλώσσα που έχεις επιλέξει.",
+ prnDerm:"Δερμοτόμια",
+ prnMyo:"Μυοτόμια και αντανακλαστικά",
+ prnNerv:"Περιφερικά νεύρα",
+ prnNerve:"Νεύρο · ρίζες",
+ prnGo:"🖨️ Εκτύπωση ή PDF",
+ prnHint:"Για PDF, διάλεξε «Αποθήκευση ως PDF» στο παράθυρο εκτύπωσης (στο iPhone: Κοινοποίηση → Εκτύπωση, και άνοιγμα με δύο δάχτυλα στην προεπισκόπηση).",
+ prnFront:"Πρόσθια όψη",
+ prnBack:"Οπίσθια όψη",
+ prnTable:"περιοχές και σημεία ελέγχου",
+ prnDermNote:"Οι τελείες είναι τα σημεία ελέγχου αισθητικότητας ISNCSCI (ASIA). Τα δερμοτόμια επικαλύπτονται και διαφέρουν από άτομο σε άτομο· ο χάρτης είναι σχηματικός. Το πρόσωπο νευρώνεται από το τρίδυμο νεύρο.",
+ prnNervNote:"Μύες κάθε νεύρου μαζί με τους κλάδους του. Οι αισθητικές περιοχές είναι σχηματικές.",
+ prnFoot:"Ανατομία 3D · mariostrouthos-wq.github.io/Anatomy3D · Εκπαιδευτικό υλικό· δεν αντικαθιστά την κλινική εξέταση. Πηγές: ISNCSCI 2019, Moore, Gray’s."
 };
 const GREEK=/[Ͱ-Ͽἀ-῿]/;
 /* ρίζες: Α5 → C5, Θ1 → T1, Ο4 → L4, Ι1 → S1, Κ1 → Co1 (για τις άλλες γλώσσες) */
@@ -299,6 +314,23 @@ html:not([lang=el]) td.lv small{display:none}
 .rom-g{display:flex;align-items:baseline;gap:14px;margin:12px 0 4px}.rom-deg{font:800 44px/1 var(--f-display);color:var(--rc);min-width:3ch}.rom-n{font-size:14px;opacity:.85}.rom-n b{display:block;font-size:16px;opacity:1}
 .rom-sl{display:flex;gap:10px;align-items:center}.rom-sl input{flex:1;height:36px;accent-color:var(--rc)}.rom-sl .vb{position:static;height:40px;color:inherit;background:var(--bg);border:1px solid var(--line)}
 .rom-list{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:6px}.rom-list li{border:1px solid var(--line);border-radius:10px;padding:6px 10px;opacity:.5;transition:opacity .2s}.rom-list li.on{opacity:1;border-color:#e6a400;background:#ffd16622}.rom-list small{display:block;opacity:.75;font-size:12.5px}.rom-list .from{font-size:12px;color:#b07800}.rom-src{margin-top:10px;font-size:12.5px;opacity:.75}
+#printSheets{display:none}
+.prn-ch{display:grid;gap:8px;margin:6px 0 14px}.prn-ch label{display:flex;gap:10px;align-items:center;min-height:40px;font-weight:600}.prn-ch input{width:20px;height:20px}
+.prn-go{position:static;width:100%;height:48px;font-weight:700;background:var(--rc);color:#fff;border:0}
+@media print{
+  @page{size:A4;margin:12mm}
+  body.printing>*:not(#printSheets){display:none!important}
+  body.printing #printSheets{display:block;color:#000;background:#fff;font:10.5pt/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  body.printing{background:#fff!important}
+  .ps{break-after:page;page-break-after:always}.ps:last-child{break-after:auto;page-break-after:auto}
+  .ps-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #000;margin-bottom:8px;padding-bottom:4px}.ps-h h1{font-size:16pt;margin:0}.ps-h span{font-size:9pt;color:#444}
+  .ps-imgs{display:flex;gap:8mm;justify-content:center}.ps-imgs figure{margin:0;text-align:center}.ps-imgs figure{flex:1}.ps-imgs img{width:100%;height:auto;max-height:205mm;object-fit:contain}.ps-imgs figcaption{font-weight:700}
+  .ps-lg{display:flex;flex-wrap:wrap;gap:3px 8px;margin-top:6px;font-size:8.5pt}.ps-lg i{display:inline-block;width:10px;height:10px;margin-right:3px;vertical-align:-1px;border:1px solid #0003;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ps table{width:100%;border-collapse:collapse;font-size:8.6pt}.ps th,.ps td{border:1px solid #888;padding:3px 5px;vertical-align:top;text-align:start}.ps th{background:#eee;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ps tr{break-inside:avoid}
+  .ps td.r,.ps .r{font-weight:700;white-space:nowrap}.ps .key{font-weight:700}.ps table.nv td:first-child{width:22%}
+  .ps-n{font-size:8.5pt;color:#333;margin:6px 0 0}.ps-f{font-size:8pt;color:#555;margin-top:6px;border-top:1px solid #aaa;padding-top:3px}
+}
+
 .rom-ph{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:4px}.rom-ph li{padding:6px 10px;border-radius:10px;border:1px solid var(--line);opacity:.55;font-size:14px}.rom-ph li.on{opacity:1;border-color:var(--rc);background:color-mix(in srgb,var(--rc) 12%,transparent)}.rom-ph b{font-family:var(--f-mono,monospace);margin-inline-end:6px}.nproute .ar{color:#ff9d3b;font-weight:700}
 .now .numb{color:#8db8ff;font-weight:600}
 .les-tabs{display:flex;gap:6px;margin:12px 0 2px}.les-tabs button{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:14px;cursor:pointer}.les-tabs button[aria-selected=true]{background:var(--rc);border-color:var(--rc);color:#fff}
@@ -399,6 +431,7 @@ td.lv small{display:block;font-family:var(--f-mono);font-weight:500;font-size:11
         <button class="vb" id="sexBtn" aria-pressed="false" title="Εναλλαγή ανδρικού και γυναικείου σώματος">♂ Άνδρας</button>
         <button class="vb" id="lesBtn" aria-pressed="false" data-t="pracBtn">🩺 Εξάσκηση</button>
         <button class="vb" id="romBtn" aria-pressed="false" data-t="romBtn">📐 Εύρος κίνησης</button>
+        <button class="vb" id="prnBtn" aria-pressed="false" data-t="prnBtn">🖨️ Φυλλάδια</button>
         </div>
         <input class="srch" id="musSearch" list="musList" placeholder="Βρες μυ ή νεύρο…" aria-label="Αναζήτηση μυός"><datalist id="musList"></datalist>
       </div>
@@ -544,6 +577,7 @@ td.lv small{display:block;font-family:var(--f-mono);font-weight:500;font-size:11
   <p class="foot" data-t="foot">Εκπαιδευτικό υλικό. Τα δερμοτόμια και τα μυοτόμια επικαλύπτονται και διαφέρουν από άτομο σε άτομο· οι χάρτες είναι σχηματικοί και ακολουθούν τα σημεία ελέγχου της ταξινόμησης ASIA / ISNCSCI. Τα οστά, οι μύες, το δέρμα, τα αγγεία και τα όργανα προέρχονται από το ανατομικό μοντέλο <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/" target="_blank" rel="noopener">BodyParts3D</a>, © The Database Center for Life Science, με άδεια <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (προετοιμασία πλέγματος: Human Atlas / Dagno). Γυναικείο σώμα: όργανα από τον Human Reference Atlas 3D Reference Organs, HuBMAP (CC BY 4.0), δέρμα MakeHuman (CC0), μέσω <a href="https://github.com/MervinR07/open-anatomy-3d" target="_blank" rel="noopener">open-anatomy-3d</a> (CC BY 4.0), προσαρμοσμένα σε αυτό το μοντέλο. Ο σκελετός και οι μύες του γυναικείου σώματος είναι του ανδρικού μοντέλου αναφοράς. Τα πλέγματα απλοποιήθηκαν και αποκτήθηκε σκελετός κίνησης· όσοι μύες λείπουν από το μοντέλο εμφανίζονται σχηματικά. Ο μυελός και οι ρίζες είναι σχηματικοί. Κάθε μυς νευρώνεται συνήθως από 2–3 ρίζες· εδώ φαίνονται οι κυριότεροι. Συντομογραφίες: Α = αυχενικός (C), Θ = θωρακικός (T), Ο = οσφυϊκός (L), Ι = ιερός (S), Κ = κοκκυγικός (Co).</p>
 </div>
 
+<div id="printSheets" aria-hidden="true"></div>
 <script>
 {
 const REG = {
@@ -1878,6 +1912,7 @@ function applyHash(h){ h=(h||'').replace(/^#/,''); let v; try{ v=decodeURICompon
   if(k==='n'&&NBY[a]){ const lp=document.getElementById('lyPN'); if(!lp.checked) lp.click(); nervSelect(a); const n=NBY[a], b=new THREE.Box3(); (n.pts||n.segs.flat()).forEach(q=>b.expandByPoint(v3(rp(q)))); if(!b.isEmpty()) focusBox(b); return true; }
   if(k==='les'&&/^[nprc]:/.test(a)){ const [t,id]=a.split(':'); if((t==='n'&&(LES_UL.includes(id)||LES_LL.includes(id)))||(t==='p'&&LES_PL[id])||(t==='r'&&LES_R.includes(id))||(t==='c'&&LES_SC.includes(id))){ lesApply(a); return true; } return false; }
   if(k==='rom'&&ROMBY[a]){ romShow(a); return true; }
+  if(k==='print'){ prnShow(); return true; }
   if(k==='case'){ caseShow(); return true; } if(k==='quiz'){ qzShow(true); return true; }
   return false; }
 function shareUrl(){ const here=/github\.io$|^localhost$|^127\./.test(location.hostname); return (here?location.origin+location.pathname:'https://mariostrouthos-wq.github.io/Anatomy3D/')+location.hash; }
@@ -2185,6 +2220,47 @@ function romShow(key){ if(LES) lesOff(); orgUnpick(); clearAttach(); if(PLAY) en
   flyTo(c,c.clone().addScaledVector(v3(dir).normalize(),dist)); }
 function romPlayBtn(){ const b=document.getElementById('romPlay'); if(b) b.textContent=ROM&&ROM.raf?tx('romStop'):tx('romPlay'); }
 romBtn.addEventListener('click',()=>{ if(ROM) romExit(); else romShow(romLast); });
+/* ================= 11η. Φυλλάδια για εκτύπωση ή PDF: δερμοτόμια, μυοτόμια, περιφερικά νεύρα ================= */
+const prnBtn=document.getElementById('prnBtn'); let PRN=false;
+// εικόνα του σώματος με όλα τα δερμοτόμια και τα σημεία ASIA, από μπροστά ή από πίσω
+function dermSnap(view){ const W=640, H=1180, s={all:allMode,cur:curId,LESN,op:skinM.opacity,vis:Object.fromEntries(Object.entries(G).map(([k,g])=>[k,g.visible])),att:attG.visible,cam:camera.position.clone(),tgt:controls.target.clone(),asp:camera.aspect,pr:renderer.getPixelRatio(),sz:renderer.getSize(new THREE.Vector2())};
+  allMode=true; curId=null; LESN=null; paint(); skinM.opacity=1; skinM.transparent=false; skinM.needsUpdate=true; const fl=scene.children.filter(o=>o.isMesh&&o.visible&&!Object.values(G).includes(o)&&o!==attG); fl.forEach(o=>o.visible=false); Object.values(G).forEach(g=>g.visible=false); G.skin.visible=true; attG.visible=false;
+  const tgt=new THREE.Vector3(0,0.875,0), dir=view==='back'?-1:1; camera.position.set(0,0.9,dir*3.3); controls.target.copy(tgt); camera.lookAt(tgt);
+  renderer.setPixelRatio(1); renderer.setSize(W,H,false); camera.aspect=W/H; camera.updateProjectionMatrix(); renderer.render(scene,camera);
+  const c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,W,H); g.drawImage(renderer.domElement,0,0);
+  // σημεία ASIA (και στις δύο πλευρές), μόνο όσα κοιτάζουν προς την κάμερα
+  g.font='bold 15px system-ui,sans-serif'; g.textBaseline='middle'; const v=new THREE.Vector3(), n=new THREE.Vector3();
+  Object.keys(KP).forEach(id=>{ [1,-1].forEach(sg=>{ const k=KP[id]; v.copy(k.p); v.x*=sg; n.copy(k.n); n.x*=sg; if(n.z*dir<0.15) return; v.project(camera); const x=(v.x+1)/2*W, y=(1-v.y)/2*H;
+    g.fillStyle='#111'; g.beginPath(); g.arc(x,y,4,0,7); g.fill(); const t=byId[id].gr, tw=g.measureText(t).width, lx=sg*dir>0?x+7:x-7-tw-8;
+    g.fillStyle='rgba(255,255,255,.88)'; g.fillRect(lx,y-10,tw+8,20); g.fillStyle='#111'; g.fillText(t,lx+4,y); }); });
+  const url=c.toDataURL('image/png');
+  fl.forEach(o=>o.visible=true); allMode=s.all; curId=s.cur; LESN=s.LESN; skinM.opacity=s.op; skinM.transparent=true; skinM.needsUpdate=true; Object.entries(s.vis).forEach(([k,vv])=>G[k].visible=vv); attG.visible=s.att; camera.position.copy(s.cam); controls.target.copy(s.tgt);
+  renderer.setPixelRatio(s.pr); renderer.setSize(s.sz.x,s.sz.y,false); camera.aspect=s.asp; camera.updateProjectionMatrix(); paint(); resize(); return url; }
+const dermColor=li=>{ const c=new THREE.Color(); c.setHSL((li*0.381966)%1,0.62,li%2?0.5:0.62); return '#'+c.getHexString(); };
+function prnBuild(sel){ const out=[], hd=t=>`<header class="ps-h"><h1>${esc(t)}</h1><span>${esc(tx('appTitle'))} · ${new Date().toLocaleDateString(LANG)}</span></header>`, ft=`<footer class="ps-f">${esc(tx('prnFoot'))}</footer>`;
+  if(sel.derm){ const f=dermSnap('front'), b=dermSnap('back');
+    const lg=IDS.filter(id=>id!=='C1').map(id=>`<span><i style="background:${dermColor(IDS.indexOf(id))}"></i>${esc(byId[id].gr)}</span>`).join('');
+    out.push(`<section class="ps">${hd(tx('prnDerm'))}<div class="ps-imgs"><figure><img src="${f}" alt=""><figcaption>${esc(tx('prnFront'))}</figcaption></figure><figure><img src="${b}" alt=""><figcaption>${esc(tx('prnBack'))}</figcaption></figure></div><div class="ps-lg">${lg}</div><p class="ps-n">${esc(tx('prnDermNote'))}</p>${ft}</section>`);
+    out.push(`<section class="ps">${hd(tx('prnDerm')+' · '+tx('prnTable'))}<table><thead><tr><th>${esc(tx('roots'))}</th><th>${esc(tx('lblDerm'))}</th><th>${esc(tx('lblAsia'))}</th></tr></thead><tbody>${D.filter(d=>d.id!=='C1').map(d=>`<tr><td class="r">${esc(d.gr)}</td><td>${esc(d.derm)}</td><td>${esc(d.asia)}</td></tr>`).join('')}</tbody></table>${ft}</section>`); }
+  if(sel.myo){ out.push(`<section class="ps">${hd(tx('prnMyo'))}<table><thead><tr><th>${esc(tx('roots'))}</th><th>${esc(tx('lblMove'))}</th><th>${esc(tx('lblMus'))}</th><th>${esc(tx('lblReflex'))}</th></tr></thead><tbody>${D.map(d=>{ const M=MYO[d.id]||[];
+      return `<tr><td class="r">${esc(d.gr)}</td><td>${M.map(m=>`<div${m[2]?' class="key"':''}>${m[2]?'★ ':''}${esc(m[0])}</div>`).join('')||esc(d.move)}</td><td>${esc(d.mus.join(tx('sep')))}</td><td>${esc(d.reflex)}</td></tr>`; }).join('')}</tbody></table><p class="ps-n">★ ${esc(tx('myoKey'))}. ${esc(tx('myoNote'))}</p>${ft}</section>`); }
+  if(sel.nerv){ const C=tx('les'), rows=LES_UL.concat(LES_LL).map(id=>{ const n=NBY[id], c=C[id]||[], ms=[...new Set(musclesOf(id).map(shortNm))];
+      return `<tr><td><b>${esc(n.nm)}</b><div class="r">${esc(rootsTxt(n.roots))}</div></td><td>${esc(ms.join(tx('sep')))||'—'}</td><td>${esc(c[2]||tx('lesNoSens'))}</td><td>${esc(c[1]||'')}</td></tr>`; }).join('');
+    out.push(`<section class="ps">${hd(tx('prnNerv'))}<table class="nv"><thead><tr><th>${esc(tx('prnNerve'))}</th><th>${esc(tx('lblMus'))}</th><th>${esc(tx('lesSens'))}</th><th>${esc(tx('lesSign'))}</th></tr></thead><tbody>${rows}</tbody></table><p class="ps-n">${esc(tx('prnNervNote'))}</p>${ft}</section>`); }
+  const box=document.getElementById('printSheets'); box.innerHTML=out.join(''); return out.length; }
+function prnShow(){ if(LES) lesOff(); if(typeof romOff==='function') romOff(); PRN=true; prnBtn.setAttribute('aria-pressed','true'); setHash('print'); const el=document.getElementById('detail');
+  el.innerHTML=`<div class="les-h"><h3>🖨️ ${tx('prnH')}</h3><button class="nb" id="prnX" aria-label="${esc(tx('lesExit'))}">✕</button></div>
+  <p class="sysn" style="margin:10px 0">${esc(tx('prnIntro'))}</p>
+  <div class="prn-ch"><label><input type="checkbox" id="prnDerm" checked> ${esc(tx('prnDerm'))}</label><label><input type="checkbox" id="prnMyo" checked> ${esc(tx('prnMyo'))}</label><label><input type="checkbox" id="prnNerv" checked> ${esc(tx('prnNerv'))}</label></div>
+  <button class="vb prn-go" id="prnGo" type="button">${tx('prnGo')}</button><p class="sysn" id="prnMsg" aria-live="polite" style="margin-top:8px">${esc(tx('prnHint'))}</p>`;
+  el.querySelector('#prnX').onclick=prnExit;
+  el.querySelector('#prnGo').onclick=()=>{ const sel={derm:el.querySelector('#prnDerm').checked,myo:el.querySelector('#prnMyo').checked,nerv:el.querySelector('#prnNerv').checked}; const msg=el.querySelector('#prnMsg');
+    msg.textContent=tx('loading'); setTimeout(()=>{ const n=prnBuild(sel); msg.textContent=tx('prnHint'); if(!n) return; const imgs=[...document.querySelectorAll('#printSheets img')];
+      Promise.all(imgs.map(i=>i.complete?0:new Promise(r=>{ i.onload=i.onerror=r; }))).then(()=>{ document.body.classList.add('printing'); window.print(); }); },30); };
+  el.scrollIntoView({block:'nearest',behavior:'smooth'}); }
+function prnExit(){ PRN=false; prnBtn.setAttribute('aria-pressed','false'); const c=window.currentRoot(); setHash(c||''); if(c) select(c); }
+addEventListener('afterprint',()=>document.body.classList.remove('printing'));
+prnBtn.addEventListener('click',()=>{ if(PRN) prnExit(); else prnShow(); });
 /* ================= 12. Κάμερα ================= */
 function flyTo(target,posn,ms=900){ if(RM) ms=0; anim={t0:performance.now(),ms,fromT:controls.target.clone(),toT:target,fromP:camera.position.clone(),toP:posn}; }
 function focusBox(box){ const c=box.getCenter(new THREE.Vector3()), sz=box.getSize(new THREE.Vector3()).length(); const dist=Math.min(3.2,Math.max(0.5,sz*1.9+0.25));
