@@ -1,5 +1,5 @@
 ({
- title:'Spinalwurzeln in 3D', appTitle:'Anatomie 3D',
+ title:'Spinalwurzeln in 3D', appTitle:'3D Anatomy Ultimate',
  ordName:(n,p)=>n+'. '+({C:'zervikaler',T:'thorakaler',L:'lumbaler',S:'sakraler',Co:'kokzygealer'})[p]+' Spinalnerv',
  exit:'Austritt:', exitLow:'Austritt', prevRoot:'Vorherige Wurzel', nextRoot:'Nächste Wurzel',
  lblMove:'Hauptbewegung · Myotom', lblMus:'Innervierte Muskeln', lblDerm:'Dermatom · Sensibilität', lblAsia:'ASIA-Sensibilitäts-Schlüsselpunkt',
@@ -203,7 +203,7 @@ joints:{"sho": "Schultergelenk (Glenohumeralgelenk)", "elb": "Ellenbogengelenk",
  prnTable:"Areale und Schlüsselpunkte",
  prnDermNote:"Die Punkte sind die sensiblen Schlüsselpunkte nach ISNCSCI (ASIA). Dermatome überlappen und variieren individuell; die Karte ist schematisch. Das Gesicht versorgt der N. trigeminus.",
  prnNervNote:"Muskeln jedes Nervs einschließlich seiner Äste. Die sensiblen Areale sind schematisch.",
- prnFoot:"Anatomie 3D · mariostrouthos-wq.github.io/Anatomy3D · Lehrmaterial; ersetzt keine klinische Untersuchung. Quellen: ISNCSCI 2019, Moore, Gray’s.",
+ prnFoot:"3D Anatomy Ultimate · mariostrouthos-wq.github.io/Anatomy3D · Lehrmaterial; ersetzt keine klinische Untersuchung. Quellen: ISNCSCI 2019, Moore, Gray’s.",
  romMusH:"Bewegungen und Umfang in Grad (AAOS) · tippen zum Ansehen",
  own:"© 2026 Mario Strouthos. Alle Rechte vorbehalten. Code, Texte, Fragen, klinische Fälle, Design und Logo gehören dem Autor; Kopieren oder Weiterveröffentlichen ohne schriftliche Erlaubnis ist untersagt. Anatomische Modelle und Bibliotheken Dritter (three.js, three-mesh-bvh: MIT) unterliegen ihren eigenen, oben genannten Lizenzen. <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">Datenschutzerklärung</a>"
 })

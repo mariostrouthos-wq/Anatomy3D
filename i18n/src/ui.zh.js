@@ -1,5 +1,5 @@
 ({
- title:'三维脊神经根', appTitle:'三维解剖',
+ title:'三维脊神经根', appTitle:'3D Anatomy Ultimate',
  ordName:(n,p)=>'第'+n+({C:'颈',T:'胸',L:'腰',S:'骶',Co:'尾'})[p]+'神经',
  exit:'出口：', exitLow:'出口', prevRoot:'上一个神经根', nextRoot:'下一个神经根',
  lblMove:'主要运动 · 肌节', lblMus:'支配的肌肉', lblDerm:'皮节 · 感觉', lblAsia:'ASIA 感觉关键点',
@@ -203,7 +203,7 @@ joints:{"sho": "肩关节 (盂肱关节)", "elb": "肘关节", "wri": "腕关节
  prnTable:"区域与关键点",
  prnDermNote:"圆点为 ISNCSCI (ASIA) 感觉关键点。皮节相互重叠且因人而异，此图为示意图。面部由三叉神经支配。",
  prnNervNote:"每条神经 (含其分支) 支配的肌肉。感觉区为示意。",
- prnFoot:"三维解剖 · mariostrouthos-wq.github.io/Anatomy3D · 教学材料，不能替代临床检查。来源：ISNCSCI 2019、Moore、Gray’s。",
+ prnFoot:"3D Anatomy Ultimate · mariostrouthos-wq.github.io/Anatomy3D · 教学材料，不能替代临床检查。来源：ISNCSCI 2019、Moore、Gray’s。",
  romMusH:"动作与活动度 (AAOS) · 点按查看",
  own:"© 2026 Mario Strouthos。保留所有权利。代码、文本、题目、临床病例、设计和标志均归作者所有；未经书面许可，禁止复制或转载。第三方解剖模型和库（three.js、three-mesh-bvh：MIT）沿用上文所列的各自许可。 <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">隐私政策</a>"
 })

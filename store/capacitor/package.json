@@ -2,7 +2,7 @@
   "name": "anatomy3d-app",
   "private": true,
   "version": "1.0.0",
-  "description": "Native wrapper (Capacitor) for the Anatomy 3D web app",
+  "description": "Native wrapper (Capacitor) for the 3D Anatomy Ultimate web app",
   "type": "module",
   "scripts": {
     "prepare-www": "node prepare-www.mjs",
