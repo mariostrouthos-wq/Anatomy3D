@@ -173,5 +173,20 @@ joints:{"sho": "Articolazione della spalla (glenomerale)", "elb": "Articolazione
  bvBack:"↩ Vista normale",
  npRoute:"Percorso",
  plx:{"UT": "Tronco superiore", "MT": "Tronco medio", "LT": "Tronco inferiore", "LC": "Fascicolo laterale", "PC": "Fascicolo posteriore", "MC": "Fascicolo mediale", "L": "Plesso lombare", "LST": "Tronco lombosacrale", "SCI": "Plesso sacrale"},
- npMus:"i suoi muscoli, nell’ordine in cui li raggiunge il segnale"
+ npMus:"i suoi muscoli, nell’ordine in cui li raggiunge il segnale",
+ romBtn:"📐 Escursione articolare",
+ romH:"Escursione articolare",
+ romPick:"Movimento",
+ romNorm:"Escursione normale (AAOS)",
+ romMus:"Muscoli al lavoro (motori principali)",
+ romFrom:"da {0}°",
+ romPlay:"▶ Avvia",
+ romStop:"⏸ Ferma",
+ romAngle:"Angolo in gradi",
+ romSrc:"Escursione normale: AAOS (Greene e Heckman, 1994). Muscoli: Kendall, Neumann, Moore. Il modello muove solo l’articolazione scelta, sul lato sinistro. I muscoli segnati «da …°» entrano in azione quando l’angolo ci arriva.",
+ romJ:{"sh": "Spalla", "el": "Gomito", "fa": "Avambraccio", "wr": "Polso", "hip": "Anca", "kn": "Ginocchio", "an": "Caviglia e piede", "neck": "Rachide cervicale", "trunk": "Rachide toraco-lombare"},
+ romPhH:"Fasi (Kapandji)",
+ romPh:{"f1": "Flessione nella gleno-omerale: deltoide anteriore, coracobrachiale, capo clavicolare del grande pettorale.", "f2": "La scapola ruota verso l’alto: trapezio e dentato anteriore.", "f3": "La colonna aiuta: aumento della lordosi lombare (erettori spinali).", "a1": "Abduzione nella gleno-omerale: deltoide e sovraspinato (il sovraspinato soprattutto all’inizio).", "a2": "La scapola ruota verso l’alto: trapezio e dentato anteriore. L’omero ruota all’esterno perché il trochite passi sotto l’acromion.", "a3": "La colonna si inclina dal lato opposto (erettori del lato opposto). Con entrambe le braccia in alto: aumento della lordosi lombare."},
+ romM:{"flex": "Flessione", "ext": "Estensione", "extf": "Estensione (da flessione completa)", "abd": "Abduzione", "add": "Adduzione", "er": "Rotazione esterna", "ir": "Rotazione interna", "pron": "Pronazione", "sup": "Supinazione", "rd": "Deviazione radiale", "ud": "Deviazione ulnare", "df": "Dorsiflessione", "pf": "Flessione plantare", "inv": "Inversione", "ev": "Eversione", "lat": "Flessione laterale", "rot": "Rotazione", "hab": "Abduzione orizzontale", "had": "Adduzione orizzontale"},
+ romN:{"shFlex": "Le fasi seguono lo schema classico di Kapandji: in realtà la scapola inizia a ruotare prima e le fasi si sovrappongono. Nel modello si muove solo il braccio.", "shAbd": "Il sovraspinato conta soprattutto nei primi ~15°; il deltoide lavora in tutta l’escursione. Le fasi seguono lo schema classico di Kapandji: in realtà la scapola inizia a ruotare già da circa 30° (ritmo scapolo-omerale di circa 2:1). Nel modello si muove solo il braccio.", "shRot": "Qui il braccio è lungo il fianco con il gomito a 90°. Nella goniometria la spalla è di solito abdotta a 90°.", "faMid": "Gomito a 90°. Il punto di partenza (0°) è la posizione intermedia, con il pollice in alto. Il modello non può ruotare l’avambraccio, quindi qui si illuminano solo i muscoli.", "fromFlex": "Parte dalla flessione completa e torna a 0°, per mostrare quali muscoli fanno l’estensione.", "hipFlex": "Con il ginocchio flesso: a ginocchio esteso gli ischiocrurali limitano la flessione a circa 90°.", "hipAdd": "Nella misurazione l’altro arto viene spostato per non ostacolare.", "knFlex": "Il popliteo «sblocca» il ginocchio all’inizio della flessione.", "latIpsi": "Lavorano soprattutto i muscoli del lato verso cui ci si piega.", "neckRot": "Rotazione verso un lato: sternocleidomastoideo del lato opposto e splenio dello stesso lato.", "trRot": "Rotazione verso un lato: obliquo esterno del lato opposto insieme all’obliquo interno dello stesso lato.", "shHor": "Partenza (0°): spalla abdotta a 90°, braccio di lato. La scapola si avvicina alla colonna (trapezio, romboidi) o se ne allontana (dentato anteriore)."}
 })

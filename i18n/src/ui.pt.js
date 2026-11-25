@@ -173,5 +173,20 @@ joints:{"sho": "Articulação do ombro (glenoumeral)", "elb": "Articulação do 
  bvBack:"↩ Vista normal",
  npRoute:"Trajeto",
  plx:{"UT": "Tronco superior", "MT": "Tronco médio", "LT": "Tronco inferior", "LC": "Fascículo lateral", "PC": "Fascículo posterior", "MC": "Fascículo medial", "L": "Plexo lombar", "LST": "Tronco lombossacral", "SCI": "Plexo sacral"},
- npMus:"seus músculos, na ordem em que o sinal chega a eles"
+ npMus:"seus músculos, na ordem em que o sinal chega a eles",
+ romBtn:"📐 Amplitude de movimento",
+ romH:"Amplitude de movimento articular",
+ romPick:"Movimento",
+ romNorm:"Amplitude normal (AAOS)",
+ romMus:"Músculos em ação (motores principais)",
+ romFrom:"a partir de {0}°",
+ romPlay:"▶ Reproduzir",
+ romStop:"⏸ Parar",
+ romAngle:"Ângulo em graus",
+ romSrc:"Amplitude normal: AAOS (Greene e Heckman, 1994). Músculos: Kendall, Neumann, Moore. O modelo move só a articulação escolhida, do lado esquerdo. Os músculos marcados «a partir de …°» entram em ação quando o ângulo chega lá.",
+ romJ:{"sh": "Ombro", "el": "Cotovelo", "fa": "Antebraço", "wr": "Punho", "hip": "Quadril", "kn": "Joelho", "an": "Tornozelo e pé", "neck": "Coluna cervical", "trunk": "Coluna toracolombar"},
+ romPhH:"Fases (Kapandji)",
+ romPh:{"f1": "Flexão na articulação glenoumeral: deltoide anterior, coracobraquial, porção clavicular do peitoral maior.", "f2": "A escápula roda para cima: trapézio e serrátil anterior.", "f3": "A coluna ajuda: aumento da lordose lombar (eretores da espinha).", "a1": "Abdução na articulação glenoumeral: deltoide e supraespinal (o supraespinal sobretudo no início).", "a2": "A escápula roda para cima: trapézio e serrátil anterior. O úmero roda lateralmente para o tubérculo maior passar sob o acrômio.", "a3": "A coluna inclina-se para o lado oposto (eretores do lado oposto). Com os dois braços para cima: aumento da lordose lombar."},
+ romM:{"flex": "Flexão", "ext": "Extensão", "extf": "Extensão (a partir da flexão completa)", "abd": "Abdução", "add": "Adução", "er": "Rotação lateral", "ir": "Rotação medial", "pron": "Pronação", "sup": "Supinação", "rd": "Desvio radial", "ud": "Desvio ulnar", "df": "Dorsiflexão", "pf": "Flexão plantar", "inv": "Inversão", "ev": "Eversão", "lat": "Flexão lateral", "rot": "Rotação", "hab": "Abdução horizontal", "had": "Adução horizontal"},
+ romN:{"shFlex": "As fases seguem o esquema clássico de Kapandji: na realidade a escápula começa a rodar mais cedo e as fases sobrepõem-se. No modelo só o braço se move.", "shAbd": "O supraespinal é mais importante nos primeiros ~15°; o deltoide trabalha em toda a amplitude. As fases seguem o esquema clássico de Kapandji: na realidade a escápula começa a rodar já por volta dos 30° (ritmo escapuloumeral de cerca de 2:1). No modelo só o braço se move.", "shRot": "Aqui o braço está junto ao corpo, com o cotovelo a 90°. Na goniometria o ombro costuma estar em 90° de abdução.", "faMid": "Cotovelo a 90°. O ponto de partida (0°) é a posição neutra, com o polegar para cima. O modelo não consegue girar o antebraço, por isso aqui só os músculos se acendem.", "fromFlex": "Parte da flexão completa e volta a 0°, para mostrar quais músculos fazem a extensão.", "hipFlex": "Com o joelho fletido: com o joelho estendido os isquiotibiais limitam a flexão a cerca de 90°.", "hipAdd": "Na medição, a outra perna é afastada para não atrapalhar.", "knFlex": "O poplíteo «destrava» o joelho no início da flexão.", "latIpsi": "Trabalham sobretudo os músculos do lado para o qual o corpo se inclina.", "neckRot": "Rotação para um lado: esternocleidomastoideo do lado oposto e esplênio do mesmo lado.", "trRot": "Rotação para um lado: oblíquo externo do lado oposto junto com o oblíquo interno do mesmo lado.", "shHor": "Início (0°): ombro em 90° de abdução, braço para o lado. A escápula aproxima-se da coluna (trapézio, romboides) ou afasta-se (serrátil anterior)."}
 })

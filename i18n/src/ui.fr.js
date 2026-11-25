@@ -173,5 +173,20 @@ joints:{"sho": "Articulation de l’épaule (glénohumérale)", "elb": "Articula
  bvBack:"↩ Vue normale",
  npRoute:"Trajet",
  plx:{"UT": "Tronc supérieur", "MT": "Tronc moyen", "LT": "Tronc inférieur", "LC": "Faisceau latéral", "PC": "Faisceau postérieur", "MC": "Faisceau médial", "L": "Plexus lombaire", "LST": "Tronc lombo-sacré", "SCI": "Plexus sacré"},
- npMus:"ses muscles, dans l’ordre où le signal les atteint"
+ npMus:"ses muscles, dans l’ordre où le signal les atteint",
+ romBtn:"📐 Amplitude articulaire",
+ romH:"Amplitude articulaire",
+ romPick:"Mouvement",
+ romNorm:"Amplitude normale (AAOS)",
+ romMus:"Muscles actifs (moteurs principaux)",
+ romFrom:"à partir de {0}°",
+ romPlay:"▶ Lancer",
+ romStop:"⏸ Arrêter",
+ romAngle:"Angle en degrés",
+ romSrc:"Amplitude normale : AAOS (Greene et Heckman, 1994). Muscles : Kendall, Neumann, Moore. Le modèle ne bouge que l’articulation choisie, du côté gauche. Les muscles marqués « à partir de …° » entrent en jeu quand l’angle y arrive.",
+ romJ:{"sh": "Épaule", "el": "Coude", "fa": "Avant-bras", "wr": "Poignet", "hip": "Hanche", "kn": "Genou", "an": "Cheville et pied", "neck": "Rachis cervical", "trunk": "Rachis thoraco-lombaire"},
+ romPhH:"Phases (Kapandji)",
+ romPh:{"f1": "Flexion gléno-humérale : deltoïde antérieur, coraco-brachial, chef claviculaire du grand pectoral.", "f2": "La scapula tourne vers le haut : trapèze et dentelé antérieur.", "f3": "Le rachis aide : accentuation de la lordose lombaire (érecteurs du rachis).", "a1": "Abduction gléno-humérale : deltoïde et supra-épineux (le supra-épineux surtout au début).", "a2": "La scapula tourne vers le haut : trapèze et dentelé antérieur. L’humérus tourne en dehors pour que le tubercule majeur passe sous l’acromion.", "a3": "Le rachis s’incline du côté opposé (érecteurs controlatéraux). Avec les deux bras levés : accentuation de la lordose lombaire."},
+ romM:{"flex": "Flexion", "ext": "Extension", "extf": "Extension (depuis la flexion complète)", "abd": "Abduction", "add": "Adduction", "er": "Rotation latérale", "ir": "Rotation médiale", "pron": "Pronation", "sup": "Supination", "rd": "Inclinaison radiale", "ud": "Inclinaison ulnaire", "df": "Flexion dorsale", "pf": "Flexion plantaire", "inv": "Inversion", "ev": "Éversion", "lat": "Inclinaison latérale", "rot": "Rotation", "hab": "Abduction horizontale", "had": "Adduction horizontale"},
+ romN:{"shFlex": "Les phases suivent le schéma classique de Kapandji : en réalité la scapula commence à tourner plus tôt et les phases se chevauchent. Dans le modèle, seul le bras bouge.", "shAbd": "Le supra-épineux compte surtout dans les ~15 premiers degrés ; le deltoïde travaille sur toute l’amplitude. Les phases suivent le schéma classique de Kapandji : en réalité la scapula commence à tourner dès environ 30° (rythme scapulo-huméral d’environ 2:1). Dans le modèle, seul le bras bouge.", "shRot": "Ici le bras est le long du corps, coude à 90°. En goniométrie, l’épaule est habituellement en abduction de 90°.", "faMid": "Coude à 90°. Le point de départ (0°) est la position intermédiaire, pouce vers le haut. Le modèle ne peut pas faire tourner l’avant-bras : seuls les muscles s’allument ici.", "fromFlex": "Part de la flexion complète et revient à 0°, pour montrer quels muscles font l’extension.", "hipFlex": "Genou fléchi : genou tendu, les ischio-jambiers limitent la flexion à environ 90°.", "hipAdd": "Pour la mesure, l’autre membre est écarté pour ne pas gêner.", "knFlex": "Le poplité « déverrouille » le genou au début de la flexion.", "latIpsi": "Ce sont surtout les muscles du côté vers lequel on s’incline qui travaillent.", "neckRot": "Rotation d’un côté : sterno-cléido-mastoïdien du côté opposé et splénius du même côté.", "trRot": "Rotation d’un côté : oblique externe du côté opposé avec l’oblique interne du même côté.", "shHor": "Départ (0°) : épaule en abduction de 90°, bras sur le côté. La scapula se rapproche du rachis (trapèze, rhomboïdes) ou s’en éloigne (dentelé antérieur)."}
 })

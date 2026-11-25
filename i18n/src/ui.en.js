@@ -173,5 +173,20 @@ joints:{"sho": "Shoulder joint (glenohumeral)", "elb": "Elbow joint", "wri": "Wr
  bvBack:"↩ Normal view",
  npRoute:"Pathway",
  plx:{"UT": "Upper trunk", "MT": "Middle trunk", "LT": "Lower trunk", "LC": "Lateral cord", "PC": "Posterior cord", "MC": "Medial cord", "L": "Lumbar plexus", "LST": "Lumbosacral trunk", "SCI": "Sacral plexus"},
- npMus:"its muscles, in the order the signal reaches them"
+ npMus:"its muscles, in the order the signal reaches them",
+ romBtn:"📐 Range of motion",
+ romH:"Joint range of motion",
+ romPick:"Movement",
+ romNorm:"Normal range (AAOS)",
+ romMus:"Muscles at work (prime movers)",
+ romFrom:"from {0}°",
+ romPlay:"▶ Play",
+ romStop:"⏸ Stop",
+ romAngle:"Angle in degrees",
+ romSrc:"Normal range: AAOS (Greene & Heckman, 1994). Muscles: Kendall, Neumann, Moore. The model moves only the joint you choose, on the left side. Muscles marked “from …°” join in once the angle gets there.",
+ romJ:{"sh": "Shoulder", "el": "Elbow", "fa": "Forearm", "wr": "Wrist", "hip": "Hip", "kn": "Knee", "an": "Ankle and foot", "neck": "Cervical spine", "trunk": "Thoracolumbar spine"},
+ romPhH:"Phases (Kapandji)",
+ romPh:{"f1": "Flexion at the glenohumeral joint: anterior deltoid, coracobrachialis, clavicular head of pectoralis major.", "f2": "The scapula rotates upward: trapezius and serratus anterior.", "f3": "The spine helps: increased lumbar lordosis (erector spinae).", "a1": "Abduction at the glenohumeral joint: deltoid and supraspinatus (supraspinatus mostly at the start).", "a2": "The scapula rotates upward: trapezius and serratus anterior. The humerus rotates laterally so the greater tubercle clears the acromion.", "a3": "The spine bends to the opposite side (erector spinae of the opposite side). With both arms up: increased lumbar lordosis."},
+ romM:{"flex": "Flexion", "ext": "Extension", "extf": "Extension (from full flexion)", "abd": "Abduction", "add": "Adduction", "er": "External rotation", "ir": "Internal rotation", "pron": "Pronation", "sup": "Supination", "rd": "Radial deviation", "ud": "Ulnar deviation", "df": "Dorsiflexion", "pf": "Plantarflexion", "inv": "Inversion", "ev": "Eversion", "lat": "Lateral flexion", "rot": "Rotation", "hab": "Horizontal abduction", "had": "Horizontal adduction"},
+ romN:{"shFlex": "The phases follow Kapandji’s classic scheme: in reality the scapula starts rotating earlier and the phases overlap. In the model only the arm moves.", "shAbd": "Supraspinatus matters most in the first ~15°; deltoid works through the whole range. The phases follow Kapandji’s classic scheme: in reality the scapula starts rotating from about 30° (scapulohumeral rhythm about 2:1). In the model only the arm moves.", "shRot": "Here the arm is by the side with the elbow at 90°. For goniometry the shoulder is usually abducted to 90°.", "faMid": "Elbow at 90°. The starting point (0°) is mid-position, thumb pointing up. The model cannot twist the forearm, so here only the muscles light up.", "fromFlex": "Starts from full flexion and returns to 0°, to show which muscles do the extension.", "hipFlex": "With the knee bent: with the knee straight the hamstrings limit flexion to about 90°.", "hipAdd": "When measuring, the other leg is moved out of the way.", "knFlex": "Popliteus “unlocks” the knee at the start of flexion.", "latIpsi": "Mainly the muscles on the side the body bends towards are working.", "neckRot": "Turning to one side: sternocleidomastoid of the opposite side and splenius of the same side.", "trRot": "Turning to one side: external oblique of the opposite side together with internal oblique of the same side.", "shHor": "Start (0°) is the shoulder abducted to 90°, arm out to the side. The scapula moves towards the spine (trapezius, rhomboids) or away from it (serratus anterior)."}
 })
