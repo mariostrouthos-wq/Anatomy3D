@@ -153,5 +153,6 @@
  qzRight:'Giusto! Questo è il muscolo «{0}».', qzNo:'No, questo è il muscolo «{0}».', qzShowMe:'Mostramelo', qzShown:'Il muscolo «{0}» è quello illuminato.', qzNext:'Muscolo successivo ▶', qzNone:'Non ci sono muscoli in questa regione.',
  prgH:'📈 I miei progressi', prgOk:'Corrette', prgLearnt:'Imparati', prgSolved:'Risolti', prgDue:'Da ripassare ora: {0}', prgWrongOnly:'Solo quelli che ho sbagliato',
  prgNoWrong:'Non hai errori da ripassare. Bravo!', prgReset:'Azzera i progressi', prgSure:'Sicuro? Tocca di nuovo per azzerare',
- prgNote:'Ciò che sbagli torna presto; ciò che sai torna dopo 1, 3 e 7 giorni. Un muscolo è «imparato» quando lo trovi giusto due volte di fila. I progressi restano su questo dispositivo.'
+ prgNote:'Ciò che sbagli torna presto; ciò che sai torna dopo 1, 3 e 7 giorni. Un muscolo è «imparato» quando lo trovi giusto due volte di fila. I progressi restano su questo dispositivo.',
+ linkTip:'Copia un link a ciò che stai guardando', linkCopied:'link copiato'
 })

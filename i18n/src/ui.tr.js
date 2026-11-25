@@ -153,5 +153,6 @@
  qzRight:'Doğru! Bu kas: {0}.', qzNo:'Hayır, bu kas: {0}.', qzShowMe:'Bana göster', qzShown:'Işıklı olan kas: {0}.', qzNext:'Sonraki kas ▶', qzNone:'Bu bölgede kas yok.',
  prgH:'📈 İlerlemem', prgOk:'Doğru', prgLearnt:'Öğrenilen', prgSolved:'Çözülen', prgDue:'Şimdi tekrar edilecek: {0}', prgWrongOnly:'Yalnızca yanlış yaptıklarım',
  prgNoWrong:'Tekrar edilecek hatan yok. Aferin!', prgReset:'İlerlemeyi sıfırla', prgSure:'Emin misin? Sıfırlamak için tekrar dokun',
- prgNote:'Yanlış yaptıkların yakında tekrar gelir; bildiklerin 1, 3 ve 7 gün sonra gelir. Bir kası üst üste iki kez doğru bulduğunda «öğrenilmiş» sayılır. İlerleme yalnızca bu cihazda saklanır.'
+ prgNote:'Yanlış yaptıkların yakında tekrar gelir; bildiklerin 1, 3 ve 7 gün sonra gelir. Bir kası üst üste iki kez doğru bulduğunda «öğrenilmiş» sayılır. İlerleme yalnızca bu cihazda saklanır.',
+ linkTip:'Gördüğün şeyin bağlantısını kopyala', linkCopied:'bağlantı kopyalandı'
 })

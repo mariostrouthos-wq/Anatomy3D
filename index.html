@@ -28,7 +28,7 @@
   var h=document.documentElement; h.lang=L; h.dir=L==='ar'?'rtl':'ltr';
   window.I18N={ui:{},data:{}};
   if(/[?&]collect=1/.test(location.search)) window.__collect=new Set();
-  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=5"><\/script>');
+  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=6"><\/script>');
 })();
 </script>
 <script>
@@ -95,6 +95,7 @@ const UI_EL={
  prgH:'📈 Η πρόοδός μου', prgOk:'Σωστά', prgLearnt:'Μαθημένοι', prgSolved:'Λυμένα', prgDue:'Για επανάληψη τώρα: {0}', prgWrongOnly:'Μόνο όσα έχω κάνει λάθος',
  prgNoWrong:'Δεν έχεις λάθη για επανάληψη. Μπράβο!', prgReset:'Μηδένισε την πρόοδο', prgSure:'Σίγουρα; Πάτα ξανά για μηδενισμό',
  prgNote:'Όσα απαντάς λάθος ξαναέρχονται σύντομα· όσα ξέρεις ξαναέρχονται μετά από 1, 3 και 7 ημέρες. «Μαθημένος» είναι ο μυς που βρήκες σωστά δύο φορές στη σειρά. Η πρόοδος μένει σε αυτή τη συσκευή.',
+ linkTip:'Αντιγραφή συνδέσμου γι’ αυτό που βλέπεις', linkCopied:'ο σύνδεσμος αντιγράφηκε',
  pracBtn:'🩺 Εξάσκηση', pracTip:'Κλινική εξάσκηση: προσομοίωση βλάβης, κλινικά σενάρια και κουίζ στο 3D', pracH:'Κλινική εξάσκηση',
  qzTab:'Βρες στο 3D', qzAsk:'Δείξε τον μυ: {0}', qzHint:'Πάτα τον πάνω στο μοντέλο· γύρισε το σώμα αν χρειάζεται.', qzReg:'Περιοχή', qzN:'Ερώτηση {0}',
  qzRight:'Σωστά! Αυτός είναι ο μυς «{0}».', qzNo:'Όχι, αυτός είναι ο μυς «{0}».', qzShowMe:'Δείξε μου', qzShown:'Ο μυς «{0}» είναι αυτός που φωτίζεται.', qzNext:'Επόμενος μυς ▶', qzNone:'Δεν υπάρχουν μύες σε αυτή την περιοχή.',
@@ -261,6 +262,7 @@ html:not([lang=el]) td.lv small{display:none}
 .les-h{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}.les-h h3{flex:1;font-size:20px}
 .les-sel{display:flex;gap:10px;align-items:center;margin:14px 0 6px;font-weight:600;font-size:14px}.les-sel select{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);padding:0 10px;font:inherit;font-weight:500;color:inherit}
 .les-lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin:8px 0 4px}.les-lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.now .copied{color:#7ee2a8;font-weight:600}.now .linkbox{display:block;width:100%;margin-top:4px;background:#0b1016;color:#e6ecf2;border:1px solid #ffffff33;border-radius:6px;padding:4px 6px;font-size:12px}
 .now .numb{color:#8db8ff;font-weight:600}
 .les-tabs{display:flex;gap:6px;margin:12px 0 2px}.les-tabs button{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:14px;cursor:pointer}.les-tabs button[aria-selected=true]{background:var(--rc);border-color:var(--rc);color:#fff}
 .case-top{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin:12px 0 0;font-weight:600}
@@ -361,7 +363,7 @@ td.lv small{display:block;font-family:var(--f-mono);font-weight:500;font-size:11
         </div>
         <input class="srch" id="musSearch" list="musList" placeholder="Βρες μυ ή νεύρο…" aria-label="Αναζήτηση μυός"><datalist id="musList"></datalist>
       </div>
-      <div class="now" id="now" hidden><span id="nowTxt"></span><button class="vb" id="nowAgain">Ξανά</button><button class="vb" id="nowClose" aria-label="Κλείσιμο">✕</button></div>
+      <div class="now" id="now" hidden><span id="nowTxt"></span><button class="vb" id="nowAgain">Ξανά</button><button class="vb" id="nowLink" type="button">🔗</button><button class="vb" id="nowClose" aria-label="Κλείσιμο">✕</button></div>
       <details class="layers" id="layers">
         <summary>Στρώματα</summary>
         <label><input type="checkbox" id="lySkin" checked> Δέρμα και δερμοτόμια</label>
@@ -803,7 +805,7 @@ function select(id){
 }
 window.selectRoot=select;
 window.currentRoot=()=>cur;
-let start="C5";
+let start="C5"; window.__deep=location.hash; // ο σύνδεσμος (π.χ. #m=infraspinatus) διαβάζεται όταν φορτώσει το 3D
 try{const h=decodeURIComponent(location.hash.slice(1)); if(byId[h]) start=h;}catch(e){}
 select(start);
 addEventListener("hashchange",()=>{const h=location.hash.slice(1); if(byId[h]&&h!==cur) select(h);});
@@ -1617,7 +1619,7 @@ function poseAt(fr,t){ let i=0; while(i<fr.length-2&&t>=fr[i+1][0]) i++;
 let PLAY=null;
 const nowEl=document.getElementById('now'), nowTxt=document.getElementById('nowTxt');
 const sideTxt=sg=>sg>0?' ('+tx('left')+')':sg<0?' ('+tx('right')+')':'';
-function play(info,sg){
+function play(info,sg){ setHash('m='+mslug(info));
   nowEl.hidden=false; document.getElementById('nowAgain').hidden=false; orgUnpick(); if(typeof nervCur!=='undefined'&&nervCur) nervClear(); nowEl.dataset.idx=MUSC.indexOf(info); nowEl.dataset.sg=sg;
   nowTxt.innerHTML=`<b>${info.nm}</b>${enSpan(info)}${sideTxt(sg)} · ${info.actT}${info.roots.length?' · '+rng(info.roots):''} · ${info.nerveT}${oiHtml(info)}${info.sch?` · <i>${tx('schem')}</i>`:''}`; if(playTend) nowTxt.innerHTML=`<b class="tn">${tendName(info,playTend)}</b> · ${tx('belongsL')}: `+nowTxt.innerHTML; showAttach(info,sg); if(voiceOn&&!LN) say(playTend?[clean(tendName(info,playTend))+'.',tx('belongsU')+':'].concat(musText(info)):musText(info));
   const fr=ANIM[info.anim];
@@ -1706,7 +1708,7 @@ let nervMesh=null, nervPick=null, nervCur=null;
   nervMesh=new THREE.SkinnedMesh(geo,[nervMat,nervSel]); nervMesh.frustumCulled=false; nervMesh.bind(skeleton); G.pn=new THREE.Group(); G.pn.add(nervMesh); scene.add(G.pn);
   nervPick=new THREE.Group(); fats.forEach(([f,id])=>{ const m=new THREE.Mesh(f,new THREE.MeshBasicMaterial()); m.visible=false; m.userData.nerve=id; nervPick.add(m); }); scene.add(nervPick); }
 function nervClear(){ if(!nervCur) return; NG.forEach((g,i)=>{ nervMesh.geometry.groups[i].materialIndex=0; }); nervCur=null; if(curId) paintMus(curId); else MUSC.forEach(info=>info.parts.forEach(p=>setMat(p,0))); }
-function nervSelect(id){ if(LES) lesOff(); orgUnpick(); clearAttach(); if(PLAY) endPlay(); HOLD=[]; nervClear(); nervCur=id; const fam=new Set(famOf(id)); setTimeout(()=>speakSel('nerve',id),0);
+function nervSelect(id){ if(LES) lesOff(); setHash('n='+id); orgUnpick(); clearAttach(); if(PLAY) endPlay(); HOLD=[]; nervClear(); nervCur=id; const fam=new Set(famOf(id)); setTimeout(()=>speakSel('nerve',id),0);
   NG.forEach((g,i)=>{ if(fam.has(g.id)) nervMesh.geometry.groups[i].materialIndex=1; });
   const ms=musclesOf(id); MUSC.forEach(info=>info.parts.forEach(p=>setMat(p,ms.includes(info)?1:3)));
   musLabs.clear(); ms.forEach(info=>{ const p=info.parts.find(q=>q.sg>=0)||info.parts[0]; musLabs.add(mkLabel(shortNm(info),'dim mus',p.c)); });
@@ -1715,6 +1717,19 @@ function nervSelect(id){ if(LES) lesOff(); orgUnpick(); clearAttach(); if(PLAY) 
   nowTxt.innerHTML=`<b>${n.nm}</b> · ${tx('roots')} ${rootsTxt(n.roots)}`+(names.length?` · ${tx('innervates',names.length)}: ${names.slice(0,8).join(tx('sep'))}${names.length>8?' '+tx('andOthersN',names.length-8):''}`:' · '+tx('sensory'))+` <i>· ${tx('nervHint')}</i>`;
   if(!document.getElementById('lyMus').checked) document.getElementById('lyMus').click(); }
 document.getElementById('nowClose').addEventListener('click',()=>{ nervClear(); });
+/* ================= 11γ2. Σύνδεσμοι απευθείας (#C5, #m=infraspinatus, #n=rad, #les=n:rad, #case, #quiz) ================= */
+const mslug=info=>info.en?info.en.toLowerCase().replace(/\s+muscles?\b/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''):encodeURIComponent(info.name);
+function setHash(h){ try{ history.replaceState(null,'','#'+h); }catch(e){} }
+function applyHash(h){ h=(h||'').replace(/^#/,''); let v; try{ v=decodeURIComponent(h); }catch(e){ v=h; } if(!v||byId[v]) return false;
+  const [k,...rest]=v.split('='), a=rest.join('=');
+  if(k==='m'){ const info=MUSC.find(i=>mslug(i)===a||mslug(i)===encodeURIComponent(a)); if(!info) return false; const lm=document.getElementById('lyMus'); if(!lm.checked) lm.click();
+    const p=info.parts.find(q=>q.sg>0)||info.parts[0]; focusBox(new THREE.Box3().setFromCenterAndSize(p.c,new THREE.Vector3(0.25,0.25,0.25))); setTimeout(()=>play(info,p.sg||1),RM?0:700); return true; }
+  if(k==='n'&&NBY[a]){ const lp=document.getElementById('lyPN'); if(!lp.checked) lp.click(); nervSelect(a); const n=NBY[a], b=new THREE.Box3(); (n.pts||n.segs.flat()).forEach(q=>b.expandByPoint(v3(rp(q)))); if(!b.isEmpty()) focusBox(b); return true; }
+  if(k==='les'&&/^[nprc]:/.test(a)){ const [t,id]=a.split(':'); if((t==='n'&&(LES_UL.includes(id)||LES_LL.includes(id)))||(t==='p'&&LES_PL[id])||(t==='r'&&LES_R.includes(id))||(t==='c'&&LES_SC.includes(id))){ lesApply(a); return true; } return false; }
+  if(k==='case'){ caseShow(); return true; } if(k==='quiz'){ qzShow(true); return true; }
+  return false; }
+function shareUrl(){ const here=/github\.io$|^localhost$|^127\./.test(location.hostname); return (here?location.origin+location.pathname:'https://mariostrouthos-wq.github.io/Anatomy3D/')+location.hash; }
+
 /* ================= 11δ. Προσομοίωση βλάβης: νεύρο, πλέγμα, ρίζα, νωτιαίος μυελός ================= */
 // Οι μονόπλευρες βλάβες φαίνονται στην αριστερή πλευρά του ασθενούς (x>0)· η δεξιά μένει για σύγκριση.
 const NUMBC=new THREE.Color(0x2f7df6);
@@ -1793,7 +1808,7 @@ function lesApply(key,quiet){ if(!/^[nprc]:/.test(key)) return; orgUnpick(); cle
   nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true;
   nowTxt.innerHTML=`<b>${esc(t)}</b> · ${tx('lesNow',para.size,weak.size)}${nn?` · <span class="numb">${tx('lesNumbNow')}</span>`:''}`;
   if(quiet) return {t,I,para,weak,nn};
-  LMODE='sim'; renderLes(key,para,weak,I);
+  LMODE='sim'; setHash('les='+key); renderLes(key,para,weak,I);
   if(voiceOn&&!LN&&spkReady) say([clean(t)+'.',clean(I.sign),nn?clean(I.sens):'',clean(I.refl)].filter(Boolean)); }
 const lesHead=()=>`<div class="les-h"><h3>🩺 ${tx('pracH')}</h3><button class="nb" id="lesX" aria-label="${tx('lesExit')}">✕</button></div>
   <div class="les-tabs" role="tablist"><button type="button" role="tab" data-m="sim" aria-selected="${LMODE==='sim'}">${tx('lesTabSim')}</button><button type="button" role="tab" data-m="case" aria-selected="${LMODE==='case'}">${tx('lesTabCase')}</button><button type="button" role="tab" data-m="quiz" aria-selected="${LMODE==='quiz'}">${tx('qzTab')}</button></div>`;
@@ -1856,7 +1871,7 @@ function caseNeutral(){ orgUnpick(); clearAttach(); if(PLAY) endPlay(); HOLD=[];
   ['lyMus','lySkin'].forEach(i=>{ const el=document.getElementById(i); if(!el.checked) el.click(); }); flyTo(v3(VIEWS.front[0]),v3(VIEWS.front[1])); }
 function caseShow(){ CS.last=CS.last||[]; const ci=prgPick(CASES.map((_,i)=>i),'c',i=>i,CS.last); CS.last.push(ci); if(CS.last.length>4) CS.last.shift(); CS.n=(CS.n||0)+1; CS.cur=ci;
   const c=CASES[ci], T=tx('cases')[ci];
-  LES='q:'+ci; LMODE='case'; lesBtn.setAttribute('aria-pressed','true'); CS.ans=null; CS.opts=shuf(c); caseNeutral();
+  LES='q:'+ci; LMODE='case'; setHash('case'); lesBtn.setAttribute('aria-pressed','true'); CS.ans=null; CS.opts=shuf(c); caseNeutral();
   nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true; nowTxt.innerHTML=`<b>${tx('caseQ')}</b> · <i>${tx('caseHint')}</i>`;
   renderCase(ci); if(voiceOn&&!LN&&spkReady) say([T[0],tx('caseQ')]); }
 function renderCase(ci){ const el=document.getElementById('detail'), c=CASES[ci], T=tx('cases')[ci], a=CS.ans;
@@ -1888,7 +1903,7 @@ function qzNext(){ const pool=qzPool(); QZ.tries=0; QZ.rec=0; QZ.state='ask'; if
   let P=pool; if(QZ.wrongOnly){ const W=prgDueWrong(pool,'q',i=>i.name); if(!W.length){ QZ.target=null; QZ.noWrong=true; return; } P=W; } QZ.noWrong=false;
   QZ.target=prgPick(P,'q',i=>i.name,QZ.last);
   QZ.last.push(QZ.target); if(QZ.last.length>Math.min(8,pool.length-1)) QZ.last.shift(); QZ.n++; }
-function qzShow(fresh){ LES='z:'; LMODE='quiz'; lesBtn.setAttribute('aria-pressed','true'); caseNeutral();
+function qzShow(fresh){ LES='z:'; LMODE='quiz'; setHash('quiz'); lesBtn.setAttribute('aria-pressed','true'); caseNeutral();
   const sk=document.getElementById('lySkin'); if(sk.checked) sk.click();
   if(fresh||!QZ.target) qzNext(); qzRender(); qzSay(); }
 function qzSay(){ if(!QZ.target){ nowTxt.innerHTML=esc(tx(QZ.noWrong?'prgNoWrong':'qzNone')); return; }
@@ -1918,7 +1933,7 @@ function qzRender(){ const el=document.getElementById('detail'), t=QZ.target, m=
 const lesBtn=document.getElementById('lesBtn'); lesBtn.title=tx('pracTip');
 lesBtn.addEventListener('click',()=>{ if(LES) lesExit(); else if(LMODE==='case') caseShow(); else if(LMODE==='quiz') qzShow(); else lesApply(lesLast); });
 document.getElementById('nowClose').addEventListener('click',()=>{ if(LES) lesExit(); });
-window.__les={qz:()=>{ qzShow(true); return QZ; },qtap:i=>qzTap(i.parts[0]),MUSC,apply:lesApply,cs:()=>{ caseShow(); return CS; },ans:k=>caseAnswer(+LES.slice(2),k),CASES,off:lesExit,dbg:()=>({T:TER(),P:posA,N:nrmA}),UL:LES_UL,LL:LES_LL,R:LES_R,SC:LES_SC};
+window.__les={ah:h=>applyHash(h),ms:i=>mslug(i),qz:()=>{ qzShow(true); return QZ; },qtap:i=>qzTap(i.parts[0]),MUSC,apply:lesApply,cs:()=>{ caseShow(); return CS; },ans:k=>caseAnswer(+LES.slice(2),k),CASES,off:lesExit,dbg:()=>({T:TER(),P:posA,N:nrmA}),UL:LES_UL,LL:LES_LL,R:LES_R,SC:LES_SC};
 
 
 { const inp=document.getElementById('musSearch'), dl=document.getElementById('musList');
@@ -2239,6 +2254,11 @@ renderer.setAnimationLoop(()=>{ const t=clock.getElapsedTime(); cullDermLabs();
 loadEl.remove();
 window.V3D={show};
 show(window.currentRoot()||'C5'); ready=true; if(lastBox) focusBox(lastBox);
+applyHash(window.__deep); addEventListener('hashchange',()=>applyHash(location.hash));
+{ const b=document.getElementById('nowLink'); b.title=tx('linkTip'); b.setAttribute('aria-label',tx('linkTip'));
+  b.addEventListener('click',async()=>{ const u=shareUrl(), done=()=>{ const t=document.createElement('span'); t.className='copied'; t.textContent=' · '+tx('linkCopied'); nowTxt.appendChild(t); setTimeout(()=>t.remove(),2500); };
+    if(navigator.share&&COARSE){ try{ await navigator.share({url:u,title:document.title}); return; }catch(e){ if(e&&e.name==='AbortError') return; } }
+    try{ await navigator.clipboard.writeText(u); done(); }catch(e){ const t=document.createElement('input'); t.value=u; t.readOnly=true; t.className='linkbox'; nowTxt.appendChild(t); t.select(); setTimeout(()=>t.remove(),8000); } }); }
 
 </script>
 <script>

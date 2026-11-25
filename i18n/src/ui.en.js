@@ -153,5 +153,6 @@
  qzRight:'Correct! This is {0}.', qzNo:'No, this is {0}.', qzShowMe:'Show me', qzShown:'{0} is the highlighted muscle.', qzNext:'Next muscle ▶', qzNone:'There are no muscles in this region.',
  prgH:'📈 My progress', prgOk:'Correct', prgLearnt:'Learnt', prgSolved:'Solved', prgDue:'Due for review now: {0}', prgWrongOnly:'Only the ones I got wrong',
  prgNoWrong:'You have no mistakes to review. Well done!', prgReset:'Reset progress', prgSure:'Sure? Tap again to reset',
- prgNote:'What you get wrong comes back soon; what you know comes back after 1, 3 and 7 days. A muscle counts as “learnt” once you find it correctly twice in a row. Progress is saved on this device only.'
+ prgNote:'What you get wrong comes back soon; what you know comes back after 1, 3 and 7 days. A muscle counts as “learnt” once you find it correctly twice in a row. Progress is saved on this device only.',
+ linkTip:'Copy a link to what you are viewing', linkCopied:'link copied'
 })

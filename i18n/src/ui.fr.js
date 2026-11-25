@@ -153,5 +153,6 @@
  qzRight:'Bravo ! C’est le muscle « {0} ».', qzNo:'Non, c’est le muscle « {0} ».', qzShowMe:'Montre-moi', qzShown:'Le muscle « {0} » est celui qui est éclairé.', qzNext:'Muscle suivant ▶', qzNone:'Aucun muscle dans cette région.',
  prgH:'📈 Ma progression', prgOk:'Réussis', prgLearnt:'Appris', prgSolved:'Résolus', prgDue:'À revoir maintenant : {0}', prgWrongOnly:'Seulement mes erreurs',
  prgNoWrong:'Aucune erreur à revoir. Bravo !', prgReset:'Réinitialiser la progression', prgSure:'Sûr ? Touche encore pour réinitialiser',
- prgNote:'Ce que tu rates revient vite ; ce que tu sais revient après 1, 3 et 7 jours. Un muscle est « appris » quand tu le trouves deux fois de suite. La progression reste sur cet appareil.'
+ prgNote:'Ce que tu rates revient vite ; ce que tu sais revient après 1, 3 et 7 jours. Un muscle est « appris » quand tu le trouves deux fois de suite. La progression reste sur cet appareil.',
+ linkTip:'Copier un lien vers ce que tu regardes', linkCopied:'lien copié'
 })

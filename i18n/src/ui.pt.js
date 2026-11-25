@@ -153,5 +153,6 @@
  qzRight:'Certo! Este é o músculo «{0}».', qzNo:'Não, este é o músculo «{0}».', qzShowMe:'Mostre-me', qzShown:'O músculo «{0}» é o que está iluminado.', qzNext:'Próximo músculo ▶', qzNone:'Não há músculos nesta região.',
  prgH:'📈 Meu progresso', prgOk:'Acertos', prgLearnt:'Aprendidos', prgSolved:'Resolvidos', prgDue:'Para revisar agora: {0}', prgWrongOnly:'Só os que errei',
  prgNoWrong:'Você não tem erros para revisar. Muito bem!', prgReset:'Zerar o progresso', prgSure:'Tem certeza? Toque de novo para zerar',
- prgNote:'O que você erra volta logo; o que você sabe volta depois de 1, 3 e 7 dias. Um músculo conta como «aprendido» quando você o acerta duas vezes seguidas. O progresso fica salvo só neste aparelho.'
+ prgNote:'O que você erra volta logo; o que você sabe volta depois de 1, 3 e 7 dias. Um músculo conta como «aprendido» quando você o acerta duas vezes seguidas. O progresso fica salvo só neste aparelho.',
+ linkTip:'Copiar um link para o que você está vendo', linkCopied:'link copiado'
 })
