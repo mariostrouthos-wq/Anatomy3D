@@ -189,7 +189,15 @@ const UI_EL={
  prnNervNote:"Μύες κάθε νεύρου μαζί με τους κλάδους του. Οι αισθητικές περιοχές είναι σχηματικές.",
  prnFoot:"Ανατομία 3D · mariostrouthos-wq.github.io/Anatomy3D · Εκπαιδευτικό υλικό· δεν αντικαθιστά την κλινική εξέταση. Πηγές: ISNCSCI 2019, Moore, Gray’s.",
  romMusH:"Κινήσεις και εύρος σε μοίρες (AAOS) · πάτα για να τη δεις",
- own:"© 2026 Mario Strouthos. Με επιφύλαξη παντός δικαιώματος. Ο κώδικας, τα κείμενα, οι ερωτήσεις, τα κλινικά περιστατικά, ο σχεδιασμός και το λογότυπο ανήκουν στον δημιουργό· απαγορεύεται η αντιγραφή ή αναδημοσίευση χωρίς γραπτή άδεια. Τα ανατομικά μοντέλα και οι βιβλιοθήκες τρίτων (three.js, three-mesh-bvh: MIT) διατηρούν τις δικές τους άδειες, όπως αναφέρονται παραπάνω. <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">Πολιτική απορρήτου</a>"
+ own:"© 2026 Mario Strouthos. Με επιφύλαξη παντός δικαιώματος. Ο κώδικας, τα κείμενα, οι ερωτήσεις, τα κλινικά περιστατικά, ο σχεδιασμός και το λογότυπο ανήκουν στον δημιουργό· απαγορεύεται η αντιγραφή ή αναδημοσίευση χωρίς γραπτή άδεια. Τα ανατομικά μοντέλα και οι βιβλιοθήκες τρίτων (three.js, three-mesh-bvh: MIT) διατηρούν τις δικές τους άδειες, όπως αναφέρονται παραπάνω. <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">Πολιτική απορρήτου</a>",
+ fsOn:"Μεγάλο 3D σε όλη την οθόνη",
+ fsOff:"Έξοδος από πλήρη οθόνη",
+ detShow:"Δείξε το πάνελ πληροφοριών",
+ detHide:"Κρύψε το πάνελ πληροφοριών (μεγαλύτερο 3D)",
+ shMore:"Περισσότερες πληροφορίες (σύρε ή πάτα)",
+ shLess:"Μάζεψε τις πληροφορίες (σύρε ή πάτα)",
+ f3dTip:"👁 κρύβει τα κουμπιά (ή πάτα σε κενό σημείο). Πάτα οπουδήποτε για να ξαναφανούν. ✕ για έξοδο.",
+ uiHide:"Κρύψε τα κουμπιά"
 };
 const GREEK=/[Ͱ-Ͽἀ-῿]/;
 /* ρίζες: Α5 → C5, Θ1 → T1, Ο4 → L4, Ι1 → S1, Κ1 → Co1 (για τις άλλες γλώσσες) */
@@ -369,6 +377,38 @@ td.lv small{display:block;font-family:var(--f-mono);font-weight:500;font-size:11
 .foot.own{margin-top:10px}
 .foot{margin-top:28px;font-size:13px;color:var(--muted);max-width:92ch}
 
+
+/* Μεγάλο 3D: πάνελ που μαζεύει, πλήρης οθόνη */
+.srow{display:flex;gap:6px;flex:1 1 300px;max-width:430px;min-width:0}.srow .srch{flex:1 1 auto;max-width:none;min-width:0}
+.vb.ico{width:40px;min-width:40px;padding:0;font-size:18px;flex:none}
+#detBtn,#uiBtn{display:none}body.f3d #uiBtn{display:inline-flex}
+.now{width:min(680px,calc(100% - 24px));box-sizing:border-box;flex-wrap:wrap;gap:6px}.now #nowTxt{flex:1 1 100%;order:2;min-width:0}.now #nowClose{margin-inline-start:auto}
+@media (min-width:1061px){#detBtn{display:inline-flex}}body.f3d #detBtn{display:inline-flex}
+#detBtn[aria-pressed=true],#fsBtn[aria-pressed=true]{background:#ffd16633;border-color:#ffd166}
+.grab{flex:none;width:26px;height:36px;border:0;background:none;color:#ffd166;cursor:pointer;font-size:13px;padding:0;touch-action:none}
+.grab::before{content:'▾'}.now[data-s=peek] .grab::before{content:'▴'}.now[data-s=half] .grab::before{content:'▴'}.now[data-s=full] .grab::before{content:'▾'}
+.now[data-s=peek] #nowTxt{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:1.5em;min-width:0;flex:1}
+.now[data-s=peek] .vb:not(#nowClose){display:none}.now[data-s=peek]{flex-wrap:nowrap!important;align-items:center!important}.now[data-s=peek] #nowTxt{order:0!important;flex:1 1 auto!important}.now[data-s=peek] .romm{display:none}
+.now[data-s=full]{max-height:calc(100% - 150px);overflow:auto;align-items:flex-start}
+.now.drag{transition:none!important}
+body.detc .stage{grid-template-columns:minmax(0,1fr)}body.detc .stage>#detail{display:none}
+body.f3d{overflow:hidden}
+body.f3d .viewer{position:fixed;inset:0;height:100vh;height:100dvh;min-height:0;border-radius:0;z-index:50;margin:0}
+body.f3d .stage>#detail{display:none}
+body.f3d.f3ddet .stage>#detail{display:block;position:fixed;z-index:60;top:64px;right:12px;bottom:12px;width:min(400px,calc(100% - 24px));overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+body.f3d.uioff .tb.views,body.f3d.uioff .layers,body.f3d.uioff .hint,body.f3d.uioff .now,body.f3d.uioff .stage>#detail{display:none!important}
+.f3dtip{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;background:rgba(14,21,29,.92);border:1px solid #ffffff33;border-radius:12px;padding:10px 14px;font-size:14px;color:#e6ecf2;max-width:80%;text-align:center;pointer-events:none;transition:opacity .4s}
+.f3dtip[hidden]{display:none}
+@media (max-width:700px){
+  .srow{flex:none;width:100%;max-width:none}.vb.ico{width:44px;min-width:44px}
+  .now{width:auto;padding-top:24px!important;transition:max-height .2s}
+  .grab{position:absolute;top:0;left:0;right:0;width:auto;height:24px;z-index:1}
+  .grab::before,.now[data-s] .grab::before{content:'';display:block;width:44px;height:5px;border-radius:3px;background:#ffffff55;margin:8px auto 0}
+  .now[data-s=peek]{max-height:none;align-items:center}
+  .now[data-s=full]{max-height:calc(100% - 130px)}
+  body.f3d .now{bottom:62px}
+  body.f3d.f3ddet .stage>#detail{top:auto;left:0;right:0;bottom:0;width:auto;max-height:58%;border-radius:18px 18px 0 0}
+}
 @media (max-width:1060px){.stage{grid-template-columns:minmax(0,1fr)}.viewer{height:72vh}.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.viewer{height:68vh;min-height:440px;border-radius:14px}.hint{display:none}
   .tb.views{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.vb{flex:none}
@@ -437,9 +477,9 @@ td.lv small{display:block;font-family:var(--f-mono);font-weight:500;font-size:11
         <button class="vb" id="lesBtn" aria-pressed="false" data-t="pracBtn">🩺 Εξάσκηση</button>
         <button class="vb" id="prnBtn" aria-pressed="false" data-t="prnBtn">🖨️ Φυλλάδια</button>
         </div>
-        <input class="srch" id="musSearch" list="musList" placeholder="Βρες μυ ή νεύρο…" aria-label="Αναζήτηση μυός"><datalist id="musList"></datalist>
+        <div class="srow"><input class="srch" id="musSearch" list="musList" placeholder="Βρες μυ ή νεύρο…" aria-label="Αναζήτηση μυός"><datalist id="musList"></datalist><button class="vb ico" id="detBtn" type="button" aria-pressed="true">📋</button><button class="vb ico" id="uiBtn" type="button">👁</button><button class="vb ico" id="fsBtn" type="button" aria-pressed="false">⛶</button></div>
       </div>
-      <div class="now" id="now" hidden><span id="nowTxt"></span><button class="vb" id="nowBone" type="button" aria-pressed="false" hidden>🦴 Δες στο οστό</button><button class="vb" id="nowAgain">Ξανά</button><button class="vb" id="nowLink" type="button">🔗</button><button class="vb" id="nowClose" aria-label="Κλείσιμο">✕</button></div>
+      <div class="now" id="now" data-s="half" hidden><button class="grab" id="nowGrab" type="button"></button><span id="nowTxt"></span><button class="vb" id="nowBone" type="button" aria-pressed="false" hidden>🦴 Δες στο οστό</button><button class="vb" id="nowAgain">Ξανά</button><button class="vb" id="nowLink" type="button">🔗</button><button class="vb" id="nowClose" aria-label="Κλείσιμο">✕</button></div>
       <details class="layers" id="layers">
         <summary>Στρώματα</summary>
         <label><input type="checkbox" id="lySkin" checked> Δέρμα και δερμοτόμια</label>
@@ -486,6 +526,7 @@ td.lv small{display:block;font-family:var(--f-mono);font-weight:500;font-size:11
       <div class="hint">Σύρε για περιστροφή · ροδέλα ή τσίμπημα για ζουμ · δεξί κλικ ή δύο δάχτυλα για μετακίνηση</div>
       <div class="tip" id="tip"></div>
       <div class="labels" id="labels"></div>
+      <div class="f3dtip" id="f3dTip" hidden></div>
       <div class="load" id="load">Φόρτωση τρισδιάστατου μοντέλου…</div>
     </section>
     <article class="panel detail" id="detail" aria-live="polite"></article>
@@ -2402,14 +2443,14 @@ function hover(){ hoverReq=false; const ev=lastEv; if(!ev||PLAY) return; const h
 renderer.domElement.addEventListener('pointermove',ev=>{ if(ev.pointerType!=='mouse') return; lastEv=ev; if(!hoverReq){hoverReq=true; requestAnimationFrame(hover);} });
 renderer.domElement.addEventListener('pointerleave',()=>{ tipEl.style.display='none'; lastEv=null; });
 renderer.domElement.addEventListener('pointerdown',ev=>{ downAt=[ev.clientX,ev.clientY]; });
-renderer.domElement.addEventListener('pointerup',ev=>{ if(!downAt) return; const moved=Math.hypot(ev.clientX-downAt[0],ev.clientY-downAt[1]); downAt=null; if(moved>(ev.pointerType==='touch'?12:5)) return; if(innerWidth<700){ const L=document.getElementById('layers'); if(L&&L.open) L.open=false; }
+renderer.domElement.addEventListener('pointerup',ev=>{ if(!downAt) return; const moved=Math.hypot(ev.clientX-downAt[0],ev.clientY-downAt[1]); downAt=null; if(moved>(ev.pointerType==='touch'?12:5)) return; if(document.body.classList.contains('uioff')){ f3dUi(true); return; } if(innerWidth<700){ const L=document.getElementById('layers'); if(L&&L.open) L.open=false; }
   if(LES&&LES[0]==='z'){ const h=pick(ev); if(h&&h.mp) qzTap(h.mp); return; }
   if(PLAY) endPlay(); const h=pick(ev);
   if(h&&h.what==='nerve'){ nervSelect(h.nid); return; }
   if(h&&h.what==='org'){ orgPick(h.oi); return; }
   if(h&&h.what==='bone'){ bonePick(h); return; }
   if(h&&h.mp){ playTend=PICKT; play(h.mp.info,h.mp.sg||1); playTend=null; return; }
-  if(h&&h.id&&h.id!==window.currentRoot()) window.selectRoot(h.id); else if(h){ lastEv=ev; hover(); } });
+  if(h&&h.id&&h.id!==window.currentRoot()) window.selectRoot(h.id); else if(h){ lastEv=ev; hover(); } else if(document.body.classList.contains('f3d')) f3dUi(); });
 
 /* ================= 13ζ. Ανδρικό ή γυναικείο σώμα ================= */
 // Γυναικείο δέρμα (MakeHuman, CC0) και γυναικεία όργανα (Human Reference Atlas, HuBMAP, CC BY 4.0), μέσω open-anatomy-3d,
@@ -2610,6 +2651,50 @@ renderer.setAnimationLoop(()=>{ const t=clock.getElapsedTime(); cullDermLabs();
   if(clipOn){ if(++clipTick%30===0) applyClip(); syncCaps(); }
   controls.update(); renderer.render(scene,camera); if(G.lab.visible) labelR.render(scene,camera); });
 loadEl.remove();
+/* ================= 13η. Μεγάλο 3D: πάνελ που μαζεύει, πλήρης οθόνη ================= */
+// Πάνελ επιλογής με 3 θέσεις (μικρό, μισό, πλήρες): σύρσιμο ή πάτημα στη λαβή. Πλήρης οθόνη 3D· πάτημα σε κενό σημείο κρύβει/δείχνει τα κουμπιά.
+const LS={get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }};
+const grab=document.getElementById('nowGrab'), fsBtn=document.getElementById('fsBtn'), detBtn=document.getElementById('detBtn'), f3dTip=document.getElementById('f3dTip');
+const SHS=['peek','half','full'];
+function sheet(s){ if(!SHS.includes(s)) s='half'; nowEl.dataset.s=s; LS.set('v3dSheet',s); grab.setAttribute('aria-label',tx(s==='full'?'shLess':'shMore')); grab.title=grab.getAttribute('aria-label'); if(s!=='full') nowEl.scrollTop=0; }
+sheet(LS.get('v3dSheet')||'half');
+{ let y0=null,h0=0,moved=false;
+  let s0='half', hNow=0;
+  grab.addEventListener('pointerdown',e=>{ y0=e.clientY; h0=nowEl.getBoundingClientRect().height; hNow=h0; moved=false; s0=nowEl.dataset.s; try{ grab.setPointerCapture(e.pointerId); }catch(_){} });
+  grab.addEventListener('pointermove',e=>{ if(y0==null) return; const dy=e.clientY-y0; if(Math.abs(dy)>8) moved=true; if(!moved) return;
+    const top=nowEl.getBoundingClientRect().top>viewerEl.getBoundingClientRect().top+viewerEl.clientHeight/2; // πάνελ κάτω: σύρε πάνω για μεγάλο
+    if(!nowEl.classList.contains('drag')){ nowEl.classList.add('drag'); nowEl.dataset.s='full'; }
+    hNow=Math.min(viewerEl.clientHeight-80,Math.max(48,h0+(top?-dy:dy))); nowEl.style.maxHeight=hNow+'px'; nowEl.style.overflow='hidden'; });
+  const end=e=>{ if(y0==null) return; const dy=e.clientY-y0; y0=null; nowEl.classList.remove('drag');
+    if(!moved){ nowEl.style.maxHeight=''; nowEl.style.overflow=''; const i=SHS.indexOf(s0); sheet(SHS[(i+1)%3]); return; }
+    const r=hNow/viewerEl.clientHeight; nowEl.style.maxHeight=''; nowEl.style.overflow='';
+    sheet(r<.16?'peek':r<.5?'half':'full'); };
+  grab.addEventListener('pointerup',end); grab.addEventListener('pointercancel',end); }
+// Πάνελ πληροφοριών (δεξιά στον υπολογιστή, πάνω από το 3D στην πλήρη οθόνη)
+function detSet(on){ const f=document.body.classList.contains('f3d');
+  if(f) document.body.classList.toggle('f3ddet',on); else { document.body.classList.toggle('detc',!on); LS.set('v3dDet',on?'1':'0'); }
+  detBtn.setAttribute('aria-pressed',on); const t=tx(on?'detHide':'detShow'); detBtn.title=t; detBtn.setAttribute('aria-label',t); }
+function detOn(){ return document.body.classList.contains('f3d')?document.body.classList.contains('f3ddet'):!document.body.classList.contains('detc'); }
+detBtn.addEventListener('click',()=>detSet(!detOn()));
+if(LS.get('v3dDet')==='0') detSet(false); else detSet(true);
+// Τα εργαλεία που ζουν στο πάνελ (εύρος κίνησης, εξάσκηση, φυλλάδια) το ανοίγουν μόνα τους
+new MutationObserver(()=>{ if((typeof ROM!=='undefined'&&ROM)||(typeof LES!=='undefined'&&LES)||(typeof PRN!=='undefined'&&PRN)){ if(!detOn()) detSet(true); } }).observe(document.getElementById('detail'),{childList:true});
+let tipT=0;
+function f3dUi(on){ const b=document.body; if(on==null) on=b.classList.contains('uioff'); b.classList.toggle('uioff',!on); }
+function fsLbl(){ const on=document.body.classList.contains('f3d'); fsBtn.textContent=on?'✕':'⛶'; fsBtn.setAttribute('aria-pressed',on); const t=tx(on?'fsOff':'fsOn'); fsBtn.title=t; fsBtn.setAttribute('aria-label',t); }
+function f3d(on){ const b=document.body; if(on===b.classList.contains('f3d')) return;
+  if(on){ b.classList.add('f3d'); b.classList.remove('uioff','f3ddet');
+    const de=document.documentElement; if(de.requestFullscreen&&window.top===window) de.requestFullscreen({navigationUI:'hide'}).catch(()=>{});
+    if(!LS.get('v3dF3dTip')){ f3dTip.textContent=tx('f3dTip'); f3dTip.hidden=false; f3dTip.style.opacity=1; clearTimeout(tipT); tipT=setTimeout(()=>{ f3dTip.style.opacity=0; setTimeout(()=>f3dTip.hidden=true,450); },3200); LS.set('v3dF3dTip','1'); } }
+  else { b.classList.remove('f3d','uioff','f3ddet'); if(document.fullscreenElement&&document.exitFullscreen) document.exitFullscreen().catch(()=>{}); }
+  fsLbl(); detSet(on?false:LS.get("v3dDet")!=="0"); }
+document.getElementById('uiBtn').addEventListener('click',()=>f3dUi(false));
+{ const u=document.getElementById('uiBtn'); u.title=tx('uiHide'); u.setAttribute('aria-label',tx('uiHide')); }
+fsBtn.addEventListener('click',()=>f3d(!document.body.classList.contains('f3d')));
+document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement&&document.body.classList.contains('f3d')) f3d(false); });
+addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.body.classList.contains('f3d')&&!document.fullscreenElement) f3d(false); });
+fsLbl();
+
 window.V3D={show};
 show(window.currentRoot()||'C5'); ready=true; if(lastBox) focusBox(lastBox);
 applyHash(window.__deep); addEventListener('hashchange',()=>applyHash(location.hash));

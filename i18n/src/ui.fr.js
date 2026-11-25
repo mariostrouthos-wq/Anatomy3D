@@ -205,5 +205,13 @@ joints:{"sho": "Articulation de l’épaule (glénohumérale)", "elb": "Articula
  prnNervNote:"Muscles de chaque nerf, branches comprises. Les territoires sensitifs sont schématiques.",
  prnFoot:"Anatomie 3D · mariostrouthos-wq.github.io/Anatomy3D · Support pédagogique ; ne remplace pas l’examen clinique. Sources : ISNCSCI 2019, Moore, Gray’s.",
  romMusH:"Mouvements et amplitude en degrés (AAOS) · touche pour voir",
- own:"© 2026 Mario Strouthos. Tous droits réservés. Le code, les textes, les questions, les cas cliniques, le design et le logo appartiennent à l’auteur ; toute copie ou republication sans autorisation écrite est interdite. Les modèles anatomiques et les bibliothèques tiers (three.js, three-mesh-bvh : MIT) conservent leurs propres licences, indiquées ci-dessus. <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">Politique de confidentialité</a>"
+ own:"© 2026 Mario Strouthos. Tous droits réservés. Le code, les textes, les questions, les cas cliniques, le design et le logo appartiennent à l’auteur ; toute copie ou republication sans autorisation écrite est interdite. Les modèles anatomiques et les bibliothèques tiers (three.js, three-mesh-bvh : MIT) conservent leurs propres licences, indiquées ci-dessus. <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">Politique de confidentialité</a>",
+ fsOn:"3D en grand, plein écran",
+ fsOff:"Quitter le plein écran",
+ detShow:"Afficher le panneau d’informations",
+ detHide:"Masquer le panneau d’informations (3D plus grande)",
+ shMore:"Plus de détails (glisser ou toucher)",
+ shLess:"Réduire les détails (glisser ou toucher)",
+ f3dTip:"👁 masque les boutons (ou touchez une zone vide). Touchez n’importe où pour les faire revenir. ✕ pour quitter.",
+ uiHide:"Masquer les boutons"
 })

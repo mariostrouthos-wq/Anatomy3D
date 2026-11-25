@@ -205,5 +205,13 @@ joints:{"sho": "肩关节 (盂肱关节)", "elb": "肘关节", "wri": "腕关节
  prnNervNote:"每条神经 (含其分支) 支配的肌肉。感觉区为示意。",
  prnFoot:"三维解剖 · mariostrouthos-wq.github.io/Anatomy3D · 教学材料，不能替代临床检查。来源：ISNCSCI 2019、Moore、Gray’s。",
  romMusH:"动作与活动度 (AAOS) · 点按查看",
- own:"© 2026 Mario Strouthos。保留所有权利。代码、文本、题目、临床病例、设计和标志均归作者所有；未经书面许可，禁止复制或转载。第三方解剖模型和库（three.js、three-mesh-bvh：MIT）沿用上文所列的各自许可。 <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">隐私政策</a>"
+ own:"© 2026 Mario Strouthos。保留所有权利。代码、文本、题目、临床病例、设计和标志均归作者所有；未经书面许可，禁止复制或转载。第三方解剖模型和库（three.js、three-mesh-bvh：MIT）沿用上文所列的各自许可。 <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">隐私政策</a>",
+ fsOn:"全屏大 3D",
+ fsOff:"退出全屏",
+ detShow:"显示信息面板",
+ detHide:"隐藏信息面板（3D 更大）",
+ shMore:"更多信息（拖动或点按）",
+ shLess:"收起信息（拖动或点按）",
+ f3dTip:"👁 隐藏按钮（或点按空白处）。点按任意位置即可恢复。点 ✕ 退出。",
+ uiHide:"隐藏按钮"
 })

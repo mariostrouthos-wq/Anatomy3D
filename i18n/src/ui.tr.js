@@ -205,5 +205,13 @@ joints:{"sho": "Omuz eklemi (glenohumeral)", "elb": "Dirsek eklemi", "wri": "El 
  prnNervNote:"Her sinirin dalları dahil kasları. Duyu alanları şematiktir.",
  prnFoot:"Anatomi 3D · mariostrouthos-wq.github.io/Anatomy3D · Eğitim materyalidir; klinik muayenenin yerini tutmaz. Kaynaklar: ISNCSCI 2019, Moore, Gray’s.",
  romMusH:"Hareketler ve derece cinsinden açıklık (AAOS) · görmek için dokun",
- own:"© 2026 Mario Strouthos. Tüm hakları saklıdır. Kod, metinler, sorular, klinik vakalar, tasarım ve logo yazara aittir; yazılı izin olmadan kopyalanması veya yeniden yayımlanması yasaktır. Üçüncü taraf anatomik modeller ve kütüphaneler (three.js, three-mesh-bvh: MIT) yukarıda belirtilen kendi lisanslarına tabidir. <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">Gizlilik politikası</a>"
+ own:"© 2026 Mario Strouthos. Tüm hakları saklıdır. Kod, metinler, sorular, klinik vakalar, tasarım ve logo yazara aittir; yazılı izin olmadan kopyalanması veya yeniden yayımlanması yasaktır. Üçüncü taraf anatomik modeller ve kütüphaneler (three.js, three-mesh-bvh: MIT) yukarıda belirtilen kendi lisanslarına tabidir. <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">Gizlilik politikası</a>",
+ fsOn:"Tam ekran büyük 3D",
+ fsOff:"Tam ekrandan çık",
+ detShow:"Bilgi panelini göster",
+ detHide:"Bilgi panelini gizle (daha büyük 3D)",
+ shMore:"Daha fazla ayrıntı (sürükle veya dokun)",
+ shLess:"Ayrıntıları daralt (sürükle veya dokun)",
+ f3dTip:"👁 düğmeleri gizler (veya boş bir yere dokun). Geri getirmek için herhangi bir yere dokun. Çıkmak için ✕.",
+ uiHide:"Düğmeleri gizle"
 })

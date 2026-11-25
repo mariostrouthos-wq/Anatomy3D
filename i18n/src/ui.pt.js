@@ -205,5 +205,13 @@ joints:{"sho": "Articulação do ombro (glenoumeral)", "elb": "Articulação do 
  prnNervNote:"Músculos de cada nervo, incluindo seus ramos. As áreas sensitivas são esquemáticas.",
  prnFoot:"Anatomia 3D · mariostrouthos-wq.github.io/Anatomy3D · Material educativo; não substitui o exame clínico. Fontes: ISNCSCI 2019, Moore, Gray’s.",
  romMusH:"Movimentos e amplitude em graus (AAOS) · toque para ver",
- own:"© 2026 Mario Strouthos. Todos os direitos reservados. O código, os textos, as perguntas, os casos clínicos, o design e o logótipo pertencem ao autor; é proibida a cópia ou republicação sem autorização escrita. Os modelos anatómicos e as bibliotecas de terceiros (three.js, three-mesh-bvh: MIT) mantêm as suas próprias licenças, indicadas acima. <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">Política de privacidade</a>"
+ own:"© 2026 Mario Strouthos. Todos os direitos reservados. O código, os textos, as perguntas, os casos clínicos, o design e o logótipo pertencem ao autor; é proibida a cópia ou republicação sem autorização escrita. Os modelos anatómicos e as bibliotecas de terceiros (three.js, three-mesh-bvh: MIT) mantêm as suas próprias licenças, indicadas acima. <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">Política de privacidade</a>",
+ fsOn:"3D grande em ecrã inteiro",
+ fsOff:"Sair do ecrã inteiro",
+ detShow:"Mostrar o painel de informações",
+ detHide:"Ocultar o painel de informações (3D maior)",
+ shMore:"Mais detalhes (arraste ou toque)",
+ shLess:"Recolher detalhes (arraste ou toque)",
+ f3dTip:"👁 oculta os botões (ou toque num ponto vazio). Toque em qualquer lado para voltarem. ✕ para sair.",
+ uiHide:"Ocultar os botões"
 })

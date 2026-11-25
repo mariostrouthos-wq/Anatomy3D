@@ -205,5 +205,13 @@ joints:{"sho": "Shoulder joint (glenohumeral)", "elb": "Elbow joint", "wri": "Wr
  prnNervNote:"Muscles of each nerve including its branches. Sensory areas are schematic.",
  prnFoot:"Anatomy 3D · mariostrouthos-wq.github.io/Anatomy3D · Educational material; not a substitute for clinical examination. Sources: ISNCSCI 2019, Moore, Gray’s.",
  romMusH:"Movements and range in degrees (AAOS) · tap to see it",
- own:"© 2026 Mario Strouthos. All rights reserved. The code, texts, questions, clinical cases, design and logo belong to the author; copying or republishing without written permission is prohibited. Third-party anatomical models and libraries (three.js, three-mesh-bvh: MIT) keep their own licences, as listed above. <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">Privacy policy</a>"
+ own:"© 2026 Mario Strouthos. All rights reserved. The code, texts, questions, clinical cases, design and logo belong to the author; copying or republishing without written permission is prohibited. Third-party anatomical models and libraries (three.js, three-mesh-bvh: MIT) keep their own licences, as listed above. <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">Privacy policy</a>",
+ fsOn:"Big 3D, full screen",
+ fsOff:"Exit full screen",
+ detShow:"Show the info panel",
+ detHide:"Hide the info panel (bigger 3D)",
+ shMore:"More details (drag or tap)",
+ shLess:"Collapse details (drag or tap)",
+ f3dTip:"👁 hides the buttons (or tap an empty spot). Tap anywhere to bring them back. ✕ to exit.",
+ uiHide:"Hide the buttons"
 })

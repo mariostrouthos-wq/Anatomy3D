@@ -205,5 +205,13 @@ joints:{"sho": "Articulación del hombro (glenohumeral)", "elb": "Articulación 
  prnNervNote:"Músculos de cada nervio, incluidas sus ramas. Las áreas sensitivas son esquemáticas.",
  prnFoot:"Anatomía 3D · mariostrouthos-wq.github.io/Anatomy3D · Material educativo; no sustituye la exploración clínica. Fuentes: ISNCSCI 2019, Moore, Gray’s.",
  romMusH:"Movimientos y rango en grados (AAOS) · toca para verlo",
- own:"© 2026 Mario Strouthos. Todos los derechos reservados. El código, los textos, las preguntas, los casos clínicos, el diseño y el logotipo pertenecen al autor; se prohíbe copiarlos o republicarlos sin permiso escrito. Los modelos anatómicos y las bibliotecas de terceros (three.js, three-mesh-bvh: MIT) conservan sus propias licencias, indicadas arriba. <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">Política de privacidad</a>"
+ own:"© 2026 Mario Strouthos. Todos los derechos reservados. El código, los textos, las preguntas, los casos clínicos, el diseño y el logotipo pertenecen al autor; se prohíbe copiarlos o republicarlos sin permiso escrito. Los modelos anatómicos y las bibliotecas de terceros (three.js, three-mesh-bvh: MIT) conservan sus propias licencias, indicadas arriba. <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">Política de privacidad</a>",
+ fsOn:"3D grande a pantalla completa",
+ fsOff:"Salir de pantalla completa",
+ detShow:"Mostrar el panel de información",
+ detHide:"Ocultar el panel de información (3D más grande)",
+ shMore:"Más detalles (arrastra o toca)",
+ shLess:"Contraer detalles (arrastra o toca)",
+ f3dTip:"👁 oculta los botones (o toca un punto vacío). Toca en cualquier sitio para que vuelvan. ✕ para salir.",
+ uiHide:"Ocultar los botones"
 })

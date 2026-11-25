@@ -205,5 +205,13 @@ joints:{"sho": "Articolazione della spalla (glenomerale)", "elb": "Articolazione
  prnNervNote:"Muscoli di ogni nervo, compresi i suoi rami. Le aree sensitive sono schematiche.",
  prnFoot:"Anatomia 3D · mariostrouthos-wq.github.io/Anatomy3D · Materiale didattico; non sostituisce l’esame clinico. Fonti: ISNCSCI 2019, Moore, Gray’s.",
  romMusH:"Movimenti ed escursione in gradi (AAOS) · tocca per vederlo",
- own:"© 2026 Mario Strouthos. Tutti i diritti riservati. Il codice, i testi, le domande, i casi clinici, il design e il logo appartengono all’autore; è vietata la copia o la ripubblicazione senza permesso scritto. I modelli anatomici e le librerie di terzi (three.js, three-mesh-bvh: MIT) mantengono le proprie licenze, indicate sopra. <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">Informativa sulla privacy</a>"
+ own:"© 2026 Mario Strouthos. Tutti i diritti riservati. Il codice, i testi, le domande, i casi clinici, il design e il logo appartengono all’autore; è vietata la copia o la ripubblicazione senza permesso scritto. I modelli anatomici e le librerie di terzi (three.js, three-mesh-bvh: MIT) mantengono le proprie licenze, indicate sopra. <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">Informativa sulla privacy</a>",
+ fsOn:"3D grande a schermo intero",
+ fsOff:"Esci da schermo intero",
+ detShow:"Mostra il pannello informazioni",
+ detHide:"Nascondi il pannello informazioni (3D più grande)",
+ shMore:"Più dettagli (trascina o tocca)",
+ shLess:"Riduci i dettagli (trascina o tocca)",
+ f3dTip:"👁 nasconde i pulsanti (o tocca un punto vuoto). Tocca ovunque per farli riapparire. ✕ per uscire.",
+ uiHide:"Nascondi i pulsanti"
 })
