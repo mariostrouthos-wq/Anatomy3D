@@ -203,5 +203,6 @@ joints:{"sho": "肩关节 (盂肱关节)", "elb": "肘关节", "wri": "腕关节
  prnTable:"区域与关键点",
  prnDermNote:"圆点为 ISNCSCI (ASIA) 感觉关键点。皮节相互重叠且因人而异，此图为示意图。面部由三叉神经支配。",
  prnNervNote:"每条神经 (含其分支) 支配的肌肉。感觉区为示意。",
- prnFoot:"三维解剖 · mariostrouthos-wq.github.io/Anatomy3D · 教学材料，不能替代临床检查。来源：ISNCSCI 2019、Moore、Gray’s。"
+ prnFoot:"三维解剖 · mariostrouthos-wq.github.io/Anatomy3D · 教学材料，不能替代临床检查。来源：ISNCSCI 2019、Moore、Gray’s。",
+ romMusH:"动作与活动度 (AAOS) · 点按查看"
 })

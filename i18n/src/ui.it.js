@@ -203,5 +203,6 @@ joints:{"sho": "Articolazione della spalla (glenomerale)", "elb": "Articolazione
  prnTable:"aree e punti chiave",
  prnDermNote:"I punti sono i punti sensitivi chiave ISNCSCI (ASIA). I dermatomeri si sovrappongono e variano da persona a persona; la mappa è schematica. Il viso è innervato dal nervo trigemino.",
  prnNervNote:"Muscoli di ogni nervo, compresi i suoi rami. Le aree sensitive sono schematiche.",
- prnFoot:"Anatomia 3D · mariostrouthos-wq.github.io/Anatomy3D · Materiale didattico; non sostituisce l’esame clinico. Fonti: ISNCSCI 2019, Moore, Gray’s."
+ prnFoot:"Anatomia 3D · mariostrouthos-wq.github.io/Anatomy3D · Materiale didattico; non sostituisce l’esame clinico. Fonti: ISNCSCI 2019, Moore, Gray’s.",
+ romMusH:"Movimenti ed escursione in gradi (AAOS) · tocca per vederlo"
 })

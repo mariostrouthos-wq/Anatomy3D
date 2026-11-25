@@ -28,7 +28,7 @@
   var h=document.documentElement; h.lang=L; h.dir=L==='ar'?'rtl':'ltr';
   window.I18N={ui:{},data:{}};
   if(/[?&]collect=1/.test(location.search)) window.__collect=new Set();
-  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=12"><\/script>');
+  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=13"><\/script>');
 })();
 </script>
 <script>
@@ -187,7 +187,8 @@ const UI_EL={
  prnTable:"περιοχές και σημεία ελέγχου",
  prnDermNote:"Οι τελείες είναι τα σημεία ελέγχου αισθητικότητας ISNCSCI (ASIA). Τα δερμοτόμια επικαλύπτονται και διαφέρουν από άτομο σε άτομο· ο χάρτης είναι σχηματικός. Το πρόσωπο νευρώνεται από το τρίδυμο νεύρο.",
  prnNervNote:"Μύες κάθε νεύρου μαζί με τους κλάδους του. Οι αισθητικές περιοχές είναι σχηματικές.",
- prnFoot:"Ανατομία 3D · mariostrouthos-wq.github.io/Anatomy3D · Εκπαιδευτικό υλικό· δεν αντικαθιστά την κλινική εξέταση. Πηγές: ISNCSCI 2019, Moore, Gray’s."
+ prnFoot:"Ανατομία 3D · mariostrouthos-wq.github.io/Anatomy3D · Εκπαιδευτικό υλικό· δεν αντικαθιστά την κλινική εξέταση. Πηγές: ISNCSCI 2019, Moore, Gray’s.",
+ romMusH:"Κινήσεις και εύρος σε μοίρες (AAOS) · πάτα για να τη δεις"
 };
 const GREEK=/[Ͱ-Ͽἀ-῿]/;
 /* ρίζες: Α5 → C5, Θ1 → T1, Ο4 → L4, Ι1 → S1, Κ1 → Co1 (για τις άλλες γλώσσες) */
@@ -311,6 +312,7 @@ html:not([lang=el]) td.lv small{display:none}
 .now .copied{color:#7ee2a8;font-weight:600}.now .linkbox{display:block;width:100%;margin-top:4px;background:#0b1016;color:#e6ecf2;border:1px solid #ffffff33;border-radius:6px;padding:4px 6px;font-size:12px}
 .now .jt{color:#8fd0ff}
 .nproute{margin-top:4px;color:#ffd9a0}
+.romm{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}.romm .lbl{width:100%;font-size:12px;color:#ffd166;font-weight:700}.romc{font:inherit;font-size:12.5px;color:#e6ecf2;background:#ffffff14;border:1px solid #ffd16655;border-radius:8px;padding:3px 8px;cursor:pointer;min-height:30px}.romc b{color:#ffd166}
 .rom-g{display:flex;align-items:baseline;gap:14px;margin:12px 0 4px}.rom-deg{font:800 44px/1 var(--f-display);color:var(--rc);min-width:3ch}.rom-n{font-size:14px;opacity:.85}.rom-n b{display:block;font-size:16px;opacity:1}
 .rom-sl{display:flex;gap:10px;align-items:center}.rom-sl input{flex:1;height:36px;accent-color:var(--rc)}.rom-sl .vb{position:static;height:40px;color:inherit;background:var(--bg);border:1px solid var(--line)}
 .rom-list{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:6px}.rom-list li{border:1px solid var(--line);border-radius:10px;padding:6px 10px;opacity:.5;transition:opacity .2s}.rom-list li.on{opacity:1;border-color:#e6a400;background:#ffd16622}.rom-list small{display:block;opacity:.75;font-size:12.5px}.rom-list .from{font-size:12px;color:#b07800}.rom-src{margin-top:10px;font-size:12.5px;opacity:.75}
@@ -422,6 +424,7 @@ td.lv small{display:block;font-family:var(--f-mono);font-weight:500;font-size:11
       <div class="tb views" role="toolbar" aria-label="Όψεις">
         <div class="vbs">
         <button class="vb" id="voiceBtn" aria-pressed="false" title="Εκφώνηση όταν επιλέγεις μυ, νεύρο, ρίζα ή όργανο">🔇 Ήχος: όχι</button>
+        <button class="vb" id="romBtn" aria-pressed="false" data-t="romBtn">📐 Εύρος κίνησης</button>
         <button class="vb" data-view="front">Πρόσθια</button>
         <button class="vb" data-view="back">Οπίσθια</button>
         <button class="vb" data-view="side">Πλάγια</button>
@@ -430,7 +433,6 @@ td.lv small{display:block;font-family:var(--f-mono);font-weight:500;font-size:11
         <button class="vb" id="spinBtn" aria-pressed="false">Περιστροφή</button>
         <button class="vb" id="sexBtn" aria-pressed="false" title="Εναλλαγή ανδρικού και γυναικείου σώματος">♂ Άνδρας</button>
         <button class="vb" id="lesBtn" aria-pressed="false" data-t="pracBtn">🩺 Εξάσκηση</button>
-        <button class="vb" id="romBtn" aria-pressed="false" data-t="romBtn">📐 Εύρος κίνησης</button>
         <button class="vb" id="prnBtn" aria-pressed="false" data-t="prnBtn">🖨️ Φυλλάδια</button>
         </div>
         <input class="srch" id="musSearch" list="musList" placeholder="Βρες μυ ή νεύρο…" aria-label="Αναζήτηση μυός"><datalist id="musList"></datalist>
@@ -1727,7 +1729,7 @@ const nowEl=document.getElementById('now'), nowTxt=document.getElementById('nowT
 const sideTxt=sg=>sg>0?' ('+tx('left')+')':sg<0?' ('+tx('right')+')':'';
 function play(info,sg){ if(typeof romOff==='function') romOff(); setHash('m='+mslug(info));
   nowEl.hidden=false; document.getElementById('nowAgain').hidden=false; orgUnpick(); if(typeof nervCur!=='undefined'&&nervCur) nervClear(); nowEl.dataset.idx=MUSC.indexOf(info); nowEl.dataset.sg=sg;
-  nowTxt.innerHTML=`<b>${info.nm}</b>${enSpan(info)}${sideTxt(sg)} · ${info.actT}${info.roots.length?' · '+rng(info.roots):''} · ${info.nerveT}${oiHtml(info)}${info.sch?` · <i>${tx('schem')}</i>`:''}`; if(playTend) nowTxt.innerHTML=`<b class="tn">${tendName(info,playTend)}</b> · ${tx('belongsL')}: `+nowTxt.innerHTML; showAttach(info,sg); if(voiceOn&&!LN) say(playTend?[clean(tendName(info,playTend))+'.',tx('belongsU')+':'].concat(musText(info)):musText(info));
+  nowTxt.innerHTML=`<b>${info.nm}</b>${enSpan(info)}${sideTxt(sg)} · ${info.actT}${info.roots.length?' · '+rng(info.roots):''} · ${info.nerveT}${oiHtml(info)}${info.sch?` · <i>${tx('schem')}</i>`:''}`; if(playTend) nowTxt.innerHTML=`<b class="tn">${tendName(info,playTend)}</b> · ${tx('belongsL')}: `+nowTxt.innerHTML; nowTxt.insertAdjacentHTML('beforeend',romChips(info)); showAttach(info,sg); if(voiceOn&&!LN) say(playTend?[clean(tendName(info,playTend))+'.',tx('belongsU')+':'].concat(musText(info)):musText(info));
   const fr=ANIM[info.anim];
   if(PLAY) endPlay(); holdClear();
   if(!fr){ nowTxt.innerHTML+=` · <i>${tx('noAnim')}</i>`; return; }
@@ -2218,6 +2220,12 @@ function romShow(key){ if(LES) lesOff(); orgUnpick(); clearAttach(); if(PLAY) en
   romSet(0);
   const c=v3(R.c), dir=R.view==='side'?[1,0.12,0.15]:R.view==='top'?[0.35,1,0.45]:[0.25,0.12,1], dist=R.ax?1.3:(/^(sh|hip)/.test(key)?1.25:0.85);
   flyTo(c,c.clone().addScaledVector(v3(dir).normalize(),dist)); }
+// κινήσεις και μοίρες κάθε μυός (από τον πίνακα εύρους κίνησης)
+function romChips(info){ const J=tx('romJ'), M=tx('romM'), out=[];
+  ROMS.forEach(r=>{ const R=ROMBY[r[0]]; let from=null; R.list.forEach(x=>{ if(x.infos.includes(info)&&(from==null||x.from<from)) from=x.from; }); if(from==null) return;
+    const rngTxt=R.m==='extf'?R.max+'° → 0°':from+'–'+R.max+'°'; out.push(`<button type="button" class="romc" data-k="${R.key}">${esc(J[R.j]+': '+M[R.m])} <b>${rngTxt}</b></button>`); });
+  return out.length?`<div class="romm"><span class="lbl">📐 ${esc(tx('romMusH'))}</span>${out.join('')}</div>`:''; }
+nowTxt.addEventListener('click',e=>{ const b=e.target.closest('.romc'); if(b){ e.stopPropagation(); romShow(b.dataset.k); document.getElementById('detail').scrollIntoView({block:'nearest',behavior:'smooth'}); } });
 function romPlayBtn(){ const b=document.getElementById('romPlay'); if(b) b.textContent=ROM&&ROM.raf?tx('romStop'):tx('romPlay'); }
 romBtn.addEventListener('click',()=>{ if(ROM) romExit(); else romShow(romLast); });
 /* ================= 11η. Φυλλάδια για εκτύπωση ή PDF: δερμοτόμια, μυοτόμια, περιφερικά νεύρα ================= */

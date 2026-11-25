@@ -203,5 +203,6 @@ joints:{"sho": "Articulação do ombro (glenoumeral)", "elb": "Articulação do 
  prnTable:"áreas e pontos-chave",
  prnDermNote:"Os pontos são os pontos sensitivos-chave ISNCSCI (ASIA). Os dermátomos se sobrepõem e variam entre as pessoas; o mapa é esquemático. O rosto é inervado pelo nervo trigêmeo.",
  prnNervNote:"Músculos de cada nervo, incluindo seus ramos. As áreas sensitivas são esquemáticas.",
- prnFoot:"Anatomia 3D · mariostrouthos-wq.github.io/Anatomy3D · Material educativo; não substitui o exame clínico. Fontes: ISNCSCI 2019, Moore, Gray’s."
+ prnFoot:"Anatomia 3D · mariostrouthos-wq.github.io/Anatomy3D · Material educativo; não substitui o exame clínico. Fontes: ISNCSCI 2019, Moore, Gray’s.",
+ romMusH:"Movimentos e amplitude em graus (AAOS) · toque para ver"
 })
