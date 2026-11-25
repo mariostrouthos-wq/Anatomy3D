@@ -28,7 +28,7 @@
   var h=document.documentElement; h.lang=L; h.dir=L==='ar'?'rtl':'ltr';
   window.I18N={ui:{},data:{}};
   if(/[?&]collect=1/.test(location.search)) window.__collect=new Set();
-  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=8"><\/script>');
+  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=9"><\/script>');
 })();
 </script>
 <script>
@@ -152,7 +152,9 @@ const UI_EL={
   bpl:['Βαριά έλξη (τροχαίο με μηχανή) ή απόσπαση των ριζών από τον μυελό.','Άτονο, παράλυτο χέρι· αν αποσπαστεί η Θ1, σύνδρομο Horner (πτώση βλεφάρου, μύση).','Χωρίς αισθητικότητα σχεδόν σε όλο το χέρι.','Δικεφαλικό, βραχιονοκερκιδικό και τρικεφαλικό: χαμένα.'],
   erb:['Δύσκολος τοκετός (δυστοκία ώμων) ή πτώση πάνω στον ώμο.','«Θέση του σερβιτόρου»: ο ώμος σε προσαγωγή και έσω στροφή, ο αγκώνας τεντωμένος, το αντιβράχιο σε πρηνισμό.','Μούδιασμα στην έξω πλευρά του βραχίονα και του αντιβραχίου.','Δικεφαλικό και βραχιονοκερκιδικό: μειωμένα.'],
   klu:['Απότομο τράβηγμα του χεριού προς τα πάνω (τοκετός, πιάσιμο σε πτώση) ή όγκος Pancoast.','«Γαμψοδακτυλία» σε όλα τα δάχτυλα, ατροφία των μικρών μυών του χεριού, συχνά σύνδρομο Horner.','Μούδιασμα στην έσω πλευρά του αντιβραχίου και του χεριού.','Αντανακλαστικό των καμπτήρων των δαχτύλων: μειωμένο.']
- }
+ },
+ bvBtn:"🦴 Δες στο οστό",
+ bvBack:"↩ Κανονική προβολή"
 };
 const GREEK=/[Ͱ-Ͽἀ-῿]/;
 /* ρίζες: Α5 → C5, Θ1 → T1, Ο4 → L4, Ι1 → S1, Κ1 → Co1 (για τις άλλες γλώσσες) */
@@ -225,6 +227,9 @@ html:not([lang=el]) td.lv small{display:none}
 .lab{font:600 12px/1.2 var(--f-body);color:#fff;background:rgba(10,16,22,.78);border:1px solid rgba(255,255,255,.18);padding:3px 8px;border-radius:7px;white-space:nowrap;transform:translateY(-14px)}
 .lab.main{font:800 15px/1.1 var(--f-display);border-color:var(--sel,#6d9df0);box-shadow:0 0 0 1px var(--sel,#6d9df0) inset}
 .lab.dim{font-weight:500;font-size:11px;color:#b9c4d0;background:rgba(10,16,22,.55)}
+.lab.att{font-weight:800;border-color:transparent;transform:translate(10px,-50%)}.lab.att.o{background:#c2352acc}.lab.att.i{background:#2a63bfcc}
+[dir=rtl] .lab.att{transform:translate(-10px,-50%)}
+.now .vb[aria-pressed=true]{background:#ffd16633;border-color:#ffd166}
 .tb{position:absolute;display:flex;flex-wrap:wrap;gap:6px;z-index:2}
 .tb.views{top:12px;left:12px;right:12px}.vbs{display:contents}
 .vb{height:40px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(16,24,32,.72);backdrop-filter:blur(6px);cursor:pointer;font-size:14px;color:#e6ecf2}
@@ -328,6 +333,7 @@ td.lv small{display:block;font-family:var(--f-mono);font-weight:500;font-size:11
        max-height:40%;overflow:auto;align-items:flex-start;padding:10px 8px 10px 14px;font-size:15px;line-height:1.45;-webkit-overflow-scrolling:touch}
   .now #nowTxt{flex:1;min-width:0}
   .now .vb{height:44px;position:sticky;top:0}
+  .now:has(#nowBone:not([hidden])){flex-wrap:wrap;gap:6px}.now:has(#nowBone:not([hidden])) #nowTxt{flex:1 1 100%;order:2}.now:has(#nowBone:not([hidden])) .vb{position:static}.now:has(#nowBone:not([hidden])) #nowClose{margin-inline-start:auto}
   .layers{left:8px;bottom:8px;max-width:none;font-size:15px}
   .layers[open]{left:0;right:0;bottom:0;width:auto!important;max-height:62%;border-radius:18px 18px 0 0;padding:6px 16px 18px;z-index:5;box-shadow:0 -10px 30px rgba(0,0,0,.45)}
   .layers summary{min-height:44px;font-size:15px}
@@ -372,7 +378,7 @@ td.lv small{display:block;font-family:var(--f-mono);font-weight:500;font-size:11
         </div>
         <input class="srch" id="musSearch" list="musList" placeholder="Βρες μυ ή νεύρο…" aria-label="Αναζήτηση μυός"><datalist id="musList"></datalist>
       </div>
-      <div class="now" id="now" hidden><span id="nowTxt"></span><button class="vb" id="nowAgain">Ξανά</button><button class="vb" id="nowLink" type="button">🔗</button><button class="vb" id="nowClose" aria-label="Κλείσιμο">✕</button></div>
+      <div class="now" id="now" hidden><span id="nowTxt"></span><button class="vb" id="nowBone" type="button" aria-pressed="false" hidden>🦴 Δες στο οστό</button><button class="vb" id="nowAgain">Ξανά</button><button class="vb" id="nowLink" type="button">🔗</button><button class="vb" id="nowClose" aria-label="Κλείσιμο">✕</button></div>
       <details class="layers" id="layers">
         <summary>Στρώματα</summary>
         <label><input type="checkbox" id="lySkin" checked> Δέρμα και δερμοτόμια</label>
@@ -1360,10 +1366,12 @@ const musAct=new THREE.MeshStandardMaterial({color:0xffd166, roughness:0.4, emis
 const musHide=new THREE.MeshBasicMaterial({visible:false});
 // προσομοίωση βλάβης: παράλυτος (γκρι) και αδύναμος (πορτοκαλί) μυς
 const musPara=new THREE.MeshStandardMaterial({color:0x5b6472, roughness:0.85});
+// «Δες στο οστό»: ο μυς διάφανος πάνω από τα χρωματισμένα σημεία του οστού
+const musGhost=new THREE.MeshStandardMaterial({color:0xff7a5c, roughness:0.5, transparent:true, opacity:0.3, depthWrite:false});
 const musWeak=new THREE.MeshStandardMaterial({color:0xf2a03d, roughness:0.5, emissive:0x7a3a00, emissiveIntensity:0.35});
 const skinM=new THREE.MeshPhysicalMaterial({vertexColors:true, roughness:0.62, clearcoat:0.15, clearcoatRoughness:0.6, transparent:true, opacity:0.45});
 MU.info.forEach(p=>MU.geo.addGroup(p.i0,p.in,0));
-const boneMesh=new THREE.SkinnedMesh(BN.geo,boneM), musMesh=new THREE.SkinnedMesh(MU.geo,[musBase,musOn,musAct,musHide,musPara,musWeak]), skin=new THREE.SkinnedMesh(SK.geo,skinM);
+const boneMesh=new THREE.SkinnedMesh(BN.geo,boneM), musMesh=new THREE.SkinnedMesh(MU.geo,[musBase,musOn,musAct,musHide,musPara,musWeak,musGhost]), skin=new THREE.SkinnedMesh(SK.geo,skinM);
 [boneMesh,musMesh,skin].forEach(m=>{ m.frustumCulled=false; m.bind(skeleton); if(!m.geometry.boundsTree) m.geometry.computeBoundsTree(); });
 skin.renderOrder=5; G.bone.add(boneMesh); G.mus.add(musMesh); G.skin.add(skin);
 SK.geo.setAttribute('color',new THREE.BufferAttribute(new Float32Array(SK.geo.attributes.position.count*3),3));
@@ -1465,18 +1473,40 @@ let attDirty=[];
 const oiOf=info=>OI[info.sch?info.name:info.en]||null;
 const OIT={}; for(const k in OI) OIT[k]=[tr(OI[k][0]),tr(OI[k][1])];
 const oiT=info=>OIT[info.sch?info.name:info.en]||null;
-function clearAttach(){ if(!attDirty.length) return; const c=BN.geo.attributes.color; attDirty.forEach(v=>c.setXYZ(v,BONEC.r,BONEC.g,BONEC.b)); c.needsUpdate=true; attDirty=[]; }
+function clearAttach(){ attPinsClear(); bvOff(); if(!attDirty.length) return; const c=BN.geo.attributes.color; attDirty.forEach(v=>c.setXYZ(v,BONEC.r,BONEC.g,BONEC.b)); c.needsUpdate=true; attDirty=[]; }
 function showAttach(info,sg){ clearAttach(); const oi=oiOf(info); if(!oi) return 0;
   const reO=oi[2]?new RegExp('\\b(?:'+oi[2]+')'):null, reI=oi[3]?new RegExp('\\b(?:'+oi[3]+')'):null; // \b: το «tibia» να μη ταιριάζει στο «iliotibial tract» if(!reO&&!reI) return 0;
   const bvh=BN.geo.boundsTree, idx=BN.geo.index, mp=MU.geo.attributes.position, bp=BN.geo.attributes.position, q=new THREE.Vector3(), hit={}, contacts=new Map();
   info.parts.filter(p=>p.sg===sg||p.sg===0).forEach(p=>{ const mi=MU.info[p.gi], step=Math.max(1,Math.floor(mi.vn/2500));
     for(let v=mi.v0;v<mi.v0+mi.vn;v+=step){ q.fromBufferAttribute(mp,v); const r=bvh.closestPointToPoint(q,hit,0,0.009); if(!r) continue;
       const b=boneOfV(idx.getX(3*r.faceIndex)), nm=boneBase[b], o=reO&&reO.test(nm), i=reI&&reI.test(nm); if(!o&&!i) continue;
-      const cls=o&&i?2:o?0:1; let L=contacts.get(b); if(!L){ L=[[],[],[]]; contacts.set(b,L); } L[cls].push(r.point.clone()); } });
+      const cls=o&&i?2:o?0:1; let L=contacts.get(b); if(!L){ L=[[],[],[]]; contacts.set(b,L); } const pt=r.point.clone(); pt.vx=idx.getX(3*r.faceIndex); L[cls].push(pt); } });
   const col=BN.geo.attributes.color, C=[ORIC,INSC,BOTHC]; let n=0;
   contacts.forEach((L,b)=>{ const bi=BN.info[b]; L.forEach((pts,cls)=>{ if(!pts.length) return; const sub=pts.length>220?pts.filter((_,k)=>k%Math.ceil(pts.length/220)===0):pts;
     for(let v=bi.v0;v<bi.v0+bi.vn;v++){ q.fromBufferAttribute(bp,v); for(const p of sub){ if(q.distanceToSquared(p)<0.0081*0.0081){ col.setXYZ(v,C[cls].r,C[cls].g,C[cls].b); attDirty.push(v); n++; break; } } } }); });
-  col.needsUpdate=true; return n; }
+  col.needsUpdate=true; attPins(contacts,info); return n; }
+// Σημάδια έκφυσης (κόκκινο) και κατάφυσης (μπλε): φαίνονται και μέσα από τον μυ, και ακολουθούν το οστό στην κίνηση
+const attG=new THREE.Group(); attG.renderOrder=20; scene.add(attG); const attLabs=new THREE.Group(); G.lab.add(attLabs); let ATTP=[];
+const pinGeo=new THREE.SphereGeometry(0.0058,18,14), pinRing=new THREE.RingGeometry(0.0072,0.0096,32);
+const pinMat=c=>new THREE.MeshBasicMaterial({color:c,depthTest:false,transparent:true,opacity:0.95});
+const PINM=[pinMat(0xe5483c),pinMat(0x3c7fe6)], PINR=[0,1].map(k=>new THREE.MeshBasicMaterial({color:k?0x3c7fe6:0xe5483c,depthTest:false,transparent:true,opacity:0.8,side:THREE.DoubleSide}));
+let attInfo=null;
+function attPinsClear(){ attG.clear(); attLabs.clear(); ATTP=[]; attInfo=null; const b=document.getElementById('nowBone'); if(b) b.hidden=true; }
+function attPins(contacts,info){ attPinsClear(); const oi=oiT(info);
+  [0,1].forEach(cls=>{ let best=null; contacts.forEach((L,b)=>{ const pts=L[cls].concat(L[2]); if(pts.length&&(!best||pts.length>best.length)) best=pts; }); if(!best) return;
+    const c=new THREE.Vector3(); best.forEach(p=>c.add(p)); c.multiplyScalar(1/best.length); let near=best[0], d=1e9; best.forEach(p=>{ const e=p.distanceToSquared(c); if(e<d){ d=e; near=p; } });
+    const si=BN.geo.attributes.skinIndex, sw=BN.geo.attributes.skinWeight; let seg=si.getX(near.vx), w=sw.getX(near.vx); for(let k=1;k<4;k++) if(sw.getComponent(near.vx,k)>w){ w=sw.getComponent(near.vx,k); seg=si.getComponent(near.vx,k); }
+    const dot=new THREE.Mesh(pinGeo,PINM[cls]); dot.renderOrder=21; const ring=new THREE.Mesh(pinRing,PINR[cls]); ring.renderOrder=21; ring.userData.bill=1; attG.add(dot,ring); pulse.push(ring);
+    const lab=mkLabel(tx(cls?'insertion':'origin'),'att '+(cls?'i':'o'),near); attLabs.add(lab); ATTP.push({rest:near.clone(),bone:skeleton.bones[seg],dot,ring,lab}); });
+  attInfo=ATTP.length?info:null; const bb=document.getElementById('nowBone'); if(bb){ bb.hidden=!ATTP.length; bvBtnSync(); } attSync(); }
+const _pq=new THREE.Vector3();
+function attSync(){ ATTP.forEach(a=>{ _pq.copy(a.rest); const M=a.bone&&DM[a.bone.name]; if(M&&PLAY) _pq.applyMatrix4(M); a.dot.position.copy(_pq); a.ring.position.copy(_pq); a.ring.quaternion.copy(camera.quaternion); a.lab.position.copy(_pq); }); }
+// «Δες στο οστό»: κρύβει το δέρμα και τους άλλους μύες, κάνει τον μυ διάφανο, ώστε να φαίνονται τα χρωματισμένα σημεία στο οστό
+let BV=null;
+function bvApply(){ if(!BV) return; const own=new Set(BV.info.parts.map(p=>p.gi)); MU.geo.groups.forEach((g,gi)=>{ const want=own.has(gi)?6:3; if(g.materialIndex!==want){ BV.prev.set(gi,g.materialIndex); g.materialIndex=want; } }); }
+function bvOn(info){ if(BV) bvOff(); BV={info,prev:new Map(),skin:G.skin.visible,bone:G.bone.visible,mus:G.mus.visible}; G.skin.visible=false; G.bone.visible=true; G.mus.visible=true; bvApply(); bvBtnSync(); }
+function bvOff(){ if(!BV) return; const b=BV; BV=null; b.prev.forEach((mi,gi)=>{ if(MU.geo.groups[gi].materialIndex===6||MU.geo.groups[gi].materialIndex===3) MU.geo.groups[gi].materialIndex=mi; }); G.skin.visible=b.skin; G.bone.visible=b.bone; G.mus.visible=b.mus; bvBtnSync(); }
+function bvBtnSync(){ const b=document.getElementById('nowBone'); if(!b) return; b.setAttribute('aria-pressed',BV?'true':'false'); b.textContent=BV?tx('bvBack'):tx('bvBtn'); }
 const oiHtml=info=>{ const oi=oiT(info); return oi?` · <span class="oi o">${tx('origin')}</span> ${oi[0]} · <span class="oi i">${tx('insertion')}</span> ${oi[1]}`:''; };
 /* ================= 11γ. Οι άκρες κάθε μυός ακολουθούν το οστό έκφυσης και κατάφυσης ================= */
 // Χωρίς αυτό, η άκρη ενός μυός δένεται με την περιοχή του σώματος όπου βρίσκεται (π.χ. ο τένοντας του τρικεφάλου με τον βραχίονα)
@@ -1651,7 +1681,8 @@ function stepPlay(){ const t=window.__fixT!=null?window.__fixT:(performance.now(
   if(t>=end){ endPlay(); const ph=document.getElementById('nowPhase'); if(ph) ph.textContent=''; return; } const ph=document.getElementById('nowPhase'); if(ph){ const v=phaseOf(PLAY.fr,t); if(ph.textContent!==v) ph.textContent=v; } const {pose,active}=poseAt(PLAY.fr,t); applyPose(pose,PLAY.sg); updateRig(); musAct.emissiveIntensity=active?0.9+0.3*Math.sin(t*12):0.4; }
 let HOLD=[]; const holdClear=()=>{ HOLD.forEach(q=>{ if(MU.geo.groups[q.gi].materialIndex===1) setMat(q,0); }); HOLD=[]; };
 function endPlay(){ if(!PLAY) return; const p=PLAY; PLAY=null; applyPose({},1); updateRig();
-  G.path.visible=p.path; G.lab.visible=p.labs; document.getElementById('labels').style.display=p.labs?'':'none'; if(curId) paintMus(curId); HOLD=p.info.parts.filter(q=>(q.sg===p.sg||q.sg===0)&&MU.geo.groups[q.gi].materialIndex!==1); HOLD.forEach(q=>setMat(q,1)); }
+  G.path.visible=p.path; G.lab.visible=p.labs; document.getElementById('labels').style.display=p.labs?'':'none'; if(curId) paintMus(curId); HOLD=p.info.parts.filter(q=>(q.sg===p.sg||q.sg===0)&&MU.geo.groups[q.gi].materialIndex!==1); HOLD.forEach(q=>setMat(q,1)); if(BV) bvApply(); }
+document.getElementById('nowBone').addEventListener('click',()=>{ if(BV) bvOff(); else if(attInfo){ bvOn(attInfo); const b=new THREE.Box3(); ATTP.forEach(a=>b.expandByPoint(a.rest)); if(!b.isEmpty()){ b.expandByScalar(0.04); focusBox(b); } } });
 document.getElementById('nowAgain').addEventListener('click',()=>{ const info=MUSC[+nowEl.dataset.idx]; if(info) play(info,+nowEl.dataset.sg||1); });
 document.getElementById('nowClose').addEventListener('click',()=>{ endPlay(); holdClear(); if(typeof hush==='function'&&!LN) hush(); nowEl.hidden=true; clearAttach(); });
 /* ================= 13γ. Περιφερικά νεύρα (πορείες κατά μήκος των πραγματικών αγγείων και οστών του BodyParts3D) ================= */
@@ -2301,8 +2332,8 @@ renderer.setAnimationLoop(()=>{ const t=clock.getElapsedTime(); cullDermLabs();
   if(anim){ const u=anim.ms?Math.min(1,(performance.now()-anim.t0)/anim.ms):1, e=u<0.5?4*u*u*u:1-((-2*u+2)**3)/2;
     controls.target.lerpVectors(anim.fromT,anim.toT,e); camera.position.lerpVectors(anim.fromP,anim.toP,e); if(u>=1) anim=null; }
   if(!RM) pulse.forEach(r=>{ const s=1+((t*0.9)%1)*1.6; r.scale.setScalar(s); r.material.opacity=0.85*(1-((t*0.9)%1)); });
-  if(PLAY) stepPlay();
-  const dist=camera.position.distanceTo(controls.target); staticLabs.visible=dist<1.6&&!clipOn; musLabs.visible=G.mus.visible&&dist<1.1&&!clipOn;
+  if(PLAY) stepPlay(); if(ATTP.length) attSync();
+  const dist=camera.position.distanceTo(controls.target); staticLabs.visible=dist<1.6&&!clipOn; musLabs.visible=G.mus.visible&&dist<1.1&&!clipOn&&!BV; dynLabs.visible=!BV;
   if(clipOn){ if(++clipTick%30===0) applyClip(); syncCaps(); }
   controls.update(); renderer.render(scene,camera); if(G.lab.visible) labelR.render(scene,camera); });
 loadEl.remove();
