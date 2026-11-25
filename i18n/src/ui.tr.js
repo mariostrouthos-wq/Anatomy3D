@@ -154,5 +154,19 @@
  prgH:'📈 İlerlemem', prgOk:'Doğru', prgLearnt:'Öğrenilen', prgSolved:'Çözülen', prgDue:'Şimdi tekrar edilecek: {0}', prgWrongOnly:'Yalnızca yanlış yaptıklarım',
  prgNoWrong:'Tekrar edilecek hatan yok. Aferin!', prgReset:'İlerlemeyi sıfırla', prgSure:'Emin misin? Sıfırlamak için tekrar dokun',
  prgNote:'Yanlış yaptıkların yakında tekrar gelir; bildiklerin 1, 3 ve 7 gün sonra gelir. Bir kası üst üste iki kez doğru bulduğunda «öğrenilmiş» sayılır. İlerleme yalnızca bu cihazda saklanır.',
- linkTip:'Gördüğün şeyin bağlantısını kopyala', linkCopied:'bağlantı kopyalandı'
+ linkTip:'Gördüğün şeyin bağlantısını kopyala', linkCopied:'bağlantı kopyalandı',
+boneL:"Kemik",
+jointL:"Eklem",
+tapBone:"Kemik ve eklemin adı için dokunun",
+bVert:"{0} omuru",
+bRib:"{0}. kaburga",
+bCost:"{0}. kaburga kıkırdağı",
+bMc:"{0}. metakarp",
+bMt:"{0}. metatars",
+bPh:"{1} – {0} falanks",
+bTooth:"{0} ({1})",
+bDisc:"{0} altındaki intervertebral disk",
+bWords:{"proximal": "Proksimal", "middle": "Orta", "distal": "Distal", "upper": "üst çene", "lower": "alt çene", "thumb": "başparmak", "index finger": "işaret parmağı", "middle finger": "orta parmak", "ring finger": "yüzük parmağı", "little finger": "serçe parmak", "big toe": "ayak başparmağı", "second toe": "ayak ikinci parmağı", "third toe": "ayak üçüncü parmağı", "fourth toe": "ayak dördüncü parmağı", "little toe": "ayak serçe parmağı", "central secondary incisor": "Orta kesici diş", "lateral secondary incisor": "Yan kesici diş", "secondary canine": "Köpek dişi", "first secondary premolar": "Birinci küçük azı", "second secondary premolar": "İkinci küçük azı", "first secondary molar": "Birinci büyük azı", "second secondary molar": "İkinci büyük azı"},
+bones:{"arytenoid cartilage": "Aritenoid kıkırdak", "atlas": "Atlas (C1)", "axis": "Aksis (C2)", "body of sternum": "Sternum gövdesi", "calcaneal tendon": "Aşil (kalkaneal) tendonu", "calcaneus": "Kalkaneus", "capitate": "Kapitatum", "clavicle": "Klavikula", "corniculate cartilage": "Kornikülat kıkırdak", "cricoid cartilage": "Krikoid kıkırdak", "cuboid bone": "Küboid", "cuneiform cartilage": "Kuneiform kıkırdak", "ethmoid": "Etmoid kemik", "femur": "Femur", "fibula": "Fibula", "frontal bone": "Frontal kemik", "gingiva of lower jaw": "Alt çene diş eti", "gingiva of upper jaw": "Üst çene diş eti", "hamate": "Hamatum", "hip bone": "Kalça kemiği (ilium, iskium, pubis)", "humerus": "Humerus", "hyoid bone": "Hiyoid kemik", "iliotibial tract": "İliotibial bant", "intermediate cuneiform bone": "Ara kuneiform", "interosseous membrane of forearm": "Önkol interosseöz membranı", "interosseous membrane of leg": "Bacak interosseöz membranı", "intervertebral disk": "İntervertebral disk", "lateral cuneiform bone": "Lateral kuneiform", "lunate": "Lunatum", "major alar cartilage": "Büyük alar kıkırdak", "mandible": "Mandibula", "manubrium": "Manubrium sterni", "maxilla": "Maksilla", "medial cuneiform bone": "Medial kuneiform", "nasal bone": "Nazal kemik", "navicular bone of foot": "Naviküler (ayak)", "occipital bone": "Oksipital kemik", "palatine bone": "Palatin kemik", "parietal bone": "Parietal kemik", "patella": "Patella", "pisiform": "Pisiforme", "radius": "Radius", "sacrum": "Sakrum", "scaphoid": "Skafoid (el)", "scapula": "Skapula", "sesamoid bone of foot": "Ayak sesamoid kemiği", "sphenoid bone": "Sfenoid kemik", "talus": "Talus", "temporal bone": "Temporal kemik", "thyroid cartilage": "Tiroid kıkırdak", "tibia": "Tibia", "trapezium": "Trapezium", "trapezoid": "Trapezoid", "triquetral": "Triquetrum", "ulna": "Ulna", "vomer": "Vomer", "xiphoid process": "Ksifoid çıkıntı", "zygomatic bone": "Zigomatik kemik"},
+joints:{"sho": "Omuz eklemi (glenohumeral)", "elb": "Dirsek eklemi", "wri": "El bileği eklemi (radiokarpal)", "hip": "Kalça eklemi", "kne": "Diz eklemi", "pf": "Patellofemoral eklem", "ank": "Ayak bileği eklemi (talokrural)", "ac": "Akromiyoklaviküler eklem", "sc": "Sternoklaviküler eklem", "si": "Sakroiliak eklem", "sym": "Simfizis pubis", "tmj": "Temporomandibular eklem", "ao": "Atlanto-oksipital eklem", "aa": "Atlantoaksiyal eklem"}
 })

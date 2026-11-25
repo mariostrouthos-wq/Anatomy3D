@@ -28,7 +28,7 @@
   var h=document.documentElement; h.lang=L; h.dir=L==='ar'?'rtl':'ltr';
   window.I18N={ui:{},data:{}};
   if(/[?&]collect=1/.test(location.search)) window.__collect=new Set();
-  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=6"><\/script>');
+  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=7"><\/script>');
 })();
 </script>
 <script>
@@ -95,6 +95,14 @@ const UI_EL={
  prgH:'📈 Η πρόοδός μου', prgOk:'Σωστά', prgLearnt:'Μαθημένοι', prgSolved:'Λυμένα', prgDue:'Για επανάληψη τώρα: {0}', prgWrongOnly:'Μόνο όσα έχω κάνει λάθος',
  prgNoWrong:'Δεν έχεις λάθη για επανάληψη. Μπράβο!', prgReset:'Μηδένισε την πρόοδο', prgSure:'Σίγουρα; Πάτα ξανά για μηδενισμό',
  prgNote:'Όσα απαντάς λάθος ξαναέρχονται σύντομα· όσα ξέρεις ξαναέρχονται μετά από 1, 3 και 7 ημέρες. «Μαθημένος» είναι ο μυς που βρήκες σωστά δύο φορές στη σειρά. Η πρόοδος μένει σε αυτή τη συσκευή.',
+ boneL:'Οστό', jointL:'Άρθρωση', tapBone:'Πάτα για το όνομα του οστού και της άρθρωσης',
+ bVert:'Σπόνδυλος {0}', bRib:'{0}η πλευρά', bCost:'{0}ος πλευρικός χόνδρος', bMc:'{0}ο μετακάρπιο', bMt:'{0}ο μετατάρσιο', bPh:'{0} φάλαγγα {1}', bTooth:'{0} ({1})', bDisc:'Μεσοσπονδύλιος δίσκος κάτω από τον {0}',
+ bWords:{proximal:'Εγγύς',middle:'Μέση',distal:'Άπω',upper:'άνω γνάθος',lower:'κάτω γνάθος',
+  'thumb':'του αντίχειρα','index finger':'του δείκτη','middle finger':'του μέσου δακτύλου','ring finger':'του παράμεσου','little finger':'του μικρού δακτύλου',
+  'big toe':'του μεγάλου δακτύλου του ποδιού','second toe':'του 2ου δακτύλου του ποδιού','third toe':'του 3ου δακτύλου του ποδιού','fourth toe':'του 4ου δακτύλου του ποδιού','little toe':'του μικρού δακτύλου του ποδιού',
+  'central secondary incisor':'Κεντρικός τομέας','lateral secondary incisor':'Πλάγιος τομέας','secondary canine':'Κυνόδοντας','first secondary premolar':'1ος προγόμφιος','second secondary premolar':'2ος προγόμφιος','first secondary molar':'1ος γομφίος','second secondary molar':'2ος γομφίος'},
+ bones:{'arytenoid cartilage':'Αρυταινοειδής χόνδρος','atlas':'Άτλαντας (Α1)','axis':'Άξονας (Α2)','body of sternum':'Σώμα του στέρνου','calcaneal tendon':'Αχίλλειος τένοντας','calcaneus':'Πτέρνα','capitate':'Κεφαλωτό οστό','clavicle':'Κλείδα','corniculate cartilage':'Κερατοειδής χόνδρος','cricoid cartilage':'Κρικοειδής χόνδρος','cuboid bone':'Κυβοειδές οστό','cuneiform cartilage':'Σφηνοειδής χόνδρος του λάρυγγα','ethmoid':'Ηθμοειδές οστό','femur':'Μηριαίο οστό','fibula':'Περόνη','frontal bone':'Μετωπιαίο οστό','gingiva of lower jaw':'Ούλα της κάτω γνάθου','gingiva of upper jaw':'Ούλα της άνω γνάθου','hamate':'Αγκιστροειδές οστό','hip bone':'Ανώνυμο οστό (λαγόνιο, ισχιακό, ηβικό)','humerus':'Βραχιόνιο οστό','hyoid bone':'Υοειδές οστό','iliotibial tract':'Λαγονοκνημιαία ταινία','intermediate cuneiform bone':'Μέσο σφηνοειδές οστό','interosseous membrane of forearm':'Μεσόστεη μεμβράνη του αντιβραχίου','interosseous membrane of leg':'Μεσόστεη μεμβράνη της κνήμης','intervertebral disk':'Μεσοσπονδύλιος δίσκος','lateral cuneiform bone':'Έξω σφηνοειδές οστό','lunate':'Μηνοειδές οστό','major alar cartilage':'Μείζων πτερυγικός χόνδρος της μύτης','mandible':'Κάτω γνάθος','manubrium':'Λαβή του στέρνου','maxilla':'Άνω γνάθος','medial cuneiform bone':'Έσω σφηνοειδές οστό','nasal bone':'Ρινικό οστό','navicular bone of foot':'Σκαφοειδές οστό του ποδιού','occipital bone':'Ινιακό οστό','palatine bone':'Υπερώιο οστό','parietal bone':'Βρεγματικό οστό','patella':'Επιγονατίδα','pisiform':'Πισοειδές οστό','radius':'Κερκίδα','sacrum':'Ιερό οστό','scaphoid':'Σκαφοειδές οστό του χεριού','scapula':'Ωμοπλάτη','sesamoid bone of foot':'Σησαμοειδές οστό του ποδιού','sphenoid bone':'Σφηνοειδές οστό','talus':'Αστράγαλος','temporal bone':'Κροταφικό οστό','thyroid cartilage':'Θυρεοειδής χόνδρος','tibia':'Κνήμη (οστό)','trapezium':'Μείζον πολύγωνο','trapezoid':'Έλασσον πολύγωνο','triquetral':'Πυραμοειδές οστό','ulna':'Ωλένη','vomer':'Ύνιδα','xiphoid process':'Ξιφοειδής απόφυση','zygomatic bone':'Ζυγωματικό οστό'},
+ joints:{sho:'Άρθρωση του ώμου (γληνοβραχιόνια)',elb:'Άρθρωση του αγκώνα',wri:'Πηχεοκαρπική άρθρωση (καρπός)',hip:'Άρθρωση του ισχίου',kne:'Άρθρωση του γόνατος',pf:'Επιγονατιδομηριαία άρθρωση',ank:'Ποδοκνημική άρθρωση',ac:'Ακρωμιοκλειδική άρθρωση',sc:'Στερνοκλειδική άρθρωση',si:'Ιερολαγόνια άρθρωση',sym:'Ηβική σύμφυση',tmj:'Κροταφογναθική άρθρωση',ao:'Ατλαντοϊνιακή άρθρωση',aa:'Ατλαντοαξονική άρθρωση'},
  linkTip:'Αντιγραφή συνδέσμου γι’ αυτό που βλέπεις', linkCopied:'ο σύνδεσμος αντιγράφηκε',
  pracBtn:'🩺 Εξάσκηση', pracTip:'Κλινική εξάσκηση: προσομοίωση βλάβης, κλινικά σενάρια και κουίζ στο 3D', pracH:'Κλινική εξάσκηση',
  qzTab:'Βρες στο 3D', qzAsk:'Δείξε τον μυ: {0}', qzHint:'Πάτα τον πάνω στο μοντέλο· γύρισε το σώμα αν χρειάζεται.', qzReg:'Περιοχή', qzN:'Ερώτηση {0}',
@@ -263,6 +271,7 @@ html:not([lang=el]) td.lv small{display:none}
 .les-sel{display:flex;gap:10px;align-items:center;margin:14px 0 6px;font-weight:600;font-size:14px}.les-sel select{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);padding:0 10px;font:inherit;font-weight:500;color:inherit}
 .les-lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin:8px 0 4px}.les-lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
 .now .copied{color:#7ee2a8;font-weight:600}.now .linkbox{display:block;width:100%;margin-top:4px;background:#0b1016;color:#e6ecf2;border:1px solid #ffffff33;border-radius:6px;padding:4px 6px;font-size:12px}
+.now .jt{color:#8fd0ff}
 .now .numb{color:#8db8ff;font-weight:600}
 .les-tabs{display:flex;gap:6px;margin:12px 0 2px}.les-tabs button{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:14px;cursor:pointer}.les-tabs button[aria-selected=true]{background:var(--rc);border-color:var(--rc);color:#fff}
 .case-top{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin:12px 0 0;font-weight:600}
@@ -1933,7 +1942,7 @@ function qzRender(){ const el=document.getElementById('detail'), t=QZ.target, m=
 const lesBtn=document.getElementById('lesBtn'); lesBtn.title=tx('pracTip');
 lesBtn.addEventListener('click',()=>{ if(LES) lesExit(); else if(LMODE==='case') caseShow(); else if(LMODE==='quiz') qzShow(); else lesApply(lesLast); });
 document.getElementById('nowClose').addEventListener('click',()=>{ if(LES) lesExit(); });
-window.__les={ah:h=>applyHash(h),ms:i=>mslug(i),qz:()=>{ qzShow(true); return QZ; },qtap:i=>qzTap(i.parts[0]),MUSC,apply:lesApply,cs:()=>{ caseShow(); return CS; },ans:k=>caseAnswer(+LES.slice(2),k),CASES,off:lesExit,dbg:()=>({T:TER(),P:posA,N:nrmA}),UL:LES_UL,LL:LES_LL,R:LES_R,SC:LES_SC};
+window.__les={bn:()=>{ const out={}; BN.info.forEach(b=>{ out[b.name]=boneName(b.name); }); return out; },jt:()=>joints().map(j=>[j.k,j.p.toArray().map(x=>+x.toFixed(3))]),bp:b=>bonePick({b,pt:BN.info[b].c}),ah:h=>applyHash(h),ms:i=>mslug(i),qz:()=>{ qzShow(true); return QZ; },qtap:i=>qzTap(i.parts[0]),MUSC,apply:lesApply,cs:()=>{ caseShow(); return CS; },ans:k=>caseAnswer(+LES.slice(2),k),CASES,off:lesExit,dbg:()=>({T:TER(),P:posA,N:nrmA}),UL:LES_UL,LL:LES_LL,R:LES_R,SC:LES_SC};
 
 
 { const inp=document.getElementById('musSearch'), dl=document.getElementById('musList');
@@ -2024,24 +2033,62 @@ sysBox.querySelectorAll('input[data-sys]').forEach(cb=>cb.addEventListener('chan
 document.getElementById('nowClose').addEventListener('click',orgUnpick);
 
 /* ================= 14. Δείκτης: ρίζες, μύες, δέρμα ================= */
+/* ================= 13ε2. Οστά και αρθρώσεις με πάτημα ================= */
+const ORD={first:1,second:2,third:3,fourth:4,fifth:5,sixth:6,seventh:7,eighth:8,ninth:9,tenth:10,eleventh:11,twelfth:12};
+const vcode=s=>{ if(s==='axis') return 'C2'; if(s==='atlas') return 'C1'; const m=s.match(/^(\w+) (cervical|thoracic|lumbar) vertebra$/); return m?({cervical:'C',thoracic:'T',lumbar:'L'})[m[2]]+ORD[m[1]]:null; };
+function boneName(raw){ const n=raw.replace(/\b(right|left) ?/gi,'').trim().toLowerCase(), B=tx('bones')||{}, W=tx('bWords')||{}; let m, c;
+  if(B[n]) return B[n];
+  if((m=n.match(/^intervertebral disk of (.+)$/))&&(c=vcode(m[1]))) return tx('bDisc',GR(c));
+  if(c=vcode(n)) return tx('bVert',GR(c));
+  if(m=n.match(/^(\w+) rib$/)) return tx('bRib',ORD[m[1]]);
+  if(m=n.match(/^(\w+) costal cartilage$/)) return tx('bCost',ORD[m[1]]);
+  if(m=n.match(/^(\w+) metacarpal bone$/)) return tx('bMc',ORD[m[1]]);
+  if(m=n.match(/^(\w+) metatarsal bone$/)) return tx('bMt',ORD[m[1]]);
+  if((m=n.match(/^(proximal|middle|distal) phalanx of (.+)$/))&&W[m[1]]&&W[m[2]]) return tx('bPh',W[m[1]],W[m[2]]);
+  if((m=n.match(/^(upper|lower) (.+) tooth$/))&&W[m[1]]&&W[m[2]]) return tx('bTooth',W[m[2]],W[m[1]]);
+  if(window.__collect) __collect.add('bone:'+n); return raw.replace(/\b(right|left) ?/gi,'').trim(); }
+// κέντρα αρθρώσεων: εκεί όπου ακουμπούν τα δύο οστά (υπολογίζεται μία φορά, στο πρώτο πάτημα οστού)
+const JDEF=[['sho',/^scapula$/,/^humerus$/],['elb',/^humerus$/,/^ulna$/],['wri',/^radius$/,/^(scaphoid|lunate)$/],['hip',/^hip bone$/,/^femur$/],['kne',/^femur$/,/^tibia$/],['pf',/^patella$/,/^femur$/],['ank',/^tibia$/,/^talus$/],
+ ['ac',/^clavicle$/,/^scapula$/],['sc',/^clavicle$/,/^manubrium$/],['si',/^sacrum$/,/^hip bone$/],['sym',/^hip bone$/,/^hip bone$/],['tmj',/^mandible$/,/^temporal bone$/],['ao',/^atlas$/,/^occipital bone$/],['aa',/^atlas$/,/^axis$/]];
+let JOINTS=null;
+function joints(){ if(JOINTS) return JOINTS; JOINTS=[]; const bp=BN.geo.attributes.position, q=new THREE.Vector3(), all=BN.info.map((_,i)=>i);
+  JDEF.forEach(([k,ra,rb])=>{ const A=all.filter(i=>ra.test(boneBase[i])), Bs=all.filter(i=>rb.test(boneBase[i]));
+    A.forEach(a=>Bs.forEach(b=>{ if(a===b||(k==='sym'&&a>b)) return; const ia=BN.info[a], ib=BN.info[b];
+      if(k!=='sym'&&Math.abs(ia.c.x)>0.02&&Math.abs(ib.c.x)>0.02&&Math.sign(ia.c.x)!==Math.sign(ib.c.x)) return;
+      const sb=[], stb=Math.max(1,Math.floor(ib.vn/1200)); for(let v=ib.v0;v<ib.v0+ib.vn;v+=stb) sb.push(new THREE.Vector3().fromBufferAttribute(bp,v));
+      const c=new THREE.Vector3(); let n=0; const sta=Math.max(1,Math.floor(ia.vn/1200));
+      for(let v=ia.v0;v<ia.v0+ia.vn;v+=sta){ q.fromBufferAttribute(bp,v); for(const p of sb){ if(q.distanceToSquared(p)<1e-4){ c.add(q); n++; break; } } }
+      if(n>=3) JOINTS.push({k,p:c.multiplyScalar(1/n)}); })); });
+  return JOINTS; }
+const BSEL=new THREE.Color(0x8fd0ff);
+const jointAt=pt=>pt&&JOINTS?JOINTS.filter(j=>j.p.distanceTo(pt)<0.04).sort((a,b)=>a.p.distanceTo(pt)-b.p.distanceTo(pt))[0]:null;
+function boneInfo(h){ const bi=BN.info[h.b], nm=boneName(bi.name), sg=Math.abs(bi.c.x)<0.01?0:Math.sign(bi.c.x); let en=bi.name.replace(/\b(right|left) ?/gi,'').trim(); en=en.charAt(0).toUpperCase()+en.slice(1);
+  return {bi,nm,sg,en:LANG!=='en'&&en.toLowerCase()!==nm.toLowerCase()?en:'',J:jointAt(h.pt)}; }
+function bonePick(h){ orgUnpick(); if(PLAY) endPlay(); nervClear(); clearAttach(); joints(); const I=boneInfo(h), col=BN.geo.attributes.color;
+  for(let v=I.bi.v0;v<I.bi.v0+I.bi.vn;v++){ col.setXYZ(v,BSEL.r,BSEL.g,BSEL.b); attDirty.push(v); } col.needsUpdate=true;
+  nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true;
+  nowTxt.innerHTML=`<b>${esc(I.nm)}</b>${I.en?` <span class="en">${esc(I.en)}</span>`:''}${sideTxt(I.sg)} · ${tx('boneL')}${I.J?` · ${tx('jointL')}: <b class="jt">${esc(tx('joints')[I.J.k])}</b>`:''}`;
+  if(voiceOn&&!LN&&spkReady) say([clean(I.nm)+'.',I.J?tx('jointL')+': '+clean(tx('joints')[I.J.k])+'.':''].filter(Boolean)); }
 const ray=new THREE.Raycaster(), ptr=new THREE.Vector2(); let hoverReq=false, lastEv=null, downAt=null;
 function pick(ev){ const r=renderer.domElement.getBoundingClientRect();
   ptr.set(((ev.clientX-r.left)/r.width)*2-1, -((ev.clientY-r.top)/r.height)*2+1); ray.setFromCamera(ptr,camera);
-  const targets=[]; if(G.nerve.visible) targets.push(...G.nerve.children.filter(m=>m.userData.root)); if(G.mus.visible) targets.push(musMesh); if(orgMesh&&sysM.some(m=>m.visible)) targets.push(orgMesh); if(G.skin.visible) targets.push(skin);
+  const targets=[]; if(G.nerve.visible) targets.push(...G.nerve.children.filter(m=>m.userData.root)); if(G.mus.visible) targets.push(musMesh); if(G.bone.visible) targets.push(boneMesh); if(orgMesh&&sysM.some(m=>m.visible)) targets.push(orgMesh); if(G.skin.visible) targets.push(skin);
   const hits=ray.intersectObjects(targets,false).filter(h=>!(h.object===musMesh&&h.face&&h.face.materialIndex===3)&&!(h.object===orgMesh&&h.face&&!orgMesh.material[h.face.materialIndex].visible)); if(!hits.length){ if(G.pn.visible){ const nh=ray.intersectObjects(nervPick.children,false)[0]; if(nh) return {id:null, what:'nerve', nid:nh.object.userData.nerve}; } return null; }
   if(G.pn.visible){ const nh=ray.intersectObjects(nervPick.children,false)[0]; if(nh&&(nh.distance<=hits[0].distance+0.02||(hits[0].object===skin&&nh.distance-hits[0].distance<0.06))) return {id:null, what:'nerve', nid:nh.object.userData.nerve}; }
   const oh=hits.find(x=>x.object===orgMesh); if(oh&&(hits[0].object===orgMesh||hits[0].object===skin&&oh.distance-hits[0].distance<0.25)) return {id:null, what:'org', oi:orgOfFace(oh.faceIndex)};
   const hit=hits[0]; if(hit.object.userData.root) return {id:hit.object.userData.root, what:'root'};
   const mh=hits.find(x=>x.object===musMesh), mp=mh&&(hit.object===musMesh||mh.distance-hit.distance<0.05)?partOfFace(mh.faceIndex):null; PICKT=mp?tendOfFace(mh.faceIndex):null;
   if(hit.object===musMesh) return {id:null, what:'mus', mp};
+  if(hit.object===boneMesh) return {id:null, what:'bone', b:boneOfV(BN.geo.index.getX(3*hit.faceIndex)), pt:hit.point};
+  if(hit.object===skin&&!G.mus.visible){ const bh=hits.find(x=>x.object===boneMesh); if(bh&&bh.distance-hit.distance<0.08) return {id:null, what:'bone', b:boneOfV(BN.geo.index.getX(3*bh.faceIndex)), pt:bh.point}; }
   const f=hit.face, li=[f.a,f.b,f.c].map(i=>LAB[i]).sort((a,b)=>a-b)[1]; return {id:li>=0?IDS[li]:null, what:'skin', mp}; }
 const musTip=p=>{ const mu=p.info, oi=oiT(mu); return `${PICKT?`<b>${tendName(mu,PICKT)}</b><br><i>${tx('belongsL')}</i> `:''}<b>${mu.nm}</b>${enSpan(mu)}${sideTxt(p.sg)}<br>${mu.actT}<br>${oi?`<span class="oi o">${tx('origin')}</span> ${oi[0]}<br><span class="oi i">${tx('insertion')}</span> ${oi[1]}<br>`:''}${mu.roots.length?tx('roots')+' '+rng(mu.roots)+' · ':''}${mu.nerveT}${mu.sch?`<br><i>${tx('schemTip')}</i>`:''}${mu.anim!=='none'?`<br><i>${tx('tapMove')}</i>`:''}`; };
 function hover(){ hoverReq=false; const ev=lastEv; if(!ev||PLAY) return; const h=pick(ev), r=viewerEl.getBoundingClientRect();
   if(!h){ tipEl.style.display='none'; renderer.domElement.style.cursor=''; return; }
-  let html=h.what==='nerve'?`<b>${NBY[h.nid].nm}</b><br>${tx('roots')} ${rootsTxt(NBY[h.nid].roots)}<br><i>${tx('tapNerve')}</i>`:h.what==='org'?`<b>${ORG[h.oi].nm}</b>${sideTxt(ORG[h.oi].side)}<br>${SYS[ORG[h.oi].sys][0]}<br><i>${tx('tapSel')}</i>`:h.what==='mus'?musTip(h.mp):h.id?`<b>${byId[h.id].gr}</b> · ${h.what==='root'?tx('spRootL'):tx('dermL')} · ${REG[byId[h.id].plex].name}<br>${tx('tapSel')}`:tx('face');
+  let html=h.what==='bone'?(()=>{ const I=boneInfo(h); return `<b>${esc(I.nm)}</b>${sideTxt(I.sg)}${I.J?`<br>${tx('jointL')}: ${esc(tx('joints')[I.J.k])}`:''}<br><i>${tx('tapBone')}</i>`; })():h.what==='nerve'?`<b>${NBY[h.nid].nm}</b><br>${tx('roots')} ${rootsTxt(NBY[h.nid].roots)}<br><i>${tx('tapNerve')}</i>`:h.what==='org'?`<b>${ORG[h.oi].nm}</b>${sideTxt(ORG[h.oi].side)}<br>${SYS[ORG[h.oi].sys][0]}<br><i>${tx('tapSel')}</i>`:h.what==='mus'?musTip(h.mp):h.id?`<b>${byId[h.id].gr}</b> · ${h.what==='root'?tx('spRootL'):tx('dermL')} · ${REG[byId[h.id].plex].name}<br>${tx('tapSel')}`:tx('face');
   if(h.what==='skin'&&h.mp) html+='<hr style="border:0;border-top:1px solid #cfd6de;margin:6px 0">'+tx('beneath')+' '+musTip(h.mp);
   tipEl.innerHTML=html; tipEl.style.display='block'; tipEl.style.left=Math.min(ev.clientX-r.left+14,r.width-270)+'px'; tipEl.style.top=(ev.clientY-r.top+14)+'px';
-  renderer.domElement.style.cursor=(h.id||h.mp||h.what==='org'||h.what==='nerve')?'pointer':''; }
+  renderer.domElement.style.cursor=(h.id||h.mp||h.what==='org'||h.what==='nerve'||h.what==='bone')?'pointer':''; }
 renderer.domElement.addEventListener('pointermove',ev=>{ if(ev.pointerType!=='mouse') return; lastEv=ev; if(!hoverReq){hoverReq=true; requestAnimationFrame(hover);} });
 renderer.domElement.addEventListener('pointerleave',()=>{ tipEl.style.display='none'; lastEv=null; });
 renderer.domElement.addEventListener('pointerdown',ev=>{ downAt=[ev.clientX,ev.clientY]; });
@@ -2050,6 +2097,7 @@ renderer.domElement.addEventListener('pointerup',ev=>{ if(!downAt) return; const
   if(PLAY) endPlay(); const h=pick(ev);
   if(h&&h.what==='nerve'){ nervSelect(h.nid); return; }
   if(h&&h.what==='org'){ orgPick(h.oi); return; }
+  if(h&&h.what==='bone'){ bonePick(h); return; }
   if(h&&h.mp){ playTend=PICKT; play(h.mp.info,h.mp.sg||1); playTend=null; return; }
   if(h&&h.id&&h.id!==window.currentRoot()) window.selectRoot(h.id); else if(h){ lastEv=ev; hover(); } });
 

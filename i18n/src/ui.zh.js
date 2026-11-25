@@ -154,5 +154,19 @@
  prgH:'📈 我的进度', prgOk:'答对', prgLearnt:'已掌握', prgSolved:'已解决', prgDue:'现在需要复习：{0}', prgWrongOnly:'只练我答错的',
  prgNoWrong:'没有需要复习的错题。很好！', prgReset:'重置进度', prgSure:'确定吗？再点一次即重置',
  prgNote:'答错的题很快会再出现；已掌握的会在 1、3、7 天后再出现。连续两次找对一块肌肉即算“已掌握”。进度只保存在本设备上。',
- linkTip:'复制当前内容的链接', linkCopied:'链接已复制'
+ linkTip:'复制当前内容的链接', linkCopied:'链接已复制',
+boneL:"骨",
+jointL:"关节",
+tapBone:"点击查看骨骼和关节名称",
+bVert:"{0} 椎骨",
+bRib:"第{0}肋",
+bCost:"第{0}肋软骨",
+bMc:"第{0}掌骨",
+bMt:"第{0}跖骨",
+bPh:"{1}{0}节骨",
+bTooth:"{0}（{1}）",
+bDisc:"{0} 下方的椎间盘",
+bWords:{"proximal": "近", "middle": "中", "distal": "远", "upper": "上颌", "lower": "下颌", "thumb": "拇指", "index finger": "示指", "middle finger": "中指", "ring finger": "环指", "little finger": "小指", "big toe": "踇趾", "second toe": "第二趾", "third toe": "第三趾", "fourth toe": "第四趾", "little toe": "小趾", "central secondary incisor": "中切牙", "lateral secondary incisor": "侧切牙", "secondary canine": "尖牙", "first secondary premolar": "第一前磨牙", "second secondary premolar": "第二前磨牙", "first secondary molar": "第一磨牙", "second secondary molar": "第二磨牙"},
+bones:{"arytenoid cartilage": "杓状软骨", "atlas": "寰椎 (C1)", "axis": "枢椎 (C2)", "body of sternum": "胸骨体", "calcaneal tendon": "跟腱", "calcaneus": "跟骨", "capitate": "头状骨", "clavicle": "锁骨", "corniculate cartilage": "小角软骨", "cricoid cartilage": "环状软骨", "cuboid bone": "骰骨", "cuneiform cartilage": "楔状软骨", "ethmoid": "筛骨", "femur": "股骨", "fibula": "腓骨", "frontal bone": "额骨", "gingiva of lower jaw": "下颌牙龈", "gingiva of upper jaw": "上颌牙龈", "hamate": "钩骨", "hip bone": "髋骨 (髂骨、坐骨、耻骨)", "humerus": "肱骨", "hyoid bone": "舌骨", "iliotibial tract": "髂胫束", "intermediate cuneiform bone": "中间楔骨", "interosseous membrane of forearm": "前臂骨间膜", "interosseous membrane of leg": "小腿骨间膜", "intervertebral disk": "椎间盘", "lateral cuneiform bone": "外侧楔骨", "lunate": "月骨", "major alar cartilage": "鼻翼大软骨", "mandible": "下颌骨", "manubrium": "胸骨柄", "maxilla": "上颌骨", "medial cuneiform bone": "内侧楔骨", "nasal bone": "鼻骨", "navicular bone of foot": "足舟骨", "occipital bone": "枕骨", "palatine bone": "腭骨", "parietal bone": "顶骨", "patella": "髌骨", "pisiform": "豌豆骨", "radius": "桡骨", "sacrum": "骶骨", "scaphoid": "手舟骨", "scapula": "肩胛骨", "sesamoid bone of foot": "足籽骨", "sphenoid bone": "蝶骨", "talus": "距骨", "temporal bone": "颞骨", "thyroid cartilage": "甲状软骨", "tibia": "胫骨", "trapezium": "大多角骨", "trapezoid": "小多角骨", "triquetral": "三角骨", "ulna": "尺骨", "vomer": "犁骨", "xiphoid process": "剑突", "zygomatic bone": "颧骨"},
+joints:{"sho": "肩关节 (盂肱关节)", "elb": "肘关节", "wri": "腕关节 (桡腕关节)", "hip": "髋关节", "kne": "膝关节", "pf": "髌股关节", "ank": "踝关节 (距小腿关节)", "ac": "肩锁关节", "sc": "胸锁关节", "si": "骶髂关节", "sym": "耻骨联合", "tmj": "颞下颌关节", "ao": "寰枕关节", "aa": "寰枢关节"}
 })

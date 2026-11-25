@@ -154,5 +154,19 @@
  prgH:'📈 My progress', prgOk:'Correct', prgLearnt:'Learnt', prgSolved:'Solved', prgDue:'Due for review now: {0}', prgWrongOnly:'Only the ones I got wrong',
  prgNoWrong:'You have no mistakes to review. Well done!', prgReset:'Reset progress', prgSure:'Sure? Tap again to reset',
  prgNote:'What you get wrong comes back soon; what you know comes back after 1, 3 and 7 days. A muscle counts as “learnt” once you find it correctly twice in a row. Progress is saved on this device only.',
- linkTip:'Copy a link to what you are viewing', linkCopied:'link copied'
+ linkTip:'Copy a link to what you are viewing', linkCopied:'link copied',
+boneL:"Bone",
+jointL:"Joint",
+tapBone:"Tap for the name of the bone and joint",
+bVert:"{0} vertebra",
+bRib:"Rib {0}",
+bCost:"Costal cartilage {0}",
+bMc:"Metacarpal {0}",
+bMt:"Metatarsal {0}",
+bPh:"{0} phalanx of the {1}",
+bTooth:"{0} ({1})",
+bDisc:"Intervertebral disc below {0}",
+bWords:{"proximal": "Proximal", "middle": "Middle", "distal": "Distal", "upper": "upper jaw", "lower": "lower jaw", "thumb": "thumb", "index finger": "index finger", "middle finger": "middle finger", "ring finger": "ring finger", "little finger": "little finger", "big toe": "big toe", "second toe": "second toe", "third toe": "third toe", "fourth toe": "fourth toe", "little toe": "little toe", "central secondary incisor": "Central incisor", "lateral secondary incisor": "Lateral incisor", "secondary canine": "Canine", "first secondary premolar": "First premolar", "second secondary premolar": "Second premolar", "first secondary molar": "First molar", "second secondary molar": "Second molar"},
+bones:{"arytenoid cartilage": "Arytenoid cartilage", "atlas": "Atlas (C1)", "axis": "Axis (C2)", "body of sternum": "Body of sternum", "calcaneal tendon": "Achilles (calcaneal) tendon", "calcaneus": "Calcaneus", "capitate": "Capitate", "clavicle": "Clavicle", "corniculate cartilage": "Corniculate cartilage", "cricoid cartilage": "Cricoid cartilage", "cuboid bone": "Cuboid", "cuneiform cartilage": "Cuneiform cartilage", "ethmoid": "Ethmoid bone", "femur": "Femur", "fibula": "Fibula", "frontal bone": "Frontal bone", "gingiva of lower jaw": "Gingiva of lower jaw", "gingiva of upper jaw": "Gingiva of upper jaw", "hamate": "Hamate", "hip bone": "Hip bone (ilium, ischium, pubis)", "humerus": "Humerus", "hyoid bone": "Hyoid bone", "iliotibial tract": "Iliotibial tract", "intermediate cuneiform bone": "Intermediate cuneiform", "interosseous membrane of forearm": "Interosseous membrane of forearm", "interosseous membrane of leg": "Interosseous membrane of leg", "intervertebral disk": "Intervertebral disc", "lateral cuneiform bone": "Lateral cuneiform", "lunate": "Lunate", "major alar cartilage": "Major alar cartilage", "mandible": "Mandible", "manubrium": "Manubrium of sternum", "maxilla": "Maxilla", "medial cuneiform bone": "Medial cuneiform", "nasal bone": "Nasal bone", "navicular bone of foot": "Navicular (foot)", "occipital bone": "Occipital bone", "palatine bone": "Palatine bone", "parietal bone": "Parietal bone", "patella": "Patella", "pisiform": "Pisiform", "radius": "Radius", "sacrum": "Sacrum", "scaphoid": "Scaphoid (hand)", "scapula": "Scapula", "sesamoid bone of foot": "Sesamoid bone of foot", "sphenoid bone": "Sphenoid bone", "talus": "Talus", "temporal bone": "Temporal bone", "thyroid cartilage": "Thyroid cartilage", "tibia": "Tibia", "trapezium": "Trapezium", "trapezoid": "Trapezoid", "triquetral": "Triquetrum", "ulna": "Ulna", "vomer": "Vomer", "xiphoid process": "Xiphoid process", "zygomatic bone": "Zygomatic bone"},
+joints:{"sho": "Shoulder joint (glenohumeral)", "elb": "Elbow joint", "wri": "Wrist joint (radiocarpal)", "hip": "Hip joint", "kne": "Knee joint", "pf": "Patellofemoral joint", "ank": "Ankle joint (talocrural)", "ac": "Acromioclavicular joint", "sc": "Sternoclavicular joint", "si": "Sacroiliac joint", "sym": "Pubic symphysis", "tmj": "Temporomandibular joint", "ao": "Atlanto-occipital joint", "aa": "Atlantoaxial joint"}
 })
