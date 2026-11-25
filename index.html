@@ -28,7 +28,7 @@
   var h=document.documentElement; h.lang=L; h.dir=L==='ar'?'rtl':'ltr';
   window.I18N={ui:{},data:{}};
   if(/[?&]collect=1/.test(location.search)) window.__collect=new Set();
-  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=13"><\/script>');
+  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=14"><\/script>');
 })();
 </script>
 <script>
@@ -188,7 +188,8 @@ const UI_EL={
  prnDermNote:"Οι τελείες είναι τα σημεία ελέγχου αισθητικότητας ISNCSCI (ASIA). Τα δερμοτόμια επικαλύπτονται και διαφέρουν από άτομο σε άτομο· ο χάρτης είναι σχηματικός. Το πρόσωπο νευρώνεται από το τρίδυμο νεύρο.",
  prnNervNote:"Μύες κάθε νεύρου μαζί με τους κλάδους του. Οι αισθητικές περιοχές είναι σχηματικές.",
  prnFoot:"Ανατομία 3D · mariostrouthos-wq.github.io/Anatomy3D · Εκπαιδευτικό υλικό· δεν αντικαθιστά την κλινική εξέταση. Πηγές: ISNCSCI 2019, Moore, Gray’s.",
- romMusH:"Κινήσεις και εύρος σε μοίρες (AAOS) · πάτα για να τη δεις"
+ romMusH:"Κινήσεις και εύρος σε μοίρες (AAOS) · πάτα για να τη δεις",
+ own:"© 2026 Mario Strouthos. Με επιφύλαξη παντός δικαιώματος. Ο κώδικας, τα κείμενα, οι ερωτήσεις, τα κλινικά περιστατικά, ο σχεδιασμός και το λογότυπο ανήκουν στον δημιουργό· απαγορεύεται η αντιγραφή ή αναδημοσίευση χωρίς γραπτή άδεια. Τα ανατομικά μοντέλα και οι βιβλιοθήκες τρίτων (three.js, three-mesh-bvh: MIT) διατηρούν τις δικές τους άδειες, όπως αναφέρονται παραπάνω. <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">Πολιτική απορρήτου</a>"
 };
 const GREEK=/[Ͱ-Ͽἀ-῿]/;
 /* ρίζες: Α5 → C5, Θ1 → T1, Ο4 → L4, Ι1 → S1, Κ1 → Co1 (για τις άλλες γλώσσες) */
@@ -365,6 +366,7 @@ tbody tr.on{background:color-mix(in srgb,var(--rc) 10%,var(--surface))}
 td.lv{font-family:var(--f-display);font-weight:800;font-size:16px;white-space:nowrap;border-left:4px solid var(--cc)}
 td.lv small{display:block;font-family:var(--f-mono);font-weight:500;font-size:11px;color:var(--muted)}
 .grp td{background:var(--bg);font-weight:700;font-size:12.5px;color:var(--muted);cursor:default}
+.foot.own{margin-top:10px}
 .foot{margin-top:28px;font-size:13px;color:var(--muted);max-width:92ch}
 
 @media (max-width:1060px){.stage{grid-template-columns:minmax(0,1fr)}.viewer{height:72vh}.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -577,6 +579,7 @@ td.lv small{display:block;font-family:var(--f-mono);font-weight:500;font-size:11
 
 
   <p class="foot" data-t="foot">Εκπαιδευτικό υλικό. Τα δερμοτόμια και τα μυοτόμια επικαλύπτονται και διαφέρουν από άτομο σε άτομο· οι χάρτες είναι σχηματικοί και ακολουθούν τα σημεία ελέγχου της ταξινόμησης ASIA / ISNCSCI. Τα οστά, οι μύες, το δέρμα, τα αγγεία και τα όργανα προέρχονται από το ανατομικό μοντέλο <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/" target="_blank" rel="noopener">BodyParts3D</a>, © The Database Center for Life Science, με άδεια <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (προετοιμασία πλέγματος: Human Atlas / Dagno). Γυναικείο σώμα: όργανα από τον Human Reference Atlas 3D Reference Organs, HuBMAP (CC BY 4.0), δέρμα MakeHuman (CC0), μέσω <a href="https://github.com/MervinR07/open-anatomy-3d" target="_blank" rel="noopener">open-anatomy-3d</a> (CC BY 4.0), προσαρμοσμένα σε αυτό το μοντέλο. Ο σκελετός και οι μύες του γυναικείου σώματος είναι του ανδρικού μοντέλου αναφοράς. Τα πλέγματα απλοποιήθηκαν και αποκτήθηκε σκελετός κίνησης· όσοι μύες λείπουν από το μοντέλο εμφανίζονται σχηματικά. Ο μυελός και οι ρίζες είναι σχηματικοί. Κάθε μυς νευρώνεται συνήθως από 2–3 ρίζες· εδώ φαίνονται οι κυριότεροι. Συντομογραφίες: Α = αυχενικός (C), Θ = θωρακικός (T), Ο = οσφυϊκός (L), Ι = ιερός (S), Κ = κοκκυγικός (Co).</p>
+  <p class="foot own" data-t="own">© 2026 Mario Strouthos. Με επιφύλαξη παντός δικαιώματος. Ο κώδικας, τα κείμενα, οι ερωτήσεις, τα κλινικά περιστατικά, ο σχεδιασμός και το λογότυπο ανήκουν στον δημιουργό· απαγορεύεται η αντιγραφή ή αναδημοσίευση χωρίς γραπτή άδεια. Τα ανατομικά μοντέλα και οι βιβλιοθήκες τρίτων (three.js, three-mesh-bvh: MIT) διατηρούν τις δικές τους άδειες, όπως αναφέρονται παραπάνω. <a href="privacy.html" target="_blank" rel="noopener">Πολιτική απορρήτου</a></p>
 </div>
 
 <div id="printSheets" aria-hidden="true"></div>

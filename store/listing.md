@@ -30,6 +30,8 @@
 
 Για εκπαιδευτική χρήση. Δεν αντικαθιστά κλινική εξέταση ή διάγνωση.
 
+© 2026 Mario Strouthos. Με επιφύλαξη παντός δικαιώματος.
+
 ## English
 
 **Title:** Anatomy 3D: Roots & Nerves
@@ -58,7 +60,11 @@ No account, no ads, no data collection.
 
 For education only. It does not replace clinical examination or diagnosis.
 
+© 2026 Mario Strouthos. All rights reserved.
+
 ## Κοινά στοιχεία
+
+- Copyright (πεδίο της Apple): `2026 Mario Strouthos`. Στο Google Play, ως developer name βάλε το ίδιο όνομα.
 
 - Κατηγορία: Education (Εκπαίδευση). Δευτερεύουσα στην Apple: Medical.
 - Ηλικιακή διαβάθμιση: 4+ (Apple) / Everyone (Play). Δεν έχει βία ή ακατάλληλο περιεχόμενο. Στο ερωτηματολόγιο: «Medical/Treatment Information: Infrequent/Mild» στην Apple.

@@ -204,5 +204,6 @@ joints:{"sho": "Omuz eklemi (glenohumeral)", "elb": "Dirsek eklemi", "wri": "El 
  prnDermNote:"Noktalar ISNCSCI (ASIA) anahtar duyu noktalarıdır. Dermatomlar örtüşür ve kişiden kişiye değişir; harita şematiktir. Yüzü trigeminal sinir innerve eder.",
  prnNervNote:"Her sinirin dalları dahil kasları. Duyu alanları şematiktir.",
  prnFoot:"Anatomi 3D · mariostrouthos-wq.github.io/Anatomy3D · Eğitim materyalidir; klinik muayenenin yerini tutmaz. Kaynaklar: ISNCSCI 2019, Moore, Gray’s.",
- romMusH:"Hareketler ve derece cinsinden açıklık (AAOS) · görmek için dokun"
+ romMusH:"Hareketler ve derece cinsinden açıklık (AAOS) · görmek için dokun",
+ own:"© 2026 Mario Strouthos. Tüm hakları saklıdır. Kod, metinler, sorular, klinik vakalar, tasarım ve logo yazara aittir; yazılı izin olmadan kopyalanması veya yeniden yayımlanması yasaktır. Üçüncü taraf anatomik modeller ve kütüphaneler (three.js, three-mesh-bvh: MIT) yukarıda belirtilen kendi lisanslarına tabidir. <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">Gizlilik politikası</a>"
 })

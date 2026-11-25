@@ -204,5 +204,6 @@ joints:{"sho": "Schultergelenk (Glenohumeralgelenk)", "elb": "Ellenbogengelenk",
  prnDermNote:"Die Punkte sind die sensiblen Schlüsselpunkte nach ISNCSCI (ASIA). Dermatome überlappen und variieren individuell; die Karte ist schematisch. Das Gesicht versorgt der N. trigeminus.",
  prnNervNote:"Muskeln jedes Nervs einschließlich seiner Äste. Die sensiblen Areale sind schematisch.",
  prnFoot:"Anatomie 3D · mariostrouthos-wq.github.io/Anatomy3D · Lehrmaterial; ersetzt keine klinische Untersuchung. Quellen: ISNCSCI 2019, Moore, Gray’s.",
- romMusH:"Bewegungen und Umfang in Grad (AAOS) · tippen zum Ansehen"
+ romMusH:"Bewegungen und Umfang in Grad (AAOS) · tippen zum Ansehen",
+ own:"© 2026 Mario Strouthos. Alle Rechte vorbehalten. Code, Texte, Fragen, klinische Fälle, Design und Logo gehören dem Autor; Kopieren oder Weiterveröffentlichen ohne schriftliche Erlaubnis ist untersagt. Anatomische Modelle und Bibliotheken Dritter (three.js, three-mesh-bvh: MIT) unterliegen ihren eigenen, oben genannten Lizenzen. <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">Datenschutzerklärung</a>"
 })

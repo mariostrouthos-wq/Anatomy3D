@@ -12,7 +12,9 @@
 | `../manifest.webmanifest` | Πλήρες manifest (id, περιγραφή, στιγμιότυπα, συντομεύσεις) που ζητά το PWABuilder |
 | `capacitor/` | Έτοιμο έργο Capacitor (appId `com.mariostrouthos.anatomy3d`). Βάζει τη βιβλιοθήκη 3D μέσα στην εφαρμογή, άρα δουλεύει εντελώς χωρίς ίντερνετ |
 | `assetlinks.template.json` | Πρότυπο για τη σύνδεση της εφαρμογής Android με τη σελίδα (βλ. Android, βήμα 4) |
-| `icons/` (στη ρίζα) | Εικονίδια 192, 512 και maskable 512 |
+| `icons/` | Λογότυπο: `appstore-1024.png` (App Store), `play-512.png` (Google Play), `maskable-1024.png`, `logo.svg` |
+| `../icons/` | Εικονίδια της εφαρμογής 180, 192, 512 και maskable 512 |
+| `../LICENSE` | © Mario Strouthos, με επιφύλαξη παντός δικαιώματος, και οι άδειες των υλικών τρίτων |
 
 ## Κόστος
 

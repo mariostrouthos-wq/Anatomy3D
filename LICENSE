@@ -1,0 +1,38 @@
+Copyright (c) 2026 Mario Strouthos. All rights reserved.
+Πνευματικά δικαιώματα (c) 2026 Mario Strouthos. Με επιφύλαξη παντός δικαιώματος.
+
+This software and its original content (source code, user interface, texts,
+translations, quiz questions, clinical cases, lesion and range-of-motion data,
+printable sheets, design, logo and icons) are the property of Mario Strouthos.
+No licence is granted. You may not copy, modify, distribute, republish, sell
+or create derivative works from them, in whole or in part, without prior
+written permission from the copyright holder. Viewing the source on GitHub
+does not grant any right to reuse it.
+
+Ο κώδικας και το πρωτότυπο περιεχόμενο (διεπαφή, κείμενα, μεταφράσεις,
+ερωτήσεις, κλινικά περιστατικά, δεδομένα βλαβών και εύρους κίνησης, φυλλάδια,
+σχεδιασμός, λογότυπο και εικονίδια) ανήκουν στον Mario Strouthos. Απαγορεύεται
+η αντιγραφή, τροποποίηση, διανομή, αναδημοσίευση ή πώληση, εν όλω ή εν μέρει,
+χωρίς προηγούμενη γραπτή άδεια.
+
+-------------------------------------------------------------------------------
+Third-party components (not covered by the notice above; they remain under
+their own licences, and their attributions must be kept):
+
+- BodyParts3D, (c) The Database Center for Life Science (DBCLS), CC BY 4.0
+  https://dbarchive.biosciencedbc.jp/en/bodyparts3d/
+  Bones, muscles, skin, vessels and organs (male model). Meshes were
+  simplified, re-encoded and rigged for this app. Mesh preparation:
+  Human Atlas / Dagno.
+- Human Reference Atlas 3D Reference Organs, HuBMAP, CC BY 4.0
+  (female organs), and MakeHuman skin, CC0, both via open-anatomy-3d
+  (https://github.com/MervinR07/open-anatomy-3d, CC BY 4.0), adapted
+  to this model.
+- three.js 0.170.0, (c) three.js authors, MIT licence. https://threejs.org
+- three-mesh-bvh 0.8.3, (c) Garrett Johnson, MIT licence.
+  https://github.com/gkjohnson/three-mesh-bvh
+- Fonts Commissioner, Noto Sans and JetBrains Mono, served by Google Fonts,
+  SIL Open Font License 1.1.
+
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+MIT: https://opensource.org/license/mit
