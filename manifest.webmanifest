@@ -1,0 +1,19 @@
+{
+  "name": "Νωτιαίες ρίζες σε 3D",
+  "short_name": "Ανατομία 3D",
+  "description": "3D ανατομία: νωτιαίες ρίζες, νεύρα, μύες, δερμοτόμια και μυοτόμια.",
+  "lang": "el",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#0b1016",
+  "theme_color": "#0b1016",
+  "categories": ["education", "medical"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

@@ -1,0 +1,54 @@
+/* Service worker: η εφαρμογή δουλεύει χωρίς ίντερνετ μετά την πρώτη φόρτωση. */
+const VERSION = 'anatomy3d-v1';
+const CORE = ['./', './index.html', './manifest.webmanifest',
+  './anatomy.json', './anatomy.b64.txt',
+  './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
+// Τα όργανα κατεβαίνουν όταν τα ανοίξει ο χρήστης· τα κρατάμε στο παρασκήνιο για offline.
+const LATER = ['./organs.json', './organs.b64.txt', './extra.json', './extra.b64.txt'];
+const CDN = ['https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js',
+  'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js',
+  'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/renderers/CSS2DRenderer.js',
+  'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js',
+  'https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js'];
+
+self.addEventListener('install', e => {
+  e.waitUntil((async () => {
+    const c = await caches.open(VERSION);
+    await c.addAll(CORE);
+    await Promise.all(CDN.map(u => c.add(new Request(u, {mode: 'cors'})).catch(() => {})));
+    self.skipWaiting();
+    // όχι await: δεν καθυστερούμε την εγκατάσταση για τα 4 MB των οργάνων
+    Promise.all(LATER.map(u => c.add(u).catch(() => {})));
+  })());
+});
+
+self.addEventListener('activate', e => {
+  e.waitUntil((async () => {
+    for (const k of await caches.keys()) if (k !== VERSION) await caches.delete(k);
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  const same = url.origin === self.location.origin;
+  const cdn = /(^|\.)(jsdelivr\.net|googleapis\.com|gstatic\.com)$/.test(url.hostname);
+  if (!same && !cdn) return;
+
+  // Η σελίδα: πρώτα δίκτυο (για ενημερώσεις), αλλιώς η αποθηκευμένη.
+  if (req.mode === 'navigate') {
+    e.respondWith(fetch(req).then(r => { const cp = r.clone(); caches.open(VERSION).then(c => c.put('./index.html', cp)); return r; })
+      .catch(async () => (await caches.match(req, {ignoreSearch: true})) || caches.match('./index.html')));
+    return;
+  }
+  // Δεδομένα, εικονίδια, βιβλιοθήκες, γραμματοσειρές: πρώτα η μνήμη, αλλιώς δίκτυο και αποθήκευση.
+  e.respondWith((async () => {
+    const hit = await caches.match(req, {ignoreSearch: same});
+    if (hit) return hit;
+    const r = await fetch(req);
+    if (r.ok || r.type === 'opaque') { const cp = r.clone(); caches.open(VERSION).then(c => c.put(req, cp)); }
+    return r;
+  })());
+});
