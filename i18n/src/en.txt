@@ -1,0 +1,2078 @@
+1	3D anatomy: roots, dermatomes and muscles
+2	🔇 Sound: off
+3	Front
+4	Back
+5	Side
+6	Spine
+7	Focus on root
+8	Rotate
+9	♂ Male
+10	Again
+11	Layers
+12	Skin and dermatomes
+13	Transparency
+14	All dermatomes together
+15	Muscles
+16	Only this root's muscles
+17	Tendons highlighted (white)
+18	Skeleton
+19	Spinal cord and roots
+20	Peripheral nerves (plexuses and branches)
+21	Nerve course and ASIA point
+22	Labels
+23	Layers: peel from outside in
+24	Depth
+25	Everything visible
+26	Sections (as in CT or MRI)
+27	Plane
+28	No section
+29	Transverse (axial)
+30	Sagittal (side)
+31	Coronal
+32	Position
+33	Keep the other half
+34	Look at the section face-on
+35	Yellow: subcutaneous fat and anything that is not muscle or bone. For the chest and abdomen, also turn on the organs below.
+36	Organ systems
+37	To see internal organs, turn off “Muscles”. Tap an organ or vessel to see its name.
+38	🎧 Hands-free listening
+39	Press “Start” once and listen. It continues on its own, muscle by muscle. Keep the screen on; the sound also plays through your car’s Bluetooth.
+40	Region
+41	Mode
+42	Learn: description of each muscle
+43	Quiz: question, pause, answer
+44	Thinking time
+45	Random order
+46	Listen to my answers (microphone, if allowed). Commands: “next”, “again”, “stop”
+47	Voice
+48	Speed
+49	▶ Start
+50	Drag to rotate · scroll or pinch to zoom · right-click or two fingers to pan
+51	Loading 3D model…
+52	Rules that unlock everything
+53	Dermatomes and myotomes according to ISNCSCI (ASIA)
+54	The International Standards for Neurological Classification of Spinal Cord Injury (ISNCSCI, 2019 revision) test 28 sensory points on each side with light touch and pin prick (0 absent, 1 altered, 2 normal), and 10 key muscles on each side (0–5). Tap a row to see the root in 3D. In “Layers”, turn on “All dermatomes together” for the whole labelled map.
+55	Sensory key points (dermatomes)
+56	Root
+57	Key point
+58	At least 1 cm lateral to the external occipital protuberance (or 3 cm behind the ear)
+59	Supraclavicular fossa, behind the clavicle, at the midclavicular line
+60	Over the acromioclavicular joint
+61	Lateral side of the elbow, just above the crease (proximal to the antecubital fossa)
+62	Dorsal surface of the proximal phalanx of the thumb
+63	Dorsal surface of the proximal phalanx of the middle finger
+64	Dorsal surface of the proximal phalanx of the little finger
+65	Medial side of the elbow, just above the medial epicondyle
+66	Apex of the axilla
+67	3rd intercostal space, midclavicular line
+68	4th intercostal space (nipple line)
+69	5th intercostal space (midway between T4 and T6)
+70	6th intercostal space (level of the xiphisternum)
+71	7th intercostal space
+72	8th intercostal space (midway between T6 and T10)
+73	9th intercostal space
+74	10th intercostal space (level of the umbilicus)
+75	11th intercostal space (midway between T10 and T12)
+76	Midpoint of the inguinal ligament
+77	Halfway between T12 and L2
+78	Anteromedial thigh, midway along the line from the midpoint of the inguinal ligament to the medial femoral condyle
+79	Medial femoral condyle, above the knee
+80	Medial malleolus
+81	Dorsum of the foot at the 3rd metatarsophalangeal joint
+82	Lateral side of the heel
+83	Midpoint of the popliteal fossa
+84	Ischial tuberosity or infragluteal fold
+85	Perianal area, less than 1 cm lateral to the mucocutaneous junction
+86	Key muscles (myotomes)
+87	Group
+88	Muscle
+89	Movement tested
+90	Elbow flexors
+91	Biceps, brachialis
+92	Elbow flexion
+93	Wrist extensors
+94	Extensor carpi radialis longus and brevis
+95	Wrist extension
+96	Elbow extensors
+97	Triceps
+98	Elbow extension
+99	Finger flexors
+100	Flexor digitorum profundus (distal phalanx of the middle finger)
+101	Flexion of the middle fingertip
+102	Finger abductors
+103	Abductor digiti minimi
+104	Little finger abduction
+105	Hip flexors
+106	Iliopsoas
+107	Hip flexion
+108	Knee extensors
+109	Quadriceps
+110	Knee extension
+111	Ankle dorsiflexors
+112	Tibialis anterior
+113	Dorsiflexion
+114	Long toe extensors
+115	Extensor hallucis longus
+116	Big toe extension
+117	Ankle plantar flexors
+118	Gastrocnemius, soleus
+119	Plantar flexion
+120	Also: voluntary contraction of the external anal sphincter (S4–S5) and deep anal pressure sensation. Sources: ASIA/ISCoS ISNCSCI 2019; Moore, Clinically Oriented Anatomy; Gray’s Anatomy.
+121	Summary table C1 – Co1
+122	Exit
+123	Dermatome
+124	Main movement
+125	Key muscles
+126	Nerves
+127	Reflex
+128	Language
+129	Choose a root
+130	3D body model
+131	Views
+132	Read aloud when you select a muscle, nerve, root or organ
+133	Switch between male and female body
+134	Find a muscle or nerve…
+135	Muscle search
+136	Close
+137	Skin opacity
+138	Layers
+139	Section plane
+140	Section position
+141	Thinking seconds
+142	Speech rate
+143	Previous
+144	Next
+145	Occipital bone – C1 (atlas)
+146	Usually has no dermatome; it is mainly a motor root.
+147	Head flexion (“yes” nod) and stabilisation of the skull
+148	Suboccipital nerve (dorsal ramus) · Superior root of the ansa cervicalis (travelling with the hypoglossal nerve, XII)
+149	Bends the head forward (chin to chest) against resistance on the forehead.
+150	C1–C2 together control neck flexion. An injury at this level is usually fatal without ventilatory support.
+151	Recti capitis
+152	Longus capitis
+153	Suboccipital muscles
+154	Geniohyoid
+155	Thyrohyoid
+156	Occipital region (back of the head), behind the ear, upper neck and angle of the mandible.
+157	Occipital protuberance (at least 1 cm lateral)
+158	Flexion, extension and rotation of the neck
+159	Greater occipital (dorsal ramus) · Lesser occipital · Great auricular (C2–C3) · Transverse cervical (C2–C3)
+160	Turns the head left–right and bends it forward–back against resistance.
+161	Irritation of the greater occipital nerve → occipital neuralgia: pain rising from the neck to the top of the head.
+162	Longus colli
+163	Sternocleidomastoid (with XI)
+164	Infrahyoid muscles
+165	Lateral and anterior neck, supraclavicular fossa.
+166	Supraclavicular fossa
+167	Lateral neck flexion and start of scapular elevation
+168	Phrenic (C3–C5) · Supraclavicular (C3–C4) · Inferior root of the ansa cervicalis (C2–C3)
+169	Tilts the ear toward the shoulder against resistance.
+170	“C3, 4, 5 keeps the diaphragm alive”. A complete injury above C3 means the patient needs a ventilator.
+171	Trapezius (with XI)
+172	Splenius capitis
+173	Levator scapulae
+174	Scalenes
+175	Diaphragm (C3–C5)
+176	Top of the shoulder, over the clavicle and the upper back (like an “epaulette”).
+177	Top of the acromioclavicular joint
+178	Shoulder elevation (“shrugging”) and diaphragmatic breathing
+179	Phrenic · Supraclavicular · Dorsal scapular (contribution)
+180	Shrugs the shoulders toward the ears while you push down.
+181	Pain from the diaphragm (e.g. gallbladder, ruptured spleen) is referred to the shoulder via C4 (Kehr’s sign).
+182	Diaphragm
+183	Trapezius
+184	Lateral surface of the arm over the deltoid (the “regimental badge” area).
+185	Lateral side of the antecubital fossa
+186	Shoulder abduction (lifting the arm out to the side) and elbow flexion · ASIA: elbow flexors
+187	Axillary · Musculocutaneous · Suprascapular · Dorsal scapular · Long thoracic (C5–C7)
+188	Biceps (C5–C6)
+189	Holds the arms out to the side at 90° while you push down; bends the elbow against your hand.
+190	Upper trunk injury (Erb’s palsy): the arm hangs internally rotated with the palm facing backwards (“waiter’s tip”).
+191	Deltoid
+192	Supraspinatus
+193	Infraspinatus
+194	Teres minor
+195	Biceps brachii
+196	Brachialis
+197	Rhomboids
+198	Lateral forearm, thumb and index finger.
+199	Dorsal proximal phalanx of the thumb
+200	Wrist extension (cocking the wrist up) · ASIA: wrist extensors
+201	Radial · Musculocutaneous · Median (partly)
+202	Brachioradialis (C6) · Biceps (C5–C6)
+203	With a clenched fist, lifts the wrist up while you push down.
+204	Commonly affected in a C5–C6 disc herniation: pain and numbness down to the thumb. In C6-level tetraplegia, wrist extension passively closes the fingers (tenodesis) and allows a grip.
+205	Extensor carpi radialis longus & brevis
+206	Brachioradialis
+207	Supinator
+208	Pronator teres
+209	Middle finger (palm and back) and central dorsal forearm.
+210	Dorsal proximal phalanx of the middle finger
+211	Elbow extension (straightening the arm) · ASIA: elbow extensors
+212	Radial · Median · Thoracodorsal
+213	Triceps (C7)
+214	Straightens the elbow pushing your hand away; does a wall push-up.
+215	The most common cervical radiculopathy (C6–C7 disc): pain down the back of the arm to the middle finger, weak triceps.
+216	Triceps brachii
+217	Flexor carpi radialis
+218	Extensor digitorum
+219	Latissimus dorsi
+220	Pectoralis major
+221	Little finger, medial (ulnar) side of the hand and lower forearm.
+222	Dorsal proximal phalanx of the little finger
+223	Finger flexion – making a fist (grip) · ASIA: flexor of the middle fingertip
+224	Median (anterior interosseous) · Ulnar
+225	— (sometimes finger flexor reflex)
+226	Squeezes your fingers hard; bends the tip of the middle finger against resistance.
+227	C8–T1 injury (Klumpke’s palsy): “claw hand”, often with Horner’s syndrome.
+228	Flexor digitorum profundus
+229	Flexor digitorum superficialis
+230	Flexor pollicis longus
+231	Flexor carpi ulnaris
+232	Medial forearm and elbow.
+233	Medial (ulnar) side of the antecubital fossa
+234	Spreading and closing the fingers (abduction / adduction) · ASIA: abductor digiti minimi
+235	Ulnar · Median · 1st intercostal
+236	Spreads the fingers like a fan and holds them open while you try to close them; holds paper between the fingers.
+237	Sympathetic outflow begins at T1 (T1–L2). T1 carries the sympathetic supply to the eye: injury → Horner’s syndrome (ptosis, miosis, anhidrosis).
+238	Dorsal interossei
+239	Palmar interossei
+240	Abductor digiti minimi
+241	Abductor pollicis brevis
+242	Lumbricals
+243	Apex of the axilla, medial arm and upper chest below the clavicle.
+244	Apex of the axilla
+245	Breathing – raising the ribs
+246	2nd intercostal · Intercostobrachial nerve
+247	Sensation with cotton / pin along the “band”. Motor function shows in breathing (chest expansion).
+248	On the chest C4 “meets” T2 directly, because roots C5–T1 have all gone to the arm.
+249	Intercostals of the 2nd space
+250	Serratus posterior superior
+251	Chest at the level of the 3rd intercostal space.
+252	3rd intercostal space (midclavicular line)
+253	Breathing (intercostals)
+254	3rd intercostal
+255	The thoracic nerves do not form a plexus: each follows its own rib like a “band”.
+256	Intercostals
+257	Band at nipple level.
+258	4th intercostal space (nipple)
+259	4th intercostal
+260	Landmark: T4 = nipples. Useful for quickly setting the sensory level in spinal cord injury.
+261	Band just below the nipples.
+262	Midway between T4 and T6
+263	Breathing
+264	5th intercostal
+265	T5–T9 give rise to the greater splanchnic nerve (sympathetic supply to the stomach, liver, pancreas).
+266	Rectus abdominis (upper fibres)
+267	Band at the level of the xiphoid process.
+268	Xiphisternal junction
+269	Breathing and the start of trunk flexion
+270	6th intercostal
+271	Spinal cord injury at T6 or above → risk of autonomic dysreflexia (sudden hypertension from a stimulus below the injury, e.g. a full bladder).
+272	Rectus abdominis (upper)
+273	Below the xiphoid, along the costal margin; at the back, at the level of the inferior angle of the scapula.
+274	Midway between T6 and T8
+275	Trunk flexion (sitting up from lying), coughing
+276	7th intercostal (thoracoabdominal)
+277	Supine: lifts head and shoulders (half sit-up). Watch the strength and whether the umbilicus moves.
+278	From T7 to T11 the intercostal nerves continue into the abdominal wall (thoracoabdominal nerves).
+279	Rectus abdominis
+280	External oblique
+281	Internal oblique
+282	Transversus abdominis
+283	Upper abdomen (epigastrium).
+284	Midway between T6 and T10
+285	Trunk flexion, abdominal stabilisation
+286	8th intercostal (thoracoabdominal)
+287	Upper abdominal (T8–T9)
+288	Lightly stroke the skin of the upper abdomen from outside inwards → the umbilicus moves toward the stimulus.
+289	Absent abdominal reflexes on one side only suggest a lesion of the central nervous system.
+290	External & internal oblique
+291	Band just above the umbilicus.
+292	Midway between T8 and T10
+293	Trunk flexion and rotation
+294	9th intercostal
+295	Pain from the stomach and duodenum is referred to the epigastrium (T6–T9).
+296	Band at the level of the umbilicus.
+297	Umbilicus
+298	Trunk flexion, coughing, straining (abdominal pressure)
+299	10th intercostal
+300	Mid abdominal (T10–T11)
+301	Beevor’s sign: with a lesion around T10 the umbilicus moves up when the patient lifts the head. Appendicitis pain starts around the umbilicus (T10).
+302	Band below the umbilicus.
+303	Midway between T10 and T12
+304	Trunk flexion and side bending
+305	11th intercostal
+306	Mid / lower abdominal (T10–T12)
+307	T10–L1 carry pain from the kidneys and ureters: loin pain radiating down to the groin.
+308	Suprapubic region, above the inguinal ligament.
+309	Trunk flexion and side bending, hip hiking
+310	Subcostal nerve
+311	Lower abdominal (T11–T12)
+312	T12 is the last thoracic root; the very next dermatome (L1) lies at the groin crease.
+313	Abdominal muscles (lower fibres)
+314	Quadratus lumborum
+315	Pyramidalis
+316	Groin, pubic region and upper inner thigh just below the inguinal ligament.
+317	Halfway between T12 and L2 (upper anterior thigh)
+318	Hip flexion (together with L2) and lower abdominal stabilisation
+319	Iliohypogastric · Ilioinguinal · Genitofemoral (L1–L2)
+320	Cremasteric (L1–L2), in males
+321	Supine: lifts the thigh toward the chest while you push above the knee.
+322	The spinal cord ends (conus medullaris) at the level of vertebrae L1–L2. Below that there are only roots, the cauda equina. That is why lumbar puncture is done at L3–L4 or L4–L5.
+323	Internal oblique (lower fibres)
+324	Transversus abdominis (lower fibres)
+325	Cremaster
+326	Anterior thigh, in the middle.
+327	Mid anterior thigh
+328	Hip flexion (lifting the knee) · ASIA: hip flexors
+329	Femoral · Obturator · Lateral femoral cutaneous (L2–L3) · Genitofemoral
+330	Cremasteric (L1–L2)
+331	Seated, lifts the knee off the chair while you push down.
+332	Compression of the lateral femoral cutaneous nerve (tight belt, obesity) → meralgia paraesthetica: burning on the outer thigh without weakness.
+333	Sartorius
+334	Adductor longus
+335	Adductor brevis
+336	Gracilis
+337	Pectineus
+338	Lower inner thigh and medial side of the knee.
+339	Medial femoral condyle
+340	Knee extension (straightening the leg) · ASIA: knee extensors
+341	Femoral · Obturator
+342	Patellar (L3–L4)
+343	Seated, straightens the knee against resistance; does a deep squat and stands up without using the hands.
+344	L3 weakness → difficulty climbing stairs and rising from a chair; the knee suddenly “gives way”.
+345	Quadriceps femoris
+346	Adductors
+347	Medial leg, medial malleolus and medial edge of the foot.
+348	Ankle dorsiflexion (lifting the foot) · ASIA: ankle dorsiflexors
+349	Deep fibular · Femoral (saphenous, sensory) · Superior gluteal · Lumbosacral trunk (L4–L5)
+350	Patellar (mainly L4)
+351	Walks on the heels; lifts the foot up while you press on its dorsum.
+352	L4 belongs to both the lumbar and the sacral plexus. L3–L4 disc → reduced knee jerk and pain in the medial leg.
+353	Tibialis posterior (partly)
+354	Tensor fasciae latae
+355	Anterolateral leg, dorsum of the foot and big toe (1st web space).
+356	Dorsum of the foot at the 3rd metatarsophalangeal joint
+357	Big toe extension · ASIA: extensor hallucis longus · also hip abduction
+358	Deep fibular · Common fibular · Superior gluteal · Sciatic
+359	— (sometimes medial hamstring)
+360	Lifts the big toe against your finger; stands on one leg without the pelvis “dropping” (Trendelenburg sign).
+361	The most common lumbar radiculopathy (L4–L5 disc). Severe weakness → “foot drop” and a high-stepping gait.
+362	Extensor hallucis longus
+363	Extensor digitorum longus
+364	Gluteus medius
+365	Gluteus minimus
+366	Tibialis posterior
+367	1st sacral foramen
+368	Lateral edge of the foot, little toe, heel, sole and posterolateral calf.
+369	Lateral side of the heel
+370	Plantar flexion (standing on tiptoe) · ASIA: ankle plantar flexors · also foot eversion
+371	Tibial · Superficial fibular · Inferior gluteal · Sciatic · Sural (sensory)
+372	Achilles (S1)
+373	Rises onto tiptoe on one leg 10 times; squeezes the buttocks.
+374	L5–S1 disc → sciatica down to the sole and the little toe, reduced or absent ankle jerk.
+375	Gastrocnemius
+376	Soleus
+377	Fibularis longus & brevis
+378	Gluteus maximus
+379	Hamstrings
+380	2nd sacral foramen
+381	Strip down the middle of the back of the thigh, popliteal fossa and upper medial calf.
+382	Midpoint of the popliteal fossa
+383	Knee flexion, toe flexion, hip extension
+384	Sciatic · Tibial · Posterior femoral cutaneous (S1–S3) · Pudendal (S2–S4) · Pelvic splanchnic
+385	Bulbocavernosus and anal (S2–S4)
+386	Lying prone, bends the knee against resistance; “grips” with the toes.
+387	The pelvic parasympathetic outflow starts here (S2–S4): bladder, rectum, erection.
+388	Biceps femoris
+389	Semitendinosus
+390	Semimembranosus
+391	Intrinsic muscles of the sole
+392	External sphincter (S2–S4)
+393	3rd sacral foramen
+394	Medial buttock, around the ischial tuberosity and the gluteal fold.
+395	Ischial tuberosity / gluteal fold
+396	Bladder and bowel control, pelvic floor contraction
+397	Pudendal · Pelvic splanchnic · Posterior femoral cutaneous
+398	Bulbocavernosus and anal wink (S2–S4)
+399	Voluntary contraction of the sphincter on digital examination; sensation in the “saddle” area.
+400	“S2, 3, 4 keep the pee and poo off the floor”. Injury → incontinence or retention of urine and faeces, sexual dysfunction.
+401	Levator ani
+402	Coccygeus
+403	External anal sphincter
+404	External urethral sphincter
+405	Detrusor of the bladder (parasympathetic)
+406	4th sacral foramen
+407	Perianal area (outer ring) – centre of the “saddle” area.
+408	Perianal, < 1 cm from the mucocutaneous junction (together with S5)
+409	Urinary and faecal continence, sexual function
+410	Pudendal · Pelvic splanchnic · Coccygeal plexus (S4–Co1)
+411	Anal wink (S2–S4)
+412	A light pin touch beside the anus → visible contraction of the sphincter.
+413	Cauda equina syndrome: “saddle” anaesthesia, urinary retention, weakness in both legs. It is an emergency and needs urgent surgical assessment.
+414	Sacral hiatus
+415	The innermost ring of skin around the anus.
+416	Perianal (tested together with S4)
+417	Contribution to the external anal sphincter
+418	Coccygeal plexus · Anococcygeal nerves
+419	Anal wink
+420	Sensation (light touch, pin) and deep anal pressure sensation.
+421	If any sensation at S4–S5 is preserved after a spinal cord injury, the injury is “incomplete” by ASIA (better prognosis).
+422	Sacral hiatus (below S5)
+423	Small area of skin over the coccyx.
+424	No significant movement
+425	Anococcygeal nerves
+426	Not usually tested separately.
+427	The only pair of coccygeal nerves. It completes the 31 pairs of spinal nerves.
+428	Coccygeus (partly)
+429	Cervical plexus
+430	Brachial plexus
+431	Intercostal nerves
+432	Lumbar plexus
+433	Sacral plexus
+434	Coccygeal plexus
+435	Inferior oblique (eye)
+436	Oculomotor (III)
+437	Elevation and lateral rotation of the eyeball
+438	Inferior rectus (eye)
+439	Depression of the eyeball
+440	Lateral rectus (eye)
+441	Abducens (VI)
+442	Abduction of the eyeball
+443	Levator palpebrae superioris
+444	Elevation of the upper eyelid
+445	Medial rectus (eye)
+446	Adduction of the eyeball
+447	Superior oblique (eye)
+448	Trochlear (IV)
+449	Depression and medial rotation of the eyeball
+450	Superior rectus (eye)
+451	Elevation of the eyeball
+452	1st lumbrical (foot)
+453	Medial plantar
+454	Flexion at the metatarsophalangeal joint
+455	1st plantar interosseous
+456	Lateral plantar
+457	Adduction of the toes
+458	2nd lumbrical (foot)
+459	2nd plantar interosseous
+460	3rd lumbrical (foot)
+461	3rd plantar interosseous
+462	4th lumbrical (foot)
+463	Abductor digiti minimi (foot)
+464	Abduction of the little toe
+465	Flexor digiti minimi brevis (foot)
+466	Flexion of the little toe
+467	Flexor hallucis brevis – lateral head
+468	Big toe flexion
+469	Gastrocnemius – lateral head
+470	Tibial
+471	Plantar flexion (“on tiptoe”) and knee flexion
+472	Biceps femoris – long head
+473	Sciatic (tibial division)
+474	Hip extension and knee flexion
+475	Flexor hallucis brevis – medial head
+476	Gastrocnemius – medial head
+477	Adductor hallucis – oblique head
+478	Big toe adduction
+479	Opponens digiti minimi (foot)
+480	Pulls the 5th metatarsal
+481	Abductor hallucis
+482	Big toe abduction, supports the arch
+483	Obturator
+484	Hip adduction
+485	Adductor magnus
+486	Obturator and sciatic
+487	Adductor minimus
+488	Extensor digitorum longus (foot)
+489	Deep fibular
+490	Toe extension and ankle dorsiflexion
+491	Extensor hallucis brevis
+492	Fibularis brevis
+493	Superficial fibular
+494	Foot eversion
+495	Fibularis longus
+496	Plantar flexion and eversion of the foot
+497	Fibularis tertius
+498	Dorsiflexion and eversion of the foot
+499	Quadratus plantae
+500	Assists flexor digitorum longus
+501	Flexor digitorum brevis (foot)
+502	Toe flexion
+503	Flexor digitorum longus (foot)
+504	Flexor hallucis longus
+505	Big toe flexion (push-off in walking)
+506	Inferior gemellus
+507	Nerve to quadratus femoris
+508	Hip lateral rotation
+509	Superior gemellus
+510	Nerve to obturator internus
+511	Inferior gluteal
+512	Hip extension and lateral rotation
+513	Superior gluteal
+514	Hip abduction (stabilises the pelvis when walking)
+515	Gluteus minimus
+516	Hip abduction and medial rotation
+517	Hip adduction and knee flexion
+518	Iliacus
+519	Femoral
+520	Obturator externus
+521	Obturator internus
+522	Pectineus
+523	Femoral (and obturator)
+524	Hip adduction and flexion
+525	Piriformis
+526	Nerve to piriformis
+527	Plantaris
+528	Weak plantar flexion
+529	Popliteus
+530	“Unlocking” the knee
+531	Psoas major
+532	Branches of the lumbar plexus
+533	Quadratus femoris
+534	Rectus femoris
+535	Hip flexion and knee extension
+536	Hip flexion, abduction and lateral rotation with knee flexion (“sitting cross-legged”)
+537	Hip flexion, abduction and medial rotation; tenses the iliotibial tract and stabilises the extended knee
+538	Dorsiflexion and inversion of the foot
+539	Plantar flexion and inversion of the foot
+540	Vastus intermedius
+541	Vastus lateralis
+542	Vastus medialis
+543	Knee extension (final degrees)
+544	Biceps femoris – short head
+545	Common fibular
+546	Knee flexion
+547	Adductor hallucis – transverse head
+548	Pectoralis major – abdominal part
+549	Medial pectoral
+550	Shoulder adduction and medial rotation
+551	Pectoralis major – clavicular part
+552	Lateral pectoral
+553	Shoulder flexion and adduction
+554	Branches of S4–S5
+555	Supports the pelvic floor
+556	Superficial transverse perineal muscle
+557	Pudendal
+558	Stabilises the perineal body
+559	External anal sphincter
+560	Pudendal (inferior rectal nerves)
+561	Closes the anus
+562	External intercostals
+563	Raise the ribs (inspiration)
+564	External oblique
+565	Thoracoabdominal and subcostal
+566	Rotates the trunk to the opposite side, flexion
+567	Iliococcygeus (levator ani)
+568	Nerve to levator ani (S4) and pudendal
+569	Raises the pelvic floor
+570	Innermost intercostals
+571	Stabilise the chest wall
+572	Internal intercostals
+573	Lower the ribs (forced expiration)
+574	Pectoralis minor
+575	Depression and protraction of the scapula
+576	Pubococcygeus (levator ani)
+577	Puborectalis
+578	Continence: anorectal angle
+579	Serratus anterior
+580	Long thoracic
+581	Protraction and upward rotation of the scapula
+582	Subclavius
+583	Nerve to subclavius
+584	Stabilises the clavicle
+585	Transversus thoracis
+586	Depresses the costal cartilages (expiration)
+587	Levatores costarum breves
+588	Dorsal rami of the spinal nerves
+589	Raise the ribs
+590	Levatores costarum longi
+591	Pectoralis major – sternocostal part
+592	Medial and lateral pectoral
+593	Horizontal adduction and medial rotation of the shoulder
+594	Abductor digiti minimi (hand)
+595	Ulnar
+596	Deltoid – acromial (middle) part
+597	Axillary
+598	Shoulder abduction (15°–90°)
+599	Deltoid – clavicular (anterior) part
+600	Shoulder flexion and medial rotation
+601	Flexor pollicis brevis
+602	Median and ulnar
+603	Thumb flexion
+604	Flexor digiti minimi brevis (hand)
+605	Little finger flexion
+606	Extensor carpi ulnaris
+607	Posterior interosseous
+608	Wrist extension and ulnar deviation
+609	Flexor carpi ulnaris – humeral head
+610	Wrist flexion and ulnar deviation
+611	Pronator teres – humeral head
+612	Median
+613	Forearm pronation
+614	Flexor digitorum superficialis
+615	Finger flexion
+616	Triceps brachii – lateral head
+617	Radial
+618	Biceps brachii – long head
+619	Musculocutaneous
+620	Elbow flexion and supination
+621	Triceps brachii – long head
+622	Elbow extension (and shoulder extension)
+623	Triceps brachii – medial head
+624	Adductor pollicis – oblique head
+625	Deep branch of the ulnar
+626	Thumb adduction
+627	Opponens digiti minimi (hand)
+628	Little finger opposition
+629	Abductor pollicis brevis
+630	Thumb abduction
+631	Abductor pollicis longus
+632	Anconeus
+633	Assists elbow extension
+634	Elbow flexion in mid-position
+635	Coracobrachialis
+636	Extensor carpi radialis brevis
+637	Deep branch of the radial
+638	Extensor carpi radialis longus
+639	Wrist extension and radial deviation
+640	Extensor digiti minimi
+641	Little finger extension
+642	Finger extension
+643	Extensor indicis
+644	Index finger extension
+645	Extensor pollicis brevis
+646	Thumb extension
+647	Extensor pollicis longus
+648	Wrist flexion and radial deviation
+649	Flexor digitorum profundus
+650	Anterior interosseous (median) and ulnar
+651	Flexion of the distal phalanges
+652	Flexor pollicis longus
+653	Anterior interosseous (median)
+654	Suprascapular
+655	Shoulder lateral rotation
+656	Opponens pollicis
+657	Thumb opposition
+658	Palmaris longus
+659	Wrist flexion
+660	Pronator quadratus
+661	Subscapularis
+662	Upper and lower subscapular
+663	Shoulder medial rotation
+664	Posterior interosseous (radial)
+665	Forearm supination
+666	Initiates shoulder abduction (0°–15°)
+667	Teres major
+668	Lower subscapular
+669	Shoulder extension, adduction and medial rotation
+670	Dorsal interossei (hand)
+671	Finger abduction
+672	Lumbricals (hand)
+673	Median (1st–2nd), ulnar (3rd–4th)
+674	Flexion at the metacarpophalangeal joints with extension of the phalanges
+675	Finger adduction
+676	Biceps brachii – short head
+677	Deltoid – spinal (posterior) part
+678	Shoulder extension and lateral rotation
+679	Flexor pollicis brevis – superficial head
+680	Adductor pollicis – transverse head
+681	Pronator teres – ulnar head
+682	Flexor carpi ulnaris – ulnar head
+683	Trapezius – ascending (lower) part
+684	Accessory (XI) and C3–C4
+685	Depression and upward rotation of the scapula
+686	Trapezius – descending (upper) part
+687	Elevation of the scapula (“shrugging”)
+688	Rotatores lumborum
+689	Trunk rotation
+690	Rotatores cervicis
+691	Neck rotation
+692	Rotatores thoracis
+693	Iliocostalis cervicis
+694	Neck extension and lateral flexion
+695	Iliocostalis lumborum
+696	Trunk extension and lateral flexion
+697	Iliocostalis thoracis
+698	Trunk extension
+699	Levator scapulae
+700	Dorsal scapular and C3–C4
+701	Elevation of the scapula
+702	Longissimus capitis
+703	Head extension and rotation
+704	Longissimus cervicis
+705	Neck extension
+706	Longissimus thoracis
+707	Rhomboid major
+708	Dorsal scapular
+709	Retraction and elevation of the scapula
+710	Rhomboid minor
+711	Retraction of the scapula
+712	Semispinalis capitis
+713	Head extension
+714	Semispinalis cervicis
+715	Semispinalis thoracis
+716	Extension and rotation of the thoracic spine
+717	Serratus posterior inferior
+718	Depresses the lower ribs
+719	Serratus posterior superior
+720	Spinalis
+721	Spinalis thoracis
+722	Dorsal rami of the spinal nerves (C2–C4)
+723	Head extension and rotation to the same side
+724	Splenius cervicis
+725	Dorsal rami of the spinal nerves (C4–C6)
+726	Lateral lumbar intertransversarii
+727	Ventral rami of the lumbar nerves
+728	Lumbar lateral flexion
+729	Medial lumbar intertransversarii
+730	Anterior cervical intertransversarii
+731	Ventral rami of the cervical nerves
+732	Lateral neck flexion
+733	Interspinales lumborum
+734	Lumbar extension
+735	Interspinales thoracis
+736	Spinal extension
+737	Interspinales cervicis
+738	Posterior cervical intertransversarii
+739	Trapezius – transverse (middle) part
+740	Retraction of the scapulae
+741	Digastric
+742	Trigeminal (V3) and facial (VII)
+743	Opens the mouth, elevates the hyoid
+744	Longus colli – inferior oblique part
+745	Ventral rami C2–C6
+746	Neck flexion
+747	Platysma
+748	Facial (VII)
+749	Tenses the skin of the neck
+750	C1 (travelling with the hypoglossal)
+751	Elevation of the hyoid bone
+752	Ventral rami C1–C3
+753	Head flexion
+754	Mylohyoid
+755	Trigeminal (V3)
+756	Raises the floor of the mouth
+757	Obliquus capitis inferior
+758	Suboccipital
+759	Head rotation (atlantoaxial joint)
+760	Obliquus capitis superior
+761	Head extension and lateral flexion
+762	Omohyoid
+763	Ansa cervicalis
+764	Depression of the hyoid bone
+765	Rectus capitis anterior
+766	Ventral rami C1–C2
+767	Rectus capitis posterior major
+768	Rectus capitis posterior minor
+769	Rectus capitis lateralis
+770	Lateral flexion of the head
+771	Scalenus anterior
+772	Ventral rami C4–C6
+773	Lateral neck flexion, raises the 1st rib
+774	Scalenus medius
+775	Ventral rami C3–C8
+776	Scalenus posterior
+777	Ventral rami C7–C8
+778	Lateral neck flexion, raises the 2nd rib
+779	Sternocleidomastoid
+780	Accessory (XI) and C2–C3
+781	Turns the head to the opposite side and flexes the neck
+782	Sternohyoid
+783	Sternothyroid
+784	Depression of the larynx
+785	Stylohyoid
+786	Elevates and retracts the hyoid
+787	Depresses the hyoid, elevates the larynx
+788	Longus colli – superior oblique part
+789	Longus colli – vertical part
+790	Genioglossus
+791	Hypoglossal (XII)
+792	Protrusion of the tongue
+793	Hyoglossus
+794	Depression of the tongue
+795	Inferior pharyngeal constrictor
+796	Vagus (X): pharyngeal plexus, external and recurrent laryngeal
+797	Swallowing: constricts the lower pharynx (the cricopharyngeal part acts as the upper oesophageal sphincter)
+798	Levator veli palatini
+799	Vagus (X)
+800	Elevation of the soft palate
+801	Middle pharyngeal constrictor
+802	Vagus (X), pharyngeal plexus
+803	Swallowing: constricts the middle pharynx
+804	Palatopharyngeus
+805	Elevates the pharynx and larynx, closes off the nasopharynx during swallowing
+806	Salpingopharyngeus
+807	Elevates the pharynx; helps open the auditory tube during swallowing
+808	Stylopharyngeus
+809	Glossopharyngeal (IX), its only muscle
+810	Elevates and widens the pharynx and larynx (swallowing, speech)
+811	Superior pharyngeal constrictor
+812	Swallowing: constricts the upper pharynx
+813	Tensor veli palatini
+814	Tenses the soft palate
+815	Musculus uvulae
+816	Shortens the uvula
+817	Aryepiglotticus
+818	Closes the laryngeal inlet
+819	Lateral cricoarytenoid
+820	Closes the rima glottidis
+821	Oblique arytenoid
+822	Approximates the arytenoids
+823	Cricothyroid – oblique part
+824	Superior laryngeal (X)
+825	Tenses the vocal cords
+826	Posterior cricoarytenoid
+827	Opens the rima glottidis (the only abductor)
+828	Cricothyroid – straight part
+829	Thyroarytenoid
+830	Relaxes the vocal cords
+831	Vocalis
+832	Adjusts vocal cord tension
+833	Transverse arytenoid
+834	Phrenic
+835	Inspiration: the dome descends
+836	Lateral pterygoid
+837	Protrusion and side-to-side movement of the mandible; starts mouth opening
+838	Medial pterygoid
+839	Elevation and protrusion of the mandible (closing the mouth)
+840	Corrugator supercilii
+841	Frowning: pulls the eyebrows down and in
+842	Procerus
+843	Pulls down the skin between the eyebrows (transverse wrinkles at the root of the nose)
+844	Nasalis
+845	Compresses and flares the nostrils
+846	Levator labii superioris
+847	Elevation of the upper lip
+848	Levator labii superioris alaeque nasi
+849	Elevates the upper lip and flares the nostril
+850	Zygomaticus minor
+851	Elevation of the upper lip (expression of sadness)
+852	Levator anguli oris
+853	Elevation of the angle of the mouth
+854	Risorius
+855	Pulls the angle of the mouth outwards (closed-lip smile)
+856	Depressor anguli oris
+857	Depression of the angle of the mouth (sadness)
+858	Depressor labii inferioris
+859	Depresses and draws the lower lip outwards
+860	Mentalis
+861	Elevates and protrudes the lower lip, wrinkles the chin
+862	Occipitalis
+863	Posterior auricular branch of the facial nerve (VII)
+864	Pulls the scalp backwards
+865	Auricularis anterior
+866	Pulls the auricle forwards
+867	Auricularis superior
+868	Raises the auricle
+869	Auricularis posterior
+870	Pulls the auricle backwards
+871	Styloglossus
+872	Elevates and retracts the tongue
+873	Palatoglossus
+874	Elevates the root of the tongue, narrows the oropharyngeal isthmus
+875	Stapedius
+876	Stabilises the stapes and dampens loud sounds (reflex)
+877	Tensor tympani
+878	Tenses the tympanic membrane and dampens loud sounds
+879	Subcostales
+880	Depression of the ribs (expiration)
+881	Pyramidalis
+882	Subcostal (T12)
+883	Tenses the linea alba
+884	Psoas minor
+885	Ventral ramus of L1
+886	Weak flexion of the lumbar spine (present in only 50–60% of people)
+887	Genital branch of the genitofemoral
+888	Raises the testis (cremasteric reflex)
+889	Deep transverse perineal
+890	Stabilises the perineal body, supports the pelvic floor
+891	Bulbospongiosus
+892	Empties the urethra; erection; in women it constricts the vaginal orifice
+893	Ischiocavernosus
+894	Maintains erection
+895	External urethral sphincter
+896	Voluntary closure of the urethra (urinary continence)
+897	Palmaris brevis
+898	Superficial branch of the ulnar
+899	Wrinkles the skin of the hypothenar eminence, improves grip
+900	Articularis genus
+901	Pulls the suprapatellar bursa upwards during knee extension
+902	Articularis cubiti
+903	Pulls the elbow joint capsule during extension
+904	Thoracodorsal
+905	Trunk flexion
+906	Internal oblique
+907	Thoracoabdominal, iliohypogastric, ilioinguinal
+908	Rotates the trunk to the same side
+909	Compresses the abdomen (“sucking the belly in”)
+910	Subcostal and L1–L4
+911	Lateral flexion of the trunk
+912	Multifidus
+913	Stabilises and rotates the vertebrae
+914	Extensor digitorum brevis (foot)
+915	Toe extension
+916	Dorsal interossei (foot)
+917	Toe abduction
+918	Masseter
+919	Chewing: elevation of the mandible
+920	Temporalis
+921	Elevation of the mandible
+922	Frontalis
+923	Raises the eyebrows
+924	Orbicularis oculi
+925	Closes the eyelids
+926	Orbicularis oris
+927	Closes the lips
+928	Zygomaticus major
+929	Smiling
+930	Buccinator
+931	Compresses the cheek (whistling)
+932	Atlas (C1)
+933	Sacrum
+934	Conus medullaris (L1–L2)
+935	Lateral pterygoid plate and greater wing of the sphenoid
+936	Neck of the mandibular condyle and articular disc
+937	Medial surface of the lateral pterygoid plate and pyramidal process of the palatine bone
+938	Medial surface of the angle and ramus of the mandible
+939	Medial end of the superciliary arch of the frontal bone
+940	Skin over the middle of the eyebrow
+941	Nasal bone and upper lateral nasal cartilage
+942	Skin between the eyebrows (glabella)
+943	Maxilla, above the canine and incisors
+944	Bridge of the nose and ala of the nose
+945	Infraorbital margin (above the infraorbital foramen)
+946	Skin and muscle of the upper lip
+947	Frontal process of the maxilla
+948	Ala of the nose and upper lip
+949	Lateral surface of the zygomatic bone
+950	Upper lip
+951	Canine fossa of the maxilla
+952	Angle of the mouth (modiolus)
+953	Parotid–masseteric fascia
+954	Oblique line of the mandible
+955	Skin of the lower lip
+956	Incisive fossa of the mandible
+957	Skin of the chin
+958	Lateral two thirds of the superior nuchal line of the occipital bone
+959	Epicranial aponeurosis
+960	Helix of the auricle
+961	Upper part of the auricle
+962	Mastoid process of the temporal bone
+963	Posterior surface of the auricle
+964	Styloid process of the temporal bone
+965	Side and underside of the tongue
+966	Palatine aponeurosis
+967	Lateral margin of the tongue
+968	Pyramidal eminence on the posterior wall of the middle ear
+969	Neck of the stapes
+970	Cartilaginous part of the auditory tube and greater wing of the sphenoid
+971	Handle of the malleus
+972	Inner surface of the lower ribs near their angles
+973	Inner surface of the 2nd or 3rd rib above
+974	Body of the pubis and pubic crest
+975	Linea alba
+976	Lateral surfaces of the bodies of T12–L1
+977	Iliopubic eminence and pecten pubis
+978	Lower border of the internal oblique and inguinal ligament
+979	Fascia of the spermatic cord
+980	Medial surface of the ischial ramus
+981	Perineal body
+982	Perineal body and median raphe
+983	Fascia of the bulb and corpus spongiosum
+984	Ischial tuberosity and ischial ramus
+985	Crus of the corpus cavernosum
+986	Inferior pubic ramus
+987	Around the urethra (periurethral)
+988	Flexor retinaculum and palmar aponeurosis
+989	Skin of the ulnar border of the palm
+990	Anterior surface of the distal femur
+991	Suprapatellar bursa
+992	Posterior surface of the distal humerus
+993	Capsule of the elbow joint
+994	Pterygoid hamulus, pterygomandibular raphe, mylohyoid line of the mandible, side of the tongue
+995	Pharyngeal tubercle of the occipital bone and median pharyngeal raphe
+996	Stylohyoid ligament, greater and lesser horns of the hyoid
+997	Median pharyngeal raphe
+998	Oblique line of the thyroid cartilage and side of the cricoid cartilage
+999	Hard palate and palatine aponeurosis
+1000	Lateral wall of the pharynx and posterior border of the thyroid cartilage
+1001	Cartilaginous part of the auditory tube
+1002	Blends with palatopharyngeus in the lateral wall of the pharynx
+1003	Medial surface of the styloid process of the temporal bone
+1004	Posterior and superior borders of the thyroid cartilage, with palatopharyngeus
+1005	Aponeurosis of the external oblique
+1006	Lateral lip of the intertubercular (bicipital) groove of the humerus
+1007	Medial half of the clavicle
+1008	Sternum and costal cartilages 1–6
+1009	Ribs 3–5
+1010	Coracoid process of the scapula
+1011	1st rib and its cartilage
+1012	Undersurface of the clavicle
+1013	Outer surfaces of ribs 1–8/9
+1014	Anterior surface of the medial border of the scapula
+1015	Lateral third of the clavicle
+1016	Deltoid tuberosity of the humerus
+1017	Acromion
+1018	Spine of the scapula
+1019	Supraspinous fossa of the scapula
+1020	Greater tubercle of the humerus (superior facet)
+1021	Infraspinous fossa of the scapula
+1022	Greater tubercle of the humerus (middle facet)
+1023	Lateral border of the scapula (upper 2/3)
+1024	Greater tubercle of the humerus (inferior facet)
+1025	Inferior angle of the scapula
+1026	Medial lip of the intertubercular groove
+1027	Medial surface of the mid-humerus
+1028	Occipital bone, nuchal ligament
+1029	Spinous processes C7–T3
+1030	Acromion and spine of the scapula
+1031	Spinous processes T4–T12
+1032	Root of the spine of the scapula
+1033	Spinous processes T2–T5
+1034	Medial border of the scapula (below the spine)
+1035	Spinous processes C7–T1
+1036	Medial border of the scapula (at the level of the spine)
+1037	Supraglenoid tubercle of the scapula
+1038	Radial tuberosity and bicipital aponeurosis
+1039	Anterior surface of the lower half of the humerus
+1040	Coronoid process and tuberosity of the ulna
+1041	Infraglenoid tubercle of the scapula
+1042	Olecranon
+1043	Posterior humerus (above the radial groove)
+1044	Posterior humerus (below the radial groove)
+1045	Lateral epicondyle of the humerus
+1046	Lateral surface of the olecranon and ulna
+1047	Medial epicondyle of the humerus
+1048	Middle of the lateral surface of the radius
+1049	Coronoid process of the ulna
+1050	Anterior surface of the distal quarter of the ulna
+1051	Anterior surface of the distal quarter of the radius
+1052	Lateral epicondyle of the humerus and supinator crest of the ulna
+1053	Upper third of the radius
+1054	Base of the 2nd (and 3rd) metacarpal
+1055	Palmar aponeurosis
+1056	Pisiform, hook of hamate, base of the 5th metacarpal
+1057	Olecranon and posterior border of the ulna
+1058	Medial epicondyle, coronoid process, radius
+1059	Middle phalanges of fingers 2–5
+1060	Anterior and medial surfaces of the ulna, interosseous membrane
+1061	Bases of the distal phalanges of fingers 2–5
+1062	Anterior surface of the radius and interosseous membrane
+1063	Base of the distal phalanx of the thumb
+1064	Lateral supracondylar ridge of the humerus
+1065	Styloid process of the radius
+1066	Base of the 2nd metacarpal (dorsal)
+1067	Base of the 3rd metacarpal (dorsal)
+1068	Lateral epicondyle and posterior border of the ulna
+1069	Base of the 5th metacarpal
+1070	Extensor expansions of fingers 2–5 (middle and distal phalanges)
+1071	Extensor expansion of the little finger
+1072	Posterior surface of the ulna and interosseous membrane
+1073	Extensor expansion of the index finger
+1074	Posterior surfaces of the ulna, radius and interosseous membrane
+1075	Base of the 1st metacarpal
+1076	Posterior surface of the radius and interosseous membrane
+1077	Base of the proximal phalanx of the thumb
+1078	Scaphoid, trapezium, flexor retinaculum
+1079	Base of the proximal phalanx of the thumb (radial side)
+1080	Flexor retinaculum, trapezium, trapezoid, capitate
+1081	Flexor retinaculum and trapezium
+1082	Trapezium and flexor retinaculum
+1083	Radial border of the 1st metacarpal
+1084	Capitate and bases of the 2nd–3rd metacarpals
+1085	Base of the proximal phalanx of the thumb (ulnar side)
+1086	Palmar surface of the 3rd metacarpal
+1087	Pisiform bone
+1088	Base of the proximal phalanx of the little finger
+1089	Hook of the hamate
+1090	Ulnar border of the 5th metacarpal
+1091	Tendons of flexor digitorum profundus
+1092	Extensor expansions of fingers 2–5 (radial side)
+1093	2nd, 4th and 5th metacarpals
+1094	Proximal phalanges and extensor expansions of fingers 2, 4 and 5
+1095	Adjacent surfaces of the metacarpals
+1096	Proximal phalanges of fingers 2–4
+1097	Manubrium of the sternum and medial third of the clavicle
+1098	Mastoid process and superior nuchal line
+1099	Anterior tubercles of the transverse processes C3–C6
+1100	Scalene tubercle of the 1st rib
+1101	Posterior tubercles of the transverse processes C2–C7
+1102	Upper surface of the 1st rib
+1103	Posterior tubercles of the transverse processes C4–C6
+1104	Outer surface of the 2nd rib
+1105	Transverse processes C3–C5
+1106	Anterior tubercle of the atlas
+1107	Bodies of T1–T3
+1108	Transverse processes C5–C6
+1109	Bodies of C5–T3
+1110	Bodies of C2–C4
+1111	Transverse processes C3–C6
+1112	Basilar part of the occipital bone
+1113	Lateral mass of the atlas
+1114	Transverse process of the atlas
+1115	Jugular process of the occipital bone
+1116	Spinous process of the axis
+1117	Inferior nuchal line (lateral part)
+1118	Posterior tubercle of the atlas
+1119	Inferior nuchal line (medial part)
+1120	Occipital bone (between the nuchal lines)
+1121	Nuchal ligament, spinous processes C7–T3
+1122	Spinous processes T3–T6
+1123	Transverse processes C1–C3
+1124	Transverse processes C7–T6 and articular processes C4–C6
+1125	Transverse processes T1–T6
+1126	Spinous processes C2–C5
+1127	Transverse processes T6–T10
+1128	Spinous processes C6–T4
+1129	Transverse processes T1–T5 and articular processes C4–C7
+1130	Mastoid process
+1131	Transverse processes C2–C6
+1132	Sacrum, iliac crest, lumbar vertebrae
+1133	Transverse processes of the thoracic vertebrae and ribs 3–12
+1134	Angles of ribs 3–6
+1135	Transverse processes C4–C6
+1136	Angles of ribs 7–12
+1137	Angles of ribs 1–6 and transverse process of C7
+1138	Sacrum and iliac crest
+1139	Angles of ribs 6–12
+1140	Spinous processes L1–L2 and T11–T12
+1141	Spinous processes T2–T8
+1142	Spinous processes T11–L2
+1143	Transverse processes of the cervical vertebrae
+1144	Base of the spinous process of the vertebra above
+1145	Transverse processes of the thoracic vertebrae
+1146	Mammillary processes of the lumbar vertebrae
+1147	Thoracic spinous processes
+1148	Spinous process of the vertebra above
+1149	Spinous processes C3–T1
+1150	Lumbar spinous processes
+1151	Anterior tubercles of the transverse processes
+1152	Anterior tubercle of the vertebra above
+1153	Posterior tubercles of the transverse processes
+1154	Posterior tubercle of the vertebra above
+1155	Lumbar transverse processes
+1156	Transverse process of the vertebra above
+1157	Accessory processes of the lumbar vertebrae
+1158	Mammillary process of the vertebra above
+1159	Transverse processes C7–T11
+1160	The rib immediately below
+1161	Transverse processes T7–T10
+1162	The second rib below
+1163	Manubrium of the sternum and clavicle
+1164	Body of the hyoid bone
+1165	Manubrium of the sternum
+1166	Oblique line of the thyroid cartilage
+1167	Greater horn and body of the hyoid
+1168	Superior border of the scapula
+1169	Inferior mental spine of the mandible
+1170	Mastoid notch (posterior belly)
+1171	Digastric fossa of the mandible; intermediate tendon to the hyoid
+1172	Mylohyoid line of the mandible
+1173	Body of the hyoid and median raphe
+1174	Fascia over pectoralis major and deltoid
+1175	Lower border of the mandible and skin of the lower cheek
+1176	Superior mental spine of the mandible
+1177	Dorsum of the tongue and body of the hyoid
+1178	Body and greater horn of the hyoid
+1179	Side of the tongue
+1180	Petrous part of the temporal bone and auditory tube
+1181	Scaphoid fossa of the sphenoid and auditory tube
+1182	Palatine aponeurosis (around the hamulus)
+1183	Posterior nasal spine of the palatine bone
+1184	Mucosa of the uvula
+1185	Apex of the arytenoid cartilage
+1186	Lateral margin of the epiglottis
+1187	Muscular process of the arytenoid
+1188	Apex of the opposite arytenoid
+1189	Posterior surface of the arytenoid
+1190	Posterior surface of the opposite arytenoid
+1191	Arch of the cricoid cartilage
+1192	Posterior surface of the cricoid lamina
+1193	Inner surface of the thyroid cartilage
+1194	Anterior surface of the arytenoid
+1195	Angle of the thyroid cartilage
+1196	Vocal process of the arytenoid
+1197	Inferior horn of the thyroid cartilage
+1198	Lower border of the thyroid cartilage
+1199	Common tendinous ring
+1200	Sclera (superior, behind the cornea)
+1201	Sclera (inferior)
+1202	Sclera (medial)
+1203	Sclera (lateral)
+1204	Body of the sphenoid (above the optic canal)
+1205	Sclera (posterior superolateral quadrant), via the trochlea
+1206	Orbital surface of the maxilla
+1207	Sclera (posterior inferolateral quadrant)
+1208	Lesser wing of the sphenoid
+1209	Skin and tarsal plate of the upper eyelid
+1210	Xiphoid process, ribs 7–12, L1–L3 (crura)
+1211	Central tendon
+1212	Lower border of the rib above
+1213	Upper border of the rib below (fibres run down and forwards)
+1214	Upper border of the rib below
+1215	Inner surface of the rib
+1216	Inner surface of the rib above
+1217	Posterior surface of the lower sternum and xiphoid
+1218	Costal cartilages 2–6
+1219	Ribs 2–5
+1220	Ribs 9–12
+1221	Outer surfaces of ribs 5–12
+1222	Iliac crest, linea alba, pubic tubercle (inguinal ligament)
+1223	Bodies of T12–L5, intervertebral discs and transverse processes L1–L5
+1224	Lesser trochanter of the femur
+1225	Iliac fossa
+1226	Ischial spine
+1227	Lateral border of the lower sacrum and coccyx
+1228	Tendinous arch of levator ani and ischial spine
+1229	Coccyx and anococcygeal ligament
+1230	Posterior surface of the pubis
+1231	Sling behind the rectum (with the opposite side)
+1232	Anococcygeal ligament
+1233	Ischial tuberosity
+1234	Posterior ilium, sacrum, coccyx, sacrotuberous ligament
+1235	Gluteal tuberosity of the femur and iliotibial tract
+1236	Outer surface of the ilium (between the anterior and posterior gluteal lines)
+1237	Lateral surface of the greater trochanter
+1238	Outer surface of the ilium (between the anterior and inferior gluteal lines)
+1239	Anterior surface of the greater trochanter
+1240	Anterior superior iliac spine
+1241	Iliotibial tract (to Gerdy’s tubercle of the tibia)
+1242	Anterior surface of the sacrum
+1243	Apex of the greater trochanter
+1244	Inner surface of the obturator membrane and surrounding bone
+1245	Medial surface of the greater trochanter
+1246	Greater trochanter (with obturator internus)
+1247	Ischial tuberosity (upper part)
+1248	Lateral border of the ischial tuberosity
+1249	Quadrate tubercle (intertrochanteric crest)
+1250	Outer surface of the obturator membrane and surrounding bone
+1251	Trochanteric fossa of the femur
+1252	Anterior inferior iliac spine and upper rim of the acetabulum
+1253	Base of the patella and, via the patellar ligament, tibial tuberosity
+1254	Upper intertrochanteric line, greater trochanter, gluteal tuberosity and lateral lip of the linea aspera
+1255	Patella (lateral border) and, via the patellar ligament, tibial tuberosity
+1256	Intertrochanteric line, spiral line, medial lip of the linea aspera and medial supracondylar line
+1257	Patella (medial border) and, via the patellar ligament, tibial tuberosity
+1258	Anterior and lateral surfaces of the femoral shaft (upper 2/3)
+1259	Medial surface of the upper tibia (pes anserinus)
+1260	Pecten of the pubis
+1261	Pectineal line of the femur
+1262	Body of the pubis (below the pubic tubercle)
+1263	Middle third of the linea aspera
+1264	Body and inferior ramus of the pubis
+1265	Upper part of the linea aspera
+1266	Inferior pubic ramus, ischial ramus and ischial tuberosity
+1267	Linea aspera and adductor tubercle
+1268	Head of the fibula
+1269	Lateral lip of the linea aspera
+1270	Posterior surface of the medial tibial condyle
+1271	Lateral condyle of the femur
+1272	Posterior surface of the tibia (above the soleal line)
+1273	Lateral tibial condyle, anterior surface of the fibula, interosseous membrane
+1274	Extensor expansions of toes 2–5
+1275	Middle of the anterior surface of the fibula and interosseous membrane
+1276	Base of the distal phalanx of the big toe
+1277	Dorsal surface of the calcaneus
+1278	Base of the proximal phalanx of the big toe
+1279	Calcaneal tuberosity (Achilles tendon)
+1280	Medial condyle of the femur
+1281	Head and upper posterior fibula, soleal line of the tibia
+1282	Lateral supracondylar line of the femur
+1283	Calcaneal tuberosity
+1284	Posterior surface of the tibia
+1285	Posterior surface of the fibula (lower 2/3)
+1286	Medial process of the calcaneal tuberosity
+1287	Base of the proximal phalanx of the big toe (medial)
+1288	Base of the proximal phalanx of the 5th toe
+1289	Plantar surface of the calcaneus
+1290	Tendon of flexor digitorum longus
+1291	Cuboid and lateral cuneiform
+1292	Base of the proximal phalanx of the big toe (lateral)
+1293	Bases of the 2nd–4th metatarsals
+1294	Metatarsophalangeal ligaments of toes 3–5
+1295	Base of the 5th metatarsal
+1296	Long plantar ligament
+1297	5th metatarsal
+1298	Extensor expansion of the 2nd toe
+1299	Tendons of flexor digitorum longus
+1300	Extensor expansion of the 3rd toe
+1301	Extensor expansion of the 4th toe
+1302	Extensor expansion of the 5th toe
+1303	Medial surface of the 3rd metatarsal
+1304	Base of the proximal phalanx of the 3rd toe (medial)
+1305	Medial surface of the 4th metatarsal
+1306	Base of the proximal phalanx of the 4th toe (medial)
+1307	Medial surface of the 5th metatarsal
+1308	Base of the proximal phalanx of the 5th toe (medial)
+1309	Transverse processes C1–C4
+1310	Superior angle and medial border of the scapula (above the spine)
+1311	Subscapular fossa
+1312	Lesser tubercle of the humerus
+1313	Lateral condyle and upper 2/3 of the lateral surface of the tibia, interosseous membrane
+1314	Medial cuneiform and base of the 1st metatarsal
+1315	Posterior surfaces of the tibia, fibula and interosseous membrane
+1316	Navicular tuberosity, cuneiforms, bases of the 2nd–4th metatarsals
+1317	Head and upper 2/3 of the lateral surface of the fibula
+1318	Medial cuneiform and base of the 1st metatarsal (from the sole)
+1319	Lower 2/3 of the lateral surface of the fibula
+1320	Tuberosity of the base of the 5th metatarsal
+1321	Lower third of the anterior surface of the fibula
+1322	Dorsal surface of the base of the 5th metatarsal
+1323	Spinous processes T7–L5, thoracolumbar fascia, iliac crest, ribs 9–12
+1324	Floor of the intertubercular groove of the humerus
+1325	Pubic crest and pubic symphysis
+1326	Xiphoid process and costal cartilages 5–7
+1327	Thoracolumbar fascia, iliac crest, inguinal ligament
+1328	Ribs 10–12, linea alba, pubic crest
+1329	Costal cartilages 7–12, thoracolumbar fascia, iliac crest
+1330	Linea alba and pubic crest
+1331	Iliac crest
+1332	12th rib and transverse processes L1–L4
+1333	Sacrum, lumbar mammillary processes, thoracic transverse processes, cervical articular processes C4–C7
+1334	Spinous processes 2–4 vertebrae higher
+1335	Dorsal surface of the calcaneus
+1336	Tendons of the long extensor (toes 2–4)
+1337	Adjacent surfaces of the metatarsals
+1338	Zygomatic arch
+1339	Lateral surface of the angle and ramus of the mandible
+1340	Temporal fossa and temporal fascia
+1341	Coronoid process of the mandible
+1342	Skin of the eyebrows
+1343	Medial orbital margin (frontal process of the maxilla, lacrimal bone)
+1344	Skin around the orbit and eyelids
+1345	Maxilla and mandible (near the midline) and neighbouring muscles
+1346	Skin and mucosa of the lips
+1347	Zygomatic bone
+1348	Angle of the mouth
+1349	Alveolar processes of the maxilla and mandible, pterygomandibular raphe
+1350	Angle of the mouth and lips
+1351	Achilles (calcaneal) tendon
+1352	Quadriceps tendon → patellar ligament
+1353	Triceps tendon
+1354	Tendon of the long head of biceps (inside the shoulder joint)
+1355	Distal biceps tendon and bicipital aponeurosis
+1356	Rotator cuff tendon
+1357	Biceps femoris tendon (lateral hamstring)
+1358	Pes anserinus (common tendon of sartorius, gracilis and semitendinosus)
+1359	Semimembranosus tendon
+1360	Tibialis anterior tendon
+1361	Tibialis posterior tendon (behind the medial malleolus)
+1362	Fibularis tendon (behind the lateral malleolus)
+1363	Long tendon to the toes or fingers
+1364	Finger flexor tendons (carpal tunnel)
+1365	Finger extensor tendons
+1366	Palmaris longus tendon
+1367	Tendon of a wrist muscle
+1368	Thumb tendon (anatomical snuffbox for the extensors)
+1369	Iliopsoas tendon
+1370	Gluteal tendon at the greater trochanter
+1371	Brachioradialis tendon
+1372	Neck flexion (small anterior muscles)
+1373	Head and neck flexion
+1374	Elbow flexion · elbow flexors
+1375	Shoulder abduction
+1376	Wrist extension · wrist extensors
+1377	Supination
+1378	Elbow extension · triceps
+1379	Flexion of the distal phalanx of the middle finger · flexor digitorum profundus
+1380	Little finger abduction · abductor digiti minimi
+1381	Intrinsic muscles of the hand
+1382	Intercostals (breathing)
+1383	Upper abdominals: trunk flexion
+1384	Trunk flexion (rectus abdominis)
+1385	Trunk rotation (obliques)
+1386	Trunk flexion (lower abdominals)
+1387	Side bending (quadratus lumborum)
+1388	Abdominal compression (transversus, internal oblique)
+1389	Hip flexion · iliopsoas
+1390	Knee extension · quadriceps
+1391	Ankle dorsiflexion · tibialis anterior
+1392	Foot inversion
+1393	Big toe extension · extensor hallucis longus
+1394	Hip abduction
+1395	Knee flexion (hamstrings)
+1396	Plantar flexion · gastrocnemius, soleus
+1397	Hip extension (gluteus maximus)
+1398	Pelvic floor
+1399	Pelvic floor and external anal sphincter (voluntary contraction, ISNCSCI)
+1400	Coccygeus (rudimentary)
+1401	Brachial plexus (roots, trunks, cords)
+1402	Phrenic nerve
+1403	Dorsal scapular nerve
+1404	Long thoracic nerve
+1405	Suprascapular nerve
+1406	Medial and lateral pectoral nerves
+1407	Thoracodorsal nerve
+1408	Subscapular nerves
+1409	Axillary nerve
+1410	Musculocutaneous nerve
+1411	Median nerve
+1412	Ulnar nerve
+1413	Radial nerve
+1414	Posterior interosseous nerve (deep branch of the radial)
+1415	Superficial branch of the radial nerve (sensory)
+1416	Lumbosacral plexus (roots and lumbosacral trunk)
+1417	Iliohypogastric and ilioinguinal nerves
+1418	Femoral nerve
+1419	Saphenous nerve (sensory branch of the femoral)
+1420	Obturator nerve
+1421	Superior gluteal nerve
+1422	Inferior gluteal nerve
+1423	Sciatic nerve
+1424	Tibial nerve
+1425	Medial plantar nerve
+1426	Lateral plantar nerve
+1427	Common fibular (peroneal) nerve
+1428	Deep fibular nerve
+1429	Superficial fibular nerve
+1430	Pudendal nerve
+1431	Achilles tendon
+1432	Quadriceps tendon
+1433	Biceps tendon
+1434	Tendon of the long head of biceps
+1435	Rotator cuff tendon (supraspinatus)
+1436	Pes anserinus
+1437	Tibialis posterior tendon
+1438	Fibularis longus tendon
+1439	Biceps femoris tendon
+1440	Finger flexor tendons
+1441	Arteries
+1442	Veins
+1443	Heart
+1444	Brain and cranial nerves
+1445	Respiratory
+1446	Digestive and liver
+1447	Urinary and reproductive
+1448	Endocrine glands, spleen, thymus
+1449	Eye and sense organs
+1450	No skin
+1451	Without the superficial muscles
+1452	Without superficial and middle muscles (deep layer)
+1453	No muscles: skeleton, nerves, organs
+1454	Sagittal (midline = 0)
+1455	Head and face
+1456	Neck
+1457	Shoulder and shoulder girdle
+1458	Arm
+1459	Forearm
+1460	Hand
+1461	Chest and abdomen
+1462	Back
+1463	Pelvis, hip and buttock
+1464	Thigh
+1465	Leg
+1466	Foot
+1467	Anterior chamber of the eye
+1468	Anterior ethmoidal nerve
+1469	Choroid
+1470	Ciliary body (corona)
+1471	Ciliary ganglion
+1472	Cornea
+1473	Frontal nerve
+1474	Common tendinous ring (of Zinn)
+1475	Inferior branch of the oculomotor nerve (III)
+1476	Infratrochlear nerve
+1477	Iris
+1478	Lacrimal canaliculus
+1479	Lacrimal gland
+1480	Lacrimal nerve
+1481	Lacrimal lake
+1482	Nasolacrimal duct
+1483	Lens
+1484	Lacrimal sac
+1485	Nasociliary nerve
+1486	Communicating branch of the nasociliary nerve to the ciliary ganglion
+1487	Ophthalmic nerve (V1)
+1488	Optic nerve (II)
+1489	Posterior ethmoidal nerve
+1490	Retina
+1491	Sclera
+1492	Long ciliary nerve
+1493	Short ciliary nerves
+1494	Ciliary zonule (of Zinn)
+1495	Superior branch of the oculomotor nerve (III)
+1496	Superior tarsal plate
+1497	Supraorbital nerve
+1498	Supratrochlear nerve
+1499	Inferior tarsal plate
+1500	Trochlear nerve (IV)
+1501	Vitreous body
+1502	Anterior cerebral artery
+1503	Anterior communicating artery
+1504	Anterior inferior cerebellar artery
+1505	Anterior spinal artery
+1506	Anterior choroidal artery
+1507	Anterior temporal artery
+1508	Insular part of the middle cerebral artery
+1509	Anterior temporal branch of the lateral occipital artery
+1510	Anterolateral central branches of the middle cerebral artery
+1511	Artery of the central sulcus
+1512	Artery of the postcentral sulcus
+1513	Anterior parietal artery
+1514	Artery of the precentral sulcus
+1515	Cuneal branch of the pericallosal artery
+1516	Basilar artery
+1517	Branch of the middle cerebral artery to the angular gyrus
+1518	Branch of the anterior choroidal artery to the internal capsule
+1519	Thalamogeniculate artery
+1520	Callosomarginal artery
+1521	Artery of the splenium (corpus callosum)
+1522	Hypothalamic branch of the posterior communicating artery
+1523	Middle temporal branch of the lateral occipital artery
+1524	Middle internal frontal branch of the callosomarginal artery
+1525	Internal carotid artery
+1526	Lateral branch of the superior cerebellar artery
+1527	Lateral branch of the pontine arteries
+1528	Lateral frontobasal artery
+1529	Lateral occipital artery
+1530	Medial branch of the superior cerebellar artery
+1531	Medial branch of the pontine arteries
+1532	Medial frontobasal artery
+1533	Medial occipital artery
+1534	Sphenoidal part of the middle cerebral artery
+1535	Middle temporal branch of the middle cerebral artery
+1536	Ophthalmic artery
+1537	Paracentral branch of the callosomarginal artery
+1538	Pericallosal artery
+1539	Posterior inferior cerebellar artery
+1540	Temporal polar artery
+1541	Posterior communicating artery
+1542	Postcommunicating part of the posterior cerebral artery
+1543	Posterior parietal artery
+1544	Posterior temporal branch of the middle cerebral artery
+1545	Inferior terminal branch of the middle cerebral artery
+1546	Posterior temporal branches of the lateral occipital artery
+1547	Thalamoperforating artery
+1548	Posteromedial central branches of the posterior cerebral artery
+1549	Posterior internal frontal branch of the callosomarginal artery
+1550	Precommunicating part of the posterior cerebral artery
+1551	Prefrontal artery
+1552	Vertebral artery
+1553	Superior cerebellar artery
+1554	Posterior medial choroidal artery
+1555	Superior vermian branch of the superior cerebellar artery
+1556	Temporo-occipital branch of the middle cerebral artery
+1557	Third ventricle (brain)
+1558	Fourth ventricle (brain)
+1559	Angular gyrus
+1560	Anterior commissure (brain)
+1561	Brachium of the superior colliculus
+1562	Central canal of the spinal cord
+1563	Cerebral aqueduct (of Sylvius)
+1564	Cingulate gyrus
+1565	Commissure of the fornix
+1566	Corpus callosum
+1567	Habenula
+1568	Inferior frontal gyrus
+1569	Inferior temporal gyrus
+1570	Insula
+1571	Internal capsule
+1572	Interventricular foramen (of Monro)
+1573	Amygdala
+1574	Caudate nucleus
+1575	Choroid plexus
+1576	Fornix
+1577	Globus pallidus
+1578	White matter of the hemisphere
+1579	Hippocampus
+1580	Hypothalamus
+1581	Brachium of the inferior colliculus
+1582	Inferior colliculus
+1583	Interpeduncular fossa
+1584	Lamina terminalis
+1585	Lateral geniculate body
+1586	Lateral ventricle (brain)
+1587	Mammillary body
+1588	Medulla oblongata
+1589	Midbrain
+1590	Optic chiasm
+1591	Optic tract
+1592	Cerebral peduncle
+1593	Pons
+1594	Putamen
+1595	Stria medullaris of the thalamus
+1596	Stria terminalis
+1597	Superior colliculus
+1598	Tuber cinereum
+1599	Cerebellum
+1600	Thalamus
+1601	Fusiform gyrus
+1602	Parahippocampal gyrus
+1603	Middle frontal gyrus
+1604	Middle temporal gyrus
+1605	Occipital lobe
+1606	Orbital gyri
+1607	Pineal gland
+1608	Pituitary gland
+1609	Postcentral gyrus (sensory cortex)
+1610	Posterior commissure (brain)
+1611	Precentral gyrus (motor cortex)
+1612	Medial geniculate body
+1613	Septum pellucidum
+1614	Superior frontal gyrus
+1615	Superior parietal lobule
+1616	Superior temporal gyrus – anterior part
+1617	Superior temporal gyrus – posterior part
+1618	Supramarginal gyrus
+1619	Tentorium cerebelli
+1620	Coeliac trunk
+1621	Portal vein
+1622	Liver – segment IX
+1623	Branch of the middle hepatic vein
+1624	Lobar branch of the hepatic artery
+1625	Bile duct of the caudate lobe
+1626	Pancreas
+1627	Pancreatic duct (of Wirsung)
+1628	Portal vein branch to the caudate lobe
+1629	Hepatic artery branch to the caudate lobe
+1630	Superior mesenteric artery
+1631	Thoracic aorta
+1632	Abdominal aorta
+1633	Bronchial artery
+1634	Oesophageal artery
+1635	Supreme intercostal artery
+1636	Superior epigastric artery
+1637	Internal thoracic artery
+1638	Lateral thoracic artery
+1639	1st posterior intercostal artery
+1640	2nd posterior intercostal artery
+1641	Posterior intercostal arteries
+1642	Subcostal artery
+1643	Musculophrenic artery
+1644	Accessory hemiazygos vein
+1645	Anterior intercostal veins
+1646	Supreme intercostal vein
+1647	Subcostal vein
+1648	Musculophrenic vein
+1649	Internal thoracic vein
+1650	Marginal colic artery
+1651	Ileal branch of the ileocolic artery
+1652	Renal artery
+1653	Anterior segmental artery
+1654	Superior segmental branch of the renal artery
+1655	Inferior segmental branch of the renal artery
+1656	Posterior segmental branch of the renal artery
+1657	Dorsalis pedis artery
+1658	Deep dorsal vein of the penis
+1659	Descending branch of the lateral circumflex femoral artery
+1660	Distal perforating artery
+1661	Dorsal venous arch of the foot
+1662	Anterior tibial artery
+1663	Anterior tibial recurrent artery
+1664	Arcuate artery (foot)
+1665	Deep plantar artery
+1666	Descending genicular artery
+1667	Dorsal digital artery of the foot
+1668	Femoral artery
+1669	Inferior lateral genicular artery
+1670	Inferior medial genicular artery
+1671	Lateral circumflex femoral artery
+1672	Lateral plantar artery
+1673	Superior lateral genicular artery
+1674	Lateral tarsal artery
+1675	Medial plantar artery
+1676	Superior medial genicular artery
+1677	Middle genicular artery
+1678	Plantar arch
+1679	Popliteal artery
+1680	Posterior tibial artery
+1681	Superficial branch of the medial plantar artery
+1682	Perforating arteries (thigh)
+1683	Calcaneal branches of the posterior tibial artery
+1684	Common plantar digital arteries
+1685	Dorsal digital arteries
+1686	Proper plantar digital arteries
+1687	Plantar metatarsal artery
+1688	Anterior tibial vein
+1689	Deep femoral vein
+1690	Perforating veins
+1691	Femoral vein
+1692	Great saphenous vein
+1693	Genicular vein
+1694	Branch of the plantar venous arch
+1695	Popliteal vein
+1696	Posterior tibial vein
+1697	Plantar digital veins
+1698	Small saphenous vein
+1699	Superficial epigastric vein
+1700	Plantar venous arch
+1701	Fibular vein
+1702	Dorsal digital veins
+1703	Dorsal metacarpal vein
+1704	Lateral circumflex femoral vein
+1705	Medial circumflex femoral vein
+1706	Plantar metatarsal vein
+1707	Superficial dorsal vein of the penis
+1708	Inferior thyroid artery
+1709	Acromial branch of the thoracoacromial artery
+1710	Anterior circumflex humeral artery
+1711	Anterior circumflex humeral vein
+1712	Anterior interosseous artery
+1713	Inferior ulnar collateral artery
+1714	Axillary artery
+1715	Axillary vein
+1716	Basilic vein
+1717	Brachial artery
+1718	Cephalic vein
+1719	Circumflex scapular artery
+1720	Circumflex scapular vein
+1721	Common interosseous artery
+1722	Costocervical trunk
+1723	Deep brachial artery
+1724	Deep cervical artery
+1725	Deep palmar arch
+1726	Dorsal venous network of the hand
+1727	Deep palmar venous arch
+1728	Deltoid branch of the thoracoacromial artery
+1729	Dorsal carpal branch of the radial artery
+1730	Dorsal scapular artery
+1731	Lateral thoracic vein
+1732	Median antebrachial vein
+1733	Median cubital vein
+1734	Dorsal carpal branch of the ulnar artery
+1735	Palmar metacarpal artery
+1736	Palmar metacarpal vein
+1737	Posterior circumflex humeral artery
+1738	Posterior ulnar recurrent artery
+1739	Radial artery
+1740	Radial recurrent artery
+1741	Radial vein
+1742	Recurrent interosseous artery
+1743	Subscapular artery
+1744	Subscapular vein
+1745	Superficial palmar arch
+1746	Superficial palmar venous arch
+1747	Suprascapular vein
+1748	Suprascapular artery
+1749	Thoracoacromial artery
+1750	Thoracodorsal artery
+1751	Thoracodorsal vein
+1752	Thyrocervical trunk
+1753	Superficial cervical artery
+1754	Transverse cervical artery
+1755	Ulnar artery
+1756	Anterior ulnar recurrent artery
+1757	Ulnar vein
+1758	Radial collateral artery
+1759	Medial brachial vein
+1760	Radial artery of the index finger
+1761	1st common palmar digital artery
+1762	2nd common palmar digital artery
+1763	3rd common palmar digital artery
+1764	Proper palmar digital vein of the little finger
+1765	Common palmar digital vein
+1766	Proper palmar digital vein of the index finger
+1767	Proper palmar digital vein of the middle finger
+1768	Proper palmar digital vein of the ring finger
+1769	Pectoral branch of the thoracoacromial artery
+1770	Middle collateral artery (branch of the deep brachial)
+1771	Medial proper palmar digital artery of the index finger
+1772	Lateral proper palmar digital artery of the middle finger
+1773	Lateral proper palmar digital artery of the ring finger
+1774	Lateral proper palmar digital artery of the little finger
+1775	4th common palmar digital artery
+1776	Princeps pollicis artery
+1777	Dorsal metacarpal arteries
+1778	Medial proper palmar digital artery of the middle finger
+1779	Medial proper palmar digital artery of the ring finger
+1780	Superior ulnar collateral artery
+1781	Liver – segment VII
+1782	Middle hepatic vein
+1783	Hepatic vein
+1784	Anterior cusp of the pulmonary valve
+1785	Anterior cusp of the mitral valve
+1786	Anterior cusp of the tricuspid valve
+1787	Ventricular cavity
+1788	Atrial cavity
+1789	Posterior cusp of the aortic valve
+1790	Posterior cusp of the pulmonary valve
+1791	Ventricular wall (myocardium)
+1792	Posterior cusp of the mitral valve
+1793	Posterior cusp of the tricuspid valve
+1794	Anterior cusp of the aortic valve
+1795	Septal cusp of the tricuspid valve
+1796	Atrial wall (heart)
+1797	Inferior lingular bronchus
+1798	Medial basal segmental bronchus
+1799	Anterior segmental bronchus
+1800	Apical segmental bronchus
+1801	Lateral basal segmental bronchus
+1802	Posterior basal segmental bronchus
+1803	Posterior segmental bronchus
+1804	Superior segmental bronchus
+1805	Lateral segmental bronchus
+1806	Main bronchus
+1807	Medial segmental bronchus
+1808	Anterior basal segmental bronchus
+1809	Superior lingular bronchus
+1810	Main bronchus (proper)
+1811	Trachea
+1812	Lateral nasal cartilage
+1813	Septal nasal cartilage
+1814	Spleen
+1815	Splenic artery
+1816	Oesophagus
+1817	Stomach
+1818	Vermiform appendix
+1819	Ascending colon
+1820	Descending colon
+1821	Free taenia coli
+1822	Mesocolic taenia
+1823	Omental taenia
+1824	Rectum
+1825	Transverse colon
+1826	Duodenum
+1827	Ileum – proximal part
+1828	Ileum – middle part
+1829	Ileum – distal part
+1830	Ileocaecal junction
+1831	Jejunum – proximal part
+1832	Jejunum – middle part
+1833	Jejunum – distal part
+1834	Pancreatic parenchyma
+1835	Pancreatic ducts
+1836	Anterior interventricular (left anterior descending) branch of the left coronary artery
+1837	1st anterior branch of the anterior interventricular branch
+1838	Diagonal branch of the left anterior descending branch
+1839	3rd anterior branch of the anterior interventricular branch
+1840	Conus branch of the anterior interventricular branch
+1841	2nd anterior branch of the anterior interventricular branch
+1842	Circumflex branch of the coronary artery
+1843	Coronary sinus
+1844	Great cardiac vein
+1845	Anterior interventricular vein
+1846	Marginal branch of the coronary artery
+1847	Conus artery
+1848	1st anterior ventricular branch of the coronary artery
+1849	Middle cardiac vein
+1850	Posterior interventricular branch of the coronary artery
+1851	Posterior vein of the left ventricle
+1852	Marginal vein (heart)
+1853	1st posterior ventricular branch of the coronary artery
+1854	Coronary artery
+1855	Small cardiac vein
+1856	Anterior cardiac vein
+1857	Septal branch of the anterior interventricular branch
+1858	1st septal branch of the posterior interventricular branch
+1859	2nd septal branch of the posterior interventricular branch
+1860	Tongue
+1861	Sublingual gland
+1862	Submandibular gland
+1863	Epiglottis
+1864	External ear (auricle)
+1865	Caudate lobe of the liver
+1866	Gallbladder
+1867	Liver – segment II
+1868	Liver – segment III
+1869	Liver – segment IV
+1870	Liver – segment V
+1871	Liver – segment VI
+1872	Liver – segment VIII
+1873	Posterior basal segmental artery
+1874	Lateral basal segmental artery
+1875	Anterior basal segmental artery (lung)
+1876	Medial basal segmental artery
+1877	Superior segmental artery
+1878	Inferior lingular artery
+1879	Superior lingular artery
+1880	Posterior segmental artery
+1881	Apical segmental artery
+1882	Pulmonary artery
+1883	Superior pulmonary vein
+1884	Posterior segmental vein
+1885	Anterior segmental vein
+1886	Inferior lingular vein
+1887	Apical segmental vein
+1888	Superior lingular vein
+1889	Inferior pulmonary vein
+1890	Posterior basal segmental vein
+1891	Lateral basal segmental vein
+1892	Anterior basal segmental vein (lung)
+1893	Pulmonary trunk
+1894	Apical part of the apical segmental artery
+1895	Apical part of the posterior segmental artery
+1896	Posterior part of the posterior segmental artery
+1897	Upper lobe artery (lung)
+1898	Posterior branch of the anterior segmental artery
+1899	Anterior branch of the anterior segmental artery
+1900	Anterior part of the apical segmental artery
+1901	Anterior branch of the lateral segmental artery
+1902	Posterior branch of the lateral segmental artery
+1903	Superior branch of the medial segmental artery
+1904	Inferior branch of the medial segmental artery
+1905	Lateral branch of the superior segmental artery
+1906	Medial branch of the superior segmental artery
+1907	Superior branch of the superior segmental artery
+1908	Lateral branch of the anterior basal segmental artery
+1909	Basal branch of the anterior basal segmental artery
+1910	Lateral branch of the lateral basal segmental artery
+1911	Medial basal branch of the posterior basal segmental artery
+1912	Accessory branch of the posterior basal segmental artery
+1913	Lateral basal branch of the posterior basal segmental artery
+1914	Inferior part of the anterior segmental vein
+1915	Superior part of the anterior segmental vein
+1916	Superior part of the medial segmental vein
+1917	Trunk of the apical segmental vein
+1918	Inferior part of the medial segmental vein
+1919	Anterior part of the lateral segmental vein
+1920	Posterior part of the lateral segmental vein
+1921	Anterior part of the apical segmental vein
+1922	Superior segmental vein
+1923	Medial basal segmental vein
+1924	Apical part of the apical segmental vein
+1925	Anterior superior bile duct
+1926	Anterior inferior bile duct
+1927	Anterior superior segmental branch of the portal vein
+1928	Anterior inferior segmental branch of the portal vein
+1929	Anterior inferior segmental hepatic artery
+1930	Anterior superior segmental hepatic artery
+1931	Common hepatic artery
+1932	Common hepatic duct
+1933	Cystic duct
+1934	Hepatic artery proper
+1935	Portal vein (prehepatic part)
+1936	Anterior inferior segmental branch of the middle hepatic vein
+1937	Medial inferior segmental branch of the middle hepatic vein
+1938	Lateral superior bile duct
+1939	Lateral inferior bile duct
+1940	Lateral superior segmental hepatic artery
+1941	Lateral inferior segmental hepatic artery
+1942	Duct of the caudate lobe
+1943	Hepatic artery (trunk)
+1944	Hepatic duct
+1945	Lateral inferior segmental branch of the hepatic vein
+1946	Lateral superior segmental branch of the hepatic vein
+1947	Medial superior segmental branch of the hepatic vein
+1948	Portal vein (trunk)
+1949	Medial inferior bile duct
+1950	Medial superior bile duct
+1951	Medial inferior segmental hepatic artery
+1952	Medial superior segmental hepatic artery
+1953	Posterior inferior bile duct
+1954	Posterior superior bile duct
+1955	Posterior inferior segmental branch of the portal vein
+1956	Posterior superior segmental branch of the portal vein
+1957	Posterior inferior segmental hepatic artery
+1958	Posterior superior segmental hepatic artery
+1959	Posterior inferior segmental branch of the hepatic vein
+1960	Posterior superior segmental branch of the hepatic vein
+1961	Anterior superior segmental branch of the hepatic vein
+1962	Lateral inferior segmental branch of the portal vein
+1963	Lateral superior segmental branch of the portal vein
+1964	Medial superior segmental branch of the portal vein
+1965	Medial inferior segmental branch of the portal vein
+1966	Suprarenal (adrenal) gland
+1967	Corpus cavernosum of the penis
+1968	Corpus spongiosum of the penis
+1969	Glans penis
+1970	Ductus (vas) deferens
+1971	Epididymis
+1972	Seminal vesicle
+1973	Testis
+1974	Prostate
+1975	Ureter
+1976	Kidney
+1977	Urethra
+1978	Urinary bladder
+1979	Thymus (lobe)
+1980	Inferior nasal concha
+1981	Mesentery of the small intestine
+1982	Mesoappendix
+1983	Transverse mesocolon
+1984	Ascending branch of the colic artery
+1985	Colic vein
+1986	Anterior inferior pancreaticoduodenal artery
+1987	Anterior caecal artery
+1988	Anterior superior pancreaticoduodenal artery
+1989	Appendicular artery
+1990	Aortic arch
+1991	Ascending aorta
+1992	Ascending branch of the ileocolic artery
+1993	Ileocolic vein
+1994	Azygos vein
+1995	Brachiocephalic trunk
+1996	Bronchial branch of the aortic arch
+1997	Artery to the tail of the pancreas
+1998	Coeliac trunk
+1999	Descending aorta
+2000	Descending branch of the colic artery
+2001	Dorsal pancreatic artery
+2002	Oesophageal branches of the thoracic aorta
+2003	Gastroduodenal artery
+2004	Great pancreatic artery
+2005	Hemiazygos vein
+2006	Ileal artery
+2007	Ileal vein
+2008	Ileocolic artery
+2009	Inferior vena cava
+2010	Inferior mesenteric artery
+2011	Inferior mesenteric vein
+2012	Inferior pancreatic artery
+2013	Inferior pancreaticoduodenal artery
+2014	Inferior phrenic vein
+2015	Anterior branch of the renal artery
+2016	Common iliac artery
+2017	Common iliac vein
+2018	External iliac artery
+2019	Inferior suprarenal artery
+2020	Internal iliac artery
+2021	Internal iliac vein
+2022	Middle suprarenal artery
+2023	Posterior branch of the renal artery
+2024	Renal artery (trunk)
+2025	Renal vein
+2026	Subclavian artery
+2027	Suprarenal vein
+2028	Ureteric branch of the renal artery
+2029	Brachiocephalic vein
+2030	Common carotid artery
+2031	External iliac vein
+2032	Internal jugular vein
+2033	Subclavian vein
+2034	Ascending lumbar vein
+2035	Colic artery
+2036	Dorsal artery of the penis
+2037	Gastric artery
+2038	Gastric vein
+2039	Gastro-omental artery
+2040	Gastro-omental vein
+2041	Iliolumbar vein
+2042	Inferior epigastric artery
+2043	Inferior epigastric vein
+2044	Inferior gluteal vein
+2045	Inferior phrenic artery
+2046	Internal pudendal vein
+2047	Lateral sacral vein
+2048	Obturator vein
+2049	Superficial epigastric artery
+2050	Superior epigastric vein
+2051	Superior gluteal vein
+2052	Testicular artery
+2053	Testicular vein
+2054	Marginal artery of the colon
+2055	Median sacral vein
+2056	Middle colic artery
+2057	Middle colic vein
+2058	Pancreaticoduodenal vein
+2059	Posterior inferior pancreaticoduodenal artery
+2060	Posterior caecal artery
+2061	Posterior superior pancreaticoduodenal artery
+2062	Lumbar vein
+2063	Lumbar artery
+2064	Sigmoid artery
+2065	Sigmoid vein
+2066	Splenic vein
+2067	Superior mesenteric artery (trunk)
+2068	Superior vena cava
+2069	Superior mesenteric vein
+2070	Superior phrenic vein
+2071	Superior rectal artery
+2072	Superior rectal vein
+2073	Breast (mammary gland)
+2074	Uterus
+2075	Ovary
+2076	Uterine (fallopian) tubes
+2077	Vagina
+2078	Skin (female)

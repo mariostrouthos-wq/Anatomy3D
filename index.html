@@ -13,6 +13,85 @@
 <meta name="apple-mobile-web-app-title" content="Ανατομία 3D">
 
 <title>Νωτιαίες ρίζες σε 3D</title>
+<script>
+/* Γλώσσες. Τα ελληνικά είναι η πηγή· κάθε άλλη γλώσσα φορτώνεται από το i18n/<κωδικός>.js (δημιουργείται από το i18n/build.py).
+   Σειρά επιλογής: ?lang=xx στη διεύθυνση, μετά η αποθηκευμένη επιλογή, μετά η γλώσσα της συσκευής, αλλιώς αγγλικά. */
+(function(){
+  var LANGS=[['el','Ελληνικά','el-GR',1],['en','English','en-US',1],['es','Español','es-ES',0],['fr','Français','fr-FR',0],['de','Deutsch','de-DE',0],['it','Italiano','it-IT',0],['pt','Português','pt-BR',0],['ru','Русский','ru-RU',0],['tr','Türkçe','tr-TR',0],['ar','العربية','ar-SA',0],['zh','中文','zh-CN',0]];
+  var ok=function(c,any){ c=String(c||'').toLowerCase().split(/[-_]/)[0]; for(var i=0;i<LANGS.length;i++) if(LANGS[i][0]===c&&(any||LANGS[i][3])) return c; return null; };
+  var q=null, s=null, d=null; try{ q=ok(new URLSearchParams(location.search).get('lang'),1); }catch(e){}
+  try{ s=ok(localStorage.getItem('v3dLang')); }catch(e){}
+  var nl=navigator.languages||[navigator.language]; for(var i=0;i<nl.length&&!d;i++) d=ok(nl[i]);
+  var L=q||s||d||(ok('en')?'en':'el');
+  if(q){ try{ localStorage.setItem('v3dLang',q); }catch(e){} }
+  window.LANG=L; window.LANGS=LANGS; for(var j=0;j<LANGS.length;j++) if(LANGS[j][0]===L) window.SPEECH_LANG=LANGS[j][2];
+  var h=document.documentElement; h.lang=L; h.dir=L==='ar'?'rtl':'ltr';
+  window.I18N={ui:{},data:{}};
+  if(/[?&]collect=1/.test(location.search)) window.__collect=new Set();
+  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=1"><\/script>');
+})();
+</script>
+<script>
+/* Ελληνικό κείμενο της διεπαφής (πηγή για όλες τις μεταφράσεις στο i18n/src/ui.*.js) */
+const UI_EL={
+ title:'Νωτιαίες ρίζες σε 3D', appTitle:'Ανατομία 3D',
+ ordName:(n,p)=>n+'ο '+({C:'αυχενικό',T:'θωρακικό',L:'οσφυϊκό',S:'ιερό',Co:'κοκκυγικό'})[p]+' νωτιαίο νεύρο',
+ exit:'Έξοδος:', exitLow:'έξοδος', prevRoot:'Προηγούμενη ρίζα', nextRoot:'Επόμενη ρίζα',
+ lblMove:'Κύρια κίνηση · μυοτόμιο', lblMus:'Μύες που νευρώνει', lblDerm:'Δερμοτόμιο · αισθητικότητα', lblAsia:'Σημείο ελέγχου ASIA',
+ lblNerves:'Νεύρα', lblReflex:'Αντανακλαστικό', lblTest:'Πώς το ελέγχω', lblNote:'Κλινικά',
+ grpC:'Αυχενικά νεύρα', grpT:'Θωρακικά νεύρα', grpL:'Οσφυϊκά νεύρα', grpS:'Ιερά νεύρα', grpCo:'Κοκκυγικό νεύρο',
+ slow3d:'Το 3D μοντέλο αργεί να φορτώσει. Έλεγξε τη σύνδεση ή δοκίμασε άλλο πρόγραμμα περιήγησης· οι κάρτες και ο πίνακας δουλεύουν κανονικά.',
+ ld1:'Φόρτωση ανατομικού μοντέλου (περίπου 4 MB)…', ld2:'Φόρτωση ανατομικού μοντέλου…', ld3:'Προετοιμασία μυών, οστών και δέρματος…', ld4:'Σύνδεση με τις αρθρώσεις…', ld5:'Δερμοτόμια…',
+ asiaPt:'Σημείο ASIA', origin:'Έκφυση', insertion:'Κατάφυση',
+ tendIns:'Τένοντας κατάφυσης του μυός «{0}»', tendOri:'Τένοντας έκφυσης του μυός «{0}»',
+ phStart:'Αρχική θέση', phMove:'▶ Η κίνηση του μυός', phBack:'Επιστροφή', phNeutral:'Ουδέτερη θέση',
+ myoLbl:'Μυοτόμιο · πάτα για να δεις την κίνηση στο 3D', myoKey:'Βασικός μυς ISNCSCI (βαθμός 0–5)',
+ myoNote:'Τα μυοτόμια επικαλύπτονται: κάθε μυς παίρνει συνήθως 2–3 ρίζες. Στην εξέταση ISNCSCI ελέγχονται 10 βασικοί μύες (Α5–Θ1, Ο2–Ι1) σε κλίμακα 0–5 και 28 σημεία αισθητικότητας με ελαφριά αφή και τσίμπημα (0–2).',
+ myotome:'Μυοτόμιο', keyMus:'βασικός μυς ISNCSCI', myoLit:'{0} μύες της ρίζας φωτίζονται',
+ left:'αριστερά', right:'δεξιά', schem:'σχηματικό σχήμα', belongsL:'ανήκει στον μυ', belongsU:'Ανήκει στον μυ',
+ noAnim:'η κίνηση αυτού του μυός δεν προσομοιώνεται εδώ (πρόσωπο, μάτι, λάρυγγας, γλώσσα, μικρές κινήσεις των δακτύλων του ποδιού)',
+ roots:'Ρίζες', innervates:'Νευρώνει {0} μυς', andOthersN:'και άλλους {0} (φωτισμένοι στο μοντέλο)', andMore:'και άλλους',
+ sensory:'αισθητικό νεύρο, χωρίς μύες', nervHint:'Φαίνονται μόνο οι μύες του νεύρου· πάτα έναν για την κίνησή του ή ✕ για όλους τους μύες',
+ tendonRe:'τένοντ|πους', ldOrg:'Φόρτωση οργάνων (περίπου 4 MB)…', orgErr:'Τα όργανα δεν φόρτωσαν: ',
+ schemTip:'Σχηματικό σχήμα: ο μυς δεν υπάρχει στο BodyParts3D', tapMove:'Πάτα για να δεις την κίνηση', tapNerve:'Πάτα για να ανάψουν οι μύες που νευρώνει', tapSel:'Πάτα για επιλογή',
+ spRootL:'νωτιαία ρίζα', dermL:'δερμοτόμιο', face:'<b>Πρόσωπο</b>: νευρώνεται από το τρίδυμο νεύρο (V), όχι από νωτιαία ρίζα', beneath:'Από κάτω:',
+ loading:'Φόρτωση…', female:'♀ Γυναίκα', male:'♂ Άνδρας', femBody:'Γυναικείο σώμα',
+ femDesc:'δέρμα, μαστοί, μήτρα, ωοθήκες, σάλπιγγες και κόλπος (άνοιξε «Ουροποιητικό και γεννητικό»). Ο σκελετός και οι μύες είναι του ανδρικού μοντέλου αναφοράς.',
+ femErr:'Το γυναικείο μοντέλο δεν φόρτωσε: ', surfNow:'Στην επιφάνεια τώρα',
+ axH:'ύψος {0} cm από το έδαφος', axVert:'περίπου στο ύψος του σπονδύλου {0}', axSac:'περίπου στο ύψος του ιερού οστού',
+ midline:'στη μέση γραμμή', leftMm:'αριστερά {0} mm', rightMm:'δεξιά {0} mm', frontMm:'μπροστά {0} mm', backMm:'πίσω {0} mm', musCut:'Μύες στην τομή',
+ noVoice:'Η συσκευή δεν έχει ελληνική φωνή. Android: Ρυθμίσεις › Προσβασιμότητα › Μετατροπή κειμένου σε ομιλία › Google › εγκατάσταση «Ελληνικά». iPhone: Ρυθμίσεις › Προσβασιμότητα › Εκφωνούμενο περιεχόμενο › Φωνές › Ελληνικά.',
+ noTTS:'Αυτός ο φυλλομετρητής δεν υποστηρίζει εκφώνηση.', voiceTest:'Γεια σου. Έτσι ακούγεται αυτή η φωνή.',
+ and:'και', to:'έως', rootsLbl:'Ρίζες', rootLbl:'Ρίζα', spinalRoot:'Νωτιαία ρίζα',
+ frac:{'1/2':'μισό','1/3':'ένα τρίτο','2/3':'δύο τρίτα','1/4':'ένα τέταρτο','3/4':'τρία τέταρτα'},
+ clRange:'από {0} έως {1} μοίρες', clDeg:'{0} μοίρες', or:'ή',
+ spAct:'Ενέργεια', spNerve:'Νεύρο', spMove:'Κύρια κίνηση', spDerm:'Δερμοτόμιο', spReflex:'Αντανακλαστικό',
+ sndOn:'🔊 Ήχος: ναι', sndOff:'🔇 Ήχος: όχι', sndHello:'Ο ήχος είναι ενεργός. Πάτα έναν μυ, ένα νεύρο ή μια ρίζα για να ακούσεις την περιγραφή.',
+ allBody:'Όλο το σώμα', allBodyL:'όλο το σώμα', micDenied:'Το μικρόφωνο δεν επιτρέπεται εδώ· συνεχίζω με χρόνο σκέψης.',
+ cmd:{next:'επομεν|παρακατω|προχωρα', again:'ξανα|επαναλαβ', stop:'σταματ|τελος|σταμα', pause:'παυσ'},
+ stopw:'του της των τον την το τα ο η οι και με σε στο στη στην απο προσ για ενα μια ριζα ριζεσ νευρο',
+ qNerve:'Ποιο νεύρο νευρώνει τον μυ: {0};', qAct:'Ποια είναι η ενέργεια του μυός: {0};', qOri:'Πού γίνεται η έκφυση του μυός: {0};', qIns:'Πού γίνεται η κατάφυση του μυός: {0};', qRoots:'Από ποιες νωτιαίες ρίζες νευρώνεται ο μυς: {0};',
+ thinkAns:'σκέψου την απάντηση…', qRight:'Σωστά!', qAlmost:'Σχεδόν.', qWrong:'Όχι ακριβώς.', theAns:'Η απάντηση:',
+ progress:'Ολοκλήρωσες {0} από {1}. Συνεχίζουμε.', doneSay:'Τέλος της ενότητας. Μπράβο!',
+ start:'▶ Έναρξη', stop:'■ Διακοπή', stopped:'Σταμάτησε.', startSay:'Ξεκινάμε: {0}, {1} μύες.',
+ quizIntro:'Θα ακούσεις μια ερώτηση, θα έχεις λίγο χρόνο να απαντήσεις φωναχτά και μετά θα ακούσεις τη σωστή απάντηση.',
+ noSR:'Ο φυλλομετρητής δεν έχει αναγνώριση φωνής'
+};
+const GREEK=/[Ͱ-Ͽἀ-῿]/;
+/* ρίζες: Α5 → C5, Θ1 → T1, Ο4 → L4, Ι1 → S1, Κ1 → Co1 (για τις άλλες γλώσσες) */
+const GL=s=>LANG==='el'||s==null?s:String(s).replace(/(^|[^\p{L}])(Κ|Α|Θ|Ο|Ι)(?=\d)/gu,(m,p,l)=>p+{Κ:'Co',Α:'C',Θ:'T',Ο:'L',Ι:'S'}[l]);
+/* μετάφραση δεδομένων: το ελληνικό κείμενο είναι το κλειδί */
+const tr=s=>{ if(s==null||LANG==='el') return s; const v=I18N.data[s]; if(v!=null&&v!=='') return v; const g=GL(s); if(window.__collect&&GREEK.test(g)) __collect.add(s); return g; };
+/* μετάφραση διεπαφής: κλειδί → κείμενο ή συνάρτηση, με {0}, {1} για τιμές */
+const tx=(k,...a)=>{ let v=I18N.ui[k]; if(v==null) v=UI_EL[k]; if(typeof v==='function') return v(...a); if(typeof v!=='string') return v==null?k:v; return a.length?v.replace(/\{(\d)\}/g,(m,i)=>a[+i]!=null?a[+i]:''):v; };
+function i18nStatic(){ if(LANG==='el') return;
+  document.title=tx('title'); const at=document.querySelector('meta[name="apple-mobile-web-app-title"]'); if(at) at.content=tx('appTitle');
+  document.querySelectorAll('[data-t]').forEach(el=>{ const v=I18N.ui[el.dataset.t]; if(v) el.innerHTML=v; else if(window.__collect) __collect.add('@'+el.dataset.t); });
+  const W=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{ const p=n.parentElement; if(!p||p.closest('script,style,[data-t]')) return NodeFilter.FILTER_REJECT; return GREEK.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP; }});
+  const ns=[]; while(W.nextNode()) ns.push(W.currentNode);
+  ns.forEach(n=>{ const t=n.nodeValue, k=t.trim(); const v=tr(k); n.nodeValue=t.replace(k,()=>v); });
+  document.querySelectorAll('[title],[placeholder],[aria-label]').forEach(el=>['title','placeholder','aria-label'].forEach(a=>{ const t=el.getAttribute(a); if(t&&GREEK.test(t)) el.setAttribute(a,tr(t)); })); }
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@500;700;800&family=Noto+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
@@ -42,6 +121,12 @@ button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--rc);outline-offset:2px;border-radius:6px}
 
 .top{display:grid;gap:8px;margin-bottom:14px}
+.toprow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.toprow h1{flex:1 1 auto}
+.langw{flex:none;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 4px 0 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;font-size:15px}
+.langw select{border:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;height:38px;padding:0 4px;cursor:pointer;max-width:42vw}
+.langw select option{color:#142030;background:#fff}
+html:not([lang=el]) td.lv small{display:none}
+[dir=rtl] .now{direction:rtl}[dir=rtl] .tb.views,[dir=rtl] .layers,[dir=rtl] .hint,[dir=rtl] .tip{direction:rtl}[dir=rtl] th,[dir=rtl] td{text-align:right}[dir=rtl] .rule ul{padding-left:0;padding-right:18px}[dir=rtl] .note{border-left:0;border-right:3px solid var(--rc);border-radius:10px 0 0 10px}[dir=rtl] td.lv{border-left:0;border-right:4px solid var(--cc)}[dir=rtl] .myo button{text-align:right}
 .top h1{font-size:clamp(28px,4vw,44px);font-weight:800;line-height:1.05;letter-spacing:-.01em}
 .top p{margin:0;color:var(--muted);max-width:76ch}
 .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
@@ -133,7 +218,7 @@ td.lv small{display:block;font-family:var(--f-mono);font-weight:500;font-size:11
 
 @media (max-width:700px){
   .wrap{padding:8px 0 40px}
-  .top{padding:0 12px;margin-bottom:6px;gap:4px}.top h1{font-size:16px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .top{padding:0 12px;margin-bottom:6px;gap:4px}.top h1{font-size:16px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;align-self:center}.toprow{align-items:center}.langw{height:36px;font-size:14px}.langw select{height:34px;font-size:14px}
   .top p,.top .legend{display:none}
   .chips{margin:0 0 6px;padding:2px 6px;box-shadow:0 4px 10px rgba(0,0,0,.06)}.chips-inner{padding:2px 2px 6px}.chip{height:40px;min-width:46px}
   .stage{gap:10px}
@@ -168,8 +253,8 @@ td.lv small{display:block;font-family:var(--f-mono);font-weight:500;font-size:11
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>Ανατομία σε 3D: ρίζες, δερμοτόμια και μύες</h1>
-    <p>Γύρισε το σώμα, κάνε ζουμ και διάλεξε μια ρίζα. Η ρίζα φωτίζεται από τον νωτιαίο μυελό ως το τρήμα εξόδου, ακολουθεί την πορεία του νεύρου, χρωματίζει το δερμοτόμιο της και ανάβει τους μύες που νευρώνει (μυοτόμιο). Πάτα έναν από τους <b id="musCount">…</b> μύες του πραγματικού ανατομικού μοντέλου για να δεις το νεύρο, τις ρίζες του και την κίνηση που εκτελεί.</p>
+    <div class="toprow"><h1>Ανατομία σε 3D: ρίζες, δερμοτόμια και μύες</h1><label class="langw" title="Γλώσσα · Language"><span aria-hidden="true">🌐</span><select id="langSel" aria-label="Γλώσσα · Language"></select></label></div>
+    <p data-t="intro">Γύρισε το σώμα, κάνε ζουμ και διάλεξε μια ρίζα. Η ρίζα φωτίζεται από τον νωτιαίο μυελό ως το τρήμα εξόδου, ακολουθεί την πορεία του νεύρου, χρωματίζει το δερμοτόμιο της και ανάβει τους μύες που νευρώνει (μυοτόμιο). Πάτα έναν από τους <b id="musCount">…</b> μύες του πραγματικού ανατομικού μοντέλου για να δεις το νεύρο, τις ρίζες του και την κίνηση που εκτελεί.</p>
     <div class="legend" id="legend"></div>
   </header>
 
@@ -245,7 +330,7 @@ td.lv small{display:block;font-family:var(--f-mono);font-weight:500;font-size:11
   <section class="sec" aria-labelledby="rules-h">
     <h2 id="rules-h">Κανόνες που ξεκλειδώνουν τα πάντα</h2>
     <div class="rules">
-      <div class="panel rule">
+      <div class="panel rule" data-t="rule1">
         <h3>Πού βγαίνει κάθε ρίζα</h3>
         <ul>
           <li><span class="k">Α1–Α7</span>: <b>πάνω</b> από τον ομώνυμο σπόνδυλο</li>
@@ -254,7 +339,7 @@ td.lv small{display:block;font-family:var(--f-mono);font-weight:500;font-size:11
         </ul>
         <p style="margin-top:8px">Γι' αυτό έχουμε 7 αυχενικούς σπονδύλους αλλά 8 αυχενικά νεύρα. Σύνολο: 31 ζεύγη (8 Α, 12 Θ, 5 Ο, 5 Ι, 1 Κ).</p>
       </div>
-      <div class="panel rule">
+      <div class="panel rule" data-t="rule2">
         <h3>Κήλη δίσκου: ποια ρίζα πιέζεται</h3>
         <ul>
           <li>Αυχένας: Α5–Α6 → <span class="k">Α6</span> · Α6–Α7 → <span class="k">Α7</span></li>
@@ -262,7 +347,7 @@ td.lv small{display:block;font-family:var(--f-mono);font-weight:500;font-size:11
         </ul>
         <p style="margin-top:8px">Στην οσφυϊκή μοίρα η συνήθης (οπισθοπλάγια) κήλη πιάνει τη ρίζα που βγαίνει από το <b>επόμενο</b> επίπεδο.</p>
       </div>
-      <div class="panel rule">
+      <div class="panel rule" data-t="rule3">
         <h3>Αντανακλαστικά με ένα ρυθμό</h3>
         <ul>
           <li><span class="k">Ι1–Ι2</span> «δένω το παπούτσι» → αχίλλειο</li>
@@ -271,7 +356,7 @@ td.lv small{display:block;font-family:var(--f-mono);font-weight:500;font-size:11
           <li><span class="k">Α7–Α8</span> «τα στοιβάζω ίσια» → τρικεφάλου</li>
         </ul>
       </div>
-      <div class="panel rule">
+      <div class="panel rule" data-t="rule4">
         <h3>Ορόσημα στο δέρμα</h3>
         <ul>
           <li><span class="k">Α4</span> κορυφή ώμου · <span class="k">Α6</span> αντίχειρας · <span class="k">Α7</span> μέσος · <span class="k">Α8</span> μικρός</li>
@@ -280,7 +365,7 @@ td.lv small{display:block;font-family:var(--f-mono);font-weight:500;font-size:11
           <li><span class="k">Ι3–Ι5</span> περιοχή «σέλας» γύρω από τον πρωκτό</li>
         </ul>
       </div>
-      <div class="panel rule">
+      <div class="panel rule" data-t="rule5">
         <h3>Αναπνοή & σφιγκτήρες</h3>
         <ul>
           <li><span class="k">Α3, Α4, Α5</span> κρατούν το διάφραγμα ζωντανό (φρενικό νεύρο)</li>
@@ -289,7 +374,7 @@ td.lv small{display:block;font-family:var(--f-mono);font-weight:500;font-size:11
           <li><span class="k">Θ1–Ο2</span> συμπαθητική έξοδος</li>
         </ul>
       </div>
-      <div class="panel rule">
+      <div class="panel rule" data-t="rule6">
         <h3>Βαθμολόγηση μυϊκής ισχύος (MRC)</h3>
         <div class="mrc">
           <b>0</b><span>Καμία σύσπαση</span>
@@ -329,7 +414,7 @@ td.lv small{display:block;font-family:var(--f-mono);font-weight:500;font-size:11
   </section>
 
 
-  <p class="foot">Εκπαιδευτικό υλικό. Τα δερμοτόμια και τα μυοτόμια επικαλύπτονται και διαφέρουν από άτομο σε άτομο· οι χάρτες είναι σχηματικοί και ακολουθούν τα σημεία ελέγχου της ταξινόμησης ASIA / ISNCSCI. Τα οστά, οι μύες, το δέρμα, τα αγγεία και τα όργανα προέρχονται από το ανατομικό μοντέλο <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/" target="_blank" rel="noopener">BodyParts3D</a>, © The Database Center for Life Science, με άδεια <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (προετοιμασία πλέγματος: Human Atlas / Dagno). Γυναικείο σώμα: όργανα από τον Human Reference Atlas 3D Reference Organs, HuBMAP (CC BY 4.0), δέρμα MakeHuman (CC0), μέσω <a href="https://github.com/MervinR07/open-anatomy-3d" target="_blank" rel="noopener">open-anatomy-3d</a> (CC BY 4.0), προσαρμοσμένα σε αυτό το μοντέλο. Ο σκελετός και οι μύες του γυναικείου σώματος είναι του ανδρικού μοντέλου αναφοράς. Τα πλέγματα απλοποιήθηκαν και αποκτήθηκε σκελετός κίνησης· όσοι μύες λείπουν από το μοντέλο εμφανίζονται σχηματικά. Ο μυελός και οι ρίζες είναι σχηματικοί. Κάθε μυς νευρώνεται συνήθως από 2–3 ρίζες· εδώ φαίνονται οι κυριότεροι. Συντομογραφίες: Α = αυχενικός (C), Θ = θωρακικός (T), Ο = οσφυϊκός (L), Ι = ιερός (S), Κ = κοκκυγικός (Co).</p>
+  <p class="foot" data-t="foot">Εκπαιδευτικό υλικό. Τα δερμοτόμια και τα μυοτόμια επικαλύπτονται και διαφέρουν από άτομο σε άτομο· οι χάρτες είναι σχηματικοί και ακολουθούν τα σημεία ελέγχου της ταξινόμησης ASIA / ISNCSCI. Τα οστά, οι μύες, το δέρμα, τα αγγεία και τα όργανα προέρχονται από το ανατομικό μοντέλο <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/" target="_blank" rel="noopener">BodyParts3D</a>, © The Database Center for Life Science, με άδεια <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (προετοιμασία πλέγματος: Human Atlas / Dagno). Γυναικείο σώμα: όργανα από τον Human Reference Atlas 3D Reference Organs, HuBMAP (CC BY 4.0), δέρμα MakeHuman (CC0), μέσω <a href="https://github.com/MervinR07/open-anatomy-3d" target="_blank" rel="noopener">open-anatomy-3d</a> (CC BY 4.0), προσαρμοσμένα σε αυτό το μοντέλο. Ο σκελετός και οι μύες του γυναικείου σώματος είναι του ανδρικού μοντέλου αναφοράς. Τα πλέγματα απλοποιήθηκαν και αποκτήθηκε σκελετός κίνησης· όσοι μύες λείπουν από το μοντέλο εμφανίζονται σχηματικά. Ο μυελός και οι ρίζες είναι σχηματικοί. Κάθε μυς νευρώνεται συνήθως από 2–3 ρίζες· εδώ φαίνονται οι κυριότεροι. Συντομογραφίες: Α = αυχενικός (C), Θ = θωρακικός (T), Ο = οσφυϊκός (L), Ι = ιερός (S), Κ = κοκκυγικός (Co).</p>
 </div>
 
 <script>
@@ -342,7 +427,7 @@ const REG = {
   sacr:{name:"Ιερό πλέγμα",span:"Ο4–Ι4"},
   cocc:{name:"Κοκκυγικό πλέγμα",span:"Ι4–Κ1"}
 };
-const GR = id => id.replace(/^Co/,"Κ").replace(/^C/,"Α").replace(/^T/,"Θ").replace(/^L/,"Ο").replace(/^S/,"Ι");
+const GR = id => LANG!=="el"?id:id.replace(/^Co/,"Κ").replace(/^C/,"Α").replace(/^T/,"Θ").replace(/^L/,"Ο").replace(/^S/,"Ι");
 function regOf(id){
   const p=id.match(/^[A-Za-z]+/)[0], n=+id.replace(/^[A-Za-z]+/,"");
   if(p==="C") return n<=4?"cerv":"brach";
@@ -557,11 +642,14 @@ const D = [
  note:"Το μοναδικό ζεύγος κοκκυγικών νεύρων. Μαζί του συμπληρώνονται τα 31 ζεύγη νωτιαίων νεύρων."}
 ];
 D.forEach(d=>{d.reg=regOf(d.id);d.gr=GR(d.id)});
+i18nStatic();
+if(LANG!=="el"){ D.forEach(d=>{ ["exit","derm","asia","move","nerves","reflex","test","note"].forEach(k=>d[k]=tr(d[k])); d.mus=d.mus.map(tr); });
+  Object.values(REG).forEach(r=>{ r.name=tr(r.name); r.span=GL(r.span); }); }
 const IDS = D.map(d=>d.id);
 const byId = Object.fromEntries(D.map(d=>[d.id,d]));
 function ordName(id){
   const p=id.match(/^[A-Za-z]+/)[0], n=id.replace(/^[A-Za-z]+/,"");
-  return `${n}ο ${KIND[p]} νωτιαίο νεύρο`;
+  return tx("ordName",n,p);
 }
 
 window.RD={D,IDS,byId,REG,GR};
@@ -575,30 +663,30 @@ function renderDetail(d){
     <div>
       <div class="intl"><b>${d.id}</b>${ordName(d.id)}</div>
       <div class="tags"><span class="tag">${REG[d.plex].name} (${REG[d.plex].span})</span></div>
-      <div class="exit"><span>Έξοδος:</span> ${esc(d.exit)}</div>
+      <div class="exit"><span>${tx("exit")}</span> ${esc(d.exit)}</div>
     </div>
     <div class="navbtns">
-      <button class="nb" id="prevBtn" ${prev?"":"disabled"} aria-label="Προηγούμενη ρίζα">↑</button>
-      <button class="nb" id="nextBtn" ${next?"":"disabled"} aria-label="Επόμενη ρίζα">↓</button>
+      <button class="nb" id="prevBtn" ${prev?"":"disabled"} aria-label="${tx("prevRoot")}">↑</button>
+      <button class="nb" id="nextBtn" ${next?"":"disabled"} aria-label="${tx("nextRoot")}">↓</button>
     </div>
   </div>
-  <div class="move"><div class="lbl">Κύρια κίνηση · μυοτόμιο</div><div class="txt">${esc(d.move)}</div></div>
+  <div class="move"><div class="lbl">${tx("lblMove")}</div><div class="txt">${esc(d.move)}</div></div>
   <dl class="facts">
-    <div class="fact wide"><dt class="lbl">Μύες που νευρώνει</dt><dd><ul class="mus">${d.mus.map(m=>`<li>${esc(m)}</li>`).join("")}</ul></dd></div>
-    <div class="fact"><dt class="lbl">Δερμοτόμιο · αισθητικότητα</dt><dd>${esc(d.derm)}</dd></div>
-    <div class="fact"><dt class="lbl">Σημείο ελέγχου ASIA</dt><dd>${esc(d.asia)}</dd></div>
-    <div class="fact"><dt class="lbl">Νεύρα</dt><dd>${esc(d.nerves)}</dd></div>
-    <div class="fact"><dt class="lbl">Αντανακλαστικό</dt><dd>${esc(d.reflex)}</dd></div>
-    <div class="fact wide"><dt class="lbl">Πώς το ελέγχω</dt><dd>${esc(d.test)}</dd></div>
+    <div class="fact wide"><dt class="lbl">${tx("lblMus")}</dt><dd><ul class="mus">${d.mus.map(m=>`<li>${esc(m)}</li>`).join("")}</ul></dd></div>
+    <div class="fact"><dt class="lbl">${tx("lblDerm")}</dt><dd>${esc(d.derm)}</dd></div>
+    <div class="fact"><dt class="lbl">${tx("lblAsia")}</dt><dd>${esc(d.asia)}</dd></div>
+    <div class="fact"><dt class="lbl">${tx("lblNerves")}</dt><dd>${esc(d.nerves)}</dd></div>
+    <div class="fact"><dt class="lbl">${tx("lblReflex")}</dt><dd>${esc(d.reflex)}</dd></div>
+    <div class="fact wide"><dt class="lbl">${tx("lblTest")}</dt><dd>${esc(d.test)}</dd></div>
   </dl>
   <div class="myo" id="myoBox"></div>
-  <div class="note"><span class="lbl">Κλινικά</span>${esc(d.note)}</div>`;
+  <div class="note"><span class="lbl">${tx("lblNote")}</span>${esc(d.note)}</div>`;
   if(prev) el.querySelector("#prevBtn").onclick=()=>select(prev);
   if(next) el.querySelector("#nextBtn").onclick=()=>select(next);
 }
 function buildTable(){
   const tb=document.getElementById("tbody"); let last="", h="";
-  const groupName={C:"Αυχενικά νεύρα",T:"Θωρακικά νεύρα",L:"Οσφυϊκά νεύρα",S:"Ιερά νεύρα",Co:"Κοκκυγικό νεύρο"};
+  const groupName={C:tx("grpC"),T:tx("grpT"),L:tx("grpL"),S:tx("grpS"),Co:tx("grpCo")};
   D.forEach(d=>{
     const p=d.id.match(/^[A-Za-z]+/)[0];
     if(p!==last){h+=`<tr class="grp"><td colspan="7">${groupName[p]}</td></tr>`;last=p;}
@@ -640,7 +728,9 @@ addEventListener("keydown",e=>{
   if(IDS[i]){e.preventDefault();select(IDS[i]);}
 });
 if(matchMedia('(min-width: 900px)').matches) document.getElementById('layers').open=true;
-setTimeout(()=>{if(!window.V3D){const l=document.getElementById("load");if(l&&l.textContent.startsWith("Φόρτωση"))l.textContent="Το 3D μοντέλο αργεί να φορτώσει. Έλεγξε τη σύνδεση ή δοκίμασε άλλο πρόγραμμα περιήγησης· οι κάρτες και ο πίνακας δουλεύουν κανονικά.";}},15000);
+setTimeout(()=>{if(!window.V3D){const l=document.getElementById("load");if(l)l.textContent=tx("slow3d");}},15000);
+{ const ls=document.getElementById("langSel"); ls.innerHTML=LANGS.filter(l=>l[3]).map(l=>`<option value="${l[0]}"${l[0]===LANG?" selected":""}>${l[1]}</option>`).join("");
+  ls.addEventListener("change",()=>{ try{ localStorage.setItem("v3dLang",ls.value); }catch(e){} const u=new URL(location.href); u.searchParams.delete("lang"); location.replace(u.pathname+u.search+location.hash); }); }
 }
 </script>
 
@@ -942,14 +1032,14 @@ const deg=Math.PI/180;
 const v3=a=>new THREE.Vector3(a[0],a[1],a[2]);
 
 /* ================= 0. Φόρτωση του ανατομικού μοντέλου (BodyParts3D) ================= */
-loadEl.textContent='Φόρτωση ανατομικού μοντέλου (περίπου 4 MB)…';
+loadEl.textContent=tx('ld1');
 const META=await (await fetch('anatomy.json')).json();
 async function fetchProgress(url,label){ const r=await fetch(url); const tot=+r.headers.get('content-length')||0; if(!r.body||!tot) return await r.text();
   const rd=r.body.getReader(), parts=[]; let got=0; for(;;){ const {done,value}=await rd.read(); if(done) break; parts.push(value); got+=value.length; loadEl.textContent=label+' '+Math.min(99,Math.round(got/tot*100))+'%'; }
   return new TextDecoder().decode(await new Blob(parts).arrayBuffer()); }
-const B64=await fetchProgress('anatomy.b64.txt','Φόρτωση ανατομικού μοντέλου…'), GZ=Uint8Array.from(atob(B64.replace(/\s/g,'')),c=>c.charCodeAt(0));
+const B64=await fetchProgress('anatomy.b64.txt',tx('ld2')), GZ=Uint8Array.from(atob(B64.replace(/\s/g,'')),c=>c.charCodeAt(0));
 const RAW=await new Response(new Blob([GZ]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-loadEl.textContent='Προετοιμασία μυών, οστών και δέρματος…';
+loadEl.textContent=tx('ld3');
 await new Promise(r=>setTimeout(r,30));
 const QP=new Uint16Array(RAW,0,META.nv*3), QI=new Uint16Array(RAW,META.nv*6,META.ni);
 const deq=(k,a)=>META.B0[a]+QP[k]/65535*(META.B1[a]-META.B0[a]);
@@ -1072,7 +1162,7 @@ const SK=buildGroup('skin'), BN=buildGroup('bone'), MU=buildGroup('mus',schem);
       const L=q.distanceTo(c); if(L<1e-5) continue; ray.set(c,q.clone().sub(c).divideScalar(L)); const h=bvh.raycastFirst(ray,THREE.DoubleSide);
       const off=q.y>1.5?0.004:0.012; if(h&&h.distance<L+off) mp.setXYZ(v,...c.clone().addScaledVector(ray.direction,Math.max(0.0005,h.distance-off)).toArray()); } }
   MU.geo.computeVertexNormals(); }
-loadEl.textContent='Σύνδεση με τις αρθρώσεις…'; await new Promise(r=>setTimeout(r,20));
+loadEl.textContent=tx('ld4'); await new Promise(r=>setTimeout(r,20));
 
 /* ================= 4. Σπονδυλική στήλη από τους πραγματικούς σπονδύλους ================= */
 const VB=[["C1",1.5418,1.5595,-0.0124,0.016],["C2",1.524,1.5449,-0.0135,0.016],["C3",1.5083,1.5239,-0.0122,0.016],["C4",1.4931,1.5091,-0.0109,0.016],["C5",1.4756,1.4961,-0.0092,0.016],["C6",1.4602,1.4789,-0.0083,0.016],["C7",1.4443,1.4637,-0.01,0.016],["T1",1.4253,1.455,-0.0131,0.022],["T2",1.4047,1.4385,-0.0173,0.022],["T3",1.3835,1.4104,-0.0233,0.022],["T4",1.3616,1.3866,-0.0304,0.022],["T5",1.3385,1.3608,-0.034,0.022],["T6",1.314,1.335,-0.0348,0.022],["T7",1.287,1.3101,-0.033,0.022],["T8",1.2609,1.285,-0.028,0.022],["T9",1.235,1.26,-0.0223,0.022],["T10",1.2063,1.234,-0.0159,0.022],["T11",1.1783,1.2074,-0.0075,0.022],["T12",1.1494,1.1797,0.0014,0.022],["L1",1.1178,1.1501,0.0095,0.03],["L2",1.0872,1.1179,0.0147,0.03],["L3",1.051,1.0828,0.0154,0.03],["L4",1.0168,1.0523,0.0104,0.03],["L5",0.9827,1.0213,-0.0009,0.03]];
@@ -1153,7 +1243,7 @@ const skeleton=new THREE.Skeleton(BL);
   MU.info.forEach(p=>{ const f=/diaphragm/i.test(p.name)?'dia':/coccygeus|puborectalis|anal sphincter|perineal/i.test(p.name)?'pel':null; if(f) for(let k=0;k<p.vn;k++) vfix[p.v0+k]=f; });
   weigh(MU.geo,v=>vfix[v]); }
 weigh(SK.geo);
-loadEl.textContent='Δερμοτόμια…'; await new Promise(r=>setTimeout(r,20));
+loadEl.textContent=tx('ld5'); await new Promise(r=>setTimeout(r,20));
 
 /* ================= 6. Υλικά και πλέγματα ================= */
 const boneM=new THREE.MeshStandardMaterial({color:0xffffff, vertexColors:true, roughness:0.55});
@@ -1190,10 +1280,12 @@ const rng=ids=>ids.length?(ids.length>1?GR(ids[0])+'–'+GR(ids[ids.length-1]):G
 const MUSC=[], MBY={}, GROUP2PART=[];
 MU.info.forEach((p,gi)=>{ let key, m;
   if(p.sch){ m=p.sch.meta; key='S:'+m[0]; } else { key=baseName(p.name); m=MMETA[key]||[key,'','—','—','none']; }
-  let info=MBY[key]; if(!info){ info=MBY[key]={name:m[0],roots:parseRoots(m[1]),nerve:m[2],act:m[3],anim:m[4],sch:!!p.sch,en:p.sch?'':key,parts:[]}; MUSC.push(info); }
+  let info=MBY[key]; if(!info){ info=MBY[key]={name:m[0],nm:tr(m[0]),roots:parseRoots(m[1]),nerve:m[2],act:m[3],nerveT:tr(m[2]),actT:tr(m[3]),anim:m[4],sch:!!p.sch,en:p.sch?'':key,parts:[]}; MUSC.push(info); }
   const sg=p.sch?p.sch.sg:/\bright\b/i.test(p.name)?-1:/\bleft\b/i.test(p.name)?1:(Math.abs(p.c.x)<0.01?0:Math.sign(p.c.x));
   const part={gi,sg,c:p.c,info}; info.parts.push(part); GROUP2PART[gi]=part; });
-MUSC.sort((a,b)=>a.name.localeCompare(b.name,'el'));
+MUSC.sort((a,b)=>a.nm.localeCompare(b.nm,LANG));
+const shortNm=info=>info.nm.split(' (')[0].split(' – ')[0];
+const enSpan=info=>{ const e=enOf(info); return e&&e.toLowerCase()!==info.nm.toLowerCase()?` <span class="en">${e}</span>`:''; };
 const musStarts=MU.info.map(p=>p.i0);
 function partOfFace(fi){ const i=fi*3; let lo=0, hi=musStarts.length-1; while(lo<hi){ const mid=(lo+hi+1)>>1; if(musStarts[mid]<=i) lo=mid; else hi=mid-1; } return GROUP2PART[lo]; }
 const setMat=(part,mi)=>{ MU.geo.groups[part.gi].materialIndex=mi; };
@@ -1219,16 +1311,16 @@ let pulse=[];
 /* ================= 9. Ετικέτες ================= */
 function mkLabel(text,cls,pos){ const el=document.createElement('div'); el.className='lab '+(cls||''); el.textContent=text; const o=new CSS2DObject(el); o.position.copy(pos); return o; }
 const staticLabs=new THREE.Group(); G.lab.add(staticLabs);
-[['C1','Άτλαντας (Α1)'],['C7','Α7'],['T1','Θ1'],['T12','Θ12'],['L5','Ο5']].forEach(([id,t])=>{ const l=lvBy[id]; staticLabs.add(mkLabel(t,'dim',new THREE.Vector3(-0.09,(l.top+l.bot)/2,l.z-0.03))); });
-staticLabs.add(mkLabel('Ιερό οστό','dim',new THREE.Vector3(-0.08,0.93,-0.09)));
-staticLabs.add(mkLabel('Κώνος μυελού (Ο1–Ο2)','dim',new THREE.Vector3(0.08,CONUS,canalZ(CONUS))));
+[['C1','Άτλαντας (Α1)'],['C7','Α7'],['T1','Θ1'],['T12','Θ12'],['L5','Ο5']].forEach(([id,t])=>{ const l=lvBy[id]; staticLabs.add(mkLabel(tr(t),'dim',new THREE.Vector3(-0.09,(l.top+l.bot)/2,l.z-0.03))); });
+staticLabs.add(mkLabel(tr('Ιερό οστό'),'dim',new THREE.Vector3(-0.08,0.93,-0.09)));
+staticLabs.add(mkLabel(tr('Κώνος μυελού (Ο1–Ο2)'),'dim',new THREE.Vector3(0.08,CONUS,canalZ(CONUS))));
 const dynLabs=new THREE.Group(); G.lab.add(dynLabs);
 const musLabs=new THREE.Group(); G.lab.add(musLabs);
 let musOnly=false;
 function paintMus(id){ musLabs.clear(); HOLD=[];
   MUSC.forEach(info=>{ const on=info.roots.includes(id);
     info.parts.forEach(p=>setMat(p,on?1:(musOnly?3:0)));
-    if(on){ const p=info.parts.find(q=>q.sg>=0)||info.parts[0]; musLabs.add(mkLabel(info.name.split(' (')[0].split(' – ')[0],'dim mus',p.c)); } }); }
+    if(on){ const p=info.parts.find(q=>q.sg>=0)||info.parts[0]; musLabs.add(mkLabel(shortNm(info),'dim mus',p.c)); } }); }
 
 /* ================= 10. Επιλογή ρίζας ================= */
 let curId=null, allMode=false;
@@ -1250,9 +1342,9 @@ function show(id){
     if(k){ const kp=k.p.clone(); kp.x*=sg; const n=k.n.clone(); n.x*=sg;
       const dot=new THREE.Mesh(new THREE.SphereGeometry(0.0065,16,12),kpM); dot.position.copy(kp).addScaledVector(n,0.002); G.path.add(dot);
       const ring=new THREE.Mesh(new THREE.RingGeometry(0.009,0.0115,32),ringM); ring.position.copy(dot.position).addScaledVector(n,0.001); ring.lookAt(dot.position.clone().add(n)); G.path.add(ring); pulse.push(ring);
-      if(sg>0){ dynLabs.add(mkLabel('Σημείο ASIA · '+d.gr,'',kp.clone().addScaledVector(n,0.01))); box.expandByPoint(kp); } }
+      if(sg>0){ dynLabs.add(mkLabel(tx('asiaPt')+' · '+d.gr,'',kp.clone().addScaledVector(n,0.01))); box.expandByPoint(kp); } }
     if(sg>0) pts.forEach(p=>box.expandByPoint(p)); });
-  const fp=new THREE.Vector3(R.fx+0.03,R.yf,R.fz); dynLabs.add(mkLabel(d.gr+' · έξοδος '+d.exit,'main',fp)); box.expandByPoint(fp);
+  const fp=new THREE.Vector3(R.fx+0.03,R.yf,R.fz); dynLabs.add(mkLabel(d.gr+' · '+tx('exitLow')+' '+d.exit,'main',fp)); box.expandByPoint(fp);
   if(!k) box.expandByPoint(new THREE.Vector3(0.05,R.yf-0.05,0.0));
   lastBox=box; if(autoFocus&&ready) focusBox(box); }
 
@@ -1262,6 +1354,8 @@ const boneStarts=BN.info.map(p=>p.v0), boneBase=BN.info.map(p=>p.name.replace(/\
 const boneOfV=v=>{ let lo=0, hi=boneStarts.length-1; while(lo<hi){ const mid=(lo+hi+1)>>1; if(boneStarts[mid]<=v) lo=mid; else hi=mid-1; } return lo; };
 let attDirty=[];
 const oiOf=info=>OI[info.sch?info.name:info.en]||null;
+const OIT={}; for(const k in OI) OIT[k]=[tr(OI[k][0]),tr(OI[k][1])];
+const oiT=info=>OIT[info.sch?info.name:info.en]||null;
 function clearAttach(){ if(!attDirty.length) return; const c=BN.geo.attributes.color; attDirty.forEach(v=>c.setXYZ(v,BONEC.r,BONEC.g,BONEC.b)); c.needsUpdate=true; attDirty=[]; }
 function showAttach(info,sg){ clearAttach(); const oi=oiOf(info); if(!oi) return 0;
   const reO=oi[2]?new RegExp('\\b(?:'+oi[2]+')'):null, reI=oi[3]?new RegExp('\\b(?:'+oi[3]+')'):null; // \b: το «tibia» να μη ταιριάζει στο «iliotibial tract» if(!reO&&!reI) return 0;
@@ -1274,7 +1368,7 @@ function showAttach(info,sg){ clearAttach(); const oi=oiOf(info); if(!oi) return
   contacts.forEach((L,b)=>{ const bi=BN.info[b]; L.forEach((pts,cls)=>{ if(!pts.length) return; const sub=pts.length>220?pts.filter((_,k)=>k%Math.ceil(pts.length/220)===0):pts;
     for(let v=bi.v0;v<bi.v0+bi.vn;v++){ q.fromBufferAttribute(bp,v); for(const p of sub){ if(q.distanceToSquared(p)<0.0081*0.0081){ col.setXYZ(v,C[cls].r,C[cls].g,C[cls].b); attDirty.push(v); n++; break; } } } }); });
   col.needsUpdate=true; return n; }
-const oiHtml=info=>{ const oi=oiOf(info); return oi?` · <span class="oi o">Έκφυση</span> ${oi[0]} · <span class="oi i">Κατάφυση</span> ${oi[1]}`:''; };
+const oiHtml=info=>{ const oi=oiT(info); return oi?` · <span class="oi o">${tx('origin')}</span> ${oi[0]} · <span class="oi i">${tx('insertion')}</span> ${oi[1]}`:''; };
 /* ================= 11γ. Οι άκρες κάθε μυός ακολουθούν το οστό έκφυσης και κατάφυσης ================= */
 // Χωρίς αυτό, η άκρη ενός μυός δένεται με την περιοχή του σώματος όπου βρίσκεται (π.χ. ο τένοντας του τρικεφάλου με τον βραχίονα)
 // και δεν «τυλίγεται» γύρω από την άρθρωση. Εδώ οι κορυφές κοντά στην κατάφυση πηγαίνουν σταδιακά στο οστό κατάφυσης (π.χ. ωλένη),
@@ -1354,12 +1448,13 @@ const TNAME=[
  [/γλουτιαίος/,1,'Τένοντας γλουτιαίου στον μείζονα τροχαντήρα'],
  [/^Βραχιονοκερκιδικός/,1,'Τένοντας του βραχιονοκερκιδικού'],
 ];
-function tendName(info,end){ for(const [re,e,n] of TNAME){ if(re.test(info.name)&&(e===0||e===end)) return n; } return (end>0?'Τένοντας κατάφυσης':'Τένοντας έκφυσης')+' του μυός «'+info.name.split(' – ')[0]+'»'; }
+TNAME.forEach(t=>t[3]=tr(t[2]));
+function tendName(info,end){ for(const [re,e,,n] of TNAME){ if(re.test(info.name)&&(e===0||e===end)) return n; } return tx(end>0?'tendIns':'tendOri',info.nm.split(' – ')[0]); }
 const TND_IDX=MU.geo.index; let PICKT=null, playTend=null;
 function tendOfFace(fi){ if(!tendOn||fi==null) return null; let best=0, v0=-1; for(let k=0;k<3;k++){ const v=TND_IDX.getX(3*fi+k); if(TEND[v]>best){ best=TEND[v]; v0=v; } } return best>0.5?TEND_END[v0]:null; }
 /* ================= 11. Κίνηση ================= */
 const K=(prep,act)=>prep?[[0,{}],[0.9,prep],[1.4,prep],[2.4,act,1],[3.1,act,1],[3.8,{}]]:[[0,{}],[0.6,{}],[1.6,act,1],[2.3,act,1],[3.0,{}]];
-const phaseOf=(fr,t)=>fr.length===6?(t<1.4?'Αρχική θέση':t<3.1?'▶ Η κίνηση του μυός':'Επιστροφή'):(t<0.6?'Ουδέτερη θέση':t<2.3?'▶ Η κίνηση του μυός':'Επιστροφή');
+const phaseOf=(fr,t)=>fr.length===6?(t<1.4?tx('phStart'):t<3.1?tx('phMove'):tx('phBack')):(t<0.6?tx('phNeutral'):t<2.3?tx('phMove'):tx('phBack'));
 const ANIM={
   sh_flex:K(null,{sh:[-85]}), sh_abd:K(null,{sh:[0,0,85]}), sh_abd30:K(null,{sh:[0,0,30]}), sh_ext:K(null,{sh:[40]}),
   sh_er:K({el:[-90]},{el:[-90],sh:[0,55]}), sh_ir:K({el:[-90]},{el:[-90],sh:[0,-60]}), sh_hadd:K({sh:[0,0,85]},{sh:[-80,0,-25]}),
@@ -1406,15 +1501,16 @@ const MYO={
  S3:[['Πυελικό έδαφος','pelvic']], S4:[['Πυελικό έδαφος και έξω σφιγκτήρας του πρωκτού (εκούσια σύσπαση, ISNCSCI)','pelvic']],
  S5:[['Έξω σφιγκτήρας του πρωκτού','pelvic']], Co1:[['Κοκκυγικός μυς (υποτυπώδης)','pelvic']]
 };
+for(const k in MYO) MYO[k].forEach(m=>{ m[0]=tr(m[0]); });
 function fillMyo(id){ const box=document.getElementById('myoBox'); if(!box) return; const L=MYO[id]||[];
-  box.innerHTML=L.length?`<span class="lbl">Μυοτόμιο · πάτα για να δεις την κίνηση στο 3D</span><div class="mv">${L.map((m,i)=>`<button type="button" data-i="${i}" class="${m[2]?'key':''}">${m[0]}${m[2]?'<small>Βασικός μυς ISNCSCI (βαθμός 0–5)</small>':''}</button>`).join('')}</div><div class="sn">Τα μυοτόμια επικαλύπτονται: κάθε μυς παίρνει συνήθως 2–3 ρίζες. Στην εξέταση ISNCSCI ελέγχονται 10 βασικοί μύες (Α5–Θ1, Ο2–Ι1) σε κλίμακα 0–5 και 28 σημεία αισθητικότητας με ελαφριά αφή και τσίμπημα (0–2).</div>`:'';
+  box.innerHTML=L.length?`<span class="lbl">${tx('myoLbl')}</span><div class="mv">${L.map((m,i)=>`<button type="button" data-i="${i}" class="${m[2]?'key':''}">${m[0]}${m[2]?`<small>${tx('myoKey')}</small>`:''}</button>`).join('')}</div><div class="sn">${tx('myoNote')}</div>`:'';
   box.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>playMyo(id,L[+b.dataset.i]))); }
 function playMyo(id,m){ const fr=ANIM[m[1]]; if(!fr) return; if(PLAY) endPlay(); holdClear(); orgUnpick(); clearAttach();
   const ms=MUSC.filter(i=>i.roots.includes(id)&&!i.sch), parts=[]; ms.forEach(i=>i.parts.forEach(p=>{ if(p.sg>=0) parts.push(p); }));
   paintMus(id); parts.forEach(p=>setMat(p,2));
   nowEl.hidden=false; document.getElementById('nowAgain').hidden=true; nowEl.dataset.idx=-1;
-  nowTxt.innerHTML=`<span id="nowPhase" class="ph"></span> <b>Μυοτόμιο ${byId[id].gr}</b> · ${m[0]}${m[2]?' · <i>βασικός μυς ISNCSCI</i>':''} · ${ms.length} μύες της ρίζας φωτίζονται`;
-  if(typeof voiceOn!=='undefined'&&voiceOn&&!LN) say(['Μυοτόμιο '+spokenRoots([id]).replace(/^Ρίζα: /,'').replace(/\.$/,'')+'.', clean(m[0])+'.']);
+  nowTxt.innerHTML=`<span id="nowPhase" class="ph"></span> <b>${tx('myotome')} ${byId[id].gr}</b> · ${m[0]}${m[2]?` · <i>${tx('keyMus')}</i>`:''} · ${tx('myoLit',ms.length)}`;
+  if(typeof voiceOn!=='undefined'&&voiceOn&&!LN) say([tx('myotome')+' '+spokenRoots([id],true)+'.', clean(m[0])+'.']);
   PLAY={info:{parts:[]},sg:1,fr,t0:performance.now(),labs:G.lab.visible,path:G.path.visible}; G.path.visible=false; document.getElementById('viewer').scrollIntoView({block:'nearest',behavior:'smooth'}); }
 const AXIAL=['trunk','neck','head','root','dia','pel'];
 const DM={}; BL.forEach(b=>DM[b.name]=new THREE.Matrix4());
@@ -1430,13 +1526,13 @@ function poseAt(fr,t){ let i=0; while(i<fr.length-2&&t>=fr[i+1][0]) i++;
   return {pose:out, active:!!act||(fr[i][2]&&u<1)}; }
 let PLAY=null;
 const nowEl=document.getElementById('now'), nowTxt=document.getElementById('nowTxt');
-const sideTxt=sg=>sg>0?' (αριστερά)':sg<0?' (δεξιά)':'';
+const sideTxt=sg=>sg>0?' ('+tx('left')+')':sg<0?' ('+tx('right')+')':'';
 function play(info,sg){
   nowEl.hidden=false; document.getElementById('nowAgain').hidden=false; orgUnpick(); if(typeof nervCur!=='undefined'&&nervCur) nervClear(); nowEl.dataset.idx=MUSC.indexOf(info); nowEl.dataset.sg=sg;
-  nowTxt.innerHTML=`<b>${info.name}</b>${enOf(info)?` <span class="en">${enOf(info)}</span>`:''}${sideTxt(sg)} · ${info.act}${info.roots.length?' · '+rng(info.roots):''} · ${info.nerve}${oiHtml(info)}${info.sch?' · <i>σχηματικό σχήμα</i>':''}`; if(playTend) nowTxt.innerHTML=`<b class="tn">${tendName(info,playTend)}</b> · ανήκει στον μυ: `+nowTxt.innerHTML; showAttach(info,sg); if(voiceOn&&!LN) say(playTend?[clean(tendName(info,playTend))+'.','Ανήκει στον μυ:'].concat(musText(info)):musText(info));
+  nowTxt.innerHTML=`<b>${info.nm}</b>${enSpan(info)}${sideTxt(sg)} · ${info.actT}${info.roots.length?' · '+rng(info.roots):''} · ${info.nerveT}${oiHtml(info)}${info.sch?` · <i>${tx('schem')}</i>`:''}`; if(playTend) nowTxt.innerHTML=`<b class="tn">${tendName(info,playTend)}</b> · ${tx('belongsL')}: `+nowTxt.innerHTML; showAttach(info,sg); if(voiceOn&&!LN) say(playTend?[clean(tendName(info,playTend))+'.',tx('belongsU')+':'].concat(musText(info)):musText(info));
   const fr=ANIM[info.anim];
   if(PLAY) endPlay(); holdClear();
-  if(!fr){ nowTxt.innerHTML+=' · <i>η κίνηση αυτού του μυός δεν προσομοιώνεται εδώ (πρόσωπο, μάτι, λάρυγγας, γλώσσα, μικρές κινήσεις των δακτύλων του ποδιού)</i>'; return; }
+  if(!fr){ nowTxt.innerHTML+=` · <i>${tx('noAnim')}</i>`; return; }
   nowTxt.innerHTML='<span id="nowPhase" class="ph"></span> '+nowTxt.innerHTML;
   const axial=Object.keys(fr[2][1]).concat(Object.keys(fr[1][1])).every(k=>AXIAL.includes(k));
   const parts=info.parts.filter(p=>axial||p.sg===sg||p.sg===0); parts.forEach(p=>setMat(p,2));
@@ -1492,7 +1588,8 @@ const PLEX=[['bpl',['R:C5'],BP.UT],['bpl',['R:C6'],BP.UT],['bpl',['R:C7'],BP.MT]
  ['bpl',BP.UT,BP.LC],['bpl',BP.MT,BP.LC],['bpl',BP.UT,BP.PC],['bpl',BP.MT,BP.PC],['bpl',BP.LT,BP.PC],['bpl',BP.LT,BP.MC],['bpl',BP.MC,[0.14,1.372,-0.003]],
  ['lspl',['R:L2'],LP.L],['lspl',['R:L3'],LP.L],['lspl',['R:L4'],LP.L],['lspl',['R:L4'],LP.LST],['lspl',['R:L5'],LP.LST],['lspl',LP.LST,LP.SCI],['lspl',['R:S1'],LP.SCI],['lspl',['R:S2'],LP.SCI],['lspl',['R:S3'],LP.SCI],['lspl',['R:S2'],[0.04,0.915,-0.08]],['lspl',['R:S3'],[0.04,0.915,-0.08]],['lspl',['R:S4'],[0.04,0.915,-0.08]]];
 const rp=p=>p.length===1&&typeof p[0]==='string'?NX(p[0].slice(2)):p;
-const NBY={}; NERVES.forEach(([id,gr,roots,par,r,re,pts])=>{ NBY[id]={id,gr,roots,par,r,re,pts,kids:[],segs:[]}; });
+const NBY={}; NERVES.forEach(([id,gr,roots,par,r,re,pts])=>{ NBY[id]={id,gr,nm:tr(gr),roots,par,r,re,pts,kids:[],segs:[]}; });
+const rootsTxt=s=>(LANG==='el'?s.replace(/C/g,'Α').replace(/T/g,'Θ').replace(/L/g,'Ο').replace(/S/g,'Ι'):s).replace('-','–');
 Object.values(NBY).forEach(n=>{ if(n.par) NBY[n.par].kids.push(n.id); else if(n.pts&&n.id!=='phr') NBY[/^C|^T/.test(n.roots)?'bpl':'lspl'].kids.push(n.id); });
 PLEX.forEach(([pid,a,b])=>NBY[pid].segs.push([rp(a),rp(b)]));
 const famOf=id=>[id,...NBY[id].kids.flatMap(famOf)];
@@ -1522,23 +1619,23 @@ function nervClear(){ if(!nervCur) return; NG.forEach((g,i)=>{ nervMesh.geometry
 function nervSelect(id){ orgUnpick(); clearAttach(); if(PLAY) endPlay(); HOLD=[]; nervClear(); nervCur=id; const fam=new Set(famOf(id)); setTimeout(()=>speakSel('nerve',id),0);
   NG.forEach((g,i)=>{ if(fam.has(g.id)) nervMesh.geometry.groups[i].materialIndex=1; });
   const ms=musclesOf(id); MUSC.forEach(info=>info.parts.forEach(p=>setMat(p,ms.includes(info)?1:3)));
-  musLabs.clear(); ms.forEach(info=>{ const p=info.parts.find(q=>q.sg>=0)||info.parts[0]; musLabs.add(mkLabel(info.name.split(' (')[0].split(' – ')[0],'dim mus',p.c)); });
-  const n=NBY[id], names=[...new Set(ms.map(m=>m.name.split(' – ')[0]))].sort((a,b)=>(/^\d/.test(a)-/^\d/.test(b))||a.localeCompare(b,'el'));
+  musLabs.clear(); ms.forEach(info=>{ const p=info.parts.find(q=>q.sg>=0)||info.parts[0]; musLabs.add(mkLabel(shortNm(info),'dim mus',p.c)); });
+  const n=NBY[id], names=[...new Set(ms.map(m=>m.nm.split(' – ')[0]))].sort((a,b)=>(/^\d/.test(a)-/^\d/.test(b))||a.localeCompare(b,LANG));
   nowEl.hidden=false; document.getElementById('nowAgain').hidden=true; nowEl.dataset.idx=-1;
-  nowTxt.innerHTML=`<b>${n.gr}</b> · Ρίζες ${n.roots.replace(/C/g,'Α').replace(/T/g,'Θ').replace(/L/g,'Ο').replace(/S/g,'Ι').replace('-','–')}`+(names.length?` · Νευρώνει ${names.length} μυς: ${names.slice(0,8).join(', ')}${names.length>8?` και άλλους ${names.length-8} (φωτισμένοι στο μοντέλο)`:''}`:' · αισθητικό νεύρο, χωρίς μύες')+` <i>· Φαίνονται μόνο οι μύες του νεύρου· πάτα έναν για την κίνησή του ή ✕ για όλους τους μύες</i>`;
+  nowTxt.innerHTML=`<b>${n.nm}</b> · ${tx('roots')} ${rootsTxt(n.roots)}`+(names.length?` · ${tx('innervates',names.length)}: ${names.slice(0,8).join(', ')}${names.length>8?' '+tx('andOthersN',names.length-8):''}`:' · '+tx('sensory'))+` <i>· ${tx('nervHint')}</i>`;
   if(!document.getElementById('lyMus').checked) document.getElementById('lyMus').click(); }
 document.getElementById('nowClose').addEventListener('click',()=>{ nervClear(); });
 
 { const inp=document.getElementById('musSearch'), dl=document.getElementById('musList');
   const TSRCH=[['Αχίλλειος τένοντας','Υποκνημίδιος',1],['Τένοντας του τετρακεφάλου','Ορθός μηριαίος',1],['Τένοντας του τρικεφάλου','Τρικέφαλος βραχιόνιος – έξω κεφαλή',1],['Τένοντας του δικεφάλου','Δικέφαλος βραχιόνιος – βραχεία κεφαλή',1],['Τένοντας της μακράς κεφαλής του δικεφάλου','Δικέφαλος βραχιόνιος – μακρά κεφαλή',-1],['Τένοντας του στροφικού πετάλου (υπερακάνθιος)','Υπερακάνθιος',1],['Χήνειος πους','Ημιτενοντώδης',1],['Τένοντας του πρόσθιου κνημιαίου','Πρόσθιος κνημιαίος',1],['Τένοντας του οπίσθιου κνημιαίου','Οπίσθιος κνημιαίος',1],['Τένοντας του μακρού περονιαίου','Μακρός περονιαίος',1],['Τένοντας του δικεφάλου μηριαίου','Δικέφαλος μηριαίος – μακρά κεφαλή',1],['Καμπτήρες τένοντες των δακτύλων','Εν τω βάθει καμπτήρας των δακτύλων',1],['Εκτείνοντες τένοντες των δακτύλων','Εκτείνων τους δακτύλους',1],['Τένοντας του μακρού παλαμικού','Μακρός παλαμικός',1]];
-  window.__TSRCH=TSRCH;
-  dl.innerHTML=Object.values(NBY).map(n=>`<option value="${n.gr}"></option>`).join('')+TSRCH.map(t=>`<option value="${t[0]}"></option>`).join('')+MUSC.map(i=>`<option value="${i.name}"></option>`).join('')+MUSC.filter(i=>enOf(i)).map(i=>`<option value="${enOf(i)}"></option>`).join('');
+  TSRCH.forEach(t=>t[3]=tr(t[0])); window.__TSRCH=TSRCH; const tRe=new RegExp(tx('tendonRe'),'i');
+  dl.innerHTML=Object.values(NBY).map(n=>`<option value="${n.nm}"></option>`).join('')+TSRCH.map(t=>`<option value="${t[3]}"></option>`).join('')+MUSC.map(i=>`<option value="${i.nm}"></option>`).join('')+MUSC.filter(i=>enOf(i)&&enOf(i).toLowerCase()!==i.nm.toLowerCase()).map(i=>`<option value="${enOf(i)}"></option>`).join('');
   inp.addEventListener('change',()=>{ const v=inp.value.trim().toLowerCase(); if(!v) return;
-    const nv=Object.values(NBY).find(n=>n.gr.toLowerCase()===v)||(v.length>3&&Object.values(NBY).find(n=>n.gr.toLowerCase().startsWith(v)));
+    const nv=Object.values(NBY).find(n=>n.nm.toLowerCase()===v)||(v.length>3&&Object.values(NBY).find(n=>n.nm.toLowerCase().startsWith(v)));
     if(nv){ const lp=document.getElementById('lyPN'); if(!lp.checked) lp.click(); nervSelect(nv.id); const b=new THREE.Box3(); (nv.pts||nv.segs.flat()).forEach(p=>b.expandByPoint(v3(rp(p)))); focusBox(b); return; }
-    const ts=window.__TSRCH.find(t=>t[0].toLowerCase()===v)||(v.length>4&&/τένοντ|πους/.test(v)&&window.__TSRCH.find(t=>t[0].toLowerCase().includes(v)));
+    const ts=window.__TSRCH.find(t=>t[3].toLowerCase()===v)||(v.length>4&&tRe.test(v)&&window.__TSRCH.find(t=>t[3].toLowerCase().includes(v)));
     if(ts){ const ti=MUSC.find(i=>i.name===ts[1]); if(ti){ document.getElementById('lyMus').checked=true; G.mus.visible=true; const p=ti.parts.find(q=>q.sg>0)||ti.parts[0]; focusBox(new THREE.Box3().setFromCenterAndSize(p.c,new THREE.Vector3(0.25,0.25,0.25))); setTimeout(()=>{ playTend=ts[2]; play(ti,p.sg||1); playTend=null; },RM?0:700); return; } }
-    const info=MUSC.find(i=>i.name.toLowerCase()===v)||MUSC.find(i=>i.name.toLowerCase().includes(v))||MUSC.find(i=>enOf(i).toLowerCase()===v)||MUSC.find(i=>i.en.toLowerCase().includes(v)||enOf(i).toLowerCase().includes(v)); if(!info) return;
+    const info=MUSC.find(i=>i.nm.toLowerCase()===v)||MUSC.find(i=>i.nm.toLowerCase().includes(v))||MUSC.find(i=>enOf(i).toLowerCase()===v)||MUSC.find(i=>i.en.toLowerCase().includes(v)||enOf(i).toLowerCase().includes(v)); if(!info) return;
     document.getElementById('lyMus').checked=true; G.mus.visible=true;
     const p=info.parts.find(q=>q.sg>0)||info.parts[0]; const b=new THREE.Box3().setFromCenterAndSize(p.c,new THREE.Vector3(0.25,0.25,0.25));
     focusBox(b); setTimeout(()=>play(info,p.sg||1),RM?0:700); }); }
@@ -1574,6 +1671,7 @@ bind('lyPN',v=>{ if(G.pn) G.pn.visible=v; }); bind('lyMus',v=>{ G.mus.visible=v;
 
 /* ================= 13β. Συστήματα οργάνων (BodyParts3D, φορτώνονται στο παρασκήνιο) ================= */
 const SYS=[['Αρτηρίες',0xd8433b],['Φλέβες',0x4a78d6],['Καρδιά',0xb5303c],['Εγκέφαλος και κρανιακά νεύρα',0xe9b8b0],['Αναπνευστικό',0x8fc7d9],['Πεπτικό και ήπαρ',0xc98a5a],['Ουροποιητικό και γεννητικό',0xd6a64a],['Ενδοκρινείς αδένες, σπλήνας, θύμος',0x8bc06a],['Μάτι και αισθητήρια',0xe8e2d0]];
+SYS.forEach(x=>{ x[0]=tr(x[0]); });
 const sysM=SYS.map(([,c])=>new THREE.MeshStandardMaterial({color:c, roughness:0.5, visible:false}));
 const orgSel=new THREE.MeshStandardMaterial({color:0xffd166, roughness:0.4, emissive:0xff8a00, emissiveIntensity:0.6});
 let orgMesh=null, ORG=null, orgStarts=null, orgPicked=null, orgLoading=null;
@@ -1590,7 +1688,7 @@ async function fetchPack(name){ const meta=await (await fetch(name+'.json')).jso
   const qp=new Uint16Array(raw,0,meta.nv*3), qi=new Uint16Array(raw,meta.nv*6,meta.ni), pos=new Float32Array(meta.nv*3);
   for(let k=0;k<qp.length;k++){ const a=k%3; pos[k]=meta.B0[a]+qp[k]/65535*(meta.B1[a]-meta.B0[a]); } return {meta,pos,qi}; }
 let extraP=null; const loadExtra=()=>extraP||(extraP=fetchPack('extra').catch(e=>{ extraP=null; throw e; }));
-function loadOrgans(){ if(orgLoading) return orgLoading; sysNote.textContent='Φόρτωση οργάνων (περίπου 4 MB)…';
+function loadOrgans(){ if(orgLoading) return orgLoading; sysNote.textContent=tx('ldOrg');
   orgLoading=(async()=>{ const [A,X]=await Promise.all([fetchPack('organs'),loadExtra()]);
     const xp=X.meta.parts.filter(p=>p[7]==='lung'||p[7]==='fem'); let nv=A.meta.nv, ni=A.meta.ni; xp.forEach(p=>{ nv+=p[4]; ni+=p[6]; });
     const pos=new Float32Array(nv*3), idx=new Uint32Array(ni); pos.set(A.pos); const parts=[];
@@ -1599,18 +1697,18 @@ function loadOrgans(){ if(orgLoading) return orgLoading; sysNote.textContent='Φ
     xp.forEach(([name,sys,side,vo,pnv,io,pni,kind])=>{ pos.set(X.pos.subarray(vo*3,(vo+pnv)*3),vo2*3); for(let k=0;k<pni;k++) idx[io2+k]=X.qi[io+k]+vo2;
       parts.push([name,sys,side,vo2,pnv,io2,pni,kind==='lung'?10:11]); vo2+=pnv; io2+=pni; });
     const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
-    ORG=parts.map(([name,sys,side,vo,pnv,io,pni,mi])=>{ geo.addGroup(io,pni,mi); return {name,sys,side,i0:io,mi}; });
+    ORG=parts.map(([name,sys,side,vo,pnv,io,pni,mi])=>{ geo.addGroup(io,pni,mi); return {name,nm:tr(name),sys,side,i0:io,mi}; });
     geo.setIndex(new THREE.BufferAttribute(idx,1)); geo.computeVertexNormals();
     const vfix=new Array(nv); parts.forEach(([,sys,,vo,pnv])=>{ if(sys<2) return; let cx=0,cy=0,cz=0; for(let k=vo;k<vo+pnv;k++){ cx+=pos[3*k]; cy+=pos[3*k+1]; cz+=pos[3*k+2]; }
       const sg=segOf(cx/pnv,cy/pnv,cz/pnv), f=/^(sh|el|wr|th|fi|hip|kn|an)/.test(sg)?null:sg; if(f) for(let k=vo;k<vo+pnv;k++) vfix[k]=f; });
     weigh(geo,v=>vfix[v]);
     orgMesh=new THREE.SkinnedMesh(geo,[...sysM,orgSel,lungM,femM,maleRepM]); orgMesh.frustumCulled=false; orgMesh.bind(skeleton); geo.computeBoundsTree();
-    orgStarts=ORG.map(p=>p.i0); G.org=orgMesh; scene.add(orgMesh); syncOrgVis(); sysNote.textContent=''; })().catch(e=>{ sysNote.textContent='Τα όργανα δεν φόρτωσαν: '+e.message; orgLoading=null; });
+    orgStarts=ORG.map(p=>p.i0); G.org=orgMesh; scene.add(orgMesh); syncOrgVis(); sysNote.textContent=''; })().catch(e=>{ sysNote.textContent=tx('orgErr')+e.message; orgLoading=null; });
   return orgLoading; }
 function orgOfFace(fi){ const i=fi*3; let lo=0, hi=orgStarts.length-1; while(lo<hi){ const mid=(lo+hi+1)>>1; if(orgStarts[mid]<=i) lo=mid; else hi=mid-1; } return lo; }
 function orgUnpick(){ if(orgPicked!=null&&orgMesh){ orgMesh.geometry.groups[orgPicked].materialIndex=ORG[orgPicked].mi; } orgPicked=null; }
 function orgPick(i){ orgUnpick(); clearAttach(); orgPicked=i; orgMesh.geometry.groups[i].materialIndex=SYS.length; const p=ORG[i];
-  if(PLAY) endPlay(); holdClear(); nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true; nowTxt.innerHTML=`<b>${p.name}</b>${sideTxt(p.side)} · ${SYS[p.sys][0]}`; speakSel('org',i); }
+  if(PLAY) endPlay(); holdClear(); nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true; nowTxt.innerHTML=`<b>${p.nm}</b>${sideTxt(p.side)} · ${SYS[p.sys][0]}`; speakSel('org',i); }
 sysBox.querySelectorAll('input[data-sys]').forEach(cb=>cb.addEventListener('change',async()=>{ const i=+cb.dataset.sys; sysM[i].visible=cb.checked; syncOrgVis();
   if(cb.checked){ await loadOrgans(); if(i!==8){ const sk=document.getElementById('lySkin'); if(sk.checked){ op.value=Math.min(+op.value,25); setOp(); } } } }));
 document.getElementById('nowClose').addEventListener('click',orgUnpick);
@@ -1627,11 +1725,11 @@ function pick(ev){ const r=renderer.domElement.getBoundingClientRect();
   const mh=hits.find(x=>x.object===musMesh), mp=mh&&(hit.object===musMesh||mh.distance-hit.distance<0.05)?partOfFace(mh.faceIndex):null; PICKT=mp?tendOfFace(mh.faceIndex):null;
   if(hit.object===musMesh) return {id:null, what:'mus', mp};
   const f=hit.face, li=[f.a,f.b,f.c].map(i=>LAB[i]).sort((a,b)=>a-b)[1]; return {id:li>=0?IDS[li]:null, what:'skin', mp}; }
-const musTip=p=>{ const mu=p.info, oi=oiOf(mu); return `${PICKT?`<b>${tendName(mu,PICKT)}</b><br><i>ανήκει στον μυ</i> `:''}<b>${mu.name}</b>${enOf(mu)?` <span class="en">${enOf(mu)}</span>`:''}${sideTxt(p.sg)}<br>${mu.act}<br>${oi?`<span class="oi o">Έκφυση</span> ${oi[0]}<br><span class="oi i">Κατάφυση</span> ${oi[1]}<br>`:''}${mu.roots.length?'Ρίζες '+rng(mu.roots)+' · ':''}${mu.nerve}${mu.sch?'<br><i>Σχηματικό σχήμα: ο μυς δεν υπάρχει στο BodyParts3D</i>':''}${mu.anim!=='none'?'<br><i>Πάτα για να δεις την κίνηση</i>':''}`; };
+const musTip=p=>{ const mu=p.info, oi=oiT(mu); return `${PICKT?`<b>${tendName(mu,PICKT)}</b><br><i>${tx('belongsL')}</i> `:''}<b>${mu.nm}</b>${enSpan(mu)}${sideTxt(p.sg)}<br>${mu.actT}<br>${oi?`<span class="oi o">${tx('origin')}</span> ${oi[0]}<br><span class="oi i">${tx('insertion')}</span> ${oi[1]}<br>`:''}${mu.roots.length?tx('roots')+' '+rng(mu.roots)+' · ':''}${mu.nerveT}${mu.sch?`<br><i>${tx('schemTip')}</i>`:''}${mu.anim!=='none'?`<br><i>${tx('tapMove')}</i>`:''}`; };
 function hover(){ hoverReq=false; const ev=lastEv; if(!ev||PLAY) return; const h=pick(ev), r=viewerEl.getBoundingClientRect();
   if(!h){ tipEl.style.display='none'; renderer.domElement.style.cursor=''; return; }
-  let html=h.what==='nerve'?`<b>${NBY[h.nid].gr}</b><br>Ρίζες ${NBY[h.nid].roots}<br><i>Πάτα για να ανάψουν οι μύες που νευρώνει</i>`:h.what==='org'?`<b>${ORG[h.oi].name}</b>${sideTxt(ORG[h.oi].side)}<br>${SYS[ORG[h.oi].sys][0]}<br><i>Πάτα για επιλογή</i>`:h.what==='mus'?musTip(h.mp):h.id?`<b>${byId[h.id].gr}</b> · ${h.what==='root'?'νωτιαία ρίζα':'δερμοτόμιο'} · ${REG[byId[h.id].plex].name}<br>Πάτα για επιλογή`:'<b>Πρόσωπο</b>: νευρώνεται από το τρίδυμο νεύρο (V), όχι από νωτιαία ρίζα';
-  if(h.what==='skin'&&h.mp) html+='<hr style="border:0;border-top:1px solid #cfd6de;margin:6px 0">Από κάτω: '+musTip(h.mp);
+  let html=h.what==='nerve'?`<b>${NBY[h.nid].nm}</b><br>${tx('roots')} ${rootsTxt(NBY[h.nid].roots)}<br><i>${tx('tapNerve')}</i>`:h.what==='org'?`<b>${ORG[h.oi].nm}</b>${sideTxt(ORG[h.oi].side)}<br>${SYS[ORG[h.oi].sys][0]}<br><i>${tx('tapSel')}</i>`:h.what==='mus'?musTip(h.mp):h.id?`<b>${byId[h.id].gr}</b> · ${h.what==='root'?tx('spRootL'):tx('dermL')} · ${REG[byId[h.id].plex].name}<br>${tx('tapSel')}`:tx('face');
+  if(h.what==='skin'&&h.mp) html+='<hr style="border:0;border-top:1px solid #cfd6de;margin:6px 0">'+tx('beneath')+' '+musTip(h.mp);
   tipEl.innerHTML=html; tipEl.style.display='block'; tipEl.style.left=Math.min(ev.clientX-r.left+14,r.width-270)+'px'; tipEl.style.top=(ev.clientY-r.top+14)+'px';
   renderer.domElement.style.cursor=(h.id||h.mp||h.what==='org'||h.what==='nerve')?'pointer':''; }
 renderer.domElement.addEventListener('pointermove',ev=>{ if(ev.pointerType!=='mouse') return; lastEv=ev; if(!hoverReq){hoverReq=true; requestAnimationFrame(hover);} });
@@ -1656,14 +1754,14 @@ async function buildFemSkin(){ if(femGeo) return femGeo; const X=await loadExtra
   for(let k=0;k<pp[6];k++) idx.push(X.qi[pp[5]+k]+nv);
   const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(pos,3)); geo.setIndex(idx); geo.computeVertexNormals();
   geo.setAttribute('color',new THREE.BufferAttribute(new Float32Array(pos.length),3)); weigh(geo); geo.computeBoundsTree(); return femGeo=geo; }
-async function setSex(s){ if(s===SEX) return; sexBtn.disabled=true; const old=sexBtn.textContent; sexBtn.textContent='Φόρτωση…';
+async function setSex(s){ if(s===SEX) return; sexBtn.disabled=true; const old=sexBtn.textContent; sexBtn.textContent=tx('loading');
   try{ const geo=s==='F'?await buildFemSkin():SK.geo; SEX=s; skin.geometry=geo;
     posA=geo.attributes.position; colA=geo.attributes.color; nrmA=geo.attributes.normal; labelSkin(); keyPoints(); if(curId) show(curId); else paint();
-    syncOrgVis(); sexBtn.setAttribute('aria-pressed',s==='F'); sexBtn.textContent=s==='F'?'♀ Γυναίκα':'♂ Άνδρας';
-    sexNote.textContent=s==='F'?'Γυναικείο σώμα: δέρμα, μαστοί, μήτρα, ωοθήκες, σάλπιγγες και κόλπος (άνοιξε «Ουροποιητικό και γεννητικό»). Ο σκελετός και οι μύες είναι του ανδρικού μοντέλου αναφοράς.':''; }
-  catch(e){ sexBtn.textContent=old; sexNote.textContent='Το γυναικείο μοντέλο δεν φόρτωσε: '+e.message; }
+    syncOrgVis(); sexBtn.setAttribute('aria-pressed',s==='F'); sexBtn.textContent=s==='F'?tx('female'):tx('male');
+    sexNote.textContent=s==='F'?tx('femBody')+': '+tx('femDesc'):''; }
+  catch(e){ sexBtn.textContent=old; sexNote.textContent=tx('femErr')+e.message; }
   sexBtn.disabled=false; }
-sexBtn.addEventListener('click',()=>setSex(SEX==='M'?'F':'M').then(()=>{ if(SEX==='F'){ nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true; nowTxt.innerHTML='<b>Γυναικείο σώμα</b> · '+sexNote.textContent.replace(/^Γυναικείο σώμα: /,''); } }));
+sexBtn.addEventListener('click',()=>setSex(SEX==='M'?'F':'M').then(()=>{ if(SEX==='F'){ nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true; nowTxt.innerHTML='<b>'+tx('femBody')+'</b> · '+tx('femDesc'); } }));
 const lyP=document.getElementById('layers'), lnP=document.getElementById('listen');
 [[lyP,lnP],[lnP,lyP]].forEach(([a,b])=>a.addEventListener('toggle',()=>{ if(a.open&&innerWidth<760) b.open=false; }));
 
@@ -1682,13 +1780,13 @@ function applyPeel(){ const ix=MU.geo.index.array; const L=peel>=2?computeLayers
   MUSC.forEach(info=>{ const l=L?L.info.get(info):9, hide=peel>=4||(peel>=2&&l<peel); for(const p of info.parts){ const g=MU.info[p.gi];
       if(hide) ix.fill(IDX0[g.i0],g.i0,g.i0+g.in); else ix.set(IDX0.subarray(g.i0,g.i0+g.in),g.i0); } });
   MU.geo.index.needsUpdate=true; }
-const PEEL=['Όλα ορατά','Χωρίς δέρμα','Χωρίς τους επιφανειακούς μύες','Χωρίς επιφανειακούς και μέσους μύες (εν τω βάθει)','Χωρίς μύες: σκελετός, νεύρα, όργανα'];
+const PEEL=['Όλα ορατά','Χωρίς δέρμα','Χωρίς τους επιφανειακούς μύες','Χωρίς επιφανειακούς και μέσους μύες (εν τω βάθει)','Χωρίς μύες: σκελετός, νεύρα, όργανα'].map(tr);
 const peelEl=document.getElementById('peel'), peelTxt=document.getElementById('peelTxt');
 peelEl.addEventListener('input',()=>{ peel=+peelEl.value; const sk=document.getElementById('lySkin'), lm=document.getElementById('lyMus');
   if((peel>=1)===sk.checked) sk.click(); if(peel>=1&&!lm.checked) lm.click();
   applyPeel(); peelTxt.textContent=PEEL[peel]+peelList(); });
 function peelList(){ if(peel<1||peel>3) return ''; const L=computeLayers(); const lv=peel;   // ποιοι μύες είναι τώρα στην επιφάνεια
-  const ns=MUSC.filter(i=>L.info.get(i)===lv).map(i=>i.name.split(' (')[0]); return ns.length?' · Στην επιφάνεια τώρα ('+ns.length+'): '+ns.slice(0,14).join(', ')+(ns.length>14?'…':''):''; }
+  const ns=MUSC.filter(i=>L.info.get(i)===lv).map(i=>i.nm.split(' (')[0]); return ns.length?' · '+tx('surfNow')+' ('+ns.length+'): '+ns.slice(0,14).join(', ')+(ns.length>14?'…':''):''; }
 
 // Τομές: επίπεδο αποκοπής με «γεμισμένη» επιφάνεια ανά ιστό (τεχνική stencil), όπως σε αξονική ή μαγνητική
 const clipPlane=new THREE.Plane(new THREE.Vector3(0,-1,0),1.2), CLIPS=[clipPlane]; let clipOn=false;
@@ -1713,17 +1811,18 @@ function applyClip(){ scene.traverse(o=>{ if(!o.material||o.parent===capGroup||o
 renderer.localClippingEnabled=true;
 const secMode=document.getElementById('secMode'), secPos=document.getElementById('secPos'), secFlip=document.getElementById('secFlip'), secTxt=document.getElementById('secTxt');
 const SEC={ax:{n:[0,-1,0],min:0.02,max:1.72,def:1.25,nm:'Εγκάρσια (οριζόντια)'}, sag:{n:[-1,0,0],min:-0.3,max:0.3,def:0.0,nm:'Οβελιαία (μέση γραμμή = 0)'}, cor:{n:[0,0,-1],min:-0.16,max:0.16,def:0.0,nm:'Μετωπιαία'}};
-function levelName(y){ const l=LV.find(l=>y<=l.top&&y>=l.bot); return l?'σπονδύλου '+GR(l.id):(y<0.976&&y>0.86?'ιερού οστού':''); }
+Object.values(SEC).forEach(x=>{ x.nm=tr(x.nm); });
+function levelName(y){ const l=LV.find(l=>y<=l.top&&y>=l.bot); return l?tx('axVert',GR(l.id)):(y<0.976&&y>0.86?tx('axSac'):''); }
 function updClip(){ const m=secMode.value; clipOn=m!=='off'; secPos.disabled=!clipOn; secFlip.disabled=!clipOn;
   if(clipOn){ buildCaps(); const s=SEC[m]; const t=+secPos.value/1000, v=s.min+(s.max-s.min)*t, f=secFlip.checked?-1:1;
     clipPlane.normal.set(...s.n).multiplyScalar(f); clipPlane.constant=-clipPlane.normal.dot(new THREE.Vector3(m==='sag'?v:0,m==='ax'?v:0,m==='cor'?v:0));
-    let txt=s.nm+' · '; if(m==='ax'){ const lv=levelName(v); txt+='ύψος '+Math.round(v*100)+' cm από το έδαφος'+(lv?' (περίπου στο ύψος του '+lv+')':''); }
-    else txt+=(m==='sag'?(Math.abs(v)<0.004?'στη μέση γραμμή':(v>0?'αριστερά ':'δεξιά ')+Math.round(Math.abs(v)*1000)+' mm'):(v>=0?'μπροστά ':'πίσω ')+Math.round(Math.abs(v)*1000)+' mm');
-    const cut=cutMuscles(m,v); secTxt.textContent=txt+(cut.length?' · Μύες στην τομή ('+cut.length+'): '+cut.slice(0,16).join(', ')+(cut.length>16?'…':''):''); }
+    let txt=s.nm+' · '; if(m==='ax'){ const lv=levelName(v); txt+=tx('axH',Math.round(v*100))+(lv?' ('+lv+')':''); }
+    else { const mm=Math.round(Math.abs(v)*1000); txt+=(m==='sag'?(Math.abs(v)<0.004?tx('midline'):tx(v>0?'leftMm':'rightMm',mm)):tx(v>=0?'frontMm':'backMm',mm)); }
+    const cut=cutMuscles(m,v); secTxt.textContent=txt+(cut.length?' · '+tx('musCut')+' ('+cut.length+'): '+cut.slice(0,16).join(', ')+(cut.length>16?'…':''):''); }
   else secTxt.textContent='';
   applyClip(); syncCaps(); }
 const mbox=MU.info.map(p=>{ const b=new THREE.Box3(), q=new THREE.Vector3(), a=MU.geo.attributes.position; for(let v=p.v0;v<p.v0+p.vn;v+=3) b.expandByPoint(q.fromBufferAttribute(a,v)); return b; });
-function cutMuscles(m,v){ const ax=m==='ax'?'y':m==='sag'?'x':'z', out=new Set(); MUSC.forEach(info=>{ if(info.parts.some(p=>{ const b=mbox[p.gi]; return b.min[ax]<v&&b.max[ax]>v&&MU.geo.index.array[MU.info[p.gi].i0]!==MU.geo.index.array[MU.info[p.gi].i0+1]; })) out.add(info.name.split(' (')[0]); }); return [...out]; }
+function cutMuscles(m,v){ const ax=m==='ax'?'y':m==='sag'?'x':'z', out=new Set(); MUSC.forEach(info=>{ if(info.parts.some(p=>{ const b=mbox[p.gi]; return b.min[ax]<v&&b.max[ax]>v&&MU.geo.index.array[MU.info[p.gi].i0]!==MU.geo.index.array[MU.info[p.gi].i0+1]; })) out.add(info.nm.split(' (')[0]); }); return [...out]; }
 secMode.addEventListener('change',()=>{ const s=SEC[secMode.value]; if(s) secPos.value=Math.round((s.def-s.min)/(s.max-s.min)*1000); updClip(); });
 secPos.addEventListener('input',updClip); secFlip.addEventListener('change',updClip);
 document.getElementById('secLook').addEventListener('click',()=>{ const m=secMode.value; if(m==='off') return; const p=new THREE.Vector3(); clipPlane.coplanarPoint(p);
@@ -1732,72 +1831,74 @@ document.getElementById('secLook').addEventListener('click',()=>{ const m=secMod
 /* ================= 13ε. Φωνή: εκφώνηση στα ελληνικά και ακρόαση χωρίς χέρια ================= */
 const SS=window.speechSynthesis||null; let voiceOn=false, elVoice=null, vRate=1;
 const vNote=document.getElementById('vNote'), vSel=document.getElementById('vVoice');
-function loadVoices(){ if(!SS) return; const vs=SS.getVoices().filter(v=>/^el/i.test(v.lang));
-  const score=v=>(/natural|neural|premium|enhanced|online/i.test(v.name)?4:0)+(/google/i.test(v.name)?2:0)+(/melina|nikos|athina|stefanos/i.test(v.name)?1:0)+(v.localService?0:1);
+const SPL=SPEECH_LANG.toLowerCase(), SPP=SPL.split('-')[0];
+function loadVoices(){ if(!SS) return; const vl=v=>String(v.lang||'').toLowerCase().replace('_','-'); const vs=SS.getVoices().filter(v=>vl(v).split('-')[0]===SPP);
+  const score=v=>(/natural|neural|premium|enhanced|online/i.test(v.name)?4:0)+(/google/i.test(v.name)?2:0)+(vl(v)===SPL?3:0)+(/melina|nikos|athina|stefanos/i.test(v.name)?1:0)+(v.localService?0:1);
   vs.sort((a,b)=>score(b)-score(a)); vSel.innerHTML=vs.map((v,i)=>`<option value="${i}">${v.name}</option>`).join(''); vSel._v=vs;
   if(!elVoice||!vs.includes(elVoice)) elVoice=vs[0]||null;
-  vNote.textContent=vs.length?'':'Η συσκευή δεν έχει ελληνική φωνή. Android: Ρυθμίσεις › Προσβασιμότητα › Μετατροπή κειμένου σε ομιλία › Google › εγκατάσταση «Ελληνικά». iPhone: Ρυθμίσεις › Προσβασιμότητα › Εκφωνούμενο περιεχόμενο › Φωνές › Ελληνικά.'; }
-if(SS){ loadVoices(); SS.addEventListener?.('voiceschanged',loadVoices); } else vNote.textContent='Αυτός ο φυλλομετρητής δεν υποστηρίζει εκφώνηση.';
-vSel.addEventListener('change',()=>{ elVoice=vSel._v[+vSel.value]||null; say('Γεια σου. Έτσι ακούγεται αυτή η φωνή.'); });
+  vNote.textContent=vs.length?'':tx('noVoice'); }
+if(SS){ loadVoices(); SS.addEventListener?.('voiceschanged',loadVoices); } else vNote.textContent=tx('noTTS');
+vSel.addEventListener('change',()=>{ elVoice=vSel._v[+vSel.value]||null; say(tx('voiceTest')); });
 document.getElementById('vRate').addEventListener('input',e=>{ vRate=+e.target.value/100; });
 // Κείμενο για εκφώνηση: συντομογραφίες και ρίζες σε ολόκληρες λέξεις
 const RN={C:['αυχενική','αυχενικές'],T:['θωρακική','θωρακικές'],L:['οσφυϊκή','οσφυϊκές'],S:['ιερή','ιερές'],Co:['κοκκυγική','κοκκυγικές']};
-function spokenRoots(ids){ if(!ids.length) return ''; const g={}; ids.forEach(id=>{ const m=id.match(/^([A-Za-z]+?)(\d+)$/); if(!m) return; (g[m[1]]=g[m[1]]||[]).push(+m[2]); });
-  const parts=Object.entries(g).map(([k,ns])=>{ const w=RN[k]||[k,k]; if(ns.length===1) return w[0]+' '+ns[0]; if(ns.length>2&&ns[ns.length-1]-ns[0]===ns.length-1) return w[1]+' '+ns[0]+' έως '+ns[ns.length-1]; return w[1]+' '+ns.slice(0,-1).join(', ')+' και '+ns[ns.length-1]; });
-  return (ids.length>1?'Ρίζες: ':'Ρίζα: ')+parts.join(' και ')+'.'; }
-const FRAC={'1/2':'μισό','1/3':'ένα τρίτο','2/3':'δύο τρίτα','1/4':'ένα τέταρτο','3/4':'τρία τέταρτα'};
-const clean=s=>(s||'').replace(/(\d+)°\s*[–-]\s*(\d+)°/g,'από $1 έως $2 μοίρες').replace(/(\d+)°/g,'$1 μοίρες').replace(/\b[123]\/[234]\b/g,m=>FRAC[m]||m).replace(/\(([^)]*)\)/g,' $1 ').replace(/–/g,', ').replace(/\s*\/\s*/g,' ή ').replace(/\s+,/g,',').replace(/,\s*,/g,',').replace(/\bκ\.ά\./g,'και άλλα').trim();
-function musText(info){ const oi=oiOf(info), out=[clean(info.name)+'.'];
-  if(info.act&&info.act!=='—') out.push('Ενέργεια: '+clean(info.act)+'.');
-  if(oi){ out.push('Έκφυση: '+clean(oi[0])+'.'); out.push('Κατάφυση: '+clean(oi[1])+'.'); }
-  if(info.nerve&&info.nerve!=='—') out.push('Νεύρο: '+clean(info.nerve)+'.'); const r=spokenRoots(info.roots); if(r) out.push(r); return out; }
+function spokenRoots(ids,bare){ if(!ids.length) return ''; const g={}; ids.forEach(id=>{ const m=id.match(/^([A-Za-z]+?)(\d+)$/); if(!m) return; (g[m[1]]=g[m[1]]||[]).push(+m[2]); });
+  const AND=tx('and'), TO=tx('to');
+  const parts=Object.entries(g).map(([k,ns])=>{ const el=LANG==='el', w=el?(RN[k]||[k,k]):[k,k], c=n=>el?n:k+n, last=ns[ns.length-1], h=n=>el?w[ns.length>1?1:0]+' ':''; if(ns.length===1) return h()+c(ns[0]); if(ns.length>2&&last-ns[0]===ns.length-1) return h()+c(ns[0])+' '+TO+' '+c(last); return h()+ns.slice(0,-1).map(c).join(', ')+' '+AND+' '+c(last); });
+  const body=parts.join(' '+AND+' '); return bare?body:tx(ids.length>1?'rootsLbl':'rootLbl')+': '+body+'.'; }
+const clean=s=>{ const F=tx('frac')||{}; return (s||'').replace(/(\d+)°\s*[–-]\s*(\d+)°/g,(m,a,b)=>tx('clRange',a,b)).replace(/(\d+)°/g,(m,a)=>tx('clDeg',a)).replace(/\b[123]\/[234]\b/g,m=>F[m]||m).replace(/[(（]([^)）]*)[)）]/g,' $1 ').replace(/–/g,', ').replace(/\s*\/\s*/g,' '+tx('or')+' ').replace(/\s+,/g,',').replace(/,\s*,/g,',').replace(/\bκ\.ά\./g,'και άλλα').trim(); };
+function musText(info){ const oi=oiT(info), out=[clean(info.nm)+'.'];
+  if(info.act&&info.act!=='—') out.push(tx('spAct')+': '+clean(info.actT)+'.');
+  if(oi){ out.push(tx('origin')+': '+clean(oi[0])+'.'); out.push(tx('insertion')+': '+clean(oi[1])+'.'); }
+  if(info.nerve&&info.nerve!=='—') out.push(tx('spNerve')+': '+clean(info.nerveT)+'.'); const r=spokenRoots(info.roots); if(r) out.push(r); return out; }
 // Εκφώνηση σε μικρές προτάσεις (ο Chrome κόβει τα μεγάλα κείμενα)
 let sayId=0;
 function say(text,{rate}={}){ return new Promise(res=>{ if(!SS){ res(); return; } const my=++sayId; SS.cancel();
-  const chunks=[].concat(text).flatMap(t=>String(t).split(/(?<=[.;!;])\s+/)).filter(Boolean); let i=0;
-  const next=()=>{ if(my!==sayId||i>=chunks.length){ res(); return; } const u=new SpeechSynthesisUtterance(chunks[i++]); u.lang='el-GR'; if(elVoice) u.voice=elVoice; u.rate=(rate||1)*vRate;
+  const chunks=[].concat(text).flatMap(t=>String(t).split(/(?<=[.;!;?؟])\s+|(?<=[。！？；])/)).filter(s=>s&&s.trim()); let i=0;
+  const next=()=>{ if(my!==sayId||i>=chunks.length){ res(); return; } const u=new SpeechSynthesisUtterance(chunks[i++]); u.lang=SPEECH_LANG; if(elVoice) u.voice=elVoice; u.rate=(rate||1)*vRate;
     u.onend=next; u.onerror=next; SS.speak(u); }; next(); }); }
 function hush(){ sayId++; SS&&SS.cancel(); }
 const vBtn=document.getElementById('voiceBtn');
-const vLbl=()=>{ vBtn.textContent=voiceOn?'🔊 Ήχος: ναι':'🔇 Ήχος: όχι'; vBtn.setAttribute('aria-pressed',voiceOn); };
+const vLbl=()=>{ vBtn.textContent=voiceOn?tx('sndOn'):tx('sndOff'); vBtn.setAttribute('aria-pressed',voiceOn); };
 vBtn.addEventListener('click',()=>{ voiceOn=!voiceOn; vLbl(); try{ localStorage.setItem('v3dVoice',voiceOn?'1':'0'); }catch(e){}
-  if(voiceOn){ loadVoices(); say('Ο ήχος είναι ενεργός. Πάτα έναν μυ, ένα νεύρο ή μια ρίζα για να ακούσεις την περιγραφή.'); } else hush(); });
+  if(voiceOn){ loadVoices(); say(tx('sndHello')); } else hush(); });
 try{ if(localStorage.getItem('v3dVoice')==='1') voiceOn=true; }catch(e){} vLbl();
 let spkReady=false; addEventListener('pointerdown',()=>{ spkReady=true; },{once:true,capture:true});
 function speakSel(kind,arg){ if(!voiceOn||LN||!spkReady||!SS) return;
-  if(kind==='root'){ const d=byId[arg]; if(!d) return; say([spokenRoots([arg]).replace('Ρίζα:','Νωτιαία ρίζα'), d.move?'Κύρια κίνηση: '+clean(d.move)+'.':'', d.derm?'Δερμοτόμιο: '+clean(d.derm)+'.':'', d.reflex?'Αντανακλαστικό: '+clean(d.reflex)+'.':''].filter(Boolean)); }
-  else if(kind==='nerve'){ const n=NBY[arg]; if(!n) return; const ms=musclesOf(arg), names=[...new Set(ms.map(m=>m.name.split(' – ')[0].split(' (')[0]))];
-    say([clean(n.gr)+'.', spokenRoots(parseRoots(n.roots.replace(/-/g,'-'))), names.length?'Νευρώνει '+names.length+' μυς: '+names.slice(0,10).join(', ')+(names.length>10?' και άλλους.':'.'):''].filter(Boolean)); }
-  else if(kind==='org'){ const p=ORG[arg]; if(!p) return; say([clean(p.name)+(p.side>0?', αριστερά':p.side<0?', δεξιά':'')+'.', SYS[p.sys][0]+'.']); } }
+  if(kind==='root'){ const d=byId[arg]; if(!d) return; say([tx('spinalRoot')+' '+spokenRoots([arg],true)+'.', d.move?tx('spMove')+': '+clean(d.move)+'.':'', d.derm?tx('spDerm')+': '+clean(d.derm)+'.':'', d.reflex?tx('spReflex')+': '+clean(d.reflex)+'.':''].filter(Boolean)); }
+  else if(kind==='nerve'){ const n=NBY[arg]; if(!n) return; const ms=musclesOf(arg), names=[...new Set(ms.map(m=>shortNm(m)))];
+    say([clean(n.nm)+'.', spokenRoots(parseRoots(n.roots)), names.length?tx('innervates',names.length)+': '+names.slice(0,10).join(', ')+(names.length>10?' '+tx('andMore')+'.':'.'):''].filter(Boolean)); }
+  else if(kind==='org'){ const p=ORG[arg]; if(!p) return; say([clean(p.nm)+(p.side>0?', '+tx('left'):p.side<0?', '+tx('right'):'')+'.', SYS[p.sys][0]+'.']); } }
 
 // Περιοχές για ακρόαση (από τη θέση του μυός στο μοντέλο, με διορθώσεις για ώμο και ισχίο)
 const LREG=[['head','Κεφαλή και πρόσωπο'],['neck','Τράχηλος'],['shoulder','Ώμος και ωμική ζώνη'],['arm','Βραχίονας'],['forearm','Αντιβράχιο'],['hand','Άκρα χείρα'],['trunk','Θώρακας και κοιλιά'],['back','Ράχη'],['hip','Πύελος, ισχίο και γλουτός'],['thigh','Μηρός'],['leg','Κνήμη'],['foot','Άκρος πόδας']];
+LREG.forEach(x=>{ x[1]=tr(x[1]); });
 const SHO=/Τραπεζοειδής|Δελτοειδής|ρομβοειδής|Ανελκτήρας της ωμοπλάτης|Υπερακάνθιος|Υπακάνθιος|στρογγύλος$|Υποπλάτιος|Πρόσθιος οδοντωτός|Ελάσσων θωρακικός|Υποκλείδιος|Πλατύς ραχιαίος|Μείζων θωρακικός/;
 const HIPR=/γλουτιαίος|Τείνων την πλατεία|Απιοειδής|δίδυμος|θυροειδής|Τετράγωνος μηριαίος|ψοΐτης|Λαγόνιος$|Ηβο|Λαγονοκοκκυγικός|Κοκκυγικός|πρωκτού|περινέου|σηραγγώδης|ουρήθρας|Κρεμαστήρας|Πυραμοειδής κοιλιακός|Ελάσσων ψοΐτης/;
 const NECKR=/φάρυγγ|υοειδής|ϋοειδής|Διγάστορας|σκαληνός|Μακρός τραχήλου|Μακρός κεφαλής|λοξός κεφαλής|ορθός κεφαλής|Σπληνοειδής|Ημιακανθώδης κεφαλής|Ημιακανθώδης τραχήλου/, FAR=/Εκτείνων τους δακτύλους$|Μακρός εκτείνων τον αντίχειρα|Μακρός παλαμικός/, LEGR=/Μακρός καμπτήρας των δακτύλων \(ποδιού\)/;
 function regionOf(info){ const n=info.name; if(SHO.test(n)) return 'shoulder'; if(HIPR.test(n)) return 'hip'; if(NECKR.test(n)) return 'neck'; if(FAR.test(n)) return 'forearm'; if(LEGR.test(n)) return 'leg';
   const p=info.parts.find(q=>q.sg>=0)||info.parts[0], c=p.c, s=segOf(c.x,c.y,c.z).replace(/[RL]$/,'');
   return {head:'head',neck:'neck',sh:'arm',el:'forearm',wr:'hand',fi:'hand',th:'hand',hip:'thigh',kn:'leg',an:'foot'}[s]||(c.z<-0.035?'back':'trunk'); }
-const regSel=document.getElementById('lnReg'); regSel.innerHTML='<option value="all">Όλο το σώμα</option>'+LREG.map(([k,n])=>`<option value="${k}">${n} (${MUSC.filter(i=>regionOf(i)===k).length})</option>`).join('');
+const regSel=document.getElementById('lnReg'); regSel.innerHTML=`<option value="all">${tx('allBody')}</option>`+LREG.map(([k,n])=>`<option value="${k}">${n} (${MUSC.filter(i=>regionOf(i)===k).length})</option>`).join('');
 // Αναγνώριση φωνής (προαιρετική· λειτουργεί μόνο αν ο φυλλομετρητής επιτρέπει μικρόφωνο σε αυτή τη σελίδα)
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition||null;
-const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/ς/g,'σ').replace(/[^a-zα-ω0-9 ]/g,' ');
+const norm=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/ς/g,'σ').replace(/[^\p{L}\p{N} ]/gu,' ');
 function listen(ms){ return new Promise(res=>{ if(!SR||!document.getElementById('lnMic').checked){ setTimeout(()=>res(null),ms); return; }
-  let r; try{ r=new SR(); }catch(e){ setTimeout(()=>res(null),ms); return; } r.lang='el-GR'; r.interimResults=false; r.maxAlternatives=3; let out=null, done=false;
+  let r; try{ r=new SR(); }catch(e){ setTimeout(()=>res(null),ms); return; } r.lang=SPEECH_LANG; r.interimResults=false; r.maxAlternatives=3; let out=null, done=false;
   const fin=()=>{ if(done) return; done=true; clearTimeout(to); try{ r.stop(); }catch(e){} res(out); };
   r.onresult=e=>{ out=[...e.results].map(x=>[...x].map(a=>a.transcript).join(' | ')).join(' '); fin(); };
-  r.onerror=e=>{ if(e.error==='not-allowed'||e.error==='service-not-allowed'){ document.getElementById('lnMic').checked=false; lnStat('Το μικρόφωνο δεν επιτρέπεται εδώ· συνεχίζω με χρόνο σκέψης.'); } setTimeout(fin, done?0:Math.max(0,ms-1500)); };
+  r.onerror=e=>{ if(e.error==='not-allowed'||e.error==='service-not-allowed'){ document.getElementById('lnMic').checked=false; lnStat(tx('micDenied')); } setTimeout(fin, done?0:Math.max(0,ms-1500)); };
   r.onend=()=>{ if(!done) setTimeout(fin,200); }; const to=setTimeout(fin,ms+2500); try{ r.start(); }catch(e){ fin(); } }); }
-const CMD={next:/επομεν|παρακατω|προχωρα/, again:/ξανα|επαναλαβ/, stop:/σταματ|τελος|σταμα/, pause:/παυσ/};
+const CMD=Object.fromEntries(Object.entries(tx('cmd')).map(([k,v])=>[k,new RegExp(v)]));
 const cmdOf=t=>{ if(!t) return null; const n=norm(t); for(const k in CMD) if(CMD[k].test(n)) return k; return null; };
-function matchScore(heard,answer){ const stop=new Set('του της των τον την το τα ο η οι και με σε στο στη στην απο προσ για ενα μια ριζα ριζεσ νευρο'.split(' '));
-  const w=s=>norm(s).split(/\s+/).filter(x=>x.length>3&&!stop.has(x)).map(x=>x.slice(0,5)); const A=new Set(w(answer)), H=new Set(w(heard)); if(!A.size) return 0; let k=0; A.forEach(x=>{ if(H.has(x)) k++; }); return k/A.size; }
+function matchScore(heard,answer){ const stop=new Set(norm(tx('stopw')).split(/\s+/));
+  const w=LANG==='zh'?s=>{ const c=[...norm(s).replace(/\s+/g,'')]; return c.slice(0,-1).map((x,i)=>x+c[i+1]); }:s=>norm(s).split(/\s+/).filter(x=>x.length>3&&!stop.has(x)).map(x=>x.slice(0,5)); const A=new Set(w(answer)), H=new Set(w(heard)); if(!A.size) return 0; let k=0; A.forEach(x=>{ if(H.has(x)) k++; }); return k/A.size; }
 // Ερωτήσεις κουίζ
-function quizOf(info){ const oi=oiOf(info), nm=clean(info.name), Q=[];
-  if(info.nerve&&info.nerve!=='—') Q.push(['Ποιο νεύρο νευρώνει τον μυ: '+nm+';','Νεύρο: '+clean(info.nerve)+'.',info.nerve]);
-  if(info.act&&info.act!=='—') Q.push(['Ποια είναι η ενέργεια του μυός: '+nm+';','Ενέργεια: '+clean(info.act)+'.',info.act]);
-  if(oi){ Q.push(['Πού γίνεται η έκφυση του μυός: '+nm+';','Έκφυση: '+clean(oi[0])+'.',oi[0]]); Q.push(['Πού γίνεται η κατάφυση του μυός: '+nm+';','Κατάφυση: '+clean(oi[1])+'.',oi[1]]); }
-  if(info.roots.length) Q.push(['Από ποιες νωτιαίες ρίζες νευρώνεται ο μυς: '+nm+';',spokenRoots(info.roots),info.roots.join(' ')]);
+function quizOf(info){ const oi=oiT(info), nm=clean(info.nm), Q=[];
+  if(info.nerve&&info.nerve!=='—') Q.push([tx('qNerve',nm),tx('spNerve')+': '+clean(info.nerveT)+'.',info.nerveT]);
+  if(info.act&&info.act!=='—') Q.push([tx('qAct',nm),tx('spAct')+': '+clean(info.actT)+'.',info.actT]);
+  if(oi){ Q.push([tx('qOri',nm),tx('origin')+': '+clean(oi[0])+'.',oi[0]]); Q.push([tx('qIns',nm),tx('insertion')+': '+clean(oi[1])+'.',oi[1]]); }
+  if(info.roots.length) Q.push([tx('qRoots',nm),spokenRoots(info.roots),info.roots.join(' ')]);
   return Q; }
 // Ο βρόχος της ακρόασης
 let LN=null, wakeLock=null;
@@ -1808,24 +1909,24 @@ function showMus(info){ const p=info.parts.find(q=>q.sg>=0)||info.parts[0]; cons
   flyTo(c, c.clone().add(new THREE.Vector3(0.12*(p.sg||0),0.05,back?-0.95:0.95))); try{ play(info,p.sg>=0?p.sg:1); }catch(e){} }
 const shuffle=a=>{ for(let i=a.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [a[i],a[j]]=[a[j],a[i]]; } return a; };
 async function lnRun(){ const my=LN; const mode=document.getElementById('lnMode').value, think=+document.getElementById('lnThink').value*1000;
-  while(LN===my&&my.i<my.list.length){ const info=my.list[my.i]; lnStat(`${my.i+1} / ${my.list.length} · ${info.name}`); showMus(info); my.again=false;
+  while(LN===my&&my.i<my.list.length){ const info=my.list[my.i]; lnStat(`${my.i+1} / ${my.list.length} · ${info.nm}`); showMus(info); my.again=false;
     if(mode==='learn'){ await say(musText(info)); if(LN!==my) return; const c=cmdOf(await listen(1600)); if(c==='stop'){ lnStop(); return; } if(c==='again') continue; }
     else { const Q=quizOf(info); if(!Q.length){ my.i++; continue; } const [q,a,raw]=Q[Math.random()*Q.length|0]; await say(q); if(LN!==my) return;
-      lnStat(`${my.i+1} / ${my.list.length} · σκέψου την απάντηση…`); const heard=await listen(think); if(LN!==my) return; const c=cmdOf(heard);
+      lnStat(`${my.i+1} / ${my.list.length} · ${tx('thinkAns')}`); const heard=await listen(think); if(LN!==my) return; const c=cmdOf(heard);
       if(c==='stop'){ lnStop(); return; } if(c==='again') continue; if(c==='next'){ my.i++; continue; }
-      if(heard){ const sc=matchScore(heard,raw); await say((sc>=0.5?'Σωστά! ':sc>0?'Σχεδόν. ':'Όχι ακριβώς. ')+a); } else await say('Η απάντηση: '+a);
+      if(heard){ const sc=matchScore(heard,raw); await say((sc>=0.5?tx('qRight'):sc>0?tx('qAlmost'):tx('qWrong'))+' '+a); } else await say(tx('theAns')+' '+a);
       if(LN!==my) return; await new Promise(r=>setTimeout(r,900)); }
-    my.i++; if(my.i%10===0&&my.i<my.list.length){ await say('Ολοκλήρωσες '+my.i+' από '+my.list.length+'. Συνεχίζουμε.'); } }
-  if(LN===my){ await say('Τέλος της ενότητας. Μπράβο!'); lnStop(); } }
+    my.i++; if(my.i%10===0&&my.i<my.list.length){ await say(tx('progress',my.i,my.list.length)); } }
+  if(LN===my){ await say(tx('doneSay')); lnStop(); } }
 const lnBtn=document.getElementById('lnStart');
-function lnStop(){ LN=null; hush(); keepAwake(false); lnBtn.textContent='▶ Έναρξη'; lnBtn.setAttribute('aria-pressed','false'); lnStat('Σταμάτησε.'); }
-lnBtn.addEventListener('click',()=>{ if(LN){ lnStop(); return; } if(!SS){ lnStat('Ο φυλλομετρητής δεν υποστηρίζει εκφώνηση.'); return; } loadVoices();
+function lnStop(){ LN=null; hush(); keepAwake(false); lnBtn.textContent=tx('start'); lnBtn.setAttribute('aria-pressed','false'); lnStat(tx('stopped')); }
+lnBtn.addEventListener('click',()=>{ if(LN){ lnStop(); return; } if(!SS){ lnStat(tx('noTTS')); return; } loadVoices();
   const r=regSel.value; let list=MUSC.filter(i=>r==='all'||regionOf(i)===r); if(document.getElementById('lnShuf').checked) shuffle(list=list.slice());
-  LN={list,i:0}; lnBtn.textContent='■ Διακοπή'; lnBtn.setAttribute('aria-pressed','true'); keepAwake(true);
-  const mode=document.getElementById('lnMode').value; say(['Ξεκινάμε: '+(r==='all'?'όλο το σώμα':LREG.find(x=>x[0]===r)[1])+', '+list.length+' μύες.', mode==='quiz'?'Θα ακούσεις μια ερώτηση, θα έχεις λίγο χρόνο να απαντήσεις φωναχτά και μετά θα ακούσεις τη σωστή απάντηση.':'']).then(()=>{ if(LN&&LN.list===list) lnRun(); }); });
+  LN={list,i:0}; lnBtn.textContent=tx('stop'); lnBtn.setAttribute('aria-pressed','true'); keepAwake(true);
+  const mode=document.getElementById('lnMode').value; say([tx('startSay',(r==='all'?tx('allBodyL'):LREG.find(x=>x[0]===r)[1]),list.length), mode==='quiz'?tx('quizIntro'):'']).then(()=>{ if(LN&&LN.list===list) lnRun(); }); });
 document.getElementById('lnNext').addEventListener('click',()=>{ if(!LN) return; const my=LN; LN={list:my.list,i:my.i+1}; hush(); lnRun(); });
 document.getElementById('lnPrev').addEventListener('click',()=>{ if(!LN) return; const my=LN; LN={list:my.list,i:Math.max(0,my.i-1)}; hush(); lnRun(); });
-if(!SR) document.getElementById('lnMicL').title='Ο φυλλομετρητής δεν έχει αναγνώριση φωνής';
+if(!SR) document.getElementById('lnMicL').title=tx('noSR');
 
 /* ================= 15. Βρόχος ================= */
 function resize(){ const w=viewerEl.clientWidth, h=viewerEl.clientHeight; renderer.setSize(w,h,false); labelR.setSize(w,h); camera.aspect=w/h; camera.updateProjectionMatrix(); }

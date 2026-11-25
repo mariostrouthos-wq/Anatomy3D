@@ -1,8 +1,9 @@
 /* Service worker: η εφαρμογή δουλεύει χωρίς ίντερνετ μετά την πρώτη φόρτωση. */
-const VERSION = 'anatomy3d-v1';
+const VERSION = 'anatomy3d-v2';
 const CORE = ['./', './index.html', './manifest.webmanifest',
   './anatomy.json', './anatomy.b64.txt',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
+// Τα αρχεία γλώσσας (i18n/*.js) αποθηκεύονται όταν ζητηθούν (cache-first παρακάτω).
 // Τα όργανα κατεβαίνουν όταν τα ανοίξει ο χρήστης· τα κρατάμε στο παρασκήνιο για offline.
 const LATER = ['./organs.json', './organs.b64.txt', './extra.json', './extra.b64.txt'];
 const CDN = ['https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js',

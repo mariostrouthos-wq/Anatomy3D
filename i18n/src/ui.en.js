@@ -1,0 +1,89 @@
+({
+ title:'Spinal roots in 3D', appTitle:'Anatomy 3D',
+ ordName:(n,p)=>n+(n%10==1&&n!=11?'st':n%10==2&&n!=12?'nd':n%10==3&&n!=13?'rd':'th')+' '+({C:'cervical',T:'thoracic',L:'lumbar',S:'sacral',Co:'coccygeal'})[p]+' spinal nerve',
+ exit:'Exit:', exitLow:'exit', prevRoot:'Previous root', nextRoot:'Next root',
+ lblMove:'Main movement · myotome', lblMus:'Muscles it supplies', lblDerm:'Dermatome · sensation', lblAsia:'ASIA key sensory point',
+ lblNerves:'Nerves', lblReflex:'Reflex', lblTest:'How to test it', lblNote:'Clinical notes',
+ grpC:'Cervical nerves', grpT:'Thoracic nerves', grpL:'Lumbar nerves', grpS:'Sacral nerves', grpCo:'Coccygeal nerve',
+ slow3d:'The 3D model is slow to load. Check your connection or try another browser; the cards and the table work normally.',
+ ld1:'Loading the anatomical model (about 4 MB)…', ld2:'Loading the anatomical model…', ld3:'Preparing muscles, bones and skin…', ld4:'Linking to the joints…', ld5:'Dermatomes…',
+ asiaPt:'ASIA point', origin:'Origin', insertion:'Insertion',
+ tendIns:'Insertion tendon of {0}', tendOri:'Origin tendon of {0}',
+ phStart:'Starting position', phMove:'▶ The muscle’s action', phBack:'Return', phNeutral:'Neutral position',
+ myoLbl:'Myotome · tap to see the movement in 3D', myoKey:'ISNCSCI key muscle (grade 0–5)',
+ myoNote:'Myotomes overlap: each muscle usually receives 2–3 roots. The ISNCSCI examination tests 10 key muscles (C5–T1, L2–S1) on a 0–5 scale and 28 sensory points with light touch and pinprick (0–2).',
+ myotome:'Myotome', keyMus:'ISNCSCI key muscle', myoLit:'{0} muscles of this root are highlighted',
+ left:'left', right:'right', schem:'schematic shape', belongsL:'belongs to the muscle', belongsU:'Belongs to the muscle',
+ noAnim:'this muscle’s movement is not simulated here (face, eye, larynx, tongue, small toe movements)',
+ roots:'Roots', innervates:'Supplies {0} muscles', andOthersN:'and {0} more (highlighted on the model)', andMore:'and others',
+ sensory:'sensory nerve, no muscles', nervHint:'Only this nerve’s muscles are shown; tap one to see its movement, or ✕ for all muscles',
+ tendonRe:'tendon', ldOrg:'Loading organs (about 4 MB)…', orgErr:'The organs did not load: ',
+ schemTip:'Schematic shape: this muscle is not in BodyParts3D', tapMove:'Tap to see the movement', tapNerve:'Tap to light up the muscles it supplies', tapSel:'Tap to select',
+ spRootL:'spinal root', dermL:'dermatome', face:'<b>Face</b>: supplied by the trigeminal nerve (V), not by a spinal root', beneath:'Underneath:',
+ loading:'Loading…', female:'♀ Female', male:'♂ Male', femBody:'Female body',
+ femDesc:'skin, breasts, uterus, ovaries, uterine tubes and vagina (open “Urinary and genital”). The skeleton and muscles come from the male reference model.',
+ femErr:'The female model did not load: ', surfNow:'On the surface now',
+ axH:'{0} cm above the ground', axVert:'roughly at the level of vertebra {0}', axSac:'roughly at the level of the sacrum',
+ midline:'in the midline', leftMm:'{0} mm left', rightMm:'{0} mm right', frontMm:'{0} mm anterior', backMm:'{0} mm posterior', musCut:'Muscles in this section',
+ noVoice:'This device has no English voice. Android: Settings › Accessibility › Text-to-speech › Google › install “English”. iPhone: Settings › Accessibility › Spoken Content › Voices › English.',
+ noTTS:'This browser does not support speech.', voiceTest:'Hello. This is how this voice sounds.',
+ and:'and', to:'to', rootsLbl:'Roots', rootLbl:'Root', spinalRoot:'Spinal root',
+ frac:{'1/2':'one half','1/3':'one third','2/3':'two thirds','1/4':'one quarter','3/4':'three quarters'},
+ clRange:'from {0} to {1} degrees', clDeg:'{0} degrees', or:'or',
+ spAct:'Action', spNerve:'Nerve', spMove:'Main movement', spDerm:'Dermatome', spReflex:'Reflex',
+ sndOn:'🔊 Sound: on', sndOff:'🔇 Sound: off', sndHello:'Sound is on. Tap a muscle, a nerve or a root to hear its description.',
+ allBody:'Whole body', allBodyL:'the whole body', micDenied:'The microphone is not allowed here; continuing with thinking time.',
+ cmd:{next:'next|continue|go on|skip', again:'again|repeat', stop:'stop|end|finish', pause:'pause'},
+ stopw:'the a an of to in on at by from for and with is are root roots nerve muscle',
+ qNerve:'Which nerve supplies {0}?', qAct:'What is the action of {0}?', qOri:'Where does {0} originate?', qIns:'Where does {0} insert?', qRoots:'Which spinal roots supply {0}?',
+ thinkAns:'think about the answer…', qRight:'Correct!', qAlmost:'Almost.', qWrong:'Not quite.', theAns:'The answer:',
+ progress:'You have finished {0} of {1}. Let’s continue.', doneSay:'End of this section. Well done!',
+ start:'▶ Start', stop:'■ Stop', stopped:'Stopped.', startSay:'Let’s begin: {0}, {1} muscles.',
+ quizIntro:'You will hear a question, have a little time to answer out loud, and then hear the correct answer.',
+ noSR:'This browser has no speech recognition',
+ intro:'Rotate the body, zoom, and pick a root. The root lights up from the spinal cord to its exit foramen, follows the course of the nerve, colours its dermatome and lights up the muscles it supplies (myotome). Tap any of the <b id="musCount">…</b> muscles of the real anatomical model to see its nerve, its roots and the movement it performs.',
+ rule1:`<h3>Where each root exits</h3>
+        <ul>
+          <li><span class="k">C1–C7</span>: <b>above</b> the vertebra of the same number</li>
+          <li><span class="k">C8</span>: between C7 and T1 (it has no vertebra of its own)</li>
+          <li><span class="k">T1 and below</span>: <b>below</b> the vertebra of the same number</li>
+        </ul>
+        <p style="margin-top:8px">That is why there are 7 cervical vertebrae but 8 cervical nerves. Total: 31 pairs (8 C, 12 T, 5 L, 5 S, 1 Co).</p>`,
+ rule2:`<h3>Disc herniation: which root is compressed</h3>
+        <ul>
+          <li>Neck: C5–C6 → <span class="k">C6</span> · C6–C7 → <span class="k">C7</span></li>
+          <li>Low back: L4–L5 → <span class="k">L5</span> · L5–S1 → <span class="k">S1</span></li>
+        </ul>
+        <p style="margin-top:8px">In the lumbar spine the usual (posterolateral) herniation catches the root that exits at the <b>next</b> level down.</p>`,
+ rule3:`<h3>Reflexes by rhyme</h3>
+        <ul>
+          <li><span class="k">S1–S2</span> “buckle my shoe” → Achilles (ankle)</li>
+          <li><span class="k">L3–L4</span> “kick the door” → patellar (knee)</li>
+          <li><span class="k">C5–C6</span> “pick up sticks” → biceps, brachioradialis</li>
+          <li><span class="k">C7–C8</span> “lay them straight” → triceps</li>
+        </ul>`,
+ rule4:`<h3>Skin landmarks</h3>
+        <ul>
+          <li><span class="k">C4</span> top of the shoulder · <span class="k">C6</span> thumb · <span class="k">C7</span> middle finger · <span class="k">C8</span> little finger</li>
+          <li><span class="k">T4</span> nipples · <span class="k">T6</span> xiphoid · <span class="k">T10</span> umbilicus · <span class="k">T12/L1</span> groin</li>
+          <li><span class="k">L4</span> medial malleolus · <span class="k">L5</span> big toe · <span class="k">S1</span> little toe &amp; heel</li>
+          <li><span class="k">S3–S5</span> “saddle” area around the anus</li>
+        </ul>`,
+ rule5:`<h3>Breathing &amp; sphincters</h3>
+        <ul>
+          <li><span class="k">C3, C4, C5</span> keep the diaphragm alive (phrenic nerve)</li>
+          <li><span class="k">T1–T12</span> intercostals and abdominals (cough, forced expiration)</li>
+          <li><span class="k">S2, S3, S4</span> bladder, bowel, erection (pudendal &amp; pelvic splanchnic nerves)</li>
+          <li><span class="k">T1–L2</span> sympathetic outflow</li>
+        </ul>`,
+ rule6:`<h3>Muscle strength grading (MRC)</h3>
+        <div class="mrc">
+          <b>0</b><span>No contraction</span>
+          <b>1</b><span>Flicker of contraction, no movement</span>
+          <b>2</b><span>Movement with gravity eliminated</span>
+          <b>3</b><span>Movement against gravity</span>
+          <b>4</b><span>Against resistance, reduced</span>
+          <b>5</b><span>Normal power</span>
+        </div>`,
+ foot:'Educational material. Dermatomes and myotomes overlap and vary between people; the maps are schematic and follow the key points of the ASIA / ISNCSCI classification. Bones, muscles, skin, vessels and organs come from the anatomical model <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/" target="_blank" rel="noopener">BodyParts3D</a>, © The Database Center for Life Science, licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (mesh preparation: Human Atlas / Dagno). Female body: organs from the Human Reference Atlas 3D Reference Organs, HuBMAP (CC BY 4.0), MakeHuman skin (CC0), via <a href="https://github.com/MervinR07/open-anatomy-3d" target="_blank" rel="noopener">open-anatomy-3d</a> (CC BY 4.0), fitted to this model. The skeleton and muscles of the female body come from the male reference model. The meshes were simplified and given a rig for movement; muscles missing from the model are shown schematically. The spinal cord and roots are schematic. Each muscle is usually supplied by 2–3 roots; the main ones are shown here. Abbreviations: C = cervical, T = thoracic, L = lumbar, S = sacral, Co = coccygeal.'
+})
