@@ -28,7 +28,7 @@
   var h=document.documentElement; h.lang=L; h.dir=L==='ar'?'rtl':'ltr';
   window.I18N={ui:{},data:{}};
   if(/[?&]collect=1/.test(location.search)) window.__collect=new Set();
-  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=7"><\/script>');
+  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=8"><\/script>');
 })();
 </script>
 <script>
@@ -41,7 +41,7 @@ const UI_EL={
  lblNerves:'Νεύρα', lblReflex:'Αντανακλαστικό', lblTest:'Πώς το ελέγχω', lblNote:'Κλινικά',
  grpC:'Αυχενικά νεύρα', grpT:'Θωρακικά νεύρα', grpL:'Οσφυϊκά νεύρα', grpS:'Ιερά νεύρα', grpCo:'Κοκκυγικό νεύρο',
  slow3d:'Το 3D μοντέλο αργεί να φορτώσει. Έλεγξε τη σύνδεση ή δοκίμασε άλλο πρόγραμμα περιήγησης· οι κάρτες και ο πίνακας δουλεύουν κανονικά.',
- ld1:'Φόρτωση ανατομικού μοντέλου (περίπου 4 MB)…', ld2:'Φόρτωση ανατομικού μοντέλου…', ld3:'Προετοιμασία μυών, οστών και δέρματος…', ld4:'Σύνδεση με τις αρθρώσεις…', ld5:'Δερμοτόμια…',
+ ld1:'Φόρτωση ανατομικού μοντέλου (περίπου 2 MB)…', ld2:'Φόρτωση ανατομικού μοντέλου…', ld3:'Προετοιμασία μυών, οστών και δέρματος…', ld4:'Σύνδεση με τις αρθρώσεις…', ld5:'Δερμοτόμια…',
  asiaPt:'Σημείο ASIA', origin:'Έκφυση', insertion:'Κατάφυση',
  tendIns:'Τένοντας κατάφυσης του μυός «{0}»', tendOri:'Τένοντας έκφυσης του μυός «{0}»',
  phStart:'Αρχική θέση', phMove:'▶ Η κίνηση του μυός', phBack:'Επιστροφή', phNeutral:'Ουδέτερη θέση',
@@ -52,7 +52,7 @@ const UI_EL={
  noAnim:'η κίνηση αυτού του μυός δεν προσομοιώνεται εδώ (πρόσωπο, μάτι, λάρυγγας, γλώσσα, μικρές κινήσεις των δακτύλων του ποδιού)',
  roots:'Ρίζες', innervates:'Νευρώνει {0} μυς', andOthersN:'και άλλους {0} (φωτισμένοι στο μοντέλο)', andMore:'και άλλους',
  sensory:'αισθητικό νεύρο, χωρίς μύες', nervHint:'Φαίνονται μόνο οι μύες του νεύρου· πάτα έναν για την κίνησή του ή ✕ για όλους τους μύες',
- tendonRe:'τένοντ|πους', ldOrg:'Φόρτωση οργάνων (περίπου 4 MB)…', orgErr:'Τα όργανα δεν φόρτωσαν: ',
+ tendonRe:'τένοντ|πους', ldOrg:'Φόρτωση οργάνων (περίπου 1,5 MB)…', orgErr:'Τα όργανα δεν φόρτωσαν: ',
  schemTip:'Σχηματικό σχήμα: ο μυς δεν υπάρχει στο BodyParts3D', tapMove:'Πάτα για να δεις την κίνηση', tapNerve:'Πάτα για να ανάψουν οι μύες που νευρώνει', tapSel:'Πάτα για επιλογή',
  spRootL:'νωτιαία ρίζα', dermL:'δερμοτόμιο', face:'<b>Πρόσωπο</b>: νευρώνεται από το τρίδυμο νεύρο (V), όχι από νωτιαία ρίζα', beneath:'Από κάτω:',
  loading:'Φόρτωση…', female:'♀ Γυναίκα', male:'♂ Άνδρας', femBody:'Γυναικείο σώμα',
@@ -1118,6 +1118,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {CSS2DRenderer, CSS2DObject} from 'three/addons/renderers/CSS2DRenderer.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {computeBoundsTree, acceleratedRaycast} from 'three-mesh-bvh';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 THREE.BufferGeometry.prototype.computeBoundsTree=computeBoundsTree;
 THREE.Mesh.prototype.raycast=acceleratedRaycast;
 
@@ -1131,14 +1132,18 @@ const v3=a=>new THREE.Vector3(a[0],a[1],a[2]);
 /* ================= 0. Φόρτωση του ανατομικού μοντέλου (BodyParts3D) ================= */
 loadEl.textContent=tx('ld1');
 const META=await (await fetch('anatomy.json')).json();
-async function fetchProgress(url,label){ const r=await fetch(url); const tot=+r.headers.get('content-length')||0; if(!r.body||!tot) return await r.text();
+async function fetchProgress(url,label){ const r=await fetch(url); if(!r.ok) throw new Error(url+' '+r.status); const tot=+r.headers.get('content-length')||0; if(!r.body||!tot||!label) return new Uint8Array(await r.arrayBuffer());
   const rd=r.body.getReader(), parts=[]; let got=0; for(;;){ const {done,value}=await rd.read(); if(done) break; parts.push(value); got+=value.length; loadEl.textContent=label+' '+Math.min(99,Math.round(got/tot*100))+'%'; }
-  return new TextDecoder().decode(await new Blob(parts).arrayBuffer()); }
-const B64=await fetchProgress('anatomy.b64.txt',tx('ld2')), GZ=Uint8Array.from(atob(B64.replace(/\s/g,'')),c=>c.charCodeAt(0));
-const RAW=await new Response(new Blob([GZ]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  return new Uint8Array(await new Blob(parts).arrayBuffer()); }
+// <name>.bin = gzip( διαφορές θέσεων (χαμηλά bytes, μετά υψηλά, ανά άξονα) + δείκτες τριγώνων σε κωδικοποίηση meshoptimizer )
+async function unpack(meta,bin){ const raw=new Uint8Array(await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  const nv=meta.nv, n3=nv*3, sh=meta.sh, qp=new Uint16Array(n3);
+  for(let a=0;a<3;a++){ let q=0; for(let i=0;i<nv;i++){ const z=raw[a*nv+i]|raw[n3+a*nv+i]<<8; q+=(z>>>1)^-(z&1); qp[i*3+a]=q<<sh; } }
+  await MeshoptDecoder.ready; const qi=new Uint16Array(meta.ni); MeshoptDecoder.decodeIndexBuffer(new Uint8Array(qi.buffer),meta.ni,2,raw.subarray(2*n3,2*n3+meta.il));
+  return {qp,qi}; }
+const {qp:QP,qi:QI}=await unpack(META,await fetchProgress('anatomy.bin',tx('ld2')));
 loadEl.textContent=tx('ld3');
 await new Promise(r=>setTimeout(r,30));
-const QP=new Uint16Array(RAW,0,META.nv*3), QI=new Uint16Array(RAW,META.nv*6,META.ni);
 const deq=(k,a)=>META.B0[a]+QP[k]/65535*(META.B1[a]-META.B0[a]);
 
 /* ================= 1. Περιοχές σώματος (για δερμοτόμια και αρθρώσεις) ================= */
@@ -2002,9 +2007,7 @@ const MALEREP=/πέους|Βάλανος|Σπερματ|Επιδιδυμίδα|�
 let SEX='M';
 function syncOrgVis(){ lungM.visible=sysM[4].visible; femM.visible=sysM[6].visible&&SEX==='F'; maleRepM.visible=sysM[6].visible&&SEX==='M'; }
 async function fetchPack(name){ const meta=await (await fetch(name+'.json')).json();
-  const b64=await (await fetch(name+'.b64.txt')).text(), gz=Uint8Array.from(atob(b64.replace(/\s/g,'')),c=>c.charCodeAt(0));
-  const raw=await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-  const qp=new Uint16Array(raw,0,meta.nv*3), qi=new Uint16Array(raw,meta.nv*6,meta.ni), pos=new Float32Array(meta.nv*3);
+  const {qp,qi}=await unpack(meta,await fetchProgress(name+'.bin')), pos=new Float32Array(meta.nv*3);
   for(let k=0;k<qp.length;k++){ const a=k%3; pos[k]=meta.B0[a]+qp[k]/65535*(meta.B1[a]-meta.B0[a]); } return {meta,pos,qi}; }
 let extraP=null; const loadExtra=()=>extraP||(extraP=fetchPack('extra').catch(e=>{ extraP=null; throw e; }));
 function loadOrgans(){ if(orgLoading) return orgLoading; sysNote.textContent=tx('ldOrg');

@@ -1,15 +1,16 @@
 /* Service worker: η εφαρμογή δουλεύει χωρίς ίντερνετ μετά την πρώτη φόρτωση. */
-const VERSION = 'anatomy3d-v16';
+const VERSION = 'anatomy3d-v17';
 const CORE = ['./', './index.html', './manifest.webmanifest',
-  './anatomy.json', './anatomy.b64.txt',
+  './anatomy.json', './anatomy.bin',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 // Τα αρχεία γλώσσας (i18n/*.js) αποθηκεύονται όταν ζητηθούν (cache-first παρακάτω).
 // Τα όργανα κατεβαίνουν όταν τα ανοίξει ο χρήστης· τα κρατάμε στο παρασκήνιο για offline.
-const LATER = ['./organs.json', './organs.b64.txt', './extra.json', './extra.b64.txt'];
+const LATER = ['./organs.json', './organs.bin', './extra.json', './extra.bin'];
 const CDN = ['https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js',
   'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js',
   'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/renderers/CSS2DRenderer.js',
   'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js',
+  'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/meshopt_decoder.module.js',
   'https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js'];
 
 self.addEventListener('install', e => {
@@ -18,7 +19,7 @@ self.addEventListener('install', e => {
     await c.addAll(CORE);
     await Promise.all(CDN.map(u => c.add(new Request(u, {mode: 'cors'})).catch(() => {})));
     self.skipWaiting();
-    // όχι await: δεν καθυστερούμε την εγκατάσταση για τα 4 MB των οργάνων
+    // όχι await: δεν καθυστερούμε την εγκατάσταση για τα 1,5 MB των οργάνων
     Promise.all(LATER.map(u => c.add(u).catch(() => {})));
   })());
 });
