@@ -1,5 +1,5 @@
 ({
- title:'Raízes espinhais em 3D', appTitle:'Anatomia 3D',
+ title:'Raízes espinhais em 3D', appTitle:'3D Anatomy Ultimate',
  ordName:(n,p)=>n+'º nervo espinhal '+({C:'cervical',T:'torácico',L:'lombar',S:'sacral',Co:'coccígeo'})[p],
  exit:'Saída:', exitLow:'saída', prevRoot:'Raiz anterior', nextRoot:'Próxima raiz',
  lblMove:'Movimento principal · miótomo', lblMus:'Músculos que inerva', lblDerm:'Dermátomo · sensibilidade', lblAsia:'Ponto sensitivo-chave ASIA',
@@ -203,7 +203,7 @@ joints:{"sho": "Articulação do ombro (glenoumeral)", "elb": "Articulação do 
  prnTable:"áreas e pontos-chave",
  prnDermNote:"Os pontos são os pontos sensitivos-chave ISNCSCI (ASIA). Os dermátomos se sobrepõem e variam entre as pessoas; o mapa é esquemático. O rosto é inervado pelo nervo trigêmeo.",
  prnNervNote:"Músculos de cada nervo, incluindo seus ramos. As áreas sensitivas são esquemáticas.",
- prnFoot:"Anatomia 3D · mariostrouthos-wq.github.io/Anatomy3D · Material educativo; não substitui o exame clínico. Fontes: ISNCSCI 2019, Moore, Gray’s.",
+ prnFoot:"3D Anatomy Ultimate · mariostrouthos-wq.github.io/Anatomy3D · Material educativo; não substitui o exame clínico. Fontes: ISNCSCI 2019, Moore, Gray’s.",
  romMusH:"Movimentos e amplitude em graus (AAOS) · toque para ver",
  own:"© 2026 Mario Strouthos. Todos os direitos reservados. O código, os textos, as perguntas, os casos clínicos, o design e o logótipo pertencem ao autor; é proibida a cópia ou republicação sem autorização escrita. Os modelos anatómicos e as bibliotecas de terceiros (three.js, three-mesh-bvh: MIT) mantêm as suas próprias licenças, indicadas acima. <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">Política de privacidade</a>",
  fsOn:"3D grande em ecrã inteiro",

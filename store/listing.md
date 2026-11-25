@@ -4,7 +4,7 @@
 
 ## Ελληνικά
 
-**Τίτλος:** 3D ANATOMY ULTIMATE
+**Τίτλος:** 3D Anatomy Ultimate: Ρίζες & Νεύρα
 
 **Υπότιτλος (Apple):** Μύες, νεύρα, δερμοτόμια σε 3D
 
@@ -34,7 +34,7 @@
 
 ## English
 
-**Title:** 3D ANATOMY ULTIMATE
+**Title:** 3D Anatomy Ultimate: Roots & Nerves
 
 **Subtitle (Apple):** Muscles, nerves, dermatomes 3D
 

@@ -1,5 +1,5 @@
 ({
- title:'Spinal roots in 3D', appTitle:'Anatomy 3D',
+ title:'Spinal roots in 3D', appTitle:'3D Anatomy Ultimate',
  ordName:(n,p)=>n+(n%10==1&&n!=11?'st':n%10==2&&n!=12?'nd':n%10==3&&n!=13?'rd':'th')+' '+({C:'cervical',T:'thoracic',L:'lumbar',S:'sacral',Co:'coccygeal'})[p]+' spinal nerve',
  exit:'Exit:', exitLow:'exit', prevRoot:'Previous root', nextRoot:'Next root',
  lblMove:'Main movement · myotome', lblMus:'Muscles it supplies', lblDerm:'Dermatome · sensation', lblAsia:'ASIA key sensory point',
@@ -203,7 +203,7 @@ joints:{"sho": "Shoulder joint (glenohumeral)", "elb": "Elbow joint", "wri": "Wr
  prnTable:"areas and key points",
  prnDermNote:"Dots are the ISNCSCI (ASIA) key sensory points. Dermatomes overlap and vary between people; the map is schematic. The face is supplied by the trigeminal nerve.",
  prnNervNote:"Muscles of each nerve including its branches. Sensory areas are schematic.",
- prnFoot:"Anatomy 3D · mariostrouthos-wq.github.io/Anatomy3D · Educational material; not a substitute for clinical examination. Sources: ISNCSCI 2019, Moore, Gray’s.",
+ prnFoot:"3D Anatomy Ultimate · mariostrouthos-wq.github.io/Anatomy3D · Educational material; not a substitute for clinical examination. Sources: ISNCSCI 2019, Moore, Gray’s.",
  romMusH:"Movements and range in degrees (AAOS) · tap to see it",
  own:"© 2026 Mario Strouthos. All rights reserved. The code, texts, questions, clinical cases, design and logo belong to the author; copying or republishing without written permission is prohibited. Third-party anatomical models and libraries (three.js, three-mesh-bvh: MIT) keep their own licences, as listed above. <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">Privacy policy</a>",
  fsOn:"Big 3D, full screen",
