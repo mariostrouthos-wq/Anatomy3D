@@ -17,7 +17,7 @@
 /* Γλώσσες. Τα ελληνικά είναι η πηγή· κάθε άλλη γλώσσα φορτώνεται από το i18n/<κωδικός>.js (δημιουργείται από το i18n/build.py).
    Σειρά επιλογής: ?lang=xx στη διεύθυνση, μετά η αποθηκευμένη επιλογή, μετά η γλώσσα της συσκευής, αλλιώς αγγλικά. */
 (function(){
-  var LANGS=[['el','Ελληνικά','el-GR',1],['en','English','en-US',1],['es','Español','es-ES',1],['fr','Français','fr-FR',0],['de','Deutsch','de-DE',0],['it','Italiano','it-IT',0],['pt','Português','pt-BR',0],['ru','Русский','ru-RU',0],['tr','Türkçe','tr-TR',0],['ar','العربية','ar-SA',0],['zh','中文','zh-CN',0]];
+  var LANGS=[['el','Ελληνικά','el-GR',1],['en','English','en-US',1],['es','Español','es-ES',1],['fr','Français','fr-FR',1],['de','Deutsch','de-DE',0],['it','Italiano','it-IT',0],['pt','Português','pt-BR',0],['ru','Русский','ru-RU',0],['tr','Türkçe','tr-TR',0],['ar','العربية','ar-SA',0],['zh','中文','zh-CN',0]];
   var ok=function(c,any){ c=String(c||'').toLowerCase().split(/[-_]/)[0]; for(var i=0;i<LANGS.length;i++) if(LANGS[i][0]===c&&(any||LANGS[i][3])) return c; return null; };
   var q=null, s=null, d=null; try{ q=ok(new URLSearchParams(location.search).get('lang'),1); }catch(e){}
   try{ s=ok(localStorage.getItem('v3dLang')); }catch(e){}
