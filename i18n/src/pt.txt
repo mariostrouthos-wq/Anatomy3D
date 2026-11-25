@@ -1,0 +1,2078 @@
+1	Anatomia em 3D: raízes, dermátomos e músculos
+2	🔇 Som: não
+3	Anterior
+4	Posterior
+5	Lateral
+6	Coluna vertebral
+7	Focar na raiz
+8	Girar
+9	♂ Homem
+10	De novo
+11	Camadas
+12	Pele e dermátomos
+13	Transparência
+14	Todos os dermátomos juntos
+15	Músculos
+16	Só os músculos da raiz
+17	Tendões destacados (branco)
+18	Esqueleto
+19	Medula e raízes
+20	Nervos periféricos (plexos e ramos)
+21	Trajeto do nervo e ponto ASIA
+22	Rótulos
+23	Camadas: remover de fora para dentro
+24	Profundidade
+25	Tudo visível
+26	Cortes (como na TC ou RM)
+27	Plano
+28	Sem corte
+29	Transversal (axial)
+30	Sagital (lateral)
+31	Coronal (frontal)
+32	Posição
+33	Manter a outra metade
+34	Ver o corte de frente
+35	Amarelo: gordura subcutânea e tudo o que não é músculo nem osso. Para tórax e abdome, ative também os órgãos abaixo.
+36	Sistemas de órgãos
+37	Para ver os órgãos internos, desligue «Músculos». Toque em um órgão ou vaso para ver o nome.
+38	🎧 Ouvir sem as mãos
+39	Toque em «Iniciar» uma vez e ouça. Continua sozinho, músculo por músculo. Mantenha a tela ligada; o som também sai pelo Bluetooth do carro.
+40	Região
+41	Modo
+42	Aprender: descrição de cada músculo
+43	Quiz: pergunta, pausa, resposta
+44	Tempo para pensar
+45	Ordem aleatória
+46	Ouvir minhas respostas (microfone, se permitido). Comandos: «próximo», «de novo», «pare»
+47	Voz
+48	Velocidade
+49	▶ Iniciar
+50	Arraste para girar · roda ou pinça para zoom · clique direito ou dois dedos para mover
+51	Carregando o modelo tridimensional…
+52	Regras que explicam tudo
+53	Dermátomos e miótomos segundo a ISNCSCI (ASIA)
+54	Os Padrões Internacionais para Classificação Neurológica da Lesão Medular (ISNCSCI, revisão de 2019) testam 28 pontos sensitivos de cada lado, com toque leve e picada (0 ausente, 1 alterada, 2 normal), e 10 músculos-chave de cada lado (0–5). Toque em uma linha para ver a raiz em 3D. Em «Camadas», ative «Todos os dermátomos juntos» para o mapa completo com rótulos.
+55	Pontos sensitivos-chave (dermátomos)
+56	Raiz
+57	Ponto-chave
+58	Pelo menos 1 cm lateral à protuberância occipital externa (ou 3 cm atrás da orelha)
+59	Fossa supraclavicular, atrás da clavícula, na linha hemiclavicular
+60	Sobre a articulação acromioclavicular
+61	Face lateral do cotovelo, logo acima da prega (proximal à fossa cubital)
+62	Face dorsal da falange proximal do polegar
+63	Face dorsal da falange proximal do dedo médio
+64	Face dorsal da falange proximal do dedo mínimo
+65	Face medial do cotovelo, logo acima do epicôndilo medial
+66	Ápice da axila
+67	3º espaço intercostal, linha hemiclavicular
+68	4º espaço intercostal (linha mamilar)
+69	5º espaço intercostal (a meio caminho entre T4 e T6)
+70	6º espaço intercostal (nível do processo xifoide)
+71	7º espaço intercostal
+72	8º espaço intercostal (a meio caminho entre T6 e T10)
+73	9º espaço intercostal
+74	10º espaço intercostal (nível do umbigo)
+75	11º espaço intercostal (a meio caminho entre T10 e T12)
+76	Ponto médio do ligamento inguinal
+77	A meio caminho entre T12 e L2
+78	Face anteromedial da coxa, no ponto médio da linha entre o meio do ligamento inguinal e o côndilo medial do fêmur
+79	Côndilo medial do fêmur, acima do joelho
+80	Maléolo medial
+81	Dorso do pé, na 3ª articulação metatarsofalângica
+82	Face lateral do calcanhar
+83	Ponto médio da fossa poplítea
+84	Túber isquiático ou prega infraglútea
+85	Região perianal, a menos de 1 cm lateral à junção mucocutânea
+86	Músculos-chave (miótomos)
+87	Grupo
+88	Músculo
+89	Movimento testado
+90	Flexores do cotovelo
+91	Bíceps, braquial
+92	Flexão do cotovelo
+93	Extensores do punho
+94	Extensores radiais longo e curto do carpo
+95	Extensão do punho
+96	Extensores do cotovelo
+97	Tríceps
+98	Extensão do cotovelo
+99	Flexores dos dedos
+100	Flexor profundo dos dedos (falange distal do dedo médio)
+101	Flexão da ponta do dedo médio
+102	Abdutores dos dedos
+103	Abdutor do dedo mínimo
+104	Abdução do dedo mínimo
+105	Flexores do quadril
+106	Iliopsoas
+107	Flexão do quadril
+108	Extensores do joelho
+109	Quadríceps
+110	Extensão do joelho
+111	Dorsiflexores do tornozelo
+112	Tibial anterior
+113	Dorsiflexão
+114	Extensores longos dos dedos do pé
+115	Extensor longo do hálux
+116	Extensão do hálux
+117	Flexores plantares do tornozelo
+118	Gastrocnêmio, sóleo
+119	Flexão plantar
+120	Além disso: contração voluntária do esfíncter anal externo (S4–S5) e sensação de pressão anal profunda. Fontes: ASIA/ISCoS ISNCSCI 2019; Moore, Anatomia orientada para a clínica; Gray’s Anatomy.
+121	Tabela resumo C1 – Co1
+122	Saída
+123	Dermátomo
+124	Movimento principal
+125	Músculos-chave
+126	Nervos
+127	Reflexo
+128	Idioma · Language
+129	Escolher raiz
+130	Modelo do corpo em 3D
+131	Vistas
+132	Ler em voz alta ao escolher um músculo, nervo, raiz ou órgão
+133	Alternar entre corpo masculino e feminino
+134	Buscar músculo ou nervo…
+135	Busca de músculos
+136	Fechar
+137	Opacidade da pele
+138	Camadas
+139	Plano de corte
+140	Posição do corte
+141	Segundos para pensar
+142	Velocidade da fala
+143	Anterior
+144	Próximo
+145	Osso occipital – C1 (atlas)
+146	Normalmente não tem dermátomo; é sobretudo uma raiz motora.
+147	Flexão da cabeça (acenar «sim») e estabilização do crânio
+148	Nervo suboccipital (ramo dorsal) · Raiz superior da alça cervical (junto com o nervo hipoglosso, XII)
+149	Flexiona a cabeça para a frente (queixo ao peito) contra resistência na testa.
+150	C1–C2 controlam juntas a flexão do pescoço. Uma lesão neste nível costuma ser fatal sem suporte ventilatório.
+151	Retos da cabeça
+152	Longo da cabeça
+153	Músculos suboccipitais
+154	Gênio-hióideo
+155	Tíreo-hióideo
+156	Região occipital (nuca), atrás da orelha, parte alta do pescoço e ângulo da mandíbula.
+157	Protuberância occipital (pelo menos 1 cm lateral)
+158	Flexão, extensão e rotação do pescoço
+159	Occipital maior (ramo dorsal) · Occipital menor · Auricular magno (C2–C3) · Transverso do pescoço (C2–C3)
+160	Gira a cabeça para os lados e a flexiona e estende contra resistência.
+161	Irritação do nervo occipital maior → neuralgia occipital: dor que sobe da nuca até o alto da cabeça.
+162	Longo do pescoço
+163	Esternocleidomastóideo (com o XI)
+164	Músculos infra-hióideos
+165	Pescoço lateral e anterior, fossa supraclavicular.
+166	Fossa supraclavicular
+167	Flexão lateral do pescoço e início da elevação da escápula
+168	Frênico (C3–C5) · Supraclaviculares (C3–C4) · Raiz inferior da alça cervical (C2–C3)
+169	Inclina a orelha em direção ao ombro contra resistência.
+170	«C3, 4 e 5 mantêm o diafragma vivo». Uma lesão completa acima de C3 exige ventilação mecânica.
+171	Trapézio (com o XI)
+172	Esplênio da cabeça
+173	Levantador da escápula
+174	Escalenos
+175	Diafragma (C3–C5)
+176	Topo do ombro, sobre a clavícula e a parte alta das costas (como uma «dragona»).
+177	Topo da articulação acromioclavicular
+178	Elevação dos ombros («dar de ombros») e respiração diafragmática
+179	Frênico · Supraclaviculares · Dorsal da escápula (contribuição)
+180	Eleva os ombros em direção às orelhas enquanto você empurra para baixo.
+181	A dor do diafragma (p. ex., vesícula biliar, ruptura do baço) é referida ao ombro via C4 (sinal de Kehr).
+182	Diafragma
+183	Trapézio
+184	Face lateral do braço sobre o deltoide (área do «distintivo do regimento»).
+185	Lado lateral da fossa cubital
+186	Abdução do ombro (afastar o braço para o lado) e flexão do cotovelo · ASIA: flexores do cotovelo
+187	Axilar · Musculocutâneo · Supraescapular · Dorsal da escápula · Torácico longo (C5–C7)
+188	Bicipital (C5–C6)
+189	Mantém os braços abertos a 90° enquanto você empurra para baixo; flexiona o cotovelo contra a sua mão.
+190	Lesão do tronco superior (paralisia de Erb): o braço pende em rotação medial com a palma para trás («gorjeta de garçom»).
+191	Deltoide
+192	Supraespinal
+193	Infraespinal
+194	Redondo menor
+195	Bíceps braquial
+196	Braquial
+197	Romboides
+198	Antebraço lateral, polegar e indicador.
+199	Dorso da falange proximal do polegar
+200	Extensão do punho (levantar o punho) · ASIA: extensores do punho
+201	Radial · Musculocutâneo · Mediano (em parte)
+202	Braquiorradial (C6) · Bicipital (C5–C6)
+203	Com o punho fechado, levanta o punho enquanto você empurra para baixo.
+204	Afetada com frequência na hérnia de disco C5–C6: dor e dormência até o polegar. Na tetraplegia de nível C6, a extensão do punho fecha passivamente os dedos (tenodese) e permite a preensão.
+205	Extensores radiais longo e curto do carpo
+206	Braquiorradial
+207	Supinador
+208	Pronador redondo
+209	Dedo médio (palma e dorso) e parte central do dorso do antebraço.
+210	Dorso da falange proximal do dedo médio
+211	Extensão do cotovelo (esticar o braço) · ASIA: extensores do cotovelo
+212	Radial · Mediano · Toracodorsal
+213	Tricipital (C7)
+214	Estende o cotovelo empurrando a sua mão; faz uma flexão contra a parede.
+215	A radiculopatia cervical mais comum (disco C6–C7): dor na face posterior do braço até o dedo médio, tríceps fraco.
+216	Tríceps braquial
+217	Flexor radial do carpo
+218	Extensor dos dedos
+219	Latíssimo do dorso
+220	Peitoral maior
+221	Dedo mínimo, borda medial (ulnar) da mão e parte distal do antebraço.
+222	Dorso da falange proximal do dedo mínimo
+223	Flexão dos dedos – fechar a mão (preensão) · ASIA: flexor da ponta do dedo médio
+224	Mediano (interósseo anterior) · Ulnar
+225	— (às vezes reflexo flexor dos dedos)
+226	Aperta forte os seus dedos; flexiona a ponta do dedo médio contra resistência.
+227	Lesão C8–T1 (paralisia de Klumpke): «mão em garra», muitas vezes com síndrome de Horner.
+228	Flexor profundo dos dedos
+229	Flexor superficial dos dedos
+230	Flexor longo do polegar
+231	Flexor ulnar do carpo
+232	Antebraço e cotovelo mediais.
+233	Lado medial (ulnar) da fossa cubital
+234	Afastar e aproximar os dedos (abdução / adução) · ASIA: abdutor do dedo mínimo
+235	Ulnar · Mediano · 1º intercostal
+236	Abre os dedos em leque e os mantém abertos enquanto você tenta fechá-los; segura um papel entre os dedos.
+237	A saída simpática começa em T1 (T1–L2). T1 leva a inervação simpática do olho: lesão → síndrome de Horner (ptose, miose, anidrose).
+238	Interósseos dorsais
+239	Interósseos palmares
+240	Abdutor do dedo mínimo
+241	Abdutor curto do polegar
+242	Lumbricais
+243	Ápice da axila, face medial do braço e parte alta do tórax abaixo da clavícula.
+244	Ápice da axila
+245	Respiração – elevação das costelas
+246	2º intercostal · Nervo intercostobraquial
+247	Sensibilidade com algodão / alfinete ao longo da «faixa». A função motora aparece na respiração (expansão torácica).
+248	No tórax, C4 «encontra» diretamente T2, porque as raízes C5–T1 foram todas para o braço.
+249	Intercostais do 2º espaço
+250	Serrátil posterior superior
+251	Tórax na altura do 3º espaço intercostal.
+252	3º espaço intercostal (linha hemiclavicular)
+253	Respiração (intercostais)
+254	3º intercostal
+255	Os nervos torácicos não formam plexo: cada um segue sua costela como uma «faixa».
+256	Intercostais
+257	Faixa na altura dos mamilos.
+258	4º espaço intercostal (mamilo)
+259	4º intercostal
+260	Referência: T4 = mamilos. Útil para definir rapidamente o nível sensitivo na lesão medular.
+261	Faixa logo abaixo dos mamilos.
+262	A meio caminho entre T4 e T6
+263	Respiração
+264	5º intercostal
+265	T5–T9 dão origem ao nervo esplâncnico maior (inervação simpática do estômago, fígado e pâncreas).
+266	Reto do abdome (fibras superiores)
+267	Faixa na altura do processo xifoide.
+268	Junção xifoesternal
+269	Respiração e início da flexão do tronco
+270	6º intercostal
+271	Lesão medular em T6 ou acima → risco de disreflexia autonômica (hipertensão súbita por um estímulo abaixo da lesão, p. ex., bexiga cheia).
+272	Reto do abdome (parte superior)
+273	Abaixo do xifoide, ao longo do rebordo costal; atrás, na altura do ângulo inferior da escápula.
+274	A meio caminho entre T6 e T8
+275	Flexão do tronco (sentar a partir de deitado), tosse
+276	7º intercostal (toracoabdominal)
+277	Em decúbito dorsal: levanta a cabeça e os ombros (meio abdominal). Observe a força e se o umbigo se desloca.
+278	De T7 a T11 os nervos intercostais continuam na parede abdominal (nervos toracoabdominais).
+279	Reto do abdome
+280	Oblíquo externo
+281	Oblíquo interno
+282	Transverso do abdome
+283	Abdome superior (epigástrio).
+284	A meio caminho entre T6 e T10
+285	Flexão do tronco, estabilização abdominal
+286	8º intercostal (toracoabdominal)
+287	Cutâneo abdominal superior (T8–T9)
+288	Estimule levemente a pele do abdome superior de fora para dentro → o umbigo se desloca em direção ao estímulo.
+289	A ausência dos reflexos abdominais de um só lado sugere lesão do sistema nervoso central.
+290	Oblíquos externo e interno
+291	Faixa logo acima do umbigo.
+292	A meio caminho entre T8 e T10
+293	Flexão e rotação do tronco
+294	9º intercostal
+295	A dor do estômago e do duodeno é referida ao epigástrio (T6–T9).
+296	Faixa na altura do umbigo.
+297	Umbigo
+298	Flexão do tronco, tosse, fazer força (pressão abdominal)
+299	10º intercostal
+300	Cutâneo abdominal médio (T10–T11)
+301	Sinal de Beevor: com lesão em torno de T10, o umbigo sobe quando o paciente levanta a cabeça. A dor da apendicite começa em volta do umbigo (T10).
+302	Faixa abaixo do umbigo.
+303	A meio caminho entre T10 e T12
+304	Flexão e inclinação lateral do tronco
+305	11º intercostal
+306	Cutâneo abdominal médio / inferior (T10–T12)
+307	T10–L1 levam a dor dos rins e ureteres: dor no flanco que irradia para a virilha.
+308	Região suprapúbica, acima do ligamento inguinal.
+309	Flexão e inclinação lateral do tronco, elevação da pelve
+310	Nervo subcostal
+311	Cutâneo abdominal inferior (T11–T12)
+312	T12 é a última raiz torácica; o dermátomo seguinte (L1) já está na prega inguinal.
+313	Músculos abdominais (fibras inferiores)
+314	Quadrado do lombo
+315	Piramidal
+316	Virilha, região púbica e parte alta da face interna da coxa, logo abaixo do ligamento inguinal.
+317	A meio caminho entre T12 e L2 (parte alta da face anterior da coxa)
+318	Flexão do quadril (junto com L2) e estabilização do abdome inferior
+319	Ílio-hipogástrico · Ilioinguinal · Genitofemoral (L1–L2)
+320	Cremastérico (L1–L2), no homem
+321	Em decúbito dorsal, leva a coxa ao peito enquanto você empurra acima do joelho.
+322	A medula espinhal termina (cone medular) na altura das vértebras L1–L2. Abaixo só há raízes, a cauda equina. Por isso a punção lombar é feita em L3–L4 ou L4–L5.
+323	Oblíquo interno (fibras inferiores)
+324	Transverso do abdome (fibras inferiores)
+325	Cremaster
+326	Face anterior da coxa, no meio.
+327	Meio da face anterior da coxa
+328	Flexão do quadril (levantar o joelho) · ASIA: flexores do quadril
+329	Femoral · Obturatório · Cutâneo femoral lateral (L2–L3) · Genitofemoral
+330	Cremastérico (L1–L2)
+331	Sentado, levanta o joelho da cadeira enquanto você empurra para baixo.
+332	Compressão do nervo cutâneo femoral lateral (cinto apertado, obesidade) → meralgia parestésica: ardor na face externa da coxa sem fraqueza.
+333	Sartório
+334	Adutor longo
+335	Adutor curto
+336	Grácil
+337	Pectíneo
+338	Parte baixa da face interna da coxa e face medial do joelho.
+339	Côndilo medial do fêmur
+340	Extensão do joelho (esticar a perna) · ASIA: extensores do joelho
+341	Femoral · Obturatório
+342	Patelar (L3–L4)
+343	Sentado, estende o joelho contra resistência; faz um agachamento profundo e levanta sem usar as mãos.
+344	Fraqueza de L3 → dificuldade para subir escadas e levantar da cadeira; o joelho «falseia» de repente.
+345	Quadríceps femoral
+346	Adutores
+347	Face medial da perna, maléolo medial e borda medial do pé.
+348	Dorsiflexão do tornozelo (levantar o pé) · ASIA: dorsiflexores do tornozelo
+349	Fibular profundo · Femoral (safeno, sensitivo) · Glúteo superior · Tronco lombossacral (L4–L5)
+350	Patelar (sobretudo L4)
+351	Anda nos calcanhares; levanta o pé enquanto você pressiona o dorso.
+352	L4 pertence tanto ao plexo lombar quanto ao sacral. Disco L3–L4 → reflexo patelar diminuído e dor na face medial da perna.
+353	Tibial posterior (em parte)
+354	Tensor da fáscia lata
+355	Face anterolateral da perna, dorso do pé e hálux (1º espaço interdigital).
+356	Dorso do pé, na 3ª articulação metatarsofalângica
+357	Extensão do hálux · ASIA: extensor longo do hálux · também abdução do quadril
+358	Fibular profundo · Fibular comum · Glúteo superior · Isquiático
+359	— (às vezes isquiotibiais mediais)
+360	Levanta o hálux contra o seu dedo; fica em um pé só sem que a pelve «caia» (sinal de Trendelenburg).
+361	A radiculopatia lombar mais comum (disco L4–L5). Fraqueza grave → «pé caído» e marcha escarvante.
+362	Extensor longo do hálux
+363	Extensor longo dos dedos
+364	Glúteo médio
+365	Glúteo mínimo
+366	Tibial posterior
+367	1º forame sacral
+368	Borda lateral do pé, dedo mínimo, calcanhar, planta e face posterolateral da panturrilha.
+369	Face lateral do calcanhar
+370	Flexão plantar (ficar na ponta dos pés) · ASIA: flexores plantares do tornozelo · também eversão do pé
+371	Tibial · Fibular superficial · Glúteo inferior · Isquiático · Sural (sensitivo)
+372	Aquileu (S1)
+373	Fica na ponta de um pé 10 vezes; contrai os glúteos.
+374	Disco L5–S1 → ciática até a planta e o dedo mínimo, reflexo aquileu diminuído ou ausente.
+375	Gastrocnêmio
+376	Sóleo
+377	Fibulares longo e curto
+378	Glúteo máximo
+379	Isquiotibiais
+380	2º forame sacral
+381	Faixa no meio da face posterior da coxa, fossa poplítea e parte alta medial da panturrilha.
+382	Ponto médio da fossa poplítea
+383	Flexão do joelho, flexão dos dedos do pé, extensão do quadril
+384	Isquiático · Tibial · Cutâneo femoral posterior (S1–S3) · Pudendo (S2–S4) · Esplâncnicos pélvicos
+385	Bulbocavernoso e anal (S2–S4)
+386	Em decúbito ventral, flexiona o joelho contra resistência; «agarra» com os dedos do pé.
+387	Aqui começa a saída parassimpática pélvica (S2–S4): bexiga, reto, ereção.
+388	Bíceps femoral
+389	Semitendíneo
+390	Semimembranáceo
+391	Músculos intrínsecos da planta
+392	Esfíncter externo (S2–S4)
+393	3º forame sacral
+394	Nádega medial, em torno do túber isquiático e da prega glútea.
+395	Túber isquiático / prega glútea
+396	Controle da bexiga e do intestino, contração do assoalho pélvico
+397	Pudendo · Esplâncnicos pélvicos · Cutâneo femoral posterior
+398	Bulbocavernoso e reflexo anal (S2–S4)
+399	Contração voluntária do esfíncter no toque retal; sensibilidade na área «em sela».
+400	«S2, 3 e 4 seguram o xixi e o cocô». Lesão → incontinência ou retenção de urina e fezes, disfunção sexual.
+401	Levantador do ânus
+402	Coccígeo
+403	Esfíncter externo do ânus
+404	Esfíncter externo da uretra
+405	Detrusor da bexiga (parassimpático)
+406	4º forame sacral
+407	Região perianal (anel externo) – centro da área «em sela».
+408	Perianal, < 1 cm da junção mucocutânea (junto com S5)
+409	Continência urinária e fecal, função sexual
+410	Pudendo · Esplâncnicos pélvicos · Plexo coccígeo (S4–Co1)
+411	Reflexo anal (S2–S4)
+412	Uma picada leve ao lado do ânus → contração visível do esfíncter.
+413	Síndrome da cauda equina: anestesia «em sela», retenção urinária, fraqueza nas duas pernas. É uma emergência que exige avaliação cirúrgica imediata.
+414	Hiato sacral
+415	O anel de pele mais interno ao redor do ânus.
+416	Perianal (testado junto com S4)
+417	Contribuição para o esfíncter externo do ânus
+418	Plexo coccígeo · Nervos anococcígeos
+419	Reflexo anal
+420	Sensibilidade (toque leve, picada) e sensação de pressão anal profunda.
+421	Se após uma lesão medular houver qualquer sensibilidade preservada em S4–S5, a lesão é «incompleta» segundo a ASIA (melhor prognóstico).
+422	Hiato sacral (abaixo de S5)
+423	Pequena área de pele sobre o cóccix.
+424	Nenhum movimento significativo
+425	Nervos anococcígeos
+426	Normalmente não é testado separadamente.
+427	O único par de nervos coccígeos. Com ele se completam os 31 pares de nervos espinhais.
+428	Coccígeo (em parte)
+429	Plexo cervical
+430	Plexo braquial
+431	Nervos intercostais
+432	Plexo lombar
+433	Plexo sacral
+434	Plexo coccígeo
+435	Oblíquo inferior (olho)
+436	Oculomotor (III)
+437	Elevação e rotação lateral do bulbo do olho
+438	Reto inferior (olho)
+439	Abaixamento do bulbo do olho
+440	Reto lateral (olho)
+441	Abducente (VI)
+442	Abdução do bulbo do olho
+443	Levantador da pálpebra superior
+444	Elevação da pálpebra superior
+445	Reto medial (olho)
+446	Adução do bulbo do olho
+447	Oblíquo superior (olho)
+448	Troclear (IV)
+449	Abaixamento e rotação medial do bulbo do olho
+450	Reto superior (olho)
+451	Elevação do bulbo do olho
+452	1º lumbrical (pé)
+453	Plantar medial
+454	Flexão da articulação metatarsofalângica
+455	1º interósseo plantar
+456	Plantar lateral
+457	Adução dos dedos do pé
+458	2º lumbrical (pé)
+459	2º interósseo plantar
+460	3º lumbrical (pé)
+461	3º interósseo plantar
+462	4º lumbrical (pé)
+463	Abdutor do dedo mínimo (pé)
+464	Abdução do dedo mínimo do pé
+465	Flexor curto do dedo mínimo (pé)
+466	Flexão do dedo mínimo do pé
+467	Flexor curto do hálux – cabeça lateral
+468	Flexão do hálux
+469	Gastrocnêmio – cabeça lateral
+470	Tibial
+471	Flexão plantar («na ponta dos pés») e flexão do joelho
+472	Bíceps femoral – cabeça longa
+473	Isquiático (divisão tibial)
+474	Extensão do quadril e flexão do joelho
+475	Flexor curto do hálux – cabeça medial
+476	Gastrocnêmio – cabeça medial
+477	Adutor do hálux – cabeça oblíqua
+478	Adução do hálux
+479	Oponente do dedo mínimo (pé)
+480	Traciona o 5º metatarso
+481	Abdutor do hálux
+482	Abdução do hálux, sustenta o arco
+483	Obturatório
+484	Adução do quadril
+485	Adutor magno
+486	Obturatório e isquiático
+487	Adutor mínimo
+488	Extensor longo dos dedos (pé)
+489	Fibular profundo
+490	Extensão dos dedos e dorsiflexão do tornozelo
+491	Extensor curto do hálux
+492	Fibular curto
+493	Fibular superficial
+494	Eversão do pé
+495	Fibular longo
+496	Flexão plantar e eversão do pé
+497	Fibular terceiro
+498	Dorsiflexão e eversão do pé
+499	Quadrado plantar
+500	Auxilia o flexor longo dos dedos
+501	Flexor curto dos dedos (pé)
+502	Flexão dos dedos do pé
+503	Flexor longo dos dedos (pé)
+504	Flexor longo do hálux
+505	Flexão do hálux (impulso na marcha)
+506	Gêmeo inferior
+507	Nervo do quadrado femoral
+508	Rotação lateral do quadril
+509	Gêmeo superior
+510	Nervo do obturador interno
+511	Glúteo inferior
+512	Extensão e rotação lateral do quadril
+513	Glúteo superior
+514	Abdução do quadril (estabiliza a pelve na marcha)
+515	Glúteo mínimo
+516	Abdução e rotação medial do quadril
+517	Adução do quadril e flexão do joelho
+518	Ilíaco
+519	Femoral
+520	Obturador externo
+521	Obturador interno
+522	Pectíneo
+523	Femoral (e obturatório)
+524	Adução e flexão do quadril
+525	Piriforme
+526	Nervo do piriforme
+527	Plantar
+528	Flexão plantar fraca
+529	Poplíteo
+530	«Destrava» o joelho
+531	Psoas maior
+532	Ramos do plexo lombar
+533	Quadrado femoral
+534	Reto femoral
+535	Flexão do quadril e extensão do joelho
+536	Flexão, abdução e rotação lateral do quadril com flexão do joelho («sentar de pernas cruzadas»)
+537	Flexão, abdução e rotação medial do quadril; tensiona o trato iliotibial e estabiliza o joelho estendido
+538	Dorsiflexão e inversão do pé
+539	Flexão plantar e inversão do pé
+540	Vasto intermédio
+541	Vasto lateral
+542	Vasto medial
+543	Extensão do joelho (últimos graus)
+544	Bíceps femoral – cabeça curta
+545	Fibular comum
+546	Flexão do joelho
+547	Adutor do hálux – cabeça transversa
+548	Peitoral maior – parte abdominal
+549	Peitoral medial
+550	Adução e rotação medial do ombro
+551	Peitoral maior – parte clavicular
+552	Peitoral lateral
+553	Flexão e adução do ombro
+554	Ramos de S4–S5
+555	Sustenta o assoalho pélvico
+556	Transverso superficial do períneo
+557	Pudendo
+558	Estabiliza o corpo do períneo
+559	Esfíncter externo do ânus
+560	Pudendo (nervos retais inferiores)
+561	Fecha o ânus
+562	Intercostais externos
+563	Elevam as costelas (inspiração)
+564	Oblíquo externo do abdome
+565	Toracoabdominais e subcostal
+566	Gira o tronco para o lado oposto, flexão
+567	Iliococcígeo (levantador do ânus)
+568	Nervo do levantador do ânus (S4) e pudendo
+569	Eleva o assoalho pélvico
+570	Intercostais íntimos
+571	Estabilizam a parede torácica
+572	Intercostais internos
+573	Abaixam as costelas (expiração forçada)
+574	Peitoral menor
+575	Abaixamento e protração da escápula
+576	Pubococcígeo (levantador do ânus)
+577	Puborretal
+578	Continência: ângulo anorretal
+579	Serrátil anterior
+580	Torácico longo
+581	Protração e rotação superior da escápula
+582	Subclávio
+583	Nervo do subclávio
+584	Estabiliza a clavícula
+585	Transverso do tórax
+586	Abaixa as cartilagens costais (expiração)
+587	Levantadores curtos das costelas
+588	Ramos dorsais dos nervos espinhais
+589	Elevam as costelas
+590	Levantadores longos das costelas
+591	Peitoral maior – parte esternocostal
+592	Peitorais medial e lateral
+593	Adução horizontal e rotação medial do ombro
+594	Abdutor do dedo mínimo (mão)
+595	Ulnar
+596	Deltoide – parte acromial (média)
+597	Axilar
+598	Abdução do ombro (15°–90°)
+599	Deltoide – parte clavicular (anterior)
+600	Flexão e rotação medial do ombro
+601	Flexor curto do polegar
+602	Mediano e ulnar
+603	Flexão do polegar
+604	Flexor curto do dedo mínimo (mão)
+605	Flexão do dedo mínimo
+606	Extensor ulnar do carpo
+607	Interósseo posterior
+608	Extensão do punho e desvio ulnar
+609	Flexor ulnar do carpo – cabeça umeral
+610	Flexão do punho e desvio ulnar
+611	Pronador redondo – cabeça umeral
+612	Mediano
+613	Pronação do antebraço
+614	Flexor superficial dos dedos
+615	Flexão dos dedos
+616	Tríceps braquial – cabeça lateral
+617	Radial
+618	Bíceps braquial – cabeça longa
+619	Musculocutâneo
+620	Flexão do cotovelo e supinação
+621	Tríceps braquial – cabeça longa
+622	Extensão do cotovelo (e extensão do ombro)
+623	Tríceps braquial – cabeça medial
+624	Adutor do polegar – cabeça oblíqua
+625	Ramo profundo do ulnar
+626	Adução do polegar
+627	Oponente do dedo mínimo (mão)
+628	Oposição do dedo mínimo
+629	Abdutor curto do polegar
+630	Abdução do polegar
+631	Abdutor longo do polegar
+632	Ancôneo
+633	Auxilia a extensão do cotovelo
+634	Flexão do cotovelo em posição neutra
+635	Coracobraquial
+636	Extensor radial curto do carpo
+637	Ramo profundo do radial
+638	Extensor radial longo do carpo
+639	Extensão do punho e desvio radial
+640	Extensor do dedo mínimo
+641	Extensão do dedo mínimo
+642	Extensão dos dedos
+643	Extensor do indicador
+644	Extensão do indicador
+645	Extensor curto do polegar
+646	Extensão do polegar
+647	Extensor longo do polegar
+648	Flexão do punho e desvio radial
+649	Flexor profundo dos dedos
+650	Interósseo anterior (mediano) e ulnar
+651	Flexão das falanges distais
+652	Flexor longo do polegar
+653	Interósseo anterior (mediano)
+654	Supraescapular
+655	Rotação lateral do ombro
+656	Oponente do polegar
+657	Oposição do polegar
+658	Palmar longo
+659	Flexão do punho
+660	Pronador quadrado
+661	Subescapular
+662	Subescapulares superior e inferior
+663	Rotação medial do ombro
+664	Interósseo posterior (radial)
+665	Supinação do antebraço
+666	Inicia a abdução do ombro (0°–15°)
+667	Redondo maior
+668	Subescapular inferior
+669	Extensão, adução e rotação medial do ombro
+670	Interósseos dorsais (mão)
+671	Abdução dos dedos
+672	Lumbricais (mão)
+673	Mediano (1º–2º), ulnar (3º–4º)
+674	Flexão das articulações metacarpofalângicas com extensão das falanges
+675	Adução dos dedos
+676	Bíceps braquial – cabeça curta
+677	Deltoide – parte espinal (posterior)
+678	Extensão e rotação lateral do ombro
+679	Flexor curto do polegar – cabeça superficial
+680	Adutor do polegar – cabeça transversa
+681	Pronador redondo – cabeça ulnar
+682	Flexor ulnar do carpo – cabeça ulnar
+683	Trapézio – parte ascendente (inferior)
+684	Acessório (XI) e C3–C4
+685	Abaixamento e rotação superior da escápula
+686	Trapézio – parte descendente (superior)
+687	Elevação da escápula («dar de ombros»)
+688	Rotadores lombares
+689	Rotação do tronco
+690	Rotadores do pescoço
+691	Rotação do pescoço
+692	Rotadores torácicos
+693	Iliocostal do pescoço
+694	Extensão e flexão lateral do pescoço
+695	Iliocostal do lombo
+696	Extensão e flexão lateral do tronco
+697	Iliocostal do tórax
+698	Extensão do tronco
+699	Levantador da escápula
+700	Dorsal da escápula e C3–C4
+701	Elevação da escápula
+702	Longuíssimo da cabeça
+703	Extensão e rotação da cabeça
+704	Longuíssimo do pescoço
+705	Extensão do pescoço
+706	Longuíssimo do tórax
+707	Romboide maior
+708	Dorsal da escápula
+709	Retração e elevação da escápula
+710	Romboide menor
+711	Retração da escápula
+712	Semiespinal da cabeça
+713	Extensão da cabeça
+714	Semiespinal do pescoço
+715	Semiespinal do tórax
+716	Extensão e rotação da coluna torácica
+717	Serrátil posterior inferior
+718	Abaixa as costelas inferiores
+719	Serrátil posterior superior
+720	Espinal
+721	Espinal do tórax
+722	Ramos dorsais dos nervos espinhais (C2–C4)
+723	Extensão da cabeça e rotação para o mesmo lado
+724	Esplênio do pescoço
+725	Ramos dorsais dos nervos espinhais (C4–C6)
+726	Intertransversários laterais do lombo
+727	Ramos ventrais dos nervos lombares
+728	Flexão lateral lombar
+729	Intertransversários mediais do lombo
+730	Intertransversários anteriores do pescoço
+731	Ramos ventrais dos nervos cervicais
+732	Flexão lateral do pescoço
+733	Interespinais do lombo
+734	Extensão lombar
+735	Interespinais do tórax
+736	Extensão da coluna
+737	Interespinais do pescoço
+738	Intertransversários posteriores do pescoço
+739	Trapézio – parte transversa (média)
+740	Retração das escápulas
+741	Digástrico
+742	Trigêmeo (V3) e facial (VII)
+743	Abre a boca, eleva o hioide
+744	Longo do pescoço – parte oblíqua inferior
+745	Ramos ventrais C2–C6
+746	Flexão do pescoço
+747	Platisma
+748	Facial (VII)
+749	Tensiona a pele do pescoço
+750	C1 (junto com o hipoglosso)
+751	Elevação do osso hioide
+752	Ramos ventrais C1–C3
+753	Flexão da cabeça
+754	Milo-hióideo
+755	Trigêmeo (V3)
+756	Eleva o assoalho da boca
+757	Oblíquo inferior da cabeça
+758	Suboccipital
+759	Rotação da cabeça (articulação atlantoaxial)
+760	Oblíquo superior da cabeça
+761	Extensão e flexão lateral da cabeça
+762	Omo-hióideo
+763	Alça cervical
+764	Abaixamento do osso hioide
+765	Reto anterior da cabeça
+766	Ramos ventrais C1–C2
+767	Reto posterior maior da cabeça
+768	Reto posterior menor da cabeça
+769	Reto lateral da cabeça
+770	Flexão lateral da cabeça
+771	Escaleno anterior
+772	Ramos ventrais C4–C6
+773	Flexão lateral do pescoço, eleva a 1ª costela
+774	Escaleno médio
+775	Ramos ventrais C3–C8
+776	Escaleno posterior
+777	Ramos ventrais C7–C8
+778	Flexão lateral do pescoço, eleva a 2ª costela
+779	Esternocleidomastóideo
+780	Acessório (XI) e C2–C3
+781	Gira a cabeça para o lado oposto e flexiona o pescoço
+782	Esterno-hióideo
+783	Esternotireóideo
+784	Abaixamento da laringe
+785	Estilo-hióideo
+786	Eleva e retrai o hioide
+787	Abaixa o hioide, eleva a laringe
+788	Longo do pescoço – parte oblíqua superior
+789	Longo do pescoço – parte vertical
+790	Genioglosso
+791	Hipoglosso (XII)
+792	Protrusão da língua
+793	Hioglosso
+794	Abaixamento da língua
+795	Constritor inferior da faringe
+796	Vago (X): plexo faríngeo, laríngeo externo e recorrente
+797	Deglutição: contrai a faringe inferior (a parte cricofaríngea funciona como esfíncter esofágico superior)
+798	Levantador do véu palatino
+799	Vago (X)
+800	Elevação do palato mole
+801	Constritor médio da faringe
+802	Vago (X), plexo faríngeo
+803	Deglutição: contrai a faringe média
+804	Palatofaríngeo
+805	Eleva a faringe e a laringe, fecha a nasofaringe durante a deglutição
+806	Salpingofaríngeo
+807	Eleva a faringe; ajuda a abrir a tuba auditiva ao engolir
+808	Estilofaríngeo
+809	Glossofaríngeo (IX), seu único músculo
+810	Eleva e alarga a faringe e a laringe (deglutição, fala)
+811	Constritor superior da faringe
+812	Deglutição: contrai a faringe superior
+813	Tensor do véu palatino
+814	Tensiona o palato mole
+815	Músculo da úvula
+816	Encurta a úvula
+817	Ariepiglótico
+818	Fecha a entrada da laringe
+819	Cricoaritenóideo lateral
+820	Fecha a rima da glote
+821	Aritenóideo oblíquo
+822	Aproxima as aritenoides
+823	Cricotireóideo – parte oblíqua
+824	Laríngeo superior (X)
+825	Tensiona as pregas vocais
+826	Cricoaritenóideo posterior
+827	Abre a rima da glote (o único abdutor)
+828	Cricotireóideo – parte reta
+829	Tireoaritenóideo
+830	Relaxa as pregas vocais
+831	Vocal
+832	Ajusta a tensão das pregas vocais
+833	Aritenóideo transverso
+834	Frênico
+835	Inspiração: a cúpula desce
+836	Pterigóideo lateral
+837	Protrusão e lateralidade da mandíbula; inicia a abertura da boca
+838	Pterigóideo medial
+839	Elevação e protrusão da mandíbula (fechar a boca)
+840	Corrugador do supercílio
+841	Franzir a testa: puxa as sobrancelhas para baixo e para dentro
+842	Prócero
+843	Abaixa a pele entre as sobrancelhas (rugas transversais na raiz do nariz)
+844	Nasal
+845	Comprime e dilata as narinas
+846	Levantador do lábio superior
+847	Elevação do lábio superior
+848	Levantador do lábio superior e da asa do nariz
+849	Eleva o lábio superior e dilata a narina
+850	Zigomático menor
+851	Elevação do lábio superior (expressão de tristeza)
+852	Levantador do ângulo da boca
+853	Elevação do ângulo da boca
+854	Risório
+855	Puxa o ângulo da boca para fora (sorriso de lábios fechados)
+856	Abaixador do ângulo da boca
+857	Abaixamento do ângulo da boca (tristeza)
+858	Abaixador do lábio inferior
+859	Abaixa e everte o lábio inferior
+860	Mentual
+861	Eleva e projeta o lábio inferior, enruga o queixo
+862	Occipital
+863	Ramo auricular posterior do nervo facial (VII)
+864	Puxa o couro cabeludo para trás
+865	Auricular anterior
+866	Puxa a orelha para a frente
+867	Auricular superior
+868	Eleva a orelha
+869	Auricular posterior
+870	Puxa a orelha para trás
+871	Estiloglosso
+872	Eleva e retrai a língua
+873	Palatoglosso
+874	Eleva a raiz da língua, estreita o istmo das fauces
+875	Estapédio
+876	Estabiliza o estribo e amortece sons altos (reflexo)
+877	Tensor do tímpano
+878	Tensiona a membrana timpânica e amortece sons altos
+879	Subcostais
+880	Abaixamento das costelas (expiração)
+881	Piramidal
+882	Subcostal (T12)
+883	Tensiona a linha alba
+884	Psoas menor
+885	Ramo ventral de L1
+886	Flexão fraca da coluna lombar (presente em apenas 50–60% das pessoas)
+887	Ramo genital do genitofemoral
+888	Eleva o testículo (reflexo cremastérico)
+889	Transverso profundo do períneo
+890	Estabiliza o corpo do períneo, sustenta o assoalho pélvico
+891	Bulboesponjoso
+892	Esvazia a uretra; ereção; na mulher estreita o óstio da vagina
+893	Isquiocavernoso
+894	Mantém a ereção
+895	Esfíncter externo da uretra
+896	Fechamento voluntário da uretra (continência urinária)
+897	Palmar curto
+898	Ramo superficial do ulnar
+899	Enruga a pele da eminência hipotenar, melhora a preensão
+900	Articular do joelho
+901	Puxa para cima a bolsa suprapatelar durante a extensão do joelho
+902	Articular do cotovelo
+903	Puxa a cápsula do cotovelo durante a extensão
+904	Toracodorsal
+905	Flexão do tronco
+906	Oblíquo interno do abdome
+907	Toracoabdominais, ílio-hipogástrico, ilioinguinal
+908	Gira o tronco para o mesmo lado
+909	Comprime o abdome («encolher a barriga»)
+910	Subcostal e L1–L4
+911	Flexão lateral do tronco
+912	Multífido
+913	Estabiliza e gira as vértebras
+914	Extensor curto dos dedos (pé)
+915	Extensão dos dedos do pé
+916	Interósseos dorsais (pé)
+917	Abdução dos dedos do pé
+918	Masseter
+919	Mastigação: elevação da mandíbula
+920	Temporal
+921	Elevação da mandíbula
+922	Frontal
+923	Eleva as sobrancelhas
+924	Orbicular do olho
+925	Fecha as pálpebras
+926	Orbicular da boca
+927	Fecha os lábios
+928	Zigomático maior
+929	Sorriso
+930	Bucinador
+931	Comprime a bochecha (assobiar)
+932	Atlas (C1)
+933	Sacro
+934	Cone medular (L1–L2)
+935	Lâmina lateral do processo pterigoide e asa maior do esfenoide
+936	Colo do côndilo da mandíbula e disco articular
+937	Face medial da lâmina lateral do processo pterigoide e processo piramidal do palatino
+938	Face medial do ângulo e do ramo da mandíbula
+939	Extremidade medial do arco superciliar do frontal
+940	Pele do meio da sobrancelha
+941	Osso nasal e cartilagem nasal lateral superior
+942	Pele entre as sobrancelhas (glabela)
+943	Maxila, acima do canino e dos incisivos
+944	Dorso do nariz e asa do nariz
+945	Margem infraorbital (acima do forame infraorbital)
+946	Pele e músculo do lábio superior
+947	Processo frontal da maxila
+948	Asa do nariz e lábio superior
+949	Face lateral do osso zigomático
+950	Lábio superior
+951	Fossa canina da maxila
+952	Ângulo da boca (modíolo)
+953	Fáscia parotideomassetérica
+954	Linha oblíqua da mandíbula
+955	Pele do lábio inferior
+956	Fossa incisiva da mandíbula
+957	Pele do queixo
+958	Dois terços laterais da linha nucal superior do occipital
+959	Aponeurose epicrânica
+960	Hélice da orelha
+961	Parte superior da orelha
+962	Processo mastoide do temporal
+963	Face posterior da orelha
+964	Processo estiloide do temporal
+965	Lado e face inferior da língua
+966	Aponeurose palatina
+967	Margem lateral da língua
+968	Eminência piramidal da parede posterior da orelha média
+969	Colo do estribo
+970	Parte cartilagínea da tuba auditiva e asa maior do esfenoide
+971	Cabo do martelo
+972	Face interna das costelas inferiores perto dos ângulos
+973	Face interna da 2ª ou 3ª costela acima
+974	Corpo do púbis e crista púbica
+975	Linha alba
+976	Faces laterais dos corpos de T12–L1
+977	Eminência iliopúbica e pécten do púbis
+978	Margem inferior do oblíquo interno e ligamento inguinal
+979	Fáscia do funículo espermático
+980	Face medial do ramo do ísquio
+981	Corpo do períneo
+982	Corpo do períneo e rafe mediana
+983	Fáscia do bulbo e do corpo esponjoso
+984	Túber isquiático e ramo do ísquio
+985	Ramo do corpo cavernoso
+986	Ramo inferior do púbis
+987	Ao redor da uretra (periuretral)
+988	Retináculo dos flexores e aponeurose palmar
+989	Pele da borda ulnar da palma
+990	Face anterior do fêmur distal
+991	Bolsa suprapatelar
+992	Face posterior do úmero distal
+993	Cápsula da articulação do cotovelo
+994	Hâmulo pterigóideo, rafe pterigomandibular, linha milo-hióidea da mandíbula, lado da língua
+995	Tubérculo faríngeo do occipital e rafe faríngea mediana
+996	Ligamento estilo-hióideo, cornos maior e menor do hioide
+997	Rafe faríngea mediana
+998	Linha oblíqua da cartilagem tireóidea e lado da cartilagem cricóidea
+999	Palato duro e aponeurose palatina
+1000	Parede lateral da faringe e margem posterior da cartilagem tireóidea
+1001	Parte cartilagínea da tuba auditiva
+1002	Funde-se com o palatofaríngeo na parede lateral da faringe
+1003	Face medial do processo estiloide do temporal
+1004	Margens posterior e superior da cartilagem tireóidea, com o palatofaríngeo
+1005	Aponeurose do oblíquo externo
+1006	Lábio lateral do sulco intertubercular (bicipital) do úmero
+1007	Metade medial da clavícula
+1008	Esterno e cartilagens costais 1–6
+1009	Costelas 3–5
+1010	Processo coracoide da escápula
+1011	1ª costela e sua cartilagem
+1012	Face inferior da clavícula
+1013	Faces externas das costelas 1–8/9
+1014	Face anterior da margem medial da escápula
+1015	Terço lateral da clavícula
+1016	Tuberosidade para o músculo deltoide do úmero
+1017	Acrômio
+1018	Espinha da escápula
+1019	Fossa supraespinal da escápula
+1020	Tubérculo maior do úmero (face superior)
+1021	Fossa infraespinal da escápula
+1022	Tubérculo maior do úmero (face média)
+1023	Margem lateral da escápula (2/3 superiores)
+1024	Tubérculo maior do úmero (face inferior)
+1025	Ângulo inferior da escápula
+1026	Lábio medial do sulco intertubercular
+1027	Face medial do meio do úmero
+1028	Osso occipital, ligamento nucal
+1029	Processos espinhosos C7–T3
+1030	Acrômio e espinha da escápula
+1031	Processos espinhosos T4–T12
+1032	Raiz da espinha da escápula
+1033	Processos espinhosos T2–T5
+1034	Margem medial da escápula (abaixo da espinha)
+1035	Processos espinhosos C7–T1
+1036	Margem medial da escápula (na altura da espinha)
+1037	Tubérculo supraglenoidal da escápula
+1038	Tuberosidade do rádio e aponeurose bicipital
+1039	Face anterior da metade inferior do úmero
+1040	Processo coronoide e tuberosidade da ulna
+1041	Tubérculo infraglenoidal da escápula
+1042	Olécrano
+1043	Úmero posterior (acima do sulco do nervo radial)
+1044	Úmero posterior (abaixo do sulco do nervo radial)
+1045	Epicôndilo lateral do úmero
+1046	Face lateral do olécrano e da ulna
+1047	Epicôndilo medial do úmero
+1048	Meio da face lateral do rádio
+1049	Processo coronoide da ulna
+1050	Face anterior do quarto distal da ulna
+1051	Face anterior do quarto distal do rádio
+1052	Epicôndilo lateral do úmero e crista do supinador da ulna
+1053	Terço superior do rádio
+1054	Base do 2º (e 3º) metacarpal
+1055	Aponeurose palmar
+1056	Pisiforme, hâmulo do hamato, base do 5º metacarpal
+1057	Olécrano e margem posterior da ulna
+1058	Epicôndilo medial, processo coronoide, rádio
+1059	Falanges médias dos dedos 2–5
+1060	Faces anterior e medial da ulna, membrana interóssea
+1061	Bases das falanges distais dos dedos 2–5
+1062	Face anterior do rádio e membrana interóssea
+1063	Base da falange distal do polegar
+1064	Crista supraepicondilar lateral do úmero
+1065	Processo estiloide do rádio
+1066	Base do 2º metacarpal (dorsal)
+1067	Base do 3º metacarpal (dorsal)
+1068	Epicôndilo lateral e margem posterior da ulna
+1069	Base do 5º metacarpal
+1070	Expansões extensoras dos dedos 2–5 (falanges média e distal)
+1071	Expansão extensora do dedo mínimo
+1072	Face posterior da ulna e membrana interóssea
+1073	Expansão extensora do indicador
+1074	Faces posteriores da ulna, do rádio e da membrana interóssea
+1075	Base do 1º metacarpal
+1076	Face posterior do rádio e membrana interóssea
+1077	Base da falange proximal do polegar
+1078	Escafoide, trapézio, retináculo dos flexores
+1079	Base da falange proximal do polegar (lado radial)
+1080	Retináculo dos flexores, trapézio, trapezoide, capitato
+1081	Retináculo dos flexores e trapézio
+1082	Trapézio e retináculo dos flexores
+1083	Margem radial do 1º metacarpal
+1084	Capitato e bases do 2º–3º metacarpais
+1085	Base da falange proximal do polegar (lado ulnar)
+1086	Face palmar do 3º metacarpal
+1087	Osso pisiforme
+1088	Base da falange proximal do dedo mínimo
+1089	Hâmulo do hamato
+1090	Margem ulnar do 5º metacarpal
+1091	Tendões do flexor profundo dos dedos
+1092	Expansões extensoras dos dedos 2–5 (lado radial)
+1093	2º, 4º e 5º metacarpais
+1094	Falanges proximais e expansões extensoras dos dedos 2, 4 e 5
+1095	Faces adjacentes dos metacarpais
+1096	Falanges proximais dos dedos 2–4
+1097	Manúbrio do esterno e terço medial da clavícula
+1098	Processo mastoide e linha nucal superior
+1099	Tubérculos anteriores dos processos transversos C3–C6
+1100	Tubérculo do escaleno anterior da 1ª costela
+1101	Tubérculos posteriores dos processos transversos C2–C7
+1102	Face superior da 1ª costela
+1103	Tubérculos posteriores dos processos transversos C4–C6
+1104	Face externa da 2ª costela
+1105	Processos transversos C3–C5
+1106	Tubérculo anterior do atlas
+1107	Corpos de T1–T3
+1108	Processos transversos C5–C6
+1109	Corpos de C5–T3
+1110	Corpos de C2–C4
+1111	Processos transversos C3–C6
+1112	Parte basilar do occipital
+1113	Massa lateral do atlas
+1114	Processo transverso do atlas
+1115	Processo jugular do occipital
+1116	Processo espinhoso do áxis
+1117	Linha nucal inferior (parte lateral)
+1118	Tubérculo posterior do atlas
+1119	Linha nucal inferior (parte medial)
+1120	Osso occipital (entre as linhas nucais)
+1121	Ligamento nucal, processos espinhosos C7–T3
+1122	Processos espinhosos T3–T6
+1123	Processos transversos C1–C3
+1124	Processos transversos C7–T6 e processos articulares C4–C6
+1125	Processos transversos T1–T6
+1126	Processos espinhosos C2–C5
+1127	Processos transversos T6–T10
+1128	Processos espinhosos C6–T4
+1129	Processos transversos T1–T5 e processos articulares C4–C7
+1130	Processo mastoide
+1131	Processos transversos C2–C6
+1132	Sacro, crista ilíaca, vértebras lombares
+1133	Processos transversos das vértebras torácicas e costelas 3–12
+1134	Ângulos das costelas 3–6
+1135	Processos transversos C4–C6
+1136	Ângulos das costelas 7–12
+1137	Ângulos das costelas 1–6 e processo transverso de C7
+1138	Sacro e crista ilíaca
+1139	Ângulos das costelas 6–12
+1140	Processos espinhosos L1–L2 e T11–T12
+1141	Processos espinhosos T2–T8
+1142	Processos espinhosos T11–L2
+1143	Processos transversos das vértebras cervicais
+1144	Base do processo espinhoso da vértebra acima
+1145	Processos transversos das vértebras torácicas
+1146	Processos mamilares das vértebras lombares
+1147	Processos espinhosos torácicos
+1148	Processo espinhoso da vértebra acima
+1149	Processos espinhosos C3–T1
+1150	Processos espinhosos lombares
+1151	Tubérculos anteriores dos processos transversos
+1152	Tubérculo anterior da vértebra acima
+1153	Tubérculos posteriores dos processos transversos
+1154	Tubérculo posterior da vértebra acima
+1155	Processos transversos lombares
+1156	Processo transverso da vértebra acima
+1157	Processos acessórios das vértebras lombares
+1158	Processo mamilar da vértebra acima
+1159	Processos transversos C7–T11
+1160	A costela imediatamente abaixo
+1161	Processos transversos T7–T10
+1162	A segunda costela abaixo
+1163	Manúbrio do esterno e clavícula
+1164	Corpo do osso hioide
+1165	Manúbrio do esterno
+1166	Linha oblíqua da cartilagem tireóidea
+1167	Corno maior e corpo do hioide
+1168	Margem superior da escápula
+1169	Espinha geniana inferior da mandíbula
+1170	Incisura mastóidea (ventre posterior)
+1171	Fossa digástrica da mandíbula; tendão intermédio ao hioide
+1172	Linha milo-hióidea da mandíbula
+1173	Corpo do hioide e rafe mediana
+1174	Fáscia sobre o peitoral maior e o deltoide
+1175	Margem inferior da mandíbula e pele da parte baixa da bochecha
+1176	Espinha geniana superior da mandíbula
+1177	Dorso da língua e corpo do hioide
+1178	Corpo e corno maior do hioide
+1179	Lado da língua
+1180	Parte petrosa do temporal e tuba auditiva
+1181	Fossa escafoide do esfenoide e tuba auditiva
+1182	Aponeurose palatina (ao redor do hâmulo)
+1183	Espinha nasal posterior do palatino
+1184	Mucosa da úvula
+1185	Ápice da cartilagem aritenóidea
+1186	Margem lateral da epiglote
+1187	Processo muscular da aritenoide
+1188	Ápice da aritenoide oposta
+1189	Face posterior da aritenoide
+1190	Face posterior da aritenoide oposta
+1191	Arco da cartilagem cricóidea
+1192	Face posterior da lâmina da cricoide
+1193	Face interna da cartilagem tireóidea
+1194	Face anterior da aritenoide
+1195	Ângulo da cartilagem tireóidea
+1196	Processo vocal da aritenoide
+1197	Corno inferior da cartilagem tireóidea
+1198	Margem inferior da cartilagem tireóidea
+1199	Anel tendíneo comum
+1200	Esclera (superior, atrás da córnea)
+1201	Esclera (inferior)
+1202	Esclera (medial)
+1203	Esclera (lateral)
+1204	Corpo do esfenoide (acima do canal óptico)
+1205	Esclera (quadrante posterossuperolateral), via tróclea
+1206	Face orbital da maxila
+1207	Esclera (quadrante posteroinferolateral)
+1208	Asa menor do esfenoide
+1209	Pele e tarso da pálpebra superior
+1210	Processo xifoide, costelas 7–12, L1–L3 (pilares)
+1211	Centro tendíneo
+1212	Margem inferior da costela acima
+1213	Margem superior da costela abaixo (fibras para baixo e para a frente)
+1214	Margem superior da costela abaixo
+1215	Face interna da costela
+1216	Face interna da costela acima
+1217	Face posterior do esterno inferior e do xifoide
+1218	Cartilagens costais 2–6
+1219	Costelas 2–5
+1220	Costelas 9–12
+1221	Faces externas das costelas 5–12
+1222	Crista ilíaca, linha alba, tubérculo púbico (ligamento inguinal)
+1223	Corpos de T12–L5, discos intervertebrais e processos transversos L1–L5
+1224	Trocanter menor do fêmur
+1225	Fossa ilíaca
+1226	Espinha isquiática
+1227	Margem lateral do sacro inferior e do cóccix
+1228	Arco tendíneo do levantador do ânus e espinha isquiática
+1229	Cóccix e ligamento anococcígeo
+1230	Face posterior do púbis
+1231	Alça atrás do reto (com o lado oposto)
+1232	Ligamento anococcígeo
+1233	Túber isquiático
+1234	Ílio posterior, sacro, cóccix, ligamento sacrotuberal
+1235	Tuberosidade glútea do fêmur e trato iliotibial
+1236	Face externa do ílio (entre as linhas glúteas anterior e posterior)
+1237	Face lateral do trocanter maior
+1238	Face externa do ílio (entre as linhas glúteas anterior e inferior)
+1239	Face anterior do trocanter maior
+1240	Espinha ilíaca anterossuperior
+1241	Trato iliotibial (até o tubérculo de Gerdy da tíbia)
+1242	Face anterior do sacro
+1243	Ápice do trocanter maior
+1244	Face interna da membrana obturadora e osso ao redor
+1245	Face medial do trocanter maior
+1246	Trocanter maior (com o obturador interno)
+1247	Túber isquiático (parte superior)
+1248	Margem lateral do túber isquiático
+1249	Tubérculo quadrado (crista intertrocantérica)
+1250	Face externa da membrana obturadora e osso ao redor
+1251	Fossa trocantérica do fêmur
+1252	Espinha ilíaca anteroinferior e margem superior do acetábulo
+1253	Base da patela e, pelo ligamento da patela, tuberosidade da tíbia
+1254	Parte alta da linha intertrocantérica, trocanter maior, tuberosidade glútea e lábio lateral da linha áspera
+1255	Patela (margem lateral) e, pelo ligamento da patela, tuberosidade da tíbia
+1256	Linha intertrocantérica, linha espiral, lábio medial da linha áspera e linha supracondilar medial
+1257	Patela (margem medial) e, pelo ligamento da patela, tuberosidade da tíbia
+1258	Faces anterior e lateral da diáfise do fêmur (2/3 superiores)
+1259	Face medial da tíbia proximal (pata de ganso)
+1260	Pécten do púbis
+1261	Linha pectínea do fêmur
+1262	Corpo do púbis (abaixo do tubérculo púbico)
+1263	Terço médio da linha áspera
+1264	Corpo e ramo inferior do púbis
+1265	Parte superior da linha áspera
+1266	Ramo inferior do púbis, ramo do ísquio e túber isquiático
+1267	Linha áspera e tubérculo do adutor
+1268	Cabeça da fíbula
+1269	Lábio lateral da linha áspera
+1270	Face posterior do côndilo medial da tíbia
+1271	Côndilo lateral do fêmur
+1272	Face posterior da tíbia (acima da linha do músculo sóleo)
+1273	Côndilo lateral da tíbia, face anterior da fíbula, membrana interóssea
+1274	Expansões extensoras dos dedos 2–5 do pé
+1275	Meio da face anterior da fíbula e membrana interóssea
+1276	Base da falange distal do hálux
+1277	Face dorsal do calcâneo
+1278	Base da falange proximal do hálux
+1279	Túber do calcâneo (tendão do calcâneo)
+1280	Côndilo medial do fêmur
+1281	Cabeça e parte posterior alta da fíbula, linha do músculo sóleo da tíbia
+1282	Linha supracondilar lateral do fêmur
+1283	Túber do calcâneo
+1284	Face posterior da tíbia
+1285	Face posterior da fíbula (2/3 inferiores)
+1286	Processo medial do túber do calcâneo
+1287	Base da falange proximal do hálux (medial)
+1288	Base da falange proximal do 5º dedo
+1289	Face plantar do calcâneo
+1290	Tendão do flexor longo dos dedos
+1291	Cuboide e cuneiforme lateral
+1292	Base da falange proximal do hálux (lateral)
+1293	Bases do 2º–4º metatarsais
+1294	Ligamentos metatarsofalângicos dos dedos 3–5
+1295	Base do 5º metatarsal
+1296	Ligamento plantar longo
+1297	5º metatarsal
+1298	Expansão extensora do 2º dedo
+1299	Tendões do flexor longo dos dedos
+1300	Expansão extensora do 3º dedo
+1301	Expansão extensora do 4º dedo
+1302	Expansão extensora do 5º dedo
+1303	Face medial do 3º metatarsal
+1304	Base da falange proximal do 3º dedo (medial)
+1305	Face medial do 4º metatarsal
+1306	Base da falange proximal do 4º dedo (medial)
+1307	Face medial do 5º metatarsal
+1308	Base da falange proximal do 5º dedo (medial)
+1309	Processos transversos C1–C4
+1310	Ângulo superior e margem medial da escápula (acima da espinha)
+1311	Fossa subescapular
+1312	Tubérculo menor do úmero
+1313	Côndilo lateral e 2/3 superiores da face lateral da tíbia, membrana interóssea
+1314	Cuneiforme medial e base do 1º metatarsal
+1315	Faces posteriores da tíbia, da fíbula e da membrana interóssea
+1316	Tuberosidade do navicular, cuneiformes, bases do 2º–4º metatarsais
+1317	Cabeça e 2/3 superiores da face lateral da fíbula
+1318	Cuneiforme medial e base do 1º metatarsal (pela planta)
+1319	2/3 inferiores da face lateral da fíbula
+1320	Tuberosidade da base do 5º metatarsal
+1321	Terço inferior da face anterior da fíbula
+1322	Face dorsal da base do 5º metatarsal
+1323	Processos espinhosos T7–L5, fáscia toracolombar, crista ilíaca, costelas 9–12
+1324	Assoalho do sulco intertubercular do úmero
+1325	Crista púbica e sínfise púbica
+1326	Processo xifoide e cartilagens costais 5–7
+1327	Fáscia toracolombar, crista ilíaca, ligamento inguinal
+1328	Costelas 10–12, linha alba, crista púbica
+1329	Cartilagens costais 7–12, fáscia toracolombar, crista ilíaca
+1330	Linha alba e crista púbica
+1331	Crista ilíaca
+1332	12ª costela e processos transversos L1–L4
+1333	Sacro, processos mamilares lombares, processos transversos torácicos, processos articulares cervicais C4–C7
+1334	Processos espinhosos 2–4 vértebras acima
+1335	Face dorsal do calcâneo
+1336	Tendões do extensor longo (dedos 2–4)
+1337	Faces adjacentes dos metatarsais
+1338	Arco zigomático
+1339	Face lateral do ângulo e do ramo da mandíbula
+1340	Fossa temporal e fáscia temporal
+1341	Processo coronoide da mandíbula
+1342	Pele das sobrancelhas
+1343	Margem medial da órbita (processo frontal da maxila, osso lacrimal)
+1344	Pele ao redor da órbita e das pálpebras
+1345	Maxila e mandíbula (perto da linha mediana) e músculos vizinhos
+1346	Pele e mucosa dos lábios
+1347	Osso zigomático
+1348	Ângulo da boca
+1349	Processos alveolares da maxila e da mandíbula, rafe pterigomandibular
+1350	Ângulo da boca e lábios
+1351	Tendão de Aquiles (do calcâneo)
+1352	Tendão do quadríceps → ligamento da patela
+1353	Tendão do tríceps
+1354	Tendão da cabeça longa do bíceps (dentro da articulação do ombro)
+1355	Tendão distal do bíceps e aponeurose bicipital
+1356	Tendão do manguito rotador
+1357	Tendão do bíceps femoral (isquiotibial lateral)
+1358	Pata de ganso (tendão comum do sartório, grácil e semitendíneo)
+1359	Tendão do semimembranáceo
+1360	Tendão do tibial anterior
+1361	Tendão do tibial posterior (atrás do maléolo medial)
+1362	Tendão dos fibulares (atrás do maléolo lateral)
+1363	Tendão longo para os dedos
+1364	Tendões flexores dos dedos (túnel do carpo)
+1365	Tendões extensores dos dedos
+1366	Tendão do palmar longo
+1367	Tendão de um músculo do punho
+1368	Tendão do polegar (tabaqueira anatômica para os extensores)
+1369	Tendão do iliopsoas
+1370	Tendão glúteo no trocanter maior
+1371	Tendão do braquiorradial
+1372	Flexão do pescoço (pequenos músculos anteriores)
+1373	Flexão da cabeça e do pescoço
+1374	Flexão do cotovelo · flexores do cotovelo
+1375	Abdução do ombro
+1376	Extensão do punho · extensores do punho
+1377	Supinação
+1378	Extensão do cotovelo · tríceps
+1379	Flexão da falange distal do dedo médio · flexor profundo dos dedos
+1380	Abdução do dedo mínimo · abdutor do dedo mínimo
+1381	Músculos intrínsecos da mão
+1382	Intercostais (respiração)
+1383	Abdominais superiores: flexão do tronco
+1384	Flexão do tronco (reto do abdome)
+1385	Rotação do tronco (oblíquos)
+1386	Flexão do tronco (abdominais inferiores)
+1387	Inclinação lateral (quadrado do lombo)
+1388	Compressão abdominal (transverso, oblíquo interno)
+1389	Flexão do quadril · iliopsoas
+1390	Extensão do joelho · quadríceps
+1391	Dorsiflexão do tornozelo · tibial anterior
+1392	Inversão do pé
+1393	Extensão do hálux · extensor longo do hálux
+1394	Abdução do quadril
+1395	Flexão do joelho (isquiotibiais)
+1396	Flexão plantar · gastrocnêmio, sóleo
+1397	Extensão do quadril (glúteo máximo)
+1398	Assoalho pélvico
+1399	Assoalho pélvico e esfíncter externo do ânus (contração voluntária, ISNCSCI)
+1400	Coccígeo (rudimentar)
+1401	Plexo braquial (raízes, troncos, fascículos)
+1402	Nervo frênico
+1403	Nervo dorsal da escápula
+1404	Nervo torácico longo
+1405	Nervo supraescapular
+1406	Nervos peitorais medial e lateral
+1407	Nervo toracodorsal
+1408	Nervos subescapulares
+1409	Nervo axilar
+1410	Nervo musculocutâneo
+1411	Nervo mediano
+1412	Nervo ulnar
+1413	Nervo radial
+1414	Nervo interósseo posterior (ramo profundo do radial)
+1415	Ramo superficial do nervo radial (sensitivo)
+1416	Plexo lombossacral (raízes e tronco lombossacral)
+1417	Nervos ílio-hipogástrico e ilioinguinal
+1418	Nervo femoral
+1419	Nervo safeno (ramo sensitivo do femoral)
+1420	Nervo obturatório
+1421	Nervo glúteo superior
+1422	Nervo glúteo inferior
+1423	Nervo isquiático (ciático)
+1424	Nervo tibial
+1425	Nervo plantar medial
+1426	Nervo plantar lateral
+1427	Nervo fibular comum (peroneiro)
+1428	Nervo fibular profundo
+1429	Nervo fibular superficial
+1430	Nervo pudendo
+1431	Tendão de Aquiles
+1432	Tendão do quadríceps
+1433	Tendão do bíceps
+1434	Tendão da cabeça longa do bíceps
+1435	Tendão do manguito rotador (supraespinal)
+1436	Pata de ganso
+1437	Tendão do tibial posterior
+1438	Tendão do fibular longo
+1439	Tendão do bíceps femoral
+1440	Tendões flexores dos dedos
+1441	Artérias
+1442	Veias
+1443	Coração
+1444	Encéfalo e nervos cranianos
+1445	Sistema respiratório
+1446	Sistema digestório e fígado
+1447	Sistema urinário e genital
+1448	Glândulas endócrinas, baço, timo
+1449	Olho e órgãos dos sentidos
+1450	Sem pele
+1451	Sem os músculos superficiais
+1452	Sem músculos superficiais e médios (camada profunda)
+1453	Sem músculos: esqueleto, nervos, órgãos
+1454	Sagital (linha mediana = 0)
+1455	Cabeça e face
+1456	Pescoço
+1457	Ombro e cíngulo do membro superior
+1458	Braço
+1459	Antebraço
+1460	Mão
+1461	Tórax e abdome
+1462	Dorso
+1463	Pelve, quadril e nádega
+1464	Coxa
+1465	Perna
+1466	Pé
+1467	Câmara anterior do olho
+1468	Nervo etmoidal anterior
+1469	Corioide
+1470	Corpo ciliar (coroa)
+1471	Gânglio ciliar
+1472	Córnea
+1473	Nervo frontal
+1474	Anel tendíneo comum (de Zinn)
+1475	Ramo inferior do nervo oculomotor (III)
+1476	Nervo infratroclear
+1477	Íris
+1478	Canalículo lacrimal
+1479	Glândula lacrimal
+1480	Nervo lacrimal
+1481	Lago lacrimal
+1482	Ducto lacrimonasal
+1483	Lente (cristalino)
+1484	Saco lacrimal
+1485	Nervo nasociliar
+1486	Ramo comunicante do nervo nasociliar com o gânglio ciliar
+1487	Nervo oftálmico (V1)
+1488	Nervo óptico (II)
+1489	Nervo etmoidal posterior
+1490	Retina
+1491	Esclera
+1492	Nervo ciliar longo
+1493	Nervos ciliares curtos
+1494	Zônula ciliar (de Zinn)
+1495	Ramo superior do nervo oculomotor (III)
+1496	Tarso superior
+1497	Nervo supraorbital
+1498	Nervo supratroclear
+1499	Tarso inferior
+1500	Nervo troclear (IV)
+1501	Corpo vítreo
+1502	Artéria cerebral anterior
+1503	Artéria comunicante anterior
+1504	Artéria cerebelar inferior anterior
+1505	Artéria espinal anterior
+1506	Artéria corióidea anterior
+1507	Artéria temporal anterior
+1508	Parte insular da artéria cerebral média
+1509	Ramo temporal anterior da artéria occipital lateral
+1510	Ramos centrais anterolaterais da artéria cerebral média
+1511	Artéria do sulco central
+1512	Artéria do sulco pós-central
+1513	Artéria parietal anterior
+1514	Artéria do sulco pré-central
+1515	Ramo cuneal da artéria pericalosa
+1516	Artéria basilar
+1517	Ramo da artéria cerebral média para o giro angular
+1518	Ramo da artéria corióidea anterior para a cápsula interna
+1519	Artéria talamogeniculada
+1520	Artéria calosomarginal
+1521	Artéria do esplênio (corpo caloso)
+1522	Ramo hipotalâmico da artéria comunicante posterior
+1523	Ramo temporal médio da artéria occipital lateral
+1524	Ramo frontal interno médio da artéria calosomarginal
+1525	Artéria carótida interna
+1526	Ramo lateral da artéria cerebelar superior
+1527	Ramo lateral das artérias pontinas
+1528	Artéria frontobasal lateral
+1529	Artéria occipital lateral
+1530	Ramo medial da artéria cerebelar superior
+1531	Ramo medial das artérias pontinas
+1532	Artéria frontobasal medial
+1533	Artéria occipital medial
+1534	Parte esfenoidal da artéria cerebral média
+1535	Ramo temporal médio da artéria cerebral média
+1536	Artéria oftálmica
+1537	Ramo paracentral da artéria calosomarginal
+1538	Artéria pericalosa
+1539	Artéria cerebelar inferior posterior
+1540	Artéria polar temporal
+1541	Artéria comunicante posterior
+1542	Parte pós-comunicante da artéria cerebral posterior
+1543	Artéria parietal posterior
+1544	Ramo temporal posterior da artéria cerebral média
+1545	Ramo terminal inferior da artéria cerebral média
+1546	Ramos temporais posteriores da artéria occipital lateral
+1547	Artéria talamoperfurante
+1548	Ramos centrais posteromediais da artéria cerebral posterior
+1549	Ramo frontal interno posterior da artéria calosomarginal
+1550	Parte pré-comunicante da artéria cerebral posterior
+1551	Artéria pré-frontal
+1552	Artéria vertebral
+1553	Artéria cerebelar superior
+1554	Artéria corióidea posteromedial
+1555	Ramo vermiano superior da artéria cerebelar superior
+1556	Ramo temporo-occipital da artéria cerebral média
+1557	Terceiro ventrículo (encéfalo)
+1558	Quarto ventrículo (encéfalo)
+1559	Giro angular
+1560	Comissura anterior (encéfalo)
+1561	Braço do colículo superior
+1562	Canal central da medula espinhal
+1563	Aqueduto do mesencéfalo (de Sylvius)
+1564	Giro do cíngulo
+1565	Comissura do fórnix
+1566	Corpo caloso
+1567	Habênula
+1568	Giro frontal inferior
+1569	Giro temporal inferior
+1570	Ínsula
+1571	Cápsula interna
+1572	Forame interventricular (de Monro)
+1573	Amígdala (corpo amigdaloide)
+1574	Núcleo caudado
+1575	Plexo corióideo
+1576	Fórnix
+1577	Globo pálido
+1578	Substância branca do hemisfério
+1579	Hipocampo
+1580	Hipotálamo
+1581	Braço do colículo inferior
+1582	Colículo inferior
+1583	Fossa interpeduncular
+1584	Lâmina terminal
+1585	Corpo geniculado lateral
+1586	Ventrículo lateral (encéfalo)
+1587	Corpo mamilar
+1588	Bulbo (medula oblonga)
+1589	Mesencéfalo
+1590	Quiasma óptico
+1591	Trato óptico
+1592	Pedúnculo cerebral
+1593	Ponte
+1594	Putame
+1595	Estria medular do tálamo
+1596	Estria terminal
+1597	Colículo superior
+1598	Túber cinéreo
+1599	Cerebelo
+1600	Tálamo
+1601	Giro fusiforme
+1602	Giro para-hipocampal
+1603	Giro frontal médio
+1604	Giro temporal médio
+1605	Lobo occipital
+1606	Giros orbitais
+1607	Glândula pineal
+1608	Hipófise
+1609	Giro pós-central (córtex sensitivo)
+1610	Comissura posterior (encéfalo)
+1611	Giro pré-central (córtex motor)
+1612	Corpo geniculado medial
+1613	Septo pelúcido
+1614	Giro frontal superior
+1615	Lóbulo parietal superior
+1616	Giro temporal superior – parte anterior
+1617	Giro temporal superior – parte posterior
+1618	Giro supramarginal
+1619	Tentório do cerebelo
+1620	Tronco celíaco
+1621	Veia porta
+1622	Fígado – segmento IX
+1623	Ramo da veia hepática média
+1624	Ramo lobar da artéria hepática
+1625	Ducto biliar do lobo caudado
+1626	Pâncreas
+1627	Ducto pancreático (de Wirsung)
+1628	Ramo da veia porta para o lobo caudado
+1629	Ramo da artéria hepática para o lobo caudado
+1630	Artéria mesentérica superior
+1631	Aorta torácica
+1632	Aorta abdominal
+1633	Artéria bronquial
+1634	Artéria esofágica
+1635	Artéria intercostal suprema
+1636	Artéria epigástrica superior
+1637	Artéria torácica interna
+1638	Artéria torácica lateral
+1639	1ª artéria intercostal posterior
+1640	2ª artéria intercostal posterior
+1641	Artérias intercostais posteriores
+1642	Artéria subcostal
+1643	Artéria musculofrênica
+1644	Veia hemiázigo acessória
+1645	Veias intercostais anteriores
+1646	Veia intercostal suprema
+1647	Veia subcostal
+1648	Veia musculofrênica
+1649	Veia torácica interna
+1650	Artéria marginal do colo
+1651	Ramo ileal da artéria ileocólica
+1652	Artéria renal
+1653	Artéria segmentar anterior
+1654	Ramo segmentar superior da artéria renal
+1655	Ramo segmentar inferior da artéria renal
+1656	Ramo segmentar posterior da artéria renal
+1657	Artéria dorsal do pé
+1658	Veia dorsal profunda do pênis
+1659	Ramo descendente da artéria circunflexa femoral lateral
+1660	Artéria perfurante distal
+1661	Arco venoso dorsal do pé
+1662	Artéria tibial anterior
+1663	Artéria recorrente tibial anterior
+1664	Artéria arqueada (pé)
+1665	Artéria plantar profunda
+1666	Artéria descendente do joelho
+1667	Artéria digital dorsal do pé
+1668	Artéria femoral
+1669	Artéria inferior lateral do joelho
+1670	Artéria inferior medial do joelho
+1671	Artéria circunflexa femoral lateral
+1672	Artéria plantar lateral
+1673	Artéria superior lateral do joelho
+1674	Artéria tarsal lateral
+1675	Artéria plantar medial
+1676	Artéria superior medial do joelho
+1677	Artéria média do joelho
+1678	Arco plantar
+1679	Artéria poplítea
+1680	Artéria tibial posterior
+1681	Ramo superficial da artéria plantar medial
+1682	Artérias perfurantes (coxa)
+1683	Ramos calcâneos da artéria tibial posterior
+1684	Artérias digitais plantares comuns
+1685	Artérias digitais dorsais
+1686	Artérias digitais plantares próprias
+1687	Artéria metatarsal plantar
+1688	Veia tibial anterior
+1689	Veia femoral profunda
+1690	Veias perfurantes
+1691	Veia femoral
+1692	Veia safena magna
+1693	Veia do joelho
+1694	Ramo do arco venoso plantar
+1695	Veia poplítea
+1696	Veia tibial posterior
+1697	Veias digitais plantares
+1698	Veia safena parva
+1699	Veia epigástrica superficial
+1700	Arco venoso plantar
+1701	Veia fibular
+1702	Veias digitais dorsais
+1703	Veia metacarpal dorsal
+1704	Veia circunflexa femoral lateral
+1705	Veia circunflexa femoral medial
+1706	Veia metatarsal plantar
+1707	Veia dorsal superficial do pênis
+1708	Artéria tireóidea inferior
+1709	Ramo acromial da artéria toracoacromial
+1710	Artéria circunflexa anterior do úmero
+1711	Veia circunflexa anterior do úmero
+1712	Artéria interóssea anterior
+1713	Artéria colateral ulnar inferior
+1714	Artéria axilar
+1715	Veia axilar
+1716	Veia basílica
+1717	Artéria braquial
+1718	Veia cefálica
+1719	Artéria circunflexa da escápula
+1720	Veia circunflexa da escápula
+1721	Artéria interóssea comum
+1722	Tronco costocervical
+1723	Artéria braquial profunda
+1724	Artéria cervical profunda
+1725	Arco palmar profundo
+1726	Rede venosa dorsal da mão
+1727	Arco venoso palmar profundo
+1728	Ramo deltóideo da artéria toracoacromial
+1729	Ramo carpal dorsal da artéria radial
+1730	Artéria dorsal da escápula
+1731	Veia torácica lateral
+1732	Veia intermédia do antebraço
+1733	Veia intermédia do cotovelo
+1734	Ramo carpal dorsal da artéria ulnar
+1735	Artéria metacarpal palmar
+1736	Veia metacarpal palmar
+1737	Artéria circunflexa posterior do úmero
+1738	Artéria recorrente ulnar posterior
+1739	Artéria radial
+1740	Artéria recorrente radial
+1741	Veia radial
+1742	Artéria interóssea recorrente
+1743	Artéria subescapular
+1744	Veia subescapular
+1745	Arco palmar superficial
+1746	Arco venoso palmar superficial
+1747	Veia supraescapular
+1748	Artéria supraescapular
+1749	Artéria toracoacromial
+1750	Artéria toracodorsal
+1751	Veia toracodorsal
+1752	Tronco tireocervical
+1753	Artéria cervical superficial
+1754	Artéria cervical transversa
+1755	Artéria ulnar
+1756	Artéria recorrente ulnar anterior
+1757	Veia ulnar
+1758	Artéria colateral radial
+1759	Veia braquial medial
+1760	Artéria radial do indicador
+1761	1ª artéria digital palmar comum
+1762	2ª artéria digital palmar comum
+1763	3ª artéria digital palmar comum
+1764	Veia digital palmar própria do dedo mínimo
+1765	Veia digital palmar comum
+1766	Veia digital palmar própria do indicador
+1767	Veia digital palmar própria do dedo médio
+1768	Veia digital palmar própria do anular
+1769	Ramo peitoral da artéria toracoacromial
+1770	Artéria colateral média (ramo da braquial profunda)
+1771	Artéria digital palmar própria medial do indicador
+1772	Artéria digital palmar própria lateral do dedo médio
+1773	Artéria digital palmar própria lateral do anular
+1774	Artéria digital palmar própria lateral do dedo mínimo
+1775	4ª artéria digital palmar comum
+1776	Artéria principal do polegar
+1777	Artérias metacarpais dorsais
+1778	Artéria digital palmar própria medial do dedo médio
+1779	Artéria digital palmar própria medial do anular
+1780	Artéria colateral ulnar superior
+1781	Fígado – segmento VII
+1782	Veia hepática média
+1783	Veia hepática
+1784	Válvula anterior da valva do tronco pulmonar
+1785	Válvula anterior da valva mitral
+1786	Válvula anterior da valva tricúspide
+1787	Cavidade ventricular
+1788	Cavidade atrial
+1789	Válvula posterior da valva aórtica
+1790	Válvula posterior da valva do tronco pulmonar
+1791	Parede ventricular (miocárdio)
+1792	Válvula posterior da valva mitral
+1793	Válvula posterior da valva tricúspide
+1794	Válvula anterior da valva aórtica
+1795	Válvula septal da valva tricúspide
+1796	Parede atrial (coração)
+1797	Brônquio lingular inferior
+1798	Brônquio segmentar basilar medial
+1799	Brônquio segmentar anterior
+1800	Brônquio segmentar apical
+1801	Brônquio segmentar basilar lateral
+1802	Brônquio segmentar basilar posterior
+1803	Brônquio segmentar posterior
+1804	Brônquio segmentar superior
+1805	Brônquio segmentar lateral
+1806	Brônquio principal
+1807	Brônquio segmentar medial
+1808	Brônquio segmentar basilar anterior
+1809	Brônquio lingular superior
+1810	Brônquio principal (propriamente dito)
+1811	Traqueia
+1812	Cartilagem nasal lateral
+1813	Cartilagem do septo nasal
+1814	Baço
+1815	Artéria esplênica
+1816	Esôfago
+1817	Estômago
+1818	Apêndice vermiforme
+1819	Colo ascendente
+1820	Colo descendente
+1821	Tênia livre do colo
+1822	Tênia mesocólica
+1823	Tênia omental
+1824	Reto
+1825	Colo transverso
+1826	Duodeno
+1827	Íleo – parte proximal
+1828	Íleo – parte média
+1829	Íleo – parte distal
+1830	Junção ileocecal
+1831	Jejuno – parte proximal
+1832	Jejuno – parte média
+1833	Jejuno – parte distal
+1834	Parênquima pancreático
+1835	Ductos pancreáticos
+1836	Ramo interventricular anterior (descendente anterior) da artéria coronária esquerda
+1837	1º ramo anterior do ramo interventricular anterior
+1838	Ramo diagonal do ramo descendente anterior
+1839	3º ramo anterior do ramo interventricular anterior
+1840	Ramo do cone do ramo interventricular anterior
+1841	2º ramo anterior do ramo interventricular anterior
+1842	Ramo circunflexo da artéria coronária
+1843	Seio coronário
+1844	Veia cardíaca magna
+1845	Veia interventricular anterior
+1846	Ramo marginal da artéria coronária
+1847	Artéria do cone
+1848	1º ramo ventricular anterior da artéria coronária
+1849	Veia cardíaca média
+1850	Ramo interventricular posterior da artéria coronária
+1851	Veia posterior do ventrículo esquerdo
+1852	Veia marginal (coração)
+1853	1º ramo ventricular posterior da artéria coronária
+1854	Artéria coronária
+1855	Veia cardíaca parva
+1856	Veia cardíaca anterior
+1857	Ramo septal do ramo interventricular anterior
+1858	1º ramo septal do ramo interventricular posterior
+1859	2º ramo septal do ramo interventricular posterior
+1860	Língua
+1861	Glândula sublingual
+1862	Glândula submandibular
+1863	Epiglote
+1864	Orelha externa (pavilhão auricular)
+1865	Lobo caudado do fígado
+1866	Vesícula biliar
+1867	Fígado – segmento II
+1868	Fígado – segmento III
+1869	Fígado – segmento IV
+1870	Fígado – segmento V
+1871	Fígado – segmento VI
+1872	Fígado – segmento VIII
+1873	Artéria segmentar basilar posterior
+1874	Artéria segmentar basilar lateral
+1875	Artéria segmentar basilar anterior (pulmão)
+1876	Artéria segmentar basilar medial
+1877	Artéria segmentar superior
+1878	Artéria lingular inferior
+1879	Artéria lingular superior
+1880	Artéria segmentar posterior
+1881	Artéria segmentar apical
+1882	Artéria pulmonar
+1883	Veia pulmonar superior
+1884	Veia segmentar posterior
+1885	Veia segmentar anterior
+1886	Veia lingular inferior
+1887	Veia segmentar apical
+1888	Veia lingular superior
+1889	Veia pulmonar inferior
+1890	Veia segmentar basilar posterior
+1891	Veia segmentar basilar lateral
+1892	Veia segmentar basilar anterior (pulmão)
+1893	Tronco pulmonar
+1894	Parte apical da artéria segmentar apical
+1895	Parte apical da artéria segmentar posterior
+1896	Parte posterior da artéria segmentar posterior
+1897	Artéria do lobo superior (pulmão)
+1898	Ramo posterior da artéria segmentar anterior
+1899	Ramo anterior da artéria segmentar anterior
+1900	Parte anterior da artéria segmentar apical
+1901	Ramo anterior da artéria segmentar lateral
+1902	Ramo posterior da artéria segmentar lateral
+1903	Ramo superior da artéria segmentar medial
+1904	Ramo inferior da artéria segmentar medial
+1905	Ramo lateral da artéria segmentar superior
+1906	Ramo medial da artéria segmentar superior
+1907	Ramo superior da artéria segmentar superior
+1908	Ramo lateral da artéria segmentar basilar anterior
+1909	Ramo basilar da artéria segmentar basilar anterior
+1910	Ramo lateral da artéria segmentar basilar lateral
+1911	Ramo basilar medial da artéria segmentar basilar posterior
+1912	Ramo acessório da artéria segmentar basilar posterior
+1913	Ramo basilar lateral da artéria segmentar basilar posterior
+1914	Parte inferior da veia segmentar anterior
+1915	Parte superior da veia segmentar anterior
+1916	Parte superior da veia segmentar medial
+1917	Tronco da veia segmentar apical
+1918	Parte inferior da veia segmentar medial
+1919	Parte anterior da veia segmentar lateral
+1920	Parte posterior da veia segmentar lateral
+1921	Parte anterior da veia segmentar apical
+1922	Veia segmentar superior
+1923	Veia segmentar basilar medial
+1924	Parte apical da veia segmentar apical
+1925	Ducto biliar anterossuperior
+1926	Ducto biliar anteroinferior
+1927	Ramo segmentar anterossuperior da veia porta
+1928	Ramo segmentar anteroinferior da veia porta
+1929	Artéria hepática segmentar anteroinferior
+1930	Artéria hepática segmentar anterossuperior
+1931	Artéria hepática comum
+1932	Ducto hepático comum
+1933	Ducto cístico
+1934	Artéria hepática própria
+1935	Veia porta (parte pré-hepática)
+1936	Ramo segmentar anteroinferior da veia hepática média
+1937	Ramo segmentar medial inferior da veia hepática média
+1938	Ducto biliar lateral superior
+1939	Ducto biliar lateral inferior
+1940	Artéria hepática segmentar lateral superior
+1941	Artéria hepática segmentar lateral inferior
+1942	Ducto do lobo caudado
+1943	Artéria hepática (tronco)
+1944	Ducto hepático
+1945	Ramo segmentar lateral inferior da veia hepática
+1946	Ramo segmentar lateral superior da veia hepática
+1947	Ramo segmentar medial superior da veia hepática
+1948	Veia porta (tronco)
+1949	Ducto biliar medial inferior
+1950	Ducto biliar medial superior
+1951	Artéria hepática segmentar medial inferior
+1952	Artéria hepática segmentar medial superior
+1953	Ducto biliar posteroinferior
+1954	Ducto biliar posterossuperior
+1955	Ramo segmentar posteroinferior da veia porta
+1956	Ramo segmentar posterossuperior da veia porta
+1957	Artéria hepática segmentar posteroinferior
+1958	Artéria hepática segmentar posterossuperior
+1959	Ramo segmentar posteroinferior da veia hepática
+1960	Ramo segmentar posterossuperior da veia hepática
+1961	Ramo segmentar anterossuperior da veia hepática
+1962	Ramo segmentar lateral inferior da veia porta
+1963	Ramo segmentar lateral superior da veia porta
+1964	Ramo segmentar medial superior da veia porta
+1965	Ramo segmentar medial inferior da veia porta
+1966	Glândula suprarrenal
+1967	Corpo cavernoso do pênis
+1968	Corpo esponjoso do pênis
+1969	Glande do pênis
+1970	Ducto deferente
+1971	Epidídimo
+1972	Glândula seminal (vesícula seminal)
+1973	Testículo
+1974	Próstata
+1975	Ureter
+1976	Rim
+1977	Uretra
+1978	Bexiga urinária
+1979	Timo (lobo)
+1980	Concha nasal inferior
+1981	Mesentério do intestino delgado
+1982	Mesoapêndice
+1983	Mesocolo transverso
+1984	Ramo ascendente da artéria cólica
+1985	Veia cólica
+1986	Artéria pancreaticoduodenal inferior anterior
+1987	Artéria cecal anterior
+1988	Artéria pancreaticoduodenal superior anterior
+1989	Artéria apendicular
+1990	Arco da aorta
+1991	Aorta ascendente
+1992	Ramo ascendente da artéria ileocólica
+1993	Veia ileocólica
+1994	Veia ázigo
+1995	Tronco braquiocefálico
+1996	Ramo bronquial do arco da aorta
+1997	Artéria da cauda do pâncreas
+1998	Tronco celíaco
+1999	Aorta descendente
+2000	Ramo descendente da artéria cólica
+2001	Artéria pancreática dorsal
+2002	Ramos esofágicos da aorta torácica
+2003	Artéria gastroduodenal
+2004	Artéria pancreática magna
+2005	Veia hemiázigo
+2006	Artéria ileal
+2007	Veia ileal
+2008	Artéria ileocólica
+2009	Veia cava inferior
+2010	Artéria mesentérica inferior
+2011	Veia mesentérica inferior
+2012	Artéria pancreática inferior
+2013	Artéria pancreaticoduodenal inferior
+2014	Veia frênica inferior
+2015	Ramo anterior da artéria renal
+2016	Artéria ilíaca comum
+2017	Veia ilíaca comum
+2018	Artéria ilíaca externa
+2019	Artéria suprarrenal inferior
+2020	Artéria ilíaca interna
+2021	Veia ilíaca interna
+2022	Artéria suprarrenal média
+2023	Ramo posterior da artéria renal
+2024	Artéria renal (tronco)
+2025	Veia renal
+2026	Artéria subclávia
+2027	Veia suprarrenal
+2028	Ramo ureteral da artéria renal
+2029	Veia braquiocefálica
+2030	Artéria carótida comum
+2031	Veia ilíaca externa
+2032	Veia jugular interna
+2033	Veia subclávia
+2034	Veia lombar ascendente
+2035	Artéria cólica
+2036	Artéria dorsal do pênis
+2037	Artéria gástrica
+2038	Veia gástrica
+2039	Artéria gastromental
+2040	Veia gastromental
+2041	Veia iliolombar
+2042	Artéria epigástrica inferior
+2043	Veia epigástrica inferior
+2044	Veia glútea inferior
+2045	Artéria frênica inferior
+2046	Veia pudenda interna
+2047	Veia sacral lateral
+2048	Veia obturatória
+2049	Artéria epigástrica superficial
+2050	Veia epigástrica superior
+2051	Veia glútea superior
+2052	Artéria testicular
+2053	Veia testicular
+2054	Artéria marginal do colo
+2055	Veia sacral mediana
+2056	Artéria cólica média
+2057	Veia cólica média
+2058	Veia pancreaticoduodenal
+2059	Artéria pancreaticoduodenal inferior posterior
+2060	Artéria cecal posterior
+2061	Artéria pancreaticoduodenal superior posterior
+2062	Veia lombar
+2063	Artéria lombar
+2064	Artéria sigmóidea
+2065	Veia sigmóidea
+2066	Veia esplênica
+2067	Artéria mesentérica superior (tronco)
+2068	Veia cava superior
+2069	Veia mesentérica superior
+2070	Veia frênica superior
+2071	Artéria retal superior
+2072	Veia retal superior
+2073	Mama (glândula mamária)
+2074	Útero
+2075	Ovário
+2076	Tubas uterinas (trompas de Falópio)
+2077	Vagina
+2078	Pele (mulher)
