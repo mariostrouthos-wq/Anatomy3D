@@ -28,7 +28,7 @@
   var h=document.documentElement; h.lang=L; h.dir=L==='ar'?'rtl':'ltr';
   window.I18N={ui:{},data:{}};
   if(/[?&]collect=1/.test(location.search)) window.__collect=new Set();
-  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=16"><\/script>');
+  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=17"><\/script>');
 })();
 </script>
 <script>
@@ -104,7 +104,10 @@ const UI_EL={
  bones:{'arytenoid cartilage':'Αρυταινοειδής χόνδρος','atlas':'Άτλαντας (Α1)','axis':'Άξονας (Α2)','body of sternum':'Σώμα του στέρνου','calcaneal tendon':'Αχίλλειος τένοντας','calcaneus':'Πτέρνα','capitate':'Κεφαλωτό οστό','clavicle':'Κλείδα','corniculate cartilage':'Κερατοειδής χόνδρος','cricoid cartilage':'Κρικοειδής χόνδρος','cuboid bone':'Κυβοειδές οστό','cuneiform cartilage':'Σφηνοειδής χόνδρος του λάρυγγα','ethmoid':'Ηθμοειδές οστό','femur':'Μηριαίο οστό','fibula':'Περόνη','frontal bone':'Μετωπιαίο οστό','gingiva of lower jaw':'Ούλα της κάτω γνάθου','gingiva of upper jaw':'Ούλα της άνω γνάθου','hamate':'Αγκιστροειδές οστό','hip bone':'Ανώνυμο οστό (λαγόνιο, ισχιακό, ηβικό)','humerus':'Βραχιόνιο οστό','hyoid bone':'Υοειδές οστό','iliotibial tract':'Λαγονοκνημιαία ταινία','intermediate cuneiform bone':'Μέσο σφηνοειδές οστό','interosseous membrane of forearm':'Μεσόστεη μεμβράνη του αντιβραχίου','interosseous membrane of leg':'Μεσόστεη μεμβράνη της κνήμης','intervertebral disk':'Μεσοσπονδύλιος δίσκος','lateral cuneiform bone':'Έξω σφηνοειδές οστό','lunate':'Μηνοειδές οστό','major alar cartilage':'Μείζων πτερυγικός χόνδρος της μύτης','mandible':'Κάτω γνάθος','manubrium':'Λαβή του στέρνου','maxilla':'Άνω γνάθος','medial cuneiform bone':'Έσω σφηνοειδές οστό','nasal bone':'Ρινικό οστό','navicular bone of foot':'Σκαφοειδές οστό του ποδιού','occipital bone':'Ινιακό οστό','palatine bone':'Υπερώιο οστό','parietal bone':'Βρεγματικό οστό','patella':'Επιγονατίδα','pisiform':'Πισοειδές οστό','radius':'Κερκίδα','sacrum':'Ιερό οστό','scaphoid':'Σκαφοειδές οστό του χεριού','scapula':'Ωμοπλάτη','sesamoid bone of foot':'Σησαμοειδές οστό του ποδιού','sphenoid bone':'Σφηνοειδές οστό','talus':'Αστράγαλος','temporal bone':'Κροταφικό οστό','thyroid cartilage':'Θυρεοειδής χόνδρος','tibia':'Κνήμη (οστό)','trapezium':'Μείζον πολύγωνο','trapezoid':'Έλασσον πολύγωνο','triquetral':'Πυραμοειδές οστό','ulna':'Ωλένη','vomer':'Ύνιδα','xiphoid process':'Ξιφοειδής απόφυση','zygomatic bone':'Ζυγωματικό οστό'},
  joints:{sho:'Άρθρωση του ώμου (γληνοβραχιόνια)',elb:'Άρθρωση του αγκώνα',wri:'Πηχεοκαρπική άρθρωση (καρπός)',hip:'Άρθρωση του ισχίου',kne:'Άρθρωση του γόνατος',pf:'Επιγονατιδομηριαία άρθρωση',ank:'Ποδοκνημική άρθρωση',ac:'Ακρωμιοκλειδική άρθρωση',sc:'Στερνοκλειδική άρθρωση',si:'Ιερολαγόνια άρθρωση',sym:'Ηβική σύμφυση',tmj:'Κροταφογναθική άρθρωση',ao:'Ατλαντοϊνιακή άρθρωση',aa:'Ατλαντοαξονική άρθρωση'},
  linkTip:'Αντιγραφή συνδέσμου γι’ αυτό που βλέπεις', linkCopied:'ο σύνδεσμος αντιγράφηκε',
- pracBtn:'🩺 Εξάσκηση', pracTip:'Κλινική εξάσκηση: προσομοίωση βλάβης, κλινικά σενάρια και κουίζ στο 3D', pracH:'Κλινική εξάσκηση',
+ pracBtn:'🩺 Εξάσκηση', pracTip:'Κλινική εξάσκηση: προσομοίωση βλάβης, κλινικά σενάρια, κουίζ στο 3D και κλινικά τεστ', pracH:'Κλινική εξάσκηση',
+ stTab:'Τεστ', stReg:'Περιοχή', stAll:'Όλες οι περιοχές', stSearch:'Αναζήτηση τεστ ή πάθησης', stNone:'Κανένα τεστ δεν ταιριάζει.', stFor:'Για:', stHow:'Εκτέλεση', stPos:'Θετικό εύρημα', stEvH:'Διαγνωστική αξία',
+ stNoEv:'Δεν υπάρχουν αξιόπιστες τιμές ευαισθησίας και ειδικότητας. Χρησιμοποίησέ το μαζί με τα υπόλοιπα ευρήματα.', stSnSp:'Sn: ευαισθησία, Sp: ειδικότητα (από τη μελέτη που αναφέρεται· διαφέρουν ανάλογα με τον πληθυσμό). Υψηλή Sn: ένα αρνητικό τεστ βοηθά να αποκλείσεις (SnNout). Υψηλή Sp: ένα θετικό τεστ βοηθά να επιβεβαιώσεις (SpPin). LR+ πάνω από 5 και LR− κάτω από 0,2 αλλάζουν πολύ την πιθανότητα.',
+ st3D:'Στο 3D (πάτα για να το δεις):', stDisc:'Κανένα τεστ δεν κάνει μόνο του διάγνωση. Συνδύασέ το με το ιστορικό και την υπόλοιπη εξέταση.', stRel:'Κλινικά τεστ', stRhb:'Πρωτόκολλα αποκατάστασης',
  qzTab:'Βρες στο 3D', qzAsk:'Δείξε τον μυ: {0}', qzHint:'Πάτα τον πάνω στο μοντέλο· γύρισε το σώμα αν χρειάζεται.', qzReg:'Περιοχή', qzN:'Ερώτηση {0}',
  qzRight:'Σωστά! Αυτός είναι ο μυς «{0}».', qzNo:'Όχι, αυτός είναι ο μυς «{0}».', qzShowMe:'Δείξε μου', qzShown:'Ο μυς «{0}» είναι αυτός που φωτίζεται.', qzNext:'Επόμενος μυς ▶', qzNone:'Δεν υπάρχουν μύες σε αυτή την περιοχή.',
  lesTabSim:'Προσομοίωση', lesTabCase:'Κλινικά σενάρια', casePt:'Ο ασθενής', caseQ:'Πού είναι η βλάβη;', caseHint:'διάλεξε απάντηση στην κάρτα',
@@ -199,8 +202,8 @@ const UI_EL={
  f3dTip:"👁 κρύβει τα κουμπιά (ή πάτα σε κενό σημείο). Πάτα οπουδήποτε για να ξαναφανούν. ✕ για έξοδο.",
  uiHide:"Κρύψε τα κουμπιά",
  proT:"3D Anatomy Ultimate Pro",
- proWhy:{"les": "Η προσομοίωση αυτής της βλάβης είναι στην έκδοση Pro. Δωρεάν: κερκιδικό νεύρο, ρίζα Α5 και ρίζα Ο5.", "case": "Έκανες τα 3 δωρεάν κλινικά περιστατικά της ημέρας.", "quiz": "Έκανες τις 10 δωρεάν ερωτήσεις της ημέρας.", "rom": "Αυτή η κίνηση είναι στην έκδοση Pro. Δωρεάν: απαγωγή και κάμψη ώμου, κάμψη αγκώνα, ισχίου και γόνατος.", "prn": "Τα φυλλάδια για εκτύπωση είναι στην έκδοση Pro.", "ln": "Η ακρόαση χωρίς χέρια είναι στην έκδοση Pro."},
- proList:["Προσομοίωση όλων των βλαβών: ρίζες, νεύρα, πλέγματα, νωτιαίος μυελός", "Απεριόριστα κλινικά περιστατικά", "Απεριόριστο κουίζ στο 3D, με επανάληψη των λαθών", "Εύρος κίνησης και για τις 35 κινήσεις", "Φυλλάδια για εκτύπωση και PDF", "Ακρόαση χωρίς χέρια"],
+ proWhy:{"les": "Η προσομοίωση αυτής της βλάβης είναι στην έκδοση Pro. Δωρεάν: κερκιδικό νεύρο, ρίζα Α5 και ρίζα Ο5.", "case": "Έκανες τα 3 δωρεάν κλινικά περιστατικά της ημέρας.", "quiz": "Έκανες τις 10 δωρεάν ερωτήσεις της ημέρας.", "rom": "Αυτή η κίνηση είναι στην έκδοση Pro. Δωρεάν: απαγωγή και κάμψη ώμου, κάμψη αγκώνα, ισχίου και γόνατος.", "prn": "Τα φυλλάδια για εκτύπωση είναι στην έκδοση Pro.", "tst": "Αυτό το τεστ είναι στην έκδοση Pro. Δωρεάν: 12 βασικά τεστ (Spurling, ULTT Α, Neer, Empty can, Phalen, SLR, Slump, Trendelenburg, Lachman, McMurray, Thompson, Οτάβα).", "ln": "Η ακρόαση χωρίς χέρια είναι στην έκδοση Pro."},
+ proList:["Προσομοίωση όλων των βλαβών: ρίζες, νεύρα, πλέγματα, νωτιαίος μυελός", "Απεριόριστα κλινικά περιστατικά", "Απεριόριστο κουίζ στο 3D, με επανάληψη των λαθών", "Εύρος κίνησης και για τις 35 κινήσεις", "Και τα 62 κλινικά τεστ με εκτέλεση, ευαισθησία και ειδικότητα", "Φυλλάδια για εκτύπωση και PDF", "Ακρόαση χωρίς χέρια"],
  proYear:"Συνδρομή {0} τον χρόνο",
  proTrial:"7 μέρες δωρεάν δοκιμή",
  proLife:"Εφάπαξ {0}",
@@ -380,6 +383,13 @@ html:not([lang=el]) td.lv small{display:none}
 .case-opts{display:grid;gap:8px}.case-o{min-height:46px;text-align:start;padding:8px 14px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);font-size:15px;cursor:pointer}
 .case-o:hover:not(:disabled){border-color:var(--rc)}.case-o:disabled{cursor:default;opacity:.65}.case-o.ok{opacity:1;border-color:#1f9d55;background:color-mix(in srgb,#1f9d55 14%,var(--surface))}.case-o.bad{opacity:1;border-color:#d64545;background:color-mix(in srgb,#d64545 12%,var(--surface))}
 .case-res{margin:12px 0 4px;padding:12px 14px;border-radius:12px;font-size:14.5px}.case-res.ok{background:color-mix(in srgb,#1f9d55 12%,var(--surface));border:1px solid #1f9d55}.case-res.bad{background:color-mix(in srgb,#d64545 10%,var(--surface));border:1px solid #d64545}
+.les-tabs:has(button[data-m=test]){display:grid;grid-template-columns:1fr 1fr}.st-f{display:grid;gap:8px}.st-f select{width:100%}.st-q{min-height:40px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);padding:6px 10px;font:inherit;font-size:15px;color:inherit}
+.st-list{max-height:min(38vh,320px);overflow:auto;margin:8px 0;padding:2px;border:1px solid var(--line);border-radius:10px}.st-g{padding:4px 6px}.st-g .lbl{margin:4px 0}
+.st-o{font:inherit;font-size:13.5px;margin:3px 4px 3px 0;min-height:36px;padding:4px 10px;border-radius:9px;border:1px solid var(--line-strong);background:var(--surface);cursor:pointer;color:inherit}.st-o.on{background:var(--rc);border-color:var(--rc);color:#fff}.st-o[data-lock]::after{content:' 🔒'}
+.st-card{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:6px}.st-card .move .txt{max-width:none;font-size:15px;font-weight:500;line-height:1.45}.st-card .st-pos .txt{font-weight:700}.st-j{font-size:13px;padding:3px 9px;border-radius:8px;background:var(--line)}.st-card h4{margin:2px 0 6px;font-size:17px}.st-for{font-size:14px;margin-bottom:6px}.st-pos .txt{font-weight:600}
+.st-ev{margin:8px 0}.st-b{display:grid;grid-template-columns:28px 1fr 44px;gap:8px;align-items:center;font-size:14px;margin:3px 0}.st-b .prg-bar{width:100%}.st-lr{font-size:13.5px;margin:4px 0}.st-src{opacity:.75}.st-n,.st-nev{font-size:12.5px;opacity:.8;margin:6px 0}
+.st-ls{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:8px}.st-ls .lbl{width:100%}.st-l{font:inherit;font-size:13px;min-height:32px;padding:3px 9px;border-radius:8px;border:1px solid var(--rc);background:transparent;color:inherit;cursor:pointer}
+.st-c .stc{border-color:#7fd1ae88}.st-c .lbl{color:#7fd1ae}#detail .st-c .stc{color:inherit;background:var(--surface);border-color:var(--line-strong)}#detail .st-c .lbl{color:inherit}
 .les-chk{display:flex;gap:8px;align-items:center;font-size:14px;margin:4px 0 2px}.les-chk input{width:18px;height:18px;accent-color:var(--rc)}
 .prg{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}.prg summary{cursor:pointer;font-weight:700;font-size:15px;min-height:36px;display:flex;align-items:center}
 .prg table{width:100%;min-width:0;border-collapse:collapse;font-size:13.5px;margin-top:6px}.prg th{text-align:start;font-size:12px;color:var(--muted);font-weight:700;padding:4px 6px 4px 0}.prg td{padding:5px 6px 5px 0;border-top:1px solid var(--line);white-space:nowrap}.prg td:first-child{white-space:normal}.prg tr.all td{border-top:0}
@@ -966,6 +976,7 @@ function renderDetail(d){
   </dl>
   <div class="myo" id="myoBox"></div>
   <div class="note"><span class="lbl">${tx("lblNote")}</span>${esc(d.note)}</div>`;
+  if(window.stRootHtml) el.insertAdjacentHTML("beforeend",window.stRootHtml(d.id));
   if(prev) el.querySelector("#prevBtn").onclick=()=>select(prev);
   if(next) el.querySelector("#nextBtn").onclick=()=>select(next);
 }
@@ -1851,7 +1862,7 @@ const nowEl=document.getElementById('now'), nowTxt=document.getElementById('nowT
 const sideTxt=sg=>sg>0?' ('+tx('left')+')':sg<0?' ('+tx('right')+')':'';
 function play(info,sg){ if(typeof romOff==='function') romOff(); setHash('m='+mslug(info));
   nowEl.hidden=false; document.getElementById('nowAgain').hidden=false; orgUnpick(); if(typeof nervCur!=='undefined'&&nervCur) nervClear(); nowEl.dataset.idx=MUSC.indexOf(info); nowEl.dataset.sg=sg;
-  nowTxt.innerHTML=`<b>${info.nm}</b>${enSpan(info)}${sideTxt(sg)} · ${info.actT}${info.roots.length?' · '+rng(info.roots):''} · ${info.nerveT}${oiHtml(info)}${info.sch?` · <i>${tx('schem')}</i>`:''}`; if(playTend) nowTxt.innerHTML=`<b class="tn">${tendName(info,playTend)}</b> · ${tx('belongsL')}: `+nowTxt.innerHTML; nowTxt.insertAdjacentHTML('beforeend',romChips(info)); showAttach(info,sg); if(voiceOn&&!LN) say(playTend?[clean(tendName(info,playTend))+'.',tx('belongsU')+':'].concat(musText(info)):musText(info));
+  nowTxt.innerHTML=`<b>${info.nm}</b>${enSpan(info)}${sideTxt(sg)} · ${info.actT}${info.roots.length?' · '+rng(info.roots):''} · ${info.nerveT}${oiHtml(info)}${info.sch?` · <i>${tx('schem')}</i>`:''}`; if(playTend) nowTxt.innerHTML=`<b class="tn">${tendName(info,playTend)}</b> · ${tx('belongsL')}: `+nowTxt.innerHTML; nowTxt.insertAdjacentHTML('beforeend',romChips(info)+stChips(stFor('m',info))); showAttach(info,sg); if(voiceOn&&!LN) say(playTend?[clean(tendName(info,playTend))+'.',tx('belongsU')+':'].concat(musText(info)):musText(info));
   const fr=ANIM[info.anim];
   if(PLAY) endPlay(); holdClear();
   if(!fr){ nowTxt.innerHTML+=` · <i>${tx('noAnim')}</i>`; return; }
@@ -1945,7 +1956,7 @@ function nervSelect(id){ if(LES) lesOff(); if(typeof romOff==='function') romOff
   musLabs.clear(); ms.forEach(info=>{ const p=info.parts.find(q=>q.sg>=0)||info.parts[0]; musLabs.add(mkLabel(shortNm(info),'dim mus',p.c)); });
   const n=NBY[id], names=[...new Set(ms.map(m=>m.nm.split(' – ')[0]))].sort((a,b)=>(/^\d/.test(a)-/^\d/.test(b))||a.localeCompare(b,LANG));
   nowEl.hidden=false; document.getElementById('nowAgain').hidden=true; nowEl.dataset.idx=-1;
-  nowTxt.innerHTML=`<b>${n.nm}</b> · ${tx('roots')} ${rootsTxt(n.roots)}`+(names.length?` · ${tx('innervates',names.length)}: ${names.slice(0,8).join(tx('sep'))}${names.length>8?' '+tx('andOthersN',names.length-8):''}`:' · '+tx('sensory'))+` <i>· ${tx('nervHint')}</i>`;
+  nowTxt.innerHTML=`<b>${n.nm}</b> · ${tx('roots')} ${rootsTxt(n.roots)}`+(names.length?` · ${tx('innervates',names.length)}: ${names.slice(0,8).join(tx('sep'))}${names.length>8?' '+tx('andOthersN',names.length-8):''}`:' · '+tx('sensory'))+` <i>· ${tx('nervHint')}</i>`+stChips(stFor('n',id));
   if(!document.getElementById('lyMus').checked) document.getElementById('lyMus').click();
   const ag=document.getElementById('nowAgain'); ag.hidden=false; npPlay(id); }
 document.getElementById('nowClose').addEventListener('click',()=>{ nervClear(); });
@@ -2038,7 +2049,7 @@ function applyHash(h){ h=(h||'').replace(/^#/,''); let v; try{ v=decodeURICompon
   if(k==='rom'&&ROMBY[a]){ romShow(a); return true; }
   if(k==='print'){ prnShow(); return true; }
   if(k==='rhb'){ rhbShow(a||null); return true; }
-  if(k==='case'){ caseShow(); return true; } if(k==='quiz'){ qzShow(true); return true; }
+  if(k==='case'){ caseShow(); return true; } if(k==='test'){ stShow(a); return true; } if(k==='quiz'){ qzShow(true); return true; }
   return false; }
 function shareUrl(){ const here=/github\.io$|^localhost$|^127\./.test(location.hostname); return (here?location.origin+location.pathname:'https://mariostrouthos-wq.github.io/Anatomy3D/')+location.hash; }
 
@@ -2123,7 +2134,7 @@ function lesApply(key,quiet){ if(!/^[nprc]:/.test(key)) return; if(typeof romOff
   LMODE='sim'; setHash('les='+key); renderLes(key,para,weak,I);
   if(voiceOn&&!LN&&spkReady) say([clean(t)+'.',clean(I.sign),nn?clean(I.sens):'',clean(I.refl)].filter(Boolean)); }
 const lesHead=()=>`<div class="les-h"><h3>🩺 ${tx('pracH')}</h3><button class="nb" id="lesX" aria-label="${tx('lesExit')}">✕</button></div>
-  <div class="les-tabs" role="tablist"><button type="button" role="tab" data-m="sim" aria-selected="${LMODE==='sim'}">${tx('lesTabSim')}</button><button type="button" role="tab" data-m="case" aria-selected="${LMODE==='case'}">${tx('lesTabCase')}</button><button type="button" role="tab" data-m="quiz" aria-selected="${LMODE==='quiz'}">${tx('qzTab')}</button></div>`;
+  <div class="les-tabs" role="tablist"><button type="button" role="tab" data-m="sim" aria-selected="${LMODE==='sim'}">${tx('lesTabSim')}</button><button type="button" role="tab" data-m="case" aria-selected="${LMODE==='case'}">${tx('lesTabCase')}</button><button type="button" role="tab" data-m="quiz" aria-selected="${LMODE==='quiz'}">${tx('qzTab')}</button><button type="button" role="tab" data-m="test" aria-selected="${LMODE==='test'}">🧪 ${tx('stTab')}</button></div>`;
 const lesLegend=()=>`<div class="les-lg"><span><i style="background:#5b6472"></i>${tx('lgPara')}</span><span><i style="background:#f2a03d"></i>${tx('lgWeak')}</span><span><i style="background:#2f7df6"></i>${tx('lgNumb')}</span></div>`;
 const lesBody=(I,para,weak)=>`<div class="move"><div class="lbl">${tx('lesSign')}</div><div class="txt">${esc(I.sign)}</div></div>
   <dl class="facts">
@@ -2134,7 +2145,7 @@ const lesBody=(I,para,weak)=>`<div class="move"><div class="lbl">${tx('lesSign')
     <div class="fact wide"><dt class="lbl">${tx('lesWeak')} (${weak.size})</dt><dd>${lesNames(weak)}</dd></div>
   </dl>${I.note?`<div class="note"><span class="lbl">${tx('lblNote')}</span>${esc(I.note)}</div>`:''}`;
 function lesWire(el){ el.querySelector('#lesX').onclick=lesExit;
-  el.querySelectorAll('.les-tabs button').forEach(b=>b.onclick=()=>{ if(b.dataset.m===LMODE) return; if(b.dataset.m==='case') caseShow(); else if(b.dataset.m==='quiz') qzShow(); else lesApply(lesLast); }); }
+  el.querySelectorAll('.les-tabs button').forEach(b=>b.onclick=()=>{ if(b.dataset.m===LMODE) return; if(b.dataset.m==='case') caseShow(); else if(b.dataset.m==='quiz') qzShow(); else if(b.dataset.m==='test') stShow(); else lesApply(lesLast); }); }
 function renderLes(key,para,weak,I){ const el=document.getElementById('detail');
   const opt=k=>`<option value="${k}"${k===key?' selected':''}>${esc(lesTitle(k))}</option>`, grp=(lbl,ks)=>`<optgroup label="${esc(lbl)}">${ks.map(opt).join('')}</optgroup>`;
   el.innerHTML=lesHead()+`
@@ -2242,8 +2253,111 @@ function qzRender(){ const el=document.getElementById('detail'), t=QZ.target, m=
   el.querySelector('#qzReg').onchange=e=>{ QZ.reg=e.target.value; QZ.last=[]; QZ.msg=null; qzShow(true); };
   const sh=el.querySelector('#qzShow'); if(sh) sh.onclick=()=>{ QZ.state='done'; QZ.done++; qzRec(false); qzReveal(); QZ.msg=['bad',tx('qzShown',t.nm)]; qzRender(); };
   el.querySelector('#qzNext').onclick=()=>{ QZ.msg=null; MUSC.forEach(i=>qzMark(i,0)); musLabs.clear(); qzNext(); qzRender(); qzSay(); flyTo(v3(VIEWS.front[0]),v3(VIEWS.front[1])); }; }
+/* ================= 11ζ. Κλινικά ειδικά τεστ: εκτέλεση, θετικό εύρημα, διαγνωστική αξία, δομές στο 3D ================= */
+// [id, περιοχή, δομές στο 3D (r: ρίζα, n: νεύρο, m: αρχή ονόματος μυός, j: άρθρωση), όψη, Sn, Sp, πηγή]· τα κείμενα στο tests/<γλώσσα>.js
+const STESTS=[
+ ['spur','neck',['r:C5','r:C6','r:C7','r:C8'],'back',.50,.86,'Wainner 2003'],['dist','neck',['r:C5','r:C6','r:C7','r:C8'],'back',.44,.90,'Wainner 2003'],
+ ['abdr','neck',['r:C5','r:C6','m:Υπερακάνθιος'],'back',.17,.92,'Wainner 2003'],['ultta','neck',['n:med','r:C5','r:C6','r:C7'],'front',.97,.22,'Wainner 2003'],
+ ['uttr','neck',['n:rad','n:srad'],'back'],['uttu','neck',['n:uln','r:C8','r:T1'],'front'],
+ ['adson','neck',['m:Πρόσθιος σκαληνός','m:Μέσος σκαληνός','n:bpl'],'front',.79,.76,'Gillard 2001'],['roos','neck',['n:bpl','m:Ελάσσων θωρακικός','m:Πρόσθιος σκαληνός'],'front',.84,.30,'Gillard 2001'],
+ ['hoff','neck',['r:C6','r:C7','r:C8','m:Εν τω βάθει καμπτήρας των δακτ','m:Μακρός καμπτήρας του αντίχειρα'],'front',.58,.78,'Glaser 2001'],
+ ['neer','sh',['m:Υπερακάνθιος','m:Δικέφαλος βραχιόνιος – μακρά','j:sho'],'side',.72,.60,'Hegedus 2012'],['hawk','sh',['m:Υπερακάνθιος','m:Υπακάνθιος','j:sho'],'side',.79,.59,'Hegedus 2012'],
+ ['arc','sh',['m:Υπερακάνθιος','m:Δελτοειδής – ακρωμιακή','j:ac'],'side',.74,.81,'Park 2005'],['ecan','sh',['m:Υπερακάνθιος','n:ssc'],'back'],
+ ['drop','sh',['m:Υπερακάνθιος','m:Δελτοειδής – ακρωμιακή'],'side',.27,.88,'Park 2005'],['erls','sh',['m:Υπερακάνθιος','m:Υπακάνθιος','m:Ελάσσων στρογγύλος','n:ssc','n:ax'],'back'],
+ ['belly','sh',['m:Υποπλάτιος','n:sub'],'front'],['lift','sh',['m:Υποπλάτιος','n:sub'],'front'],
+ ['speed','sh',['m:Δικέφαλος βραχιόνιος – μακρά'],'front',.32,.75,'Holtby 2004'],['yerg','sh',['m:Δικέφαλος βραχιόνιος – μακρά','m:Υπτιαστής'],'front',.43,.79,'Holtby 2004'],
+ ['obri','sh',['m:Δικέφαλος βραχιόνιος – μακρά','j:ac','j:sho'],'front'],['appr','sh',['m:Υποπλάτιος','j:sho'],'front',.72,.96,'Farber 2006'],
+ ['crossb','sh',['j:ac','m:Δελτοειδής – κλειδική'],'front',.77,.79,'Chronopoulos 2004'],
+ ['cozen','el',['m:Βραχύς κερκιδικός εκτείνων','m:Μακρός κερκιδικός εκτείνων','m:Εκτείνων τους δακτύλους'],'back'],['mill','el',['m:Βραχύς κερκιδικός εκτείνων','m:Μακρός κερκιδικός εκτείνων'],'back'],
+ ['golf','el',['m:Κερκιδικός καμπτήρας','m:Στρογγύλος πρηνιστής','m:Μακρός παλαμικός','m:Ωλένιος καμπτήρας'],'front'],['mvst','el',['j:elb','m:Ωλένιος καμπτήρας','m:Επιπολής καμπτήρας'],'front',1,.75,"O'Driscoll 2005"],
+ ['elfl','el',['n:uln','m:Ωλένιος καμπτήρας'],'front'],
+ ['phal','wr',['n:med','m:Βραχύς απαγωγός του αντίχειρα','m:Αντιθετικός του αντίχειρα'],'front',.68,.73,'MacDermid 2004'],['tinw','wr',['n:med','m:Βραχύς απαγωγός του αντίχειρα'],'front',.50,.77,'MacDermid 2004'],
+ ['durk','wr',['n:med','m:Αντιθετικός του αντίχειρα'],'front'],['fink','wr',['m:Μακρός απαγωγός του αντίχειρα','m:Βραχύς εκτείνων τον αντίχειρα','n:srad'],'back'],
+ ['from','wr',['n:uln','m:Προσαγωγός του αντίχειρα','m:Μακρός καμπτήρας του αντίχειρα'],'front'],['wats','wr',['j:wri'],'front',.69,.64,'LaStayo 1995'],
+ ['slr','lb',['n:sci','r:L4','r:L5','r:S1'],'back',.91,.26,'Devillé 2000'],['cslr','lb',['n:sci','r:L4','r:L5','r:S1'],'back',.29,.88,'Devillé 2000'],
+ ['slump','lb',['n:sci','n:tib','r:L5','r:S1'],'back',.84,.83,'Majlesi 2008'],['pkb','lb',['n:fem','r:L2','r:L3','r:L4'],'front'],
+ ['sij','lb',['j:si'],'back',.91,.78,'Laslett 2005'],['faber','hip',['j:hip','j:si','m:Λαγόνιος'],'front'],
+ ['fadir','hip',['j:hip','m:Λαγόνιος','m:Μείζων ψοΐτης'],'front'],['thom','hip',['m:Λαγόνιος','m:Μείζων ψοΐτης','m:Ορθός μηριαίος'],'front'],
+ ['ober','hip',['m:Τείνων την πλατεία περιτονία','m:Μέσος γλουτιαίος'],'side'],['tren','hip',['m:Μέσος γλουτιαίος','m:Ελάχιστος γλουτιαίος','n:sgl'],'back',.73,.77,'Bird 2001'],
+ ['fair','hip',['m:Απιοειδής','n:sci'],'back',.88,.83,'Fishman 2002'],
+ ['lach','kn',['j:kne'],'side',.85,.94,'Benjaminse 2006'],['adk','kn',['j:kne'],'side',.55,.92,'Benjaminse 2006'],['pivot','kn',['j:kne'],'side',.24,.98,'Benjaminse 2006'],
+ ['pdk','kn',['j:kne','m:Ιγνυακός'],'side',.90,.99,'Rubinstein 1994'],['mcm','kn',['j:kne'],'front',.70,.71,'Hegedus 2007'],['thes','kn',['j:kne'],'front',.89,.97,'Karachalios 2005'],
+ ['jlt','kn',['j:kne'],'front',.63,.77,'Hegedus 2007'],['vlg','kn',['j:kne','m:Ραπτικός','m:Ισχνός','m:Ημιτενοντώδης'],'front'],['vrs','kn',['j:kne','m:Δικέφαλος μηριαίος – μακρά'],'side'],
+ ['nobl','kn',['m:Τείνων την πλατεία περιτονία','j:kne'],'side'],['clar','kn',['j:pf','m:Ορθός μηριαίος','m:Έσω πλατύς','m:Έξω πλατύς'],'front'],
+ ['adan','an',['j:ank'],'side'],['tilt','an',['j:ank','m:Μακρός περονιαίος','m:Βραχύς περονιαίος'],'side'],['squ','an',['j:ank'],'front'],
+ ['thomp','an',['m:Γαστροκνήμιος','m:Υποκνημίδιος','n:tib'],'back',.96,.93,'Maffulli 1998'],['otta','an',['j:ank','m:Βραχύς περονιαίος'],'side',.98,null,'Bachmann 2003'],
+ ['wind','an',['m:Βραχύς καμπτήρας των δακτύλων','m:Απαγωγός του μεγάλου δακτύλου'],'side',.32,1,'De Garceau 2003'],['tint','an',['n:tib','n:mpl','n:lpl'],'side']];
+const STBY=Object.fromEntries(STESTS.map(t=>[t[0],t])), ST_REG=['neck','sh','el','wr','lb','hip','kn','an'];
+var ST={id:'spur',reg:'all',q:''}, STX_OK=false;
+function stLoad(cb){ if(window.STX) return cb&&cb(); const s=document.createElement('script'); s.src='tests/'+LANG+'.js?v=1';
+  s.onload=()=>{ STX_OK=true; cb&&cb(); }; s.onerror=()=>{ if(LANG==='el') return; const e=document.createElement('script'); e.src='tests/el.js?v=1'; e.onload=()=>cb&&cb(); document.head.appendChild(e); }; document.head.appendChild(s); }
+const stT=id=>(window.STX&&STX.t[id])||[id,'','','',''];
+const stMus=pre=>MUSC.filter(i=>i.name.startsWith(pre));
+// ποια τεστ αφορούν έναν μυ, ένα νεύρο ή μια ρίζα (για τα κουμπιά στις κάρτες)
+function stFor(kind,x){ return STESTS.filter(t=>t[2].some(h=>{ const [k,v]=[h.slice(0,1),h.slice(2)];
+  if(kind==='m') return k==='m'&&x.name.startsWith(v); if(kind==='n') return k==='n'&&(v===x||famOf(v).includes(x)&&v!=='bpl'); return k==='r'&&v===x; })).map(t=>t[0]); }
+const stJoint=k=>{ try{ return joints().filter(j=>j.k===k).sort((a,b)=>b.p.x-a.p.x)[0]; }catch(e){ return null; } };
+function stApply(id){ const t=STBY[id]; if(!t) return; ST.id=id; LES='t:'+id; LMODE='test'; setHash('test='+id); lesBtn.setAttribute('aria-pressed','true'); caseNeutral();
+  const box=new THREE.Box3(), mus=new Set(), fam=new Set(); let hasMus=false;
+  t[2].forEach(h=>{ const k=h[0], v=h.slice(2);
+    if(k==='m') stMus(v).forEach(i=>{ mus.add(i); hasMus=true; });
+    else if(k==='n'&&NBY[v]){ famOf(v).forEach(f=>fam.add(f)); const n=NBY[v]; (n.pts||n.segs.flat()).forEach(q=>box.expandByPoint(v3(rp(q)))); }
+    else if(k==='r'&&ROOT[v]){ const col=new THREE.Color(HEX[byId[v].reg]); ROOT[v].meshes.forEach(m=>{ m.material=selM(col); }); (ROOT[v].pts||[]).forEach(p=>box.expandByPoint(v3(p))); }
+    else if(k==='j'){ const J=stJoint(v); if(J){ box.expandByPoint(J.p.clone().addScalar(0.07)); box.expandByPoint(J.p.clone().addScalar(-0.07)); dynLabs.add(mkLabel(tx('joints')[v]||v,'dim',J.p)); } } });
+  MUSC.forEach(info=>info.parts.forEach(p=>{ setMat(p,mus.has(info)&&p.sg>=0?1:mus.size?3:0); if(mus.has(info)&&p.sg>0) box.expandByPoint(p.c); }));
+  musLabs.clear(); [...mus].slice(0,10).forEach(info=>{ const p=info.parts.find(q=>q.sg>0)||info.parts[0]; musLabs.add(mkLabel(shortNm(info),'dim mus',p.c)); });
+  NG.forEach((g,i)=>{ nervMesh.geometry.groups[i].materialIndex=fam.has(g.id)&&g.sg===1?1:0; });
+  if(fam.size&&!document.getElementById('lyPN').checked) document.getElementById('lyPN').click();
+  const sk=document.getElementById('lySkin'), hasR=t[2].some(h=>h[0]==='r'); if((hasMus||fam.size||hasR)&&sk.checked) sk.click();
+  if(hasR&&!hasMus){ const lm=document.getElementById('lyMus'); if(lm.checked) lm.click(); }
+  if(!box.isEmpty()){ const c=box.getCenter(new THREE.Vector3()), dist=Math.min(2.6,Math.max(0.55,box.getSize(new THREE.Vector3()).length()*1.7+0.3));
+    flyTo(c,c.clone().addScaledVector(v3(LES_DIR[t[3]]||LES_DIR.front).normalize(),dist)); }
+  nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true;
+  stLoad(()=>{ const T=stT(id); nowTxt.innerHTML=`<b>🧪 ${esc(T[0])}</b> · ${esc(T[1])}`; stRender(); if(voiceOn&&!LN&&spkReady) say([clean(T[0])+'.',clean(T[1])+'.',clean(T[2]),clean(T[3])]); }); }
+const stF=x=>x==null?'–':(Math.round(x*100)+'%');
+function stEv(t){ const sn=t[4], sp=t[5]; if(sn==null) return `<p class="st-nev">${esc(tx('stNoEv'))}</p>`;
+  const lp=sp==null?null:sp>=1?'>10':(sn/(1-sp)).toFixed(1), ln=sp?((1-sn)/sp).toFixed(2):null, bar=(l,v)=>`<div class="st-b"><span>${l}</span><span class="prg-bar"><i style="width:${v==null?0:Math.round(v*100)}%"></i></span><b>${stF(v)}</b></div>`;
+  return `${bar('Sn',sn)}${bar('Sp',sp)}<p class="st-lr">${lp?`LR+ ${lp}`:''}${ln?` · LR− ${ln}`:''} · <span class="st-src">${esc(t[6]||'')}</span></p><p class="st-n">${esc(tx('stSnSp'))}</p>`; }
+function stLinks(t){ const out=[];
+  t[2].forEach(h=>{ const k=h[0], v=h.slice(2);
+    if(k==='r'&&byId[v]) out.push(`<button type="button" class="st-l" data-h="r:${v}">${esc(GR(v))}</button>`);
+    else if(k==='n'&&NBY[v]) out.push(`<button type="button" class="st-l" data-h="n:${v}">${esc(NBY[v].nm.split(' (')[0])}</button>`);
+    else if(k==='j'&&tx('joints')[v]) out.push(`<span class="st-j">🦴 ${esc(tx('joints')[v])}</span>`);
+    else if(k==='m') [...new Set(stMus(v).map(i=>i))].forEach(i=>{ const s=mslug(i); if(!out.some(o=>o.includes('"m='+s+'"'))) out.push(`<button type="button" class="st-l" data-h="m=${s}">${esc(i.nm.split(' (')[0])}</button>`); }); });
+  return out.length?`<div class="st-ls"><span class="lbl">${esc(tx('st3D'))}</span>${out.join('')}</div>`:''; }
+const stList=()=>{ const q=(ST.q||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  return STESTS.filter(t=>(ST.reg==='all'||t[1]===ST.reg)&&(!q||stT(t[0]).slice(0,2).join(' ').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(q))); };
+function stRender(){ const el=document.getElementById('detail'); if(LMODE!=='test') return; const t=STBY[ST.id], T=stT(ST.id), G=(window.STX&&STX.g)||{};
+  const opts=`<option value="all"${ST.reg==='all'?' selected':''}>${esc(tx('stAll'))}</option>`+ST_REG.map(r=>`<option value="${r}"${ST.reg===r?' selected':''}>${esc(G[r]||r)}</option>`).join('');
+  const L=stList(), groups=ST_REG.filter(r=>L.some(x=>x[1]===r)).map(r=>`<div class="st-g"><div class="lbl">${esc(G[r]||r)}</div>${L.filter(x=>x[1]===r).map(x=>`<button type="button" class="st-o${x[0]===ST.id?' on':''}" data-id="${x[0]}" aria-pressed="${x[0]===ST.id}"${!isPro()&&!PRO_CFG.freeTst.has(x[0])?' data-lock="1"':''}>${esc(stT(x[0])[0])}</button>`).join('')}</div>`).join('');
+  el.innerHTML=lesHead()+`<div class="st-f"><label class="les-sel"><span>${tx('stReg')}</span><select id="stReg">${opts}</select></label>
+  <input type="search" id="stQ" class="st-q" placeholder="${esc(tx('stSearch'))}" value="${esc(ST.q||'')}" aria-label="${esc(tx('stSearch'))}"></div>
+  <div class="st-list">${groups||`<p>${esc(tx('stNone'))}</p>`}</div>
+  <div class="st-card"><h4>🧪 ${esc(T[0])}</h4><div class="st-for"><span class="lbl">${esc(tx('stFor'))}</span> ${esc(T[1])}</div>
+   <div class="move"><div class="lbl">${esc(tx('stHow'))}</div><div class="txt">${esc(T[2])}</div></div>
+   <div class="move st-pos"><div class="lbl">${esc(tx('stPos'))}</div><div class="txt">${esc(T[3])}</div></div>
+   <div class="st-ev"><div class="lbl">${esc(tx('stEvH'))}</div>${stEv(t)}</div>
+   ${T[4]?`<div class="note"><span class="lbl">${tx('lblNote')}</span>${esc(T[4])}</div>`:''}${stLinks(t)}${stRhb(t)}
+   <p class="st-n">${esc(tx('stDisc'))}</p></div>`;
+  lesWire(el);
+  el.querySelector('#stReg').onchange=e=>{ ST.reg=e.target.value; stRender(); };
+  const q=el.querySelector('#stQ'); q.oninput=()=>{ ST.q=q.value; const p=q.selectionStart; stRender(); const n=document.getElementById('stQ'); if(n){ n.focus(); try{ n.setSelectionRange(p,p); }catch(e){} } };
+  el.querySelectorAll('.st-o').forEach(b=>b.onclick=()=>{ stApply(b.dataset.id); setTimeout(()=>{ const c=document.querySelector('.st-card'); if(c) c.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'}); },60); });
+  el.querySelectorAll('.st-r').forEach(b=>b.onclick=()=>{ lesExit(); if(window.rhbShow) window.rhbShow(b.dataset.r); else location.hash='rhb='+b.dataset.r; });
+  el.querySelectorAll('.st-l:not(.st-r)').forEach(b=>b.onclick=()=>{ const h=b.dataset.h; lesExit(); if(h.startsWith('r:')) select(h.slice(2)); else if(h.startsWith('n:')) applyHash('n='+h.slice(2)); else applyHash(h); }); }
+function stShow(id){ stLoad(()=>stApply(id&&STBY[id]?id:ST.id)); }
+window.stShow=stShow;
+// σύνδεσμοι προς τα πρωτόκολλα αποκατάστασης της ίδιας περιοχής (αν υπάρχουν)
+function stRhb(t){ let L=[]; try{ L=window.rhbFor?window.rhbFor(t[1],t[0])||[]:[]; }catch(e){} if(!L.length) return '';
+  return `<div class="st-ls"><span class="lbl">🏋️ ${esc(tx('stRhb'))}</span>${L.map(r=>`<button type="button" class="st-l st-r" data-r="${esc(r.id)}">${esc(r.name||r.id)}</button>`).join('')}</div>`; }
+// κουμπιά «🧪 Τεστ» στις κάρτες μυός και νεύρου
+function stChips(ids){ if(!ids.length||!window.STX) return ''; return `<div class="romm st-c"><span class="lbl">🧪 ${esc(tx('stRel'))}</span>${ids.map(i=>`<button type="button" class="romc stc" data-st="${i}">${esc(stT(i)[0])}</button>`).join('')}</div>`; }
+nowTxt.addEventListener('click',e=>{ const b=e.target.closest('.stc'); if(b){ e.stopPropagation(); stShow(b.dataset.st); document.getElementById('detail').scrollIntoView({block:'nearest',behavior:'smooth'}); } });
+window.stRootHtml=id=>stChips(stFor('r',id));
+document.getElementById('detail').addEventListener('click',e=>{ const b=e.target.closest('.stc'); if(b){ e.stopPropagation(); stShow(b.dataset.st); } });
+setTimeout(()=>stLoad(()=>{ const c=window.currentRoot(); if(c&&!LES&&!ROM) renderDetail(byId[c]); }),4000);
 const lesBtn=document.getElementById('lesBtn'); lesBtn.title=tx('pracTip');
-lesBtn.addEventListener('click',()=>{ if(LES) lesExit(); else if(LMODE==='case') caseShow(); else if(LMODE==='quiz') qzShow(); else lesApply(lesLast); });
+lesBtn.addEventListener('click',()=>{ if(LES) lesExit(); else if(LMODE==='case') caseShow(); else if(LMODE==='quiz') qzShow(); else if(LMODE==='test') stShow(); else lesApply(lesLast); });
 document.getElementById('nowClose').addEventListener('click',()=>{ if(LES) lesExit(); });
 window.__les={bn:()=>{ const out={}; BN.info.forEach(b=>{ out[b.name]=boneName(b.name); }); return out; },jt:()=>joints().map(j=>[j.k,j.p.toArray().map(x=>+x.toFixed(3))]),bp:b=>bonePick({b,pt:BN.info[b].c}),ah:h=>applyHash(h),ms:i=>mslug(i),qz:()=>{ qzShow(true); return QZ; },qtap:i=>qzTap(i.parts[0]),MUSC,apply:lesApply,cs:()=>{ caseShow(); return CS; },ans:k=>caseAnswer(+LES.slice(2),k),CASES,off:lesExit,dbg:()=>({T:TER(),P:posA,N:nrmA}),UL:LES_UL,LL:LES_LL,R:LES_R,SC:LES_SC};
 
@@ -2909,7 +3023,8 @@ fsLbl();
 /* ================= 13θ. Έκδοση Pro: τι μένει δωρεάν, τι κλειδώνει, αγορά ================= */
 // Αγορές μόνο μέσα στην εφαρμογή (Google Play / App Store) μέσω RevenueCat (Capacitor). Η ιστοσελίδα μένει ανοιχτή όσο PRO_CFG.webFree=true.
 const PRO_CFG={ webFree:true, rcApple:'', rcGoogle:'', ent:'pro', year:'24,99 €', life:'39,99 €',
-  freeLes:new Set(['n:rad','r:C5','r:L5']), freeRom:new Set(['sh_abd','sh_flex','el_flex','hip_flex','kn_flex']), freeCases:3, freeQuiz:10 };
+  freeLes:new Set(['n:rad','r:C5','r:L5']), freeRom:new Set(['sh_abd','sh_flex','el_flex','hip_flex','kn_flex']), freeCases:3, freeQuiz:10,
+  freeTst:new Set(['spur','ultta','neer','ecan','phal','slr','slump','tren','lach','mcm','thomp','otta']) };
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 const RC=NATIVE&&window.Capacitor.Plugins?window.Capacitor.Plugins.Purchases:null;
 let PROON=LS.get('v3dPro')==='1', PKG={year:null,life:null};
@@ -2955,6 +3070,8 @@ function paywall(why){ if(ROM) romExit(); if(LES) lesExit(); if(PRN){ PRN=false;
     if(!isPro()){ const sel=document.getElementById('romSel'); if(sel) [...sel.options].forEach(o=>{ if(!PRO_CFG.freeRom.has(o.value)&&!o.text.endsWith('🔒')) o.text+=' 🔒'; }); } return r; };
   if(!isPro()&&!PRO_CFG.freeRom.has(romLast)) romLast='sh_abd';
   const _chips=romChips; romChips=function(info){ const h=_chips(info); return isPro()?h:h.replace(/<button type="button" class="romc" data-k="([^"]+)">/g,(m,k)=>PRO_CFG.freeRom.has(k)?m:m.replace('class="romc"','class="romc lock"')); };
+  const _st=stApply; stApply=function(id){ if(!isPro()&&!PRO_CFG.freeTst.has(id)){ paywall('tst'); return; } return _st.apply(this,arguments); };
+  if(!isPro()&&!PRO_CFG.freeTst.has(ST.id)) ST.id='spur';
   const _prn=prnShow; prnShow=function(){ if(!isPro()){ paywall('prn'); return; } return _prn.apply(this,arguments); };
   lnBtn.addEventListener('click',e=>{ if(!isPro()&&!LN){ e.stopImmediatePropagation(); paywall('ln'); } },true); }
 

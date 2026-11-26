@@ -1,5 +1,5 @@
 /* Service worker: η εφαρμογή δουλεύει χωρίς ίντερνετ μετά την πρώτη φόρτωση. */
-const VERSION = 'anatomy3d-v26';
+const VERSION = 'anatomy3d-v27';
 const CORE = ['./', './index.html', './manifest.webmanifest',
   './anatomy.json', './anatomy.bin',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
