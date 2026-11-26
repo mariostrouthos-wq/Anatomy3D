@@ -28,12 +28,69 @@
   var h=document.documentElement; h.lang=L; h.dir=L==='ar'?'rtl':'ltr';
   window.I18N={ui:{},data:{}};
   if(/[?&]collect=1/.test(location.search)) window.__collect=new Set();
-  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=21"><\/script>');
+  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=22"><\/script>');
 })();
 </script>
 <script>
 /* Ελληνικό κείμενο της διεπαφής (πηγή για όλες τις μεταφράσεις στο i18n/src/ui.*.js) */
 const UI_EL={
+ lzTab:"Εντοπισμός βλάβης",
+ lzIntro:"Βάλε τα ευρήματα της εξέτασης και η εφαρμογή δείχνει ποια βλάβη τα εξηγεί καλύτερα: ρίζα, πλέγμα, περιφερικό νεύρο ή νωτιαίος μυελός. Η πιο πιθανή φαίνεται αμέσως στο 3D.",
+ lzExH:"Δοκίμασε ένα παράδειγμα:",
+ lzClear:"Καθαρισμός",
+ lzRes:"🧭 Πιθανή εντόπιση",
+ lzNeed:"Σημείωσε τουλάχιστον ένα παθολογικό εύρημα παρακάτω: αδυναμία, μούδιασμα στο δέρμα ή αλλαγή αντανακλαστικού.",
+ lzNoFit:"Καμία βλάβη της λίστας δεν εξηγεί καλά αυτά τα ευρήματα. Έλεγξέ τα ξανά ή σκέψου πολλαπλές βλάβες, πολυνευροπάθεια ή μυοπάθεια.",
+ lzFit:"ταίριασμα {0}%",
+ lzNowNone:"βάλε ευρήματα στο πάνελ",
+ lzTapHint:"πάτα στο δέρμα για να σημειώσεις την αισθητικότητα",
+ lzTy:{"r": "Ρίζα", "p": "Πλέγμα", "n": "Περιφερικό νεύρο", "c": "Νωτιαίος μυελός"},
+ lzGood:"Εξηγεί:",
+ lzBadW:"«{0}» είναι αδύναμη, αλλά αυτή η βλάβη δεν την επηρεάζει.",
+ lzBadN:"«{0}» θα ήταν αδύναμη, όμως είναι φυσιολογική.",
+ lzBadRd:"Το {0} είναι μειωμένο, αλλά αυτή η βλάβη δεν το επηρεάζει.",
+ lzBadRn:"Το {0} θα ήταν μειωμένο, όμως είναι φυσιολογικό.",
+ lzBadRb:"Το {0} θα ήταν ζωηρό, όμως είναι φυσιολογικό.",
+ lzBadRu:"Το {0} είναι ζωηρό: αυτό δείχνει βλάβη ανώτερου κινητικού νευρώνα.",
+ lzBadRl:"Το {0} θα ήταν μειωμένο, όχι ζωηρό.",
+ lzBadPn:"Το μούδιασμα στο σημείο {0} ({1}) δεν εξηγείται.",
+ lzBadPo:"Το σημείο {0} ({1}) θα ήταν μουδιασμένο.",
+ lzBadS:{"umn": "Τα σημεία ανώτερου κινητικού νευρώνα δεν ταιριάζουν με περιφερική βλάβη.", "bil": "Τα ευρήματα και στις δύο πλευρές δείχνουν κεντρική βλάβη.", "rad": "Ο ριζιτικός πόνος ταιριάζει περισσότερο με βλάβη ρίζας."},
+ lzShow:"👁 Στο 3D",
+ lzSim:"🩺 Προσομοίωση",
+ lzNext:"Επόμενο βήμα: για να ξεχωρίσεις «{0}» από «{1}», έλεγξε «{2}».",
+ lzGo:"Δείξε μου",
+ lzLock:"Δες όλες τις πιθανές βλάβες και το επόμενο βήμα με το Pro",
+ lzStr:"💪 Δύναμη",
+ lzStrH:"Πάτα μία φορά: ⬇ αδύναμη. Δεύτερη: ✓ φυσιολογική. Τρίτη: δεν ελέγχθηκε.",
+ lzUL:"Άνω άκρο",
+ lzLL:"Κάτω άκρο",
+ lzW:"αδύναμη",
+ lzN:"φυσιολογική",
+ lzU:"δεν ελέγχθηκε",
+ lzSens:"🖐 Αισθητικότητα",
+ lzSensH:"Πάτα πάνω στο δέρμα στο 3D όπου είναι μουδιασμένο (ή φυσιολογικό). Πάτα ξανά ένα σημάδι για να το σβήσεις. Δεξιά ή αριστερά μετράει το ίδιο.",
+ lzTapN:"Μούδιασμα",
+ lzTapO:"Φυσιολογικό",
+ lzTapX:"Χωρίς σημάδια",
+ lzNoPts:"Δεν έχεις σημειώσει σημεία στο δέρμα.",
+ lzPt:"Σημείο {0}",
+ lzRefl:"🔨 Αντανακλαστικά",
+ lzRflH:"↓ μειωμένο ή απόν · Φ φυσιολογικό · ↑ ζωηρό. Πάτα ξανά για να το σβήσεις.",
+ lzRd:"↓",
+ lzRn:"Φ",
+ lzRu:"↑",
+ lzRdT:"μειωμένο",
+ lzRnT:"φυσιολογικό",
+ lzRuT:"ζωηρό",
+ lzOther:"Άλλα ευρήματα",
+ lzSide:"Η προσομοίωση στο 3D δείχνει την αριστερή πλευρά του ασθενούς.",
+ lzDisc:"Εκπαιδευτικό εργαλείο: απλοποιεί την κλινική εικόνα και δεν αντικαθιστά την κλινική εκτίμηση, την απεικόνιση ή το ΗΜΓ. Οι μύες παίρνουν συνήθως 2–3 ρίζες και τα όρια των δερμοτομίων διαφέρουν από άνθρωπο σε άνθρωπο.",
+ lzM:{"sh_abd": "απαγωγή ώμου", "sh_er": "έξω στροφή ώμου", "scap": "σταθεροποίηση ωμοπλάτης (πτερυγοειδής ωμοπλάτη)", "el_flex": "κάμψη αγκώνα", "el_ext": "έκταση αγκώνα", "wr_ext": "έκταση καρπού", "fi_ext": "έκταση δακτύλων", "wr_flex": "κάμψη καρπού", "fi_flex": "κάμψη άκρου δείκτη και αντίχειρα («ΟΚ»)", "fi_flex5": "κάμψη άκρου μικρού δακτύλου", "th_abd": "απαγωγή αντίχειρα", "fi_abd": "άνοιγμα δακτύλων (μεσόστεοι)", "hip_flex": "κάμψη ισχίου", "hip_add": "προσαγωγή ισχίου", "kn_ext": "έκταση γόνατος", "hip_abd": "απαγωγή ισχίου", "hip_ext": "έκταση ισχίου", "kn_flex": "κάμψη γόνατος", "an_df": "ραχιαία κάμψη ποδοκνημικής", "ehl": "έκταση μεγάλου δακτύλου", "an_inv": "αναστροφή ποδιού", "an_ev": "εκστροφή ποδιού", "an_pf": "πελματιαία κάμψη"},
+ lzR:{"bic": "αντανακλαστικό δικεφάλου", "brr": "βραχιονοκερκιδικό αντανακλαστικό", "tri": "αντανακλαστικό τρικεφάλου", "pat": "επιγονατιδικό αντανακλαστικό", "ham": "αντανακλαστικό έσω οπίσθιων μηριαίων", "ach": "αχίλλειο αντανακλαστικό"},
+ lzS:{"umn": "Babinski, κλώνος ή σπαστικότητα", "bil": "Ευρήματα και στις δύο πλευρές", "rad": "Ριζιτικός πόνος από αυχένα ή μέση (θετικό Spurling ή SLR)"},
+ lzSs:{"umn": "σημεία ανώτερου κινητικού νευρώνα", "bil": "και στις δύο πλευρές", "rad": "ριζιτικός πόνος"},
+ lzEx:{"wd": "Πτώση καρπού", "fd": "Πτώση ποδιού", "c6": "Αυχεναλγία, αδύναμος αγκώνας", "l5": "Οσφυαλγία, αδύναμο μεγάλο δάκτυλο", "uln": "Αδύναμοι μικροί μύες χεριού, καλός αντίχειρας", "erb": "Πτώση στον ώμο, κρεμασμένο χέρι", "cord": "Αδύναμα και τα δύο πόδια, Babinski"},
  title:'Νωτιαίες ρίζες σε 3D', appTitle:'3D Anatomy Ultimate',
  ordName:(n,p)=>n+'ο '+({C:'αυχενικό',T:'θωρακικό',L:'οσφυϊκό',S:'ιερό',Co:'κοκκυγικό'})[p]+' νωτιαίο νεύρο',
  exit:'Έξοδος:', exitLow:'έξοδος', prevRoot:'Προηγούμενη ρίζα', nextRoot:'Επόμενη ρίζα',
@@ -202,8 +259,8 @@ const UI_EL={
  f3dTip:"👁 κρύβει τα κουμπιά (ή πάτα σε κενό σημείο). Πάτα οπουδήποτε για να ξαναφανούν. ✕ για έξοδο.",
  uiHide:"Κρύψε τα κουμπιά",
  proT:"3D Anatomy Ultimate Pro",
- proWhy:{"les": "Η προσομοίωση αυτής της βλάβης είναι στην έκδοση Pro. Δωρεάν: κερκιδικό νεύρο, ρίζα Α5 και ρίζα Ο5.", "case": "Έκανες τα 3 δωρεάν κλινικά περιστατικά της ημέρας.", "quiz": "Έκανες τις 10 δωρεάν ερωτήσεις της ημέρας.", "rom": "Αυτή η κίνηση είναι στην έκδοση Pro. Δωρεάν: απαγωγή και κάμψη ώμου, κάμψη αγκώνα, ισχίου και γόνατος.", "prn": "Οι χάρτες μυοτομίων και αντανακλαστικών είναι στην έκδοση Pro. Τα δερμοτόμια είναι δωρεάν.", "tst": "Αυτό το τεστ είναι στην έκδοση Pro. Δωρεάν: 12 βασικά τεστ (Spurling, ULTT Α, Neer, Empty can, Phalen, SLR, Slump, Trendelenburg, Lachman, McMurray, Thompson, Οτάβα).", "ln": "Η ακρόαση χωρίς χέρια είναι στην έκδοση Pro."},
- proList:["Προσομοίωση όλων των βλαβών: ρίζες, νεύρα, πλέγματα, νωτιαίος μυελός", "Απεριόριστα κλινικά περιστατικά", "Απεριόριστο κουίζ στο 3D, με επανάληψη των λαθών", "Εύρος κίνησης και για τις 35 κινήσεις", "Και τα 62 κλινικά τεστ με εκτέλεση, ευαισθησία και ειδικότητα", "Χάρτες μυοτομίων και αντανακλαστικών με εικόνες 3D", "Ακρόαση χωρίς χέρια"],
+ proWhy:{"loc": "Η πλήρης λίστα πιθανών βλαβών και το επόμενο βήμα είναι στο Pro. Δωρεάν βλέπεις την πιο πιθανή βλάβη.", "les": "Η προσομοίωση αυτής της βλάβης είναι στην έκδοση Pro. Δωρεάν: κερκιδικό νεύρο, ρίζα Α5 και ρίζα Ο5.", "case": "Έκανες τα 3 δωρεάν κλινικά περιστατικά της ημέρας.", "quiz": "Έκανες τις 10 δωρεάν ερωτήσεις της ημέρας.", "rom": "Αυτή η κίνηση είναι στην έκδοση Pro. Δωρεάν: απαγωγή και κάμψη ώμου, κάμψη αγκώνα, ισχίου και γόνατος.", "prn": "Οι χάρτες μυοτομίων και αντανακλαστικών είναι στην έκδοση Pro. Τα δερμοτόμια είναι δωρεάν.", "tst": "Αυτό το τεστ είναι στην έκδοση Pro. Δωρεάν: 12 βασικά τεστ (Spurling, ULTT Α, Neer, Empty can, Phalen, SLR, Slump, Trendelenburg, Lachman, McMurray, Thompson, Οτάβα).", "ln": "Η ακρόαση χωρίς χέρια είναι στην έκδοση Pro."},
+ proList:["Προσομοίωση όλων των βλαβών: ρίζες, νεύρα, πλέγματα, νωτιαίος μυελός", "Εντοπισμός βλάβης από τα ευρήματα: όλες οι πιθανές βλάβες και το επόμενο τεστ", "Απεριόριστα κλινικά περιστατικά", "Απεριόριστο κουίζ στο 3D, με επανάληψη των λαθών", "Εύρος κίνησης και για τις 35 κινήσεις", "Και τα 62 κλινικά τεστ με εκτέλεση, ευαισθησία και ειδικότητα", "Χάρτες μυοτομίων και αντανακλαστικών με εικόνες 3D", "Ακρόαση χωρίς χέρια"],
  proYear:"Συνδρομή {0} τον χρόνο",
  proTrial:"7 μέρες δωρεάν δοκιμή",
  proLife:"Εφάπαξ {0}",
@@ -237,7 +294,7 @@ const UI_EL={
  obTour:"Ξενάγηση 30 δευτερολέπτων",
  obClose:"Κλείσιμο",
  obFoot:"Δουλεύει και χωρίς ίντερνετ, σε 11 γλώσσες. Είναι δοκιμαστική έκδοση (BETA): γράψε μας ό,τι βρεις με το 💬.",
- obF:{"root": ["🧬", "Ρίζες και δερμοτόμια", "Διάλεξε ρίζα Α1–Κ1: δερμοτόμιο, μυοτόμιο, αντανακλαστικό, σημείο ASIA."], "mus": ["💪", "256 μύες", "Πάτα έναν μυ: νεύρο, ρίζες, έκφυση και κατάφυση στο οστό, κίνηση σε 3D."], "nerve": ["⚡", "Πορεία νεύρου", "Από τη ρίζα, μέσα από το πλέγμα, ως τους μύες που νευρώνει."], "rom": ["📐", "Εύρος κίνησης", "35 κινήσεις με μοίρες, φυσιολογικό εύρος και τους μύες που δουλεύουν."], "les": ["🩺", "Προσομοίωση βλάβης", "Κόψε ρίζα ή νεύρο: παράλυτοι μύες, υπαισθησία, χαμένα αντανακλαστικά."], "case": ["🗂️", "Κλινικά περιστατικά", "Διάβασε τα συμπτώματα και βρες ποια ρίζα ή ποιο νεύρο φταίει."], "quiz": ["🎯", "Κουίζ στο 3D", "«Δείξε μου τον υπακάνθιο»: πατάς στο μοντέλο, κρατά πρόοδο και λάθη."], "test": ["🧪", "62 κλινικά τεστ", "Πώς γίνεται, τι σημαίνει θετικό, ευαισθησία και ειδικότητα."], "rhb": ["🏋️", "Αποκατάσταση", "27 πρωτόκολλα ανά πάθηση, με φάσεις, ασκήσεις και κριτήρια."], "prn": ["🗺️", "Χάρτες", "Δερμοτόμια, μυοτόμια και αντανακλαστικά σε εικόνες, με σύνδεση στο 3D."], "lay": ["🫀", "Στρώματα, τομές, όργανα", "Ξεφλούδισε το σώμα, κάνε τομές σαν μαγνητική, άνοιξε τα όργανα."], "listen": ["🎧", "Ακρόαση χωρίς χέρια", "Μάθηση ή κουίζ με φωνή, ιδανικό για το δρόμο."]},
+ obF:{"loc": ["🧭", "Εντοπισμός βλάβης", "Βάλε αδυναμία, μούδιασμα, αντανακλαστικά: βρίσκει ρίζα, πλέγμα, νεύρο ή μυελό στο 3D."], "root": ["🧬", "Ρίζες και δερμοτόμια", "Διάλεξε ρίζα Α1–Κ1: δερμοτόμιο, μυοτόμιο, αντανακλαστικό, σημείο ASIA."], "mus": ["💪", "256 μύες", "Πάτα έναν μυ: νεύρο, ρίζες, έκφυση και κατάφυση στο οστό, κίνηση σε 3D."], "nerve": ["⚡", "Πορεία νεύρου", "Από τη ρίζα, μέσα από το πλέγμα, ως τους μύες που νευρώνει."], "rom": ["📐", "Εύρος κίνησης", "35 κινήσεις με μοίρες, φυσιολογικό εύρος και τους μύες που δουλεύουν."], "les": ["🩺", "Προσομοίωση βλάβης", "Κόψε ρίζα ή νεύρο: παράλυτοι μύες, υπαισθησία, χαμένα αντανακλαστικά."], "case": ["🗂️", "Κλινικά περιστατικά", "Διάβασε τα συμπτώματα και βρες ποια ρίζα ή ποιο νεύρο φταίει."], "quiz": ["🎯", "Κουίζ στο 3D", "«Δείξε μου τον υπακάνθιο»: πατάς στο μοντέλο, κρατά πρόοδο και λάθη."], "test": ["🧪", "62 κλινικά τεστ", "Πώς γίνεται, τι σημαίνει θετικό, ευαισθησία και ειδικότητα."], "rhb": ["🏋️", "Αποκατάσταση", "27 πρωτόκολλα ανά πάθηση, με φάσεις, ασκήσεις και κριτήρια."], "prn": ["🗺️", "Χάρτες", "Δερμοτόμια, μυοτόμια και αντανακλαστικά σε εικόνες, με σύνδεση στο 3D."], "lay": ["🫀", "Στρώματα, τομές, όργανα", "Ξεφλούδισε το σώμα, κάνε τομές σαν μαγνητική, άνοιξε τα όργανα."], "listen": ["🎧", "Ακρόαση χωρίς χέρια", "Μάθηση ή κουίζ με φωνή, ιδανικό για το δρόμο."]},
  obWT:"Καλώς ήρθες στο 3D Anatomy Ultimate",
  obW:"Θες μια γρήγορη ξενάγηση (30 δευτ.) για να δεις τι μπορεί να κάνει;",
  obGo:"Ξεκίνα",
@@ -463,6 +520,30 @@ html:not([lang=el]) td.lv small{display:none}
 .st-card{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:6px}.st-card .move .txt{max-width:none;font-size:15px;font-weight:500;line-height:1.45}.st-card .st-pos .txt{font-weight:700}.st-j{font-size:13px;padding:3px 9px;border-radius:8px;background:var(--line)}.st-card h4{margin:2px 0 6px;font-size:17px}.st-for{font-size:14px;margin-bottom:6px}.st-pos .txt{font-weight:600}
 .st-ev{margin:8px 0}.st-b{display:grid;grid-template-columns:28px 1fr 44px;gap:8px;align-items:center;font-size:14px;margin:3px 0}.st-b .prg-bar{width:100%}.st-lr{font-size:13.5px;margin:4px 0}.st-src{opacity:.75}.st-n,.st-nev{font-size:12.5px;opacity:.8;margin:6px 0}
 .st-ls{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:8px}.st-ls .lbl{width:100%}.st-l{font:inherit;font-size:13px;min-height:32px;padding:3px 9px;border-radius:8px;border:1px solid var(--rc);background:transparent;color:inherit;cursor:pointer}
+.les-tabs button[data-m=loc]{grid-column:1/-1}
+.lz-intro{font-size:14px;margin:10px 0 6px}.lz-h{font-size:12.5px;color:var(--muted);margin:2px 0 6px}
+.lz-ex{display:flex;flex-wrap:wrap;align-items:center;gap:0}.lz-ex .lbl{width:100%}.lz-clr{border-style:dashed}
+.lz-sec{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}.lz-sec h4,.lz-res h4{margin:0 0 4px;font-size:15.5px}.lz-sec .lbl{margin-top:6px}
+.lz-cs{display:flex;flex-wrap:wrap}
+.lz-c{font:inherit;font-size:13.5px;margin:3px 4px 3px 0;min-height:38px;padding:4px 10px;border-radius:9px;border:1px solid var(--line-strong);background:var(--surface);cursor:pointer;color:inherit;text-align:start}
+.lz-c[data-s=w]{border-color:#f2a03d;background:color-mix(in srgb,#f2a03d 20%,var(--surface));font-weight:600}.lz-c[data-mv][data-s=w]::before{content:'⬇ '}
+.lz-c[data-s=n]{border-color:#1f9d55;background:color-mix(in srgb,#1f9d55 13%,var(--surface))}.lz-c[data-s=n]::before{content:'✓ '}
+.lz-tap{display:flex;gap:4px;margin:4px 0 8px}.lz-tap button{flex:1;font:inherit;font-size:13.5px;min-height:40px;border-radius:9px;border:1px solid var(--line-strong);background:var(--surface);color:inherit;cursor:pointer;padding:4px 6px}
+.lz-tap button[aria-pressed=true]{background:var(--rc);border-color:var(--rc);color:#fff}.lz-tap i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;vertical-align:0}.lz-tap i.numb{background:#ff2d78}.lz-tap i.ok{background:#1f9d55}.lz-tap i.off{border:1px solid currentColor}
+.lz-pts{margin:0;padding-inline-start:0;list-style:none;font-size:13px}.lz-pts li{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:3px 0 3px 8px;border-inline-start:3px solid #ff2d78;margin:3px 0}.lz-pts li.ok{border-color:#1f9d55}
+.lz-px{font:inherit;min-width:34px;min-height:34px;border:0;background:transparent;color:var(--muted);cursor:pointer;border-radius:8px}
+.lz-rf{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;font-size:14px;border-radius:8px}.lz-rf .b{display:flex;gap:4px;flex:none}
+.lz-r{font:inherit;min-width:40px;min-height:38px;border-radius:9px;border:1px solid var(--line-strong);background:var(--surface);color:inherit;cursor:pointer;font-weight:700}
+.lz-r[data-v=d][aria-pressed=true]{background:#f2a03d;border-color:#f2a03d;color:#1a1a1a}.lz-r[data-v=n][aria-pressed=true]{background:#1f9d55;border-color:#1f9d55;color:#fff}.lz-r[data-v=u][aria-pressed=true]{background:#d64545;border-color:#d64545;color:#fff}
+.lz-res{margin-top:12px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--rc) 7%,var(--surface));border:1px solid color-mix(in srgb,var(--rc) 30%,var(--line))}
+.lz-it{border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin:8px 0;background:var(--surface)}.lz-it.lz-first{border-color:var(--rc);box-shadow:0 0 0 1px var(--rc)}
+.lz-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.lz-ty{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}.lz-pc{font-weight:700;font-size:17px;flex:none}
+.lz-it .lz-bar{display:block;width:100%;max-width:none;margin:5px 0}.lz-g{font-size:13px;margin:4px 0}.lz-b{margin:4px 0;padding:0;list-style:none;font-size:13px;color:#b83a3a}.lz-b li{margin:2px 0}
+.lz-none{font-size:14px}.lz-lock{width:100%;font:inherit;font-size:14px;min-height:44px;border-radius:10px;border:1px dashed var(--rc);background:transparent;color:inherit;cursor:pointer;margin:4px 0}
+.lz-next{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;font-size:13.5px;border-inline-start:3px solid var(--rc);padding:7px 10px;margin-top:8px;background:var(--surface);border-radius:0 10px 10px 0}
+.lz-flash{animation:lzf 1.6s ease 2}@keyframes lzf{0%,100%{box-shadow:none}50%{box-shadow:0 0 0 3px var(--rc)}}
+.lab.lz-pin{background:#ff2d78;color:#fff;border-radius:50%;min-width:18px;height:18px;padding:0;font-size:11px;line-height:18px;text-align:center;transform:translate(10px,-14px);pointer-events:none}
+@media (prefers-color-scheme:dark){.lz-b{color:#ff8a8a}}
 .st-c .stc{border-color:#7fd1ae88}.st-c .lbl{color:#7fd1ae}#detail .st-c .stc{color:inherit;background:var(--surface);border-color:var(--line-strong)}#detail .st-c .lbl{color:inherit}
 .les-chk{display:flex;gap:8px;align-items:center;font-size:14px;margin:4px 0 2px}.les-chk input{width:18px;height:18px;accent-color:var(--rc)}
 .prg{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}.prg summary{cursor:pointer;font-weight:700;font-size:15px;min-height:36px;display:flex;align-items:center}
@@ -2292,6 +2373,7 @@ function applyHash(h){ h=(h||'').replace(/^#/,''); let v; try{ v=decodeURICompon
   if(k==='rom'&&ROMBY[a]){ romShow(a); return true; }
   if(k==='print'||k==='maps'){ prnShow(a); return true; }
   if(k==='rhb'){ rhbShow(a||null); return true; }
+  if(k==='loc'){ locShow(); return true; }
   if(k==='case'){ caseShow(); return true; } if(k==='test'){ stShow(a); return true; } if(k==='quiz'){ qzShow(true); return true; }
   return false; }
 function shareUrl(){ const here=/github\.io$|^localhost$|^127\./.test(location.hostname); return (here?location.origin+location.pathname:'https://mariostrouthos-wq.github.io/Anatomy3D/')+location.hash; }
@@ -2340,11 +2422,11 @@ function lesInfo(key){ const [k,id]=key.split(':'), C=tx('les');
 function lesNames(set){ const a=[...new Set([...set].map(shortNm))].sort((x,y)=>(/^\d/.test(x)-/^\d/.test(y))||x.localeCompare(y,LANG));
   if(!a.length) return esc(tx('lesNone')); const more=a.length>30?`<li>${esc(tx('andOthersN',a.length-30))}</li>`:'';
   return `<ul class="mus">${a.slice(0,30).map(n=>`<li>${esc(n)}</li>`).join('')}${more}</ul>`; }
-function lesOff(){ if(!LES) return; LES=null; LESN=null; lesBtn.setAttribute('aria-pressed','false');
+function lesOff(){ if(!LES) return; if(LES[0]==='l') locHide(); LES=null; LESN=null; lesBtn.setAttribute('aria-pressed','false');
   NG.forEach((g,i)=>{ nervMesh.geometry.groups[i].materialIndex=0; }); musLabs.clear(); }
 function lesExit(){ if(LMODE==='quiz'&&QZ.deep&&peel>=2) setPeel(0); lesOff(); nowEl.hidden=true; const c=window.currentRoot(); if(c) select(c); }
 function lesApply(key,quiet){ if(!/^[nprc]:/.test(key)) return; if(typeof romOff==='function') romOff(); orgUnpick(); clearAttach(); if(PLAY) endPlay(); HOLD=[]; nervClear();
-  const [k,id]=key.split(':'); LES=key; if(!quiet) lesLast=key; lesBtn.setAttribute('aria-pressed','true');
+  const [k,id]=key.split(':'); LES=key; if(!quiet){ lesLast=key; locHide(); } lesBtn.setAttribute('aria-pressed','true');
   const para=new Set(), weak=new Set(); let bil=false, numb=()=>false, nfam=null;
   if(k==='n'){ musclesOf(id).forEach(m=>para.add(m)); const f=new Set(famOf(id)), T=TER(); numb=v=>T[v]!=null&&f.has(T[v]); nfam=f; }
   else if(k==='p'){ const rs=LES_PL[id]; musclesOf('bpl').forEach(m=>{ const n=m.roots.filter(r=>rs.includes(r)).length; if(n) (n===m.roots.length?para:weak).add(m); });
@@ -2366,7 +2448,7 @@ function lesApply(key,quiet){ if(!/^[nprc]:/.test(key)) return; if(typeof romOff
   paint();
   ['lyMus','lySkin'].forEach(i=>{ const el=document.getElementById(i); if(!el.checked) el.click(); });
   if(nfam&&!document.getElementById('lyPN').checked) document.getElementById('lyPN').click();
-  if(bil) flyTo(v3(VIEWS.front[0]),v3(VIEWS.front[1]));
+  if(quiet===2){} else if(bil) flyTo(v3(VIEWS.front[0]),v3(VIEWS.front[1]));
   else if(!box.isEmpty()){ const c=box.getCenter(new THREE.Vector3()), dist=Math.min(3.2,Math.max(0.5,box.getSize(new THREE.Vector3()).length()*1.9+0.25));
     flyTo(c,c.clone().addScaledVector(v3(LES_DIR[LES_VIEW[id]||LES_VIEW[key]||'front']).normalize(),dist)); }
   // κείμενα
@@ -2377,7 +2459,7 @@ function lesApply(key,quiet){ if(!/^[nprc]:/.test(key)) return; if(typeof romOff
   LMODE='sim'; setHash('les='+key); renderLes(key,para,weak,I);
   if(voiceOn&&!LN&&spkReady) say([clean(t)+'.',clean(I.sign),nn?clean(I.sens):'',clean(I.refl)].filter(Boolean)); }
 const lesHead=()=>`<div class="les-h"><h3>🩺 ${tx('pracH')}</h3><button class="nb" id="lesX" aria-label="${tx('lesExit')}">✕</button></div>
-  <div class="les-tabs" role="tablist"><button type="button" role="tab" data-m="sim" aria-selected="${LMODE==='sim'}">${tx('lesTabSim')}</button><button type="button" role="tab" data-m="case" aria-selected="${LMODE==='case'}">${tx('lesTabCase')}</button><button type="button" role="tab" data-m="quiz" aria-selected="${LMODE==='quiz'}">${tx('qzTab')}</button><button type="button" role="tab" data-m="test" aria-selected="${LMODE==='test'}">🧪 ${tx('stTab')}</button></div>`;
+  <div class="les-tabs" role="tablist"><button type="button" role="tab" data-m="loc" aria-selected="${LMODE==='loc'}">🧭 ${tx('lzTab')}</button><button type="button" role="tab" data-m="sim" aria-selected="${LMODE==='sim'}">${tx('lesTabSim')}</button><button type="button" role="tab" data-m="case" aria-selected="${LMODE==='case'}">${tx('lesTabCase')}</button><button type="button" role="tab" data-m="quiz" aria-selected="${LMODE==='quiz'}">${tx('qzTab')}</button><button type="button" role="tab" data-m="test" aria-selected="${LMODE==='test'}">🧪 ${tx('stTab')}</button></div>`;
 const lesLegend=()=>`<div class="les-lg"><span><i style="background:#5b6472"></i>${tx('lgPara')}</span><span><i style="background:#f2a03d"></i>${tx('lgWeak')}</span><span><i style="background:#2f7df6"></i>${tx('lgNumb')}</span></div>`;
 const lesBody=(I,para,weak)=>`<div class="move"><div class="lbl">${tx('lesSign')}</div><div class="txt">${esc(I.sign)}</div></div>
   <dl class="facts">
@@ -2388,7 +2470,7 @@ const lesBody=(I,para,weak)=>`<div class="move"><div class="lbl">${tx('lesSign')
     <div class="fact wide"><dt class="lbl">${tx('lesWeak')} (${weak.size})</dt><dd>${lesNames(weak)}</dd></div>
   </dl>${I.note?`<div class="note"><span class="lbl">${tx('lblNote')}</span>${esc(I.note)}</div>`:''}`;
 function lesWire(el){ el.querySelector('#lesX').onclick=lesExit;
-  el.querySelectorAll('.les-tabs button').forEach(b=>b.onclick=()=>{ if(b.dataset.m===LMODE) return; if(b.dataset.m==='case') caseShow(); else if(b.dataset.m==='quiz') qzShow(); else if(b.dataset.m==='test') stShow(); else lesApply(lesLast); }); }
+  el.querySelectorAll('.les-tabs button').forEach(b=>b.onclick=()=>{ if(b.dataset.m===LMODE) return; if(LMODE==='loc') locHide(); if(b.dataset.m==='loc') locShow(); else if(b.dataset.m==='case') caseShow(); else if(b.dataset.m==='quiz') qzShow(); else if(b.dataset.m==='test') stShow(); else lesApply(lesLast); }); }
 function renderLes(key,para,weak,I){ const el=document.getElementById('detail');
   const opt=k=>`<option value="${k}"${k===key?' selected':''}>${esc(lesTitle(k))}</option>`, grp=(lbl,ks)=>`<optgroup label="${esc(lbl)}">${ks.map(opt).join('')}</optgroup>`;
   el.innerHTML=lesHead()+`
@@ -2611,7 +2693,7 @@ window.stRootHtml=id=>stChips(stFor('r',id));
 document.getElementById('detail').addEventListener('click',e=>{ const b=e.target.closest('.stc'); if(b){ e.stopPropagation(); stShow(b.dataset.st); } });
 setTimeout(()=>stLoad(()=>{ const c=window.currentRoot(); if(c&&!LES&&!ROM) renderDetail(byId[c]); }),4000);
 const lesBtn=document.getElementById('lesBtn'); lesBtn.title=tx('pracTip');
-lesBtn.addEventListener('click',()=>{ if(LES) lesExit(); else if(LMODE==='case') caseShow(); else if(LMODE==='quiz') qzShow(); else if(LMODE==='test') stShow(); else lesApply(lesLast); });
+lesBtn.addEventListener('click',()=>{ if(LES) lesExit(); else if(LMODE==='loc') locShow(); else if(LMODE==='case') caseShow(); else if(LMODE==='quiz') qzShow(); else if(LMODE==='test') stShow(); else lesApply(lesLast); });
 document.getElementById('nowClose').addEventListener('click',()=>{ if(LES) lesExit(); });
 window.__les={bn:()=>{ const out={}; BN.info.forEach(b=>{ out[b.name]=boneName(b.name); }); return out; },jt:()=>joints().map(j=>[j.k,j.p.toArray().map(x=>+x.toFixed(3))]),bp:b=>bonePick({b,pt:BN.info[b].c}),ah:h=>applyHash(h),ms:i=>mslug(i),qz:()=>{ qzShow(true); return QZ; },qtap:i=>qzTap(i.parts[0]),MUSC,apply:lesApply,cs:()=>{ caseShow(); return CS; },ans:k=>caseAnswer(+LES.slice(2),k),CASES,off:lesExit,dbg:()=>({T:TER(),P:posA,N:nrmA}),UL:LES_UL,LL:LES_LL,R:LES_R,SC:LES_SC};
 
@@ -2630,6 +2712,153 @@ window.__les={bn:()=>{ const out={}; BN.info.forEach(b=>{ out[b.name]=boneName(b
     const p=info.parts.find(q=>q.sg>0)||info.parts[0]; const b=new THREE.Box3().setFromCenterAndSize(p.c,new THREE.Vector3(0.25,0.25,0.25));
     focusBox(b); setTimeout(()=>play(info,p.sg||1),RM?0:700); }); }
 document.getElementById('musCount').textContent=MUSC.length;
+
+/* ================= 11ε2. Εντοπισμός βλάβης από τα ευρήματα: αδυναμία, αισθητικότητα, αντανακλαστικά → ρίζα, πλέγμα, νεύρο ή μυελός ================= */
+// Κινήσεις: [κλειδί, βασικές ρίζες, δευτερεύουσες ρίζες, {νεύρο: βάρος}] (ISNCSCI 2019, Moore, Gray's, «Aids to the Examination of the Peripheral Nervous System»).
+// Βάρος 1: η βλάβη την κάνει αδύναμη· 0,5: μερικώς. Τα κείμενα στο tx('lzM'), tx('lzR'), tx('lzS'), tx('lzEx').
+const LZ_MV=[
+ ['sh_abd',['C5'],['C6'],{ax:1,ssc:.5}], ['sh_er',['C5'],['C6'],{ssc:1,ax:.5}], ['scap',['C6','C7'],['C5'],{lth:1}],
+ ['el_flex',['C5','C6'],[],{mc:1}], ['el_ext',['C7'],['C6','C8'],{rad:.5}], ['wr_ext',['C6','C7'],['C8'],{rad:1,pin:.5}],
+ ['fi_ext',['C7','C8'],[],{rad:1,pin:1}], ['wr_flex',['C7'],['C6','C8'],{med:1,uln:.5}], ['fi_flex',['C8'],['C7'],{med:1}],
+ ['fi_flex5',['C8'],['T1'],{uln:1}], ['th_abd',['T1'],['C8'],{med:1}], ['fi_abd',['C8','T1'],[],{uln:1}],
+ ['hip_flex',['L2'],['L1','L3'],{fem:.5}], ['hip_add',['L2','L3'],['L4'],{obt:1}], ['kn_ext',['L3','L4'],['L2'],{fem:1}],
+ ['hip_abd',['L5'],['L4','S1'],{sgl:1}], ['hip_ext',['S1'],['L5','S2'],{igl:1}], ['kn_flex',['L5','S1'],['S2'],{sci:1}],
+ ['an_df',['L4'],['L5'],{dpn:1}], ['ehl',['L5'],[],{dpn:1}], ['an_inv',['L4','L5'],[],{tib:1}],
+ ['an_ev',['L5','S1'],[],{spn:1}], ['an_pf',['S1'],['S2'],{tib:1}]];
+const LZ_NUL=12;
+// αντανακλαστικά: [κλειδί, βασικές ρίζες, δευτερεύουσες, {νεύρο: βάρος}]
+const LZ_RF=[['bic',['C5','C6'],[],{mc:1}],['brr',['C6'],['C5'],{rad:1}],['tri',['C7'],['C6','C8'],{rad:.5}],
+ ['pat',['L4'],['L2','L3'],{fem:1}],['ham',['L5'],['S1'],{sci:1}],['ach',['S1'],['S2'],{tib:1}]];
+const LZ_SG=['umn','bil','rad'];
+const LZ_CAND=[...LES_UL.map(i=>'n:'+i),'p:erb','p:klu','p:bpl',...LES_LL.map(i=>'n:'+i),...LES_R.map(i=>'r:'+i),...LES_SC.map(i=>'c:'+i)];
+// έτοιμα παραδείγματα (μόνο ευρήματα· η εφαρμογή βρίσκει μόνη της τη βλάβη)
+const LZ_EX={wd:{m:{wr_ext:'w',fi_ext:'w',el_ext:'n',el_flex:'n',fi_abd:'n',th_abd:'n'},r:{brr:'d',tri:'n'}},
+ fd:{m:{an_df:'w',ehl:'w',an_ev:'w',an_inv:'n',hip_abd:'n',kn_flex:'n'},r:{ach:'n'}},
+ c6:{m:{el_flex:'w',wr_ext:'w',sh_abd:'n',el_ext:'n',fi_abd:'n'},r:{bic:'d',brr:'d',tri:'n'},s:{rad:1}},
+ l5:{m:{ehl:'w',hip_abd:'w',an_inv:'w',an_df:'w',kn_ext:'n',an_pf:'n'},r:{ach:'n',pat:'n'},s:{rad:1}},
+ uln:{m:{fi_abd:'w',fi_flex5:'w',th_abd:'n',fi_flex:'n',wr_ext:'n',fi_ext:'n'}},
+ erb:{m:{sh_abd:'w',sh_er:'w',el_flex:'w',wr_ext:'w',fi_abd:'n',fi_flex:'n'},r:{bic:'d'}},
+ cord:{m:{hip_flex:'w',kn_ext:'w',an_df:'w',el_flex:'n',fi_abd:'n'},r:{pat:'u',ach:'u',bic:'n'},s:{umn:1,bil:1}}};
+var LOC={m:{},r:{},s:{},pts:[],tap:'numb',on3d:null,flash:null}, locG=null;
+const lzCap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):'';
+const lzFams={}, lzF=id=>lzFams[id]||(lzFams[id]=new Set(famOf(id)));
+function lzRootW(P,S,key){ const [k,id]=key.split(':');
+  if(k==='r') return P.includes(id)?1:S.includes(id)?.5:0;
+  if(k==='p'){ const rs=LES_PL[id]; return P.some(r=>rs.includes(r))?1:S.some(r=>rs.includes(r))?.5:0; }
+  if(k==='c'){ const li=IDS.indexOf(id), below=r=>IDS.indexOf(r)>li; return P.some(below)?1:S.some(below)?.5:0; }
+  return 0; }
+function lzNerveW(N,key){ const f=lzF(key.slice(2)); let w=0; for(const n in N) if(f.has(n)) w=Math.max(w,N[n]); return w; }
+const lzMvP=(mv,key)=>key[0]==='n'?lzNerveW(mv[3],key):lzRootW(mv[1],mv[2],key);
+// αντανακλαστικό: {lost: μειωμένο, brisk: ζωηρό (ανώτερος κινητικός νευρώνας)}
+function lzRfP(rf,key){ const [k,id]=key.split(':');
+  if(k==='c'){ const li=IDS.indexOf(id), ri=IDS.indexOf(rf[1][0]); return ri===li+1?{lost:1,brisk:0}:ri>li+1?{lost:0,brisk:1}:{lost:0,brisk:0}; }
+  return {lost:k==='n'?lzNerveW(rf[3],key):lzRootW(rf[1],rf[2],key),brisk:0}; }
+// δέρμα: ίδιοι κανόνες με την προσομοίωση (δερμοτόμιο ή αισθητική περιοχή νεύρου)
+function lzSkP(v,key){ const [k,id]=key.split(':'), li=LAB[v];
+  if(k==='n'){ const T=TER(); return T[v]!=null&&lzF(id).has(T[v])?1:0; }
+  if(k==='r'){ const ri=IDS.indexOf(id); return li===ri?1:(li>=0&&Math.abs(li-ri)===1)?.25:0; }
+  if(k==='p') return li>=0&&LES_PL[id].includes(IDS[li])?1:0;
+  return li>IDS.indexOf(id)?1:0; }
+function lzScore(key){ let s=0, mx=0, extra=0; const good=[], bad=[];
+  const add=(v,m,it)=>{ s+=v; mx+=m; if(v>=.5) good.push(it); else if(v<=-.9) bad.push(it); };
+  LZ_MV.forEach(mv=>{ const st=LOC.m[mv[0]], p=lzMvP(mv,key), it={t:'m',k:mv[0],st};
+    if(st==='w') add(p>0?2*p:-1.5,2,it); else if(st==='n') add(p>=1?-2:p>0?-.6:.3,.3,it); else if(p>=1) extra++; });
+  LZ_RF.forEach(rf=>{ const st=LOC.r[rf[0]]; if(!st) return; const P=lzRfP(rf,key), it={t:'r',k:rf[0],st,P};
+    if(st==='d') add(P.lost>0?2*P.lost:P.brisk?-2:-1,2,it);
+    else if(st==='n') add(P.lost>=1||P.brisk?-1:.2,.2,it);
+    else add(P.brisk?2:P.lost?-2:-1.2,2,it); });
+  LOC.pts.forEach((pt,i)=>{ const p=lzSkP(pt.v,key), it={t:'p',i,st:pt.k};
+    if(pt.k==='numb') add(p>0?2*p:-1.5,2,it); else add(p>=1?-1.5:p>0?-.3:.3,.3,it); });
+  const k=key[0];
+  if(LOC.s.umn) add(k==='c'?3:-2,3,{t:'s',k:'umn'});
+  if(LOC.s.bil) add(k==='c'?3:-3,3,{t:'s',k:'bil'});
+  if(LOC.s.rad) add(k==='r'?2:k==='n'?-.5:0,2,{t:'s',k:'rad'});
+  s-=extra*.08;
+  return {key,s,mx,extra,fit:mx>0?Math.max(0,Math.min(1,s/mx)):0,good,bad}; }
+const lzPos=()=>Object.values(LOC.m).filter(v=>v==='w').length+Object.values(LOC.r).filter(v=>v!=='n').length+LOC.pts.filter(p=>p.k==='numb').length+LZ_SG.filter(k=>LOC.s[k]).length;
+function lzRank(){ if(!lzPos()) return []; return LZ_CAND.map(lzScore).filter(r=>r.s>0&&r.fit>=.15).sort((a,b)=>b.s-a.s||a.extra-b.extra).slice(0,5); }
+// επόμενο εύρημα που ξεχωρίζει τις δύο πρώτες βλάβες
+function lzNext(R){ if(R.length<2) return null; const a=R[0].key, b=R[1].key; let best=null;
+  LZ_MV.forEach(mv=>{ if(LOC.m[mv[0]]) return; const d=Math.abs(lzMvP(mv,a)-lzMvP(mv,b)); if(d>=.5&&(!best||d>best.d)) best={t:'m',k:mv[0],d}; });
+  LZ_RF.forEach(rf=>{ if(LOC.r[rf[0]]) return; const A=lzRfP(rf,a), B=lzRfP(rf,b), d=Math.max(Math.abs(A.lost-B.lost),Math.abs(A.brisk-B.brisk)); if(d>=.5&&(!best||d>best.d)) best={t:'r',k:rf[0],d}; });
+  return best&&Object.assign(best,{a,b}); }
+function lzPtNm(pt){ const li=LAB[pt.v], n=TER()[pt.v]; return [li>=0?GR(IDS[li]):'',n&&NBY[n]?NBY[n].nm.split(' (')[0]:''].filter(Boolean).join(' · '); }
+function lzItNm(it){ if(it.t==='m') return lzCap(tx('lzM')[it.k]); if(it.t==='r') return lzCap(tx('lzR')[it.k]); if(it.t==='p') return tx('lzPt',it.i+1); return tx('lzSs')[it.k]; }
+function lzBadTx(it){ const M=tx('lzM'), RF=tx('lzR');
+  if(it.t==='m') return tx(it.st==='w'?'lzBadW':'lzBadN',lzCap(M[it.k]));
+  if(it.t==='r'){ const n=RF[it.k]; if(it.st==='d') return tx('lzBadRd',n); if(it.st==='n') return tx(it.P.lost?'lzBadRn':'lzBadRb',n); return tx(it.P.lost?'lzBadRl':'lzBadRu',n); }
+  if(it.t==='p') return tx(it.st==='numb'?'lzBadPn':'lzBadPo',it.i+1,lzPtNm(LOC.pts[it.i]));
+  return tx('lzBadS')[it.k]; }
+// σημάδια στο δέρμα
+function locMarks(){ if(!locG){ locG=new THREE.Group(); locG.userData={g:new THREE.SphereGeometry(0.0075,14,10),n:new THREE.MeshBasicMaterial({color:0xff2d78}),o:new THREE.MeshBasicMaterial({color:0x1f9d55})}; scene.add(locG); }
+  locG.clear(); const U=locG.userData;
+  LOC.pts.forEach((pt,i)=>{ const m=new THREE.Mesh(U.g,pt.k==='numb'?U.n:U.o); m.position.fromArray(pt.p); m.userData.i=i; m.renderOrder=5; locG.add(m);
+    locG.add(mkLabel(String(i+1),'lz-pin',new THREE.Vector3().fromArray(pt.p))); }); }
+const locHide=()=>{ if(locG) locG.clear(); };
+function lzMirror(v){ const x=posA.getX(v); if(x>0.001) return v; const y=posA.getY(v), z=posA.getZ(v); let best=-1, bd=1e9;
+  for(let u=0;u<posA.count;u++){ const ux=posA.getX(u); if(ux<=0.001) continue; const d=(ux+x)**2+(posA.getY(u)-y)**2+(posA.getZ(u)-z)**2; if(d<bd){ bd=d; best=u; } }
+  return best<0?v:best; }
+function locTap(ev){ const r=renderer.domElement.getBoundingClientRect(); ptr.set(((ev.clientX-r.left)/r.width)*2-1,-((ev.clientY-r.top)/r.height)*2+1); ray.setFromCamera(ptr,camera);
+  if(locG){ const mh=ray.intersectObjects(locG.children.filter(o=>o.isMesh),false)[0]; if(mh){ LOC.pts.splice(mh.object.userData.i,1); lzChanged(); return; } }
+  const h=ray.intersectObject(skin,false)[0]; if(!h) return; const f=h.face, P=h.point;
+  const v=[f.a,f.b,f.c].map(i=>[i,(posA.getX(i)-P.x)**2+(posA.getY(i)-P.y)**2+(posA.getZ(i)-P.z)**2]).sort((a,b)=>a[1]-b[1])[0][0];
+  const near=LOC.pts.findIndex(q=>Math.hypot(q.p[0]-P.x,q.p[1]-P.y,q.p[2]-P.z)<0.02); if(near>=0){ LOC.pts.splice(near,1); lzChanged(); return; }
+  if(LOC.pts.length>=24) LOC.pts.shift();
+  const n=f.normal.clone().normalize(); LOC.pts.push({v:lzMirror(v),k:LOC.tap,p:[P.x+n.x*0.003,P.y+n.y*0.003,P.z+n.z*0.003]}); lzChanged(); }
+// 3D: χωρίς βλάβη (κρατάμε τα σημάδια)
+function lzNeutral(){ musLabs.clear(); G.path.clear(); dynLabs.clear(); pulse=[]; MUSC.forEach(info=>info.parts.forEach(p=>setMat(p,0))); NG.forEach((g,i)=>{ nervMesh.geometry.groups[i].materialIndex=0; });
+  D.forEach(o=>ROOT[o.id].meshes.forEach(m=>{ m.material=nerveM; })); LESN=new Uint8Array(posA.count); paint(); }
+function lzShow(key,fly){ LOC.on3d=key; lesApply(key,fly?1:2); LES='l:'; LMODE='loc'; setHash('loc'); }
+function lzNow(R){ nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true; const top=R&&R[0];
+  nowTxt.innerHTML=`<b>🧭 ${esc(tx('lzTab'))}</b> · `+(top?`${esc(lesTitle(LOC.on3d||top.key))} · ${tx('lzFit',Math.round((R.find(r=>r.key===LOC.on3d)||top).fit*100))}`:`<i>${esc(tx('lzNowNone'))}</i>`)+(LOC.tap!=='off'?` · <i>${esc(tx('lzTapHint'))}</i>`:''); }
+function lzChanged(keep){ const R=lzRank();
+  if(!keep){ if(R[0]){ if(R[0].key!==LOC.on3d) lzShow(R[0].key,false); } else if(LOC.on3d){ LOC.on3d=null; lzNeutral(); } }
+  locMarks(); lzRender(R); lzNow(R); }
+function locShow(){ if(typeof romOff==='function') romOff(); if(PLAY) endPlay(); orgUnpick(); clearAttach(); HOLD=[]; nervClear();
+  LES='l:'; LMODE='loc'; setHash('loc'); lesBtn.setAttribute('aria-pressed','true'); LOC.on3d=null; caseNeutral(); lzChanged(); }
+function lzRender(R){ if(LMODE!=='loc'||!LES||LES[0]!=='l') return; const el=document.getElementById('detail'), M=tx('lzM'), RF=tx('lzR'), S=tx('lzS'), EX=tx('lzEx'), TY=tx('lzTy');
+  R=R||lzRank(); const pro=isPro(), sc=el.scrollTop;
+  const chip=mv=>{ const s=LOC.m[mv[0]]||''; return `<button type="button" class="lz-c${LOC.flash==='m:'+mv[0]?' lz-flash':''}" data-mv="${mv[0]}" data-s="${s}" aria-label="${esc(lzCap(M[mv[0]]))}: ${esc(tx(s==='w'?'lzW':s==='n'?'lzN':'lzU'))}">${esc(lzCap(M[mv[0]]))}</button>`; };
+  const rfRow=rf=>{ const k=rf[0], cur=LOC.r[k]; return `<div class="lz-rf${LOC.flash==='r:'+k?' lz-flash':''}"><span>${esc(lzCap(RF[k]))}</span><span class="b">${['d','n','u'].map(s=>`<button type="button" class="lz-r" data-rf="${k}" data-v="${s}" aria-pressed="${cur===s}" aria-label="${esc(lzCap(RF[k]))}: ${esc(tx('lzR'+s+'T'))}">${esc(tx('lzR'+s))}</button>`).join('')}</span></div>`; };
+  const pts=LOC.pts.length?`<ol class="lz-pts">${LOC.pts.map((p,i)=>`<li class="${p.k}"><span>${esc(tx('lzPt',i+1))}: ${esc(lzPtNm(p))} · ${esc(tx(p.k==='numb'?'lzTapN':'lzTapO'))}</span><button type="button" class="lz-px" data-i="${i}" aria-label="✕ ${esc(tx('lzPt',i+1))}">✕</button></li>`).join('')}</ol>`:`<p class="lz-h">${esc(tx('lzNoPts'))}</p>`;
+  let res='';
+  if(!lzPos()) res=`<p class="lz-h">${esc(tx('lzNeed'))}</p>`;
+  else if(!R.length) res=`<p class="lz-none">${esc(tx('lzNoFit'))}</p>`;
+  else { const it=(r,i)=>{ const [k,id]=r.key.split(':'), pc=Math.round(r.fit*100), good=r.good.map(lzItNm), tests=(k==='n'||k==='r')&&window.STX?stFor(k,id).slice(0,3):[];
+      return `<div class="lz-it${i===0?' lz-first':''}"><div class="lz-top"><div><span class="lz-ty">${esc(TY[k])}</span><b>${i+1}. ${esc(lesTitle(r.key))}</b></div><span class="lz-pc">${pc}%</span></div>
+      <span class="prg-bar lz-bar"><i style="width:${pc}%"></i></span>
+      ${good.length?`<p class="lz-g">✓ <b>${esc(tx('lzGood'))}</b> ${esc(good.join(tx('sep')))}</p>`:''}
+      ${r.bad.length?`<ul class="lz-b">${r.bad.map(b=>`<li>✗ ${esc(lzBadTx(b))}</li>`).join('')}</ul>`:''}
+      <div class="st-ls"><button type="button" class="st-l lz-show" data-k="${r.key}" aria-pressed="${LOC.on3d===r.key}">${esc(tx('lzShow'))}</button><button type="button" class="st-l lz-sim" data-k="${r.key}">${esc(tx('lzSim'))}</button>${tests.map(t=>`<button type="button" class="st-l stc" data-st="${t}">🧪 ${esc(stT(t)[0])}</button>`).join('')}</div></div>`; };
+    const nx=pro?lzNext(R):null;
+    res=(pro?R:R.slice(0,1)).map(it).join('')+(!pro&&R.length>1?`<button type="button" class="lz-lock" id="lzLock">🔒 ${esc(tx('lzLock'))} <span>(+${R.length-1})</span></button>`:'')
+      +(nx?`<div class="lz-next"><span>💡 ${esc(tx('lzNext',lesTitle(nx.a),lesTitle(nx.b),nx.t==='m'?lzCap(M[nx.k]):lzCap(RF[nx.k])))}</span><button type="button" class="st-l" id="lzGo" data-f="${nx.t}:${nx.k}">${esc(tx('lzGo'))}</button></div>`:''); }
+  el.innerHTML=lesHead()+`<p class="lz-intro">${esc(tx('lzIntro'))}</p>
+  <div class="lz-ex"><span class="lbl">${esc(tx('lzExH'))}</span>${Object.keys(LZ_EX).map(k=>`<button type="button" class="st-o lz-e" data-e="${k}">${esc(EX[k])}</button>`).join('')}<button type="button" class="st-o lz-clr" id="lzClr">↺ ${esc(tx('lzClear'))}</button></div>
+  <div class="lz-res" id="lzRes"><h4>${esc(tx('lzRes'))}</h4>${res}</div>
+  <section class="lz-sec"><h4>${esc(tx('lzStr'))}</h4><p class="lz-h">${esc(tx('lzStrH'))}</p>
+   <div class="lbl">${esc(tx('lzUL'))}</div><div class="lz-cs">${LZ_MV.slice(0,LZ_NUL).map(chip).join('')}</div>
+   <div class="lbl">${esc(tx('lzLL'))}</div><div class="lz-cs">${LZ_MV.slice(LZ_NUL).map(chip).join('')}</div></section>
+  <section class="lz-sec"><h4>${esc(tx('lzSens'))}</h4><p class="lz-h">${esc(tx('lzSensH'))}</p>
+   <div class="lz-tap" role="group">${[['numb','lzTapN'],['ok','lzTapO'],['off','lzTapX']].map(([k,t])=>`<button type="button" data-t="${k}" aria-pressed="${LOC.tap===k}"><i class="${k}"></i>${esc(tx(t))}</button>`).join('')}</div>${pts}</section>
+  <section class="lz-sec"><h4>${esc(tx('lzRefl'))}</h4><p class="lz-h">${esc(tx('lzRflH'))}</p>${LZ_RF.map(rfRow).join('')}</section>
+  <section class="lz-sec"><h4>${esc(tx('lzOther'))}</h4><div class="lz-cs">${LZ_SG.map(k=>`<button type="button" class="lz-c lz-s" data-sg="${k}" data-s="${LOC.s[k]?'w':''}" aria-pressed="${!!LOC.s[k]}">${esc(S[k])}</button>`).join('')}</div></section>
+  <div class="les-lg">${lesLegend().replace(/^<div class="les-lg">|<\/div>$/g,'')}<span><i style="background:#ff2d78;border-radius:50%"></i>${esc(tx('lzTapN'))}</span><span><i style="background:#1f9d55;border-radius:50%"></i>${esc(tx('lzTapO'))}</span></div>
+  <p class="st-n">${esc(tx('lzSide'))} ${esc(tx('lzDisc'))}</p>`;
+  el.scrollTop=sc; LOC.flash=null; lesWire(el);
+  el.querySelectorAll('.lz-c[data-mv]').forEach(b=>b.onclick=()=>{ const k=b.dataset.mv, s=LOC.m[k]; if(!s) LOC.m[k]='w'; else if(s==='w') LOC.m[k]='n'; else delete LOC.m[k]; lzChanged(); });
+  el.querySelectorAll('.lz-r').forEach(b=>b.onclick=()=>{ const k=b.dataset.rf, v=b.dataset.v; if(LOC.r[k]===v) delete LOC.r[k]; else LOC.r[k]=v; lzChanged(); });
+  el.querySelectorAll('.lz-s').forEach(b=>b.onclick=()=>{ const k=b.dataset.sg; if(LOC.s[k]) delete LOC.s[k]; else LOC.s[k]=1; lzChanged(); });
+  el.querySelectorAll('.lz-tap button').forEach(b=>b.onclick=()=>{ LOC.tap=b.dataset.t; lzRender(); lzNow(lzRank()); if(LOC.tap!=='off'&&innerWidth<=700) document.getElementById('viewer').scrollIntoView({block:'start',behavior:RM?'auto':'smooth'}); });
+  el.querySelectorAll('.lz-px').forEach(b=>b.onclick=()=>{ LOC.pts.splice(+b.dataset.i,1); lzChanged(); });
+  el.querySelectorAll('.lz-e').forEach(b=>b.onclick=()=>{ const e=LZ_EX[b.dataset.e]; LOC.m=Object.assign({},e.m); LOC.r=Object.assign({},e.r||{}); LOC.s=Object.assign({},e.s||{}); LOC.pts=[]; lzChanged(); const r=document.getElementById('lzRes'); if(r) r.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'}); });
+  el.querySelector('#lzClr').onclick=()=>{ LOC.m={}; LOC.r={}; LOC.s={}; LOC.pts=[]; lzChanged(); };
+  el.querySelectorAll('.lz-show').forEach(b=>b.onclick=()=>{ lzShow(b.dataset.k,true); lzChanged(true); if(innerWidth<=700) document.getElementById('viewer').scrollIntoView({block:'start',behavior:RM?'auto':'smooth'}); });
+  el.querySelectorAll('.lz-sim').forEach(b=>b.onclick=()=>{ locHide(); lesApply(b.dataset.k); });
+  const lk=el.querySelector('#lzLock'); if(lk) lk.onclick=()=>paywall('loc');
+  const go=el.querySelector('#lzGo'); if(go) go.onclick=()=>{ LOC.flash=go.dataset.f; lzRender(); const f=el.querySelector('.lz-flash'); if(f) f.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'}); }; }
+window.locShow=locShow;
+window.__loc={LOC,vOf:(id,i)=>{ const li=IDS.indexOf(id), L=[]; for(let v=0;v<posA.count;v++) if(LAB[v]===li&&posA.getX(v)>0.001) L.push(v); return L[Math.floor((i||0.5)*L.length)]; },scr:v=>{ const p=new THREE.Vector3(posA.getX(v),posA.getY(v),posA.getZ(v)); skin.updateMatrixWorld(); p.project(camera); const r=renderer.domElement.getBoundingClientRect(); return [r.left+(p.x+1)/2*r.width, r.top+(1-p.y)/2*r.height]; },look:v=>{ const c=new THREE.Vector3(posA.getX(v),posA.getY(v),posA.getZ(v)); flyTo(c,c.clone().add(new THREE.Vector3(0.25,0.05,0.6))); },rank:lzRank,score:lzScore,ex:k=>{ const e=LZ_EX[k]; LOC.m=Object.assign({},e.m); LOC.r=Object.assign({},e.r||{}); LOC.s=Object.assign({},e.s||{}); LOC.pts=[]; return lzRank().map(r=>[r.key,Math.round(r.fit*100)]); },tapV:(v,k)=>{ LOC.pts.push({v:lzMirror(v),k:k||'numb',p:[posA.getX(v),posA.getY(v),posA.getZ(v)]}); lzChanged(); return lzRank().map(r=>[r.key,Math.round(r.fit*100)]); }};
 
 /* ================= 11ζ. Εύρος κίνησης αρθρώσεων: ρυθμιστικό γωνίας και οι μύες που δουλεύουν ================= */
 // Φυσιολογικό εύρος: AAOS (Greene & Heckman 1994). Μύες (κύριοι κινητές): Kendall, Neumann, Moore.
@@ -3094,6 +3323,7 @@ renderer.domElement.addEventListener('pointerleave',()=>{ tipEl.style.display='n
 renderer.domElement.addEventListener('pointerdown',ev=>{ downAt=[ev.clientX,ev.clientY]; });
 renderer.domElement.addEventListener('pointerup',ev=>{ if(!downAt) return; const moved=Math.hypot(ev.clientX-downAt[0],ev.clientY-downAt[1]); downAt=null; if(moved>(ev.pointerType==='touch'?12:5)) return; if(document.body.classList.contains('uioff')){ f3dUi(true); return; } if(innerWidth<700){ const L=document.getElementById('layers'); if(L&&L.open) L.open=false; }
   if(LES&&LES[0]==='z'){ const h=pick(ev); if(h&&h.mp) qzTap(h.mp); return; }
+  if(LES&&LES[0]==='l'&&LOC.tap!=='off'){ locTap(ev); return; }
   if(PLAY) endPlay(); const h=pick(ev);
   if(h&&h.what==='nerve'){ nervSelect(h.nid); return; }
   if(h&&h.what==='org'){ orgPick(h.oi); return; }
@@ -3491,7 +3721,7 @@ const APP_VER='0.9.0-beta', FB_CFG={ beta:true, web3:'a32adc73-8623-44e0-9a32-4f
   f('obT').textContent=tx('obT'); f('obSub').textContent=tx('obSub'); f('obFoot').textContent=tx('obFoot'); f('obClose').textContent=tx('obClose'); f('obTourBtn').textContent='▶ '+tx('obTour');
   const openD=id=>{ const d=f(id); if(d){ d.open=true; d.scrollIntoView({block:'nearest'}); } };
   const ACT={ root:()=>{ const c=document.querySelector('#chips [data-id="L5"]'); if(c) c.click(); }, mus:()=>{ const i=MUSC.find(i=>/^biceps brachii/i.test(i.en||''))||MUSC.find(i=>/deltoid/i.test(i.en||'')); if(i) applyHash('m='+mslug(i)); }, nerve:()=>applyHash('n=rad'), rom:()=>applyHash('rom=sh_abd'), les:()=>applyHash('les=n:rad'),
-    case:()=>caseShow(), quiz:()=>qzShow(true), test:()=>stShow('slr'), rhb:()=>rhbShow(null), prn:()=>prnShow(), lay:()=>openD('layers'), listen:()=>openD('listen') };
+    loc:()=>locShow(), case:()=>caseShow(), quiz:()=>qzShow(true), test:()=>stShow('slr'), rhb:()=>rhbShow(null), prn:()=>prnShow(), lay:()=>openD('layers'), listen:()=>openD('listen') };
   const F=tx('obF');
   f('obGrid').innerHTML=Object.keys(ACT).filter(k=>F[k]).map(k=>`<button type="button" class="obc" data-k="${k}"><span class="oi" aria-hidden="true">${F[k][0]}</span><b>${esc(F[k][1])}</b><span>${esc(F[k][2])}</span></button>`).join('');
   f('obGrid').addEventListener('click',e=>{ const b=e.target.closest('.obc'); if(!b) return; dlg.close(); if(innerWidth<=700) f('viewer').scrollIntoView({block:'start'}); try{ ACT[b.dataset.k](); }catch(err){} });
