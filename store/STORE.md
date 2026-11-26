@@ -40,7 +40,7 @@
    - ενεργοποίησε Pages (main, root) και πρόσθεσε ένα κενό αρχείο `.nojekyll`, γιατί αλλιώς το GitHub κρύβει τους φακέλους που αρχίζουν με τελεία,
    - βάλε το `assetlinks.json` στο `.well-known/assetlinks.json`.
    Μετά την πρώτη ανάρτηση στο Play, πρόσθεσε στο ίδιο αρχείο και το SHA-256 από **Play Console → Test and release → App integrity → App signing**. Το πρότυπο `assetlinks.template.json` δείχνει πού μπαίνει. Αυτό το βήμα μπορώ να το κάνω εγώ, αν φτιάξεις το αποθετήριο και μου πεις.
-5. Στο Play Console: Create app, ανέβασε το `.aab`, και συμπλήρωσε τα κείμενα από το `listing.md`, τα στιγμιότυπα από `screenshots/android/`, την πολιτική απορρήτου, το Data safety («No data collected») και την ηλικιακή διαβάθμιση.
+5. Στο Play Console: Create app, ανέβασε το `.aab`, και συμπλήρωσε τα κείμενα από το `listing.md`, τα στιγμιότυπα από `screenshots/android/`, την πολιτική απορρήτου, το Data safety (όπως γράφει το `listing.md`: μόνο τα μηνύματα του κουμπιού 💬) και την ηλικιακή διαβάθμιση.
 6. **Προσοχή:** οι νέοι προσωπικοί λογαριασμοί πρέπει πρώτα να κάνουν κλειστή δοκιμή (closed testing) με τουλάχιστον 12 δοκιμαστές για 14 συνεχόμενες μέρες. Μετά ζητάς έγκριση για production. Συμφοιτητές σου είναι ιδανικοί δοκιμαστές.
 
 Πλεονέκτημα αυτού του δρόμου: κάθε αλλαγή που ανεβαίνει στο GitHub Pages φτάνει αμέσως και στην εφαρμογή του Play, χωρίς νέα έκδοση.
@@ -59,7 +59,7 @@
    npm run ios
    ```
    Ανοίγει το Xcode. Διάλεξε την ομάδα σου (Signing & Capabilities), μετά **Product → Archive → Distribute App → App Store Connect**.
-4. Στο App Store Connect: νέα εφαρμογή με Bundle ID `com.mariostrouthos.anatomy3d`, κείμενα από το `listing.md`, στιγμιότυπα από `screenshots/ios/`, πολιτική απορρήτου, App Privacy «Data Not Collected». Μετά Submit for Review.
+4. Στο App Store Connect: νέα εφαρμογή με Bundle ID `com.mariostrouthos.anatomy3d`, κείμενα από το `listing.md`, στιγμιότυπα από `screenshots/ios/`, πολιτική απορρήτου, App Privacy (όπως γράφει το `listing.md`). Μετά Submit for Review.
 
 **Κίνδυνος απόρριψης (κανόνας 4.2):** η Apple απορρίπτει εφαρμογές που είναι απλώς μια ιστοσελίδα σε πλαίσιο. Γι' αυτό το έργο Capacitor βάζει όλη την εφαρμογή και τη βιβλιοθήκη 3D μέσα στο πακέτο, ώστε να δουλεύει χωρίς ίντερνετ. Το 3D μοντέλο, τα κουίζ και η προσομοίωση βοηθούν. Αν παρ' όλα αυτά απορριφθεί, απαντάς στον έλεγχο εξηγώντας ότι είναι εργαλείο μελέτης που δουλεύει offline. Συχνά αρκεί.
 
