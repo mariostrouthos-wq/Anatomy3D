@@ -2330,7 +2330,7 @@ function stRender(){ const el=document.getElementById('detail'); if(LMODE!=='tes
 function stShow(id){ stLoad(()=>stApply(id&&STBY[id]?id:ST.id)); }
 window.stShow=stShow;
 // σύνδεσμοι προς τα πρωτόκολλα αποκατάστασης της ίδιας περιοχής (αν υπάρχουν)
-function stRhb(t){ let L=[]; try{ L=window.rhbFor?window.rhbFor(t[1])||[]:[]; }catch(e){} if(!L.length) return '';
+function stRhb(t){ let L=[]; try{ L=window.rhbFor?window.rhbFor(t[1],t[0])||[]:[]; }catch(e){} if(!L.length) return '';
   return `<div class="st-ls"><span class="lbl">🏋️ ${esc(tx('stRhb'))}</span>${L.map(r=>`<button type="button" class="st-l st-r" data-r="${esc(r.id)}">${esc(r.name||r.id)}</button>`).join('')}</div>`; }
 // κουμπιά «🧪 Τεστ» στις κάρτες μυός και νεύρου
 function stChips(ids){ if(!ids.length||!window.STX) return ''; return `<div class="romm st-c"><span class="lbl">🧪 ${esc(tx('stRel'))}</span>${ids.map(i=>`<button type="button" class="romc stc" data-st="${i}">${esc(stT(i)[0])}</button>`).join('')}</div>`; }
