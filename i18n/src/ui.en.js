@@ -227,5 +227,21 @@ joints:{"sho": "Shoulder joint (glenohumeral)", "elb": "Elbow joint", "wri": "Wr
  proWeb:"Pro is purchased inside the Android and iPhone app.",
  proOk:"Thank you! Pro is unlocked.",
  proErr:"The purchase did not complete. Please try again.",
- proNone:"No purchase found to restore."
+ proNone:"No purchase found to restore.",
+ fbBtn:"Feedback",
+ fbBeta:"Beta version",
+ fbT:"Send a suggestion or report a mistake",
+ fbIntro:"This is a beta version. Every comment helps make it better before the final release.",
+ fbCat:"Topic",
+ fbCats:{"bug": "Something doesn’t work", "anat": "Anatomical or clinical error", "idea": "Idea or suggestion", "tr": "Translation", "other": "Other"},
+ fbMsg:"Message",
+ fbPh:"Describe what you saw or what you would like…",
+ fbMail:"Email for a reply (optional)",
+ fbCtx:"Include what I am looking at (screen, language, version, device)",
+ fbSend:"Send",
+ fbCancel:"Cancel",
+ fbOk:"Thank you! Your message was sent.",
+ fbQueued:"No connection. Your message was saved and will be sent when you are back online.",
+ fbSaved:"Your message was saved on this device. Sending will be switched on soon.",
+ fbEmpty:"Please write a message first."
 })

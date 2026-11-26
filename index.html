@@ -211,7 +211,23 @@ const UI_EL={
  proWeb:"Η έκδοση Pro αγοράζεται μέσα στην εφαρμογή για Android και iPhone.",
  proOk:"Ευχαριστώ! Η έκδοση Pro ξεκλείδωσε.",
  proErr:"Η αγορά δεν ολοκληρώθηκε. Δοκίμασε ξανά.",
- proNone:"Δεν βρέθηκε αγορά για επαναφορά."
+ proNone:"Δεν βρέθηκε αγορά για επαναφορά.",
+ fbBtn:"Πρόταση",
+ fbBeta:"Δοκιμαστική έκδοση",
+ fbT:"Στείλε πρόταση ή λάθος",
+ fbIntro:"Είναι δοκιμαστική έκδοση (beta). Κάθε σχόλιο βοηθά να γίνει καλύτερη πριν την τελική έκδοση.",
+ fbCat:"Τι αφορά",
+ fbCats:{"bug": "Κάτι δεν δουλεύει", "anat": "Ανατομικό ή κλινικό λάθος", "idea": "Ιδέα ή πρόταση", "tr": "Μετάφραση", "other": "Άλλο"},
+ fbMsg:"Μήνυμα",
+ fbPh:"Γράψε τι είδες ή τι θα ήθελες να υπάρχει…",
+ fbMail:"Email για απάντηση (προαιρετικό)",
+ fbCtx:"Στείλε και τι βλέπω τώρα (οθόνη, γλώσσα, έκδοση, συσκευή)",
+ fbSend:"Αποστολή",
+ fbCancel:"Άκυρο",
+ fbOk:"Ευχαριστώ! Το μήνυμα στάλθηκε.",
+ fbQueued:"Δεν υπάρχει σύνδεση. Το μήνυμα κρατήθηκε και θα σταλεί μόλις συνδεθείς.",
+ fbSaved:"Το μήνυμα κρατήθηκε στη συσκευή. Η αποστολή ενεργοποιείται σύντομα.",
+ fbEmpty:"Γράψε πρώτα ένα μήνυμα."
 };
 const GREEK=/[Ͱ-Ͽἀ-῿]/;
 /* ρίζες: Α5 → C5, Θ1 → T1, Ο4 → L4, Ι1 → S1, Κ1 → Co1 (για τις άλλες γλώσσες) */
@@ -393,6 +409,18 @@ td.lv small{display:block;font-family:var(--f-mono);font-weight:500;font-size:11
 
 
 
+
+/* Beta + προτάσεις */
+.beta{flex:none;margin-top:12px;font:800 11px/1 system-ui,sans-serif;letter-spacing:.08em;color:#1b1020;background:linear-gradient(135deg,#ffb85c,#ff86ad);border-radius:6px;padding:4px 6px}
+.fbb{flex:none;height:40px;white-space:nowrap;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:inherit;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.fbd{border:1px solid var(--line);border-radius:16px;padding:0;width:min(520px,calc(100vw - 24px));background:var(--surface);color:inherit;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.fbd::backdrop{background:rgba(5,8,12,.6)}
+.fbd form{display:grid;gap:12px;padding:18px}.fbd h2{margin:0;font-size:19px}.fbi{margin:0;font-size:14px;color:var(--muted)}
+.fbd label{display:grid;gap:4px;font-weight:600;font-size:14px}.fbd label.fbc{display:flex;gap:8px;align-items:center;font-weight:400}
+.fbd select,.fbd textarea,.fbd input[type=email]{font:inherit;font-weight:400;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.fbd textarea{resize:vertical;min-height:110px}.fbs{margin:0;font-weight:600}.fbs:empty{display:none}
+.fbbtns{display:flex;gap:8px;justify-content:flex-end}.fbgo{background:#3d7fe0!important;color:#fff!important;border-color:#3d7fe0!important}
+@media (max-width:700px){.fbb{height:36px;padding:0 9px;font-size:15px}.fbb .fbl{display:none}.beta{margin-top:0;font-size:10px;padding:3px 5px}}
 /* Pro */
 .pw{display:grid;gap:12px}.pw-h{display:flex;align-items:center;gap:10px}.pw-h h2{flex:1;margin:0;font-size:20px}.pw-b{background:linear-gradient(135deg,#ffb85c,#ff86ad);color:#1b1020;font-weight:800;font-size:12px;border-radius:6px;padding:3px 7px;letter-spacing:.06em}
 .pw-why{margin:0;padding:10px 12px;border-radius:10px;background:#ffd16622;border:1px solid #ffd16666;font-weight:600}
@@ -478,7 +506,7 @@ body.f3d.uioff .tb.views,body.f3d.uioff .layers,body.f3d.uioff .hint,body.f3d.ui
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="toprow"><h1>Ανατομία σε 3D: ρίζες, δερμοτόμια και μύες</h1><label class="langw" title="Γλώσσα · Language"><span aria-hidden="true">🌐</span><select id="langSel" aria-label="Γλώσσα · Language"></select></label></div>
+    <div class="toprow"><h1>Ανατομία σε 3D: ρίζες, δερμοτόμια και μύες</h1><span class="beta" id="betaTag" title="Δοκιμαστική έκδοση">BETA</span><button type="button" class="fbb" id="fbBtn">💬 Πρόταση</button><label class="langw" title="Γλώσσα · Language"><span aria-hidden="true">🌐</span><select id="langSel" aria-label="Γλώσσα · Language"></select></label></div>
     <p data-t="intro">Γύρισε το σώμα, κάνε ζουμ και διάλεξε μια ρίζα. Η ρίζα φωτίζεται από τον νωτιαίο μυελό ως το τρήμα εξόδου, ακολουθεί την πορεία του νεύρου, χρωματίζει το δερμοτόμιο της και ανάβει τους μύες που νευρώνει (μυοτόμιο). Πάτα έναν από τους <b id="musCount">…</b> μύες του πραγματικού ανατομικού μοντέλου για να δεις το νεύρο, τις ρίζες του και την κίνηση που εκτελεί.</p>
     <div class="legend" id="legend"></div>
   </header>
@@ -647,6 +675,15 @@ body.f3d.uioff .tb.views,body.f3d.uioff .layers,body.f3d.uioff .hint,body.f3d.ui
   <p class="foot own" data-t="own">© 2026 Mario Strouthos. Με επιφύλαξη παντός δικαιώματος. Ο κώδικας, τα κείμενα, οι ερωτήσεις, τα κλινικά περιστατικά, ο σχεδιασμός και το λογότυπο ανήκουν στον δημιουργό· απαγορεύεται η αντιγραφή ή αναδημοσίευση χωρίς γραπτή άδεια. Τα ανατομικά μοντέλα και οι βιβλιοθήκες τρίτων (three.js, three-mesh-bvh: MIT) διατηρούν τις δικές τους άδειες, όπως αναφέρονται παραπάνω. <a href="privacy.html" target="_blank" rel="noopener">Πολιτική απορρήτου</a></p>
 </div>
 
+<dialog id="fbDlg" class="fbd"><form method="dialog" id="fbForm">
+  <h2 id="fbT">Στείλε πρόταση ή λάθος</h2><p class="fbi" id="fbIntro"></p>
+  <label><span id="fbCatL">Τι αφορά</span><select id="fbCat"></select></label>
+  <label><span id="fbMsgL">Μήνυμα</span><textarea id="fbMsg" rows="5" maxlength="4000"></textarea></label>
+  <label><span id="fbMailL">Email</span><input type="email" id="fbMail" autocomplete="email"></label>
+  <label class="fbc"><input type="checkbox" id="fbCtx" checked> <span id="fbCtxL"></span></label>
+  <p class="fbs" id="fbStat" aria-live="polite"></p>
+  <div class="fbbtns"><button type="button" class="vb" id="fbCancel">Άκυρο</button><button type="submit" class="vb fbgo" id="fbSend">Αποστολή</button></div>
+</form></dialog>
 <div id="printSheets" aria-hidden="true"></div>
 <script>
 {
@@ -2770,6 +2807,33 @@ function paywall(why){ if(ROM) romExit(); if(LES) lesExit(); if(PRN){ PRN=false;
   const _chips=romChips; romChips=function(info){ const h=_chips(info); return isPro()?h:h.replace(/<button type="button" class="romc" data-k="([^"]+)">/g,(m,k)=>PRO_CFG.freeRom.has(k)?m:m.replace('class="romc"','class="romc lock"')); };
   const _prn=prnShow; prnShow=function(){ if(!isPro()){ paywall('prn'); return; } return _prn.apply(this,arguments); };
   lnBtn.addEventListener('click',e=>{ if(!isPro()&&!LN){ e.stopImmediatePropagation(); paywall('ln'); } },true); }
+
+/* ================= 13ι. Beta: κουμπί προτάσεων ================= */
+// Τα μηνύματα στέλνονται μέσω Web3Forms (FB_CFG.web3) ή ανοίγουν email (FB_CFG.mailto). Χωρίς σύνδεση μένουν στη συσκευή και στέλνονται αργότερα.
+const APP_VER='0.9.0-beta', FB_CFG={ beta:true, web3:'', mailto:'' };
+{ const dlg=document.getElementById('fbDlg'), f=id=>document.getElementById(id), stat=t=>{ f('fbStat').textContent=t||''; };
+  if(!FB_CFG.beta){ f('betaTag').hidden=true; }
+  f('betaTag').title=tx('fbBeta');
+  const C=tx('fbCats'); f('fbCat').innerHTML=Object.keys(C).map(k=>`<option value="${k}">${esc(C[k])}</option>`).join('');
+  f('fbBtn').innerHTML='💬<span class="fbl"> '+esc(tx('fbBtn'))+'</span>'; f('fbBtn').title=tx('fbT'); f('fbBtn').setAttribute('aria-label',tx('fbT')); f('fbT').textContent=tx('fbT'); f('fbIntro').textContent=tx('fbIntro'); f('fbCatL').textContent=tx('fbCat'); f('fbMsgL').textContent=tx('fbMsg');
+  f('fbMsg').placeholder=tx('fbPh'); f('fbMailL').textContent=tx('fbMail'); f('fbCtxL').textContent=tx('fbCtx'); f('fbCancel').textContent=tx('fbCancel'); f('fbSend').textContent=tx('fbSend');
+  const ctx=()=>{ const sel=(nowEl.hidden?'':(nowTxt.querySelector('b')||{}).textContent)||''; return { ver:APP_VER, lang:LANG, view:location.hash.slice(1)||'-', selected:sel, root:window.currentRoot()||'-',
+    screen:innerWidth+'x'+innerHeight+'@'+(devicePixelRatio||1), app:NATIVE?window.Capacitor.getPlatform():'web', pro:isPro(), ua:navigator.userAgent.slice(0,160), time:new Date().toISOString() }; };
+  const queue=()=>{ try{ return JSON.parse(LS.get('v3dFbQ')||'[]'); }catch(e){ return []; } };
+  async function post(m){ const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({access_key:FB_CFG.web3, subject:`[3D Anatomy ${APP_VER}] ${m.cat}`, from_name:'3D Anatomy Ultimate beta', email:m.mail||undefined, message:m.msg+(m.ctx?'\n\n---\n'+Object.entries(m.ctx).map(([k,v])=>k+': '+v).join('\n'):'')})});
+    const j=await r.json().catch(()=>({})); if(!r.ok||j.success===false) throw new Error('fb '+r.status); }
+  async function flush(){ if(!FB_CFG.web3||!navigator.onLine) return; let Q=queue(); while(Q.length){ try{ await post(Q[0]); Q.shift(); LS.set('v3dFbQ',JSON.stringify(Q)); }catch(e){ break; } } }
+  addEventListener('online',flush); setTimeout(flush,4000);
+  f('fbBtn').addEventListener('click',()=>{ stat(''); f('fbSend').disabled=false; if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open',''); setTimeout(()=>f('fbMsg').focus(),50); });
+  f('fbCancel').addEventListener('click',()=>dlg.close());
+  f('fbForm').addEventListener('submit',async e=>{ e.preventDefault(); const msg=f('fbMsg').value.trim(); if(!msg){ stat(tx('fbEmpty')); f('fbMsg').focus(); return; }
+    const m={cat:f('fbCat').selectedOptions[0].text, msg, mail:f('fbMail').value.trim(), ctx:f('fbCtx').checked?ctx():null}; f('fbSend').disabled=true;
+    const done=t=>{ stat(t); f('fbMsg').value=''; setTimeout(()=>{ if(dlg.open) dlg.close(); },1800); };
+    if(FB_CFG.web3){ try{ await post(m); done(tx('fbOk')); }catch(err){ const Q=queue(); Q.push(m); LS.set('v3dFbQ',JSON.stringify(Q)); done(tx('fbQueued')); } return; }
+    if(FB_CFG.mailto){ const body=m.msg+(m.ctx?'\n\n---\n'+Object.entries(m.ctx).map(([k,v])=>k+': '+v).join('\n'):''); location.href='mailto:'+FB_CFG.mailto+'?subject='+encodeURIComponent('[3D Anatomy '+APP_VER+'] '+m.cat)+'&body='+encodeURIComponent(body); done(tx('fbOk')); return; }
+    const Q=queue(); Q.push(m); LS.set('v3dFbQ',JSON.stringify(Q)); done(tx('fbSaved')); });
+}
 
 window.V3D={show};
 show(window.currentRoot()||'C5'); ready=true; if(lastBox) focusBox(lastBox);

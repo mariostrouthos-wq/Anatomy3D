@@ -227,5 +227,21 @@ joints:{"sho": "Articulation de l’épaule (glénohumérale)", "elb": "Articula
  proWeb:"Pro s’achète dans l’application Android et iPhone.",
  proOk:"Merci ! Pro est débloqué.",
  proErr:"L’achat n’a pas abouti. Réessayez.",
- proNone:"Aucun achat à restaurer."
+ proNone:"Aucun achat à restaurer.",
+ fbBtn:"Suggestion",
+ fbBeta:"Version bêta",
+ fbT:"Envoyer une suggestion ou une erreur",
+ fbIntro:"Ceci est une version bêta. Chaque commentaire aide à l’améliorer avant la version finale.",
+ fbCat:"Sujet",
+ fbCats:{"bug": "Quelque chose ne marche pas", "anat": "Erreur anatomique ou clinique", "idea": "Idée ou suggestion", "tr": "Traduction", "other": "Autre"},
+ fbMsg:"Message",
+ fbPh:"Décrivez ce que vous avez vu ou ce que vous aimeriez…",
+ fbMail:"E-mail pour une réponse (facultatif)",
+ fbCtx:"Inclure ce que je regarde (écran, langue, version, appareil)",
+ fbSend:"Envoyer",
+ fbCancel:"Annuler",
+ fbOk:"Merci ! Votre message a été envoyé.",
+ fbQueued:"Pas de connexion. Le message est conservé et sera envoyé dès votre retour en ligne.",
+ fbSaved:"Le message est conservé sur cet appareil. L’envoi sera bientôt activé.",
+ fbEmpty:"Écrivez d’abord un message."
 })

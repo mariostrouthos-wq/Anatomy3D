@@ -227,5 +227,21 @@ joints:{"sho": "Articulación del hombro (glenohumeral)", "elb": "Articulación 
  proWeb:"Pro se compra dentro de la app para Android y iPhone.",
  proOk:"¡Gracias! Pro está desbloqueado.",
  proErr:"La compra no se completó. Inténtalo de nuevo.",
- proNone:"No se encontró ninguna compra para restaurar."
+ proNone:"No se encontró ninguna compra para restaurar.",
+ fbBtn:"Sugerencias",
+ fbBeta:"Versión beta",
+ fbT:"Envía una sugerencia o un error",
+ fbIntro:"Es una versión beta. Cada comentario ayuda a mejorarla antes de la versión final.",
+ fbCat:"Tema",
+ fbCats:{"bug": "Algo no funciona", "anat": "Error anatómico o clínico", "idea": "Idea o sugerencia", "tr": "Traducción", "other": "Otro"},
+ fbMsg:"Mensaje",
+ fbPh:"Describe lo que viste o lo que te gustaría…",
+ fbMail:"Email para responderte (opcional)",
+ fbCtx:"Incluir lo que estoy viendo (pantalla, idioma, versión, dispositivo)",
+ fbSend:"Enviar",
+ fbCancel:"Cancelar",
+ fbOk:"¡Gracias! Tu mensaje se envió.",
+ fbQueued:"Sin conexión. El mensaje se guardó y se enviará cuando vuelvas a estar en línea.",
+ fbSaved:"El mensaje se guardó en este dispositivo. El envío se activará pronto.",
+ fbEmpty:"Escribe primero un mensaje."
 })

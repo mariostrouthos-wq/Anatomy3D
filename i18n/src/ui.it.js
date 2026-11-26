@@ -227,5 +227,21 @@ joints:{"sho": "Articolazione della spalla (glenomerale)", "elb": "Articolazione
  proWeb:"Pro si acquista nell’app per Android e iPhone.",
  proOk:"Grazie! Pro è sbloccato.",
  proErr:"L’acquisto non è stato completato. Riprova.",
- proNone:"Nessun acquisto da ripristinare."
+ proNone:"Nessun acquisto da ripristinare.",
+ fbBtn:"Suggerimenti",
+ fbBeta:"Versione beta",
+ fbT:"Invia un suggerimento o un errore",
+ fbIntro:"È una versione beta. Ogni commento aiuta a migliorarla prima della versione finale.",
+ fbCat:"Argomento",
+ fbCats:{"bug": "Qualcosa non funziona", "anat": "Errore anatomico o clinico", "idea": "Idea o suggerimento", "tr": "Traduzione", "other": "Altro"},
+ fbMsg:"Messaggio",
+ fbPh:"Descrivi cosa hai visto o cosa vorresti…",
+ fbMail:"Email per una risposta (facoltativa)",
+ fbCtx:"Includi ciò che sto guardando (schermata, lingua, versione, dispositivo)",
+ fbSend:"Invia",
+ fbCancel:"Annulla",
+ fbOk:"Grazie! Il messaggio è stato inviato.",
+ fbQueued:"Nessuna connessione. Il messaggio è stato salvato e verrà inviato appena sarai online.",
+ fbSaved:"Il messaggio è salvato su questo dispositivo. L’invio sarà attivato a breve.",
+ fbEmpty:"Scrivi prima un messaggio."
 })

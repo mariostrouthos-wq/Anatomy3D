@@ -227,5 +227,21 @@ joints:{"sho": "Articulação do ombro (glenoumeral)", "elb": "Articulação do 
  proWeb:"O Pro compra-se dentro da app para Android e iPhone.",
  proOk:"Obrigado! O Pro está desbloqueado.",
  proErr:"A compra não foi concluída. Tenta novamente.",
- proNone:"Nenhuma compra encontrada para restaurar."
+ proNone:"Nenhuma compra encontrada para restaurar.",
+ fbBtn:"Sugestão",
+ fbBeta:"Versão beta",
+ fbT:"Envia uma sugestão ou um erro",
+ fbIntro:"É uma versão beta. Cada comentário ajuda a melhorá-la antes da versão final.",
+ fbCat:"Tema",
+ fbCats:{"bug": "Algo não funciona", "anat": "Erro anatómico ou clínico", "idea": "Ideia ou sugestão", "tr": "Tradução", "other": "Outro"},
+ fbMsg:"Mensagem",
+ fbPh:"Descreve o que viste ou o que gostarias…",
+ fbMail:"Email para resposta (opcional)",
+ fbCtx:"Incluir o que estou a ver (ecrã, idioma, versão, dispositivo)",
+ fbSend:"Enviar",
+ fbCancel:"Cancelar",
+ fbOk:"Obrigado! A mensagem foi enviada.",
+ fbQueued:"Sem ligação. A mensagem foi guardada e será enviada quando voltares a estar online.",
+ fbSaved:"A mensagem foi guardada neste dispositivo. O envio será ativado em breve.",
+ fbEmpty:"Escreve primeiro uma mensagem."
 })

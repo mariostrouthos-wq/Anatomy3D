@@ -227,5 +227,21 @@ joints:{"sho": "Omuz eklemi (glenohumeral)", "elb": "Dirsek eklemi", "wri": "El 
  proWeb:"Pro, Android ve iPhone uygulamasının içinden satın alınır.",
  proOk:"Teşekkürler! Pro açıldı.",
  proErr:"Satın alma tamamlanmadı. Tekrar dene.",
- proNone:"Geri yüklenecek satın alma bulunamadı."
+ proNone:"Geri yüklenecek satın alma bulunamadı.",
+ fbBtn:"Öneri",
+ fbBeta:"Beta sürümü",
+ fbT:"Öneri veya hata gönder",
+ fbIntro:"Bu bir beta sürümü. Her yorum, son sürümden önce onu iyileştirmeye yardımcı olur.",
+ fbCat:"Konu",
+ fbCats:{"bug": "Bir şey çalışmıyor", "anat": "Anatomik veya klinik hata", "idea": "Fikir veya öneri", "tr": "Çeviri", "other": "Diğer"},
+ fbMsg:"Mesaj",
+ fbPh:"Ne gördüğünü veya ne istediğini yaz…",
+ fbMail:"Yanıt için e-posta (isteğe bağlı)",
+ fbCtx:"Şu an gördüğümü de ekle (ekran, dil, sürüm, cihaz)",
+ fbSend:"Gönder",
+ fbCancel:"İptal",
+ fbOk:"Teşekkürler! Mesajın gönderildi.",
+ fbQueued:"Bağlantı yok. Mesaj kaydedildi, çevrimiçi olduğunda gönderilecek.",
+ fbSaved:"Mesaj bu cihazda saklandı. Gönderme yakında açılacak.",
+ fbEmpty:"Önce bir mesaj yaz."
 })

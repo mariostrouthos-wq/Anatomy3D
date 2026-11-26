@@ -227,5 +227,21 @@ joints:{"sho": "肩关节 (盂肱关节)", "elb": "肘关节", "wri": "腕关节
  proWeb:"Pro 需在 Android 和 iPhone 应用内购买。",
  proOk:"谢谢！Pro 已解锁。",
  proErr:"购买未完成，请重试。",
- proNone:"未找到可恢复的购买。"
+ proNone:"未找到可恢复的购买。",
+ fbBtn:"反馈",
+ fbBeta:"测试版",
+ fbT:"发送建议或错误",
+ fbIntro:"这是测试版。每条反馈都能帮助我们在正式版前改进它。",
+ fbCat:"类别",
+ fbCats:{"bug": "有功能无法使用", "anat": "解剖或临床错误", "idea": "想法或建议", "tr": "翻译", "other": "其他"},
+ fbMsg:"内容",
+ fbPh:"描述你看到的问题或希望增加的内容…",
+ fbMail:"用于回复的邮箱（可选）",
+ fbCtx:"附上当前所见（画面、语言、版本、设备）",
+ fbSend:"发送",
+ fbCancel:"取消",
+ fbOk:"谢谢！消息已发送。",
+ fbQueued:"无网络连接。消息已保存，联网后将自动发送。",
+ fbSaved:"消息已保存在本设备上，发送功能即将开启。",
+ fbEmpty:"请先填写内容。"
 })
