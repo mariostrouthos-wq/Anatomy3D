@@ -2677,10 +2677,10 @@ const RHB_META=[
 const RHBBY=Object.fromEntries(RHB_META.map(m=>[m[0],m]));
 const RHB_BTN={el:'🏋️ Αποκατάσταση',en:'🏋️ Rehab',es:'🏋️ Rehabilitación',fr:'🏋️ Rééducation',de:'🏋️ Reha',it:'🏋️ Riabilitazione',pt:'🏋️ Reabilitação',ru:'🏋️ Реабилитация',tr:'🏋️ Rehabilitasyon',ar:'🏋️ التأهيل',zh:'🏋️ 康复'};
 const rhbBtn=document.getElementById('rhbBtn'); rhbBtn.textContent=RHB_BTN[LANG]||RHB_BTN.en;
-const RHB_LANGS=['el','en']; // γλώσσες με δικό τους rehab/<γλώσσα>.js· οι άλλες δείχνουν τα αγγλικά
+const RHB_LANGS=['el','en','es','fr','de','it','pt','ru','tr','ar','zh']; // γλώσσες με δικό τους rehab/<γλώσσα>.js· οι άλλες δείχνουν τα αγγλικά
 var RHB=null; const RHBS={reg:'',q:'',ph:{}};
 let rhbLoading=null;
-function rhbLoad(cb){ if(window.RHB_TX) return cb(); if(rhbLoading){ rhbLoading.push(cb); return; } rhbLoading=[cb]; const done=()=>{ const q=rhbLoading; rhbLoading=null; q.forEach(f=>f()); }; cb=done; const add=(l,fb)=>{ const sc=document.createElement('script'); sc.src='rehab/'+l+'.js?v=1'; sc.onload=()=>cb(); sc.onerror=()=>fb?fb():cb(); document.head.appendChild(sc); };
+function rhbLoad(cb){ if(window.RHB_TX) return cb(); if(rhbLoading){ rhbLoading.push(cb); return; } rhbLoading=[cb]; const done=()=>{ const q=rhbLoading; rhbLoading=null; q.forEach(f=>f()); }; cb=done; const add=(l,fb)=>{ const sc=document.createElement('script'); sc.src='rehab/'+l+'.js?v=2'; sc.onload=()=>cb(); sc.onerror=()=>fb?fb():cb(); document.head.appendChild(sc); };
   const l=RHB_LANGS.includes(LANG)?LANG:'en'; add(l,l==='el'?null:()=>add('el',null)); }
 const rhbU=k=>(window.RHB_TX&&RHB_TX.ui[k])||k;
 const rhbMus=nm=>MUSC.find(i=>i.name===nm)||MUSC.find(i=>i.name.startsWith(nm+' – '));
