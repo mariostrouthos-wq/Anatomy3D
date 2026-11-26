@@ -2810,7 +2810,7 @@ function paywall(why){ if(ROM) romExit(); if(LES) lesExit(); if(PRN){ PRN=false;
 
 /* ================= 13ι. Beta: κουμπί προτάσεων ================= */
 // Τα μηνύματα στέλνονται μέσω Web3Forms (FB_CFG.web3) ή ανοίγουν email (FB_CFG.mailto). Χωρίς σύνδεση μένουν στη συσκευή και στέλνονται αργότερα.
-const APP_VER='0.9.0-beta', FB_CFG={ beta:true, web3:'', mailto:'' };
+const APP_VER='0.9.0-beta', FB_CFG={ beta:true, web3:'a32adc73-8623-44e0-9a32-4fb180357529', mailto:'' };
 { const dlg=document.getElementById('fbDlg'), f=id=>document.getElementById(id), stat=t=>{ f('fbStat').textContent=t||''; };
   if(!FB_CFG.beta){ f('betaTag').hidden=true; }
   f('betaTag').title=tx('fbBeta');
