@@ -28,7 +28,7 @@
   var h=document.documentElement; h.lang=L; h.dir=L==='ar'?'rtl':'ltr';
   window.I18N={ui:{},data:{}};
   if(/[?&]collect=1/.test(location.search)) window.__collect=new Set();
-  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=20"><\/script>');
+  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=21"><\/script>');
 })();
 </script>
 <script>
@@ -269,7 +269,28 @@ const UI_EL={
  mapHow:"Πώς",
  mapResp:"Φυσιολογική απάντηση",
  mapPos:"Θετικό σημαίνει",
- rfx:{"bic": ["Δικεφάλου", "Αγκώνας λυγισμένος περίπου 90°. Βάζεις τον αντίχειρά σου πάνω στον τένοντα του δικεφάλου στον αγκωνιαίο βόθρο και χτυπάς τον αντίχειρα.", "Σύσπαση του δικεφάλου και κάμψη του αγκώνα."], "brd": ["Βραχιονοκερκιδικό", "Αντιβράχιο σε μέση θέση, ακουμπισμένο στην κοιλιά. Χτυπάς την κερκίδα 3–5 εκ. πάνω από τη στυλοειδή απόφυση.", "Κάμψη του αγκώνα με ελαφρύ υπτιασμό."], "tri": ["Τρικεφάλου", "Ο βραχίονας στηρίζεται και το αντιβράχιο κρέμεται με τον αγκώνα στις 90°. Χτυπάς τον τένοντα λίγο πάνω από το ωλέκρανο.", "Σύσπαση του τρικεφάλου και έκταση του αγκώνα."], "pat": ["Επιγονατιδικό", "Καθιστός με τις κνήμες να κρέμονται ελεύθερα. Χτυπάς τον επιγονατιδικό τένοντα, κάτω από την επιγονατίδα.", "Σύσπαση του τετρακεφάλου και έκταση του γόνατος."], "ham": ["Έσω οπίσθιων μηριαίων", "Γόνατο ελαφρά λυγισμένο. Βάζεις το δάχτυλό σου στον τένοντα του ημιτενοντώδη, πίσω και έσω από το γόνατο, και το χτυπάς.", "Σύσπαση των έσω οπίσθιων μηριαίων. Χρήσιμο για τη ρίζα Ο5, που δεν έχει άλλο αντανακλαστικό."], "ach": ["Αχίλλειο", "Φέρνεις την ποδοκνημική σε ελαφριά ραχιαία κάμψη με το χέρι σου στο πέλμα. Χτυπάς τον αχίλλειο τένοντα λίγο πάνω από την πτέρνα.", "Πελματιαία κάμψη της ποδοκνημικής."], "abd": ["Κοιλιακά", "Ύπτιος με χαλαρή κοιλιά. Γρατζουνάς ελαφρά το δέρμα από έξω προς τα μέσα, πάνω και κάτω από τον ομφαλό.", "Ο ομφαλός κινείται προς το ερέθισμα. Πάνω από τον ομφαλό Θ8–Θ10, κάτω από αυτόν Θ10–Θ12."], "cre": ["Κρεμαστηριακό", "Ελαφρύ γρατζούνισμα στην έσω επιφάνεια του άνω μηρού (σε άνδρες).", "Ανύψωση του όρχι της ίδιας πλευράς."], "pla": ["Πελματιαίο", "Σέρνεις ένα αμβλύ αντικείμενο στο έξω χείλος του πέλματος, από την πτέρνα προς τα δάχτυλα, και μετά εγκάρσια κάτω από τα δάχτυλα.", "Κάμψη των δακτύλων προς τα κάτω."], "ana": ["Πρωκτικό", "Ελαφρύ τσίμπημα ή γρατζούνισμα του δέρματος γύρω από τον πρωκτό.", "Σύσπαση του έξω σφιγκτήρα. Σημαντικό όταν υπάρχει υποψία βλάβης κώνου ή ιππουρίδας."], "bab": ["Σημείο Babinski", "Όπως στο πελματιαίο: ερέθισμα στο έξω χείλος του πέλματος.", "Ο μεγάλος δάχτυλος εκτείνεται προς τα πάνω και τα άλλα ανοίγουν σαν βεντάλια. Βλάβη ανώτερου κινητικού νευρώνα. Φυσιολογικό μόνο σε βρέφη έως περίπου 1–2 ετών."], "hof": ["Σημείο Hoffmann", "Κρατάς χαλαρό το μέσο δάχτυλο και τινάζεις απότομα το νύχι του προς τα κάτω.", "Κάμψη του αντίχειρα και του δείκτη. Ένδειξη βλάβης ανώτερου κινητικού νευρώνα, π.χ. αυχενική μυελοπάθεια."], "clo": ["Κλόνος ποδοκνημικής", "Με το γόνατο ελαφρά λυγισμένο, κάνεις απότομη ραχιαία κάμψη της ποδοκνημικής και την κρατάς.", "Ρυθμικοί παλμοί πελματιαίας κάμψης. Πάνω από 3 παλμοί σημαίνει βλάβη ανώτερου κινητικού νευρώνα."]}
+ rfx:{"bic": ["Δικεφάλου", "Αγκώνας λυγισμένος περίπου 90°. Βάζεις τον αντίχειρά σου πάνω στον τένοντα του δικεφάλου στον αγκωνιαίο βόθρο και χτυπάς τον αντίχειρα.", "Σύσπαση του δικεφάλου και κάμψη του αγκώνα."], "brd": ["Βραχιονοκερκιδικό", "Αντιβράχιο σε μέση θέση, ακουμπισμένο στην κοιλιά. Χτυπάς την κερκίδα 3–5 εκ. πάνω από τη στυλοειδή απόφυση.", "Κάμψη του αγκώνα με ελαφρύ υπτιασμό."], "tri": ["Τρικεφάλου", "Ο βραχίονας στηρίζεται και το αντιβράχιο κρέμεται με τον αγκώνα στις 90°. Χτυπάς τον τένοντα λίγο πάνω από το ωλέκρανο.", "Σύσπαση του τρικεφάλου και έκταση του αγκώνα."], "pat": ["Επιγονατιδικό", "Καθιστός με τις κνήμες να κρέμονται ελεύθερα. Χτυπάς τον επιγονατιδικό τένοντα, κάτω από την επιγονατίδα.", "Σύσπαση του τετρακεφάλου και έκταση του γόνατος."], "ham": ["Έσω οπίσθιων μηριαίων", "Γόνατο ελαφρά λυγισμένο. Βάζεις το δάχτυλό σου στον τένοντα του ημιτενοντώδη, πίσω και έσω από το γόνατο, και το χτυπάς.", "Σύσπαση των έσω οπίσθιων μηριαίων. Χρήσιμο για τη ρίζα Ο5, που δεν έχει άλλο αντανακλαστικό."], "ach": ["Αχίλλειο", "Φέρνεις την ποδοκνημική σε ελαφριά ραχιαία κάμψη με το χέρι σου στο πέλμα. Χτυπάς τον αχίλλειο τένοντα λίγο πάνω από την πτέρνα.", "Πελματιαία κάμψη της ποδοκνημικής."], "abd": ["Κοιλιακά", "Ύπτιος με χαλαρή κοιλιά. Γρατζουνάς ελαφρά το δέρμα από έξω προς τα μέσα, πάνω και κάτω από τον ομφαλό.", "Ο ομφαλός κινείται προς το ερέθισμα. Πάνω από τον ομφαλό Θ8–Θ10, κάτω από αυτόν Θ10–Θ12."], "cre": ["Κρεμαστηριακό", "Ελαφρύ γρατζούνισμα στην έσω επιφάνεια του άνω μηρού (σε άνδρες).", "Ανύψωση του όρχι της ίδιας πλευράς."], "pla": ["Πελματιαίο", "Σέρνεις ένα αμβλύ αντικείμενο στο έξω χείλος του πέλματος, από την πτέρνα προς τα δάχτυλα, και μετά εγκάρσια κάτω από τα δάχτυλα.", "Κάμψη των δακτύλων προς τα κάτω."], "ana": ["Πρωκτικό", "Ελαφρύ τσίμπημα ή γρατζούνισμα του δέρματος γύρω από τον πρωκτό.", "Σύσπαση του έξω σφιγκτήρα. Σημαντικό όταν υπάρχει υποψία βλάβης κώνου ή ιππουρίδας."], "bab": ["Σημείο Babinski", "Όπως στο πελματιαίο: ερέθισμα στο έξω χείλος του πέλματος.", "Ο μεγάλος δάχτυλος εκτείνεται προς τα πάνω και τα άλλα ανοίγουν σαν βεντάλια. Βλάβη ανώτερου κινητικού νευρώνα. Φυσιολογικό μόνο σε βρέφη έως περίπου 1–2 ετών."], "hof": ["Σημείο Hoffmann", "Κρατάς χαλαρό το μέσο δάχτυλο και τινάζεις απότομα το νύχι του προς τα κάτω.", "Κάμψη του αντίχειρα και του δείκτη. Ένδειξη βλάβης ανώτερου κινητικού νευρώνα, π.χ. αυχενική μυελοπάθεια."], "clo": ["Κλόνος ποδοκνημικής", "Με το γόνατο ελαφρά λυγισμένο, κάνεις απότομη ραχιαία κάμψη της ποδοκνημικής και την κρατάς.", "Ρυθμικοί παλμοί πελματιαίας κάμψης. Πάνω από 3 παλμοί σημαίνει βλάβη ανώτερου κινητικού νευρώνα."]},
+ mhHide:"✂️ Κρύψε", mhHideT:"Κρύψε αυτόν τον μυ για να δεις τι είναι από κάτω", mhDig:"🔍 Δείξε τον", mhDigT:"Κρύψε μόνο τους μύες που τον σκεπάζουν",
+ mhN:"Κρυμμένοι μύες: {0}", mhUndo:"↶ Αναίρεση", mhAll:"Εμφάνιση όλων", mhLay:"Στρώση", mhL1:"επιφανειακός", mhL2:"μέσος", mhL3:"εν τω βάθει",
+ mhDug:"Κρύφτηκαν {0} μύες που τον σκεπάζουν: {1}", mhNone:"Από αυτή τη μεριά δεν τον σκεπάζει άλλος μυς.", mhGone:"Κρύφτηκε: {0}. Το «↶ Αναίρεση» τον φέρνει πίσω.",
+ cmpL:"Διαμέρισμα", cmpMem:"Μύες", qzDeep:"Και εν τω βάθει μύες (κρύβονται αυτόματα οι μύες που τους σκεπάζουν)",
+ comp:{"armA":["Πρόσθιο διαμέρισμα βραχίονα","Μυοδερματικό νεύρο (Α5–Α6)","Κάμψη αγκώνα, υπτιασμός (δικέφαλος), κάμψη ώμου"],
+ "armP":["Οπίσθιο διαμέρισμα βραχίονα","Κερκιδικό νεύρο (Α6–Α8)","Έκταση αγκώνα"],
+ "faA":["Πρόσθιο διαμέρισμα αντιβραχίου (καμπτήρες)","Μέσο νεύρο· ωλένιο για τον ωλένιο καμπτήρα του καρπού και το ωλένιο μισό του εν τω βάθει καμπτήρα","Κάμψη καρπού και δακτύλων, πρηνισμός"],
+ "faP":["Οπίσθιο διαμέρισμα αντιβραχίου (εκτείνοντες)","Κερκιδικό νεύρο και ο εν τω βάθει κλάδος του (οπίσθιο διάμεσο νεύρο)","Έκταση καρπού και δακτύλων, υπτιασμός"],
+ "then":["Θέναρ","Μέσο νεύρο (θεναρικός κλάδος), Α8–Θ1","Αντίθεση, απαγωγή και κάμψη του αντίχειρα"],
+ "hyp":["Υποθέναρ","Ωλένιο νεύρο (εν τω βάθει κλάδος), Α8–Θ1","Απαγωγή, κάμψη και αντίθεση του μικρού δακτύλου"],
+ "rot":["Στροφικό πετάλιο","Υπερπλάτιο, μασχαλιαίο και υποπλάτια νεύρα (Α5–Α6)","Κρατούν την κεφαλή του βραχιονίου στη γλήνη· στροφή του ώμου"],
+ "glu":["Γλουτιαία χώρα","Άνω και κάτω γλουτιαίο νεύρο και κλάδοι του ιερού πλέγματος (Ο4–Ι2)","Έκταση, απαγωγή και στροφή του ισχίου· σταθερή λεκάνη στη βάδιση"],
+ "thA":["Πρόσθιο διαμέρισμα μηρού","Μηριαίο νεύρο (Ο2–Ο4)","Έκταση γόνατος, κάμψη ισχίου"],
+ "thM":["Έσω διαμέρισμα μηρού (προσαγωγοί)","Θυροειδές νεύρο (Ο2–Ο4)· ο κτενίτης και από το μηριαίο, ο μέγας προσαγωγός και από το ισχιακό","Προσαγωγή ισχίου"],
+ "thP":["Οπίσθιο διαμέρισμα μηρού (οπίσθιοι μηριαίοι)","Ισχιακό νεύρο, κνημιαίο σκέλος· η βραχεία κεφαλή του δικεφάλου από το κοινό περονιαίο (Ο5–Ι2)","Κάμψη γόνατος, έκταση ισχίου"],
+ "lgA":["Πρόσθιο διαμέρισμα κνήμης","Εν τω βάθει περονιαίο νεύρο (Ο4–Ο5)","Ραχιαία κάμψη της ποδοκνημικής, έκταση δακτύλων"],
+ "lgL":["Έξω διαμέρισμα κνήμης","Επιπολής περονιαίο νεύρο (Ο5–Ι1)","Εκστροφή του ποδιού"],
+ "lgS":["Οπίσθιο επιπολής διαμέρισμα κνήμης","Κνημιαίο νεύρο (Ι1–Ι2)","Πελματιαία κάμψη της ποδοκνημικής"],
+ "lgD":["Οπίσθιο εν τω βάθει διαμέρισμα κνήμης","Κνημιαίο νεύρο (Ο5–Ι2)","Κάμψη δακτύλων, αναστροφή, στήριξη της ποδικής καμάρας"],
+ "abd":["Πρόσθιο κοιλιακό τοίχωμα","Θωρακικά νεύρα Θ7–Θ12, λαγονοϋπογάστριο και λαγονοβουβωνικό (Ο1)","Κάμψη και στροφή κορμού, αύξηση της ενδοκοιλιακής πίεσης"],
+ "ere":["Ορθωτήρες της σπονδυλικής στήλης","Οπίσθιοι κλάδοι των νωτιαίων νεύρων","Έκταση και πλάγια κάμψη της σπονδυλικής στήλης"]}
 };
 const GREEK=/[Ͱ-Ͽἀ-῿]/;
 /* ρίζες: Α5 → C5, Θ1 → T1, Ο4 → L4, Ι1 → S1, Κ1 → Co1 (για τις άλλες γλώσσες) */
@@ -356,7 +377,7 @@ html:not([lang=el]) td.lv small{display:none}
 .srch{height:40px;min-width:220px;flex:1 1 220px;max-width:340px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(16,24,32,.72);color:#e6ecf2;font-size:16px}
 .srch::placeholder{color:#93a1b2}
 .now{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;z-index:3;display:flex;gap:8px;align-items:center;max-width:min(640px,calc(100% - 24px));background:rgba(14,21,29,.9);border:1px solid #ffd16655;border-radius:12px;padding:6px 6px 6px 12px;font-size:14px;line-height:1.35}
-.now[hidden],.now .vb[hidden]{display:none}.now .ph{display:inline-block;background:#ffd16633;color:#ffd166;border-radius:6px;padding:0 6px;font-weight:600;font-size:12px}.now .ph:empty{display:none}.oi{font-weight:700}.oi::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:0}.oi.o{color:#ff7a6e}.oi.o::before{background:#e5483c}.oi.i{color:#7fb0ff}.oi.i::before{background:#3c7fe6}.tip .oi.o{color:#c0392b}.tip .oi.i{color:#2563c9}.sysh{margin-top:8px;padding-top:8px;border-top:1px solid #ffffff22;font-weight:600}.sw{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:middle}.sysn{font-size:12px;opacity:.75;max-width:240px}.now b{color:#ffd166}.en{font-style:italic;opacity:.8;font-size:.92em}.now .vb{height:36px;flex:none}
+.now[hidden],.now .vb[hidden]{display:none}.mhbar{position:absolute;right:12px;top:118px;z-index:4;display:flex;gap:6px;align-items:center;background:rgba(14,21,29,.9);border:1px solid #6d9df055;border-radius:12px;padding:5px 6px 5px 10px;font-size:13px;color:#dfe8f5}.mhbar[hidden]{display:none}.mhbar .vb{height:32px;padding:0 10px;font-size:13px}.mlay{display:inline-block;background:#6d9df022;color:#9cc0ff;border-radius:6px;padding:0 6px;font-size:12px;font-weight:600}.cmpc{all:unset;cursor:pointer;display:inline-block;background:#3fbf8f22;color:#7fe0b8;border:1px solid #3fbf8f55;border-radius:6px;padding:0 6px;font-size:12px;font-weight:600;margin-inline-start:4px}.cmpc:focus-visible{outline:2px solid #7fe0b8}.now .ph{display:inline-block;background:#ffd16633;color:#ffd166;border-radius:6px;padding:0 6px;font-weight:600;font-size:12px}.now .ph:empty{display:none}.oi{font-weight:700}.oi::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:0}.oi.o{color:#ff7a6e}.oi.o::before{background:#e5483c}.oi.i{color:#7fb0ff}.oi.i::before{background:#3c7fe6}.tip .oi.o{color:#c0392b}.tip .oi.i{color:#2563c9}.sysh{margin-top:8px;padding-top:8px;border-top:1px solid #ffffff22;font-weight:600}.sw{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:middle}.sysn{font-size:12px;opacity:.75;max-width:240px}.now b{color:#ffd166}.en{font-style:italic;opacity:.8;font-size:.92em}.now .vb{height:36px;flex:none}
 @media (max-width:1300px){.now{bottom:auto;top:60px;left:12px;transform:none}}
 .layers{position:absolute;left:12px;bottom:12px;z-index:2;background:rgba(14,21,29,.82);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 12px;display:grid;gap:2px;font-size:14px;max-width:calc(100% - 24px)}
 .listen{left:auto;right:12px;width:min(300px,calc(100% - 24px));box-sizing:border-box}.listen select,.listen input[type=range]{min-width:0;max-width:100%}.listen label{flex-wrap:wrap}.listen:not([open]){width:auto}.lnb{display:flex;gap:6px;margin-top:6px}.lnb .big{flex:1;height:52px;font-size:17px;font-weight:700;background:#2563c9cc}.lnb .vb{height:52px;min-width:52px;font-size:18px}.vb[aria-pressed=true]{background:#2563c9cc}.layers[open]{max-height:calc(100% - 124px);overflow:auto}
@@ -580,7 +601,7 @@ body.f3d.uioff .tb.views,body.f3d.uioff .layers,body.f3d.uioff .hint,body.f3d.ui
        max-height:40%;overflow:auto;align-items:flex-start;padding:10px 8px 10px 14px;font-size:15px;line-height:1.45;-webkit-overflow-scrolling:touch}
   .now #nowTxt{flex:1;min-width:0}
   .now .vb{height:44px;position:sticky;top:0}
-  .now:has(#nowBone:not([hidden])){flex-wrap:wrap;gap:6px}.now:has(#nowBone:not([hidden])) #nowTxt{flex:1 1 100%;order:2}.now:has(#nowBone:not([hidden])) .vb{position:static}.now:has(#nowBone:not([hidden])) #nowClose{margin-inline-start:auto}
+  .now:has(#nowBone:not([hidden]),#nowHide:not([hidden])){flex-wrap:wrap;gap:6px}.now:has(#nowBone:not([hidden]),#nowHide:not([hidden])) #nowTxt{flex:1 1 100%;order:2}.now:has(#nowBone:not([hidden]),#nowHide:not([hidden])) .vb{position:static}.now:has(#nowBone:not([hidden]),#nowHide:not([hidden])) #nowClose{margin-inline-start:auto}
   .layers{left:8px;bottom:8px;max-width:none;font-size:15px}
   .layers[open]{left:0;right:0;bottom:0;width:auto!important;max-height:62%;border-radius:18px 18px 0 0;padding:6px 16px 18px;z-index:5;box-shadow:0 -10px 30px rgba(0,0,0,.45)}
   .layers summary{min-height:44px;font-size:15px}
@@ -626,7 +647,7 @@ body.f3d.uioff .tb.views,body.f3d.uioff .layers,body.f3d.uioff .hint,body.f3d.ui
         </div>
         <div class="srow"><button type="button" class="vb rootb" id="rootBtn" aria-haspopup="dialog"><span class="rbl">Ρίζα</span><b id="rootCur">–</b><span class="rbc" aria-hidden="true">▾</span></button><input class="srch" id="musSearch" list="musList" placeholder="Βρες μυ ή νεύρο…" aria-label="Αναζήτηση μυός"><datalist id="musList"></datalist><button class="vb ico" id="detBtn" type="button" aria-pressed="true">📋</button><button class="vb ico" id="uiBtn" type="button">👁</button><button class="vb ico" id="fsBtn" type="button" aria-pressed="false">⛶</button></div>
       </div>
-      <div class="now" id="now" data-s="half" hidden><button class="grab" id="nowGrab" type="button"></button><span id="nowTxt"></span><button class="vb" id="nowBone" type="button" aria-pressed="false" hidden>🦴 Δες στο οστό</button><button class="vb" id="nowAgain">Ξανά</button><button class="vb" id="nowLink" type="button">🔗</button><button class="vb" id="nowClose" aria-label="Κλείσιμο">✕</button></div>
+      <div class="now" id="now" data-s="half" hidden><button class="grab" id="nowGrab" type="button"></button><span id="nowTxt"></span><button class="vb" id="nowBone" type="button" aria-pressed="false" hidden>🦴 Δες στο οστό</button><button class="vb" id="nowHide" type="button" hidden>✂️ Κρύψε</button><button class="vb" id="nowDig" type="button" hidden>🔍 Δείξε τον</button><button class="vb" id="nowAgain">Ξανά</button><button class="vb" id="nowLink" type="button">🔗</button><button class="vb" id="nowClose" aria-label="Κλείσιμο">✕</button></div><div class="mhbar" id="mhBar" hidden><span id="mhTxt"></span><button class="vb" id="mhUndo" type="button">↶ Αναίρεση</button><button class="vb" id="mhAll" type="button">Εμφάνιση όλων</button></div>
       <details class="layers" id="layers">
         <summary>Στρώματα</summary>
         <label><input type="checkbox" id="lySkin" checked> Δέρμα και δερμοτόμια</label>
@@ -1546,14 +1567,65 @@ function spindleGeo(a,b,r,flat,out){
   const g=new THREE.LatheGeometry(prof,16).toNonIndexed(); const y=B.clone().sub(A).normalize(), z=v3(out).normalize(); z.addScaledVector(y,-z.dot(y)).normalize();
   const x=new THREE.Vector3().crossVectors(y,z); g.applyMatrix4(new THREE.Matrix4().makeBasis(x,y,z.multiplyScalar(flat)).setPosition(A));
   const p=g.attributes.position.array; return {pos:p, idx:Array.from({length:p.length/3},(_,i)=>i), A, B}; }
+const SK=buildGroup('skin'), BN=buildGroup('bone'), BNG=BN.geo;
+// Πλατιοί σχηματικοί μύες: αντί για «άτρακτο», ένα φύλλο που ακολουθεί το δέρμα από μέσα (προβολή περιγράμματος πάνω στο δέρμα).
+// [προβολή, περίγραμμα ή δακτύλιος (δεξιά πλευρά), βάθος κάτω από το δέρμα, μέγιστο πάχος, πλάτος λέπτυνσης στις άκρες, βήμα πλέγματος, τένοντας(u,v)]
+// front: (x,y) με ακτίνες από εμπρός · back: (x,y) από πίσω · side: (z,y) από το πλάι · top: (x,z) από πάνω. Μονάδες: μέτρα.
+const PATCH={
+ 'Πλατύς ραχιαίος':['back',[[0.012,0.985],[0.03,1.1],[0.06,1.19],[0.095,1.235],[0.13,1.28],[0.148,1.325],[0.166,1.31],[0.17,1.22],[0.162,1.1],[0.142,1.0],[0.1,0.972],[0.05,0.968]],0.004,0.009,0.025,0.006,(u,v)=>u<0.07&&v<1.1?Math.min(1,(0.07-u)/0.02)*Math.min(1,(1.1-v)/0.03):0],
+ 'Ορθός κοιλιακός':['front',[[0.008,0.905],[0.03,0.905],[0.055,1.0],[0.07,1.12],[0.085,1.24],[0.075,1.27],[0.035,1.265],[0.008,1.25]],0.0025,0.012,0.015,0.005,(u,v)=>Math.max(...[1.075,1.15,1.21].map(y=>Math.exp(-(((v-y)/0.0045)**2))))*0.6],
+ 'Έσω λοξός κοιλιακός':['front',[[0.06,0.93],[0.1,0.92],[0.14,0.98],[0.15,1.06],[0.13,1.16],[0.09,1.17],[0.07,1.08],[0.06,0.99]],0.014,0.006,0.02,0.006,(u,v)=>u<0.08?Math.min(1,(0.08-u)/0.015):0],
+ 'Εγκάρσιος κοιλιακός':['front',[[0.045,0.93],[0.1,0.92],[0.15,0.99],[0.155,1.1],[0.13,1.2],[0.08,1.22],[0.05,1.15],[0.045,1.0]],0.02,0.004,0.02,0.006,(u,v)=>u<0.07?Math.min(1,(0.07-u)/0.015):0],
+ 'Μασητήρας':['side',[[0.008,1.6],[0.048,1.6],[0.044,1.55],[0.03,1.515],[0.002,1.515],[-0.006,1.535],[0,1.575]],-0.0005,0.009,0.01,0.003,null],
+ 'Κροταφίτης':['side',[[-0.065,1.645],[-0.055,1.685],[-0.02,1.705],[0.02,1.705],[0.045,1.675],[0.05,1.635],[0.04,1.605],[0.02,1.6],[0.008,1.62],[0.005,1.645]],-0.0005,0.005,0.012,0.003,null],
+ 'Μετωπιαίος':['front',[[0.004,1.645],[0.05,1.64],[0.06,1.67],[0.055,1.715],[0.03,1.735],[0.004,1.74]],-0.0004,0.0022,0.008,0.003,(u,v)=>v>1.715?Math.min(1,(v-1.715)/0.012):0],
+ 'Σφιγκτήρας των βλεφάρων':['front',{c:[0.033,1.627],o:[0.027,0.022],i:[0.014,0.005]},0.0015,0.0028,0.006,0.002,null],
+ 'Σφιγκτήρας του στόματος':['front',{c:[0,1.556],o:[0.03,0.018],i:[0.021,0.003],half:1},0.002,0.005,0.006,0.002,null],
+ 'Βραχύς εκτείνων τους δακτύλους (ποδιού)':['top',[[0.105,0.035],[0.126,0.04],[0.122,0.065],[0.112,0.1],[0.076,0.1],[0.082,0.075],[0.095,0.045]],0.003,0.005,0.008,0.003,(u,v)=>v>0.07?Math.min(1,(v-0.07)/0.012):0]};
+function polySD(P,u,v){ let d=1e9, ins=false; for(let i=0,j=P.length-1;i<P.length;j=i++){ const [ax,ay]=P[j],[bx,by]=P[i];
+    if(((ay>v)!==(by>v))&&(u<(bx-ax)*(v-ay)/(by-ay)+ax)) ins=!ins;
+    const ex=bx-ax, ey=by-ay, t=Math.max(0,Math.min(1,((u-ax)*ex+(v-ay)*ey)/(ex*ex+ey*ey))); d=Math.min(d,Math.hypot(u-ax-ex*t,v-ay-ey*t)); }
+  return ins?d:-d; } // θετικό μέσα: απόσταση από το περίγραμμα
+function ringSD(R,u,v){ const e=(r)=>{ const x=(u-R.c[0])/r[0], y=(v-R.c[1])/r[1], k=Math.hypot(x,y); return (k-1)*Math.min(r[0],r[1]); }; let d=Math.min(-e(R.o),e(R.i)); if(R.half) d=Math.min(d,u+0.0005); return d; }
+function patchGeo(def,sg){ const [proj,shape,depth,thick,taper,st,tendF]=def, onBone=depth<0, G_=onBone?BNG:SK.geo, bvh=G_.boundsTree||(G_.computeBoundsTree(),G_.boundsTree);
+  const sd=Array.isArray(shape)?(u,v)=>polySD(shape,u,v):(u,v)=>ringSD(shape,u,v);
+  const pts=Array.isArray(shape)?shape:[[shape.c[0]-shape.o[0],shape.c[1]-shape.o[1]],[shape.c[0]+shape.o[0],shape.c[1]+shape.o[1]]];
+  let u0=1e9,u1=-1e9,v0=1e9,v1=-1e9; pts.forEach(([u,v])=>{ u0=Math.min(u0,u); u1=Math.max(u1,u); v0=Math.min(v0,v); v1=Math.max(v1,v); }); if(!Array.isArray(shape)&&shape.half) u0=0;
+  const nu=Math.ceil((u1-u0)/st)+1, nv=Math.ceil((v1-v0)/st)+1, ray=new THREE.Ray(), nA=new THREE.Vector3(), nB=new THREE.Vector3(), nC=new THREE.Vector3(), pA=new THREE.Vector3(), pB=new THREE.Vector3(), pC=new THREE.Vector3(), nrm=new THREE.Vector3();
+  const SP=G_.attributes.position, SN=G_.attributes.normal;
+  const top=[], bot=[], tnd=[], id=new Int32Array(nu*nv).fill(-1);
+  for(let j=0;j<nv;j++) for(let i=0;i<nu;i++){ let u=u0+i*st, v=v0+j*st, d=sd(u,v); if(d<-st*1.5) continue;
+    if(d<0){ for(let it=0;it<3&&d<0;it++){ const e=1e-4, gu=(sd(u+e,v)-sd(u-e,v))/(2*e), gv=(sd(u,v+e)-sd(u,v-e))/(2*e), g=Math.hypot(gu,gv)||1; u-=gu/g*d; v-=gv/g*d; d=sd(u,v); } d=0; } // οι κορυφές έξω από το περίγραμμα πάνε πάνω του: λεία άκρη
+    if(proj==='front') ray.set(new THREE.Vector3(sg*u,v,1),new THREE.Vector3(0,0,-1)); else if(proj==='back') ray.set(new THREE.Vector3(sg*u,v,-1),new THREE.Vector3(0,0,1));
+    else if(proj==='side') ray.set(new THREE.Vector3(sg*1,v,u),new THREE.Vector3(-sg,0,0)); else ray.set(new THREE.Vector3(sg*u,0.12,v),new THREE.Vector3(0,-1,0));
+    const h=bvh.raycastFirst(ray,THREE.DoubleSide); if(!h) continue; const f=h.face;
+    [[pA,nA,f.a],[pB,nB,f.b],[pC,nC,f.c]].forEach(([p,n,k])=>{ p.fromBufferAttribute(SP,k); n.fromBufferAttribute(SN,k); });
+    THREE.Triangle.getInterpolation(h.point,pA,pB,pC,nA,nB,nC,nrm); nrm.normalize(); if(nrm.dot(ray.direction)>0) nrm.negate();
+    const w=Math.max(0,Math.min(1,d/taper)), th=thick*(0.12+0.88*w*w*(3-2*w));
+    id[j*nu+i]=top.length; if(onBone){ top.push(h.point.clone().addScaledVector(nrm,-depth+th)); bot.push(h.point.clone().addScaledVector(nrm,-depth)); } else { top.push(h.point.clone().addScaledVector(nrm,-depth)); bot.push(h.point.clone().addScaledVector(nrm,-depth-th)); } tnd.push(tendF?Math.max(0,Math.min(1,tendF(u,v))):0); }
+  const cin=(i,j)=>i>=0&&j>=0&&i<nu-1&&j<nv-1&&[id[j*nu+i],id[j*nu+i+1],id[(j+1)*nu+i],id[(j+1)*nu+i+1]].every(x=>x>=0)&&sd(u0+(i+0.5)*st,v0+(j+0.5)*st)>-st*0.75;
+  const n=top.length, pos=new Float32Array(n*6), idx=[], tend=new Float32Array(n*2);
+  for(let k=0;k<n;k++){ pos.set(top[k].toArray(),3*k); pos.set(bot[k].toArray(),3*(n+k)); tend[k]=tend[n+k]=tnd[k]; }
+  // σωστή φορά τριγώνων: η πάνω όψη κοιτάζει προς τα έξω (αντίθετα από την ακτίνα)
+  const tri=(a,b,c)=>idx.push(a,b,c);
+  for(let j=0;j<nv-1;j++) for(let i=0;i<nu-1;i++){ if(!cin(i,j)) continue; const a=id[j*nu+i], b=id[j*nu+i+1], c=id[(j+1)*nu+i], d=id[(j+1)*nu+i+1];
+    tri(a,b,d); tri(a,d,c); tri(n+a,n+d,n+b); tri(n+a,n+c,n+d);
+    // τοιχώματα στα όρια
+    if(!cin(i,j-1)) { tri(a,n+a,n+b); tri(a,n+b,b); } if(!cin(i,j+1)) { tri(c,n+d,n+c); tri(c,d,n+d); }
+    if(!cin(i-1,j)) { tri(a,n+c,n+a); tri(a,c,n+c); } if(!cin(i+1,j)) { tri(b,n+b,n+d); tri(b,n+d,d); } }
+  if(idx.length<60) return null;
+  { const a=idx[0],b=idx[1],c=idx[2], A=top[a], e1=top[b].clone().sub(A), e2=top[c].clone().sub(A); if(e1.cross(e2).dot(ray.direction)>0) for(let k=0;k<idx.length;k+=3){ const t=idx[k+1]; idx[k+1]=idx[k+2]; idx[k+2]=t; } }
+  // μη αναφερόμενες κορυφές δεν πειράζουν· άκρα για συμβατότητα
+  const C=new THREE.Vector3(); top.forEach(p=>C.add(p)); C.multiplyScalar(1/n);
+  return {pos, idx, A:C.clone(), B:C.clone(), tend, patch:true}; }
 const schem=[]; SCHEM.forEach(([name,rs,nerve,act,anim,a,b,r,flat,out])=>[1,-1].forEach(sg=>{
-  const s=spindleGeo([sg*a[0],a[1],a[2]],[sg*b[0],b[1],b[2]],r,flat,[sg*out[0],out[1],out[2]]); s.name=name; s.meta=[name,rs,nerve,act,anim]; s.sg=sg; schem.push(s); }));
-const SK=buildGroup('skin'), BN=buildGroup('bone'), MU=buildGroup('mus',schem);
+  const s=(PATCH[name]&&patchGeo(PATCH[name],sg))||spindleGeo([sg*a[0],a[1],a[2]],[sg*b[0],b[1],b[2]],r,flat,[sg*out[0],out[1],out[2]]); s.name=name; s.meta=[name,rs,nerve,act,anim]; s.sg=sg; schem.push(s); }));
+const MU=buildGroup('mus',schem);
 // οι σχηματικοί μύες μένουν κάτω από το δέρμα (ακτίνα από τον άξονα του μυός προς κάθε κορυφή)
-{ SK.geo.computeBoundsTree(); const bvh=SK.geo.boundsTree, mp=MU.geo.attributes.position;
+{ if(!SK.geo.boundsTree) SK.geo.computeBoundsTree(); const bvh=SK.geo.boundsTree, mp=MU.geo.attributes.position;
   const q=new THREE.Vector3(), c=new THREE.Vector3(), ab=new THREE.Vector3(), ray=new THREE.Ray();
   const px=new THREE.Ray(), inside=pt=>{ px.set(pt,new THREE.Vector3(1,0.013,0.007).normalize()); return bvh.raycast(px,THREE.DoubleSide).length%2===1; };
-  for(const p of MU.info){ if(!p.sch) continue; const {A,B}=p.sch; ab.subVectors(B,A); const L2=ab.lengthSq();
+  for(const p of MU.info){ if(!p.sch||p.sch.patch) continue; const {A,B}=p.sch; ab.subVectors(B,A); const L2=ab.lengthSq();
     for(let v=p.v0;v<p.v0+p.vn;v++){ q.fromBufferAttribute(mp,v); const t=Math.min(0.97,Math.max(0.03,q.clone().sub(A).dot(ab)/L2)); c.copy(A).addScaledVector(ab,t); if(!inside(c)){ if(Math.abs(c.x)>0.2) continue; c.set(0,q.y,q.y>1.5?-0.01:0); }
       const L=q.distanceTo(c); if(L<1e-5) continue; ray.set(c,q.clone().sub(c).divideScalar(L)); const h=bvh.raycastFirst(ray,THREE.DoubleSide);
       const off=q.y>1.5?0.004:0.012; if(h&&h.distance<L+off) mp.setXYZ(v,...c.clone().addScaledVector(ray.direction,Math.max(0.0005,h.distance-off)).toArray()); } }
@@ -1844,6 +1916,7 @@ const TEND=new Float32Array(MU.geo.attributes.position.count), TEND_END=new Int8
         for(let k=0;k<4;k++){ msi.setComponent(v,k,L[k]?L[k][0]:0); msw.setComponent(v,k,L[k]?L[k][1]/tot:0); } }
       nFix++; }); });
   msi.needsUpdate=true; msw.needsUpdate=true; window.__wrapN=nFix; }
+MU.info.forEach(p=>{ if(p.sch&&p.sch.tend) TEND.set(p.sch.tend,p.v0); }); // απονευρώσεις των σχηματικών φύλλων
 // Τένοντες: ανοιχτόχρωμοι (σαν μαργαριτάρι) πάνω στο ίδιο πλέγμα του μυός
 let tendOn=true; const tendU={value:1};
 MU.geo.setAttribute('tend',new THREE.BufferAttribute(TEND,1));
@@ -2030,9 +2103,9 @@ function poseAt(fr,t){ let i=0; while(i<fr.length-2&&t>=fr[i+1][0]) i++;
 let PLAY=null;
 const nowEl=document.getElementById('now'), nowTxt=document.getElementById('nowTxt');
 const sideTxt=sg=>sg>0?' ('+tx('left')+')':sg<0?' ('+tx('right')+')':'';
-function play(info,sg){ if(typeof romOff==='function') romOff(); setHash('m='+mslug(info));
+function play(info,sg){ if(typeof romOff==='function') romOff(); setHash('m='+mslug(info)); if(MHID) mhUnhide(info);
   nowEl.hidden=false; document.getElementById('nowAgain').hidden=false; orgUnpick(); if(typeof nervCur!=='undefined'&&nervCur) nervClear(); nowEl.dataset.idx=MUSC.indexOf(info); nowEl.dataset.sg=sg;
-  nowTxt.innerHTML=`<b>${info.nm}</b>${enSpan(info)}${sideTxt(sg)} · ${info.actT}${info.roots.length?' · '+rng(info.roots):''} · ${info.nerveT}${oiHtml(info)}${info.sch?` · <i>${tx('schem')}</i>`:''}`; if(playTend) nowTxt.innerHTML=`<b class="tn">${tendName(info,playTend)}</b> · ${tx('belongsL')}: `+nowTxt.innerHTML; nowTxt.insertAdjacentHTML('beforeend',romChips(info)+stChips(stFor('m',info))); showAttach(info,sg); if(voiceOn&&!LN) say(playTend?[clean(tendName(info,playTend))+'.',tx('belongsU')+':'].concat(musText(info)):musText(info));
+  nowTxt.innerHTML=`<b>${info.nm}</b>${enSpan(info)}${sideTxt(sg)} · ${info.actT}${info.roots.length?' · '+rng(info.roots):''} · ${info.nerveT}${oiHtml(info)}${info.sch?` · <i>${tx('schem')}</i>`:''}`; if(playTend) nowTxt.innerHTML=`<b class="tn">${tendName(info,playTend)}</b> · ${tx('belongsL')}: `+nowTxt.innerHTML; nowTxt.insertAdjacentHTML('beforeend',mlayChips(info)+romChips(info)+stChips(stFor('m',info))); mhNowBtns(info); showAttach(info,sg); if(voiceOn&&!LN) say(playTend?[clean(tendName(info,playTend))+'.',tx('belongsU')+':'].concat(musText(info)):musText(info));
   const fr=ANIM[info.anim];
   if(PLAY) endPlay(); holdClear();
   if(!fr){ nowTxt.innerHTML+=` · <i>${tx('noAnim')}</i>`; return; }
@@ -2269,7 +2342,7 @@ function lesNames(set){ const a=[...new Set([...set].map(shortNm))].sort((x,y)=>
   return `<ul class="mus">${a.slice(0,30).map(n=>`<li>${esc(n)}</li>`).join('')}${more}</ul>`; }
 function lesOff(){ if(!LES) return; LES=null; LESN=null; lesBtn.setAttribute('aria-pressed','false');
   NG.forEach((g,i)=>{ nervMesh.geometry.groups[i].materialIndex=0; }); musLabs.clear(); }
-function lesExit(){ lesOff(); nowEl.hidden=true; const c=window.currentRoot(); if(c) select(c); }
+function lesExit(){ if(LMODE==='quiz'&&QZ.deep&&peel>=2) setPeel(0); lesOff(); nowEl.hidden=true; const c=window.currentRoot(); if(c) select(c); }
 function lesApply(key,quiet){ if(!/^[nprc]:/.test(key)) return; if(typeof romOff==='function') romOff(); orgUnpick(); clearAttach(); if(PLAY) endPlay(); HOLD=[]; nervClear();
   const [k,id]=key.split(':'); LES=key; if(!quiet) lesLast=key; lesBtn.setAttribute('aria-pressed','true');
   const para=new Set(), weak=new Set(); let bil=false, numb=()=>false, nfam=null;
@@ -2386,16 +2459,26 @@ function caseAnswer(ci,k){ if(CS.ans) return; const c=CASES[ci], ok=k===c[0]; CS
 /* ================= 11στ. Κουίζ «Βρες στο 3D»: δείξε τον μυ πάνω στο μοντέλο ================= */
 var QZ={reg:'all',n:0,ok:0,done:0,target:null,tries:0,state:'ask',vis:null,last:[]};
 // ποιοι μύες φαίνονται από έξω (ακτίνες από εμπρός, πίσω και τα πλάγια)· οι βαθιοί δεν μπαίνουν στο κουίζ
-function qzVisible(){ if(QZ.vis) return QZ.vis; const cnt=new Map(), bvh=MU.geo.boundsTree, bb=BN.geo.boundsTree, r=new THREE.Ray(), st=0.012;
+// οι σχηματικοί μύες μπαίνουν μόνο αν έχουν πραγματικό σχήμα (φύλλο πάνω στο δέρμα ή στο οστό)
+const qzOk=i=>!i.sch||i.parts.every(p=>MU.info[p.gi].sch&&MU.info[p.gi].sch.patch);
+function qzScan(){ const cnt=new Map(), bvh=MU.geo.boundsTree, bb=BN.geo.boundsTree, r=new THREE.Ray(), st=0.012;
   const shoot=(o,d)=>{ r.origin.set(o[0],o[1],o[2]); r.direction.set(d[0],d[1],d[2]); const h=bvh.raycastFirst(r,THREE.DoubleSide); if(!h) return; const hb=bb.raycastFirst(r,THREE.DoubleSide); if(hb&&hb.distance<h.distance) return; const p=partOfFace(h.faceIndex); if(p) cnt.set(p.info,(cnt.get(p.info)||0)+1); };
   for(let y=0.02;y<1.8;y+=st){ for(let x=-0.4;x<=0.4;x+=st){ shoot([x,y,2],[0,0,-1]); shoot([x,y,-2],[0,0,1]); } for(let z=-0.2;z<=0.2;z+=st){ shoot([2,y,z],[-1,0,0]); shoot([-2,y,z],[1,0,0]); } }
-  QZ.vis=new Set(MUSC.filter(i=>!i.sch&&((cnt.get(i)||0)>=12||/^Πλατύς ραχιαίος/.test(i.name)))); return QZ.vis; }
+  return cnt; }
+function qzVisible(){ if(QZ.vis) return QZ.vis; const cnt=qzLevel(0); QZ.vis=new Set(MUSC.filter(i=>qzOk(i)&&((cnt.get(i)||0)>=12||/^Πλατύς ραχιαίος/.test(i.name)))); return QZ.vis; }
+// ορατότητα σε κάθε βάθος του ρυθμιστικού (0 όλοι, 2 χωρίς επιφανειακούς, 3 μόνο οι εν τω βάθει)· οι κρυμμένοι από τον χρήστη δεν μετράνε
+function qzLevel(l){ const sp=peel, sh=MHID; peel=l; MHID=new Set(); applyPeel(); const c=qzScan(); peel=sp; MHID=sh; applyPeel(); return c; }
+// «Και εν τω βάθει»: κάθε μυς παίρνει το μικρότερο βάθος στο οποίο φαίνεται
+function qzDeepMap(){ if(QZ.dm) return QZ.dm; const V=qzVisible(), m=new Map(); V.forEach(i=>m.set(i,0));
+  [2,3].forEach(l=>{ const c=qzLevel(l); MUSC.forEach(i=>{ if(qzOk(i)&&!m.has(i)&&(c.get(i)||0)>=10&&layerOf(i)>=l) m.set(i,l); }); }); QZ.dm=m; return m; }
+function setPeel(l){ peelEl.value=l; peelEl.dispatchEvent(new Event('input')); }
 const qzRec=ok=>{ if(QZ.rec) return; QZ.rec=1; prgRec('q',QZ.target.name,ok); };
-const qzPool=()=>{ const V=qzVisible(); return MUSC.filter(i=>V.has(i)&&(QZ.reg==='all'||regionOf(i)===QZ.reg)); };
+const qzPool=()=>{ const V=QZ.deep?qzDeepMap():qzVisible(); return MUSC.filter(i=>V.has(i)&&(QZ.reg==='all'||regionOf(i)===QZ.reg)); };
 function qzNext(){ const pool=qzPool(); QZ.tries=0; QZ.rec=0; QZ.state='ask'; if(!pool.length){ QZ.target=null; return; }
   let P=pool; if(QZ.wrongOnly){ const W=prgDueWrong(pool,'q',i=>i.name); if(!W.length){ QZ.target=null; QZ.noWrong=true; return; } P=W; } QZ.noWrong=false;
   QZ.target=prgPick(P,'q',i=>i.name,QZ.last);
-  QZ.last.push(QZ.target); if(QZ.last.length>Math.min(8,pool.length-1)) QZ.last.shift(); QZ.n++; }
+  QZ.last.push(QZ.target); if(QZ.last.length>Math.min(8,pool.length-1)) QZ.last.shift(); QZ.n++; qzDepth(); }
+function qzDepth(){ mhClear(); const l=QZ.deep&&QZ.target?qzDeepMap().get(QZ.target)||0:0; const want=l>=2?l:1; if(QZ.deep||peel>=2){ if(peel!==want) setPeel(want); } }
 function qzShow(fresh){ LES='z:'; LMODE='quiz'; setHash('quiz'); lesBtn.setAttribute('aria-pressed','true'); caseNeutral();
   const sk=document.getElementById('lySkin'); if(sk.checked) sk.click();
   if(fresh||!QZ.target) qzNext(); qzRender(); qzSay(); }
@@ -2415,11 +2498,12 @@ function qzRender(){ const el=document.getElementById('detail'), t=QZ.target, m=
   el.innerHTML=lesHead()+`<label class="les-sel"><span>${tx('qzReg')}</span><select id="qzReg">${opts}</select></label>
   <div class="case-top"><span>${tx('qzN',QZ.n)}</span><span>${tx('caseScore',QZ.ok,QZ.done)}</span></div>
   <label class="les-chk"><input type="checkbox" id="qzWrong"${QZ.wrongOnly?' checked':''}> ${tx('prgWrongOnly')}</label>
+  <label class="les-chk"><input type="checkbox" id="qzDeep"${QZ.deep?' checked':''}> ${tx('qzDeep')}</label>
   ${t?`<div class="move case-v"><div class="lbl">${tx('qzTab')}</div><div class="txt">${esc(tx('qzAsk',t.nm))}</div><div class="qz-h">${tx('qzHint')}</div></div>`:`<p>${tx(QZ.noWrong?'prgNoWrong':'qzNone')}</p>`}
   ${m?`<div class="case-res ${m[0]}" role="status">${esc(m[1])}</div>`:''}
   ${t&&QZ.state==='done'?`<div class="note"><span class="lbl">${esc(t.nm)}</span>${esc(t.actT)}${t.roots.length?' · '+tx('roots')+' '+rng(t.roots):''} · ${esc(t.nerveT)}</div>`:''}
   <div class="qz-b">${t&&QZ.state==='ask'?`<button type="button" class="case-o" id="qzShow">${tx('qzShowMe')}</button>`:''}<button type="button" class="vb case-next" id="qzNext">${tx('qzNext')}</button></div>${prgHtml('q')}`;
-  lesWire(el); prgWire(el,qzRender); el.querySelector('#qzWrong').onchange=e=>{ QZ.wrongOnly=e.target.checked; QZ.msg=null; qzShow(true); };
+  lesWire(el); prgWire(el,qzRender); el.querySelector('#qzWrong').onchange=e=>{ QZ.wrongOnly=e.target.checked; QZ.msg=null; qzShow(true); }; el.querySelector('#qzDeep').onchange=e=>{ QZ.deep=e.target.checked; QZ.msg=null; QZ.last=[]; qzShow(true); };
   el.querySelector('#qzReg').onchange=e=>{ QZ.reg=e.target.value; QZ.last=[]; QZ.msg=null; qzShow(true); };
   const sh=el.querySelector('#qzShow'); if(sh) sh.onclick=()=>{ QZ.state='done'; QZ.done++; qzRec(false); qzReveal(); QZ.msg=['bad',tx('qzShown',t.nm)]; qzRender(); };
   el.querySelector('#qzNext').onclick=()=>{ QZ.msg=null; MUSC.forEach(i=>qzMark(i,0)); musLabs.clear(); qzNext(); qzRender(); qzSay(); flyTo(v3(VIEWS.front[0]),v3(VIEWS.front[1])); }; }
@@ -2536,7 +2620,7 @@ window.__les={bn:()=>{ const out={}; BN.info.forEach(b=>{ out[b.name]=boneName(b
   const TSRCH=[['Αχίλλειος τένοντας','Υποκνημίδιος',1],['Τένοντας του τετρακεφάλου','Ορθός μηριαίος',1],['Τένοντας του τρικεφάλου','Τρικέφαλος βραχιόνιος – έξω κεφαλή',1],['Τένοντας του δικεφάλου','Δικέφαλος βραχιόνιος – βραχεία κεφαλή',1],['Τένοντας της μακράς κεφαλής του δικεφάλου','Δικέφαλος βραχιόνιος – μακρά κεφαλή',-1],['Τένοντας του στροφικού πετάλου (υπερακάνθιος)','Υπερακάνθιος',1],['Χήνειος πους','Ημιτενοντώδης',1],['Τένοντας του πρόσθιου κνημιαίου','Πρόσθιος κνημιαίος',1],['Τένοντας του οπίσθιου κνημιαίου','Οπίσθιος κνημιαίος',1],['Τένοντας του μακρού περονιαίου','Μακρός περονιαίος',1],['Τένοντας του δικεφάλου μηριαίου','Δικέφαλος μηριαίος – μακρά κεφαλή',1],['Καμπτήρες τένοντες των δακτύλων','Εν τω βάθει καμπτήρας των δακτύλων',1],['Εκτείνοντες τένοντες των δακτύλων','Εκτείνων τους δακτύλους',1],['Τένοντας του μακρού παλαμικού','Μακρός παλαμικός',1]];
   TSRCH.forEach(t=>t[3]=tr(t[0])); window.__TSRCH=TSRCH; const tRe=new RegExp(tx('tendonRe'),'i');
   dl.innerHTML=Object.values(NBY).map(n=>`<option value="${n.nm}"></option>`).join('')+TSRCH.map(t=>`<option value="${t[3]}"></option>`).join('')+MUSC.map(i=>`<option value="${i.nm}"></option>`).join('')+MUSC.filter(i=>enOf(i)&&enOf(i).toLowerCase()!==i.nm.toLowerCase()).map(i=>`<option value="${enOf(i)}"></option>`).join('');
-  inp.addEventListener('change',()=>{ const v=inp.value.trim().toLowerCase(); if(!v) return;
+  inp.addEventListener('change',()=>{ const v=inp.value.trim().toLowerCase(); if(!v) return; const ck=compByName(v); if(ck){ compShow(ck); return; }
     const nv=Object.values(NBY).find(n=>n.nm.toLowerCase()===v)||(v.length>3&&Object.values(NBY).find(n=>n.nm.toLowerCase().startsWith(v)));
     if(nv){ const lp=document.getElementById('lyPN'); if(!lp.checked) lp.click(); nervSelect(nv.id); const b=new THREE.Box3(); (nv.pts||nv.segs.flat()).forEach(p=>b.expandByPoint(v3(rp(p)))); focusBox(b); return; }
     const ts=window.__TSRCH.find(t=>t[3].toLowerCase()===v)||(v.length>4&&tRe.test(v)&&window.__TSRCH.find(t=>t[3].toLowerCase().includes(v)));
@@ -3053,7 +3137,7 @@ const IDX0=MU.geo.index.array.slice();
 let peel=0;
 function applyPeel(){ aoMixU.value=peel>=2?0:1; const ix=MU.geo.index.array; const L=peel>=2?computeLayers():null;
   MUSC.forEach(info=>{ const l=L?L.info.get(info):9, hide=peel>=4||(peel>=2&&l<peel); for(const p of info.parts){ const g=MU.info[p.gi];
-      if(hide) ix.fill(IDX0[g.i0],g.i0,g.i0+g.in); else ix.set(IDX0.subarray(g.i0,g.i0+g.in),g.i0); } });
+      if(hide||(MHID&&MHID.has(p))) ix.fill(IDX0[g.i0],g.i0,g.i0+g.in); else ix.set(IDX0.subarray(g.i0,g.i0+g.in),g.i0); } });
   MU.geo.index.needsUpdate=true; }
 const PEEL=['Όλα ορατά','Χωρίς δέρμα','Χωρίς τους επιφανειακούς μύες','Χωρίς επιφανειακούς και μέσους μύες (εν τω βάθει)','Χωρίς μύες: σκελετός, νεύρα, όργανα'].map(tr);
 const peelEl=document.getElementById('peel'), peelTxt=document.getElementById('peelTxt');
@@ -3062,6 +3146,64 @@ peelEl.addEventListener('input',()=>{ peel=+peelEl.value; const sk=document.getE
   applyPeel(); peelTxt.textContent=PEEL[peel]+peelList(); });
 function peelList(){ if(peel<1||peel>3) return ''; const L=computeLayers(); const lv=peel;   // ποιοι μύες είναι τώρα στην επιφάνεια
   const ns=MUSC.filter(i=>L.info.get(i)===lv).map(i=>i.nm.split(' (')[0]); return ns.length?' · '+tx('surfNow')+' ('+ns.length+'): '+ns.slice(0,14).join(tx('sep'))+(ns.length>14?'…':''):''; }
+
+/* ================= 13δ2. Ανατομή: «Κρύψε» έναν μυ, στρώση, «Δείξε τον», διαμερίσματα ================= */
+var MHID=new Set(); const MHST=[];
+const mhBar=document.getElementById('mhBar'), mhTxt=document.getElementById('mhTxt'), nowHide=document.getElementById('nowHide'), nowDig=document.getElementById('nowDig');
+nowHide.textContent=tx('mhHide'); nowHide.title=tx('mhHideT'); nowDig.textContent=tx('mhDig'); nowDig.title=tx('mhDigT');
+document.getElementById('mhUndo').textContent=tx('mhUndo'); document.getElementById('mhAll').textContent=tx('mhAll');
+function mhSync(){ applyPeel(); const n=new Set([...MHID].map(p=>p.info)).size; mhBar.hidden=!n; if(n) mhTxt.textContent=tx('mhN',n); }
+function mhHide(parts){ parts=parts.filter(p=>!MHID.has(p)); if(!parts.length) return 0; parts.forEach(p=>MHID.add(p)); MHST.push(parts); mhSync(); return parts.length; }
+function mhUnhide(info){ let ch=false; info.parts.forEach(p=>{ if(MHID.delete(p)) ch=true; }); if(ch) mhSync(); }
+function mhClear(){ if(!MHID.size) return; MHID.clear(); MHST.length=0; mhSync(); }
+document.getElementById('mhUndo').onclick=()=>{ const g=MHST.pop(); if(g) g.forEach(p=>MHID.delete(p)); mhSync(); };
+document.getElementById('mhAll').onclick=mhClear;
+const layerOf=info=>computeLayers().info.get(info)||1;
+const sideParts=(info,sg)=>info.parts.filter(p=>!sg||p.sg===sg||p.sg===0);
+function mlayChips(info){ const l=layerOf(info), c=compOf(info);
+  return ` · <span class="mlay">${tx('mhLay')}: ${tx('mhL'+l)}</span>`+(c?`<button type="button" class="cmpc" data-c="${c}">${tx('cmpL')}: ${esc(tx('comp')[c][0])}</button>`:''); }
+function mhNowBtns(info){ nowHide.hidden=false; nowDig.hidden=layerOf(info)<2&&!info.parts.some(p=>MHID.has(p)); }
+new MutationObserver(()=>{ if(+nowEl.dataset.idx<0||nowEl.hidden){ nowHide.hidden=true; nowDig.hidden=true; } }).observe(nowEl,{attributes:true,attributeFilter:['data-idx','hidden']});
+// ποιοι μύες σκεπάζουν έναν μυ: ακτίνες από τις κορυφές του προς τα έξω (κατά την κάθετο), ως 10 cm
+function coversOf(info,sg){ const lt=layerOf(info), own=new Set(info.parts), pos=MU.geo.attributes.position, nrm=MU.geo.attributes.normal, bvh=MU.geo.boundsTree, r=new THREE.Ray(), cnt=new Map(); let ns=0;
+  sideParts(info,sg).forEach(p=>{ const g=MU.info[p.gi], st=Math.max(1,Math.floor(g.vn/300));
+    for(let v=g.v0;v<g.v0+g.vn;v+=st){ r.origin.fromBufferAttribute(pos,v); r.direction.fromBufferAttribute(nrm,v); if(r.direction.lengthSq()<1e-8) continue; r.direction.normalize(); r.origin.addScaledVector(r.direction,0.0015); ns++;
+      const hb=BN.geo.boundsTree.raycastFirst(r,THREE.DoubleSide), far=Math.min(0.1,hb?hb.distance:1);
+      const seen=new Set(); for(const h of bvh.raycast(r,THREE.DoubleSide)){ if(h.distance>far) continue; const q=partOfFace(h.faceIndex); if(!q||own.has(q)||seen.has(q)||MHID.has(q)) continue; seen.add(q); cnt.set(q,(cnt.get(q)||0)+1); } } });
+  return [...cnt].filter(([q,c])=>c>=Math.max(2,ns*0.03)&&(layerOf(q.info)<lt||c>=ns*0.15)).map(([q])=>q); }
+nowHide.addEventListener('click',()=>{ const info=MUSC[+nowEl.dataset.idx]; if(!info) return; const sg=+nowEl.dataset.sg||0;
+  document.getElementById('nowClose').click(); mhHide(sideParts(info,sg)); mhTxt.textContent=tx('mhN',new Set([...MHID].map(p=>p.info)).size); tipEl.style.display='none'; });
+nowDig.addEventListener('click',()=>{ const info=MUSC[+nowEl.dataset.idx]; if(!info) return; const sg=+nowEl.dataset.sg||0;
+  ['lySkin'].forEach(i=>{ const el=document.getElementById(i); if(el.checked) el.click(); }); const lm=document.getElementById('lyMus'); if(!lm.checked) lm.click();
+  const cv=coversOf(info,sg), n=mhHide(cv), names=[...new Set(cv.map(q=>shortNm(q.info)))];
+  const old=nowTxt.querySelector('.mhmsg'); if(old) old.remove();
+  nowTxt.insertAdjacentHTML('beforeend',`<br><i class="mhmsg">${n?esc(tx('mhDug',names.length,names.join(tx('sep')))):esc(tx('mhNone'))}</i>`);
+  const b=new THREE.Box3(); sideParts(info,sg).forEach(p=>{ const g=MU.info[p.gi], a=MU.geo.attributes.position; for(let v=g.v0;v<g.v0+g.vn;v+=7) b.expandByPoint(new THREE.Vector3().fromBufferAttribute(a,v)); }); if(!b.isEmpty()){ b.expandByScalar(0.03); focusBox(b); }
+  sideParts(info,sg).forEach(p=>setMat(p,1)); HOLD=sideParts(info,sg); nowDig.hidden=true; });
+// Διαμερίσματα (Moore, Gray's): κλειδί → κανόνας για το ελληνικό όνομα του μυός· κείμενα στο tx('comp')
+const COMP=[['armA',/^(Δικέφαλος βραχιόνιος|Βραχιόνιος$|Κορακοβραχιόνιος)/],['armP',/^(Τρικέφαλος βραχιόνιος|Αγκωνιαίος)/],
+ ['faA',/^(Στρογγύλος πρηνιστής|Τετράγωνος πρηνιστής|Κερκιδικός καμπτήρας|Μακρός παλαμικός|Ωλένιος καμπτήρας|Επιπολής καμπτήρας των δακτύλων|Εν τω βάθει καμπτήρας των δακτύλων|Μακρός καμπτήρας του αντίχειρα)/],
+ ['faP',/^(Βραχιονοκερκιδικός|Μακρός κερκιδικός εκτείνων|Βραχύς κερκιδικός εκτείνων|Ωλένιος εκτείνων|Εκτείνων τους δακτύλους|Εκτείνων τον μικρό|Εκτείνων τον δείκτη|Υπτιαστής|Μακρός απαγωγός του αντίχειρα|Βραχύς εκτείνων τον αντίχειρα|Μακρός εκτείνων τον αντίχειρα)/],
+ ['then',/^(Βραχύς απαγωγός του αντίχειρα|Βραχύς καμπτήρας του αντίχειρα|Αντιθετικός του αντίχειρα)/],['hyp',/μικρού δακτύλου \(χεριού\)$/],
+ ['rot',/^(Υπερακάνθιος|Υπακάνθιος|Ελάσσων στρογγύλος|Υποπλάτιος)$/],
+ ['glu',/^(Μέγας γλουτιαίος|Μέσος γλουτιαίος|Ελάχιστος γλουτιαίος|Τείνων την πλατεία|Απιοειδής|Έσω θυροειδής|Άνω δίδυμος|Κάτω δίδυμος|Τετράγωνος μηριαίος)/],
+ ['thA',/^(Ορθός μηριαίος|Έξω πλατύς|Έσω πλατύς|Μέσος πλατύς|Ραπτικός|Λαγόνιος|Μείζων ψοΐτης)/],['thM',/^(Κτενίτης|Μακρός προσαγωγός|Βραχύς προσαγωγός|Μέγας προσαγωγός|Ελάχιστος προσαγωγός|Ισχνός|Έξω θυροειδής)/],
+ ['thP',/^(Δικέφαλος μηριαίος|Ημιτενοντώδης|Ημιυμενώδης)/],['lgA',/^(Πρόσθιος κνημιαίος|Μακρός εκτείνων τους δακτύλους|Μακρός εκτείνων τον μεγάλο|Τρίτος περονιαίος)/],
+ ['lgL',/^(Μακρός περονιαίος|Βραχύς περονιαίος)/],['lgS',/^(Γαστροκνήμιος|Υποκνημίδιος|Πελματικός)/],['lgD',/^(Ιγνυακός|Οπίσθιος κνημιαίος|Μακρός καμπτήρας των δακτύλων|Μακρός καμπτήρας του μεγάλου)/],
+ ['abd',/^(Ορθός κοιλιακός|Έξω λοξός κοιλιακός|Έσω λοξός κοιλιακός|Εγκάρσιος κοιλιακός)/],['ere',/^(Λαγονοπλευρικός|Λογγίσσιμος|Ακανθώδης)/]];
+const compOf=info=>{ const c=COMP.find(([,re])=>re.test(info.name)); return c?c[0]:null; };
+const compMembers=k=>{ const re=COMP.find(c=>c[0]===k)[1]; return MUSC.filter(i=>re.test(i.name)); };
+const compByName=v=>{ const c=COMP.find(([k])=>tx('comp')[k][0].toLowerCase()===v)||(v.length>4&&COMP.find(([k])=>tx('comp')[k][0].toLowerCase().includes(v))); return c?c[0]:null; };
+document.getElementById('musList').insertAdjacentHTML('beforeend',COMP.map(([k])=>`<option value="${esc(tx('comp')[k][0])}"></option>`).join(''));
+function compShow(k){ const T=tx('comp')[k], M=compMembers(k); if(!M.length) return; if(PLAY) endPlay(); holdClear(); orgUnpick(); clearAttach(); if(typeof nervCur!=='undefined'&&nervCur) nervClear();
+  M.forEach(i=>mhUnhide(i)); const lm=document.getElementById('lyMus'); if(!lm.checked) lm.click(); const sk=document.getElementById('lySkin'); if(sk.checked) sk.click();
+  musLabs.clear(); HOLD=[]; const b=new THREE.Box3();
+  M.forEach(i=>{ i.parts.forEach(p=>{ if(p.sg>=0){ setMat(p,1); HOLD.push(p); b.expandByPoint(p.c); } }); const p=i.parts.find(q=>q.sg>0)||i.parts[0]; musLabs.add(mkLabel(shortNm(i),'dim mus',p.c)); });
+  if(!b.isEmpty()){ b.expandByScalar(0.08); focusBox(b); }
+  nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true;
+  nowTxt.innerHTML=`<b>${esc(T[0])}</b> · ${esc(T[1])} · ${esc(T[2])}<br><span class="mlay">${tx('cmpMem')} (${M.length})</span> ${M.map(i=>esc(shortNm(i))).join(tx('sep'))}`;
+  if(voiceOn&&!LN) say([T[0]+'.',T[1]+'.',T[2]+'.']); }
+nowTxt.addEventListener('click',e=>{ const b=e.target.closest('.cmpc'); if(b){ e.stopPropagation(); compShow(b.dataset.c); } });
 
 // Τομές: επίπεδο αποκοπής με «γεμισμένη» επιφάνεια ανά ιστό (τεχνική stencil), όπως σε αξονική ή μαγνητική
 const clipPlane=new THREE.Plane(new THREE.Vector3(0,-1,0),1.2), CLIPS=[clipPlane]; let clipOn=false;
