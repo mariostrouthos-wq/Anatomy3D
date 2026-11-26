@@ -2465,12 +2465,17 @@ const RHB_BTN={el:'🏋️ Αποκατάσταση',en:'🏋️ Rehab',es:'🏋
 const rhbBtn=document.getElementById('rhbBtn'); rhbBtn.textContent=RHB_BTN[LANG]||RHB_BTN.en;
 const RHB_LANGS=['el','en']; // γλώσσες με δικό τους rehab/<γλώσσα>.js· οι άλλες δείχνουν τα αγγλικά
 var RHB=null; const RHBS={reg:'',q:'',ph:{}};
-function rhbLoad(cb){ if(window.RHB_TX) return cb(); const add=(l,fb)=>{ const sc=document.createElement('script'); sc.src='rehab/'+l+'.js?v=1'; sc.onload=()=>cb(); sc.onerror=()=>fb?fb():cb(); document.head.appendChild(sc); };
+let rhbLoading=null;
+function rhbLoad(cb){ if(window.RHB_TX) return cb(); if(rhbLoading){ rhbLoading.push(cb); return; } rhbLoading=[cb]; const done=()=>{ const q=rhbLoading; rhbLoading=null; q.forEach(f=>f()); }; cb=done; const add=(l,fb)=>{ const sc=document.createElement('script'); sc.src='rehab/'+l+'.js?v=1'; sc.onload=()=>cb(); sc.onerror=()=>fb?fb():cb(); document.head.appendChild(sc); };
   const l=RHB_LANGS.includes(LANG)?LANG:'en'; add(l,l==='el'?null:()=>add('el',null)); }
 const rhbU=k=>(window.RHB_TX&&RHB_TX.ui[k])||k;
 const rhbMus=nm=>MUSC.find(i=>i.name===nm)||MUSC.find(i=>i.name.startsWith(nm+' – '));
 const rhbTestName=id=>{ try{ const t=window.STX&&STX.t&&STX.t[id]; if(t) return Array.isArray(t)?t[0]:t; }catch(e){} return null; };
-window.rhbFor=reg=>window.RHB_TX?RHB_META.filter(m=>m[1]===reg).map(m=>({id:m[0],name:RHB_TX.p[m[0]].t})):RHB_META.filter(m=>m[1]===reg).map(m=>({id:m[0],name:m[0]}));
+// rhbFor(περιοχή, τεστ;): με id τεστ δίνει μόνο τα πρωτόκολλα που το χρησιμοποιούν (αν υπάρχουν), αλλιώς όλη την περιοχή
+window.rhbFor=(reg,test)=>{ let L=RHB_META.filter(m=>m[1]===reg); if(test){ const T=L.filter(m=>m[5].includes(test)); if(T.length) L=T; }
+  if(!window.RHB_TX) rhbLoad(()=>{}); return L.map(m=>({id:m[0],name:window.RHB_TX?RHB_TX.p[m[0]].t:m[0]})); };
+// το κείμενο φορτώνεται στο παρασκήνιο, ώστε τα ονόματα να είναι έτοιμα όταν τα ζητήσει η κάρτα τεστ
+setTimeout(()=>{ if(!window.RHB_TX) rhbLoad(()=>{}); },5000);
 window.rhbShow=id=>rhbShow(id||null);
 function rhbOff(){ if(!RHB) return; RHB=null; rhbBtn.setAttribute('aria-pressed','false'); }
 function rhbExit(){ rhbOff(); const c=window.currentRoot(); setHash(c||''); if(c) select(c); }
