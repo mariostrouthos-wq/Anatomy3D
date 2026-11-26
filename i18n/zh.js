@@ -5,7 +5,7 @@ I18N.ui=({
  exit:'出口：', exitLow:'出口', prevRoot:'上一个神经根', nextRoot:'下一个神经根',
  lblMove:'主要运动 · 肌节', lblMus:'支配的肌肉', lblDerm:'皮节 · 感觉', lblAsia:'ASIA 感觉关键点',
  lblNerves:'神经', lblReflex:'反射', lblTest:'检查方法', lblNote:'临床要点',
- grpC:'颈神经', grpT:'胸神经', grpL:'腰神经', grpS:'骶神经', grpCo:'尾神经',
+ grpC:'颈神经', grpT:'胸神经', grpL:'腰神经', grpS:'骶神经', grpCo:'尾神经', rootPick:'神经根', rootPickT:'选择神经根',
  slow3d:'三维模型加载较慢。请检查网络或换一个浏览器；图谱和表格可正常使用。',
  ld1:'正在加载解剖模型（约 2 MB）…', ld2:'正在加载解剖模型…', ld3:'正在准备肌肉、骨骼和皮肤…', ld4:'正在连接关节…', ld5:'皮节…',
  asiaPt:'ASIA 点', origin:'起点', insertion:'止点',

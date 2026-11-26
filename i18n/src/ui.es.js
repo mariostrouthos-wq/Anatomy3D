@@ -4,7 +4,7 @@
  exit:'Salida:', exitLow:'salida', prevRoot:'Raíz anterior', nextRoot:'Raíz siguiente',
  lblMove:'Movimiento principal · miotoma', lblMus:'Músculos que inerva', lblDerm:'Dermatoma · sensibilidad', lblAsia:'Punto sensitivo clave ASIA',
  lblNerves:'Nervios', lblReflex:'Reflejo', lblTest:'Cómo se explora', lblNote:'Notas clínicas',
- grpC:'Nervios cervicales', grpT:'Nervios torácicos', grpL:'Nervios lumbares', grpS:'Nervios sacros', grpCo:'Nervio coccígeo',
+ grpC:'Nervios cervicales', grpT:'Nervios torácicos', grpL:'Nervios lumbares', grpS:'Nervios sacros', grpCo:'Nervio coccígeo', rootPick:'Raíz', rootPickT:'Elige una raíz',
  slow3d:'El modelo 3D tarda en cargar. Revisa la conexión o prueba otro navegador; las fichas y la tabla funcionan con normalidad.',
  ld1:'Cargando el modelo anatómico (unos 2 MB)…', ld2:'Cargando el modelo anatómico…', ld3:'Preparando músculos, huesos y piel…', ld4:'Conectando con las articulaciones…', ld5:'Dermatomas…',
  asiaPt:'Punto ASIA', origin:'Origen', insertion:'Inserción',

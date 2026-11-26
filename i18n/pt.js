@@ -5,7 +5,7 @@ I18N.ui=({
  exit:'Saída:', exitLow:'saída', prevRoot:'Raiz anterior', nextRoot:'Próxima raiz',
  lblMove:'Movimento principal · miótomo', lblMus:'Músculos que inerva', lblDerm:'Dermátomo · sensibilidade', lblAsia:'Ponto sensitivo-chave ASIA',
  lblNerves:'Nervos', lblReflex:'Reflexo', lblTest:'Como examinar', lblNote:'Notas clínicas',
- grpC:'Nervos cervicais', grpT:'Nervos torácicos', grpL:'Nervos lombares', grpS:'Nervos sacrais', grpCo:'Nervo coccígeo',
+ grpC:'Nervos cervicais', grpT:'Nervos torácicos', grpL:'Nervos lombares', grpS:'Nervos sacrais', grpCo:'Nervo coccígeo', rootPick:'Raiz', rootPickT:'Escolha uma raiz',
  slow3d:'O modelo 3D está demorando para carregar. Verifique a conexão ou tente outro navegador; os cartões e a tabela funcionam normalmente.',
  ld1:'Carregando o modelo anatômico (cerca de 2 MB)…', ld2:'Carregando o modelo anatômico…', ld3:'Preparando músculos, ossos e pele…', ld4:'Ligando às articulações…', ld5:'Dermátomos…',
  asiaPt:'Ponto ASIA', origin:'Origem', insertion:'Inserção',

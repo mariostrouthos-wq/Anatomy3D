@@ -4,7 +4,7 @@
  exit:'Exit:', exitLow:'exit', prevRoot:'Previous root', nextRoot:'Next root',
  lblMove:'Main movement · myotome', lblMus:'Muscles it supplies', lblDerm:'Dermatome · sensation', lblAsia:'ASIA key sensory point',
  lblNerves:'Nerves', lblReflex:'Reflex', lblTest:'How to test it', lblNote:'Clinical notes',
- grpC:'Cervical nerves', grpT:'Thoracic nerves', grpL:'Lumbar nerves', grpS:'Sacral nerves', grpCo:'Coccygeal nerve',
+ grpC:'Cervical nerves', grpT:'Thoracic nerves', grpL:'Lumbar nerves', grpS:'Sacral nerves', grpCo:'Coccygeal nerve', rootPick:'Root', rootPickT:'Choose a root',
  slow3d:'The 3D model is slow to load. Check your connection or try another browser; the cards and the table work normally.',
  ld1:'Loading the anatomical model (about 2 MB)…', ld2:'Loading the anatomical model…', ld3:'Preparing muscles, bones and skin…', ld4:'Linking to the joints…', ld5:'Dermatomes…',
  asiaPt:'ASIA point', origin:'Origin', insertion:'Insertion',

@@ -5,7 +5,7 @@ I18N.ui=({
  exit:'Austritt:', exitLow:'Austritt', prevRoot:'Vorherige Wurzel', nextRoot:'Nächste Wurzel',
  lblMove:'Hauptbewegung · Myotom', lblMus:'Innervierte Muskeln', lblDerm:'Dermatom · Sensibilität', lblAsia:'ASIA-Sensibilitäts-Schlüsselpunkt',
  lblNerves:'Nerven', lblReflex:'Reflex', lblTest:'So wird geprüft', lblNote:'Klinik',
- grpC:'Zervikalnerven', grpT:'Thorakalnerven', grpL:'Lumbalnerven', grpS:'Sakralnerven', grpCo:'Kokzygealnerv',
+ grpC:'Zervikalnerven', grpT:'Thorakalnerven', grpL:'Lumbalnerven', grpS:'Sakralnerven', grpCo:'Kokzygealnerv', rootPick:'Wurzel', rootPickT:'Wurzel wählen',
  slow3d:'Das 3D-Modell lädt langsam. Prüfe die Verbindung oder versuche einen anderen Browser; Karten und Tabelle funktionieren normal.',
  ld1:'Anatomisches Modell wird geladen (ca. 2 MB)…', ld2:'Anatomisches Modell wird geladen…', ld3:'Muskeln, Knochen und Haut werden vorbereitet…', ld4:'Verbindung mit den Gelenken…', ld5:'Dermatome…',
  asiaPt:'ASIA-Punkt', origin:'Ursprung', insertion:'Ansatz',

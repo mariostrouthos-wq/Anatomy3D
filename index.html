@@ -28,7 +28,7 @@
   var h=document.documentElement; h.lang=L; h.dir=L==='ar'?'rtl':'ltr';
   window.I18N={ui:{},data:{}};
   if(/[?&]collect=1/.test(location.search)) window.__collect=new Set();
-  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=19"><\/script>');
+  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=20"><\/script>');
 })();
 </script>
 <script>
@@ -39,7 +39,7 @@ const UI_EL={
  exit:'Έξοδος:', exitLow:'έξοδος', prevRoot:'Προηγούμενη ρίζα', nextRoot:'Επόμενη ρίζα',
  lblMove:'Κύρια κίνηση · μυοτόμιο', lblMus:'Μύες που νευρώνει', lblDerm:'Δερμοτόμιο · αισθητικότητα', lblAsia:'Σημείο ελέγχου ASIA',
  lblNerves:'Νεύρα', lblReflex:'Αντανακλαστικό', lblTest:'Πώς το ελέγχω', lblNote:'Κλινικά',
- grpC:'Αυχενικά νεύρα', grpT:'Θωρακικά νεύρα', grpL:'Οσφυϊκά νεύρα', grpS:'Ιερά νεύρα', grpCo:'Κοκκυγικό νεύρο',
+ grpC:'Αυχενικά νεύρα', grpT:'Θωρακικά νεύρα', grpL:'Οσφυϊκά νεύρα', grpS:'Ιερά νεύρα', grpCo:'Κοκκυγικό νεύρο', rootPick:'Ρίζα', rootPickT:'Διάλεξε ρίζα',
  slow3d:'Το 3D μοντέλο αργεί να φορτώσει. Έλεγξε τη σύνδεση ή δοκίμασε άλλο πρόγραμμα περιήγησης· οι κάρτες και ο πίνακας δουλεύουν κανονικά.',
  ld1:'Φόρτωση ανατομικού μοντέλου (περίπου 2 MB)…', ld2:'Φόρτωση ανατομικού μοντέλου…', ld3:'Προετοιμασία μυών, οστών και δέρματος…', ld4:'Σύνδεση με τις αρθρώσεις…', ld5:'Δερμοτόμια…',
  asiaPt:'Σημείο ASIA', origin:'Έκφυση', insertion:'Κατάφυση',
@@ -332,6 +332,10 @@ html:not([lang=el]) td.lv small{display:none}
 .chips-inner{display:flex;gap:5px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin}
 .chip{flex:0 0 auto;min-width:44px;height:40px;border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:0 9px;font-family:var(--f-mono);font-size:14px;cursor:pointer;border-bottom:3px solid var(--cc)}
 .chip:hover{border-color:var(--cc)}
+.rootb{display:inline-flex;align-items:center;gap:6px;flex:none;border-bottom:3px solid var(--rc,#4a7bd0)}.rootb .rbl{font-size:12px;opacity:.75}.rootb b{font-size:16px}.rootb .rbc{font-size:11px;opacity:.7}
+.rtd .rg{display:grid;gap:6px}.rtd .rg+.rg{margin-top:12px}.rtd .rg h3{margin:0;font-size:13px;font-weight:600;color:var(--muted)}
+.rtd .rgc{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}.rtd .chip{min-width:0;height:44px;padding:0 4px;font-family:inherit;font-size:16px;font-weight:600}
+.rtd form{max-height:calc(100svh - 40px);overflow:auto}
 .chip[aria-pressed="true"]{background:var(--cc);color:#fff;border-color:var(--cc)}
 
 .stage{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;align-items:start}
@@ -563,7 +567,8 @@ body.f3d.uioff .tb.views,body.f3d.uioff .layers,body.f3d.uioff .hint,body.f3d.ui
   .wrap{padding:8px 0 40px}
   .top{padding:0 12px;margin-bottom:6px;gap:4px}.top h1{font-size:16px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;align-self:center}.toprow{align-items:center}.langw{height:36px;font-size:14px}.langw select{height:34px;font-size:14px}
   .top p,.top .legend{display:none}
-  .chips{margin:0 0 6px;padding:2px 6px;box-shadow:0 4px 10px rgba(0,0,0,.06)}.chips-inner{padding:2px 2px 6px}.chip{height:40px;min-width:46px}
+  .rootb .rbl{display:none}.rootb{padding:0 10px}
+  .rtd{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:18px 18px 0 0;max-height:85svh}
   .stage{gap:10px}
   .viewer{height:calc(100svh - 96px);min-height:420px;border-radius:0;margin:0}
   .tb.views{top:8px;left:8px;right:8px;flex-direction:column;flex-wrap:nowrap;gap:6px}
@@ -602,8 +607,6 @@ body.f3d.uioff .tb.views,body.f3d.uioff .layers,body.f3d.uioff .hint,body.f3d.ui
     <div class="legend" id="legend"></div>
   </header>
 
-  <nav class="chips" aria-label="Επιλογή ρίζας"><div class="chips-inner" id="chips"></div></nav>
-
   <main class="stage" id="stage">
     <section class="viewer" id="viewer" aria-label="Τρισδιάστατο μοντέλο σώματος">
       <div class="tb views" role="toolbar" aria-label="Όψεις">
@@ -621,7 +624,7 @@ body.f3d.uioff .tb.views,body.f3d.uioff .layers,body.f3d.uioff .hint,body.f3d.ui
         <button class="vb" id="prnBtn" aria-pressed="false" data-t="prnBtn">🗺️ Χάρτες</button>
         <button class="vb" id="rhbBtn" type="button" aria-pressed="false">🏋️ Αποκατάσταση</button>
         </div>
-        <div class="srow"><input class="srch" id="musSearch" list="musList" placeholder="Βρες μυ ή νεύρο…" aria-label="Αναζήτηση μυός"><datalist id="musList"></datalist><button class="vb ico" id="detBtn" type="button" aria-pressed="true">📋</button><button class="vb ico" id="uiBtn" type="button">👁</button><button class="vb ico" id="fsBtn" type="button" aria-pressed="false">⛶</button></div>
+        <div class="srow"><button type="button" class="vb rootb" id="rootBtn" aria-haspopup="dialog"><span class="rbl">Ρίζα</span><b id="rootCur">–</b><span class="rbc" aria-hidden="true">▾</span></button><input class="srch" id="musSearch" list="musList" placeholder="Βρες μυ ή νεύρο…" aria-label="Αναζήτηση μυός"><datalist id="musList"></datalist><button class="vb ico" id="detBtn" type="button" aria-pressed="true">📋</button><button class="vb ico" id="uiBtn" type="button">👁</button><button class="vb ico" id="fsBtn" type="button" aria-pressed="false">⛶</button></div>
       </div>
       <div class="now" id="now" data-s="half" hidden><button class="grab" id="nowGrab" type="button"></button><span id="nowTxt"></span><button class="vb" id="nowBone" type="button" aria-pressed="false" hidden>🦴 Δες στο οστό</button><button class="vb" id="nowAgain">Ξανά</button><button class="vb" id="nowLink" type="button">🔗</button><button class="vb" id="nowClose" aria-label="Κλείσιμο">✕</button></div>
       <details class="layers" id="layers">
@@ -775,6 +778,11 @@ body.f3d.uioff .tb.views,body.f3d.uioff .layers,body.f3d.uioff .hint,body.f3d.ui
   <label class="fbc"><input type="checkbox" id="fbCtx" checked> <span id="fbCtxL"></span></label>
   <p class="fbs" id="fbStat" aria-live="polite"></p>
   <div class="fbbtns"><button type="button" class="vb" id="fbCancel">Άκυρο</button><button type="submit" class="vb fbgo" id="fbSend">Αποστολή</button></div>
+</form></dialog>
+<dialog id="rootDlg" class="fbd rtd" aria-labelledby="rootT"><form method="dialog">
+  <h2 id="rootT">Διάλεξε ρίζα</h2>
+  <div class="rgrid" id="chips"></div>
+  <div class="fbbtns"><button type="button" class="vb" id="rootClose">Κλείσιμο</button></div>
 </form></dialog>
 <dialog id="obDlg" class="fbd obd"><form method="dialog">
   <h2 id="obT">Τι μπορείς να κάνεις</h2><p class="fbi" id="obSub"></p>
@@ -1065,8 +1073,17 @@ function buildTable(){
     tr.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();go();}});
   });
 }
-document.getElementById("chips").innerHTML=D.map(d=>`<button class="chip" data-id="${d.id}" style="--cc:var(--c-${d.reg})" aria-pressed="false">${d.gr}</button>`).join("");
-document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>select(b.dataset.id)));
+{ // επιλογή ρίζας: ένα κουμπί «Ρίζα ▾» πάνω στο 3D που ανοίγει πλέγμα ανά περιοχή (αντί για τη μόνιμη σειρά κουμπιών)
+  const G={}, ord=[]; D.forEach(d=>{ const p=d.id.match(/^[A-Za-z]+/)[0]; if(!G[p]){G[p]=[];ord.push(p);} G[p].push(d); });
+  document.getElementById("chips").innerHTML=ord.map(p=>`<div class="rg"><h3>${tx("grp"+p)}</h3><div class="rgc">${G[p].map(d=>`<button type="button" class="chip" data-id="${d.id}" style="--cc:var(--c-${d.reg})" aria-pressed="false">${d.gr}</button>`).join("")}</div></div>`).join("");
+  const dlg=document.getElementById("rootDlg"), btn=document.getElementById("rootBtn");
+  btn.querySelector(".rbl").textContent=tx("rootPick"); document.getElementById("rootT").textContent=tx("rootPickT"); document.getElementById("rootClose").textContent=tx("obClose");
+  btn.title=tx("rootPickT"); btn.setAttribute("aria-label",tx("rootPickT"));
+  btn.addEventListener("click",()=>{ if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open",""); const on=dlg.querySelector('.chip[aria-pressed="true"]'); if(on) on.focus(); });
+  document.getElementById("rootClose").addEventListener("click",()=>dlg.close());
+  dlg.addEventListener("click",e=>{ if(e.target===dlg) dlg.close(); });
+  document.querySelectorAll("#chips .chip").forEach(b=>b.addEventListener("click",()=>{ select(b.dataset.id); if(dlg.open) dlg.close(); }));
+}
 document.getElementById("legend").innerHTML=Object.entries(REG).map(([k,r])=>`<span class="lg"><i style="background:var(--c-${k})"></i><b>${r.name}</b><span>${r.span}</span></span>`).join("");
 buildTable();
 
@@ -1076,7 +1093,8 @@ function select(id){
   cur=id; const d=byId[id];
   document.documentElement.style.setProperty("--rc",`var(--c-${d.reg})`);
   renderDetail(d);
-  document.querySelectorAll(".chip").forEach(b=>{const on=b.dataset.id===id;b.setAttribute("aria-pressed",on);if(on)b.scrollIntoView({block:"nearest",inline:"center"});});
+  document.querySelectorAll("#chips .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===id));
+  document.getElementById("rootCur").textContent=d.gr;
   document.querySelectorAll("#tbody tr[data-id]").forEach(tr=>tr.classList.toggle("on",tr.dataset.id===id));
   try{history.replaceState(null,"","#"+id);}catch(e){}
   if(window.V3D) window.V3D.show(id);
@@ -3257,7 +3275,7 @@ const APP_VER='0.9.0-beta', FB_CFG={ beta:true, web3:'a32adc73-8623-44e0-9a32-4f
   f('obClose').addEventListener('click',()=>dlg.close());
   f('obTourBtn').addEventListener('click',()=>{ dlg.close(); tourStart(); });
 
-  const STEPS=[['view','#viewer'],['chips','nav.chips'],['search','#musSearch'],['rom','#romBtn'],['prac','#lesBtn'],['rhb','#rhbBtn'],['prn','#prnBtn'],['layers','#layers > summary'],['help','#obBtn']];
+  const STEPS=[['view','#viewer'],['chips','#rootBtn'],['search','#musSearch'],['rom','#romBtn'],['prac','#lesBtn'],['rhb','#rhbBtn'],['prn','#prnBtn'],['layers','#layers > summary'],['help','#obBtn']];
   let T=null;
   const vis=el=>{ if(!el) return false; const r=el.getBoundingClientRect(); return r.width>0&&r.height>0&&getComputedStyle(el).visibility!=='hidden'; };
   function ui(){ if(T) return T; const o=document.createElement('div'); o.id='obTour'; o.innerHTML='<div class="obcatch"></div><div class="obs"></div><div class="obx" role="dialog" aria-modal="true" aria-live="polite"></div>'; document.body.appendChild(o);

@@ -5,7 +5,7 @@ I18N.ui=({
  exit:'Çıkış:', exitLow:'çıkış', prevRoot:'Önceki kök', nextRoot:'Sonraki kök',
  lblMove:'Ana hareket · miyotom', lblMus:'İnnerve ettiği kaslar', lblDerm:'Dermatom · duyu', lblAsia:'ASIA duyu anahtar noktası',
  lblNerves:'Sinirler', lblReflex:'Refleks', lblTest:'Nasıl test edilir', lblNote:'Klinik',
- grpC:'Servikal sinirler', grpT:'Torakal sinirler', grpL:'Lomber sinirler', grpS:'Sakral sinirler', grpCo:'Koksigeal sinir',
+ grpC:'Servikal sinirler', grpT:'Torakal sinirler', grpL:'Lomber sinirler', grpS:'Sakral sinirler', grpCo:'Koksigeal sinir', rootPick:'Kök', rootPickT:'Bir kök seç',
  slow3d:'3B model yavaş yükleniyor. Bağlantınızı kontrol edin veya başka bir tarayıcı deneyin; haritalar ve tablo normal çalışır.',
  ld1:'Anatomik model yükleniyor (yaklaşık 2 MB)…', ld2:'Anatomik model yükleniyor…', ld3:'Kaslar, kemikler ve deri hazırlanıyor…', ld4:'Eklemlere bağlanıyor…', ld5:'Dermatomlar…',
  asiaPt:'ASIA noktası', origin:'Origo', insertion:'İnsersiyo',

@@ -4,7 +4,7 @@
  exit:'Sortie :', exitLow:'sortie', prevRoot:'Racine précédente', nextRoot:'Racine suivante',
  lblMove:'Mouvement principal · myotome', lblMus:'Muscles innervés', lblDerm:'Dermatome · sensibilité', lblAsia:'Point sensitif clé ASIA',
  lblNerves:'Nerfs', lblReflex:'Réflexe', lblTest:'Comment l’examiner', lblNote:'Notes cliniques',
- grpC:'Nerfs cervicaux', grpT:'Nerfs thoraciques', grpL:'Nerfs lombaires', grpS:'Nerfs sacrés', grpCo:'Nerf coccygien',
+ grpC:'Nerfs cervicaux', grpT:'Nerfs thoraciques', grpL:'Nerfs lombaires', grpS:'Nerfs sacrés', grpCo:'Nerf coccygien', rootPick:'Racine', rootPickT:'Choisis une racine',
  slow3d:'Le modèle 3D met du temps à se charger. Vérifiez la connexion ou essayez un autre navigateur ; les fiches et le tableau fonctionnent normalement.',
  ld1:'Chargement du modèle anatomique (environ 2 Mo)…', ld2:'Chargement du modèle anatomique…', ld3:'Préparation des muscles, des os et de la peau…', ld4:'Liaison avec les articulations…', ld5:'Dermatomes…',
  asiaPt:'Point ASIA', origin:'Origine', insertion:'Terminaison',
