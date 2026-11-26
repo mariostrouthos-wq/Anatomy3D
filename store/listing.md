@@ -8,23 +8,35 @@
 
 **Υπότιτλος (Apple):** Ρίζες, νεύρα και μύες σε 3D
 
-**Σύντομη περιγραφή (Play):** Νωτιαίες ρίζες, νεύρα, μύες, δερμοτόμια και εύρος κίνησης σε 3D για μελέτη.
+**Σύντομη περιγραφή (Play):** Ρίζες, νεύρα, 256 μύες, κλινικά τεστ και αποκατάσταση σε 3D.
 
-**Λέξεις-κλειδιά (Apple):** ανατομία,φυσικοθεραπεία,νεύρα,μύες,δερμοτόμια,μυοτόμια,πλέγμα,ρίζες,εύρος κίνησης,ιατρική
+**Λέξεις-κλειδιά (Apple):** ανατομία,φυσικοθεραπεία,νεύρα,μύες,δερμοτόμια,κλινικά τεστ,αποκατάσταση,εύρος κίνησης
 
 **Πλήρης περιγραφή:**
 
-Ένα τρισδιάστατο εργαλείο μελέτης για φοιτητές φυσικοθεραπείας, ιατρικής και επαγγελματίες υγείας.
+Ο τρισδιάστατος άτλαντας για φοιτητές φυσικοθεραπείας και ιατρικής και για επαγγελματίες υγείας. Γύρνα το σώμα, πάτα και μάθε: από τη ρίζα στο νεύρο, στον μυ, στην κίνηση, στο κλινικό τεστ και στην αποκατάσταση.
 
-• Νωτιαίες ρίζες Α1 έως Ι5: δες ποιο δερμοτόμιο, μυοτόμιο και ποια αντανακλαστικά αντιστοιχούν σε κάθε ρίζα.
-• Μύες: πάτα έναν μυ για όνομα, ρίζες, νεύρο, δράση, και δες την έκφυση και την κατάφυση πάνω στο οστό.
+ΜΑΘΕ ΤΗΝ ΑΝΑΤΟΜΙΑ
+• Νωτιαίες ρίζες Α1 έως Κ1: η ρίζα φωτίζεται από τον μυελό ως το τρήμα, μαζί με το δερμοτόμιο, το μυοτόμιο, το αντανακλαστικό και το σημείο ASIA.
+• 256 μύες από πραγματικό ανατομικό μοντέλο: νεύρο, ρίζες, δράση, έκφυση και κατάφυση πάνω στο οστό, και η κίνηση σε 3D.
 • Νεύρα: κινούμενη διαδρομή από τη ρίζα, μέσα από το πλέγμα, ως τους μύες που νευρώνει.
-• Εύρος κίνησης: μπάρα με μοίρες για 35 κινήσεις, φυσιολογικό εύρος, φάσεις κατά Kapandji και ποιοι μύες δουλεύουν.
-• Προσομοίωση βλάβης ρίζας ή νεύρου: παράλυτοι μύες, περιοχή υπαισθησίας, χαμένα αντανακλαστικά.
-• Κλινικά περιστατικά και κουίζ πάνω στο 3D μοντέλο, με πρόοδο και επανάληψη των λαθών.
-• Οστά και αρθρώσεις με ένα άγγιγμα.
-• Φυλλάδια για εκτύπωση ή PDF: δερμοτόμια, μυοτόμια, περιφερικά νεύρα.
+• Οστά, αρθρώσεις και όργανα με ένα άγγιγμα. Στρώσεις, τομές σαν αξονική ή μαγνητική, ανδρικό και γυναικείο σώμα.
+• Χάρτες δερμοτομίων, μυοτομίων και αντανακλαστικών, συνδεδεμένοι με το 3D.
+
+ΕΞΑΣΚΗΣΟΥ ΣΑΝ ΣΤΗΝ ΚΛΙΝΙΚΗ
+• Εύρος κίνησης: μπάρα με μοίρες για 35 κινήσεις, φυσιολογικό εύρος, φάσεις κατά Kapandji και οι μύες που δουλεύουν.
+• Προσομοίωση βλάβης ρίζας, νεύρου ή πλέγματος: παράλυτοι μύες, υπαισθησία, χαμένα αντανακλαστικά.
+• Κλινικά περιστατικά: διάβασε τα συμπτώματα και βρες τη ρίζα ή το νεύρο.
+• Κουίζ πάνω στο 3D μοντέλο, με πρόοδο ανά περιοχή και επανάληψη των λαθών.
+• 62 κλινικά ειδικά τεστ: πώς γίνονται, τι σημαίνει θετικό, ευαισθησία, ειδικότητα και οι δομές τους στο 3D.
+• 27 πρωτόκολλα αποκατάστασης ανά πάθηση, με φάσεις, ασκήσεις, κριτήρια προόδου και πηγές.
+• Ακρόαση χωρίς χέρια: μάθηση ή κουίζ με φωνή, για τον δρόμο.
+
+ΕΥΚΟΛΟ ΑΠΟ ΤΗΝ ΠΡΩΤΗ ΣΤΙΓΜΗ
+• Ξενάγηση 30 δευτερολέπτων στην πρώτη χρήση και οδηγός ❓ με όλες τις δυνατότητες.
 • Δουλεύει χωρίς ίντερνετ. 11 γλώσσες.
+
+Δωρεάν βασική έκδοση. Η έκδοση Pro ξεκλειδώνει όλες τις βλάβες, απεριόριστα περιστατικά και κουίζ, όλα τα κλινικά τεστ και την ακρόαση χωρίς χέρια (συνδρομή 24,99 € τον χρόνο ή εφάπαξ 39,99 €).
 
 Χωρίς λογαριασμό, χωρίς διαφημίσεις, χωρίς συλλογή δεδομένων.
 
@@ -38,23 +50,35 @@
 
 **Subtitle (Apple):** Spinal roots, nerves & muscles
 
-**Short description (Play):** Spinal roots, nerves, muscles, dermatomes and range of motion in 3D for study.
+**Short description (Play):** Roots, nerves, 256 muscles, clinical tests and rehab in 3D.
 
-**Keywords (Apple):** anatomy,physiotherapy,nerves,muscles,dermatomes,myotomes,plexus,roots,range of motion,medical
+**Keywords (Apple):** anatomy,physiotherapy,nerves,muscles,dermatomes,myotomes,special tests,rehab,ROM,medical
 
 **Full description:**
 
-A 3D study tool for physiotherapy and medical students and health professionals.
+The 3D atlas for physiotherapy and medical students and health professionals. Rotate the body, tap and learn: from root to nerve, to muscle, to movement, to clinical test and rehabilitation.
 
-• Spinal roots C1 to S5: see the dermatome, myotome and reflexes for each root.
-• Muscles: tap a muscle for its name, roots, nerve and action, and see its origin and insertion on the bone.
+LEARN THE ANATOMY
+• Spinal roots C1 to Co1: the root lights up from the cord to its foramen, with its dermatome, myotome, reflex and ASIA key point.
+• 256 muscles from a real anatomical model: nerve, roots, action, origin and insertion on the bone, and the movement in 3D.
 • Nerves: an animated path from the root, through the plexus, to the muscles it supplies.
+• Bones, joints and organs with one tap. Layers, CT/MRI-style sections, male and female body.
+• Dermatome, myotome and reflex maps, linked to the 3D model.
+
+PRACTISE LIKE IN CLINIC
 • Range of motion: a degree slider for 35 movements, normal ranges, Kapandji phases and the muscles at work.
-• Root or nerve lesion simulation: paralysed muscles, numb skin, lost reflexes.
-• Clinical cases and quizzes on the 3D model, with progress tracking and review of mistakes.
-• Bones and joints with one tap.
-• Printable sheets or PDF: dermatomes, myotomes, peripheral nerves.
+• Root, nerve or plexus lesion simulation: paralysed muscles, numb skin, lost reflexes.
+• Clinical cases: read the symptoms and find the root or nerve.
+• Quizzes on the 3D model, with progress per region and review of mistakes.
+• 62 clinical special tests: how to perform them, what a positive test means, sensitivity, specificity and the structures in 3D.
+• 27 rehabilitation protocols by condition, with phases, exercises, progression criteria and sources.
+• Hands-free listening: learn or quiz by voice, on the go.
+
+EASY FROM THE FIRST MINUTE
+• A 30-second tour on first use and a ❓ guide to every feature.
 • Works offline. 11 languages.
+
+Free basic edition. Pro unlocks every lesion, unlimited cases and quizzes, all clinical tests and hands-free listening (€24.99 per year or €39.99 one-time).
 
 No account, no ads, no data collection.
 
