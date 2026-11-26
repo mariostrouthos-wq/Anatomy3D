@@ -4,9 +4,9 @@
 
 ## Ελληνικά
 
-**Τίτλος:** 3D Anatomy Ultimate: Ρίζες & Νεύρα
+**Τίτλος:** 3D Anatomy Ultimate
 
-**Υπότιτλος (Apple):** Μύες, νεύρα, δερμοτόμια σε 3D
+**Υπότιτλος (Apple):** Ρίζες, νεύρα και μύες σε 3D
 
 **Σύντομη περιγραφή (Play):** Νωτιαίες ρίζες, νεύρα, μύες, δερμοτόμια και εύρος κίνησης σε 3D για μελέτη.
 
@@ -34,9 +34,9 @@
 
 ## English
 
-**Title:** 3D Anatomy Ultimate: Roots & Nerves
+**Title:** 3D Anatomy Ultimate
 
-**Subtitle (Apple):** Muscles, nerves, dermatomes 3D
+**Subtitle (Apple):** Spinal roots, nerves & muscles
 
 **Short description (Play):** Spinal roots, nerves, muscles, dermatomes and range of motion in 3D for study.
 
