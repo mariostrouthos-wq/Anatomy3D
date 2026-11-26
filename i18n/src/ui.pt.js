@@ -213,5 +213,19 @@ joints:{"sho": "Articulação do ombro (glenoumeral)", "elb": "Articulação do 
  shMore:"Mais detalhes (arraste ou toque)",
  shLess:"Recolher detalhes (arraste ou toque)",
  f3dTip:"👁 oculta os botões (ou toque num ponto vazio). Toque em qualquer lado para voltarem. ✕ para sair.",
- uiHide:"Ocultar os botões"
+ uiHide:"Ocultar os botões",
+ proT:"3D Anatomy Ultimate Pro",
+ proWhy:{"les": "A simulação desta lesão faz parte do Pro. Grátis: nervo radial, raiz C5 e raiz L5.", "case": "Usaste os 3 casos clínicos grátis de hoje.", "quiz": "Usaste as 10 perguntas grátis de hoje.", "rom": "Este movimento faz parte do Pro. Grátis: abdução e flexão do ombro, flexão do cotovelo, anca e joelho.", "prn": "As fichas para imprimir fazem parte do Pro.", "ln": "A escuta mãos-livres faz parte do Pro."},
+ proList:["Simula todas as lesões: raízes, nervos, plexos, medula espinal", "Casos clínicos ilimitados", "Quiz 3D ilimitado com revisão dos erros", "Amplitude de movimento dos 35 movimentos", "Fichas para imprimir e PDF", "Escuta mãos-livres"],
+ proYear:"Assinatura {0} por ano",
+ proTrial:"7 dias de teste grátis",
+ proLife:"Pagamento único {0}",
+ proLifeSub:"Pagas uma vez, para sempre",
+ proTerms:"A assinatura renova-se automaticamente todos os anos, salvo se a cancelares pelo menos 24 horas antes do fim, nas definições da tua conta da loja.",
+ proRestore:"Restaurar compras",
+ proLater:"Agora não",
+ proWeb:"O Pro compra-se dentro da app para Android e iPhone.",
+ proOk:"Obrigado! O Pro está desbloqueado.",
+ proErr:"A compra não foi concluída. Tenta novamente.",
+ proNone:"Nenhuma compra encontrada para restaurar."
 })

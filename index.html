@@ -197,7 +197,21 @@ const UI_EL={
  shMore:"Περισσότερες πληροφορίες (σύρε ή πάτα)",
  shLess:"Μάζεψε τις πληροφορίες (σύρε ή πάτα)",
  f3dTip:"👁 κρύβει τα κουμπιά (ή πάτα σε κενό σημείο). Πάτα οπουδήποτε για να ξαναφανούν. ✕ για έξοδο.",
- uiHide:"Κρύψε τα κουμπιά"
+ uiHide:"Κρύψε τα κουμπιά",
+ proT:"3D Anatomy Ultimate Pro",
+ proWhy:{"les": "Η προσομοίωση αυτής της βλάβης είναι στην έκδοση Pro. Δωρεάν: κερκιδικό νεύρο, ρίζα Α5 και ρίζα Ο5.", "case": "Έκανες τα 3 δωρεάν κλινικά περιστατικά της ημέρας.", "quiz": "Έκανες τις 10 δωρεάν ερωτήσεις της ημέρας.", "rom": "Αυτή η κίνηση είναι στην έκδοση Pro. Δωρεάν: απαγωγή και κάμψη ώμου, κάμψη αγκώνα, ισχίου και γόνατος.", "prn": "Τα φυλλάδια για εκτύπωση είναι στην έκδοση Pro.", "ln": "Η ακρόαση χωρίς χέρια είναι στην έκδοση Pro."},
+ proList:["Προσομοίωση όλων των βλαβών: ρίζες, νεύρα, πλέγματα, νωτιαίος μυελός", "Απεριόριστα κλινικά περιστατικά", "Απεριόριστο κουίζ στο 3D, με επανάληψη των λαθών", "Εύρος κίνησης και για τις 35 κινήσεις", "Φυλλάδια για εκτύπωση και PDF", "Ακρόαση χωρίς χέρια"],
+ proYear:"Συνδρομή {0} τον χρόνο",
+ proTrial:"7 μέρες δωρεάν δοκιμή",
+ proLife:"Εφάπαξ {0}",
+ proLifeSub:"Πληρώνεις μία φορά, για πάντα",
+ proTerms:"Η συνδρομή ανανεώνεται αυτόματα κάθε χρόνο, εκτός αν την ακυρώσεις τουλάχιστον 24 ώρες πριν τη λήξη, από τις ρυθμίσεις του λογαριασμού σου στο κατάστημα.",
+ proRestore:"Επαναφορά αγορών",
+ proLater:"Όχι τώρα",
+ proWeb:"Η έκδοση Pro αγοράζεται μέσα στην εφαρμογή για Android και iPhone.",
+ proOk:"Ευχαριστώ! Η έκδοση Pro ξεκλείδωσε.",
+ proErr:"Η αγορά δεν ολοκληρώθηκε. Δοκίμασε ξανά.",
+ proNone:"Δεν βρέθηκε αγορά για επαναφορά."
 };
 const GREEK=/[Ͱ-Ͽἀ-῿]/;
 /* ρίζες: Α5 → C5, Θ1 → T1, Ο4 → L4, Ι1 → S1, Κ1 → Co1 (για τις άλλες γλώσσες) */
@@ -378,6 +392,16 @@ td.lv small{display:block;font-family:var(--f-mono);font-weight:500;font-size:11
 .foot{margin-top:28px;font-size:13px;color:var(--muted);max-width:92ch}
 
 
+
+/* Pro */
+.pw{display:grid;gap:12px}.pw-h{display:flex;align-items:center;gap:10px}.pw-h h2{flex:1;margin:0;font-size:20px}.pw-b{background:linear-gradient(135deg,#ffb85c,#ff86ad);color:#1b1020;font-weight:800;font-size:12px;border-radius:6px;padding:3px 7px;letter-spacing:.06em}
+.pw-why{margin:0;padding:10px 12px;border-radius:10px;background:#ffd16622;border:1px solid #ffd16666;font-weight:600}
+.pw-l{margin:0;padding-left:20px;display:grid;gap:4px}.pw-l li::marker{content:'✓  ';color:#3cc6c0}
+.pw-buy{display:grid;gap:2px;text-align:start;width:100%;padding:12px 14px;border-radius:12px;border:0;cursor:pointer;background:linear-gradient(135deg,#3d7fe0,#7a5fe6);color:#fff;font:inherit}.pw-buy b{font-size:16px}.pw-buy span{font-size:13px;opacity:.9}
+.pw-buy.alt{background:var(--bg);color:inherit;border:1.5px solid #7a5fe6}.pw-buy:disabled{opacity:.6}
+.pw-p{display:grid;gap:6px;padding:10px 12px;border-radius:10px;border:1px solid var(--line)}
+.pw-t{margin:0;font-size:12px;color:var(--muted)}.pw-r{justify-self:start;background:none;border:0;color:#6d9df0;font:inherit;font-size:13px;cursor:pointer;padding:0;text-decoration:underline}.pw-msg{margin:0;font-weight:600}.pw-msg:empty{display:none}
+.romc.lock::after{content:' 🔒'}
 /* Μεγάλο 3D: πάνελ που μαζεύει, πλήρης οθόνη */
 .srow{display:flex;gap:6px;flex:1 1 300px;max-width:430px;min-width:0}.srow .srch{flex:1 1 auto;max-width:none;min-width:0}
 .vb.ico{width:40px;min-width:40px;padding:0;font-size:18px;flex:none}
@@ -2694,6 +2718,58 @@ fsBtn.addEventListener('click',()=>f3d(!document.body.classList.contains('f3d'))
 document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement&&document.body.classList.contains('f3d')) f3d(false); });
 addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.body.classList.contains('f3d')&&!document.fullscreenElement) f3d(false); });
 fsLbl();
+
+/* ================= 13θ. Έκδοση Pro: τι μένει δωρεάν, τι κλειδώνει, αγορά ================= */
+// Αγορές μόνο μέσα στην εφαρμογή (Google Play / App Store) μέσω RevenueCat (Capacitor). Η ιστοσελίδα μένει ανοιχτή όσο PRO_CFG.webFree=true.
+const PRO_CFG={ webFree:true, rcApple:'', rcGoogle:'', ent:'pro', year:'24,99 €', life:'39,99 €',
+  freeLes:new Set(['n:rad','r:C5','r:L5']), freeRom:new Set(['sh_abd','sh_flex','el_flex','hip_flex','kn_flex']), freeCases:3, freeQuiz:10 };
+const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+const RC=NATIVE&&window.Capacitor.Plugins?window.Capacitor.Plugins.Purchases:null;
+let PROON=LS.get('v3dPro')==='1', PKG={year:null,life:null};
+const isPro=()=>PROON||(!NATIVE&&PRO_CFG.webFree);
+function proSet(on){ PROON=!!on; LS.set('v3dPro',on?'1':'0'); document.body.classList.toggle('pro',isPro()); }
+document.body.classList.toggle('pro',isPro());
+function proActive(ci){ try{ return !!(ci&&ci.entitlements&&ci.entitlements.active&&ci.entitlements.active[PRO_CFG.ent]); }catch(e){ return false; } }
+async function proInit(){ if(!RC) return; const key=window.Capacitor.getPlatform()==='ios'?PRO_CFG.rcApple:PRO_CFG.rcGoogle; if(!key) return;
+  try{ await RC.configure({apiKey:key}); const r=await RC.getCustomerInfo(); proSet(proActive(r.customerInfo||r));
+    const o=await RC.getOfferings(); const cur=o&&(o.current||(o.all&&Object.values(o.all)[0]));
+    (cur&&cur.availablePackages||[]).forEach(k=>{ if(k.packageType==='ANNUAL') PKG.year=k; else if(k.packageType==='LIFETIME') PKG.life=k; }); }catch(e){ console.warn('pro',e); } }
+proInit();
+// Μετρητές δωρεάν χρήσης ανά ημέρα
+function freeUse(k,add){ let u={}; try{ u=JSON.parse(LS.get('v3dFree')||'{}'); }catch(e){} const d=new Date().toISOString().slice(0,10); if(u.d!==d) u={d};
+  if(add){ u[k]=(u[k]||0)+1; LS.set('v3dFree',JSON.stringify(u)); } return u[k]||0; }
+let pwBack=null;
+function paywall(why){ if(ROM) romExit(); if(LES) lesExit(); if(PRN){ PRN=false; prnBtn.setAttribute('aria-pressed','false'); }
+  const el=document.getElementById('detail'), L=tx('proList'), canBuy=!!RC&&!!(PKG.year||PKG.life);
+  const py=PKG.year&&PKG.year.product?PKG.year.product.priceString:PRO_CFG.year, pl=PKG.life&&PKG.life.product?PKG.life.product.priceString:PRO_CFG.life;
+  el.innerHTML=`<div class="pw"><div class="pw-h"><span class="pw-b">PRO</span><h2>${esc(tx('proT'))}</h2><button class="vb" id="pwX" type="button" aria-label="${esc(tx('proLater'))}">✕</button></div>
+   ${why?`<p class="pw-why">🔒 ${esc(tx('proWhy')[why]||'')}</p>`:''}
+   <ul class="pw-l">${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+   ${canBuy?`<button class="pw-buy" type="button" data-p="year"><b>${esc(tx('proYear',py))}</b><span>${esc(tx('proTrial'))}</span></button>
+   <button class="pw-buy alt" type="button" data-p="life"><b>${esc(tx('proLife',pl))}</b><span>${esc(tx('proLifeSub'))}</span></button>
+   <p class="pw-t">${esc(tx('proTerms'))}</p><button class="pw-r" type="button" id="pwR">${esc(tx('proRestore'))}</button>`
+   :`<div class="pw-p"><div><b>${esc(tx('proYear',PRO_CFG.year))}</b> · ${esc(tx('proTrial'))}</div><div><b>${esc(tx('proLife',PRO_CFG.life))}</b> · ${esc(tx('proLifeSub'))}</div></div><p class="pw-t">${esc(tx('proWeb'))}</p>`}
+   <p class="pw-msg" id="pwMsg" aria-live="polite"></p></div>`;
+  nowEl.hidden=true; if(typeof detOn==='function'&&!detOn()) detSet(true);
+  el.querySelector('#pwX').onclick=()=>{ const c=window.currentRoot(); if(c) select(c); };
+  const msg=t=>{ el.querySelector('#pwMsg').textContent=t; };
+  el.querySelectorAll('.pw-buy').forEach(b=>b.onclick=async()=>{ const k=PKG[b.dataset.p]; if(!k) return; b.disabled=true;
+    try{ const r=await RC.purchasePackage({aPackage:k}); proSet(proActive(r.customerInfo||r)); msg(tx(isPro()?'proOk':'proErr')); if(isPro()) setTimeout(()=>{ const c=window.currentRoot(); if(c) select(c); },1500); }
+    catch(e){ msg(e&&(e.userCancelled||e.code==='1')?'':tx('proErr')); } b.disabled=false; });
+  const rb=el.querySelector('#pwR'); if(rb) rb.onclick=async()=>{ try{ const r=await RC.restorePurchases(); proSet(proActive(r.customerInfo||r)); msg(tx(isPro()?'proOk':'proNone')); }catch(e){ msg(tx('proErr')); } };
+  el.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'}); }
+// Κλειδώματα
+{ const _les=lesApply; lesApply=function(key,quiet){ if(!isPro()&&!quiet&&!PRO_CFG.freeLes.has(key)){ paywall('les'); return; } const r=_les.apply(this,arguments);
+    if(!isPro()){ const sel=document.getElementById('lesSel'); if(sel) [...sel.options].forEach(o=>{ if(!PRO_CFG.freeLes.has(o.value)&&!o.text.endsWith('🔒')) o.text+=' 🔒'; }); } return r; };
+  if(!isPro()&&!PRO_CFG.freeLes.has(lesLast)) lesLast='n:rad';
+  const _case=caseShow; caseShow=function(){ if(!isPro()){ if(freeUse('c')>=PRO_CFG.freeCases){ paywall('case'); return; } freeUse('c',true); } return _case.apply(this,arguments); };
+  const _qn=qzNext; qzNext=function(){ if(!isPro()&&freeUse('q')>=PRO_CFG.freeQuiz){ QZ.target=null; setTimeout(()=>paywall('quiz'),0); return; } const r=_qn.apply(this,arguments); if(!isPro()&&QZ.target) freeUse('q',true); return r; };
+  const _rom=romShow; romShow=function(key){ if(!isPro()&&!PRO_CFG.freeRom.has(ROMBY[key]?key:romLast)){ paywall('rom'); return; } const r=_rom.apply(this,arguments);
+    if(!isPro()){ const sel=document.getElementById('romSel'); if(sel) [...sel.options].forEach(o=>{ if(!PRO_CFG.freeRom.has(o.value)&&!o.text.endsWith('🔒')) o.text+=' 🔒'; }); } return r; };
+  if(!isPro()&&!PRO_CFG.freeRom.has(romLast)) romLast='sh_abd';
+  const _chips=romChips; romChips=function(info){ const h=_chips(info); return isPro()?h:h.replace(/<button type="button" class="romc" data-k="([^"]+)">/g,(m,k)=>PRO_CFG.freeRom.has(k)?m:m.replace('class="romc"','class="romc lock"')); };
+  const _prn=prnShow; prnShow=function(){ if(!isPro()){ paywall('prn'); return; } return _prn.apply(this,arguments); };
+  lnBtn.addEventListener('click',e=>{ if(!isPro()&&!LN){ e.stopImmediatePropagation(); paywall('ln'); } },true); }
 
 window.V3D={show};
 show(window.currentRoot()||'C5'); ready=true; if(lastBox) focusBox(lastBox);

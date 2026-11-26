@@ -213,5 +213,19 @@ joints:{"sho": "Shoulder joint (glenohumeral)", "elb": "Elbow joint", "wri": "Wr
  shMore:"More details (drag or tap)",
  shLess:"Collapse details (drag or tap)",
  f3dTip:"👁 hides the buttons (or tap an empty spot). Tap anywhere to bring them back. ✕ to exit.",
- uiHide:"Hide the buttons"
+ uiHide:"Hide the buttons",
+ proT:"3D Anatomy Ultimate Pro",
+ proWhy:{"les": "Simulating this lesion is part of Pro. Free: radial nerve, C5 root and L5 root.", "case": "You have used today’s 3 free clinical cases.", "quiz": "You have used today’s 10 free questions.", "rom": "This movement is part of Pro. Free: shoulder abduction and flexion, elbow, hip and knee flexion.", "prn": "Printable sheets are part of Pro.", "ln": "Hands-free listening is part of Pro."},
+ proList:["Simulate every lesion: roots, nerves, plexuses, spinal cord", "Unlimited clinical cases", "Unlimited 3D quiz with review of mistakes", "Range of motion for all 35 movements", "Printable sheets and PDF", "Hands-free listening"],
+ proYear:"Subscription {0} per year",
+ proTrial:"7-day free trial",
+ proLife:"One-time {0}",
+ proLifeSub:"Pay once, keep it forever",
+ proTerms:"The subscription renews automatically each year unless cancelled at least 24 hours before it ends, in your store account settings.",
+ proRestore:"Restore purchases",
+ proLater:"Not now",
+ proWeb:"Pro is purchased inside the Android and iPhone app.",
+ proOk:"Thank you! Pro is unlocked.",
+ proErr:"The purchase did not complete. Please try again.",
+ proNone:"No purchase found to restore."
 })

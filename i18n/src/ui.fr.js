@@ -213,5 +213,19 @@ joints:{"sho": "Articulation de l’épaule (glénohumérale)", "elb": "Articula
  shMore:"Plus de détails (glisser ou toucher)",
  shLess:"Réduire les détails (glisser ou toucher)",
  f3dTip:"👁 masque les boutons (ou touchez une zone vide). Touchez n’importe où pour les faire revenir. ✕ pour quitter.",
- uiHide:"Masquer les boutons"
+ uiHide:"Masquer les boutons",
+ proT:"3D Anatomy Ultimate Pro",
+ proWhy:{"les": "La simulation de cette lésion fait partie de Pro. Gratuit : nerf radial, racine C5 et racine L5.", "case": "Vous avez utilisé les 3 cas cliniques gratuits du jour.", "quiz": "Vous avez utilisé les 10 questions gratuites du jour.", "rom": "Ce mouvement fait partie de Pro. Gratuit : abduction et flexion de l’épaule, flexion du coude, de la hanche et du genou.", "prn": "Les fiches imprimables font partie de Pro.", "ln": "L’écoute mains libres fait partie de Pro."},
+ proList:["Simulez toutes les lésions : racines, nerfs, plexus, moelle épinière", "Cas cliniques illimités", "Quiz 3D illimité avec révision des erreurs", "Amplitude articulaire des 35 mouvements", "Fiches imprimables et PDF", "Écoute mains libres"],
+ proYear:"Abonnement {0} par an",
+ proTrial:"7 jours d’essai gratuit",
+ proLife:"Achat unique {0}",
+ proLifeSub:"Payez une fois, pour toujours",
+ proTerms:"L’abonnement se renouvelle automatiquement chaque année, sauf résiliation au moins 24 heures avant son terme, dans les réglages de votre compte de la boutique.",
+ proRestore:"Restaurer les achats",
+ proLater:"Pas maintenant",
+ proWeb:"Pro s’achète dans l’application Android et iPhone.",
+ proOk:"Merci ! Pro est débloqué.",
+ proErr:"L’achat n’a pas abouti. Réessayez.",
+ proNone:"Aucun achat à restaurer."
 })

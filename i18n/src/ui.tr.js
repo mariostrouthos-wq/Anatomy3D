@@ -213,5 +213,19 @@ joints:{"sho": "Omuz eklemi (glenohumeral)", "elb": "Dirsek eklemi", "wri": "El 
  shMore:"Daha fazla ayrıntı (sürükle veya dokun)",
  shLess:"Ayrıntıları daralt (sürükle veya dokun)",
  f3dTip:"👁 düğmeleri gizler (veya boş bir yere dokun). Geri getirmek için herhangi bir yere dokun. Çıkmak için ✕.",
- uiHide:"Düğmeleri gizle"
+ uiHide:"Düğmeleri gizle",
+ proT:"3D Anatomy Ultimate Pro",
+ proWhy:{"les": "Bu lezyonun simülasyonu Pro’da. Ücretsiz: radial sinir, C5 kökü ve L5 kökü.", "case": "Bugünün 3 ücretsiz klinik vakasını kullandın.", "quiz": "Bugünün 10 ücretsiz sorusunu kullandın.", "rom": "Bu hareket Pro’da. Ücretsiz: omuz abdüksiyonu ve fleksiyonu, dirsek, kalça ve diz fleksiyonu.", "prn": "Yazdırılabilir sayfalar Pro’da.", "ln": "Eller serbest dinleme Pro’da."},
+ proList:["Tüm lezyonların simülasyonu: kökler, sinirler, pleksuslar, omurilik", "Sınırsız klinik vaka", "Hataları tekrar eden sınırsız 3D test", "35 hareketin tümü için eklem hareket açıklığı", "Yazdırılabilir sayfalar ve PDF", "Eller serbest dinleme"],
+ proYear:"Yıllık abonelik {0}",
+ proTrial:"7 gün ücretsiz deneme",
+ proLife:"Tek seferlik {0}",
+ proLifeSub:"Bir kez öde, sonsuza dek",
+ proTerms:"Abonelik, bitişinden en az 24 saat önce mağaza hesap ayarlarından iptal edilmezse her yıl otomatik yenilenir.",
+ proRestore:"Satın alımları geri yükle",
+ proLater:"Şimdi değil",
+ proWeb:"Pro, Android ve iPhone uygulamasının içinden satın alınır.",
+ proOk:"Teşekkürler! Pro açıldı.",
+ proErr:"Satın alma tamamlanmadı. Tekrar dene.",
+ proNone:"Geri yüklenecek satın alma bulunamadı."
 })

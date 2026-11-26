@@ -213,5 +213,19 @@ joints:{"sho": "Articolazione della spalla (glenomerale)", "elb": "Articolazione
  shMore:"Più dettagli (trascina o tocca)",
  shLess:"Riduci i dettagli (trascina o tocca)",
  f3dTip:"👁 nasconde i pulsanti (o tocca un punto vuoto). Tocca ovunque per farli riapparire. ✕ per uscire.",
- uiHide:"Nascondi i pulsanti"
+ uiHide:"Nascondi i pulsanti",
+ proT:"3D Anatomy Ultimate Pro",
+ proWhy:{"les": "La simulazione di questa lesione fa parte di Pro. Gratis: nervo radiale, radice C5 e radice L5.", "case": "Hai usato i 3 casi clinici gratuiti di oggi.", "quiz": "Hai usato le 10 domande gratuite di oggi.", "rom": "Questo movimento fa parte di Pro. Gratis: abduzione e flessione della spalla, flessione di gomito, anca e ginocchio.", "prn": "Le schede stampabili fanno parte di Pro.", "ln": "L’ascolto a mani libere fa parte di Pro."},
+ proList:["Simula tutte le lesioni: radici, nervi, plessi, midollo spinale", "Casi clinici illimitati", "Quiz 3D illimitato con ripasso degli errori", "Ampiezza di movimento per tutti i 35 movimenti", "Schede stampabili e PDF", "Ascolto a mani libere"],
+ proYear:"Abbonamento {0} all’anno",
+ proTrial:"7 giorni di prova gratuita",
+ proLife:"Una tantum {0}",
+ proLifeSub:"Paghi una volta, per sempre",
+ proTerms:"L’abbonamento si rinnova automaticamente ogni anno, a meno che non lo annulli almeno 24 ore prima della scadenza nelle impostazioni del tuo account dello store.",
+ proRestore:"Ripristina acquisti",
+ proLater:"Non ora",
+ proWeb:"Pro si acquista nell’app per Android e iPhone.",
+ proOk:"Grazie! Pro è sbloccato.",
+ proErr:"L’acquisto non è stato completato. Riprova.",
+ proNone:"Nessun acquisto da ripristinare."
 })
