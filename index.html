@@ -1841,10 +1841,82 @@ const TEND=new Float32Array(MU.geo.attributes.position.count), TEND_END=new Int8
 // Τένοντες: ανοιχτόχρωμοι (σαν μαργαριτάρι) πάνω στο ίδιο πλέγμα του μυός
 let tendOn=true; const tendU={value:1};
 MU.geo.setAttribute('tend',new THREE.BufferAttribute(TEND,1));
-[musBase,musOn,musAct,musPara,musWeak].forEach(m=>{ const K0=m===musBase?'0.85':'0.5'; m.onBeforeCompile=sh=>{ sh.uniforms.tendK=tendU;
-  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute float tend; varying float vTend;').replace('#include <begin_vertex>','#include <begin_vertex>\nvTend=tend;');
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vTend; uniform float tendK;').replace('vec4 diffuseColor = vec4( diffuse, opacity );','vec4 diffuseColor = vec4( diffuse, opacity ); diffuseColor.rgb=mix(diffuseColor.rgb, vec3(0.93,0.90,0.84), clamp(vTend*tendK,0.0,1.0)*'+K0+');'); };
-  m.customProgramCacheKey=()=>'tend'; m.needsUpdate=true; });
+// Ίνες μυών: κάθε κορυφή παίρνει συντεταγμένες «γραμμής πεδίου» ανάμεσα στις δύο άκρες του μυός
+// (όπως οι γραμμές πεδίου ανάμεσα σε δύο φορτία): οι ίνες ακολουθούν τον άξονα στους ατρακτοειδείς
+// και ανοίγουν σαν βεντάλια στους πλατιούς μύες. fco = (θέση εγκάρσια στις ίνες x, y, θέση κατά μήκος), σε μέτρα.
+const FCO=new Float32Array(MU.geo.attributes.position.count*3);
+{ const mp=MU.geo.attributes.position, q=new THREE.Vector3(), C=new THREE.Vector3(), A=new THREE.Vector3(), B=new THREE.Vector3(), AX=new THREE.Vector3(), E0=new THREE.Vector3(), E1=new THREE.Vector3(), P1=new THREE.Vector3(), P2=new THREE.Vector3(), a=new THREE.Vector3(), b=new THREE.Vector3();
+  MU.info.forEach(mi=>{ const n=mi.vn; if(n<3) return;
+    C.set(0,0,0); for(let v=mi.v0;v<mi.v0+n;v++){ q.fromBufferAttribute(mp,v); C.add(q); } C.multiplyScalar(1/n);
+    let bd=-1; for(let v=mi.v0;v<mi.v0+n;v++){ q.fromBufferAttribute(mp,v); const d=q.distanceToSquared(C); if(d>bd){ bd=d; A.copy(q); } }
+    bd=-1; for(let v=mi.v0;v<mi.v0+n;v++){ q.fromBufferAttribute(mp,v); const d=q.distanceToSquared(A); if(d>bd){ bd=d; B.copy(q); } }
+    const len=A.distanceTo(B)||1e-3; AX.copy(B).sub(A).normalize();
+    E0.set(0,0,0); E1.set(0,0,0); let n0=0, n1=0;
+    for(let v=mi.v0;v<mi.v0+n;v++){ q.fromBufferAttribute(mp,v); const t=q.clone().sub(A).dot(AX)/len; if(t<0.1){ E0.add(q); n0++; } else if(t>0.9){ E1.add(q); n1++; } }
+    if(n0) E0.multiplyScalar(1/n0); else E0.copy(A); if(n1) E1.multiplyScalar(1/n1); else E1.copy(B);
+    E0.addScaledVector(AX,-len*0.04); E1.addScaledVector(AX,len*0.04); const L=E0.distanceTo(E1)||1e-3; AX.copy(E1).sub(E0).normalize();
+    P1.set(Math.abs(AX.y)<0.9?0:1,Math.abs(AX.y)<0.9?1:0,0).cross(AX).normalize(); P2.crossVectors(AX,P1);
+    for(let v=mi.v0;v<mi.v0+n;v++){ q.fromBufferAttribute(mp,v); a.subVectors(q,E0); b.subVectors(q,E1); const la=a.length()||1e-5, lb=b.length()||1e-5;
+      const Lb=(a.dot(AX)/la-b.dot(AX)/lb)/2, u=Math.acos(Math.max(-1,Math.min(1,Lb)))*L/2, ph=Math.atan2(a.dot(P2),a.dot(P1));
+      FCO[3*v]=u*Math.cos(ph); FCO[3*v+1]=u*Math.sin(ph); FCO[3*v+2]=a.dot(AX); } }); }
+MU.geo.setAttribute('fco',new THREE.BufferAttribute(FCO,3));
+// Λεπτομέρεια επιφάνειας χωρίς υφές: θόρυβος 3D στις θέσεις ηρεμίας (μένει «κολλημένος» στο πλέγμα όταν κινούνται οι αρθρώσεις)
+// και ανάγλυφο από τις παραγώγους οθόνης (όπως το bump map του three.js).
+const DETAIL_GLSL=`
+float dHash(vec3 p){ p=fract(p*0.1031); p+=dot(p,p.zyx+31.32); return fract((p.x+p.y)*p.z); }
+float dNoise(vec3 x){ vec3 i=floor(x), f=fract(x); f=f*f*(3.0-2.0*f);
+  return mix(mix(mix(dHash(i),dHash(i+vec3(1,0,0)),f.x),mix(dHash(i+vec3(0,1,0)),dHash(i+vec3(1,1,0)),f.x),f.y),
+             mix(mix(dHash(i+vec3(0,0,1)),dHash(i+vec3(1,0,1)),f.x),mix(dHash(i+vec3(0,1,1)),dHash(i+vec3(1,1,1)),f.x),f.y),f.z); }
+vec3 dPerturb(vec3 surf_pos, vec3 surf_norm, vec2 dHdxy, float faceDirection){
+  vec3 vSigmaX=normalize(dFdx(surf_pos.xyz)), vSigmaY=normalize(dFdy(surf_pos.xyz)), vN=surf_norm;
+  vec3 R1=cross(vSigmaY,vN), R2=cross(vN,vSigmaX); float fDet=dot(vSigmaX,R1)*faceDirection;
+  vec3 vGrad=sign(fDet)*(dHdxy.x*R1+dHdxy.y*R2); return normalize(abs(fDet)*surf_norm-vGrad); }
+`;
+const detU={value:1};
+[musBase,musOn,musAct,musPara,musWeak].forEach(m=>{ const K0=m===musBase?'0.85':'0.5'; m.onBeforeCompile=sh=>{ sh.uniforms.tendK=tendU; sh.uniforms.detK=detU;
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute float tend; varying float vTend; attribute vec3 fco; varying vec3 vFco; varying vec3 vRest;').replace('#include <begin_vertex>','#include <begin_vertex>\nvTend=tend; vFco=fco; vRest=position;');
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vTend; uniform float tendK; uniform float detK; varying vec3 vFco; varying vec3 vRest;'+DETAIL_GLSL)
+    .replace('vec4 diffuseColor = vec4( diffuse, opacity );',`vec4 diffuseColor = vec4( diffuse, opacity );
+      float tdW=clamp(vTend*tendK,0.0,1.0);
+            // δέσμες ινών (~1 mm) και λεπτότερες ίνες, κατά μήκος της κατεύθυνσης των ινών
+      vec3 fS=vec3(vFco.xy*mix(300.0,600.0,tdW),vFco.z*mix(10.0,5.0,tdW));
+      float fAA=1.0-smoothstep(0.45,1.2,length(fwidth(fS)));
+      float fAA2=1.0-smoothstep(0.45,1.2,2.9*length(fwidth(fS)));
+      vec3 fS2=vec3(0.8*fS.x-0.6*fS.y,0.6*fS.x+0.8*fS.y,fS.z*1.7)*2.6+vec3(7.1,3.3,0.37);
+      float fH=(dNoise(fS)*0.7+dNoise(fS+vec3(0.0,0.0,0.5))*0.3)*0.6+(dNoise(fS2)-0.5)*0.4*fAA2+0.2*(1.0-fAA2);
+      float fLo=dNoise(vRest*38.0);
+      float fTone=mix(1.0,0.80+0.34*fH,fAA*detK)*mix(1.0,0.9+0.2*fLo,detK);
+      diffuseColor.rgb*=mix(fTone,1.0,tdW*0.6);
+      diffuseColor.rgb=mix(diffuseColor.rgb, vec3(0.93,0.90,0.84), tdW*`+K0+`);`)
+    .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+      { float fB=fH*fAA*detK*mix(0.03,0.012,tdW); normal=dPerturb(-vViewPosition,normal,vec2(dFdx(fB),dFdy(fB))*60.0,faceDirection); }`)
+    .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n roughnessFactor=clamp(roughnessFactor+(0.5-fH)*0.2*fAA*detK-tdW*0.15,0.2,1.0);'); };
+  m.customProgramCacheKey=()=>'tend2'; m.needsUpdate=true; });
+// Οστά: πορώδης επιφάνεια και ελαφριές αποχρώσεις φίλντισιού
+boneM.onBeforeCompile=sh=>{ sh.uniforms.detK=detU;
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vRest;').replace('#include <begin_vertex>','#include <begin_vertex>\nvRest=position;');
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float detK; varying vec3 vRest;'+DETAIL_GLSL)
+    .replace('#include <color_fragment>',`#include <color_fragment>
+      vec3 bS=vRest*700.0; float bH=dNoise(bS)*0.6+dNoise(bS*2.3+3.3)*0.4; float bAA=1.0-smoothstep(0.35,0.9,length(fwidth(bS)));
+      float bLo=dNoise(vRest*30.0)*0.6+dNoise(vRest*90.0)*0.4;
+      diffuseColor.rgb*=mix(vec3(1.0),mix(vec3(0.90,0.86,0.78),vec3(1.03,1.02,0.99),bLo)*(0.94+0.1*bH*bAA),detK);`)
+    .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+      { float bB=bH*bAA*detK*0.006; normal=dPerturb(-vViewPosition,normal,vec2(dFdx(bB),dFdy(bB))*60.0,faceDirection); }`); };
+boneM.customProgramCacheKey=()=>'bone2'; boneM.needsUpdate=true;
+// Σκίαση στις εσοχές (ambient occlusion), υπολογισμένη εκ των προτέρων για κάθε κορυφή (ao.bin, 2 bytes ανά κορυφή:
+// [από όλους τους μύες και τα οστά, μόνο από τον ίδιο τον μυ και τα οστά]). Φορτώνεται στο παρασκήνιο· μέχρι τότε όλα 1.
+const aoMixU={value:1};
+const aoAttr=g=>{ const a=new THREE.BufferAttribute(new Uint8Array(g.attributes.position.count*2).fill(255),2,true); g.setAttribute('ao',a); return a; };
+const AO_MU=aoAttr(MU.geo), AO_BN=aoAttr(BN.geo);
+const AO_V='#include <common>\nattribute vec2 ao; varying float vAo; uniform float aoMix;', AO_B='#include <begin_vertex>\nvAo=mix(ao.y,ao.x,aoMix);';
+const AO_F='#include <aomap_fragment>\n { float aoF=clamp(vAo,0.0,1.0); aoF=pow(aoF,2.2); reflectedLight.indirectDiffuse*=aoF; reflectedLight.indirectSpecular*=aoF; reflectedLight.directDiffuse*=mix(1.0,aoF,0.7); reflectedLight.directSpecular*=aoF; }';
+[musBase,musOn,musAct,musPara,musWeak,boneM].forEach(m=>{ const f=m.onBeforeCompile; m.onBeforeCompile=sh=>{ f(sh); sh.uniforms.aoMix=aoMixU;
+  sh.vertexShader=sh.vertexShader.replace('#include <common>',AO_V).replace('#include <begin_vertex>',AO_B);
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vAo;').replace('#include <aomap_fragment>',AO_F); }; m.needsUpdate=true; });
+(async()=>{ try{ const raw=new Uint8Array(await new Response(new Blob([await fetchBin('ao')]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  if(raw.length!==META.nv*2) return;
+  const fill=(grp,G_,A)=>{ const ps=META.parts.filter(p=>p[2]===grp), arr=A.array; ps.forEach((p,i)=>{ const v0=G_.info[i].v0; arr.set(raw.subarray(p[3]*2,(p[3]+p[4])*2),v0*2); }); A.needsUpdate=true; };
+  fill('mus',MU,AO_MU); fill('bone',BN,AO_BN); }catch(e){ console.warn('ao',e); } })();
 // Ονόματα τενόντων (Moore, Gray's): [κανόνας για το όνομα του μυός, άκρη (1 κατάφυση, -1 έκφυση, 0 και οι δύο), όνομα]
 const TNAME=[
  [/^Γαστροκνήμιος|^Υποκνημίδιος|^Πελματικός/,1,'Αχίλλειος τένοντας (πτερνιαίος)'],
@@ -2969,7 +3041,7 @@ let MLAY=null;
 function computeLayers(){ if(!MLAY){ MLAY={info:new Map()}; MUSC.forEach(info=>MLAY.info.set(info,layerByName(info.name))); } return MLAY; }
 const IDX0=MU.geo.index.array.slice();
 let peel=0;
-function applyPeel(){ const ix=MU.geo.index.array; const L=peel>=2?computeLayers():null;
+function applyPeel(){ aoMixU.value=peel>=2?0:1; const ix=MU.geo.index.array; const L=peel>=2?computeLayers():null;
   MUSC.forEach(info=>{ const l=L?L.info.get(info):9, hide=peel>=4||(peel>=2&&l<peel); for(const p of info.parts){ const g=MU.info[p.gi];
       if(hide) ix.fill(IDX0[g.i0],g.i0,g.i0+g.in); else ix.set(IDX0.subarray(g.i0,g.i0+g.in),g.i0); } });
   MU.geo.index.needsUpdate=true; }

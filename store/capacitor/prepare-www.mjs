@@ -14,7 +14,7 @@ if (!existsSync(join(nm, 'three'))) { console.error('Τρέξε πρώτα: npm 
 rmSync(www, { recursive: true, force: true });
 mkdirSync(www, { recursive: true });
 const files = ['index.html', 'manifest.webmanifest', 'privacy.html',
-  'anatomy.json', 'anatomy.bin', 'organs.json', 'organs.bin', 'extra.json', 'extra.bin'];
+  'anatomy.json', 'anatomy.bin', 'organs.json', 'organs.bin', 'extra.json', 'extra.bin', 'ao.bin'];
 for (const f of files) cpSync(join(app, f), join(www, f));
 for (const d of ['i18n', 'icons']) cpSync(join(app, d), join(www, d), { recursive: true, filter: s => !s.includes(join('i18n', 'src')) && !s.endsWith('.py') });
 
