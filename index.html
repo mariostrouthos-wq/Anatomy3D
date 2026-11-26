@@ -2543,7 +2543,7 @@ const STESTS=[
  ['wind','an',['m:Βραχύς καμπτήρας των δακτύλων','m:Απαγωγός του μεγάλου δακτύλου'],'side',.32,1,'De Garceau 2003'],['tint','an',['n:tib','n:mpl','n:lpl'],'side']];
 const STBY=Object.fromEntries(STESTS.map(t=>[t[0],t])), ST_REG=['neck','sh','el','wr','lb','hip','kn','an'];
 var ST={id:'spur',reg:'all',q:''}, STX_OK=false;
-function stLoad(cb){ if(window.STX) return cb&&cb(); const s=document.createElement('script'); s.src='tests/'+LANG+'.js?v=1';
+function stLoad(cb){ if(window.STX) return cb&&cb(); const s=document.createElement('script'); s.src='tests/'+LANG+'.js?v=2';
   s.onload=()=>{ STX_OK=true; cb&&cb(); }; s.onerror=()=>{ if(LANG==='el') return; const e=document.createElement('script'); e.src='tests/el.js?v=1'; e.onload=()=>cb&&cb(); document.head.appendChild(e); }; document.head.appendChild(s); }
 const stT=id=>(window.STX&&STX.t[id])||[id,'','','',''];
 const stMus=pre=>MUSC.filter(i=>i.name.startsWith(pre));
@@ -2830,11 +2830,12 @@ function mapZoom(src){ let d=document.getElementById('mpZoom'); if(!d){ d=docume
   d.querySelector('img').src=src; if(d.showModal) d.showModal(); else d.setAttribute('open',''); }
 function prnExit(){ PRN=false; clearTimeout(snapT); prnBtn.setAttribute('aria-pressed','false'); const c=window.currentRoot(); setHash(c||''); if(c) select(c); }
 prnBtn.addEventListener('click',()=>{ if(PRN) prnExit(); else prnShow(); });
-/* ================= 11θ. Πρωτόκολλα αποκατάστασης ανά πάθηση (δικές μας περιλήψεις· πηγές: MGH, UW Health, Brigham, MOON, JOSPT/APTA) ================= */
+/* ================= 11θ. Πρωτόκολλα αποκατάστασης ανά πάθηση (δικές μας περιλήψεις· πηγές: MGH, Brigham, UW Health, HSS, MOON, JOSPT/APTA, Cochrane, ανασκοπήσεις) ================= */
 // Το κείμενο ζει στο rehab/<γλώσσα>.js (φορτώνεται όταν ανοίξει το πάνελ)· εδώ μόνο ό,τι δεν μεταφράζεται: περιοχή, είδος, μύες, πηγές, κλινικά τεστ.
 const RHB_REG=['neck','sh','el','wr','lb','hip','kn','an'];
 const CPGL='https://www.orthopt.org/content/practice/clinical-practice-guidelines/cpgs', PM=q=>'https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(q);
 const UWB='https://bynder.uwhealth.org/m/', MGHP='https://www.massgeneral.org/assets/MGH/pdf/orthopaedics/sports-medicine/physical-therapy/';
+const BWHP='https://www.brighamandwomens.org/assets/BWH/patients-and-families/rehabilitation-services/pdfs/';
 const RHB_SRC={
  mghAcl:['MGH Sports Medicine – ACL reconstruction protocol',MGHP+'rehabilitation-protocol-for-ACL.pdf'],
  mghAclN:['MGH Sports Medicine – Non-operative ACL protocol',MGHP+'rehabilitation-protocol-for-non-operative-ACL-repair.pdf'],
@@ -2868,34 +2869,102 @@ const RHB_SRC={
  rathleff:['Rathleff et al. – High-load strength training for plantar fasciitis, Scand J Med Sci Sports 2015',PM('Rathleff high-load strength training plantar fasciitis 2015')],
  alfredson:['Alfredson et al. – Heavy-load eccentric calf muscle training for Achilles tendinosis, Am J Sports Med 1998',PM('Alfredson heavy-load eccentric calf muscle training chronic Achilles tendinosis 1998')],
  cprad:['Cervical radiculopathy: conservative management (Thoomes et al., 2013)',PM('Thoomes cervical radiculopathy conservative treatment systematic review')],
- lrad:['Sciatica: conservative management (NICE NG59, 2016/2020)','https://www.nice.org.uk/guidance/ng59']};
+ lrad:['Sciatica: conservative management (NICE NG59, 2016/2020)','https://www.nice.org.uk/guidance/ng59'],
+ mghSlap:['MGH Sports Medicine – SLAP type II repair protocol',MGHP+'rehabilitation-protocol-for-SLAP-type-II.pdf'],
+ mghBten:['MGH Sports Medicine – Biceps tenodesis protocol',MGHP+'rehabilitation-protocol-for-biceps-tenodesis.pdf'],
+ bwhBten:['Brigham and Women’s – Biceps tenodesis protocol',BWHP+'shoulder-biceps-tenodesis.pdf'],
+ bwhTsa:['Brigham and Women’s – Total shoulder arthroplasty guideline',BWHP+'total-shoulder-arthroplasty-guideline.pdf'],
+ bwhRtsa:['Brigham and Women’s – Reverse total shoulder arthroplasty protocol',BWHP+'shoulder-reverse-total-shoulder-arthroplasty-protocol.pdf'],
+ bwhAc:['Brigham and Women’s – Acromioclavicular separation protocol',BWHP+'shoulder-acromioclavicular-separation.pdf'],
+ acRev:['Cote et al. – Rehabilitation of acromioclavicular joint separations: operative and nonoperative considerations, Clin Sports Med 2010','https://pubmed.ncbi.nlm.nih.gov/20226315/'],
+ mghEpi:['MGH Sports Medicine – Medial and lateral epicondylitis protocol',MGHP+'rehabilitation-protocol-for-medial-lateral-epicondylitis.pdf'],
+ hssMe:['Hospital for Special Surgery (HSS) – Medial elbow pain, non-operative clinical guideline','https://www.hss.edu/files/HSSRehabilitationClinicalGuidelines-Elbow-MedialPain-Non-operative.pdf'],
+ cpgLe:['Lucado et al. – Lateral elbow pain and muscle function impairments CPG, JOSPT 2022','https://pubmed.ncbi.nlm.nih.gov/36453071/'],
+ mghUcl:['MGH Sports Medicine – UCL reconstruction (gracilis graft) protocol',MGHP+'rehabilitation-protocol-for-UCL-reconstruction-gracilis-graft.pdf'],
+ bwhUcl:['Brigham and Women’s – Elbow UCL reconstruction protocol','https://brighamandwomens.org/assets/bwh/patients-and-families/rehabilitation-services/pdfs/elbow-ulnar-collateral-ligament-reconstruction-protocol-bwh.pdf'],
+ uclRev:['Current concepts in rehabilitation following ulnar collateral ligament reconstruction (review)','https://pubmed.ncbi.nlm.nih.gov/23015887/'],
+ cubRev:['The effects of physiotherapy in the treatment of cubital tunnel syndrome: a systematic review, 2022','https://pmc.ncbi.nlm.nih.gov/articles/PMC9318553/'],
+ dqvRev:['Steroid injection therapy for de Quervain’s tenosynovitis: systematic review and meta-analysis','https://pubmed.ncbi.nlm.nih.gov/23412309/'],
+ bwhDqv:['Brigham and Women’s – De Quervain’s release, hand therapy standard of care',BWHP+'hand-dequervains-release-standard-of-care-ot-bwh.pdf'],
+ tfRev:['Orthotic intervention options to non-surgically manage adult and pediatric trigger finger: a systematic review','https://pubmed.ncbi.nlm.nih.gov/37391318/'],
+ cmcRev:['Exercise-based interventions for thumb carpometacarpal osteoarthritis: systematic review and meta-analysis, Healthcare 2024','https://pmc.ncbi.nlm.nih.gov/articles/PMC11049805/'],
+ mghScaph:['Mass General Hand Surgery – Scaphoid fractures','https://www.massgeneral.org/orthopaedics/hand/conditions-and-treatments/scaphoid-fractures'],
+ bwhUeFx:['Brigham and Women’s – Upper extremity distal fracture standard of care','https://www.brighamandwomens.org/assets/bwh/patients-and-families/rehabilitation-services/pdfs/upper-extremity-distal-fracture-pt-soc.pdf'],
+ discCoch:['Oosterhuis et al. – Rehabilitation after lumbar disc surgery, Cochrane Review 2014','https://pubmed.ncbi.nlm.nih.gov/24627325/'],
+ mghDisc:['MGH Sports Medicine – Conservative management of lumbar disc displacement',MGHP+'rehabilitation-protocol-conservative-management-of-lumbar-spine-disc-displacement.pdf'],
+ pgp:['Vleeming et al. – European guidelines for the diagnosis and treatment of pelvic girdle pain, Eur Spine J 2008','https://pubmed.ncbi.nlm.nih.gov/18259783/'],
+ leap:['Mellor et al. – Education plus exercise vs corticosteroid injection vs wait and see for gluteal tendinopathy (LEAP), BMJ 2018','https://pubmed.ncbi.nlm.nih.gov/29720374/'],
+ warwick:['Griffin et al. – The Warwick Agreement on femoroacetabular impingement syndrome, Br J Sports Med 2016','https://pubmed.ncbi.nlm.nih.gov/27629403/'],
+ holmich:['Hölmich et al. – Active physical training for long-standing adductor-related groin pain, Lancet 1999','https://pubmed.ncbi.nlm.nih.gov/9989713/'],
+ cpgHipFx:['McDonough et al. – Physical therapy management of older adults with hip fracture CPG, JOSPT 2021','https://www.orthopt.org/uploads/content_files/files/PT_Management_of_Older_Adults_with_Hip_Fracture.pdf'],
+ malliaras:['Malliaras et al. – Patellar tendinopathy: clinical diagnosis, load management and advice for challenging case presentations, JOSPT 2015','https://pubmed.ncbi.nlm.nih.gov/26390269/'],
+ mghMcl:['MGH Sports Medicine – Medial collateral ligament injury protocol',MGHP+'rehabilitation-protocol-for-medial-collateral-ligament-injury-MCL.pdf'],
+ cpgKls:['Logerstedt et al. – Knee ligament sprain CPG (revision 2017), JOSPT','https://www.orthopt.org/uploads/content_files/files/Knee%20Ligament%20Sprain%20CPG%20-%202017.pdf'],
+ mghPcl:['MGH Sports Medicine – PCL reconstruction protocol',MGHP+'rehabilitation-protocol-for-posterior-cruciate-ligament-PCLR.pdf'],
+ mghMpfl:['MGH Sports Medicine – MPFL reconstruction protocol',MGHP+'rehabilitation-protocol-for-MPFL.pdf'],
+ mghAnkFx:['MGH Sports Medicine – Ankle fracture with ORIF protocol',MGHP+'rehabilitation-protocol-for-ankle-fracture-with-ORIF.pdf'],
+ mghBros:['MGH Sports Medicine – Broström repair protocol',MGHP+'rehabilitation-protocol-for-brostrom-repair.pdf'],
+ bwhBros:['Brigham and Women’s – Broström-Gould repair for lateral ankle instability','https://www.brighamandwomens.org/assets/bwh/patients-and-families/rehabilitation-services/pdfs/ankle-brostrom-gould-repair-for-lateral-ankle-instablility-bwh.pdf'],
+ willits:['Willits et al. – Operative vs nonoperative treatment of acute Achilles rupture with accelerated functional rehabilitation, JBJS 2010','https://pubmed.ncbi.nlm.nih.gov/21037028/'],
+ sira:['SIRA NSW – Guidelines for the management of acute whiplash-associated disorders','https://www.sira.nsw.gov.au/resources-library/motor-accident-resources/publications/for-professionals/whiplash-resources/SIRA08104-Whiplash-Guidelines-1117-396479.pdf'],
+ wadEx:['Guided neck-specific exercise after whiplash: systematic review and meta-analysis','https://pubmed.ncbi.nlm.nih.gov/38466196/'],
+ jull:['Jull et al. – Exercise and manipulative therapy for cervicogenic headache (RCT), Spine 2002',PM('Jull randomized controlled trial exercise manipulative therapy cervicogenic headache 2002')],
+ mghAll:['MGH Sports Medicine – All rehabilitation protocols','https://www.massgeneral.org/orthopaedics/sports-medicine/physical-therapy/sports-rehab-protocols'],
+ hssAll:['Hospital for Special Surgery (HSS) – Rehabilitation clinical guidelines','https://www.hss.edu/departments/rehabilitation/prof-ed/rehabilitation-clinical-guidelines'],};
 // [id, περιοχή, 1=μετεγχειρητικό, μύες (ελληνικό όνομα του καταλόγου), πηγές, κλινικά τεστ]
 const RHB_META=[
  ['neckpain','neck',0,['Μακρός τραχήλου','Τραπεζοειδής – ανιούσα (κάτω) μοίρα','Ημιακανθώδης κεφαλής','Ανελκτήρας της ωμοπλάτης','Στερνοκλειδομαστοειδής'],['cpgNeck'],['dist']],
  ['cervrad','neck',0,['Πρόσθιος σκαληνός','Μακρός τραχήλου','Τρικέφαλος βραχιόνιος','Δικέφαλος βραχιόνιος'],['cpgNeck','cprad'],['spur','dist','abdr','ultta','uttr','uttu']],
+ ['wad','neck',0,['Μακρός τραχήλου','Ημιακανθώδης κεφαλής','Τραπεζοειδής – κατιούσα (άνω) μοίρα','Σπληνοειδής κεφαλής','Στερνοκλειδομαστοειδής'],['cpgNeck','sira','wadEx'],['dist']],
+ ['cgh','neck',0,['Μακρός τραχήλου','Μακρός κεφαλής','Μείζων οπίσθιος ορθός κεφαλής','Κάτω λοξός κεφαλής','Τραπεζοειδής – ανιούσα (κάτω) μοίρα'],['cpgNeck','jull'],[]],
  ['rcr','sh',1,['Υπερακάνθιος','Υπακάνθιος','Ελάσσων στρογγύλος','Υποπλάτιος','Πρόσθιος οδοντωτός','Δελτοειδής'],['mghRc','mghRcL','uwRcr'],['drop','erls','ecan','belly','lift']],
  ['rct','sh',0,['Υπερακάνθιος','Υπακάνθιος','Πρόσθιος οδοντωτός','Τραπεζοειδής – ανιούσα (κάτω) μοίρα','Ελάσσων θωρακικός'],['cpgRc'],['neer','hawk','arc','ecan','erls']],
  ['frozen','sh',0,['Υποπλάτιος','Υπερακάνθιος','Μείζων θωρακικός','Δελτοειδής'],['cpgFrozen'],[]],
  ['bank','sh',1,['Υποπλάτιος','Υπακάνθιος','Πρόσθιος οδοντωτός','Μείζων θωρακικός'],['uwBank'],['appr']],
- ['le','el',0,['Βραχύς κερκιδικός εκτείνων τον καρπό','Μακρός κερκιδικός εκτείνων τον καρπό','Εκτείνων τους δακτύλους','Υπτιαστής'],['le'],['cozen','mill']],
+ ['slap','sh',1,['Δικέφαλος βραχιόνιος','Υπερακάνθιος','Υπακάνθιος','Υποπλάτιος','Πρόσθιος οδοντωτός'],['mghSlap'],['obri','speed','yerg']],
+ ['bten','sh',1,['Δικέφαλος βραχιόνιος','Βραχιόνιος','Υπερακάνθιος','Πρόσθιος οδοντωτός'],['mghBten','bwhBten'],['speed','yerg']],
+ ['tsa','sh',1,['Υποπλάτιος','Υπερακάνθιος','Υπακάνθιος','Δελτοειδής','Πρόσθιος οδοντωτός'],['bwhTsa'],[]],
+ ['rtsa','sh',1,['Δελτοειδής','Ελάσσων στρογγύλος','Πρόσθιος οδοντωτός','Τραπεζοειδής – ανιούσα (κάτω) μοίρα'],['bwhRtsa'],[]],
+ ['acj','sh',0,['Τραπεζοειδής – κατιούσα (άνω) μοίρα','Δελτοειδής','Πρόσθιος οδοντωτός','Υπερακάνθιος'],['bwhAc','acRev'],['crossb','obri']],
+ ['le','el',0,['Βραχύς κερκιδικός εκτείνων τον καρπό','Μακρός κερκιδικός εκτείνων τον καρπό','Εκτείνων τους δακτύλους','Υπτιαστής'],['le','cpgLe','mghEpi'],['cozen','mill']],
+ ['me','el',0,['Στρογγύλος πρηνιστής','Κερκιδικός καμπτήρας καρπού','Ωλένιος καμπτήρας καρπού','Επιπολής καμπτήρας των δακτύλων','Μακρός παλαμικός'],['mghEpi','hssMe'],['golf']],
  ['dbic','el',1,['Δικέφαλος βραχιόνιος','Βραχιόνιος','Υπτιαστής','Βραχιονοκερκιδικός'],['uwBic'],[]],
+ ['ucl','el',1,['Ωλένιος καμπτήρας καρπού','Επιπολής καμπτήρας των δακτύλων','Στρογγύλος πρηνιστής','Υπερακάνθιος','Υπακάνθιος'],['mghUcl','bwhUcl','uclRev'],['mvst']],
+ ['cubt','el',0,['Ωλένιος καμπτήρας καρπού','Ραχιαίοι μεσόστεοι (χεριού)','Προσαγωγός του αντίχειρα','Εν τω βάθει καμπτήρας των δακτύλων'],['cubRev'],['elfl','from']],
  ['drf','wr',1,['Κερκιδικός καμπτήρας καρπού','Βραχύς κερκιδικός εκτείνων τον καρπό','Τετράγωνος πρηνιστής','Υπτιαστής','Επιπολής καμπτήρας των δακτύλων'],['cpgDrf'],[]],
  ['cts','wr',0,['Βραχύς απαγωγός του αντίχειρα','Αντιθετικός του αντίχειρα','Επιπολής καμπτήρας των δακτύλων','Μακρός καμπτήρας του αντίχειρα'],['cpgCts'],['phal','tinw','durk']],
+ ['dqv','wr',0,['Μακρός απαγωγός του αντίχειρα','Βραχύς εκτείνων τον αντίχειρα','Κερκιδικός καμπτήρας καρπού'],['dqvRev','bwhDqv'],['fink']],
+ ['tf','wr',0,['Επιπολής καμπτήρας των δακτύλων','Εν τω βάθει καμπτήρας των δακτύλων','Μακρός καμπτήρας του αντίχειρα'],['tfRev'],[]],
+ ['cmc','wr',0,['Ραχιαίοι μεσόστεοι (χεριού)','Βραχύς απαγωγός του αντίχειρα','Αντιθετικός του αντίχειρα','Μακρός απαγωγός του αντίχειρα'],['cmcRev','oarsi'],[]],
+ ['scaph','wr',0,['Μακρός απαγωγός του αντίχειρα','Βραχύς εκτείνων τον αντίχειρα','Κερκιδικός καμπτήρας καρπού','Βραχύς κερκιδικός εκτείνων τον καρπό'],['mghScaph','bwhUeFx'],['wats']],
  ['lbp','lb',0,['Πολυσχιδής','Εγκάρσιος κοιλιακός','Μέγας γλουτιαίος','Λαγονοπλευρικός οσφύος','Τετράγωνος οσφυϊκός'],['cpgLbp'],[]],
- ['lrad','lb',0,['Πολυσχιδής','Εγκάρσιος κοιλιακός','Μέσος γλουτιαίος','Μακρός εκτείνων τον μεγάλο δάκτυλο','Γαστροκνήμιος'],['cpgLbp','lrad'],['slr','cslr','slump','pkb']],
+ ['lrad','lb',0,['Πολυσχιδής','Εγκάρσιος κοιλιακός','Μέσος γλουτιαίος','Μακρός εκτείνων τον μεγάλο δάκτυλο','Γαστροκνήμιος'],['cpgLbp','lrad','mghDisc'],['slr','cslr','slump','pkb']],
+ ['disc','lb',1,['Πολυσχιδής','Εγκάρσιος κοιλιακός','Μέγας γλουτιαίος','Μέσος γλουτιαίος'],['discCoch'],['slr','slump']],
+ ['sij','lb',0,['Μέγας γλουτιαίος','Μέσος γλουτιαίος','Εγκάρσιος κοιλιακός','Πολυσχιδής','Πλατύς ραχιαίος'],['pgp'],['sij','faber']],
  ['spondy','lb',0,['Εγκάρσιος κοιλιακός','Ορθός κοιλιακός','Πολυσχιδής','Λαγόνιος','Μέγας γλουτιαίος'],['uwSpon'],[]],
  ['tha','hip',1,['Μέσος γλουτιαίος','Μέγας γλουτιαίος','Ορθός μηριαίος','Μείζων ψοΐτης','Τείνων την πλατεία περιτονία'],['bwhTha'],['tren']],
  ['hipoa','hip',0,['Μέσος γλουτιαίος','Μέγας γλουτιαίος','Λαγόνιος','Έξω πλατύς'],['cpgHipOA','oarsi'],['faber','fadir','thom']],
  ['hipa','hip',1,['Μέσος γλουτιαίος','Ελάχιστος γλουτιαίος','Μέγας γλουτιαίος','Λαγόνιος','Μείζων ψοΐτης'],['uwHip'],['fadir','faber']],
  ['ham','hip',0,['Δικέφαλος μηριαίος','Ημιτενοντώδης','Ημιυμενώδης','Μέγας γλουτιαίος'],['cpgHam'],[]],
+ ['gtps','hip',0,['Μέσος γλουτιαίος','Ελάχιστος γλουτιαίος','Τείνων την πλατεία περιτονία','Μέγας γλουτιαίος'],['leap'],['tren','ober']],
+ ['fai','hip',0,['Μέσος γλουτιαίος','Μέγας γλουτιαίος','Λαγόνιος','Μείζων ψοΐτης','Εγκάρσιος κοιλιακός'],['warwick'],['fadir','faber']],
+ ['groin','hip',0,['Μακρός προσαγωγός','Βραχύς προσαγωγός','Ισχνός','Έσω λοξός κοιλιακός','Εγκάρσιος κοιλιακός'],['holmich'],[]],
+ ['hipfx','hip',1,['Μέσος γλουτιαίος','Μέγας γλουτιαίος','Ορθός μηριαίος','Έσω πλατύς'],['cpgHipFx'],[]],
  ['acl','kn',1,['Έσω πλατύς','Έξω πλατύς','Ορθός μηριαίος','Δικέφαλος μηριαίος','Ημιτενοντώδης','Μέσος γλουτιαίος'],['mghAcl','moon','uwAclH','mghAclN'],['lach','adk','pivot']],
  ['menr','kn',1,['Έσω πλατύς','Ορθός μηριαίος','Ημιυμενώδης','Ιγνυακός'],['uwMen','cpgMen'],['mcm','thes','jlt']],
  ['menx','kn',1,['Έσω πλατύς','Έξω πλατύς','Μέσος γλουτιαίος'],['uwMenX','cpgMen'],['mcm','thes','jlt']],
  ['pfp','kn',0,['Έσω πλατύς','Μέσος γλουτιαίος','Μέγας γλουτιαίος','Τείνων την πλατεία περιτονία','Ορθός μηριαίος'],['cpgPfp'],['clar']],
  ['tka','kn',1,['Έσω πλατύς','Ορθός μηριαίος','Μέσος γλουτιαίος','Δικέφαλος μηριαίος'],['bwhTkr'],[]],
  ['knoa','kn',0,['Έσω πλατύς','Έξω πλατύς','Μέσος γλουτιαίος','Υποκνημίδιος'],['oarsi'],[]],
+ ['pt','kn',0,['Ορθός μηριαίος','Έσω πλατύς','Έξω πλατύς','Μέγας γλουτιαίος'],['malliaras'],[]],
+ ['mcl','kn',0,['Έσω πλατύς','Ημιτενοντώδης','Ραπτικός','Ισχνός','Μέσος γλουτιαίος'],['mghMcl','cpgKls'],['vlg']],
+ ['pcl','kn',1,['Έσω πλατύς','Έξω πλατύς','Ορθός μηριαίος','Ιγνυακός','Γαστροκνήμιος'],['mghPcl','cpgKls'],['pdk']],
+ ['mpfl','kn',1,['Έσω πλατύς','Μέσος γλουτιαίος','Μέγας γλουτιαίος','Ορθός μηριαίος'],['mghMpfl'],[]],
  ['ank','an',0,['Μακρός περονιαίος','Βραχύς περονιαίος','Πρόσθιος κνημιαίος','Υποκνημίδιος','Μέσος γλουτιαίος'],['cpgAnk'],['adan','tilt','otta']],
+ ['ankfx','an',1,['Γαστροκνήμιος','Υποκνημίδιος','Πρόσθιος κνημιαίος','Μακρός περονιαίος','Οπίσθιος κνημιαίος'],['mghAnkFx'],[]],
+ ['cai','an',1,['Μακρός περονιαίος','Βραχύς περονιαίος','Πρόσθιος κνημιαίος','Μέσος γλουτιαίος'],['mghBros','bwhBros','cpgAnk'],['adan','tilt']],
  ['achr','an',1,['Γαστροκνήμιος','Υποκνημίδιος','Πελματικός','Οπίσθιος κνημιαίος'],['uwAch'],['thomp']],
+ ['achn','an',0,['Γαστροκνήμιος','Υποκνημίδιος','Πελματικός'],['willits'],['thomp']],
  ['acht','an',0,['Γαστροκνήμιος','Υποκνημίδιος','Μακρός καμπτήρας του μεγάλου δακτύλου'],['cpgAch','alfredson'],[]],
  ['pf','an',0,['Βραχύς καμπτήρας των δακτύλων (ποδιού)','Απαγωγός του μεγάλου δακτύλου','Τετράγωνος πελματικός','Υποκνημίδιος','Γαστροκνήμιος'],['cpgHeel','rathleff'],['wind']]];
 const RHBBY=Object.fromEntries(RHB_META.map(m=>[m[0],m]));
@@ -2904,7 +2973,7 @@ const rhbBtn=document.getElementById('rhbBtn'); rhbBtn.textContent=RHB_BTN[LANG]
 const RHB_LANGS=['el','en','es','fr','de','it','pt','ru','tr','ar','zh']; // γλώσσες με δικό τους rehab/<γλώσσα>.js· οι άλλες δείχνουν τα αγγλικά
 var RHB=null; const RHBS={reg:'',q:'',ph:{}};
 let rhbLoading=null;
-function rhbLoad(cb){ if(window.RHB_TX) return cb(); if(rhbLoading){ rhbLoading.push(cb); return; } rhbLoading=[cb]; const done=()=>{ const q=rhbLoading; rhbLoading=null; q.forEach(f=>f()); }; cb=done; const add=(l,fb)=>{ const sc=document.createElement('script'); sc.src='rehab/'+l+'.js?v=2'; sc.onload=()=>cb(); sc.onerror=()=>fb?fb():cb(); document.head.appendChild(sc); };
+function rhbLoad(cb){ if(window.RHB_TX) return cb(); if(rhbLoading){ rhbLoading.push(cb); return; } rhbLoading=[cb]; const done=()=>{ const q=rhbLoading; rhbLoading=null; q.forEach(f=>f()); }; cb=done; const add=(l,fb)=>{ const sc=document.createElement('script'); sc.src='rehab/'+l+'.js?v=3'; sc.onload=()=>cb(); sc.onerror=()=>fb?fb():cb(); document.head.appendChild(sc); };
   const l=RHB_LANGS.includes(LANG)?LANG:'en'; add(l,l==='el'?null:()=>add('el',null)); }
 const rhbU=k=>(window.RHB_TX&&RHB_TX.ui[k])||k;
 const rhbMus=nm=>MUSC.find(i=>i.name===nm)||MUSC.find(i=>i.name.startsWith(nm+' – '));
