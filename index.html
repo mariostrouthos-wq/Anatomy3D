@@ -386,6 +386,22 @@ html:not([lang=el]) td.lv small{display:none}
 .prg-bar{display:inline-block;width:56px;height:7px;border-radius:4px;background:var(--line);vertical-align:middle;overflow:hidden}.prg-bar i{display:block;height:100%;background:#1f9d55}
 .prg-n{font-size:13px;color:var(--muted);margin:8px 0 0}.prg-reset{margin-top:10px;min-height:38px;font-size:13.5px}
 .qz-h{font-size:13px;color:var(--muted);margin-top:4px}.qz-b{display:grid;gap:8px;margin-top:12px}.qz-b .case-next{margin-top:0}
+.rhb-f{display:flex;gap:6px;overflow-x:auto;margin:10px 0 8px;padding-bottom:4px;scrollbar-width:thin}.rhb-f button{flex:none;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:var(--bg);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;color:var(--ink)}.rhb-f button[aria-pressed=true]{background:var(--rc);border-color:var(--rc);color:#fff}
+.rhb-q{width:100%;min-height:42px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font:inherit;font-size:15px;padding:0 12px;margin-top:6px}
+.rhb-l{display:grid;gap:7px;margin-top:4px}.rhb-it{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:48px;text-align:start;padding:8px 12px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}.rhb-it:hover{border-color:var(--rc)}.rhb-it small{display:block;color:var(--muted);font-size:12.5px;font-weight:600}
+.rhb-k{flex:none;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:10px;border:1px solid}.rhb-k.op{color:#c2410c;border-color:#f97316;background:color-mix(in srgb,#f97316 12%,transparent)}.rhb-k.cons{color:#15803d;border-color:#22c55e;background:color-mix(in srgb,#22c55e 12%,transparent)}
+@media (prefers-color-scheme:dark){.rhb-k.op{color:#fdba74}.rhb-k.cons{color:#86efac}}
+.rhb-back{background:none;border:0;color:var(--rc);font:inherit;font-weight:700;font-size:14px;cursor:pointer;padding:6px 0;min-height:36px}
+.rhb-t{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;margin:2px 0 6px}.rhb-t h4{margin:0;font-size:17px;line-height:1.3}
+.rhb-s{font-size:14.5px;margin:0 0 10px}
+.rhb-ph{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.rhb-ph button{flex:none;min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;padding:2px 10px;text-align:center;line-height:1.15}.rhb-ph button small{display:block;font-size:11px;font-weight:600;opacity:.8}.rhb-ph button[aria-selected=true]{background:var(--rc);border-color:var(--rc);color:#fff}
+.rhb-b{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;background:var(--surface)}.rhb-b h5{margin:0 0 2px;font-size:15.5px}.rhb-b .w{font-size:13px;color:var(--muted);font-weight:700}
+.rhb-b .lbl{display:block;margin-top:10px}.rhb-b p{margin:2px 0 0;font-size:14.5px}.rhb-b ul{margin:4px 0 0;padding-inline-start:20px;font-size:14.5px}.rhb-b li{margin:3px 0}
+.rhb-c{margin-top:10px;padding:8px 10px;border-radius:10px;border:1px solid #1f9d55;background:color-mix(in srgb,#1f9d55 10%,transparent);font-size:14px}.rhb-w{margin-top:8px;padding:8px 10px;border-radius:10px;border:1px solid #d97706;background:color-mix(in srgb,#d97706 10%,transparent);font-size:14px}
+.rhb-nav{display:flex;gap:8px;margin-top:10px}.rhb-nav button{flex:1;min-height:42px}
+.rhb-m{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.rhb-m button{font:inherit;font-size:13.5px;min-height:36px;padding:3px 10px;border-radius:9px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);cursor:pointer}
+.rhb-src{margin:4px 0 0;padding-inline-start:18px;font-size:13.5px}.rhb-src li{margin:4px 0}.rhb-src a{color:var(--rc);word-break:break-word}
+.rhb-d{font-size:12.5px;color:var(--muted);margin-top:12px}
 .case-next{margin-top:14px;width:100%;min-height:46px;font-weight:700;background:var(--rc);color:#fff;border:0;border-radius:10px;cursor:pointer}
 
 .sec{margin-top:36px}.sec h2{font-size:24px;font-weight:700;margin-bottom:14px}
@@ -528,6 +544,7 @@ body.f3d.uioff .tb.views,body.f3d.uioff .layers,body.f3d.uioff .hint,body.f3d.ui
         <button class="vb" id="sexBtn" aria-pressed="false" title="Εναλλαγή ανδρικού και γυναικείου σώματος">♂ Άνδρας</button>
         <button class="vb" id="lesBtn" aria-pressed="false" data-t="pracBtn">🩺 Εξάσκηση</button>
         <button class="vb" id="prnBtn" aria-pressed="false" data-t="prnBtn">🖨️ Φυλλάδια</button>
+        <button class="vb" id="rhbBtn" type="button" aria-pressed="false">🏋️ Αποκατάσταση</button>
         </div>
         <div class="srow"><input class="srch" id="musSearch" list="musList" placeholder="Βρες μυ ή νεύρο…" aria-label="Αναζήτηση μυός"><datalist id="musList"></datalist><button class="vb ico" id="detBtn" type="button" aria-pressed="true">📋</button><button class="vb ico" id="uiBtn" type="button">👁</button><button class="vb ico" id="fsBtn" type="button" aria-pressed="false">⛶</button></div>
       </div>
@@ -2020,6 +2037,7 @@ function applyHash(h){ h=(h||'').replace(/^#/,''); let v; try{ v=decodeURICompon
   if(k==='les'&&/^[nprc]:/.test(a)){ const [t,id]=a.split(':'); if((t==='n'&&(LES_UL.includes(id)||LES_LL.includes(id)))||(t==='p'&&LES_PL[id])||(t==='r'&&LES_R.includes(id))||(t==='c'&&LES_SC.includes(id))){ lesApply(a); return true; } return false; }
   if(k==='rom'&&ROMBY[a]){ romShow(a); return true; }
   if(k==='print'){ prnShow(); return true; }
+  if(k==='rhb'){ rhbShow(a||null); return true; }
   if(k==='case'){ caseShow(); return true; } if(k==='quiz'){ qzShow(true); return true; }
   return false; }
 function shareUrl(){ const here=/github\.io$|^localhost$|^127\./.test(location.hostname); return (here?location.origin+location.pathname:'https://mariostrouthos-wq.github.io/Anatomy3D/')+location.hash; }
@@ -2374,6 +2392,133 @@ function prnShow(){ if(LES) lesOff(); if(typeof romOff==='function') romOff(); P
 function prnExit(){ PRN=false; prnBtn.setAttribute('aria-pressed','false'); const c=window.currentRoot(); setHash(c||''); if(c) select(c); }
 addEventListener('afterprint',()=>document.body.classList.remove('printing'));
 prnBtn.addEventListener('click',()=>{ if(PRN) prnExit(); else prnShow(); });
+/* ================= 11θ. Πρωτόκολλα αποκατάστασης ανά πάθηση (δικές μας περιλήψεις· πηγές: MGH, UW Health, Brigham, MOON, JOSPT/APTA) ================= */
+// Το κείμενο ζει στο rehab/<γλώσσα>.js (φορτώνεται όταν ανοίξει το πάνελ)· εδώ μόνο ό,τι δεν μεταφράζεται: περιοχή, είδος, μύες, πηγές, κλινικά τεστ.
+const RHB_REG=['neck','sh','el','wr','lb','hip','kn','an'];
+const CPGL='https://www.orthopt.org/content/practice/clinical-practice-guidelines/cpgs', PM=q=>'https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(q);
+const UWB='https://bynder.uwhealth.org/m/', MGHP='https://www.massgeneral.org/assets/MGH/pdf/orthopaedics/sports-medicine/physical-therapy/';
+const RHB_SRC={
+ mghAcl:['MGH Sports Medicine – ACL reconstruction protocol',MGHP+'rehabilitation-protocol-for-ACL.pdf'],
+ mghAclN:['MGH Sports Medicine – Non-operative ACL protocol',MGHP+'rehabilitation-protocol-for-non-operative-ACL-repair.pdf'],
+ mghRc:['MGH Sports Medicine – Rotator cuff repair (small–medium tear)',MGHP+'rehabilitation-protocol-for-rotator-cuff-tear-small-to-medium-tear.pdf'],
+ mghRcL:['MGH Sports Medicine – Rotator cuff repair (large–massive tear)',MGHP+'rehabilitation-protocol-for-rotator-cuff-tear-large-to-massive-tear.pdf'],
+ moon:['Wright et al. – ACL reconstruction rehabilitation: MOON guidelines, Sports Health 2015','https://pmc.ncbi.nlm.nih.gov/articles/PMC4482298/'],
+ uwRcr:['UW Health – Rotator cuff repair guideline',UWB+'6a0614ab82d91431/original/Rehab-Guideline-Rotator-Cuff-Repair-and-Isolated-Subscapularis-Repair.pdf'],
+ uwBank:['UW Health – Arthroscopic Bankart repair guideline',UWB+'98cdcf76224c930c/original/Rehab-Guideline-Anterior-Shoulder-Reconstruction-with-Arthroscopic-Bankart-Repair.pdf'],
+ uwBic:['UW Health – Distal biceps tendon repair guideline',UWB+'dcd05f051d3b12a5/original/Rehab-Guideline-Distal-Bicep-Tendon-Repair.pdf'],
+ uwHip:['UW Health – Hip arthroscopy guideline',UWB+'53a29226c543dd0f/original/Rehab-Guideline-Hip-Arthroscopy-Procedures.pdf'],
+ uwSpon:['UW Health – Lumbar spondylolysis/spondylolisthesis guideline',UWB+'5990fa4984a2f754/original/Rehab-Guideline-Lumbar-Spondylolysis-Spondylolisthesis.pdf'],
+ uwAclH:['UW Health – ACL reconstruction (soft-tissue graft) guideline',UWB+'72081a70a4fafbc0/original/ACL-Reconstruction-in-the-Adult-Athlete-with-All-Soft-Tissue-Graft.pdf'],
+ uwMen:['UW Health – Meniscal repair guideline',UWB+'b4ed24b6616ad7a8/original/Rehab-Guideline-Meniscal-Repair.pdf'],
+ uwMenX:['UW Health – Knee debridement and partial meniscectomy guideline',UWB+'44bfc7ecbb894b24/original/Rehab-Guideline-Knee-Debridements-and-Partial-Menisectomie.pdf'],
+ uwAch:['UW Health – Achilles tendon repair guideline',UWB+'583f38cdd2a085b1/original/Rehab-Guideline-Achilles-Tendon-Repair.pdf'],
+ uwAll:['UW Health – All sports medicine rehabilitation guidelines','https://patient.uwhealth.org/education/sports-medicine-rehabilitation-guidelines'],
+ bwhTha:['Brigham and Women’s – Total hip arthroplasty standard of care','https://brighamandwomens.org/assets/BWH/patients-and-families/rehabilitation-services/pdfs/hip-total-hip-arthroplasty-bwh-pt.pdf'],
+ bwhTkr:['Brigham and Women’s – Total knee replacement protocol','https://brighamandwomens.org/assets/bwh/patients-and-families/pdfs/knee---tkr-protocol.pdf'],
+ cpgNeck:['Blanpied et al. – Neck pain CPG, JOSPT 2017',CPGL], cpgFrozen:['Kelley et al. – Adhesive capsulitis CPG, JOSPT 2013',CPGL],
+ cpgCts:['Erickson et al. – Carpal tunnel syndrome CPG, JOSPT 2019',CPGL], cpgHipOA:['Cibulka et al. – Hip osteoarthritis CPG, JOSPT 2017',CPGL],
+ cpgPfp:['Willy et al. – Patellofemoral pain CPG, JOSPT 2019',CPGL], cpgAch:['Martin et al. – Achilles tendinopathy CPG, JOSPT 2018',CPGL],
+ cpgMen:['Logerstedt et al. – Meniscal and articular cartilage lesions CPG, JOSPT 2018',CPGL],
+ cpgLbp:['George et al. – Low back pain CPG (revision 2021), JOSPT','https://pubmed.ncbi.nlm.nih.gov/34719942/'],
+ cpgAnk:['Martin et al. – Lateral ankle ligament sprains CPG (revision 2021), JOSPT','https://www.orthopt.org/uploads/content_files/files/jospt.2021.0302.pdf'],
+ cpgHeel:['Koc et al. – Heel pain / plantar fasciitis CPG (revision 2023), JOSPT','https://pubmed.ncbi.nlm.nih.gov/38037331/'],
+ cpgRc:['Rotator cuff tendinopathy CPG (diagnosis, non-surgical care, rehabilitation), JOSPT 2025','https://www.orthopt.org/uploads/content_files/files/Rotator_Cuff_CPG.pdf'],
+ cpgHam:['Martin et al. – Hamstring strain injury in athletes CPG, JOSPT 2022','https://www.orthopt.org/uploads/content_files/files/Hamstring_Strain_Injury_in_Athletes.pdf'],
+ cpgDrf:['Distal radius fracture rehabilitation CPG (AOPT / Academy of Hand & Upper Extremity PT), 2024','https://www.orthopt.org/uploads/content_files/files/mehta_et_al_2024_distal_radius_fracture_rehabilitation.pdf'],
+ le:['Coombes, Bisset, Vicenzino – Physiotherapy management of lateral epicondylalgia, J Physiother 2015','https://pubmed.ncbi.nlm.nih.gov/26361816/'],
+ oarsi:['Bannuru et al. – OARSI guidelines for non-surgical management of knee, hip and polyarticular OA, 2019',PM('OARSI guidelines non-surgical management knee hip polyarticular osteoarthritis Bannuru 2019')],
+ rathleff:['Rathleff et al. – High-load strength training for plantar fasciitis, Scand J Med Sci Sports 2015',PM('Rathleff high-load strength training plantar fasciitis 2015')],
+ alfredson:['Alfredson et al. – Heavy-load eccentric calf muscle training for Achilles tendinosis, Am J Sports Med 1998',PM('Alfredson heavy-load eccentric calf muscle training chronic Achilles tendinosis 1998')],
+ cprad:['Cervical radiculopathy: conservative management (Thoomes et al., 2013)',PM('Thoomes cervical radiculopathy conservative treatment systematic review')],
+ lrad:['Sciatica: conservative management (NICE NG59, 2016/2020)','https://www.nice.org.uk/guidance/ng59']};
+// [id, περιοχή, 1=μετεγχειρητικό, μύες (ελληνικό όνομα του καταλόγου), πηγές, κλινικά τεστ]
+const RHB_META=[
+ ['neckpain','neck',0,['Μακρός τραχήλου','Τραπεζοειδής – ανιούσα (κάτω) μοίρα','Ημιακανθώδης κεφαλής','Ανελκτήρας της ωμοπλάτης','Στερνοκλειδομαστοειδής'],['cpgNeck'],['dist']],
+ ['cervrad','neck',0,['Πρόσθιος σκαληνός','Μακρός τραχήλου','Τρικέφαλος βραχιόνιος','Δικέφαλος βραχιόνιος'],['cpgNeck','cprad'],['spur','dist','abdr','ultta','uttr','uttu']],
+ ['rcr','sh',1,['Υπερακάνθιος','Υπακάνθιος','Ελάσσων στρογγύλος','Υποπλάτιος','Πρόσθιος οδοντωτός','Δελτοειδής'],['mghRc','mghRcL','uwRcr'],['drop','erls','ecan','belly','lift']],
+ ['rct','sh',0,['Υπερακάνθιος','Υπακάνθιος','Πρόσθιος οδοντωτός','Τραπεζοειδής – ανιούσα (κάτω) μοίρα','Ελάσσων θωρακικός'],['cpgRc'],['neer','hawk','arc','ecan','erls']],
+ ['frozen','sh',0,['Υποπλάτιος','Υπερακάνθιος','Μείζων θωρακικός','Δελτοειδής'],['cpgFrozen'],[]],
+ ['bank','sh',1,['Υποπλάτιος','Υπακάνθιος','Πρόσθιος οδοντωτός','Μείζων θωρακικός'],['uwBank'],['appr']],
+ ['le','el',0,['Βραχύς κερκιδικός εκτείνων τον καρπό','Μακρός κερκιδικός εκτείνων τον καρπό','Εκτείνων τους δακτύλους','Υπτιαστής'],['le'],['cozen','mill']],
+ ['dbic','el',1,['Δικέφαλος βραχιόνιος','Βραχιόνιος','Υπτιαστής','Βραχιονοκερκιδικός'],['uwBic'],[]],
+ ['drf','wr',1,['Κερκιδικός καμπτήρας καρπού','Βραχύς κερκιδικός εκτείνων τον καρπό','Τετράγωνος πρηνιστής','Υπτιαστής','Επιπολής καμπτήρας των δακτύλων'],['cpgDrf'],[]],
+ ['cts','wr',0,['Βραχύς απαγωγός του αντίχειρα','Αντιθετικός του αντίχειρα','Επιπολής καμπτήρας των δακτύλων','Μακρός καμπτήρας του αντίχειρα'],['cpgCts'],['phal','tinw','durk']],
+ ['lbp','lb',0,['Πολυσχιδής','Εγκάρσιος κοιλιακός','Μέγας γλουτιαίος','Λαγονοπλευρικός οσφύος','Τετράγωνος οσφυϊκός'],['cpgLbp'],[]],
+ ['lrad','lb',0,['Πολυσχιδής','Εγκάρσιος κοιλιακός','Μέσος γλουτιαίος','Μακρός εκτείνων τον μεγάλο δάκτυλο','Γαστροκνήμιος'],['cpgLbp','lrad'],['slr','cslr','slump','pkb']],
+ ['spondy','lb',0,['Εγκάρσιος κοιλιακός','Ορθός κοιλιακός','Πολυσχιδής','Λαγόνιος','Μέγας γλουτιαίος'],['uwSpon'],[]],
+ ['tha','hip',1,['Μέσος γλουτιαίος','Μέγας γλουτιαίος','Ορθός μηριαίος','Μείζων ψοΐτης','Τείνων την πλατεία περιτονία'],['bwhTha'],['tren']],
+ ['hipoa','hip',0,['Μέσος γλουτιαίος','Μέγας γλουτιαίος','Λαγόνιος','Έξω πλατύς'],['cpgHipOA','oarsi'],['faber','fadir','thom']],
+ ['hipa','hip',1,['Μέσος γλουτιαίος','Ελάχιστος γλουτιαίος','Μέγας γλουτιαίος','Λαγόνιος','Μείζων ψοΐτης'],['uwHip'],['fadir','faber']],
+ ['ham','hip',0,['Δικέφαλος μηριαίος','Ημιτενοντώδης','Ημιυμενώδης','Μέγας γλουτιαίος'],['cpgHam'],[]],
+ ['acl','kn',1,['Έσω πλατύς','Έξω πλατύς','Ορθός μηριαίος','Δικέφαλος μηριαίος','Ημιτενοντώδης','Μέσος γλουτιαίος'],['mghAcl','moon','uwAclH','mghAclN'],['lach','adk','pivot']],
+ ['menr','kn',1,['Έσω πλατύς','Ορθός μηριαίος','Ημιυμενώδης','Ιγνυακός'],['uwMen','cpgMen'],['mcm','thes','jlt']],
+ ['menx','kn',1,['Έσω πλατύς','Έξω πλατύς','Μέσος γλουτιαίος'],['uwMenX','cpgMen'],['mcm','thes','jlt']],
+ ['pfp','kn',0,['Έσω πλατύς','Μέσος γλουτιαίος','Μέγας γλουτιαίος','Τείνων την πλατεία περιτονία','Ορθός μηριαίος'],['cpgPfp'],['clar']],
+ ['tka','kn',1,['Έσω πλατύς','Ορθός μηριαίος','Μέσος γλουτιαίος','Δικέφαλος μηριαίος'],['bwhTkr'],[]],
+ ['knoa','kn',0,['Έσω πλατύς','Έξω πλατύς','Μέσος γλουτιαίος','Υποκνημίδιος'],['oarsi'],[]],
+ ['ank','an',0,['Μακρός περονιαίος','Βραχύς περονιαίος','Πρόσθιος κνημιαίος','Υποκνημίδιος','Μέσος γλουτιαίος'],['cpgAnk'],['adan','tilt','otta']],
+ ['achr','an',1,['Γαστροκνήμιος','Υποκνημίδιος','Πελματικός','Οπίσθιος κνημιαίος'],['uwAch'],['thomp']],
+ ['acht','an',0,['Γαστροκνήμιος','Υποκνημίδιος','Μακρός καμπτήρας του μεγάλου δακτύλου'],['cpgAch','alfredson'],[]],
+ ['pf','an',0,['Βραχύς καμπτήρας των δακτύλων (ποδιού)','Απαγωγός του μεγάλου δακτύλου','Τετράγωνος πελματικός','Υποκνημίδιος','Γαστροκνήμιος'],['cpgHeel','rathleff'],['wind']]];
+const RHBBY=Object.fromEntries(RHB_META.map(m=>[m[0],m]));
+const RHB_BTN={el:'🏋️ Αποκατάσταση',en:'🏋️ Rehab',es:'🏋️ Rehabilitación',fr:'🏋️ Rééducation',de:'🏋️ Reha',it:'🏋️ Riabilitazione',pt:'🏋️ Reabilitação',ru:'🏋️ Реабилитация',tr:'🏋️ Rehabilitasyon',ar:'🏋️ التأهيل',zh:'🏋️ 康复'};
+const rhbBtn=document.getElementById('rhbBtn'); rhbBtn.textContent=RHB_BTN[LANG]||RHB_BTN.en;
+const RHB_LANGS=['el','en']; // γλώσσες με δικό τους rehab/<γλώσσα>.js· οι άλλες δείχνουν τα αγγλικά
+var RHB=null; const RHBS={reg:'',q:'',ph:{}};
+function rhbLoad(cb){ if(window.RHB_TX) return cb(); const add=(l,fb)=>{ const sc=document.createElement('script'); sc.src='rehab/'+l+'.js?v=1'; sc.onload=()=>cb(); sc.onerror=()=>fb?fb():cb(); document.head.appendChild(sc); };
+  const l=RHB_LANGS.includes(LANG)?LANG:'en'; add(l,l==='el'?null:()=>add('el',null)); }
+const rhbU=k=>(window.RHB_TX&&RHB_TX.ui[k])||k;
+const rhbMus=nm=>MUSC.find(i=>i.name===nm)||MUSC.find(i=>i.name.startsWith(nm+' – '));
+const rhbTestName=id=>{ try{ const t=window.STX&&STX.t&&STX.t[id]; if(t) return Array.isArray(t)?t[0]:t; }catch(e){} return null; };
+window.rhbFor=reg=>window.RHB_TX?RHB_META.filter(m=>m[1]===reg).map(m=>({id:m[0],name:RHB_TX.p[m[0]].t})):RHB_META.filter(m=>m[1]===reg).map(m=>({id:m[0],name:m[0]}));
+window.rhbShow=id=>rhbShow(id||null);
+function rhbOff(){ if(!RHB) return; RHB=null; rhbBtn.setAttribute('aria-pressed','false'); }
+function rhbExit(){ rhbOff(); const c=window.currentRoot(); setHash(c||''); if(c) select(c); }
+function rhbShow(id){ if(LES) lesOff(); if(typeof romOff==='function') romOff(); if(PRN){ PRN=false; prnBtn.setAttribute('aria-pressed','false'); }
+  if(id&&!RHBBY[id]) id=null; RHB={id}; rhbBtn.setAttribute('aria-pressed','true'); setHash(id?'rhb='+id:'rhb');
+  if(typeof detOn==='function'&&!detOn()) detSet(true);
+  const el=document.getElementById('detail');
+  if(!window.RHB_TX){ el.innerHTML=`<div class="rhb"><p class="sysn">${esc(tx('loading'))}</p></div>`; rhbLoad(()=>{ if(RHB&&RHB.id===id&&window.RHB_TX) rhbShow(id); }); return; }
+  const head=`<div class="les-h"><h3>🏋️ ${esc(rhbU('h'))}</h3><button class="nb" id="rhbX" aria-label="${esc(tx('lesExit'))}">✕</button></div>`;
+  const badge=m=>`<span class="rhb-k ${m[2]?'op':'cons'}">${esc(rhbU(m[2]?'op':'cons'))}</span>`;
+  if(!id){ el.innerHTML=`<div class="rhb">${head}<p class="sysn" style="margin:8px 0 0">${esc(rhbU('intro'))}</p>
+    <input class="rhb-q" id="rhbQ" type="search" placeholder="${esc(rhbU('find'))}" aria-label="${esc(rhbU('find'))}" value="${esc(RHBS.q)}">
+    <div class="rhb-f" role="group">${['',...RHB_REG].map(r=>`<button type="button" data-r="${r}" aria-pressed="${RHBS.reg===r}">${esc(r?rhbU('reg')[r]:rhbU('all'))}</button>`).join('')}</div>
+    <div class="rhb-l" id="rhbL"></div><p class="rhb-d">${esc(rhbU('disc'))}</p></div>`;
+    const L=el.querySelector('#rhbL'), fold=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+    const draw=()=>{ const q=fold(RHBS.q.trim()); const list=RHB_META.filter(m=>(!RHBS.reg||m[1]===RHBS.reg)&&(!q||fold(RHB_TX.p[m[0]].t+' '+rhbU('reg')[m[1]]).includes(q)));
+      L.innerHTML=list.length?list.map(m=>`<button type="button" class="rhb-it" data-id="${m[0]}"><span>${esc(RHB_TX.p[m[0]].t)}<small>${esc(rhbU('reg')[m[1]])} · ${RHB_TX.p[m[0]].ph.length} ${esc(rhbU('phases'))}</small></span>${badge(m)}</button>`).join(''):`<p class="sysn">${esc(rhbU('none'))}</p>`;
+      L.querySelectorAll('.rhb-it').forEach(b=>b.onclick=()=>rhbShow(b.dataset.id)); };
+    el.querySelectorAll('.rhb-f button').forEach(b=>b.onclick=()=>{ RHBS.reg=b.dataset.r; el.querySelectorAll('.rhb-f button').forEach(x=>x.setAttribute('aria-pressed',x===b)); draw(); });
+    el.querySelector('#rhbQ').oninput=e=>{ RHBS.q=e.target.value; draw(); };
+    draw(); el.querySelector('#rhbX').onclick=rhbExit; el.scrollIntoView({block:'nearest',behavior:'smooth'}); return; }
+  const m=RHBBY[id], P=RHB_TX.p[id], n=P.ph.length; let k=Math.min(RHBS.ph[id]||0,n-1);
+  const mus=m[3].map(rhbMus).filter(Boolean), tests=(typeof window.stShow==='function'?m[5]:[]);
+  el.innerHTML=`<div class="rhb">${head}<button type="button" class="rhb-back" id="rhbBack">${esc(rhbU('back'))}</button>
+   <div class="rhb-t"><h4>${esc(P.t)}</h4>${badge(m)}</div><p class="rhb-s">${esc(P.s)}</p>
+   <div class="rhb-ph" role="tablist" aria-label="${esc(rhbU('phase'))}">${P.ph.map((f,i)=>`<button type="button" role="tab" data-i="${i}" aria-selected="${i===k}" title="${esc(f[0])}">${i+1}<small>${esc(f[1])}</small></button>`).join('')}</div>
+   <div id="rhbP"></div>
+   ${mus.length?`<span class="lbl" style="display:block;margin-top:14px">${esc(rhbU('mus'))}</span><div class="rhb-m">${mus.map(i=>`<button type="button" data-m="${esc(i.name)}">${esc(shortNm(i))}</button>`).join('')}</div>`:''}
+   ${tests.length?`<span class="lbl" style="display:block;margin-top:14px">${esc(rhbU('tests'))}</span><div class="rhb-m">${tests.map(t=>`<button type="button" data-t="${t}">🩺 ${esc(rhbTestName(t)||t)}</button>`).join('')}</div>`:''}
+   <span class="lbl" style="display:block;margin-top:14px">${esc(rhbU('src'))}</span><ol class="rhb-src">${m[4].map(s=>RHB_SRC[s]).filter(Boolean).map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ol>
+   <p class="rhb-d">${esc(rhbU('disc'))}</p></div>`;
+  const drawP=()=>{ const f=P.ph[k], box=el.querySelector('#rhbP');
+    box.innerHTML=`<div class="rhb-b"><h5>${esc(rhbU('phase'))} ${k+1}: ${esc(f[0])}</h5><span class="w">⏱ ${esc(f[1])}</span>
+     <span class="lbl">${esc(rhbU('goals'))}</span><p>${esc(f[2])}</p>
+     <span class="lbl">${esc(rhbU('ex'))}</span><ul>${f[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+     ${f[4]?`<div class="rhb-c">✅ <b>${esc(rhbU(k<n-1?'crit':'critEnd'))}:</b> ${esc(f[4])}</div>`:''}${f[5]?`<div class="rhb-w">⚠️ <b>${esc(rhbU('caut'))}:</b> ${esc(f[5])}</div>`:''}
+     <div class="rhb-nav">${k>0?`<button type="button" class="case-o" id="rhbPrev">${esc(rhbU('prev'))}</button>`:''}${k<n-1?`<button type="button" class="vb case-next" id="rhbNext" style="margin-top:0">${esc(rhbU('next'))}</button>`:''}</div></div>`;
+    el.querySelectorAll('.rhb-ph button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.i===k));
+    const go=d=>{ k+=d; RHBS.ph[id]=k; drawP(); el.querySelector('.rhb-ph [aria-selected=true]').scrollIntoView({block:'nearest',inline:'nearest'}); };
+    const pv=box.querySelector('#rhbPrev'), nx=box.querySelector('#rhbNext'); if(pv) pv.onclick=()=>go(-1); if(nx) nx.onclick=()=>go(1); };
+  el.querySelectorAll('.rhb-ph button').forEach(b=>b.onclick=()=>{ k=+b.dataset.i; RHBS.ph[id]=k; drawP(); });
+  el.querySelectorAll('.rhb-m button[data-m]').forEach(b=>b.onclick=()=>{ const info=rhbMus(b.dataset.m); if(!info) return; const lm=document.getElementById('lyMus'); if(!lm.checked) lm.click(); showMus(info); setHash('rhb='+id); });
+  el.querySelectorAll('.rhb-m button[data-t]').forEach(b=>b.onclick=()=>{ try{ window.stShow(b.dataset.t); }catch(e){} });
+  el.querySelector('#rhbBack').onclick=()=>rhbShow(null); el.querySelector('#rhbX').onclick=rhbExit;
+  drawP(); el.scrollIntoView({block:'nearest',behavior:'smooth'}); }
+rhbBtn.addEventListener('click',()=>{ if(RHB) rhbExit(); else rhbShow(null); });
+// Όταν άλλο εργαλείο γράψει στο πάνελ, το κουμπί σβήνει
+new MutationObserver(()=>{ if(RHB&&!document.querySelector('#detail .rhb')) rhbOff(); }).observe(document.getElementById('detail'),{childList:true});
 /* ================= 12. Κάμερα ================= */
 function flyTo(target,posn,ms=900){ if(RM) ms=0; anim={t0:performance.now(),ms,fromT:controls.target.clone(),toT:target,fromP:camera.position.clone(),toP:posn}; }
 function focusBox(box){ const c=box.getCenter(new THREE.Vector3()), sz=box.getSize(new THREE.Vector3()).length(); const dist=Math.min(3.2,Math.max(0.5,sz*1.9+0.25));
