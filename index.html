@@ -1500,13 +1500,17 @@ const KEY={C2:[0.025,1.64,-0.11],C3:[0.07,1.42,0.03],C4:[0.16,1.425,-0.01],C5:[0
 
 /* ================= 2. Σκηνή ================= */
 const renderer=new THREE.WebGLRenderer({antialias:true, alpha:true, stencil:true});
-const COARSE=matchMedia('(pointer:coarse)').matches; renderer.setPixelRatio(Math.min(devicePixelRatio,COARSE?1.6:2)); renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
+const COARSE=matchMedia('(pointer:coarse)').matches; renderer.setPixelRatio(Math.min(devicePixelRatio,COARSE?1.6:2)); renderer.toneMapping=THREE.ACESFilmicToneMapping;
+// απαλές σκιές από το κύριο φως μόνο σε υπολογιστή (στο κινητό κοστίζουν σε ταχύτητα)
+const SHADOWS=!COARSE; if(SHADOWS){ renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap; } renderer.toneMappingExposure=1.05;
 viewerEl.prepend(renderer.domElement);
 const labelR=new CSS2DRenderer({element:document.getElementById('labels')});
 const scene=new THREE.Scene();
 scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
 scene.add(new THREE.HemisphereLight(0xdfe8f5,0x1a2230,0.6));
-const keyL=new THREE.DirectionalLight(0xffffff,1.6); keyL.position.set(1.2,2.4,2.0); scene.add(keyL);
+const keyL=new THREE.DirectionalLight(0xfff4e8,1.7); keyL.position.set(1.2,2.4,2.0); scene.add(keyL);
+if(SHADOWS){ keyL.castShadow=true; keyL.target.position.set(0,0.9,0); scene.add(keyL.target); const sc=keyL.shadow.camera; sc.left=-0.75; sc.right=0.75; sc.top=0.95; sc.bottom=-0.95; sc.near=1.5; sc.far=5.5;
+  keyL.shadow.mapSize.set(2048,2048); keyL.shadow.bias=-0.0004; keyL.shadow.normalBias=0.004; keyL.shadow.radius=4; }
 const rimL=new THREE.DirectionalLight(0x8fb4ff,1.2); rimL.position.set(-1.5,1.6,-2.2); scene.add(rimL);
 const camera=new THREE.PerspectiveCamera(32,1,0.01,30);
 const controls=new OrbitControls(camera,renderer.domElement);
@@ -1642,7 +1646,8 @@ loadEl.textContent=tx('ld5'); await new Promise(r=>setTimeout(r,20));
 const boneM=new THREE.MeshStandardMaterial({color:0xffffff, vertexColors:true, roughness:0.55});
 const BONEC=new THREE.Color(0xe8dfcb), ORIC=new THREE.Color(0xe5483c), INSC=new THREE.Color(0x3c7fe6), BOTHC=new THREE.Color(0xa65ad8);
 { const n=BN.geo.attributes.position.count, c=new Float32Array(n*3); for(let i=0;i<n;i++){ c[3*i]=BONEC.r; c[3*i+1]=BONEC.g; c[3*i+2]=BONEC.b; } BN.geo.setAttribute('color',new THREE.BufferAttribute(c,3)); }
-const musBase=new THREE.MeshStandardMaterial({color:0x9c4038, roughness:0.6});
+// μυς: υγρή μεμβράνη (περιμύιο) πάνω από τις ίνες, σαν σε ανατομικό παρασκεύασμα
+const musBase=new THREE.MeshPhysicalMaterial({color:0x8a2f2b, roughness:0.62, clearcoat:0.35, clearcoatRoughness:0.32});
 const musOn=new THREE.MeshStandardMaterial({color:0xff5d48, roughness:0.45, emissive:0x7a1608, emissiveIntensity:0.6});
 const musAct=new THREE.MeshStandardMaterial({color:0xffd166, roughness:0.4, emissive:0xff8a00, emissiveIntensity:0.6});
 const musHide=new THREE.MeshBasicMaterial({visible:false});
@@ -1654,6 +1659,7 @@ const musWeak=new THREE.MeshStandardMaterial({color:0xf2a03d, roughness:0.5, emi
 const skinM=new THREE.MeshPhysicalMaterial({vertexColors:true, roughness:0.62, clearcoat:0.15, clearcoatRoughness:0.6, transparent:true, opacity:0.45});
 MU.info.forEach(p=>MU.geo.addGroup(p.i0,p.in,0));
 const boneMesh=new THREE.SkinnedMesh(BN.geo,boneM), musMesh=new THREE.SkinnedMesh(MU.geo,[musBase,musOn,musAct,musHide,musPara,musWeak,musGhost]), skin=new THREE.SkinnedMesh(SK.geo,skinM);
+if(SHADOWS) [boneMesh,musMesh].forEach(m=>{ m.castShadow=true; m.receiveShadow=true; });
 [boneMesh,musMesh,skin].forEach(m=>{ m.frustumCulled=false; m.bind(skeleton); if(!m.geometry.boundsTree) m.geometry.computeBoundsTree(); });
 skin.renderOrder=5; G.bone.add(boneMesh); G.mus.add(musMesh); G.skin.add(skin);
 SK.geo.setAttribute('color',new THREE.BufferAttribute(new Float32Array(SK.geo.attributes.position.count*3),3));
@@ -1890,7 +1896,11 @@ const detU={value:1};
       diffuseColor.rgb=mix(diffuseColor.rgb, vec3(0.93,0.90,0.84), tdW*`+K0+`);`)
     .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
       { float fB=fH*fAA*detK*mix(0.03,0.012,tdW); normal=dPerturb(-vViewPosition,normal,vec2(dFdx(fB),dFdy(fB))*60.0,faceDirection); }`)
-    .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n roughnessFactor=clamp(roughnessFactor+(0.5-fH)*0.2*fAA*detK-tdW*0.15,0.2,1.0);'); };
+    .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n roughnessFactor=clamp(roughnessFactor+(0.5-fH)*0.2*fAA*detK-tdW*0.15,0.2,1.0);')
+    // φως που περνά μέσα από τον ιστό (υποδόρια σκέδαση, προσέγγιση): κοκκινωπή λάμψη στις άκρες και στις σκιές
+    .replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
+      { float sss=pow(1.0-clamp(dot(normal,normalize(vViewPosition)*-1.0),0.0,1.0),2.0); vec3 sssC=diffuseColor.rgb*vec3(1.0,0.35,0.28)*(1.0-tdW*0.7);
+        reflectedLight.indirectDiffuse+=sssC*(0.08+0.4*sss)*detK; }`); };
   m.customProgramCacheKey=()=>'tend2'; m.needsUpdate=true; });
 // Οστά: πορώδης επιφάνεια και ελαφριές αποχρώσεις φίλντισιού
 boneM.onBeforeCompile=sh=>{ sh.uniforms.detK=detU;
