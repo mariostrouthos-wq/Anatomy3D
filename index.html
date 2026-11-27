@@ -667,6 +667,7 @@ body.f3d.uioff .tb.views,body.f3d.uioff .layers,body.f3d.uioff .hint,body.f3d.ui
 
 @media (max-width:700px){
   .wrap{padding:8px 0 40px}
+  .toprow h1[data-short]{font-size:0!important}.toprow h1[data-short]::before{content:attr(data-short);font-size:17px}
   .top{padding:0 12px;margin-bottom:6px;gap:4px}.top h1{font-size:16px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;align-self:center}.toprow{align-items:center}.langw{height:36px;font-size:14px}.langw select{height:34px;font-size:14px}
   .top p,.top .legend{display:none}
   .rootb .rbl{display:none}.rootb{padding:0 10px}
@@ -704,7 +705,7 @@ body.f3d.uioff .tb.views,body.f3d.uioff .layers,body.f3d.uioff .hint,body.f3d.ui
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="toprow"><h1>Ανατομία σε 3D: ρίζες, δερμοτόμια και μύες</h1><span class="beta" id="betaTag" title="Δοκιμαστική έκδοση">BETA</span><button type="button" class="fbb obb" id="obBtn">❓ Οδηγός</button><button type="button" class="fbb" id="fbBtn">💬 Πρόταση</button><label class="langw" title="Γλώσσα · Language"><span aria-hidden="true">🌐</span><select id="langSel" aria-label="Γλώσσα · Language"></select></label></div>
+    <div class="toprow"><h1 data-short="3D Anatomy">Ανατομία σε 3D: ρίζες, δερμοτόμια και μύες</h1><span class="beta" id="betaTag" title="Δοκιμαστική έκδοση">BETA</span><button type="button" class="fbb obb" id="obBtn">❓ Οδηγός</button><button type="button" class="fbb" id="fbBtn">💬 Πρόταση</button><label class="langw" title="Γλώσσα · Language"><span aria-hidden="true">🌐</span><select id="langSel" aria-label="Γλώσσα · Language"></select></label></div>
     <p data-t="intro">Ένας τρισδιάστατος άτλαντας για μελέτη και κλινική. Γύρισε το σώμα, κάνε ζουμ και πάτα ό,τι θέλεις: μια <b>ρίζα</b> (δερμοτόμιο, μυοτόμιο, αντανακλαστικά), έναν από τους <b id="musCount">…</b> <b>μύες</b> (νεύρο, ρίζες, έκφυση και κατάφυση, κίνηση) ή ένα <b>νεύρο</b> (η πορεία του ως τους μύες). Μετά δοκίμασε το <b>εύρος κίνησης</b>, την <b>Εξάσκηση</b> (βλάβες, περιστατικά, κουίζ, κλινικά τεστ) και τα πρωτόκολλα <b>Αποκατάστασης</b>. Πρώτη φορά εδώ; Πάτα <b>❓ Οδηγός</b>.</p>
     <div class="legend" id="legend"></div>
   </header>
@@ -2954,7 +2955,7 @@ const prnBtn=document.getElementById('prnBtn'); let PRN=false;
 function dermSnap(view){ const W=640, H=1180, s={all:allMode,cur:curId,LESN,op:skinM.opacity,vis:Object.fromEntries(Object.entries(G).map(([k,g])=>[k,g.visible])),att:attG.visible,cam:camera.position.clone(),tgt:controls.target.clone(),asp:camera.aspect,pr:renderer.getPixelRatio(),sz:renderer.getSize(new THREE.Vector2())};
   allMode=true; curId=null; LESN=null; paint(); skinM.opacity=1; skinM.transparent=false; skinM.needsUpdate=true; const fl=scene.children.filter(o=>o.isMesh&&o.visible&&!Object.values(G).includes(o)&&o!==attG); fl.forEach(o=>o.visible=false); Object.values(G).forEach(g=>g.visible=false); G.skin.visible=true; attG.visible=false;
   const tgt=new THREE.Vector3(0,0.875,0), dir=view==='back'?-1:1; camera.position.set(0,0.9,dir*3.3); controls.target.copy(tgt); camera.lookAt(tgt);
-  renderer.setPixelRatio(1); renderer.setSize(W,H,false); camera.aspect=W/H; camera.updateProjectionMatrix(); renderer.render(scene,camera);
+  renderer.setPixelRatio(1); renderer.setSize(W,H,false); camera.clearViewOffset(); camera.aspect=W/H; camera.updateProjectionMatrix(); renderer.render(scene,camera);
   const c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,W,H); g.drawImage(renderer.domElement,0,0);
   // σημεία ASIA (και στις δύο πλευρές), μόνο όσα κοιτάζουν προς την κάμερα
   g.font='bold 15px system-ui,sans-serif'; g.textBaseline='middle'; const v=new THREE.Vector3(), n=new THREE.Vector3();
@@ -2989,7 +2990,7 @@ function snap3d(parts,box,view,mark){ const W=480,H=360;
   const c=box.getCenter(new THREE.Vector3()), sz=box.getSize(new THREE.Vector3()), r=Math.max(sz.x,sz.y,sz.z);
   const dir=new THREE.Vector3(0.38,0.12,view==='back'?-1:1).normalize(), dist=Math.min(3,Math.max(0.42,r*1.55+0.16));
   camera.position.copy(c).addScaledVector(dir,dist); controls.target.copy(c); camera.lookAt(c);
-  renderer.setPixelRatio(1); renderer.setSize(W,H,false); camera.aspect=W/H; camera.updateProjectionMatrix(); renderer.render(scene,camera);
+  renderer.setPixelRatio(1); renderer.setSize(W,H,false); camera.clearViewOffset(); camera.aspect=W/H; camera.updateProjectionMatrix(); renderer.render(scene,camera);
   const cv=document.createElement('canvas'); cv.width=W; cv.height=H; const g=cv.getContext('2d'); const gr=g.createLinearGradient(0,0,0,H); gr.addColorStop(0,'#1a2532'); gr.addColorStop(1,'#0c1219'); g.fillStyle=gr; g.fillRect(0,0,W,H); g.drawImage(renderer.domElement,0,0);
   if(mark){ const v=mark.clone().project(camera), x=(v.x+1)/2*W, y=(1-v.y)/2*H; g.lineWidth=3; g.strokeStyle='#ff6b3d'; [10,18].forEach((rr,i)=>{ g.globalAlpha=i?0.55:1; g.beginPath(); g.arc(x,y,rr,0,7); g.stroke(); }); g.globalAlpha=1;
     g.fillStyle='#ff6b3d'; g.beginPath(); g.arc(x,y,4.5,0,7); g.fill();
@@ -3261,8 +3262,12 @@ rhbBtn.addEventListener('click',()=>{ if(RHB) rhbExit(); else rhbShow(null); });
 // Όταν άλλο εργαλείο γράψει στο πάνελ, το κουμπί σβήνει
 new MutationObserver(()=>{ if(RHB&&!document.querySelector('#detail .rhb')) rhbOff(); }).observe(document.getElementById('detail'),{childList:true});
 /* ================= 12. Κάμερα ================= */
+const camPad={top:0,bot:0};
+// Στενή (κάθετη) οθόνη κινητού: η κάμερα απομακρύνεται ώστε το σημείο να χωρά και σε πλάτος, όχι μόνο σε ύψος
+function fitK(){ const t=Math.tan(THREE.MathUtils.degToRad(camera.fov/2)), w=viewerEl.clientWidth||1, h=viewerEl.clientHeight||1, free=Math.max(0.5,(h-(camPad.top+camPad.bot))/h);
+  return Math.min(1.9,Math.max(1,t/Math.min(t*free,t*w/h))); }
 function flyTo(target,posn,ms=900){ if(RM) ms=0; anim={t0:performance.now(),ms,fromT:controls.target.clone(),toT:target,fromP:camera.position.clone(),toP:posn}; }
-function focusBox(box){ const c=box.getCenter(new THREE.Vector3()), sz=box.getSize(new THREE.Vector3()).length(); const dist=Math.min(3.2,Math.max(0.5,sz*1.9+0.25));
+function focusBox(box){ const c=box.getCenter(new THREE.Vector3()), sz=box.getSize(new THREE.Vector3()).length(), k=fitK(); const dist=Math.min(3.2*Math.min(k,1.4),Math.max(0.5,(sz*1.9+0.25)*k));
   const dir=camera.position.clone().sub(controls.target).normalize(); if(c.z<-0.04&&dir.z>0.2) dir.set(dir.x*0.4,0.15,-0.9).normalize(); flyTo(c,c.clone().addScaledVector(dir,dist)); }
 const VIEWS={front:[[0,0.9,0],[0.25,1.05,3.1]], back:[[0,0.9,0],[-0.2,1.05,-3.1]], side:[[0,0.9,0],[3.1,1.05,0.15]], spine:[[0,1.2,-0.05],[-0.55,1.3,-1.15]]};
 const op=document.getElementById('lyOp');
@@ -3648,7 +3653,13 @@ document.getElementById('lnPrev').addEventListener('click',()=>{ if(!LN) return;
 if(!SR) document.getElementById('lnMicL').title=tx('noSR');
 
 /* ================= 15. Βρόχος ================= */
-function resize(){ const w=viewerEl.clientWidth, h=viewerEl.clientHeight; renderer.setSize(w,h,false); labelR.setSize(w,h); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+function resize(){ const w=viewerEl.clientWidth, h=viewerEl.clientHeight; renderer.setSize(w,h,false); labelR.setSize(w,h); camera.aspect=w/h; camPadSet(w,h); }
+// Στο κινητό οι γραμμές εργαλείων σκεπάζουν πάνω και κάτω μέρος του 3D: το κέντρο της εικόνας μετακινείται στο ελεύθερο κομμάτι
+function camPadSet(w,h){ camPad.top=camPad.bot=0;
+  if(w<=700&&!document.body.classList.contains('uioff')){ const V=viewerEl.getBoundingClientRect(), tb=viewerEl.querySelector('.tb.views'), ly=document.getElementById('layers');
+    if(tb){ const r=tb.getBoundingClientRect(); if(r.height) camPad.top=Math.max(0,Math.min(h*0.35,r.bottom-V.top)); }
+    const sm=ly&&ly.querySelector('summary'); if(sm){ const r=sm.getBoundingClientRect(); if(r.height) camPad.bot=Math.max(0,Math.min(h*0.2,V.bottom-r.top)); } }
+  const dy=(camPad.top-camPad.bot)/2; if(Math.abs(dy)>2) camera.setViewOffset(w,h,0,-dy,w,h); else camera.clearViewOffset(); camera.updateProjectionMatrix(); }
 const ro=new ResizeObserver(resize); ro.observe(viewerEl); resize();
 const clock=new THREE.Clock(); let clipTick=0;
 renderer.setAnimationLoop(()=>{ const t=clock.getElapsedTime(); cullDermLabs();
@@ -3693,7 +3704,7 @@ if(LS.get('v3dDet')==='0') detSet(false); else detSet(true);
 // Τα εργαλεία που ζουν στο πάνελ (εύρος κίνησης, εξάσκηση, φυλλάδια) το ανοίγουν μόνα τους
 new MutationObserver(()=>{ if((typeof ROM!=='undefined'&&ROM)||(typeof LES!=='undefined'&&LES)||(typeof PRN!=='undefined'&&PRN)){ if(!detOn()) detSet(true); } }).observe(document.getElementById('detail'),{childList:true});
 let tipT=0;
-function f3dUi(on){ const b=document.body; if(on==null) on=b.classList.contains('uioff'); b.classList.toggle('uioff',!on); }
+function f3dUi(on){ const b=document.body; if(on==null) on=b.classList.contains('uioff'); b.classList.toggle('uioff',!on);  resize(); }
 function fsLbl(){ const on=document.body.classList.contains('f3d'); fsBtn.textContent=on?'✕':'⛶'; fsBtn.setAttribute('aria-pressed',on); const t=tx(on?'fsOff':'fsOn'); fsBtn.title=t; fsBtn.setAttribute('aria-label',t); }
 function f3d(on){ const b=document.body; if(on===b.classList.contains('f3d')) return;
   if(on){ b.classList.add('f3d'); b.classList.remove('uioff','f3ddet');
