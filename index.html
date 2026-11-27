@@ -3880,7 +3880,7 @@ const APP_VER='0.9.0-beta', FB_CFG={ beta:true, web3:'a32adc73-8623-44e0-9a32-4f
 // Offline: ψάχνει μύες, νεύρα, ρίζες, κλινικά τεστ και πρωτόκολλα της εφαρμογής. Online (ASK_CFG.url): ο server του βοηθού (assistant-server/)
 // ρωτά το AI μόνο σε έγκυρες πηγές και απαντά με παραπομπές. Νέες online απαντήσεις μπαίνουν σε λίστα έγκρισης· οι εγκεκριμένες (GET /approved)
 // αποθηκεύονται στη συσκευή και απαντώνται μετά και χωρίς ίντερνετ. Το κλειδί του AI δεν υπάρχει ποτέ μέσα στην εφαρμογή.
-const ASK_CFG={ url:'' };
+const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
 { const f=id=>document.getElementById(id), dlg=f('askDlg'), log=f('askLog'), inp=f('askIn'), micB=f('askMic'), readC=f('askRead');
   const AI=tx('askInt'), STOPA=new Set(norm(tx('askStop')+' '+tx('stopw')).split(/\s+/).filter(Boolean));
   const tok=s=>{ const n=norm(s); if(LANG==='zh'){ const out=(n.match(/[a-z]{3,}/g)||[]).filter(w=>!STOPA.has(w)); (n.match(/[^\sa-z\p{N}]+/gu)||[]).forEach(r=>{ const c=[...r]; if(c.length<2) out.push(r); else for(let i=0;i<c.length-1;i++) out.push(c[i]+c[i+1]); }); return out; }
