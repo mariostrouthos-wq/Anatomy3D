@@ -3390,6 +3390,9 @@ function hover(){ hoverReq=false; const ev=lastEv; if(!ev||PLAY) return; const h
 renderer.domElement.addEventListener('pointermove',ev=>{ if(ev.pointerType!=='mouse') return; lastEv=ev; if(!hoverReq){hoverReq=true; requestAnimationFrame(hover);} });
 renderer.domElement.addEventListener('pointerleave',()=>{ tipEl.style.display='none'; lastEv=null; });
 renderer.domElement.addEventListener('pointerdown',ev=>{ downAt=[ev.clientX,ev.clientY]; });
+// Στο κινητό δεν υπάρχει αναδυόμενη ετικέτα: ό,τι πατήθηκε στο δέρμα γράφεται στην κάρτα κάτω
+function skinNow(h){ orgUnpick(); clearAttach(); if(typeof nervCur!=='undefined'&&nervCur) nervClear(); nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true;
+  const d=h.id&&byId[h.id]; nowTxt.innerHTML=d?`<b>${d.gr}</b> · ${tx('dermL')} · ${REG[d.plex].name}`:tx('face'); }
 renderer.domElement.addEventListener('pointerup',ev=>{ if(!downAt) return; const moved=Math.hypot(ev.clientX-downAt[0],ev.clientY-downAt[1]); downAt=null; if(moved>(ev.pointerType==='touch'?12:5)) return; if(document.body.classList.contains('uioff')){ f3dUi(true); return; } if(innerWidth<700){ const L=document.getElementById('layers'); if(L&&L.open) L.open=false; }
   if(LES&&LES[0]==='z'){ const h=pick(ev); if(h&&h.mp) qzTap(h.mp); return; }
   if(LES&&LES[0]==='l'&&LOC.tap!=='off'){ locTap(ev); return; }
@@ -3398,7 +3401,7 @@ renderer.domElement.addEventListener('pointerup',ev=>{ if(!downAt) return; const
   if(h&&h.what==='org'){ orgPick(h.oi); return; }
   if(h&&h.what==='bone'){ bonePick(h); return; }
   if(h&&h.mp){ playTend=PICKT; play(h.mp.info,h.mp.sg||1); playTend=null; return; }
-  if(h&&h.id&&h.id!==window.currentRoot()) window.selectRoot(h.id); else if(h){ lastEv=ev; hover(); } else if(document.body.classList.contains('f3d')) f3dUi(); });
+  if(h&&h.id&&h.id!==window.currentRoot()) window.selectRoot(h.id); else if(h){ if(matchMedia('(max-width:700px)').matches) skinNow(h); else { lastEv=ev; hover(); } } else if(document.body.classList.contains('f3d')) f3dUi(); });
 
 /* ================= 13ζ. Ανδρικό ή γυναικείο σώμα ================= */
 // Γυναικείο δέρμα (MakeHuman, CC0) και γυναικεία όργανα (Human Reference Atlas, HuBMAP, CC BY 4.0), μέσω open-anatomy-3d,
@@ -3682,6 +3685,10 @@ function detSet(on){ const f=document.body.classList.contains('f3d');
   detBtn.setAttribute('aria-pressed',on); const t=tx(on?'detHide':'detShow'); detBtn.title=t; detBtn.setAttribute('aria-label',t); }
 function detOn(){ return document.body.classList.contains('f3d')?document.body.classList.contains('f3ddet'):!document.body.classList.contains('detc'); }
 detBtn.addEventListener('click',()=>detSet(!detOn()));
+// Στο κινητό σε πλήρη οθόνη το πάνελ της ρίζας κάθεται πάνω από την κάρτα: όταν πατηθεί κάτι νέο, το πάνελ κατεβαίνει για να φανεί η κάρτα (το 📋 το ξαναφέρνει)
+{ let nowKey=''; new MutationObserver(()=>{ const k=nowEl.hidden?'':nowTxt.innerHTML.replace(/<span id="nowPhase"[^>]*>.*?<\/span>/,'').slice(0,160); const was=nowKey; nowKey=k;
+  if(!k||k===was||!matchMedia('(max-width:700px)').matches||!document.body.classList.contains('f3ddet')) return;
+  if((typeof ROM!=='undefined'&&ROM)||(typeof LES!=='undefined'&&LES)||(typeof PRN!=='undefined'&&PRN)) return; detSet(false); }).observe(nowEl,{attributes:true,attributeFilter:['hidden'],childList:true,subtree:true}); }
 if(LS.get('v3dDet')==='0') detSet(false); else detSet(true);
 // Τα εργαλεία που ζουν στο πάνελ (εύρος κίνησης, εξάσκηση, φυλλάδια) το ανοίγουν μόνα τους
 new MutationObserver(()=>{ if((typeof ROM!=='undefined'&&ROM)||(typeof LES!=='undefined'&&LES)||(typeof PRN!=='undefined'&&PRN)){ if(!detOn()) detSet(true); } }).observe(document.getElementById('detail'),{childList:true});
