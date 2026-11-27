@@ -356,7 +356,7 @@ mhHide:"✂️ Nascondi", mhHideT:"Nascondi questo muscolo per vedere cosa c’�
  askRead:"🔊 Leggi le risposte ad alta voce",
  askSay:"Ascolta",
  askTry:"Prova per esempio:",
- askEx:["Quale nervo innerva il sottospinato?", "Cosa fa la radice C6?", "Quali muscoli innerva il nervo radiale?", "Quali muscoli abducono la spalla?", "Come si esegue il test di Spurling?", "Riabilitazione dopo riparazione della cuffia dei rotatori"],
+ askEx:["Quale nervo innerva il sottospinato?", "Cosa fa la radice C6?", "Quali muscoli innerva il nervo radiale?", "Quali muscoli fanno l'abduzione della spalla?", "Come si esegue il test di Spurling?", "Riabilitazione dopo riparazione della cuffia dei rotatori"],
  askVoiceQ:"🎧 Quiz vocale",
  askOff:"📚 Dall'app · funziona anche offline",
  askOk:"✔ Risposta approvata con fonti",

@@ -759,7 +759,7 @@ body.f3d.uioff .tb.views,body.f3d.uioff .layers,body.f3d.uioff .hint,body.f3d.ui
 .ask-s{margin-top:8px;font-size:13.5px}.ask-s ol{margin:4px 0 0;padding-inline-start:20px}.ask-s a{color:light-dark(#2a61c4,#8fb6ff);word-break:break-word}
 .ask-a{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ask-a:empty{display:none}.ask-a .vb{font-size:13.5px;text-align:start}.ask-a .go{border-color:color-mix(in srgb,#6d9df0 60%,var(--line))}
 .ask-ex p{margin:0 0 6px;font-size:13px;color:var(--muted);font-weight:600}.ask-ex{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}.ask-ex p{flex-basis:100%}.ask-ex .vb{text-align:start}
-.ask-f{display:flex;gap:6px;align-items:stretch}.ask-f input{flex:1;min-width:0;font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.askd form.ask-f{display:flex;gap:6px;align-items:stretch;padding:0}.ask-ex[hidden]{display:none}.ask-ex .vb,.ask-a .vb{white-space:normal;max-width:100%;line-height:1.3;padding-block:6px}.ask-f input{flex:1;min-width:0;font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .ask-f .vb{min-width:48px;min-height:48px;font-size:19px;border-radius:12px}
 .ask-mic.on{background:#c0392b;border-color:#c0392b;color:#fff;animation:askp 1.2s infinite}
 @keyframes askp{0%{box-shadow:0 0 0 0 rgba(192,57,43,.55)}100%{box-shadow:0 0 0 12px rgba(192,57,43,0)}}
@@ -3883,27 +3883,29 @@ const APP_VER='0.9.0-beta', FB_CFG={ beta:true, web3:'a32adc73-8623-44e0-9a32-4f
 const ASK_CFG={ url:'' };
 { const f=id=>document.getElementById(id), dlg=f('askDlg'), log=f('askLog'), inp=f('askIn'), micB=f('askMic'), readC=f('askRead');
   const AI=tx('askInt'), STOPA=new Set(norm(tx('askStop')+' '+tx('stopw')).split(/\s+/).filter(Boolean));
-  const tok=s=>{ const n=norm(s); if(LANG==='zh'){ const c=[...n.replace(/[\s\p{N}]+/gu,'')]; return c.length<2?c:c.slice(0,-1).map((x,i)=>x+c[i+1]); }
-    return n.split(/\s+/).map(w=>LANG==='ar'?w.replace(/^(وال|بال|فال|لل|ال)/,''):w).filter(w=>w.length>2&&!STOPA.has(w)); };
+  const tok=s=>{ const n=norm(s); if(LANG==='zh'){ const out=(n.match(/[a-z]{3,}/g)||[]).filter(w=>!STOPA.has(w)); (n.match(/[^\sa-z\p{N}]+/gu)||[]).forEach(r=>{ const c=[...r]; if(c.length<2) out.push(r); else for(let i=0;i<c.length-1;i++) out.push(c[i]+c[i+1]); }); return out; }
+    return n.split(/\s+/).map(w=>LANG==='ar'?w.replace(/^(وال|بال|فال|لل|ال)/,''):LANG==='tr'?w.replace(/ı/g,'i'):w).filter(w=>w.length>2&&!STOPA.has(w)); };
   // Ίδια ρίζα λέξης: κοινή αρχή (5 έως 7 γράμματα, ανάλογα με το μήκος, ώστε thoracic ≠ thoracodorsal)· μια σύντομη λέξη ταιριάζει μόνο με λέξη λίγο μεγαλύτερη (ώμου ≠ ωμοϋοειδής)
-  const hit=(a,b)=>{ if(LANG==='zh'||a===b) return a===b; if(a.length>=5&&b.length>=5){ const n=Math.min(7,Math.max(5,Math.min(a.length,b.length)-2)); return a.slice(0,n)===b.slice(0,n); } const [s,l]=a.length<b.length?[a,b]:[b,a]; return s.length>=3&&l.startsWith(s)&&l.length<=s.length+2; };
+  const hit=(a,b)=>{ if(a===b) return true; if(LANG==='zh'&&/[^a-z]/.test(a+b)) return false; if(a.length>=5&&b.length>=5){ const n=Math.min(7,Math.max(5,Math.min(a.length,b.length)-2)); return a.slice(0,n)===b.slice(0,n); } const [s,l]=a.length<b.length?[a,b]:[b,a]; return s.length>=3&&l.startsWith(s)&&l.length<=s.length+2; };
   const overlap=(N,Q)=>{ if(!N.length) return 0; let m=0; N.forEach(x=>{ if(Q.some(y=>hit(x,y))) m++; }); return m; };
   const plain=s=>String(s||'').replace(/<[^>]+>/g,'');
   // Ευρετήριο ονομάτων (φτιάχνεται την πρώτη φορά)
   let IDX=null;
-  function index(){ const E=[]; const add=(type,id,names,ref)=>{ names.filter(Boolean).forEach(n=>{ const N=[...new Set(tok(String(n).split(' (')[0]))]; if(N.length) E.push({type,id,N,ref}); }); };
+  function index(){ const E=[]; const add=(type,id,names,ref)=>{ names.filter(Boolean).forEach(n=>{ const N=[...new Set(tok(String(n).split(/ \(|（/)[0]))]; if(N.length) E.push({type,id,N,ref}); }); };
     MUSC.forEach(i=>add('m',i.name,[i.nm,shortNm(i),i.en,LANG!=='el'?i.name:''],i));
     Object.values(NBY).forEach(n=>add('n',n.id,[n.nm],n));
     if(window.STX) Object.keys(STX.t).forEach(id=>add('t',id,[STX.t[id][0]],id));
     if(window.RHB_TX) Object.keys(RHB_TX.p).forEach(id=>add('r',id,[RHB_TX.p[id].t],id));
     return E; }
+  const isInt=w=>Object.values(AI).some(r=>{ try{ return (r instanceof RegExp?r:new RegExp(r)).test(w); }catch(e){ return false; } });
   const intents=q=>{ const n=norm(q), o={}; for(const k in AI){ try{ o[k]=(AI[k] instanceof RegExp?AI[k]:new RegExp(AI[k])).test(n); }catch(e){} } return o; };
   const RL={C:'C',T:'T',L:'L',S:'S','Α':'C','Θ':'T','Ο':'L','Ι':'S','А':'C'};
   function rootIn(q){ const m=String(q).match(/(?:^|[^\p{L}])([CTLSΑΘΟΙ])\s?-?(\d{1,2})(?!\d)/iu); if(!m) return null; const id=(RL[m[1].toUpperCase()]||m[1].toUpperCase())+m[2]; return byId[id]?id:null; }
   // Η καλύτερη οντότητα για την ερώτηση
   function best(q,I){ if(!IDX||IDX.tz!==!!(window.STX&&window.RHB_TX)){ IDX=index(); IDX.tz=!!(window.STX&&window.RHB_TX); }
-    const Q=tok(q); let b=null;
-    IDX.forEach(e=>{ const m=overlap(e.N,Q); if(!m) return; let s=m/e.N.length+m*0.04; if(e.type==='t'&&I.test) s+=0.15; if(e.type==='r'&&I.rehab) s+=0.15; if(e.type==='n'&&I.nerve&&!I.which) s+=0.05;
+    const Q=tok(q), Qc=Q.filter(w=>!isInt(w)); let b=null;
+    IDX.forEach(e=>{ const m=overlap(e.N,Q); if(!m) return;
+      if(LANG!=='zh'&&Qc.length>1&&overlap(Qc,e.N)/Qc.length<0.5) return; /* η ερώτηση μιλά κυρίως για κάτι άλλο (π.χ. thoracic outlet ≠ θωρακοραχιαίο νεύρο) */ let s=m/e.N.length+m*0.04; if(e.type==='t'&&I.test) s+=0.15; if(e.type==='r'&&I.rehab) s+=0.15; if(e.type==='n'&&I.nerve&&!I.which) s+=0.05;
       if(!b||s>b.s) b={...e,s,m}; });
     return b&&(b.s>=0.62||(b.m>=2&&b.s>=0.55))?b:null; }
   const line=(lbl,val)=>val?`<p><b>${esc(lbl)}:</b> ${esc(val)}</p>`:'';
@@ -3931,8 +3933,9 @@ const ASK_CFG={ url:'' };
     if(e&&e.type==='r'){ const P=RHB_TX.p[e.id]; const h=`<p class="ask-e">${esc(P.t)}</p><p>${esc(P.s||'')}</p><ol class="ask-ph">${P.ph.map(p=>`<li><b>${esc(p[0])}</b> · ${esc(p[1])}</li>`).join('')}</ol>`;
       return {h,acts:[{l:'🏋️ '+tx('askOpen')+' · '+P.t.split(' (')[0],f:()=>applyHash('rhb='+e.id)}],say:[P.t+'.',P.s||'']}; }
     // «Ποιοι μύες κάνουν …»: αναζήτηση στις κινήσεις των μυών
-    if(I.which||I.action){ const Q=tok(q).filter(w=>!Object.values(AI).some(r=>{ try{ return (r instanceof RegExp?r:new RegExp(r)).test(w); }catch(e){ return false; } })); if(Q.length){
-      const sc=MUSC.filter(i=>i.act&&i.act!=='—').map(i=>{ const A=tok(i.actT); return [i,Math.max(overlap(Q,A)/Q.length,LANG==='zh'&&A.length?overlap(A,Q)/A.length:0)]; }).filter(x=>x[1]>=0.99||(Q.length>2&&x[1]>=0.66)).sort((a,b)=>b[1]-a[1]);
+    if(I.which||I.action){ const Q=tok(q).filter(w=>!isInt(w)); if(Q.length){
+      let sc=MUSC.filter(i=>i.act&&i.act!=='—').map(i=>{ const A=tok(i.actT); return [i,Math.max(overlap(Q,A)/Q.length,LANG==='zh'&&A.length?overlap(A,Q)/A.length:0),Q.filter(w=>A.includes(w)).length]; }).filter(x=>x[1]>=0.99||(Q.length>2&&x[1]>=0.66)).sort((a,b)=>b[1]-a[1]||b[2]-a[2]);
+      if(sc.some(x=>x[2])) sc=sc.filter(x=>x[2]); /* ακριβής λέξη πρώτα (Schulterabduktion ≠ Schulter…) */
       if(sc.length){ const ms=sc.slice(0,12).map(x=>x[0]); return {h:`<p class="ask-e">${esc(tx('askMus'))} (${sc.length})</p><ul class="ask-ml">${ms.map(i=>`<li><b>${esc(shortNm(i))}</b> · ${esc(i.actT)}</li>`).join('')}</ul>`,acts:ms.slice(0,6).map(mAct),say:[tx('askMus')+': '+mList(ms)+'.']}; } } }
     return null; }
   // Αποθηκευμένες απαντήσεις: εγκεκριμένες (για όλους) και όσες ρώτησε αυτή η συσκευή
@@ -3955,7 +3958,7 @@ const ASK_CFG={ url:'' };
     const d=bubble('bot',`<div class="ask-b ${o.kind}">${esc(o.badge)}</div>${o.h}${o.note?`<p class="ask-n">${esc(o.note)}</p>`:''}${src.length?`<div class="ask-s"><b>${esc(tx('askSrc'))}</b><ol>${src.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title||s.url)}</a></li>`).join('')}</ol></div>`:''}<div class="ask-a"></div>`);
     const A=d.querySelector('.ask-a'), btn=(l,fn,c)=>{ const b=document.createElement('button'); b.type='button'; b.className='vb'+(c?' '+c:''); b.textContent=l; b.onclick=fn; A.appendChild(b); return b; };
     (o.acts||[]).forEach(a=>btn(a.l,()=>{ dlg.close(); setTimeout(a.f,60); }));
-    if(SS&&o.say) btn('🔊 '+tx('askSay'),()=>speak(o.say),'ico');
+    if(SS&&o.say) btn('🔊 '+tx('askSay'),()=>speak(o.say));
     if(o.more) btn(tx('askMore'),()=>{ d.querySelector('.ask-a').querySelectorAll('button').forEach(b=>{ if(b.textContent===tx('askMore')) b.remove(); }); online(o.more,true); },'go');
     if(o.pro) btn('PRO',()=>{ dlg.close(); paywall('ask'); },'go');
     if(readC.checked&&o.say) speak(o.say); scroll(); }
@@ -3975,7 +3978,7 @@ const ASK_CFG={ url:'' };
     if(j.limit!=null&&j.left!=null){ f('askQuota').textContent=tx('askLeft',j.left,j.limit); }
     answer(fromItem(j,'ai')); }
   let chain=Promise.resolve();
-  function ask(q){ q=String(q||'').trim(); if(!q) return; inp.value=''; chain=chain.then(()=>askNow(q)).catch(()=>{}); }
+  function ask(q){ q=String(q||'').trim(); if(!q) return; inp.value=''; chain=chain.then(()=>askNow(q)).catch(e=>{ console.error('ask',e); answer({kind:'err',badge:'⚠️',h:'<p>'+esc(tx('askErr'))+'</p>'}); }); }
   async function askNow(q){ bubble('me',esc(q));
     if(!window.STX||!window.RHB_TX) await new Promise(res=>{ let n=0; const done=()=>{ if(++n===2) res(); }; stLoad(done); rhbLoad(done); setTimeout(res,2500); });
     const ap=similar(q,APR.a); if(ap){ answer(fromItem(ap,'ok')); return; }
