@@ -28,12 +28,51 @@
   var h=document.documentElement; h.lang=L; h.dir=L==='ar'?'rtl':'ltr';
   window.I18N={ui:{},data:{}};
   if(/[?&]collect=1/.test(location.search)) window.__collect=new Set();
-  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=22"><\/script>');
+  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=23"><\/script>');
 })();
 </script>
 <script>
 /* Ελληνικό κείμενο της διεπαφής (πηγή για όλες τις μεταφράσεις στο i18n/src/ui.*.js) */
 const UI_EL={
+ askBtn:"Ρώτα",
+ askT:"Ρώτα τον βοηθό",
+ askSub:"Για μύες, νεύρα, ρίζες, κλινικά τεστ και αποκατάσταση. Γράψε ή πάτα 🎤 και μίλα.",
+ askPh:"Γράψε την ερώτησή σου…",
+ askSend:"Αποστολή",
+ askMic:"Ρώτα με φωνή",
+ askMicOn:"Σε ακούω…",
+ askMicNo:"Η φωνητική ερώτηση δεν υποστηρίζεται σε αυτόν τον φυλλομετρητή. Δοκίμασε Chrome ή Safari.",
+ askMicDen:"Δεν δόθηκε άδεια για το μικρόφωνο.",
+ askRead:"🔊 Διάβαζε δυνατά τις απαντήσεις",
+ askSay:"Άκου",
+ askTry:"Δοκίμασε π.χ.:",
+ askEx:["Ποιο νεύρο νευρώνει τον υπακάνθιο;", "Τι κάνει η ρίζα Α6;", "Ποιους μύες νευρώνει το κερκιδικό νεύρο;", "Ποιοι μύες κάνουν απαγωγή ώμου;", "Πώς γίνεται το τεστ Spurling;", "Αποκατάσταση μετά από συρραφή στροφικού πετάλου"],
+ askVoiceQ:"🎧 Κουίζ με φωνή",
+ askOff:"📚 Από την εφαρμογή · και χωρίς ίντερνετ",
+ askOk:"✔ Εγκεκριμένη απάντηση με πηγές",
+ askAi:"🌐 Από επιστημονικές πηγές · AI, προς έλεγχο",
+ askAiNote:"Τη συνέταξε AI από τις πηγές παρακάτω και περιμένει έλεγχο από τον δημιουργό. Έλεγξε τις πηγές πριν τη χρησιμοποιήσεις κλινικά.",
+ askSrc:"Πηγές",
+ askShow:"👁 Στο 3D",
+ askOpen:"Άνοιξε",
+ askLes:"Βλάβη στο 3D",
+ askMore:"🌐 Ψάξε σε επιστημονικές πηγές",
+ askWait:"Ψάχνω σε PubMed, ανασκοπήσεις και κατευθυντήριες οδηγίες…",
+ askNone:"Δεν το βρήκα στο περιεχόμενο της εφαρμογής.",
+ askNoNet:"Για αναζήτηση σε επιστημονικές πηγές χρειάζεται σύνδεση στο ίντερνετ.",
+ askNoSrv:"Η αναζήτηση σε επιστημονικές πηγές ενεργοποιείται σύντομα.",
+ askErr:"Η αναζήτηση απέτυχε. Δοκίμασε ξανά σε λίγο.",
+ askBusy:"Πολλές ερωτήσεις σήμερα. Δοκίμασε ξανά αύριο.",
+ askRef:"Απαντώ μόνο σε ερωτήσεις ανατομίας, νευρολογίας, μυοσκελετικού και αποκατάστασης.",
+ askLeft:"Online ερωτήσεις αυτόν τον μήνα: απομένουν {0} από {1}",
+ askLimit:"Τελείωσαν οι online ερωτήσεις του μήνα ({0}). Οι απαντήσεις από την εφαρμογή δουλεύουν κανονικά.",
+ askClear:"Καθαρισμός",
+ askMus:"Μύες",
+ askTcond:"Για",
+ askThow:"Εκτέλεση",
+ askTpos:"Θετικό",
+ askInt:{nerve:/νευρ/,roots:/ριζ|μυοτομ/,origin:/εκφυσ/,insertion:/καταφυσ/,action:/κινησ|δρασ|κανει|κανουν|λειτουργ/,which:/(?:^|\s)ποι(?:οσ|α|οι|εσ|ον|ουσ|ο)(?=\s|$)/,derm:/δερμοτομ|αισθητικοτ|μουδια/,reflex:/αντανακλαστ/,test:/τεστ|δοκιμασι/,rehab:/αποκαταστ|πρωτοκολλ|ασκησ|φυσικοθεραπ|μετεγχειρ/,muscles:/(?:^|\s)μυ(?:εσ|ων|ουσ|σ|οσ)?(?=\s|$)/},
+ askStop:"ποιο ποια ποιοσ ποιοι ποιεσ ποιον ποιουσ τι πωσ που ειναι κανει κανουν νευρωνει νευρωνουν νευρωνεται γινεται μετα μυσ μυεσ μυοσ μυων ριζα νευρο",
  lzTab:"Εντοπισμός βλάβης",
  lzIntro:"Βάλε τα ευρήματα της εξέτασης και η εφαρμογή δείχνει ποια βλάβη τα εξηγεί καλύτερα: ρίζα, πλέγμα, περιφερικό νεύρο ή νωτιαίος μυελός. Η πιο πιθανή φαίνεται αμέσως στο 3D.",
  lzExH:"Δοκίμασε ένα παράδειγμα:",
@@ -259,8 +298,8 @@ const UI_EL={
  f3dTip:"👁 κρύβει τα κουμπιά (ή πάτα σε κενό σημείο). Πάτα οπουδήποτε για να ξαναφανούν. ✕ για έξοδο.",
  uiHide:"Κρύψε τα κουμπιά",
  proT:"3D Anatomy Ultimate Pro",
- proWhy:{"loc": "Η πλήρης λίστα πιθανών βλαβών και το επόμενο βήμα είναι στο Pro. Δωρεάν βλέπεις την πιο πιθανή βλάβη.", "les": "Η προσομοίωση αυτής της βλάβης είναι στην έκδοση Pro. Δωρεάν: κερκιδικό νεύρο, ρίζα Α5 και ρίζα Ο5.", "case": "Έκανες τα 3 δωρεάν κλινικά περιστατικά της ημέρας.", "quiz": "Έκανες τις 10 δωρεάν ερωτήσεις της ημέρας.", "rom": "Αυτή η κίνηση είναι στην έκδοση Pro. Δωρεάν: απαγωγή και κάμψη ώμου, κάμψη αγκώνα, ισχίου και γόνατος.", "prn": "Οι χάρτες μυοτομίων και αντανακλαστικών είναι στην έκδοση Pro. Τα δερμοτόμια είναι δωρεάν.", "tst": "Αυτό το τεστ είναι στην έκδοση Pro. Δωρεάν: 12 βασικά τεστ (Spurling, ULTT Α, Neer, Empty can, Phalen, SLR, Slump, Trendelenburg, Lachman, McMurray, Thompson, Οτάβα).", "ln": "Η ακρόαση χωρίς χέρια είναι στην έκδοση Pro."},
- proList:["Προσομοίωση όλων των βλαβών: ρίζες, νεύρα, πλέγματα, νωτιαίος μυελός", "Εντοπισμός βλάβης από τα ευρήματα: όλες οι πιθανές βλάβες και το επόμενο τεστ", "Απεριόριστα κλινικά περιστατικά", "Απεριόριστο κουίζ στο 3D, με επανάληψη των λαθών", "Εύρος κίνησης και για τις 35 κινήσεις", "Και τα 62 κλινικά τεστ με εκτέλεση, ευαισθησία και ειδικότητα", "Χάρτες μυοτομίων και αντανακλαστικών με εικόνες 3D", "Ακρόαση χωρίς χέρια"],
+ proWhy:{"ask": "Περισσότερες online ερωτήσεις με επιστημονικές πηγές τον μήνα είναι στο Pro. Οι απαντήσεις από την εφαρμογή είναι δωρεάν.", "loc": "Η πλήρης λίστα πιθανών βλαβών και το επόμενο βήμα είναι στο Pro. Δωρεάν βλέπεις την πιο πιθανή βλάβη.", "les": "Η προσομοίωση αυτής της βλάβης είναι στην έκδοση Pro. Δωρεάν: κερκιδικό νεύρο, ρίζα Α5 και ρίζα Ο5.", "case": "Έκανες τα 3 δωρεάν κλινικά περιστατικά της ημέρας.", "quiz": "Έκανες τις 10 δωρεάν ερωτήσεις της ημέρας.", "rom": "Αυτή η κίνηση είναι στην έκδοση Pro. Δωρεάν: απαγωγή και κάμψη ώμου, κάμψη αγκώνα, ισχίου και γόνατος.", "prn": "Οι χάρτες μυοτομίων και αντανακλαστικών είναι στην έκδοση Pro. Τα δερμοτόμια είναι δωρεάν.", "tst": "Αυτό το τεστ είναι στην έκδοση Pro. Δωρεάν: 12 βασικά τεστ (Spurling, ULTT Α, Neer, Empty can, Phalen, SLR, Slump, Trendelenburg, Lachman, McMurray, Thompson, Οτάβα).", "ln": "Η ακρόαση χωρίς χέρια είναι στην έκδοση Pro."},
+ proList:["Προσομοίωση όλων των βλαβών: ρίζες, νεύρα, πλέγματα, νωτιαίος μυελός", "Εντοπισμός βλάβης από τα ευρήματα: όλες οι πιθανές βλάβες και το επόμενο τεστ", "Απεριόριστα κλινικά περιστατικά", "Απεριόριστο κουίζ στο 3D, με επανάληψη των λαθών", "Εύρος κίνησης και για τις 35 κινήσεις", "Και τα 62 κλινικά τεστ με εκτέλεση, ευαισθησία και ειδικότητα", "Χάρτες μυοτομίων και αντανακλαστικών με εικόνες 3D", "Ακρόαση χωρίς χέρια", "🤖 Βοηθός με πηγές: 30 online ερωτήσεις τον μήνα"],
  proYear:"Συνδρομή {0} τον χρόνο",
  proTrial:"7 μέρες δωρεάν δοκιμή",
  proLife:"Εφάπαξ {0}",
@@ -699,13 +738,42 @@ body.f3d.uioff .tb.views,body.f3d.uioff .layers,body.f3d.uioff .hint,body.f3d.ui
   .sec,.foot{padding:0 12px}
 }
 .myo{margin-top:14px}.myo .lbl{display:block;margin-bottom:6px}.myo .mv{display:flex;flex-wrap:wrap;gap:6px}.myo button{min-height:40px;border-radius:10px;border:1px solid color-mix(in srgb,var(--rc) 40%,var(--line));background:color-mix(in srgb,var(--rc) 8%,var(--surface));padding:6px 11px;font:inherit;font-size:14px;cursor:pointer;text-align:left}.myo button.key{border-width:2px;font-weight:700}.myo button small{display:block;font-weight:400;opacity:.7;font-size:12px}.myo .sn{font-size:13px;opacity:.8;margin-top:6px}.lab.derm{font:700 12px/1 var(--f-mono);background:rgba(10,16,22,.7);padding:2px 5px}
+/* 13λ. Βοηθός */
+.askb{border-color:color-mix(in srgb,#6d9df0 60%,var(--line));background:color-mix(in srgb,#6d9df0 14%,var(--surface))}.askb .fbl{display:inline!important}
+.askd{width:min(640px,calc(100vw - 16px));max-height:min(88vh,860px)}.askd[open]{display:flex}
+.askw{display:flex;flex-direction:column;gap:10px;padding:16px;min-height:0;flex:1;width:100%}
+.ask-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.ask-h h2{margin:0;font-size:19px}.ask-h .fbi{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.askd .vb{color:inherit;background:var(--bg);border-color:var(--line);backdrop-filter:none;height:auto;min-height:40px;font-size:14px}
+.ask-log{flex:1;min-height:80px;overflow:auto;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.ask-log:empty{display:none}
+.ask-m{border-radius:14px;padding:10px 12px;max-width:94%;font-size:15px;line-height:1.5}.ask-m p{margin:0 0 6px}.ask-m p:last-child{margin-bottom:0}
+.ask-m.me{align-self:flex-end;background:color-mix(in srgb,#6d9df0 22%,var(--surface));border:1px solid color-mix(in srgb,#6d9df0 40%,var(--line))}
+.ask-m.bot{align-self:flex-start;background:var(--bg);border:1px solid var(--line)}
+.ask-m.wait{color:var(--muted);font-size:14px}
+.ask-dots{display:inline-flex;gap:3px;vertical-align:middle;margin-inline-end:6px}.ask-dots i{width:6px;height:6px;border-radius:50%;background:currentColor;animation:askd 1s infinite}.ask-dots i:nth-child(2){animation-delay:.15s}.ask-dots i:nth-child(3){animation-delay:.3s}
+@keyframes askd{0%,100%{opacity:.25}50%{opacity:1}}
+.ask-b{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin-bottom:6px;background:var(--surface);border:1px solid var(--line)}
+.ask-b.off{color:light-dark(#0d6e70,#36bdbb)}.ask-b.ok{color:light-dark(#127a43,#3ccf7e)}.ask-b.ai{color:light-dark(#7448c0,#b9a0ff)}
+.ask-e{font-weight:700;font-size:16px}.ask-n{font-size:13px;color:var(--muted)}
+.ask-ph,.ask-ml{margin:4px 0 6px;padding-inline-start:20px}.ask-ph li,.ask-ml li{margin:2px 0}
+.ask-s{margin-top:8px;font-size:13.5px}.ask-s ol{margin:4px 0 0;padding-inline-start:20px}.ask-s a{color:light-dark(#2a61c4,#8fb6ff);word-break:break-word}
+.ask-a{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ask-a:empty{display:none}.ask-a .vb{font-size:13.5px;text-align:start}.ask-a .go{border-color:color-mix(in srgb,#6d9df0 60%,var(--line))}
+.ask-ex p{margin:0 0 6px;font-size:13px;color:var(--muted);font-weight:600}.ask-ex{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}.ask-ex p{flex-basis:100%}.ask-ex .vb{text-align:start}
+.ask-f{display:flex;gap:6px;align-items:stretch}.ask-f input{flex:1;min-width:0;font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.ask-f .vb{min-width:48px;min-height:48px;font-size:19px;border-radius:12px}
+.ask-mic.on{background:#c0392b;border-color:#c0392b;color:#fff;animation:askp 1.2s infinite}
+@keyframes askp{0%{box-shadow:0 0 0 0 rgba(192,57,43,.55)}100%{box-shadow:0 0 0 12px rgba(192,57,43,0)}}
+.ask-ft{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13px;color:var(--muted)}.ask-ft label{display:flex;gap:6px;align-items:center;font-weight:400}
+.ask-clr{margin-inline-start:auto;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:6px}
+@media (max-width:700px){.askd{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0;border:0}.askw{padding:12px 12px calc(12px + env(safe-area-inset-bottom))}}
+@media (prefers-reduced-motion:reduce){.ask-dots i,.ask-mic.on{animation:none}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="toprow"><h1 data-short="3D Anatomy">Ανατομία σε 3D: ρίζες, δερμοτόμια και μύες</h1><span class="beta" id="betaTag" title="Δοκιμαστική έκδοση">BETA</span><button type="button" class="fbb obb" id="obBtn">❓ Οδηγός</button><button type="button" class="fbb" id="fbBtn">💬 Πρόταση</button><label class="langw" title="Γλώσσα · Language"><span aria-hidden="true">🌐</span><select id="langSel" aria-label="Γλώσσα · Language"></select></label></div>
+    <div class="toprow"><h1 data-short="3D Anatomy">Ανατομία σε 3D: ρίζες, δερμοτόμια και μύες</h1><span class="beta" id="betaTag" title="Δοκιμαστική έκδοση">BETA</span><button type="button" class="fbb askb" id="askBtn">🤖 Ρώτα</button><button type="button" class="fbb obb" id="obBtn">❓ Οδηγός</button><button type="button" class="fbb" id="fbBtn">💬 Πρόταση</button><label class="langw" title="Γλώσσα · Language"><span aria-hidden="true">🌐</span><select id="langSel" aria-label="Γλώσσα · Language"></select></label></div>
     <p data-t="intro">Ένας τρισδιάστατος άτλαντας για μελέτη και κλινική. Γύρισε το σώμα, κάνε ζουμ και πάτα ό,τι θέλεις: μια <b>ρίζα</b> (δερμοτόμιο, μυοτόμιο, αντανακλαστικά), έναν από τους <b id="musCount">…</b> <b>μύες</b> (νεύρο, ρίζες, έκφυση και κατάφυση, κίνηση) ή ένα <b>νεύρο</b> (η πορεία του ως τους μύες). Μετά δοκίμασε το <b>εύρος κίνησης</b>, την <b>Εξάσκηση</b> (βλάβες, περιστατικά, κουίζ, κλινικά τεστ) και τα πρωτόκολλα <b>Αποκατάστασης</b>. Πρώτη φορά εδώ; Πάτα <b>❓ Οδηγός</b>.</p>
     <div class="legend" id="legend"></div>
   </header>
@@ -887,6 +955,13 @@ body.f3d.uioff .tb.views,body.f3d.uioff .layers,body.f3d.uioff .hint,body.f3d.ui
   <div class="rgrid" id="chips"></div>
   <div class="fbbtns"><button type="button" class="vb" id="rootClose">Κλείσιμο</button></div>
 </form></dialog>
+<dialog id="askDlg" class="fbd askd" aria-labelledby="askT"><div class="askw">
+  <div class="ask-h"><div><h2 id="askT">Ρώτα τον βοηθό</h2><p class="fbi" id="askSub"></p></div><button type="button" class="vb ico" id="askX">✕</button></div>
+  <div class="ask-log" id="askLog" aria-live="polite"></div>
+  <div class="ask-ex" id="askEx"></div>
+  <form class="ask-f" id="askForm" autocomplete="off"><button type="button" class="vb ask-mic" id="askMic" aria-pressed="false">🎤</button><input id="askIn" type="text" enterkeyhint="send" maxlength="500"><button type="submit" class="vb fbgo" id="askGo">➤</button></form>
+  <div class="ask-ft"><label id="askReadW"><input type="checkbox" id="askRead"> <span id="askReadL"></span></label><span id="askStat" aria-live="polite"></span><span id="askQuota"></span><button type="button" class="ask-clr" id="askClr"></button></div>
+</div></dialog>
 <dialog id="obDlg" class="fbd obd"><form method="dialog">
   <h2 id="obT">Τι μπορείς να κάνεις</h2><p class="fbi" id="obSub"></p>
   <div class="obg" id="obGrid"></div>
@@ -3800,6 +3875,138 @@ const APP_VER='0.9.0-beta', FB_CFG={ beta:true, web3:'a32adc73-8623-44e0-9a32-4f
     if(FB_CFG.mailto){ const body=m.msg+(m.ctx?'\n\n---\n'+Object.entries(m.ctx).map(([k,v])=>k+': '+v).join('\n'):''); location.href='mailto:'+FB_CFG.mailto+'?subject='+encodeURIComponent('[3D Anatomy '+APP_VER+'] '+m.cat)+'&body='+encodeURIComponent(body); done(tx('fbOk')); return; }
     const Q=queue(); Q.push(m); LS.set('v3dFbQ',JSON.stringify(Q)); done(tx('fbSaved')); });
 }
+
+/* ================= 13λ. Βοηθός: ερώτηση με κείμενο ή φωνή · απαντήσεις offline από την εφαρμογή, online με πηγές ================= */
+// Offline: ψάχνει μύες, νεύρα, ρίζες, κλινικά τεστ και πρωτόκολλα της εφαρμογής. Online (ASK_CFG.url): ο server του βοηθού (assistant-server/)
+// ρωτά το AI μόνο σε έγκυρες πηγές και απαντά με παραπομπές. Νέες online απαντήσεις μπαίνουν σε λίστα έγκρισης· οι εγκεκριμένες (GET /approved)
+// αποθηκεύονται στη συσκευή και απαντώνται μετά και χωρίς ίντερνετ. Το κλειδί του AI δεν υπάρχει ποτέ μέσα στην εφαρμογή.
+const ASK_CFG={ url:'' };
+{ const f=id=>document.getElementById(id), dlg=f('askDlg'), log=f('askLog'), inp=f('askIn'), micB=f('askMic'), readC=f('askRead');
+  const AI=tx('askInt'), STOPA=new Set(norm(tx('askStop')+' '+tx('stopw')).split(/\s+/).filter(Boolean));
+  const tok=s=>{ const n=norm(s); if(LANG==='zh'){ const c=[...n.replace(/[\s\p{N}]+/gu,'')]; return c.length<2?c:c.slice(0,-1).map((x,i)=>x+c[i+1]); }
+    return n.split(/\s+/).map(w=>LANG==='ar'?w.replace(/^(وال|بال|فال|لل|ال)/,''):w).filter(w=>w.length>2&&!STOPA.has(w)); };
+  // Ίδια ρίζα λέξης: κοινή αρχή (5 έως 7 γράμματα, ανάλογα με το μήκος, ώστε thoracic ≠ thoracodorsal)· μια σύντομη λέξη ταιριάζει μόνο με λέξη λίγο μεγαλύτερη (ώμου ≠ ωμοϋοειδής)
+  const hit=(a,b)=>{ if(LANG==='zh'||a===b) return a===b; if(a.length>=5&&b.length>=5){ const n=Math.min(7,Math.max(5,Math.min(a.length,b.length)-2)); return a.slice(0,n)===b.slice(0,n); } const [s,l]=a.length<b.length?[a,b]:[b,a]; return s.length>=3&&l.startsWith(s)&&l.length<=s.length+2; };
+  const overlap=(N,Q)=>{ if(!N.length) return 0; let m=0; N.forEach(x=>{ if(Q.some(y=>hit(x,y))) m++; }); return m; };
+  const plain=s=>String(s||'').replace(/<[^>]+>/g,'');
+  // Ευρετήριο ονομάτων (φτιάχνεται την πρώτη φορά)
+  let IDX=null;
+  function index(){ const E=[]; const add=(type,id,names,ref)=>{ names.filter(Boolean).forEach(n=>{ const N=[...new Set(tok(String(n).split(' (')[0]))]; if(N.length) E.push({type,id,N,ref}); }); };
+    MUSC.forEach(i=>add('m',i.name,[i.nm,shortNm(i),i.en,LANG!=='el'?i.name:''],i));
+    Object.values(NBY).forEach(n=>add('n',n.id,[n.nm],n));
+    if(window.STX) Object.keys(STX.t).forEach(id=>add('t',id,[STX.t[id][0]],id));
+    if(window.RHB_TX) Object.keys(RHB_TX.p).forEach(id=>add('r',id,[RHB_TX.p[id].t],id));
+    return E; }
+  const intents=q=>{ const n=norm(q), o={}; for(const k in AI){ try{ o[k]=(AI[k] instanceof RegExp?AI[k]:new RegExp(AI[k])).test(n); }catch(e){} } return o; };
+  const RL={C:'C',T:'T',L:'L',S:'S','Α':'C','Θ':'T','Ο':'L','Ι':'S','А':'C'};
+  function rootIn(q){ const m=String(q).match(/(?:^|[^\p{L}])([CTLSΑΘΟΙ])\s?-?(\d{1,2})(?!\d)/iu); if(!m) return null; const id=(RL[m[1].toUpperCase()]||m[1].toUpperCase())+m[2]; return byId[id]?id:null; }
+  // Η καλύτερη οντότητα για την ερώτηση
+  function best(q,I){ if(!IDX||IDX.tz!==!!(window.STX&&window.RHB_TX)){ IDX=index(); IDX.tz=!!(window.STX&&window.RHB_TX); }
+    const Q=tok(q); let b=null;
+    IDX.forEach(e=>{ const m=overlap(e.N,Q); if(!m) return; let s=m/e.N.length+m*0.04; if(e.type==='t'&&I.test) s+=0.15; if(e.type==='r'&&I.rehab) s+=0.15; if(e.type==='n'&&I.nerve&&!I.which) s+=0.05;
+      if(!b||s>b.s) b={...e,s,m}; });
+    return b&&(b.s>=0.62||(b.m>=2&&b.s>=0.55))?b:null; }
+  const line=(lbl,val)=>val?`<p><b>${esc(lbl)}:</b> ${esc(val)}</p>`:'';
+  const mList=ms=>{ const u=[...new Set(ms.map(shortNm))]; return u.slice(0,14).join(tx('sep'))+(u.length>14?' '+tx('andMore'):''); };
+  const rootsTxt=ids=>ids.map(GR).join(tx('sep'));
+  const mAct=i=>({l:tx('askShow')+' · '+shortNm(i),f:()=>applyHash('m='+mslug(i))});
+  // Απάντηση από το περιεχόμενο της εφαρμογής
+  function local(q){ const I=intents(q), rid=rootIn(q), e0=rid?{type:'root',id:rid,s:1}:best(q,I), e=e0&&(e0.type==='t'||e0.type==='r')&&I.which&&I.muscles&&!I.test&&!I.rehab?null:e0;
+    if(e&&e.type==='m'){ const i=e.ref, any=I.nerve||I.roots||I.origin||I.insertion||I.action, sib=MUSC.filter(m=>shortNm(m)===shortNm(i)), grp=sib.length>1&&sib.length<=5&&tok(shortNm(i)).length===e.N.length?sib:[i]; let h='';
+      grp.forEach(i=>{ const oi=oiT(i); h+=`<p class="ask-e">${esc(i.nm)}</p>`;
+      if(!any||I.action) h+=line(tx('spAct'),i.act!=='—'?i.actT:'');
+      if(oi&&(!any||I.origin)) h+=line(tx('origin'),oi[0]); if(oi&&(!any||I.insertion)) h+=line(tx('insertion'),oi[1]);
+      if(!any||I.nerve) h+=line(tx('spNerve'),i.nerve!=='—'?i.nerveT:''); if(!any||I.nerve||I.roots) h+=line(tx('rootsLbl'),rootsTxt(i.roots)); });
+      const acts=[mAct(i)]; if(window.rhbFor){ const rh=(RHB_META||[]).filter(m=>m[3].includes(i.name)).slice(0,2); if(I.rehab&&window.RHB_TX) rh.forEach(m=>acts.push({l:'🏋️ '+RHB_TX.p[m[0]].t,f:()=>applyHash('rhb='+m[0])})); }
+      return {h,acts,say:[plain(h.replace(/<\/p>/g,'. '))]}; }
+    if(e&&e.type==='n'){ const n=e.ref, ms=musclesOf(n.id), les=LES_UL.includes(n.id)||LES_LL.includes(n.id);
+      const h=`<p class="ask-e">${esc(n.nm)}</p>`+line(tx('rootsLbl'),rootsTxt(parseRoots(n.roots)))+(ms.length?line(tx('askMus')+' ('+new Set(ms.map(shortNm)).size+')',mList(ms)):'');
+      const acts=[{l:tx('askShow')+' · '+shortNm({nm:n.nm}),f:()=>applyHash('n='+n.id)}]; if(les) acts.push({l:'🩺 '+tx('askLes'),f:()=>applyHash('les=n:'+n.id)});
+      return {h,acts,say:[n.nm+'.',spokenRoots(parseRoots(n.roots)),ms.length?tx('innervates',ms.length)+': '+mList(ms)+'.':'']}; }
+    if(e&&e.type==='root'){ const d=byId[e.id], ms=MUSC.filter(i=>i.roots.includes(e.id)), any=I.derm||I.reflex||(I.muscles&&!I.action);
+      const h=`<p class="ask-e">${esc(tx('spinalRoot'))} ${esc(GR(e.id))}</p>`+((!any)?line(tx('spMove'),tr(d.move)):'')+((!any||I.derm)?line(tx('spDerm'),tr(d.derm)):'')+((!any||I.reflex)?line(tx('spReflex'),d.reflex&&d.reflex!=='—'?tr(d.reflex):''):'')+((!any||I.muscles)&&ms.length?line(tx('askMus'),mList(ms)):'');
+      return {h,acts:[{l:tx('askShow')+' · '+GR(e.id),f:()=>{ window.selectRoot(e.id); const b=document.querySelector('[data-view="focus"]'); if(b) b.click(); }}],say:[plain(h).replace(/:/g,'.')]}; }
+    if(e&&e.type==='t'){ const t=stT(e.id); const h=`<p class="ask-e">${esc(t[0])}</p>`+line(tx('askTcond'),t[1])+line(tx('askThow'),t[2])+line(tx('askTpos'),t[3])+(t[4]?`<p class="ask-n">${esc(t[4])}</p>`:'');
+      return {h,acts:[{l:'🩺 '+tx('askOpen')+' · '+t[0],f:()=>applyHash('test='+e.id)}],say:[t[0]+'.',t[2],t[3]]}; }
+    if(e&&e.type==='r'){ const P=RHB_TX.p[e.id]; const h=`<p class="ask-e">${esc(P.t)}</p><p>${esc(P.s||'')}</p><ol class="ask-ph">${P.ph.map(p=>`<li><b>${esc(p[0])}</b> · ${esc(p[1])}</li>`).join('')}</ol>`;
+      return {h,acts:[{l:'🏋️ '+tx('askOpen')+' · '+P.t.split(' (')[0],f:()=>applyHash('rhb='+e.id)}],say:[P.t+'.',P.s||'']}; }
+    // «Ποιοι μύες κάνουν …»: αναζήτηση στις κινήσεις των μυών
+    if(I.which||I.action){ const Q=tok(q).filter(w=>!Object.values(AI).some(r=>{ try{ return (r instanceof RegExp?r:new RegExp(r)).test(w); }catch(e){ return false; } })); if(Q.length){
+      const sc=MUSC.filter(i=>i.act&&i.act!=='—').map(i=>{ const A=tok(i.actT); return [i,Math.max(overlap(Q,A)/Q.length,LANG==='zh'&&A.length?overlap(A,Q)/A.length:0)]; }).filter(x=>x[1]>=0.99||(Q.length>2&&x[1]>=0.66)).sort((a,b)=>b[1]-a[1]);
+      if(sc.length){ const ms=sc.slice(0,12).map(x=>x[0]); return {h:`<p class="ask-e">${esc(tx('askMus'))} (${sc.length})</p><ul class="ask-ml">${ms.map(i=>`<li><b>${esc(shortNm(i))}</b> · ${esc(i.actT)}</li>`).join('')}</ul>`,acts:ms.slice(0,6).map(mAct),say:[tx('askMus')+': '+mList(ms)+'.']}; } } }
+    return null; }
+  // Αποθηκευμένες απαντήσεις: εγκεκριμένες (για όλους) και όσες ρώτησε αυτή η συσκευή
+  const J=k=>{ try{ return JSON.parse(LS.get(k)||'null'); }catch(e){ return null; } };
+  let APR=J('v3dAskA')||{t:0,a:[]}, MINE=J('v3dAskC')||{};
+  const qkey=q=>LANG+'|'+norm(q).replace(/\s+/g,' ').trim();
+  function similar(q,list){ const Q=tok(q); let b=null; list.forEach(x=>{ if(x.lang&&x.lang!==LANG) return; const A=tok(x.q); if(!A.length) return; const s=Math.min(overlap(A,Q)/A.length,overlap(Q,A)/Math.max(1,Q.length)); if(s>=0.75&&(!b||s>b.s)) b={x,s}; }); return b&&b.x; }
+  async function syncApproved(){ if(!ASK_CFG.url||!navigator.onLine||Date.now()-APR.t<6*3600e3) return; try{ const r=await fetch(ASK_CFG.url+'/approved?lang='+LANG); if(r.ok){ APR={t:Date.now(),a:await r.json()}; LS.set('v3dAskA',JSON.stringify(APR)); } }catch(e){} }
+  const dev=()=>{ let d=LS.get('v3dDev'); if(!d){ d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now()); LS.set('v3dDev',d); } return d; };
+  // Δομές που αναφέρει μια online απάντηση → κουμπιά για το 3D
+  function structActs(st){ return (st||[]).map(s=>{ if(s.type==='root'&&byId[s.name]) return {l:tx('askShow')+' · '+GR(s.name),f:()=>window.selectRoot(s.name)};
+      if(s.type==='nerve'&&NBY[s.name]) return {l:tx('askShow')+' · '+shortNm({nm:NBY[s.name].nm}),f:()=>applyHash('n='+s.name)};
+      if(s.type==='muscle'){ const n=String(s.name).toLowerCase().replace(/\s+muscles?$/,''), i=MUSC.find(i=>(i.en||'').toLowerCase()===n)||MUSC.find(i=>(i.en||'').toLowerCase().startsWith(n))||MUSC.find(i=>i.nm.toLowerCase()===n); if(i) return mAct(i); }
+      return null; }).filter(Boolean); }
+  // Εμφάνιση
+  const scroll=()=>{ log.scrollTop=log.scrollHeight; };
+  function bubble(cls,html){ const d=document.createElement('div'); d.className='ask-m '+cls; d.innerHTML=html; log.appendChild(d); f('askEx').hidden=true; scroll(); return d; }
+  function speak(t){ hush(); say([].concat(t).filter(Boolean).map(x=>clean(plain(x)))); }
+  function answer(o){ const src=(o.sources||[]).filter(s=>/^https:\/\//.test(s.url));
+    const d=bubble('bot',`<div class="ask-b ${o.kind}">${esc(o.badge)}</div>${o.h}${o.note?`<p class="ask-n">${esc(o.note)}</p>`:''}${src.length?`<div class="ask-s"><b>${esc(tx('askSrc'))}</b><ol>${src.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title||s.url)}</a></li>`).join('')}</ol></div>`:''}<div class="ask-a"></div>`);
+    const A=d.querySelector('.ask-a'), btn=(l,fn,c)=>{ const b=document.createElement('button'); b.type='button'; b.className='vb'+(c?' '+c:''); b.textContent=l; b.onclick=fn; A.appendChild(b); return b; };
+    (o.acts||[]).forEach(a=>btn(a.l,()=>{ dlg.close(); setTimeout(a.f,60); }));
+    if(SS&&o.say) btn('🔊 '+tx('askSay'),()=>speak(o.say),'ico');
+    if(o.more) btn(tx('askMore'),()=>{ d.querySelector('.ask-a').querySelectorAll('button').forEach(b=>{ if(b.textContent===tx('askMore')) b.remove(); }); online(o.more,true); },'go');
+    if(o.pro) btn('PRO',()=>{ dlg.close(); paywall('ask'); },'go');
+    if(readC.checked&&o.say) speak(o.say); scroll(); }
+  const fromItem=(x,kind)=>({kind, badge:tx(kind==='ok'?'askOk':'askAi'), h:esc(x.answer).replace(/\n+/g,'<br>').replace(/^/,'<p>')+'</p>', note:kind==='ai'?tx('askAiNote'):'', sources:x.sources, acts:structActs(x.structures), say:[x.answer]});
+  async function online(q,manual){ if(!ASK_CFG.url){ answer({kind:'err',badge:'ℹ️',h:`<p>${esc(manual?tx('askNoSrv'):tx('askNone')+' '+tx('askNoSrv'))}</p>`}); return; }
+    if(!navigator.onLine){ answer({kind:'err',badge:'📴',h:`<p>${esc((manual?'':tx('askNone')+' ')+tx('askNoNet'))}</p>`}); return; }
+    const k=qkey(q); if(MINE[k]){ answer(fromItem(MINE[k],'ai')); return; }
+    const w=bubble('bot wait',`<span class="ask-dots" aria-hidden="true"><i></i><i></i><i></i></span> ${esc(tx('askWait'))}`);
+    let r, j={}; try{ r=await fetch(ASK_CFG.url+'/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({q,lang:LANG,device:dev(),pro:isPro()})}); j=await r.json().catch(()=>({})); }catch(e){ r=null; }
+    w.remove();
+    if(!r){ answer({kind:'err',badge:'⚠️',h:`<p>${esc(tx('askErr'))}</p>`}); return; }
+    if(j.error==='limit'){ answer({kind:'err',badge:'🔒',h:`<p>${esc(tx('askLimit',j.limit))}</p>`,pro:!isPro()}); return; }
+    if(j.error==='busy'){ answer({kind:'err',badge:'⏳',h:`<p>${esc(tx('askBusy'))}</p>`}); return; }
+    if(j.error==='refused'){ answer({kind:'err',badge:'ℹ️',h:`<p>${esc(tx('askRef'))}</p>`}); return; }
+    if(!r.ok||!j.answer){ answer({kind:'err',badge:'⚠️',h:`<p>${esc(tx('askErr'))}</p>`}); return; }
+    MINE[k]=j; const ks=Object.keys(MINE); if(ks.length>200) delete MINE[ks[0]]; LS.set('v3dAskC',JSON.stringify(MINE));
+    if(j.limit!=null&&j.left!=null){ f('askQuota').textContent=tx('askLeft',j.left,j.limit); }
+    answer(fromItem(j,'ai')); }
+  let chain=Promise.resolve();
+  function ask(q){ q=String(q||'').trim(); if(!q) return; inp.value=''; chain=chain.then(()=>askNow(q)).catch(()=>{}); }
+  async function askNow(q){ bubble('me',esc(q));
+    if(!window.STX||!window.RHB_TX) await new Promise(res=>{ let n=0; const done=()=>{ if(++n===2) res(); }; stLoad(done); rhbLoad(done); setTimeout(res,2500); });
+    const ap=similar(q,APR.a); if(ap){ answer(fromItem(ap,'ok')); return; }
+    const o=local(q); if(o){ answer({kind:'off',badge:tx('askOff'),...o,more:q}); return; }
+    const mine=MINE[qkey(q)]; if(mine){ answer(fromItem(mine,'ai')); return; }
+    online(q,false); }
+  // Μικρόφωνο: μιλάς, το κείμενο γράφεται στο πεδίο και η ερώτηση στέλνεται μόλις σταματήσεις
+  let rec=null;
+  function micStop(){ if(rec){ try{ rec.stop(); }catch(e){} } }
+  micB.addEventListener('click',()=>{ if(rec){ micStop(); return; } if(!SR){ f('askStat').textContent=tx('askMicNo'); return; } hush();
+    try{ rec=new SR(); }catch(e){ f('askStat').textContent=tx('askMicNo'); return; } rec.lang=SPEECH_LANG; rec.interimResults=true; rec.maxAlternatives=1; let fin='';
+    micB.classList.add('on'); micB.setAttribute('aria-pressed','true'); f('askStat').textContent=tx('askMicOn'); inp.placeholder=tx('askMicOn');
+    rec.onresult=e=>{ let t=''; fin=''; for(const x of e.results){ if(x.isFinal) fin+=x[0].transcript; else t+=x[0].transcript; } inp.value=(fin+' '+t).trim(); };
+    rec.onerror=e=>{ if(e.error==='not-allowed'||e.error==='service-not-allowed') f('askStat').textContent=tx('askMicDen'); };
+    rec.onend=()=>{ rec=null; micB.classList.remove('on'); micB.setAttribute('aria-pressed','false'); inp.placeholder=tx('askPh'); if(f('askStat').textContent===tx('askMicOn')) f('askStat').textContent=''; const v=inp.value.trim(); if(v&&fin) ask(v); };
+    try{ rec.start(); }catch(e){ rec=null; micB.classList.remove('on'); } });
+  // Κείμενα και άνοιγμα
+  const btn=f('askBtn'); btn.innerHTML='🤖<span class="fbl"> '+esc(tx('askBtn'))+'</span>'; btn.title=tx('askT'); btn.setAttribute('aria-label',tx('askT'));
+  f('askT').textContent=tx('askT'); f('askSub').textContent=tx('askSub'); inp.placeholder=tx('askPh'); inp.setAttribute('aria-label',tx('askPh'));
+  f('askGo').setAttribute('aria-label',tx('askSend')); f('askGo').title=tx('askSend'); micB.setAttribute('aria-label',tx('askMic')); micB.title=SR?tx('askMic'):tx('askMicNo');
+  f('askReadL').textContent=tx('askRead'); f('askX').setAttribute('aria-label',tx('obClose')); f('askClr').textContent=tx('askClear');
+  const ex=f('askEx'); ex.innerHTML=`<p>${esc(tx('askTry'))}</p>`+tx('askEx').map(q=>`<button type="button" class="vb">${esc(q)}</button>`).join('')+`<button type="button" class="vb" data-ln="1">${esc(tx('askVoiceQ'))}</button>`;
+  ex.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.ln){ dlg.close(); const l=f('listen'); l.open=true; const m=f('lnMode'); m.value='quiz'; l.scrollIntoView({block:'nearest',behavior:'smooth'}); return; } ask(b.textContent); });
+  readC.checked=LS.get('v3dAskRead')!=null?LS.get('v3dAskRead')==='1':voiceOn; readC.addEventListener('change',()=>{ LS.set('v3dAskRead',readC.checked?'1':'0'); if(!readC.checked) hush(); });
+  if(!SS) f('askReadW').hidden=true;
+  f('askForm').addEventListener('submit',e=>{ e.preventDefault(); micStop(); ask(inp.value); });
+  f('askX').addEventListener('click',()=>dlg.close()); dlg.addEventListener('close',()=>{ micStop(); hush(); });
+  f('askClr').addEventListener('click',()=>{ log.innerHTML=''; ex.hidden=false; inp.focus(); });
+  btn.addEventListener('click',()=>{ if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open',''); stLoad(()=>{}); rhbLoad(()=>{}); syncApproved(); if(!matchMedia('(max-width:700px)').matches) setTimeout(()=>inp.focus(),50); });
+  window.askOpen=q=>{ btn.click(); if(q) ask(q); };
+  setTimeout(syncApproved,8000); }
 
 /* ================= 13κ. Οδηγός δυνατοτήτων (❓) και ξενάγηση πρώτης χρήσης ================= */
 // Ο οδηγός δείχνει κάρτες που ανοίγουν κατευθείαν κάθε εργαλείο. Η ξενάγηση φωτίζει ένα ένα τα βασικά κουμπιά· εμφανίζεται μόνο την πρώτη φορά (v3dOb) και ξανά από τον οδηγό.

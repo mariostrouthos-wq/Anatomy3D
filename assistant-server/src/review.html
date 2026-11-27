@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Έγκριση απαντήσεων · 3D Anatomy</title>
+<style>
+:root{--bg:#f6f7f9;--fg:#141a21;--mut:#5b6672;--card:#fff;--line:#dde2e8;--ok:#127a43;--no:#b42318;--acc:#1f5fbf}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1016;--fg:#e8edf2;--mut:#9aa6b2;--card:#141b23;--line:#26313d;--ok:#3ccf7e;--no:#ff7a6b;--acc:#6aa5ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px}h1{font-size:22px;margin:8px 0 4px}p.s{color:var(--mut);margin:0 0 16px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+input,select,textarea,button{font:inherit;color:inherit}input,select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+button{padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;min-height:40px}
+.ok{background:var(--ok);border-color:var(--ok);color:#fff}.no{color:var(--no);border-color:var(--no)}
+.it{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.q{font-weight:700;margin-bottom:6px}.m{color:var(--mut);font-size:13px;margin-bottom:8px}
+textarea{width:100%;min-height:150px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+ol{margin:8px 0;padding-left:22px}a{color:var(--acc);word-break:break-word}.btns{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.st{font-size:13px;color:var(--mut)}
+</style></head><body><main>
+<h1>Έγκριση απαντήσεων του βοηθού</h1>
+<p class="s">Οι απαντήσεις που βρήκε ο βοηθός online. Διόρθωσε ό,τι χρειάζεται και πάτα «Έγκριση»: τότε γίνεται μόνιμο περιεχόμενο της εφαρμογής για όλους. Η «Απόρριψη» τη σβήνει και από τη μνήμη του server.</p>
+<div class="bar"><input id="tok" type="password" placeholder="Κωδικός διαχειριστή (ADMIN_TOKEN)" autocomplete="current-password">
+<select id="st"><option value="pending">Σε αναμονή</option><option value="approved">Εγκεκριμένες</option><option value="rejected">Απορριφθείσες</option></select>
+<button id="go">Φόρτωση</button><span class="st" id="msg"></span></div>
+<div id="list"></div>
+</main><script>
+const $=id=>document.getElementById(id), esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+try{ $('tok').value=sessionStorage.getItem('tok')||''; }catch(e){}
+const hdr=()=>({authorization:'Bearer '+$('tok').value.trim(),'content-type':'application/json'});
+async function load(){ try{ sessionStorage.setItem('tok',$('tok').value.trim()); }catch(e){}
+  $('msg').textContent='…'; const r=await fetch('admin/list?status='+$('st').value,{headers:hdr()});
+  if(r.status===401){ $('msg').textContent='Λάθος κωδικός'; return; } const a=await r.json(); a.sort((x,y)=>String(y.at).localeCompare(String(x.at)));
+  $('msg').textContent=a.length+' απαντήσεις';
+  $('list').innerHTML=a.map(x=>`<div class="it" data-id="${esc(x.id)}"><div class="q">❓ ${esc(x.q)}</div>
+   <div class="m">${esc(x.lang)} · ${esc((x.at||'').slice(0,16).replace('T',' '))} · βεβαιότητα: ${esc(x.confidence||'-')} · 3D: ${esc((x.structures||[]).map(s=>s.name).join(', ')||'-')}</div>
+   <textarea>${esc(x.answer)}</textarea><ol>${(x.sources||[]).map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></li>`).join('')||'<li>Χωρίς πηγές: καλύτερα απόρριψη</li>'}</ol>
+   <div class="btns"><button class="no" data-a="reject">Απόρριψη</button><button class="ok" data-a="approve">Έγκριση</button></div></div>`).join(''); }
+$('go').onclick=load; $('st').onchange=load;
+$('list').addEventListener('click',async e=>{ const b=e.target.closest('button[data-a]'); if(!b) return; const it=b.closest('.it'); b.disabled=true;
+  const r=await fetch('admin/decide',{method:'POST',headers:hdr(),body:JSON.stringify({id:it.dataset.id,action:b.dataset.a,answer:it.querySelector('textarea').value})});
+  if(r.ok){ it.remove(); $('msg').textContent=b.dataset.a==='approve'?'Εγκρίθηκε ✓':'Απορρίφθηκε'; } else { b.disabled=false; $('msg').textContent='Σφάλμα '+r.status; } });
+</script></body></html>

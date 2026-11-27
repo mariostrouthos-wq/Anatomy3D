@@ -1,0 +1,28 @@
+# Cloudflare Worker για τον έξυπνο βοηθό της εφαρμογής. Οδηγίες: README.md
+name = "anatomy3d-assistant"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+rules = [{ type = "Text", globs = ["**/*.html"], fallthrough = true }]
+
+# Η μνήμη: όρια χρήσης, απαντήσεις, λίστα έγκρισης. Βάλε εδώ το id που δίνει η εντολή:
+#   npx wrangler kv namespace create KV
+[[kv_namespaces]]
+binding = "KV"
+id = "ΒΑΛΕ_ΕΔΩ_ΤΟ_ID"
+
+[vars]
+MODEL = "claude-opus-5-5"     # μοντέλο AI· φθηνότερο: "claude-haiku-5-5"
+EFFORT = "low"                 # βάθος σκέψης: low | medium | high
+MAX_SEARCHES = "3"             # αναζητήσεις ανά ερώτηση (κάθε αναζήτηση κοστίζει)
+FREE_MONTHLY = "3"             # online ερωτήσεις τον μήνα, δωρεάν χρήστες
+PRO_MONTHLY = "30"             # online ερωτήσεις τον μήνα, Pro
+IP_DAILY = "40"                # προστασία από κατάχρηση
+GLOBAL_DAILY = "300"           # ανώτατο όριο ερωτήσεων την ημέρα για όλους (όριο κόστους)
+ALLOWED_ORIGINS = "https://mariostrouthos-wq.github.io"
+
+# Μυστικά (ΔΕΝ γράφονται εδώ):
+#   npx wrangler secret put ANTHROPIC_API_KEY
+#   npx wrangler secret put ADMIN_TOKEN
+#   (αργότερα, για έλεγχο Pro) npx wrangler secret put RC_SECRET
