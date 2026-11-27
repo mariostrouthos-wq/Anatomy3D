@@ -10,7 +10,7 @@ rules = [{ type = "Text", globs = ["**/*.html"], fallthrough = true }]
 #   npx wrangler kv namespace create KV
 [[kv_namespaces]]
 binding = "KV"
-id = "ΒΑΛΕ_ΕΔΩ_ΤΟ_ID"
+id = "3017c3c8efab45038045d5ace327dcb0"
 
 [vars]
 MODEL = "claude-opus-5-5"     # μοντέλο AI· φθηνότερο: "claude-haiku-5-5"
