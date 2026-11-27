@@ -736,10 +736,10 @@ td.lv small{display:block;font-family:var(--f-mono);font-weight:500;font-size:11
 .obc:hover,.obc:focus-visible{border-color:#3d7fe0}
 .obc .oi{grid-row:span 2;font-size:22px;line-height:1.2}.obc b{font-size:15px}.obc span{font-size:13px;color:var(--muted);line-height:1.35}
 .obf{font-size:13px}
-#obTour{position:fixed;inset:0;z-index:60;pointer-events:none}
+#obTour{position:fixed;inset:0;z-index:80;pointer-events:none}
 #obTour .obs{position:fixed;border-radius:12px;box-shadow:0 0 0 3px #ffb85c,0 0 0 9999px rgba(5,8,12,.62);transition:all .25s ease}
 #obTour .obs.none{box-shadow:0 0 0 9999px rgba(5,8,12,.62)}
-#obTour .obx{position:fixed;pointer-events:auto;width:min(340px,calc(100vw - 24px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 14px 40px rgba(0,0,0,.45);transition:top .25s ease,left .25s ease}
+#obTour .obx{position:fixed;max-height:calc(100dvh - 24px);overflow:auto;pointer-events:auto;width:min(340px,calc(100vw - 24px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 14px 40px rgba(0,0,0,.45);transition:top .25s ease,left .25s ease}
 #obTour .obx h3{margin:0 0 6px;font-size:17px}#obTour .obx p{margin:0 0 12px;font-size:14px;line-height:1.45}
 #obTour .obn{display:flex;align-items:center;gap:6px}#obTour .obn .k{flex:1;font-size:12px;color:var(--muted)}
 #obTour .obn button{min-height:38px}
@@ -4392,7 +4392,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
     addEventListener('resize',place); addEventListener('scroll',place,true); addEventListener('keydown',e=>{ if(!T||!T.o.isConnected) return; if(e.key==='Escape') tourEnd(); else if(e.key==='ArrowRight'&&T.list.length) go(T.i+1); else if(e.key==='ArrowLeft'&&T.list.length) go(T.i-1); });
     return T; }
   function place(){ if(!T||!T.o.isConnected) return; const x=T.x, W=innerWidth, H=innerHeight, m=12, el=T.el; const xw=x.offsetWidth, xh=x.offsetHeight;
-    if(!el){ T.s.className='obs none'; Object.assign(T.s.style,{left:W/2+'px',top:H/2+'px',width:'0',height:'0'}); x.style.left=Math.max(m,(W-xw)/2)+'px'; x.style.top=Math.max(m,W<=700?H-xh-24:(H-xh)/2)+'px'; return; }
+    if(!el){ T.s.className='obs none'; Object.assign(T.s.style,{left:W/2+'px',top:H/2+'px',width:'0',height:'0'}); x.style.left=Math.max(m,(W-xw)/2)+'px'; const tb=document.getElementById('tabBar'), tbh=tb&&tb.offsetHeight||0; x.style.top=Math.max(m,W<=700?H-xh-tbh-16:(H-xh)/2)+'px'; return; }
     const r=el.getBoundingClientRect(), p=6, L=Math.max(4,r.left-p), Tp=Math.max(4,r.top-p), R=Math.min(W-4,r.right+p), B=Math.min(H-4,r.bottom+p);
     T.s.className='obs'; Object.assign(T.s.style,{left:L+'px',top:Tp+'px',width:Math.max(0,R-L)+'px',height:Math.max(0,B-Tp)+'px'});
     let top; if(B-Tp>H*.5) top=Math.min(H-xh-m,B-xh-m); else if(B+m+xh<=H) top=B+m; else if(Tp-m-xh>=0) top=Tp-m-xh; else top=H-xh-m;
