@@ -26,14 +26,71 @@
   if(q){ try{ localStorage.setItem('v3dLang',q); }catch(e){} }
   window.LANG=L; window.LANGS=LANGS; for(var j=0;j<LANGS.length;j++) if(LANGS[j][0]===L) window.SPEECH_LANG=LANGS[j][2];
   var h=document.documentElement; h.lang=L; h.dir=L==='ar'?'rtl':'ltr';
+  try{ var th=localStorage.getItem('v3dTheme'); if(th==='light'||th==='dark') h.dataset.theme=th; var fz=localStorage.getItem('v3dFs'); if(fz&&fz!=='m') h.dataset.fs=fz; }catch(e){}
   window.I18N={ui:{},data:{}};
   if(/[?&]collect=1/.test(location.search)) window.__collect=new Set();
-  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=23"><\/script>');
+  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=24"><\/script>');
 })();
 </script>
 <script>
 /* Ελληνικό κείμενο της διεπαφής (πηγή για όλες τις μεταφράσεις στο i18n/src/ui.*.js) */
 const UI_EL={
+ tb_view:"3D", tb_maps:"Χάρτες", tb_prac:"Εξάσκηση", tb_rhb:"Αποκατάσταση", tb_more:"Περισσότερα",
+ mrTools:"Εργαλεία", mrView:"Προβολή", mrSet:"Ρυθμίσεις", mrRom:"Εύρος κίνησης και ολισθήσεις", mrBones:"Οστά και αρθρώσεις", mrLib:"Βιβλιοθήκη", mrFav:"Αγαπημένα και πρόσφατα",
+ mrLay:"Στρώματα και τομές", mrListen:"Ακρόαση χωρίς χέρια", mrHome:"Αρχική", mrFb:"Στείλε πρόταση", mrLang:"Γλώσσα", mrTheme:"Θέμα", mrSize:"Γράμματα", mrClose:"Κλείσιμο",
+ th_auto:"Αυτόματο", th_light:"Φωτεινό", th_dark:"Σκοτεινό",
+ favH:"⭐ Αγαπημένα", recH:"🕘 Πρόσφατα", favNone:"Πάτα ☆ δίπλα στην αναζήτηση για να κρατήσεις ό,τι βλέπεις.", recNone:"Ό,τι ανοίγεις εμφανίζεται εδώ.",
+ favAdd:"Πρόσθεσε στα αγαπημένα", favDel:"Αφαίρεση από τα αγαπημένα", favSaved:"Στα αγαπημένα", favRm:"Αφαιρέθηκε από τα αγαπημένα",
+ hmT:"Τι θέλεις να κάνεις;", hmSub:"Διάλεξε από πού να ξεκινήσεις. Τα βρίσκεις όλα και στη μπάρα κάτω.", hmCont:"Συνέχισε: {0}", hmShow:"Να εμφανίζεται όταν ανοίγει η εφαρμογή",
+ hm:{root:["🧬","Μάθε μια ρίζα","Δερμοτόμιο, μυοτόμιο, αντανακλαστικό"],mus:["💪","Βρες έναν μυ","Νεύρο, ρίζες, έκφυση, κατάφυση"],bones:["🦴","Οστά και αρθρώσεις","Καθαρή άρθρωση, κινήσεις, ολισθήσεις"],rom:["📐","Εύρος κίνησης","Μοίρες, μύες, κύλιση και ολίσθηση"],prac:["🩺","Εξάσκηση για εξετάσεις","Κουίζ, περιστατικά, βλάβες, τεστ"],loc:["🧭","Βρες τη βλάβη","Από τα ευρήματα στη ρίζα ή το νεύρο"],maps:["🗺️","Χάρτες","Δερμοτόμια, μυοτόμια, αντανακλαστικά"],rhb:["🏋️","Αποκατάσταση","Πρωτόκολλα ανά πάθηση"],ask:["🤖","Ρώτα τον βοηθό","Γράψε ή πες την ερώτησή σου"]},
+ srPh:"Ψάξε μυ, νεύρο, ρίζα, οστό, τεστ…", srNone:"Δεν βρέθηκε τίποτα. Δοκίμασε άλλη λέξη.",
+ srK:{root:"Ρίζα",mus:"Μυς",nerve:"Νεύρο",tend:"Τένοντας",comp:"Διαμέρισμα",bone:"Οστό",joint:"Άρθρωση",rom:"Κίνηση",test:"Κλινικό τεστ",rhb:"Αποκατάσταση",map:"Χάρτης",tool:"Εργαλείο"},
+ bnT:"Μόνο σκελετός. Πάτα ένα οστό: όνομα, άρθρωση, κινήσεις και ολισθήσεις.", bnClear:"🦴 Καθαρή άρθρωση", bnClearT:"Κρύβει μόνο τους μύες γύρω από την άρθρωση", bnMove:"↔ Κινήσεις και ολισθήσεις",
+ bnHidden:"Κρύφτηκαν {0} μύες γύρω από την άρθρωση. Το «Εμφάνιση όλων» τους φέρνει πίσω.",
+ romMV:"Μύες:", romMVo:{act:"Μόνο όσοι δουλεύουν",none:"Κανένας (μόνο οστά)",all:"Όλοι"},
+ arH:"Αρθροκινηματική: τι κάνουν οι αρθρικές επιφάνειες",
+ arCvx:"Κινείται η κυρτή επιφάνεια ({0}) πάνω στην κοίλη ({1}): κύλιση και ολίσθηση γίνονται σε αντίθετες κατευθύνσεις.",
+ arCcv:"Κινείται η κοίλη επιφάνεια ({0}) πάνω στην κυρτή ({1}): κύλιση και ολίσθηση γίνονται προς την ίδια κατεύθυνση.",
+ arRoll:"Κύλιση", arGlide:"Ολίσθηση", arSpin:"περιστροφή επί τόπου (spin)", arMob:"Κινητοποίηση: για να κερδίσεις «{0}», ολίσθηση {1}.",
+ arLeg:"Στο 3D: πορτοκαλί βέλος = κύλιση, μπλε βέλος = ολίσθηση. Μεγαλώνουν όσο αυξάνει η γωνία.",
+ arRest:"Θέση χαλάρωσης", arCpp:"Θέση σφήνωσης", arCap:"Κάψικο πρότυπο",
+ arSrc:"Πηγές: Neumann, Kinesiology of the Musculoskeletal System· Kaltenborn, Manual Mobilization of the Joints· Magee, Orthopedic Physical Assessment.",
+ arS:{hh:"κεφαλή του βραχιονίου",gl:"ωμογλήνη",tn:"τροχιλιακή εντομή της ωλένης",tr:"τροχιλία του βραχιονίου",un:"ωλένια εντομή της κερκίδας",uh:"κεφαλή της ωλένης",pr:"εγγύς σειρά του καρπού",rd:"κερκίδα",fh:"κεφαλή του μηριαίου",ac:"κοτύλη",tp:"κνημιαίο πλατό",fc:"μηριαίοι κόνδυλοι",ta:"τροχιλία του αστραγάλου",mo:"ψαλίδα κνήμης και περόνης",ca:"οπίσθια αρθρική επιφάνεια της πτέρνας",tl:"αστράγαλος"},
+ arD:{up:"προς τα πάνω",down:"προς τα κάτω",ant:"προς τα εμπρός",post:"προς τα πίσω",palm:"προς την παλάμη",dors:"προς τη ράχη του χεριού",rad:"προς την κερκίδα",uln:"προς την ωλένη",lat:"προς τα έξω",med:"προς τα έσω",postinf:"προς τα πίσω και κάτω"},
+ arN:{
+  sh_flex:"Στην κάμψη η κεφαλή κυρίως περιστρέφεται επί τόπου μέσα στην ωμογλήνη. Βοηθά η ωμοπλάτη: περίπου 2° στον ώμο για κάθε 1° στην ωμοπλάτη (ωμοβραχιόνιος ρυθμός).",
+  sh_ext:"Κυρίως περιστροφή της κεφαλής επί τόπου, με μικρή ολίσθηση προς τα εμπρός.",
+  sh_abd:"Χωρίς την ολίσθηση προς τα κάτω η κεφαλή θα χτυπούσε στο ακρώμιο (πρόσκρουση). Μετά τις ~90° χρειάζεται και έξω στροφή, για να περάσει το μείζον βραχιόνιο όγκωμα κάτω από το ακρώμιο.",
+  el_flex:"Στην κερκιδοβραχιόνια η κοίλη κεφαλή της κερκίδας ολισθαίνει κι αυτή προς τα εμπρός πάνω στον κεφαλίτη.",
+  el_ext:"Στην πλήρη έκταση το ωλέκρανο κλειδώνει στον βόθρο του ωλεκράνου (θέση σφήνωσης).",
+  fa_pron:"Εγγύς κερκιδωλένια: η κεφαλή της κερκίδας περιστρέφεται επί τόπου μέσα στον δακτυλιοειδή σύνδεσμο. Άπω κερκιδωλένια: η κερκίδα ολισθαίνει προς την παλάμη γύρω από την κεφαλή της ωλένης.",
+  fa_sup:"Εγγύς κερκιδωλένια: η κεφαλή της κερκίδας περιστρέφεται επί τόπου. Άπω κερκιδωλένια: η κερκίδα ολισθαίνει προς τη ράχη γύρω από την κεφαλή της ωλένης.",
+  wr_flex:"Η κάμψη γίνεται περισσότερο στη μεσοκαρπική άρθρωση, η έκταση περισσότερο στην κερκιδοκαρπική.",
+  hip_flex:"Στην κάμψη η κεφαλή κυρίως περιστρέφεται επί τόπου στην κοτύλη. Με λυγισμένο γόνατο φτάνει τις ~120°· με τεντωμένο γόνατο την περιορίζουν οι οπίσθιοι μηριαίοι.",
+  hip_ext:"Στην έκταση η κεφαλή πιέζει εμπρός τον θύλακο· ο λαγονομηριαίος σύνδεσμος τεντώνεται και σταματά την κίνηση.",
+  kn_flex:"Ανοιχτή κινητική αλυσίδα (κινείται η κνήμη). Σε κλειστή αλυσίδα (κινείται ο μηριαίος, π.χ. κάθισμα) οι κόνδυλοι κυλούν προς τα πίσω και ολισθαίνουν προς τα εμπρός. Στις τελευταίες ~30° της έκτασης η κνήμη στρέφεται έξω («κλείδωμα», screw-home)· ο ιγνυακός την ξεκλειδώνει. Η επιγονατίδα ολισθαίνει προς τα κάτω στην κάμψη και προς τα πάνω στην έκταση.",
+  an_df:"Ο αστράγαλος είναι πλατύτερος εμπρός: στη ραχιαία κάμψη σφηνώνει στην ψαλίδα (σταθερή θέση), στην πελματιαία κάμψη χαλαρώνει. Γι' αυτό τα διαστρέμματα γίνονται συνήθως με το πόδι σε πελματιαία κάμψη και αναστροφή.",
+  an_inv:"Υπαστραγαλική άρθρωση: ο πτερνικός κινείται κάτω από τον αστράγαλο. Μαζί με την εγκάρσια ταρσική δίνει τον υπτιασμό του πέλματος.",
+  an_ev:"Υπαστραγαλική άρθρωση: ο πτερνικός κινείται κάτω από τον αστράγαλο. Μαζί με την εγκάρσια ταρσική δίνει τον πρηνισμό του πέλματος.",
+  neck_flex:"Ζυγοαποφυσιακές Α2–Α7: οι κάτω αρθρικές αποφύσεις του πάνω σπονδύλου ολισθαίνουν προς τα πάνω και εμπρός· ο δίσκος συμπιέζεται εμπρός. Στην ατλαντοϊνιακή γίνεται η «νεύση» (~15°–20°).",
+  neck_ext:"Οι κάτω αρθρικές αποφύσεις ολισθαίνουν προς τα κάτω και πίσω και τα μεσοσπονδύλια τρήματα στενεύουν (γι' αυτό το Spurling πιέζει τη ρίζα).",
+  neck_lat:"Στην πλευρά της κλίσης οι αποφύσεις ολισθαίνουν κάτω και πίσω (κλείνουν), στην αντίθετη πάνω και εμπρός (ανοίγουν). Στην κάτω αυχενική μοίρα η πλάγια κάμψη συνοδεύεται από στροφή προς την ίδια πλευρά.",
+  neck_rot:"Περίπου το μισό της στροφής γίνεται στην ατλαντοαξονική (Α1–Α2): ο άτλαντας περιστρέφεται γύρω από τον οδόντα. Στις κάτω αυχενικές η στροφή συνοδεύεται από πλάγια κάμψη προς την ίδια πλευρά.",
+  tr_flex:"Οσφυϊκές ζυγοαποφυσιακές: οι κάτω αρθρικές αποφύσεις ολισθαίνουν προς τα πάνω (ανοίγουν) και ο πηκτοειδής πυρήνας μετακινείται λίγο πίσω. Η οσφύς κάμπτεται ~50°· το υπόλοιπο γίνεται στα ισχία (οσφυοπυελικός ρυθμός).",
+  tr_ext:"Οι κάτω αρθρικές αποφύσεις ολισθαίνουν προς τα κάτω (κλείνουν), τα τρήματα στενεύουν και ο πυρήνας μετακινείται λίγο εμπρός.",
+  tr_lat:"Στην πλευρά της κλίσης οι αποφύσεις κλείνουν, στην αντίθετη ανοίγουν.",
+  tr_rot:"Οι οσφυϊκές αποφύσεις είναι σχεδόν οβελιαίες, άρα η στροφή εκεί είναι μικρή (~1°–2° ανά επίπεδο) και οι αποφύσεις της αντίθετης πλευράς συμπιέζονται. Η περισσότερη στροφή του κορμού γίνεται στη θωρακική μοίρα."},
+ arJ:{sh:["55° απαγωγή, 30° οριζόντια προσαγωγή","Πλήρης απαγωγή και έξω στροφή","Έξω στροφή > απαγωγή > έσω στροφή"],
+  el:["70° κάμψη, 10° υπτιασμός","Πλήρης έκταση και υπτιασμός","Κάμψη > έκταση"],
+  fa:["70° κάμψη αγκώνα, 35° υπτιασμός","5° υπτιασμός","Πρηνισμός = υπτιασμός"],
+  wr:["Ουδέτερη, με ελαφρά ωλένια απόκλιση","Έκταση με κερκιδική απόκλιση","Κάμψη = έκταση"],
+  hip:["30° κάμψη, 30° απαγωγή, ελαφρά έξω στροφή","Πλήρης έκταση, έσω στροφή και απαγωγή","Κάμψη, απαγωγή, έσω στροφή"],
+  kn:["25° κάμψη","Πλήρης έκταση με έξω στροφή της κνήμης","Κάμψη > έκταση"],
+  an:["10° πελματιαία κάμψη, μέση θέση αναστροφής–εκστροφής","Πλήρης ραχιαία κάμψη","Πελματιαία κάμψη > ραχιαία κάμψη"],
+  st:["Μέση θέση","Πλήρης υπτιασμός (αναστροφή)","Περιορίζεται η αναστροφή (ραιβότητα)"],
+  neck:["Ελαφρά έκταση","Πλήρης έκταση","Πλάγια κάμψη και στροφή εξίσου, μετά έκταση"],
+  trunk:["Μέση θέση ανάμεσα σε κάμψη και έκταση","Πλήρης έκταση","Πλάγια κάμψη και στροφή εξίσου, μετά έκταση"]},
+
  askBtn:"Ρώτα",
  askT:"Ρώτα τον βοηθό",
  askSub:"Για μύες, νεύρα, ρίζες, κλινικά τεστ και αποκατάσταση. Γράψε ή πάτα 🎤 και μίλα.",
@@ -767,6 +824,95 @@ body.f3d.uioff .tb.views,body.f3d.uioff .layers,body.f3d.uioff .hint,body.f3d.ui
 .ask-clr{margin-inline-start:auto;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:6px}
 @media (max-width:700px){.askd{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0;border:0}.askw{padding:12px 12px calc(12px + env(safe-area-inset-bottom))}}
 @media (prefers-reduced-motion:reduce){.ask-dots i,.ask-mic.on{animation:none}}
+/* 13μ. Κινητό: μπάρα κάτω, πάνελ από κάτω, Περισσότερα, Βιβλιοθήκη, αρχική, αγαπημένα, αναζήτηση, θέμα, μέγεθος γραμμάτων */
+:root{--f-mono:"Commissioner","Noto Sans",system-ui,sans-serif}
+.k,.chip,.lab,.intl,.lv,.rom-ph b,.code{font-variant-numeric:tabular-nums}
+.intc{font-size:.85em;color:var(--muted);font-weight:400;margin-inline-start:4px}
+.tabbar{display:none}
+.favb[aria-pressed=true]{color:#ffd166;border-color:#ffd16688}
+.srres{position:absolute;z-index:8;left:0;right:0;top:calc(100% + 6px);max-height:min(60vh,420px);overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.45);padding:4px;overscroll-behavior:contain}
+.srres[hidden]{display:none}
+.srow{position:relative}
+.sri{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;min-height:48px;padding:6px 10px;border:0;border-radius:10px;background:none;color:inherit;font:inherit;font-size:15px;text-align:start;cursor:pointer}
+.sri:hover,.sri.on{background:color-mix(in srgb,#6d9df0 16%,transparent)}
+.sri .si{font-size:18px;text-align:center}.sri small{font-size:12px;color:var(--muted);white-space:nowrap}.sri span{overflow:hidden;text-overflow:ellipsis}
+.sri mark{background:none;color:inherit;font-weight:700;text-decoration:underline;text-decoration-color:#6d9df0}
+.srno{padding:12px;color:var(--muted);font-size:14px}
+.mored,.homed,.favd,.libd{padding:0}
+.mored .mw,.homed .mw,.favd .mw{display:grid;gap:12px;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.mw h2{margin:0;font-size:19px}.mw h3{margin:4px 0 0;font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.mrg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.mrt{display:flex;gap:10px;align-items:center;min-height:52px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit;font:inherit;font-size:15px;text-align:start;cursor:pointer}
+.mrt .oi{font-size:20px;flex:none}.mrt[aria-pressed=true]{border-color:#6d9df0;background:color-mix(in srgb,#6d9df0 16%,var(--bg))}
+.mrc{display:flex;flex-wrap:wrap;gap:6px}.mrc button,.seg button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:inherit;font:inherit;font-size:14px;cursor:pointer}
+.seg{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.seg span{min-width:110px;font-size:14px;font-weight:600}.seg button[aria-pressed=true]{background:#3d7fe0;border-color:#3d7fe0;color:#fff}
+.mrl select{min-height:44px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 10px}
+.hmg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.hmt{display:grid;gap:4px;align-content:start;min-height:104px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:inherit;font:inherit;text-align:start;cursor:pointer}
+.hmt .oi{font-size:26px}.hmt b{font-size:15.5px}.hmt span{font-size:13px;color:var(--muted);line-height:1.35}
+.hmc{display:flex;gap:10px;align-items:center;min-height:52px;padding:8px 14px;border-radius:14px;border:1px solid color-mix(in srgb,#6d9df0 55%,var(--line));background:color-mix(in srgb,#6d9df0 14%,var(--surface));color:inherit;font:inherit;font-weight:600;text-align:start;cursor:pointer}
+.hmc[hidden]{display:none}
+.hmf{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted)}
+.fvl{display:grid;gap:6px}.fvi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center}
+.fvi button.go{min-height:48px;padding:6px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit;font:inherit;text-align:start;cursor:pointer;overflow:hidden;text-overflow:ellipsis}
+.fvi button.go small{display:block;font-size:12px;color:var(--muted)}.fvi button.rm{width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:none;color:inherit;cursor:pointer}
+.fvn{font-size:14px;color:var(--muted);margin:0}
+.libd{width:min(980px,calc(100vw - 16px));max-height:92vh}.libd[open]{display:flex;flex-direction:column}
+.libh{position:sticky;top:0;z-index:2;display:grid;gap:8px;padding:14px 16px 10px;background:var(--surface);border-bottom:1px solid var(--line)}
+.libh .ttl{display:flex;justify-content:space-between;align-items:center;gap:10px}.libh h2{margin:0;font-size:19px}
+.libtoc{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.libtoc button{flex:none;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:inherit;font:inherit;font-size:14px;cursor:pointer}
+.libb{overflow:auto;padding:0 0 24px;overscroll-behavior:contain}.libb .sec{margin-top:18px}
+.toast{position:fixed;left:50%;bottom:calc(var(--tbh,0px) + 18px);transform:translateX(-50%);z-index:200;background:rgba(14,21,29,.95);color:#e6ecf2;border:1px solid #ffffff22;border-radius:12px;padding:10px 14px;font-size:14px;max-width:calc(100vw - 32px);text-align:center;pointer-events:none;transition:opacity .3s}
+.toast[hidden]{display:none}
+.rom-mv{margin-top:12px}.rom-mv .seg span{min-width:0;margin-inline-end:4px}
+.arth{margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--rc) 6%,var(--surface))}
+.arth h4{margin:0 0 6px;font-size:15px}.arth p{margin:4px 0;font-size:14.5px;line-height:1.5}.arth .ar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.arth .ar span{display:inline-flex;gap:6px;align-items:center;padding:4px 10px;border-radius:999px;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--surface)}
+.arth .ar .r i,.arth .ar .g i{display:inline-block;width:10px;height:10px;border-radius:50%}.arth .ar .r i{background:#ff9d3b}.arth .ar .g i{background:#3fa2ff}
+.arth dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:8px 0 0;font-size:14px}.arth dt{font-weight:700}.arth dd{margin:0}
+.arth .mob{font-style:italic}
+.bnbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.bnbtns .vb{height:auto;min-height:40px;padding:6px 12px}
+html[data-fs="l"] :is(.detail,.now,.fbd,.layers,.srres,.toast){zoom:1.12}
+html[data-fs="xl"] :is(.detail,.now,.fbd,.layers,.srres,.toast){zoom:1.25}
+html[data-fs="s"] :is(.detail,.now,.fbd,.layers,.srres){zoom:.92}
+.dgrab{display:none}
+@media (max-width:700px){
+  .tb.views{overflow:visible!important}
+  body.mob{--tbh:calc(60px + env(safe-area-inset-bottom));overflow:hidden;height:100dvh}
+  body.mob .top,body.mob .wrap>.sec,body.mob .wrap>.foot,body.mob .vbs,body.mob #detBtn,body.mob #uiBtn,body.mob #fsBtn{display:none!important}
+  body.mob .wrap{padding:0}
+  body.mob .viewer{position:fixed;left:0;right:0;top:0;bottom:var(--tbh);height:auto;min-height:0;border-radius:0;margin:0;z-index:50}
+  body.mob .tb.views{top:calc(6px + env(safe-area-inset-top));left:8px;right:8px}
+  body.mob .srow{display:flex;gap:6px}
+  body.mob .layers:not([open]),body.mob .listen:not([open]){display:none}
+  body.mob .layers[open]{position:absolute;bottom:0;z-index:7}
+  body.mob .now{bottom:0}
+  body.mob .mhbar{top:64px;right:8px}
+  body.mob.uioff .tb.views,body.mob.uioff .now{display:none!important}
+  body.mob .stage>#detail{display:none;position:fixed;z-index:60;left:0;right:0;bottom:var(--tbh);top:auto;height:var(--dh,55dvh);overflow:auto;border-radius:18px 18px 0 0;padding:40px 16px 20px;box-shadow:0 -10px 40px rgba(0,0,0,.45);overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  body.mob.mdet .stage>#detail{display:block}
+  body.mob.mdet .dgrab{display:flex;position:fixed;z-index:61;left:0;right:0;bottom:calc(var(--tbh) + var(--dh,55dvh) - 40px);height:40px;align-items:center;justify-content:center;touch-action:none}
+  body.mob.mdet .dgrab::before{content:'';width:48px;height:5px;border-radius:3px;background:var(--line-strong)}
+  .dgrab .dx{position:absolute;right:8px;top:2px;width:44px;height:36px;border:0;border-radius:10px;background:none;color:var(--ink);font-size:18px;cursor:pointer}
+  .dgrab .dm{position:absolute;left:0;right:56px;top:0;bottom:0;border:0;background:none;cursor:pointer}
+  body.mob.mdet .now{display:none}
+  body.mob.mdet:has(#detail .les-h .nb) .dgrab .dx{display:none}
+  body.mob .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:70;height:var(--tbh);padding-bottom:env(safe-area-inset-bottom);background:light-dark(rgba(255,255,255,.97),rgba(14,21,29,.97));border-top:1px solid var(--line);backdrop-filter:blur(10px)}
+  .tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;border:0;background:none;color:var(--muted);font:inherit;font-size:11px;font-weight:600;cursor:pointer;padding:4px 2px;-webkit-tap-highlight-color:transparent}
+  .tabbar button .ti{font-size:21px;line-height:1;filter:grayscale(.6);opacity:.8}
+  .tabbar button[aria-current=true]{color:light-dark(#2a61c4,#8fb6ff)}.tabbar button[aria-current=true] .ti{filter:none;opacity:1}
+  .tabbar button .tl{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mored,.homed,.favd,.libd{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:18px 18px 0 0;max-height:88dvh;border:0}
+  .libd{height:100dvh;max-height:100dvh;border-radius:0}
+  .tbl-wrap{overflow:visible}
+  .tbl-wrap table,.tbl-wrap tbody,.tbl-wrap tr,.tbl-wrap td{display:block;min-width:0!important;width:auto}
+  .tbl-wrap thead{display:none}
+  .tbl-wrap tr{border:1px solid var(--line);border-radius:12px;margin:0 0 8px;padding:8px 10px;background:var(--surface)}
+  .tbl-wrap td{border:0!important;padding:3px 0!important}
+  .tbl-wrap td[data-l]:not(.lv)::before{content:attr(data-l);display:block;font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+  .tbl-wrap td.lv{font-size:20px;font-weight:700}
+  .tbl-wrap tr.grp,.tbl-wrap tr:has(>th:only-child),.tbl-wrap tr:has(>td[colspan]){border:0;background:none;padding:8px 0 0}
+}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
 </head>
@@ -794,8 +940,9 @@ body.f3d.uioff .tb.views,body.f3d.uioff .layers,body.f3d.uioff .hint,body.f3d.ui
         <button class="vb" id="lesBtn" aria-pressed="false" data-t="pracBtn">🩺 Εξάσκηση</button>
         <button class="vb" id="prnBtn" aria-pressed="false" data-t="prnBtn">🗺️ Χάρτες</button>
         <button class="vb" id="rhbBtn" type="button" aria-pressed="false">🏋️ Αποκατάσταση</button>
+        <button class="vb" id="moreBtn" type="button" aria-haspopup="dialog">☰ Περισσότερα</button>
         </div>
-        <div class="srow"><button type="button" class="vb rootb" id="rootBtn" aria-haspopup="dialog"><span class="rbl">Ρίζα</span><b id="rootCur">–</b><span class="rbc" aria-hidden="true">▾</span></button><input class="srch" id="musSearch" list="musList" placeholder="Βρες μυ ή νεύρο…" aria-label="Αναζήτηση μυός"><datalist id="musList"></datalist><button class="vb ico" id="detBtn" type="button" aria-pressed="true">📋</button><button class="vb ico" id="uiBtn" type="button">👁</button><button class="vb ico" id="fsBtn" type="button" aria-pressed="false">⛶</button></div>
+        <div class="srow"><button type="button" class="vb rootb" id="rootBtn" aria-haspopup="dialog"><span class="rbl">Ρίζα</span><b id="rootCur">–</b><span class="rbc" aria-hidden="true">▾</span></button><input class="srch" id="musSearch" placeholder="Βρες μυ ή νεύρο…" aria-label="Αναζήτηση μυός" autocomplete="off" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="srRes"><datalist id="musList"></datalist><div class="srres" id="srRes" role="listbox" hidden></div><button class="vb ico favb" id="favBtn" type="button" aria-pressed="false">☆</button><button class="vb ico" id="detBtn" type="button" aria-pressed="true">📋</button><button class="vb ico" id="uiBtn" type="button">👁</button><button class="vb ico" id="fsBtn" type="button" aria-pressed="false">⛶</button></div>
       </div>
       <div class="now" id="now" data-s="half" hidden><button class="grab" id="nowGrab" type="button"></button><span id="nowTxt"></span><button class="vb" id="nowBone" type="button" aria-pressed="false" hidden>🦴 Δες στο οστό</button><button class="vb" id="nowHide" type="button" hidden>✂️ Κρύψε</button><button class="vb" id="nowDig" type="button" hidden>🔍 Δείξε τον</button><button class="vb" id="nowAgain">Ξανά</button><button class="vb" id="nowLink" type="button">🔗</button><button class="vb" id="nowClose" aria-label="Κλείσιμο">✕</button></div><div class="mhbar" id="mhBar" hidden><span id="mhTxt"></span><button class="vb" id="mhUndo" type="button">↶ Αναίρεση</button><button class="vb" id="mhAll" type="button">Εμφάνιση όλων</button></div>
       <details class="layers" id="layers">
@@ -848,6 +995,7 @@ body.f3d.uioff .tb.views,body.f3d.uioff .layers,body.f3d.uioff .hint,body.f3d.ui
       <div class="load" id="load">Φόρτωση τρισδιάστατου μοντέλου…</div>
     </section>
     <article class="panel detail" id="detail" aria-live="polite"></article>
+    <div class="dgrab" id="dGrab"><button type="button" class="dm" id="dMore"></button><button type="button" class="dx" id="dX">✕</button></div>
   </main>
 
   <section class="sec" aria-labelledby="rules-h">
@@ -968,6 +1116,12 @@ body.f3d.uioff .tb.views,body.f3d.uioff .layers,body.f3d.uioff .hint,body.f3d.ui
   <p class="fbi obf" id="obFoot"></p>
   <div class="fbbtns"><button type="button" class="vb" id="obClose">Κλείσιμο</button><button type="button" class="vb fbgo" id="obTourBtn">▶</button></div>
 </form></dialog>
+<dialog id="moreDlg" class="fbd mored" aria-labelledby="moreT"><div class="mw" id="moreW"></div></dialog>
+<dialog id="homeDlg" class="fbd homed" aria-labelledby="homeT"><div class="mw" id="homeW"></div></dialog>
+<dialog id="favDlg" class="fbd favd" aria-labelledby="favT"><div class="mw" id="favW"></div></dialog>
+<dialog id="libDlg" class="fbd libd" aria-labelledby="libT"><div class="libh"><div class="ttl"><h2 id="libT">Βιβλιοθήκη</h2><button type="button" class="vb ico" id="libX">✕</button></div><div class="libtoc" id="libToc"></div></div><div class="libb" id="libB"></div></dialog>
+<nav class="tabbar" id="tabBar"></nav>
+<div class="toast" id="toast" hidden role="status"></div>
 <script>
 {
 const REG = {
@@ -1212,7 +1366,7 @@ function renderDetail(d){
   <div class="d-head">
     <div class="code">${d.gr}</div>
     <div>
-      <div class="intl"><b>${d.id}</b>${ordName(d.id)}</div>
+      <div class="intl">${d.gr===d.id?`<b>${d.id}</b>`:''}${ordName(d.id)}${d.gr!==d.id?`<span class="intc">(${d.id})</span>`:''}</div>
       <div class="tags"><span class="tag">${REG[d.plex].name} (${REG[d.plex].span})</span></div>
       <div class="exit"><span>${tx("exit")}</span> ${esc(d.exit)}</div>
     </div>
@@ -2439,7 +2593,7 @@ function npText(){ const R=NP.R, n=NBY[NP.id], arrow=' → ', parts=[];
   el.innerHTML=`<b>${tx('npRoute')}:</b> `+parts.map(esc).join(`<span class="ar">${arrow}</span>`); }
 /* ================= 11γ2. Σύνδεσμοι απευθείας (#C5, #m=infraspinatus, #n=rad, #les=n:rad, #case, #quiz) ================= */
 const mslug=info=>info.en?info.en.toLowerCase().replace(/\s+muscles?\b/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''):encodeURIComponent(info.name);
-function setHash(h){ try{ history.replaceState(null,'','#'+h); }catch(e){} }
+function setHash(h){ try{ history.replaceState(null,'','#'+h); }catch(e){} if(window.__recNote) window.__recNote(h); }
 function applyHash(h){ h=(h||'').replace(/^#/,''); let v; try{ v=decodeURIComponent(h); }catch(e){ v=h; } if(!v||byId[v]) return false;
   const [k,...rest]=v.split('='), a=rest.join('=');
   if(k==='m'){ const info=MUSC.find(i=>mslug(i)===a||mslug(i)===encodeURIComponent(a)); if(!info) return false; const lm=document.getElementById('lyMus'); if(!lm.checked) lm.click();
@@ -2778,15 +2932,15 @@ window.__les={bn:()=>{ const out={}; BN.info.forEach(b=>{ out[b.name]=boneName(b
   const TSRCH=[['Αχίλλειος τένοντας','Υποκνημίδιος',1],['Τένοντας του τετρακεφάλου','Ορθός μηριαίος',1],['Τένοντας του τρικεφάλου','Τρικέφαλος βραχιόνιος – έξω κεφαλή',1],['Τένοντας του δικεφάλου','Δικέφαλος βραχιόνιος – βραχεία κεφαλή',1],['Τένοντας της μακράς κεφαλής του δικεφάλου','Δικέφαλος βραχιόνιος – μακρά κεφαλή',-1],['Τένοντας του στροφικού πετάλου (υπερακάνθιος)','Υπερακάνθιος',1],['Χήνειος πους','Ημιτενοντώδης',1],['Τένοντας του πρόσθιου κνημιαίου','Πρόσθιος κνημιαίος',1],['Τένοντας του οπίσθιου κνημιαίου','Οπίσθιος κνημιαίος',1],['Τένοντας του μακρού περονιαίου','Μακρός περονιαίος',1],['Τένοντας του δικεφάλου μηριαίου','Δικέφαλος μηριαίος – μακρά κεφαλή',1],['Καμπτήρες τένοντες των δακτύλων','Εν τω βάθει καμπτήρας των δακτύλων',1],['Εκτείνοντες τένοντες των δακτύλων','Εκτείνων τους δακτύλους',1],['Τένοντας του μακρού παλαμικού','Μακρός παλαμικός',1]];
   TSRCH.forEach(t=>t[3]=tr(t[0])); window.__TSRCH=TSRCH; const tRe=new RegExp(tx('tendonRe'),'i');
   dl.innerHTML=Object.values(NBY).map(n=>`<option value="${n.nm}"></option>`).join('')+TSRCH.map(t=>`<option value="${t[3]}"></option>`).join('')+MUSC.map(i=>`<option value="${i.nm}"></option>`).join('')+MUSC.filter(i=>enOf(i)&&enOf(i).toLowerCase()!==i.nm.toLowerCase()).map(i=>`<option value="${enOf(i)}"></option>`).join('');
-  inp.addEventListener('change',()=>{ const v=inp.value.trim().toLowerCase(); if(!v) return; const ck=compByName(v); if(ck){ compShow(ck); return; }
+  window.__srchGo=val=>{ const v=String(val||'').trim().toLowerCase(); if(!v) return false; const ck=compByName(v); if(ck){ compShow(ck); return; }
     const nv=Object.values(NBY).find(n=>n.nm.toLowerCase()===v)||(v.length>3&&Object.values(NBY).find(n=>n.nm.toLowerCase().startsWith(v)));
     if(nv){ const lp=document.getElementById('lyPN'); if(!lp.checked) lp.click(); nervSelect(nv.id); const b=new THREE.Box3(); (nv.pts||nv.segs.flat()).forEach(p=>b.expandByPoint(v3(rp(p)))); focusBox(b); return; }
     const ts=window.__TSRCH.find(t=>t[3].toLowerCase()===v)||(v.length>4&&tRe.test(v)&&window.__TSRCH.find(t=>t[3].toLowerCase().includes(v)));
     if(ts){ const ti=MUSC.find(i=>i.name===ts[1]); if(ti){ document.getElementById('lyMus').checked=true; G.mus.visible=true; const p=ti.parts.find(q=>q.sg>0)||ti.parts[0]; focusBox(new THREE.Box3().setFromCenterAndSize(p.c,new THREE.Vector3(0.25,0.25,0.25))); setTimeout(()=>{ playTend=ts[2]; play(ti,p.sg||1); playTend=null; },RM?0:700); return; } }
-    const info=MUSC.find(i=>i.nm.toLowerCase()===v)||MUSC.find(i=>i.nm.toLowerCase().includes(v))||MUSC.find(i=>enOf(i).toLowerCase()===v)||MUSC.find(i=>i.en.toLowerCase().includes(v)||enOf(i).toLowerCase().includes(v)); if(!info) return;
+    const info=MUSC.find(i=>i.nm.toLowerCase()===v)||MUSC.find(i=>i.nm.toLowerCase().includes(v))||MUSC.find(i=>enOf(i).toLowerCase()===v)||MUSC.find(i=>i.en.toLowerCase().includes(v)||enOf(i).toLowerCase().includes(v)); if(!info) return false;
     document.getElementById('lyMus').checked=true; G.mus.visible=true;
     const p=info.parts.find(q=>q.sg>0)||info.parts[0]; const b=new THREE.Box3().setFromCenterAndSize(p.c,new THREE.Vector3(0.25,0.25,0.25));
-    focusBox(b); setTimeout(()=>play(info,p.sg||1),RM?0:700); }); }
+    focusBox(b); setTimeout(()=>play(info,p.sg||1),RM?0:700); }; }
 document.getElementById('musCount').textContent=MUSC.length;
 
 /* ================= 11ε2. Εντοπισμός βλάβης από τα ευρήματα: αδυναμία, αισθητικότητα, αντανακλαστικά → ρίζα, πλέγμα, νεύρο ή μυελός ================= */
@@ -2981,16 +3135,16 @@ const ROMS=[
 const ROMPH={sh_flex:[[0,60,'f1'],[60,120,'f2'],[120,180,'f3']], sh_abd:[[0,90,'a1'],[90,150,'a2'],[150,180,'a3']]};
 const ROMBY={}; ROMS.forEach(r=>{ ROMBY[r[0]]={key:r[0],j:r[1],m:r[2],max:r[3],pose:r[4],view:r[5],c:r[6],mus:r[7],ax:!!r[8],note:r[9],
   ph:ROMPH[r[0]]||null, list:r[7].map(([re,from])=>({from,infos:MUSC.filter(i=>re.test(i.name))})).filter(x=>x.infos.length)}; });
-let ROM=null, romLast='sh_abd';
+let ROM=null, romLast='sh_abd', ROMMV='act';
 const romBtn=document.getElementById('romBtn');
-function romOff(){ if(!ROM) return; if(ROM.raf) cancelAnimationFrame(ROM.raf); G.skin.visible=ROM.skin; ROM=null; romBtn.setAttribute('aria-pressed','false'); applyPose({},1); updateRig(); musLabs.clear();
+function romOff(){ if(!ROM) return; if(ROM.raf) cancelAnimationFrame(ROM.raf); arthOn(null); G.skin.visible=ROM.skin; ROM=null; romBtn.setAttribute('aria-pressed','false'); applyPose({},1); updateRig(); musLabs.clear();
   MUSC.forEach(info=>info.parts.forEach(p=>setMat(p,0))); if(curId) paintMus(curId); }
 function romExit(){ romOff(); setHash(window.currentRoot()||''); const c=window.currentRoot(); if(c) select(c); }
 function romSet(a){ if(!ROM) return; const R=ROMBY[ROM.key]; a=Math.max(0,Math.min(R.max,Math.round(a))); ROM.a=a; applyPose(R.pose(a),1); updateRig();
   const on=new Set(); R.list.forEach(x=>{ if(a>=x.from||!a&&!x.from) x.infos.forEach(i=>on.add(i)); });
-  musLabs.clear(); MUSC.forEach(info=>{ const act=on.has(info); info.parts.forEach(p=>{ if(R.ax||p.sg>=0) setMat(p,act?2:0); else setMat(p,0); });
+  musLabs.clear(); MUSC.forEach(info=>{ const act=on.has(info); info.parts.forEach(p=>{ let mi=(R.ax||p.sg>=0)&&act?2:0; if(ROMMV==='none') mi=3; else if(ROMMV==='act'&&mi!==2) mi=3; setMat(p,mi); });
     if(act){ const p=info.parts.find(q=>q.sg>0)||info.parts[0]; musLabs.add(mkLabel(shortNm(info),'dim mus',p.c)); } });
-  const el=document.getElementById('romDeg'); if(el) el.textContent=a+'°'; const sl=document.getElementById('romSl'); if(sl&&+sl.value!==a) sl.value=a;
+  arthUpd(a); const el=document.getElementById('romDeg'); if(el) el.textContent=a+'°'; const sl=document.getElementById('romSl'); if(sl&&+sl.value!==a) sl.value=a;
   document.querySelectorAll('#romList li').forEach(li=>li.classList.toggle('on',a>=+li.dataset.from));
   document.querySelectorAll('#romPh li').forEach((li,k,all)=>li.classList.toggle('on',a>=+li.dataset.f&&(a<+li.dataset.t||k===all.length-1&&a>=+li.dataset.t)&&!(a===0&&k>0))); }
 function romShow(key){ if(LES) lesOff(); orgUnpick(); clearAttach(); if(PLAY) endPlay(); HOLD=[]; nervClear(); G.path.clear(); dynLabs.clear(); pulse=[]; nowEl.hidden=true;
@@ -3004,11 +3158,14 @@ function romShow(key){ if(LES) lesOff(); orgUnpick(); clearAttach(); if(PLAY) en
   <label class="les-sel"><span>${tx('romPick')}</span><select id="romSel">${opts}</select></label>
   <div class="rom-g"><div class="rom-deg" id="romDeg">0°</div><div class="rom-n">${tx('romNorm')}<b>${R.key.endsWith('_ext')&&R.m==='extf'?R.max+'° → 0°':'0–'+R.max+'°'}</b></div></div>
   <div class="rom-sl"><input type="range" id="romSl" min="0" max="${R.max}" value="0" step="1" aria-label="${esc(tx('romAngle'))}"><button class="vb" id="romPlay" type="button">${tx('romPlay')}</button></div>
+  <div class="rom-mv seg" id="romMv"><span>🦴 ${esc(tx('romMV'))}</span>${['act','none','all'].map(k=>`<button type="button" data-v="${k}" aria-pressed="${ROMMV===k}">${esc(tx('romMVo')[k])}</button>`).join('')}</div>
   ${R.ph?`<div class="lbl" style="margin-top:12px">${tx('romPhH')}</div><ol class="rom-ph" id="romPh">${R.ph.map(([f,t,k])=>`<li data-f="${f}" data-t="${t}"><b>${f}–${t}°</b> ${esc(tx('romPh')[k])}</li>`).join('')}</ol>`:''}
-  <div class="lbl" style="margin-top:12px">${tx('romMus')}</div><ul class="rom-list" id="romList">${rows}</ul>
+  ${arthHtml(key)}<div class="lbl" style="margin-top:12px">${tx('romMus')}</div><ul class="rom-list" id="romList">${rows}</ul>
   ${R.note?`<div class="note"><span class="lbl">${tx('lblNote')}</span>${esc(tx('romN')[R.note])}</div>`:''}
   <p class="sysn rom-src">${esc(tx('romSrc'))}</p>`;
   el.querySelector('#romX').onclick=romExit; el.querySelector('#romSel').onchange=e=>romShow(e.target.value);
+  el.querySelector('#romMv').onclick=e=>{ const b=e.target.closest('button'); if(!b||!ROM) return; ROMMV=b.dataset.v; el.querySelectorAll('#romMv button').forEach(x=>x.setAttribute('aria-pressed',x===b)); romSet(ROM.a); };
+  arthOn(key);
   const sl=el.querySelector('#romSl'); sl.oninput=()=>{ if(ROM.raf){ cancelAnimationFrame(ROM.raf); ROM.raf=0; romPlayBtn(); } romSet(+sl.value); };
   el.querySelector('#romPlay').onclick=()=>{ if(ROM.raf){ cancelAnimationFrame(ROM.raf); ROM.raf=0; romPlayBtn(); return; } const t0=performance.now(), T=Math.max(2.4,R.max/45);
     const st=()=>{ if(!ROM) return; const u=((performance.now()-t0)/1000)/T; if(u>=1){ romSet(0); ROM.raf=0; romPlayBtn(); return; } romSet(R.max*(u<0.5?(1-Math.cos(u*2*Math.PI))/2:(1-Math.cos(u*2*Math.PI))/2)); ROM.raf=requestAnimationFrame(st); };
@@ -3021,6 +3178,37 @@ function romChips(info){ const J=tx('romJ'), M=tx('romM'), out=[];
   ROMS.forEach(r=>{ const R=ROMBY[r[0]]; let from=null; R.list.forEach(x=>{ if(x.infos.includes(info)&&(from==null||x.from<from)) from=x.from; }); if(from==null) return;
     const rngTxt=R.m==='extf'?R.max+'° → 0°':from+'–'+R.max+'°'; out.push(`<button type="button" class="romc" data-k="${R.key}">${esc(J[R.j]+': '+M[R.m])} <b>${rngTxt}</b></button>`); });
   return out.length?`<div class="romm"><span class="lbl">📐 ${esc(tx('romMusH'))}</span>${out.join('')}</div>`:''; }
+/* ================= 11ζ2. Αρθροκινηματική: κύλιση και ολίσθηση των αρθρικών επιφανειών, θέσεις χαλάρωσης και σφήνωσης, κάψικο πρότυπο ================= */
+// Πηγές: Neumann (Kinesiology of the Musculoskeletal System), Kaltenborn (κανόνας κυρτού–κοίλου), Magee (θέσεις, κάψικα πρότυπα).
+// [κινούμενη επιφάνεια, σταθερή, 1 = κινείται η κυρτή (αντίθετες κατευθύνσεις) / 0 = κινείται η κοίλη (ίδια κατεύθυνση), κύλιση, ολίσθηση]
+const ARTH={
+ sh_flex:['hh','gl',1,'spin','postinf'], sh_ext:['hh','gl',1,'spin','ant'], sh_abd:['hh','gl',1,'up','down'], sh_hab:['hh','gl',1,'post','ant'], sh_had:['hh','gl',1,'ant','post'], sh_er:['hh','gl',1,'post','ant'], sh_ir:['hh','gl',1,'ant','post'],
+ el_flex:['tn','tr',0,'ant','ant'], el_ext:['tn','tr',0,'post','post'], fa_pron:['un','uh',0,'palm','palm'], fa_sup:['un','uh',0,'dors','dors'],
+ wr_flex:['pr','rd',1,'palm','dors'], wr_ext:['pr','rd',1,'dors','palm'], wr_rd:['pr','rd',1,'rad','uln'], wr_ud:['pr','rd',1,'uln','rad'],
+ hip_flex:['fh','ac',1,'spin','post'], hip_ext:['fh','ac',1,'spin','ant'], hip_abd:['fh','ac',1,'up','down'], hip_add:['fh','ac',1,'down','up'], hip_er:['fh','ac',1,'post','ant'], hip_ir:['fh','ac',1,'ant','post'],
+ kn_flex:['tp','fc',0,'post','post'], kn_ext:['tp','fc',0,'ant','ant'], an_df:['ta','mo',1,'ant','post'], an_pf:['ta','mo',1,'post','ant'], an_inv:['ca','tl',1,'med','lat'], an_ev:['ca','tl',1,'lat','med'] };
+// κατευθύνσεις στο 3D (δεξί άκρο στο +x· εμπρός = +z· πάνω = +y)
+const ARV={up:[0,1,0],down:[0,-1,0],ant:[0,0,1],post:[0,0,-1],palm:[0,0,1],dors:[0,0,-1],rad:[1,0,0],uln:[-1,0,0],lat:[1,0,0],med:[-1,0,0],postinf:[0,-0.55,-1]};
+const arJk=key=>/^an_(inv|ev)/.test(key)?'st':ROMBY[key]?ROMBY[key].j:'';
+function arthHtml(key){ const A=ARTH[key], R=ROMBY[key], S=tx('arS')||{}, D=tx('arD')||{}, M=tx('romM'), N=tx('arN')||{}, J=(tx('arJ')||{})[arJk(key)]; let h='';
+  if(A){ const [mv,fx,cvx,ro,gl]=A;
+    h+=`<p>${esc(tx(cvx?'arCvx':'arCcv',S[mv],S[fx]))}</p><div class="ar"><span class="r"><i></i>${esc(tx('arRoll'))}: ${esc(ro==='spin'?tx('arSpin'):D[ro])}</span><span class="g"><i></i>${esc(tx('arGlide'))}: ${esc(D[gl])}</span></div>`;
+    h+=`<p class="mob">${esc(tx('arMob',M[R.m],D[gl]))}</p>`; }
+  const n=N[key]||(/^kn_/.test(key)?N.kn_flex:/^fa_/.test(key)?'':''); if(n) h+=`<p>${esc(n)}</p>`;
+  if(J) h+=`<dl><dt>${esc(tx('arRest'))}</dt><dd>${esc(J[0])}</dd><dt>${esc(tx('arCpp'))}</dt><dd>${esc(J[1])}</dd><dt>${esc(tx('arCap'))}</dt><dd>${esc(J[2])}</dd></dl>`;
+  if(!h) return '';
+  return `<div class="arth"><h4>🦴 ${esc(tx('arH'))}</h4>${h}${A&&!/^fa_/.test(key)?`<p class="sysn">${esc(tx('arLeg'))}</p>`:''}<p class="sysn">${esc(tx('arSrc'))}</p></div>`; }
+const arG=new THREE.Group(); scene.add(arG); arG.visible=false; let arK=null;
+function arMk(col){ const a=new THREE.ArrowHelper(new THREE.Vector3(0,1,0),new THREE.Vector3(),0.07,col,0.024,0.018);
+  a.traverse(o=>{ if(o.material){ o.material=o.material.clone(); o.material.depthTest=false; o.material.depthWrite=false; o.material.transparent=true; o.renderOrder=999; } }); return a; }
+const arRo=arMk(0xff9d3b), arGl=arMk(0x3fa2ff); arG.add(arRo,arGl);
+function arthOn(key){ arK=key&&ARTH[key]&&!/^fa_/.test(key)?key:null; arG.visible=!!arK; if(arK) arthUpd(ROM?ROM.a:0); }
+function arthUpd(a){ if(!arK) return; const A=ARTH[arK], R=ROMBY[arK], c=v3(R.c), u=0.45+0.55*Math.min(1,(a||0)/R.max), L=0.08*u;
+  const dr=A[3]==='spin'?null:v3(ARV[A[3]]).normalize(), dg=v3(ARV[A[4]]).normalize();
+  const side=new THREE.Vector3().crossVectors(dg,Math.abs(dg.z)>0.8?new THREE.Vector3(0,1,0):new THREE.Vector3(0,0,1)).normalize().multiplyScalar(0.022);
+  const lift=new THREE.Vector3(0.035,0,0.03);
+  arRo.visible=!!dr; if(dr){ arRo.position.copy(c).add(lift).add(side); arRo.setDirection(dr); arRo.setLength(L,0.024,0.018); }
+  arGl.position.copy(c).add(lift).addScaledVector(side,dr?-1:0); arGl.setDirection(dg); arGl.setLength(L*0.9,0.024,0.018); }
 nowTxt.addEventListener('click',e=>{ const b=e.target.closest('.romc'); if(b){ e.stopPropagation(); romShow(b.dataset.k); document.getElementById('detail').scrollIntoView({block:'nearest',behavior:'smooth'}); } });
 function romPlayBtn(){ const b=document.getElementById('romPlay'); if(b) b.textContent=ROM&&ROM.raf?tx('romStop'):tx('romPlay'); }
 romBtn.addEventListener('click',()=>{ if(ROM) romExit(); else romShow(romLast); });
@@ -3445,8 +3633,26 @@ function boneInfo(h){ const bi=BN.info[h.b], nm=boneName(bi.name), sg=Math.abs(b
 function bonePick(h){ orgUnpick(); if(PLAY) endPlay(); nervClear(); clearAttach(); joints(); const I=boneInfo(h), col=BN.geo.attributes.color;
   for(let v=I.bi.v0;v<I.bi.v0+I.bi.vn;v++){ col.setXYZ(v,BSEL.r,BSEL.g,BSEL.b); attDirty.push(v); } col.needsUpdate=true;
   nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true;
-  nowTxt.innerHTML=`<b>${esc(I.nm)}</b>${I.en?` <span class="en">${esc(I.en)}</span>`:''}${sideTxt(I.sg)} · ${tx('boneL')}${I.J?` · ${tx('jointL')}: <b class="jt">${esc(tx('joints')[I.J.k])}</b>`:''}`;
+  nowTxt.innerHTML=`<b>${esc(I.nm)}</b>${I.en?` <span class="en">${esc(I.en)}</span>`:''}${sideTxt(I.sg)} · ${tx('boneL')}${I.J?` · ${tx('jointL')}: <b class="jt">${esc(tx('joints')[I.J.k])}</b>`:''}<span class="bnbtns">${G.mus.visible?`<button type="button" class="vb" data-bn="clr" title="${esc(tx('bnClearT'))}">${esc(tx('bnClear'))}</button>`:''}${I.J&&JROM[I.J.k]?`<button type="button" class="vb" data-bn="mv" data-k="${JROM[I.J.k]}">${esc(tx('bnMove'))}</button>`:''}</span>`; BNPT=(I.J?I.J.p:h.pt).clone();
   if(voiceOn&&!LN&&spkReady) say([clean(I.nm)+'.',I.J?tx('jointL')+': '+clean(tx('joints')[I.J.k])+'.':''].filter(Boolean)); }
+// Καθαρή άρθρωση: κρύβει μόνο τους μύες που περνούν κοντά στην άρθρωση (με «Αναίρεση» / «Εμφάνιση όλων»), ώστε να φαίνονται τα οστά χωρίς να σβήσεις όλους τους μύες
+const JROM={sho:'sh_abd',elb:'el_flex',wri:'wr_flex',hip:'hip_flex',kne:'kn_flex',pf:'kn_flex',ank:'an_df',ao:'neck_flex',aa:'neck_rot'};
+let BNPT=null;
+function jointClear(pt,rad){ if(!pt) return 0; rad=rad||0.1; const a=MU.geo.attributes.position, r2=rad*rad, parts=[];
+  MUSC.forEach(info=>info.parts.forEach(q=>{ if(MHID&&MHID.has(q)) return; const g=MU.info[q.gi];
+    for(let v=g.v0;v<g.v0+g.vn;v+=4){ const dx=a.getX(v)-pt.x, dy=a.getY(v)-pt.y, dz=a.getZ(v)-pt.z; if(dx*dx+dy*dy+dz*dz<r2){ parts.push(q); break; } } }));
+  const sk=document.getElementById('lySkin'); if(sk.checked) sk.click(); const lb=document.getElementById('lyBone'); if(!lb.checked) lb.click();
+  const n=mhHide(parts); focusBox(new THREE.Box3().setFromCenterAndSize(pt,new THREE.Vector3(0.22,0.22,0.22)));
+  if(window.toast) toast(tx('bnHidden',new Set(parts.map(q=>q.info)).size)); return n; }
+function jointShow(k){ const J=joints().filter(j=>j.k===k).sort((a,b)=>b.p.x-a.p.x)[0]; if(!J) return; if(typeof romOff==='function') romOff(); if(PLAY) endPlay(); orgUnpick(); clearAttach(); nervClear();
+  BNPT=J.p.clone(); jointClear(BNPT);
+  nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true;
+  nowTxt.innerHTML=`<b>${esc(tx('joints')[k])}</b> · ${tx('jointL')}<span class="bnbtns">${JROM[k]?`<button type="button" class="vb" data-bn="mv" data-k="${JROM[k]}">${esc(tx('bnMove'))}</button>`:''}</span>`; }
+function bonesMode(){ if(typeof romOff==='function') romOff(); ['lyMus','lySkin'].forEach(i=>{ const el=document.getElementById(i); if(el.checked) el.click(); }); const lb=document.getElementById('lyBone'); if(!lb.checked) lb.click();
+  if(window.toast) toast(tx('bnT'),4200); }
+nowTxt.addEventListener('click',e=>{ const b=e.target.closest('[data-bn]'); if(!b) return; e.stopPropagation();
+  if(b.dataset.bn==='clr'){ jointClear(BNPT); b.remove(); }
+  else if(b.dataset.bn==='mv'){ ROMMV='act'; const lm=document.getElementById('lyMus'); if(!lm.checked) lm.click(); romShow(b.dataset.k); if(typeof detSet==='function') detSet(true); } });
 const ray=new THREE.Raycaster(), ptr=new THREE.Vector2(); let hoverReq=false, lastEv=null, downAt=null;
 function pick(ev){ const r=renderer.domElement.getBoundingClientRect();
   ptr.set(((ev.clientX-r.left)/r.width)*2-1, -((ev.clientY-r.top)/r.height)*2+1); ray.setFromCamera(ptr,camera);
@@ -3481,7 +3687,7 @@ renderer.domElement.addEventListener('pointerup',ev=>{ if(!downAt) return; const
   if(h&&h.what==='org'){ orgPick(h.oi); return; }
   if(h&&h.what==='bone'){ bonePick(h); return; }
   if(h&&h.mp){ playTend=PICKT; play(h.mp.info,h.mp.sg||1); playTend=null; return; }
-  if(h&&h.id&&h.id!==window.currentRoot()) window.selectRoot(h.id); else if(h){ if(matchMedia('(max-width:700px)').matches) skinNow(h); else { lastEv=ev; hover(); } } else if(document.body.classList.contains('f3d')) f3dUi(); });
+  if(h&&h.id&&h.id!==window.currentRoot()) window.selectRoot(h.id); else if(h){ if(matchMedia('(max-width:700px)').matches) skinNow(h); else { lastEv=ev; hover(); } } else if(document.body.classList.contains('mob')){ if(!nowEl.hidden) document.getElementById('nowClose').click(); else if(detOn()) detSet(false); } else if(document.body.classList.contains('f3d')) f3dUi(); });
 
 /* ================= 13ζ. Ανδρικό ή γυναικείο σώμα ================= */
 // Γυναικείο δέρμα (MakeHuman, CC0) και γυναικεία όργανα (Human Reference Atlas, HuBMAP, CC BY 4.0), μέσω open-anatomy-3d,
@@ -3734,6 +3940,7 @@ function camPadSet(w,h){ camPad.top=camPad.bot=0;
   if(w<=700&&!document.body.classList.contains('uioff')){ const V=viewerEl.getBoundingClientRect(), tb=viewerEl.querySelector('.tb.views'), ly=document.getElementById('layers');
     if(tb){ const r=tb.getBoundingClientRect(); if(r.height) camPad.top=Math.max(0,Math.min(h*0.35,r.bottom-V.top)); }
     const sm=ly&&ly.querySelector('summary'); if(sm){ const r=sm.getBoundingClientRect(); if(r.height) camPad.bot=Math.max(0,Math.min(h*0.2,V.bottom-r.top)); } }
+  if(document.body.classList.contains('mdet')){ const V=viewerEl.getBoundingClientRect(), d=document.getElementById('detail').getBoundingClientRect(); if(d.height) camPad.bot=Math.max(camPad.bot,Math.min(h*0.6,V.bottom-d.top)); }
   const dy=(camPad.top-camPad.bot)/2; if(Math.abs(dy)>2) camera.setViewOffset(w,h,0,-dy,w,h); else camera.clearViewOffset(); camera.updateProjectionMatrix(); }
 const ro=new ResizeObserver(resize); ro.observe(viewerEl); resize();
 const clock=new THREE.Clock(); let clipTick=0;
@@ -3763,13 +3970,14 @@ sheet(LS.get('v3dSheet')||'half');
   const end=e=>{ if(y0==null) return; const dy=e.clientY-y0; y0=null; nowEl.classList.remove('drag');
     if(!moved){ nowEl.style.maxHeight=''; nowEl.style.overflow=''; const i=SHS.indexOf(s0); sheet(SHS[(i+1)%3]); return; }
     const r=hNow/viewerEl.clientHeight; nowEl.style.maxHeight=''; nowEl.style.overflow='';
+    if(r<.07&&dy>0){ sheet('peek'); document.getElementById('nowClose').click(); return; }
     sheet(r<.16?'peek':r<.5?'half':'full'); };
   grab.addEventListener('pointerup',end); grab.addEventListener('pointercancel',end); }
 // Πάνελ πληροφοριών (δεξιά στον υπολογιστή, πάνω από το 3D στην πλήρη οθόνη)
 function detSet(on){ const f=document.body.classList.contains('f3d');
-  if(f) document.body.classList.toggle('f3ddet',on); else { document.body.classList.toggle('detc',!on); LS.set('v3dDet',on?'1':'0'); }
+  if(document.body.classList.contains('mob')){ document.body.classList.toggle('mdet',!!on); setTimeout(()=>{ if(typeof resize==='function') resize(); },40); } else if(f) document.body.classList.toggle('f3ddet',on); else { document.body.classList.toggle('detc',!on); LS.set('v3dDet',on?'1':'0'); }
   detBtn.setAttribute('aria-pressed',on); const t=tx(on?'detHide':'detShow'); detBtn.title=t; detBtn.setAttribute('aria-label',t); }
-function detOn(){ return document.body.classList.contains('f3d')?document.body.classList.contains('f3ddet'):!document.body.classList.contains('detc'); }
+function detOn(){ if(document.body.classList.contains('mob')) return document.body.classList.contains('mdet'); return document.body.classList.contains('f3d')?document.body.classList.contains('f3ddet'):!document.body.classList.contains('detc'); }
 detBtn.addEventListener('click',()=>detSet(!detOn()));
 // Στο κινητό σε πλήρη οθόνη το πάνελ της ρίζας κάθεται πάνω από την κάρτα: όταν πατηθεί κάτι νέο, το πάνελ κατεβαίνει για να φανεί η κάρτα (το 📋 το ξαναφέρνει)
 { let nowKey=''; new MutationObserver(()=>{ const k=nowEl.hidden?'':nowTxt.innerHTML.replace(/<span id="nowPhase"[^>]*>.*?<\/span>/,'').slice(0,160); const was=nowKey; nowKey=k;
@@ -4026,7 +4234,8 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   f('obClose').addEventListener('click',()=>dlg.close());
   f('obTourBtn').addEventListener('click',()=>{ dlg.close(); tourStart(); });
 
-  const STEPS=[['view','#viewer'],['chips','#rootBtn'],['search','#musSearch'],['rom','#romBtn'],['prac','#lesBtn'],['rhb','#rhbBtn'],['prn','#prnBtn'],['layers','#layers > summary'],['help','#obBtn']];
+  const STEPS=[['view','#viewer'],['chips','#rootBtn'],['search','#musSearch'],['rom','#romBtn|#tbMore'],['prac','#lesBtn|#tbPrac'],['rhb','#rhbBtn|#tbRhb'],['prn','#prnBtn|#tbMaps'],['layers','#layers > summary'],['help','#obBtn']];
+  const qv=s=>{ for(const x of s.split('|')){ const e=document.querySelector(x); if(vis(e)) return e; } return null; };
   let T=null;
   const vis=el=>{ if(!el) return false; const r=el.getBoundingClientRect(); return r.width>0&&r.height>0&&getComputedStyle(el).visibility!=='hidden'; };
   function ui(){ if(T) return T; const o=document.createElement('div'); o.id='obTour'; o.innerHTML='<div class="obcatch"></div><div class="obs"></div><div class="obx" role="dialog" aria-modal="true" aria-live="polite"></div>'; document.body.appendChild(o);
@@ -4041,19 +4250,215 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
     let left=Math.min(W-xw-m,Math.max(m,(L+R)/2-xw/2)); x.style.left=left+'px'; x.style.top=Math.max(m,top)+'px'; }
   function hscroll(el){ scrollTo(0,0); for(let p=el.parentElement;p&&p!==document.body;p=p.parentElement){ const o=getComputedStyle(p).overflowX; if((o==='auto'||o==='scroll')&&p.scrollWidth>p.clientWidth+2){ const pr=p.getBoundingClientRect(), r=el.getBoundingClientRect(); p.scrollLeft+=(r.left+r.width/2)-(pr.left+pr.width/2); } } }
   function show1(title,text,btns){ const t=ui(); t.x.innerHTML=`<h3>${esc(title)}</h3><p>${esc(text)}</p><div class="obn">${btns}</div>`; requestAnimationFrame(place); }
-  function go(i){ const t=T; if(i<0) i=0; if(i>=t.list.length){ tourEnd(); return; } t.i=i; const [k,sel]=t.list[i], el=document.querySelector(sel);
+  function go(i){ const t=T; if(i<0) i=0; if(i>=t.list.length){ tourEnd(); return; } t.i=i; const [k,sel]=t.list[i], el=qv(sel);
     if(k==='layers'&&el&&el.parentElement.open&&innerWidth<=700) el.parentElement.open=false;
     t.el=el; hscroll(el); const r=el.getBoundingClientRect(); if(r.bottom>innerHeight||r.top<0) scrollTo(0,0); const S=tx('obS')[k]||['',''];
     show1(S[0],S[1],`<span class="k">${esc(tx('obStep',i+1,t.list.length))}</span>${i?`<button type="button" class="vb" data-a="p">${esc(tx('obPrev'))}</button>`:`<button type="button" class="vb" data-a="x">${esc(tx('obSkip'))}</button>`}<button type="button" class="vb fbgo" data-a="n">${esc(tx(i===t.list.length-1?'obDone':'obNext'))}</button>`);
     t.x.querySelectorAll('button').forEach(b=>b.onclick=()=>{ const a=b.dataset.a; if(a==='n') go(t.i+1); else if(a==='p') go(t.i-1); else tourEnd(); });
     setTimeout(()=>{ const n=t.x.querySelector('[data-a="n"]'); if(n) n.focus({preventScroll:true}); },60); setTimeout(place,350); }
   function tourStart(){ LS.set('v3dOb','1'); const t=ui(); if(!t.o.isConnected) document.body.appendChild(t.o); if(PLAY) endPlay();
-    t.list=STEPS.filter(([k,s])=>vis(document.querySelector(s))); go(0); }
+    t.list=STEPS.filter(([k,s])=>qv(s)); go(0); }
   function tourEnd(){ LS.set('v3dOb','1'); if(T&&T.o.isConnected) T.o.remove(); }
   function welcome(){ const t=ui(); t.list=[]; t.el=null; show1(tx('obWT'),tx('obW'),`<span class="k"></span><button type="button" class="vb" data-a="x">${esc(tx('obLater'))}</button><button type="button" class="vb fbgo" data-a="g">${esc(tx('obGo'))}</button>`);
     t.x.querySelectorAll('button').forEach(b=>b.onclick=()=>{ if(b.dataset.a==='g') tourStart(); else tourEnd(); }); }
   window.obTour=tourStart; window.obGuide=()=>btn.click();
   if(!LS.get('v3dOb')&&!window.__deep&&!/[?&](notour|shot)=/.test(location.search)) setTimeout(()=>{ if(!LS.get('v3dOb')&&!document.querySelector('dialog[open]')) welcome(); },1200);
+}
+
+/* ================= 13μ. Κινητό και ευκολία: μπάρα κάτω, πάνελ από κάτω, Περισσότερα, αναζήτηση για όλα, Βιβλιοθήκη, αρχική, αγαπημένα, θέμα και γράμματα ================= */
+{ const $=id=>document.getElementById(id), body=document.body, mq=matchMedia('(max-width:700px)'), H=document.documentElement;
+  const fold=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ς/g,'σ');
+  const toastEl=$('toast'); let toT=0;
+  window.toast=(t,ms=2800)=>{ toastEl.textContent=t; toastEl.hidden=false; toastEl.style.opacity=1; clearTimeout(toT); toT=setTimeout(()=>{ toastEl.style.opacity=0; setTimeout(()=>{ toastEl.hidden=true; },300); },ms); };
+  const dlgOpen=d=>{ document.querySelectorAll('dialog[open]').forEach(x=>{ if(x!==d) x.close(); }); if(!d.open){ if(d.showModal) d.showModal(); else d.setAttribute('open',''); } };
+  ['moreDlg','homeDlg','favDlg','libDlg'].forEach(id=>$(id).addEventListener('click',e=>{ if(e.target===e.currentTarget) e.currentTarget.close(); }));
+  const mob=()=>body.classList.contains('mob');
+  const sheetUp=()=>{ if(mob()&&!detOn()) detSet(true); };
+
+  // ---- θέμα και μέγεθος γραμμάτων ----
+  function themeSet(t){ LS.set('v3dTheme',t); if(t==='light'||t==='dark') H.dataset.theme=t; else delete H.dataset.theme; }
+  function fsSet(f){ LS.set('v3dFs',f); if(f&&f!=='m') H.dataset.fs=f; else delete H.dataset.fs; }
+
+  // ---- κάτω πάνελ (στο κινητό): μισό / όλη η οθόνη, σύρσιμο για κλείσιμο ----
+  const dG=$('dGrab'), dX=$('dX'), dM=$('dMore'); let dFull=false;
+  const dh=full=>{ dFull=full; H.style.setProperty('--dh',full?'calc(100dvh - var(--tbh) - 4px)':'56dvh'); dM.setAttribute('aria-label',tx(full?'shLess':'shMore')); setTimeout(resize,40); };
+  dh(false); dX.setAttribute('aria-label',tx('mrClose')); dX.onclick=()=>detSet(false); dM.onclick=()=>dh(!dFull);
+  { let y0=null; dG.addEventListener('pointerdown',e=>{ if(e.target===dX) return; y0=e.clientY; try{ dG.setPointerCapture(e.pointerId); }catch(_){} });
+    const up=e=>{ if(y0==null) return; const dy=e.clientY-y0; y0=null; if(Math.abs(dy)<12) return; if(dy>60) { if(dFull) dh(false); else detSet(false); } else if(dy<-40) dh(true); };
+    dG.addEventListener('pointerup',up); dG.addEventListener('pointercancel',()=>{ y0=null; }); }
+  // κάθε νέο εργαλείο στο πάνελ ξεκινά από πάνω
+  new MutationObserver(()=>{ $('detail').scrollTop=0; }).observe($('detail'),{childList:true});
+
+  // ---- μπάρα κάτω ----
+  const exitAll=keep=>{ if(PRN&&keep!=='maps') prnExit(); if(LES&&keep!=='prac') lesExit(); if(RHB&&keep!=='rhb') rhbExit(); if(ROM&&keep!=='rom') romExit(); };
+  const TABS=[['view','🧍'],['maps','🗺️'],['prac','🩺'],['rhb','🏋️'],['more','☰']];
+  const tabBar=$('tabBar');
+  tabBar.innerHTML=TABS.map(([k,i])=>`<button type="button" id="tb${k[0].toUpperCase()+k.slice(1)}" data-k="${k}"><span class="ti" aria-hidden="true">${i}</span><span class="tl">${esc(tx('tb_'+k))}</span></button>`).join('');
+  function tabGo(k){ document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+    if(k==='more'){ moreOpen(); return; }
+    if(k==='view'){ if(detOn()) detSet(false); else { exitAll(); detSet(false); } tabSync(); return; }
+    const on=k==='maps'?PRN:k==='prac'?LES:RHB;
+    if(on){ detSet(!detOn()); tabSync(); return; }
+    exitAll(k); (k==='maps'?prnBtn:k==='prac'?lesBtn:rhbBtn).click(); detSet(true); tabSync(); }
+  tabBar.addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) tabGo(b.dataset.k); });
+  function tabSync(){ const k=$('moreDlg').open?'more':PRN?'maps':LES?'prac':RHB?'rhb':'view'; tabBar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.k===k)); }
+  [lesBtn,prnBtn,rhbBtn].forEach(b=>new MutationObserver(tabSync).observe(b,{attributes:true,attributeFilter:['aria-pressed']}));
+  window.tabSync=tabSync;
+
+  function mobSet(){ const on=mq.matches; if(on===mob()) return;
+    if(on){ if(body.classList.contains('f3d')) f3d(false); body.classList.add('mob'); body.classList.remove('detc'); body.classList.toggle('mdet',!!(ROM||LES||PRN||RHB)); }
+    else { body.classList.remove('mob','mdet'); detSet(LS.get('v3dDet')!=='0'); }
+    tabSync(); setTimeout(resize,60); }
+  mq.addEventListener?mq.addEventListener('change',mobSet):mq.addListener(mobSet); mobSet();
+
+  // ---- Περισσότερα ----
+  const moreDlg=$('moreDlg'), moreW=$('moreW');
+  $('moreBtn').textContent='☰ '+tx('tb_more');
+  const tile=(k,i,t,pr)=>`<button type="button" class="mrt" data-m="${k}"${pr!=null?` aria-pressed="${!!pr}"`:''}><span class="oi" aria-hidden="true">${i}</span><span>${esc(t)}</span></button>`;
+  function moreOpen(){ const v=[...document.querySelectorAll('.vbs [data-view]')], th=LS.get('v3dTheme')||'auto', fs=LS.get('v3dFs')||'m';
+    moreW.innerHTML=`<h2 id="moreT">${esc(tx('tb_more'))}</h2>
+    <h3>${esc(tx('mrTools'))}</h3><div class="mrg">${tile('rom','📐',tx('mrRom'),!!ROM)}${tile('bones','🦴',tx('mrBones'))}${tile('ask','🤖',tx('askT'))}${tile('lib','📚',tx('mrLib'))}${tile('fav','⭐',tx('mrFav'))}${tile('lay','🧱',tx('mrLay'))}${tile('listen','🎧',tx('mrListen'))}${tile('home','🏠',tx('mrHome'))}</div>
+    <h3>${esc(tx('mrView'))}</h3><div class="mrc">${v.map((b,i)=>`<button type="button" data-v="${i}">${esc(b.textContent)}</button>`).join('')}</div>
+    <div class="mrg">${tile('spin','🔄',$('spinBtn').textContent,$('spinBtn').getAttribute('aria-pressed')==='true')}${tile('sex','🚻',$('sexBtn').textContent)}${tile('voice','🔊',$('voiceBtn').textContent.replace(/^\S+\s/,''),$('voiceBtn').getAttribute('aria-pressed')==='true')}${tile('ui','👁',tx('uiHide'))}${mob()?'':tile('fs','⛶',tx('fsOn'))}</div>
+    <h3>${esc(tx('mrSet'))}</h3>
+    <div class="seg mrl"><span>🌐 ${esc(tx('mrLang'))}</span><select id="mrLang">${$('langSel').innerHTML}</select></div>
+    <div class="seg" id="mrTh"><span>🌓 ${esc(tx('mrTheme'))}</span>${['auto','light','dark'].map(k=>`<button type="button" data-th="${k}" aria-pressed="${th===k}">${esc(tx('th_'+k))}</button>`).join('')}</div>
+    <div class="seg" id="mrFs"><span>🔠 ${esc(tx('mrSize'))}</span>${[['s','A−'],['m','A'],['l','A+'],['xl','A++']].map(([k,t])=>`<button type="button" data-fs="${k}" aria-pressed="${fs===k}">${t}</button>`).join('')}</div>
+    <div class="mrg">${tile('guide','❓',tx('obT'))}${tile('tour','▶',tx('obTour'))}${tile('fb','💬',tx('mrFb'))}</div>
+    <div class="fbbtns"><button type="button" class="vb" data-m="close">${esc(tx('mrClose'))}</button></div>`;
+    moreW.querySelector('#mrLang').value=$('langSel').value;
+    dlgOpen(moreDlg); tabSync(); }
+  moreDlg.addEventListener('close',tabSync);
+  $('moreBtn').addEventListener('click',moreOpen);
+  moreW.addEventListener('change',e=>{ if(e.target.id==='mrLang'){ const ls=$('langSel'); ls.value=e.target.value; ls.dispatchEvent(new Event('change',{bubbles:true})); } });
+  moreW.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.v!=null){ const v=[...document.querySelectorAll('.vbs [data-view]')][+b.dataset.v]; moreDlg.close(); if(v) v.click(); return; }
+    if(b.dataset.th){ themeSet(b.dataset.th); moreW.querySelectorAll('[data-th]').forEach(x=>x.setAttribute('aria-pressed',x===b)); return; }
+    if(b.dataset.fs){ fsSet(b.dataset.fs); moreW.querySelectorAll('[data-fs]').forEach(x=>x.setAttribute('aria-pressed',x===b)); return; }
+    const m=b.dataset.m; if(!m) return; moreDlg.close();
+    ({ rom:()=>{ exitAll('rom'); if(ROM) romExit(); else { romShow(romLast); detSet(true); } }, bones:()=>{ exitAll(); bonesMode(); }, ask:()=>$('askBtn').click(), lib:libOpen, fav:favOpen,
+       lay:()=>{ detSet(false); $('layers').open=true; }, listen:()=>{ detSet(false); $('listen').open=true; }, home:homeOpen,
+       spin:()=>$('spinBtn').click(), sex:()=>$('sexBtn').click(), voice:()=>$('voiceBtn').click(), ui:()=>{ detSet(false); f3dUi(false); }, fs:()=>fsBtn.click(),
+       guide:()=>$('obBtn').click(), tour:()=>window.obTour&&window.obTour(), fb:()=>$('fbBtn').click(), close:()=>{} })[m](); });
+
+  // ---- Βιβλιοθήκη: οι κανόνες και οι πίνακες που ζούσαν κάτω από το 3D ----
+  const libDlg=$('libDlg'), libB=$('libB'), libToc=$('libToc');
+  const LIBN=[...document.querySelectorAll('.wrap>.sec, .wrap>.foot')].map(n=>{ const ph=document.createComment('lib'); n.before(ph); return [n,ph]; });
+  function tblLabels(){ document.querySelectorAll('.tbl-wrap table').forEach(t=>{ const hd=[...t.querySelectorAll('thead th')].map(th=>th.textContent.trim());
+    t.querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((td,i)=>{ if(td.tagName==='TD'&&!td.colSpan||td.colSpan===1){ if(hd[i]) td.dataset.l=hd[i]; } })); }); }
+  function libOpen(){ $('libT').textContent=tx('mrLib'); $('libX').setAttribute('aria-label',tx('mrClose'));
+    LIBN.forEach(([n])=>libB.appendChild(n)); tblLabels();
+    libToc.innerHTML=LIBN.filter(([n])=>n.querySelector('h2')).map(([n],i)=>`<button type="button" data-i="${i}">${esc(n.querySelector('h2').textContent)}</button>`).join('');
+    dlgOpen(libDlg); libB.scrollTop=0; }
+  libToc.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const n=LIBN[+b.dataset.i][0]; libB.scrollTo({top:n.offsetTop-libB.offsetTop-8,behavior:'smooth'}); });
+  libDlg.addEventListener('close',()=>LIBN.forEach(([n,ph])=>ph.after(n)));
+  $('libX').onclick=()=>libDlg.close();
+  libB.addEventListener('click',e=>{ const r=e.target.closest('tr[onclick],tr[tabindex],.k[data-id],[data-root]'); if(r) setTimeout(()=>{ libDlg.close(); sheetUp(); },0); });
+  window.libOpen=libOpen;
+
+  // ---- Αγαπημένα και πρόσφατα ----
+  const jget=k=>{ try{ return JSON.parse(LS.get(k)||'[]'); }catch(e){ return []; } };
+  let FAV=jget('v3dFav'), REC=jget('v3dRec');
+  const save=()=>{ LS.set('v3dFav',JSON.stringify(FAV)); LS.set('v3dRec',JSON.stringify(REC)); };
+  const KI={root:'🧬',m:'💪',n:'⚡',rom:'📐',rhb:'🏋️',test:'🧪',maps:'🗺️',print:'🗺️',les:'🩺',case:'🩺',quiz:'🎯',loc:'🧭'};
+  function hashLabel(h){ let v; try{ v=decodeURIComponent(h); }catch(e){ v=h; } if(!v) return null;
+    if(byId[v]) return {k:'root',l:byId[v].gr+(byId[v].gr!==v?' ('+v+')':'')+' · '+ordName(v).trim()};
+    const [k,...r]=v.split('='), a=r.join('=');
+    try{
+      if(k==='m'){ const i=MUSC.find(i=>mslug(i)===a); return i&&{k,l:i.nm}; }
+      if(k==='n'&&NBY[a]) return {k,l:NBY[a].nm};
+      if(k==='rom'&&ROMBY[a]){ const R=ROMBY[a]; return {k,l:tx('romJ')[R.j]+': '+tx('romM')[R.m]}; }
+      if(k==='rhb') return {k,l:a&&window.RHB_TX&&RHB_TX.p[a]?RHB_TX.p[a].t:tx('tb_rhb')};
+      if(k==='test') return {k,l:stT(a)[0]||a};
+      if(k==='maps'||k==='print') return {k,l:tx('tb_maps')+(a&&tx('mapT')[a]?': '+tx('mapT')[a]:'')};
+      const F=tx('obF')||{}; if(k==='case'||k==='quiz'||k==='loc') return {k,l:(F[k]||[0,k])[1]};
+      if(k==='les'){ const nm=nowEl.hidden?'':(nowTxt.querySelector('b')||{}).textContent; return {k,l:(F.les||[0,''])[1]+(nm?': '+nm:'')}; }
+    }catch(e){}
+    return null; }
+  let recT=0;
+  window.__recNote=h=>{ clearTimeout(recT); recT=setTimeout(()=>{ favSync(); const L=hashLabel(h); if(!L) return; REC=REC.filter(x=>x.h!==h); REC.unshift({h,l:L.l,k:L.k}); REC=REC.slice(0,15); save(); },700); };
+  const favBtn=$('favBtn');
+  function favSync(){ const h=location.hash.slice(1), on=!!h&&FAV.some(x=>x.h===h); favBtn.setAttribute('aria-pressed',on); favBtn.textContent=on?'★':'☆'; const t=tx(on?'favDel':'favAdd'); favBtn.title=t; favBtn.setAttribute('aria-label',t); }
+  favBtn.addEventListener('click',()=>{ const h=location.hash.slice(1); const L=h&&hashLabel(h); if(!L){ toast(tx('favNone')); return; }
+    if(FAV.some(x=>x.h===h)){ FAV=FAV.filter(x=>x.h!==h); toast(tx('favRm')); } else { FAV.unshift({h,l:L.l,k:L.k}); toast(tx('favSaved')+': '+L.l); } save(); favSync(); });
+  addEventListener('hashchange',favSync); favSync();
+  function go(h){ document.querySelectorAll('dialog[open]').forEach(d=>d.close()); let v; try{ v=decodeURIComponent(h); }catch(e){ v=h; }
+    if(byId[v]){ exitAll(); window.selectRoot(v); setHash(v); sheetUp(); return; }
+    const k=v.split('=')[0]; if(['m','n'].includes(k)) exitAll(); applyHash(h); if(['rom','rhb','test','maps','print','les','case','quiz','loc'].includes(k)) sheetUp(); tabSync(); }
+  const favDlg=$('favDlg'), favW=$('favW');
+  const row=(x,rm)=>`<div class="fvi"><button type="button" class="go" data-h="${esc(x.h)}">${KI[x.k]||'•'} ${esc(x.l)}</button>${rm?`<button type="button" class="rm" data-rm="${esc(x.h)}" aria-label="${esc(tx('favDel'))}">✕</button>`:''}</div>`;
+  function favOpen(){ favW.innerHTML=`<h2 id="favT">${esc(tx('mrFav'))}</h2><h3>${esc(tx('favH'))}</h3><div class="fvl">${FAV.length?FAV.map(x=>row(x,1)).join(''):`<p class="fvn">${esc(tx('favNone'))}</p>`}</div>
+    <h3>${esc(tx('recH'))}</h3><div class="fvl">${REC.length?REC.map(x=>row(x,0)).join(''):`<p class="fvn">${esc(tx('recNone'))}</p>`}</div><div class="fbbtns"><button type="button" class="vb" data-x="1">${esc(tx('mrClose'))}</button></div>`; dlgOpen(favDlg); }
+  favW.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.x){ favDlg.close(); return; }
+    if(b.dataset.rm){ FAV=FAV.filter(x=>x.h!==b.dataset.rm); save(); favSync(); favOpen(); return; } if(b.dataset.h) go(b.dataset.h); });
+  window.favOpen=favOpen;
+
+  // ---- Αρχική: «Τι θέλεις να κάνεις;» ----
+  const homeDlg=$('homeDlg'), homeW=$('homeW');
+  function homeOpen(){ const HM=tx('hm')||{}, last=REC.find(x=>x.h!==location.hash.slice(1))||REC[0];
+    homeW.innerHTML=`<h2 id="homeT">${esc(tx('hmT'))}</h2><p class="fbi">${esc(tx('hmSub'))}</p>
+    ${last?`<button type="button" class="hmc" data-h="${esc(last.h)}">↩ ${esc(tx('hmCont',last.l))}</button>`:''}
+    <div class="hmg">${Object.keys(HM).map(k=>`<button type="button" class="hmt" data-a="${k}"><span class="oi" aria-hidden="true">${HM[k][0]}</span><b>${esc(HM[k][1])}</b><span>${esc(HM[k][2])}</span></button>`).join('')}</div>
+    <label class="hmf"><input type="checkbox" id="hmShow"${LS.get('v3dHome')==='0'?'':' checked'}> ${esc(tx('hmShow'))}</label>
+    <div class="fbbtns"><button type="button" class="vb" data-x="1">${esc(tx('mrClose'))}</button></div>`; dlgOpen(homeDlg); }
+  homeW.addEventListener('change',e=>{ if(e.target.id==='hmShow') LS.set('v3dHome',e.target.checked?'1':'0'); });
+  homeW.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.x){ homeDlg.close(); return; } if(b.dataset.h){ go(b.dataset.h); return; }
+    const a=b.dataset.a; if(!a) return; homeDlg.close();
+    ({ root:()=>$('rootBtn').click(), mus:()=>setTimeout(()=>{ srIn.focus(); },80), bones:()=>{ exitAll(); bonesMode(); }, rom:()=>{ exitAll('rom'); romShow(romLast); detSet(true); },
+       prac:()=>tabGo('prac'), loc:()=>{ exitAll('prac'); locShow(); detSet(true); }, maps:()=>tabGo('maps'), rhb:()=>tabGo('rhb'), ask:()=>$('askBtn').click() })[a](); });
+  window.homeOpen=homeOpen;
+  if(LS.get('v3dOb')&&LS.get('v3dHome')!=='0'&&!window.__deep&&!/[?&](notour|shot|nohome)=/.test(location.search)) setTimeout(()=>{ if(!document.querySelector('dialog[open]')&&!document.getElementById('obTour')) homeOpen(); },1400);
+
+  // ---- Αναζήτηση για όλα: ρίζες, μύες, νεύρα, τένοντες, διαμερίσματα, οστά, αρθρώσεις, κινήσεις, τεστ, αποκατάσταση, χάρτες, εργαλεία ----
+  const srIn=$('musSearch'), srRes=$('srRes'); srIn.placeholder=tx('srPh'); srIn.setAttribute('aria-label',tx('srPh')); srIn.removeAttribute('list');
+  let IDX=null, idxT=0, srSel=-1, srList=[];
+  const K=k=>(tx('srK')||{})[k]||k;
+  function build(){ const out=[], add=(k,ic,t,sub,go,alt)=>out.push({k,ic,t,sub,go,f:fold(t+' '+(alt||''))});
+    IDS.forEach(id=>{ const d=byId[id]; add('root','🧬',d.gr+(d.gr!==id?' ('+id+')':''),ordName(id).trim(),()=>{ exitAll(); window.selectRoot(id); setHash(id); sheetUp(); },id); });
+    MUSC.forEach(i=>add('mus','💪',i.nm,K('mus'),()=>{ exitAll(); window.__srchGo(i.nm); },(i.en||'')+' '+enOf(i)));
+    Object.values(NBY).forEach(n=>add('nerve','⚡',n.nm,K('nerve'),()=>{ exitAll(); window.__srchGo(n.nm); }));
+    (window.__TSRCH||[]).forEach(t=>add('tend','🦵',t[3],K('tend'),()=>{ exitAll(); window.__srchGo(t[3]); }));
+    COMP.forEach(([k])=>add('comp','🧩',tx('comp')[k][0],K('comp'),()=>{ exitAll(); compShow(k); }));
+    const seen=new Set(); BN.info.forEach((bi,ix)=>{ const nm=boneName(bi.name); if(!nm||seen.has(nm)) return; seen.add(nm); add('bone','🦴',nm,K('bone'),()=>boneGo(ix),bi.name.replace(/\b(right|left) ?/gi,'')); });
+    Object.entries(tx('joints')||{}).forEach(([k,t])=>add('joint','🦴',t,K('joint'),()=>{ exitAll(); jointShow(k); }));
+    ROMS.forEach(r=>add('rom','📐',tx('romJ')[r[1]]+': '+tx('romM')[r[2]],K('rom'),()=>{ exitAll('rom'); romShow(r[0]); detSet(true); }));
+    if(window.STX) STESTS.forEach(t=>{ const x=stT(t[0]); add('test','🧪',x[0],K('test')+(x[1]?' · '+x[1]:''),()=>{ exitAll('prac'); stShow(t[0]); detSet(true); },x[1]); });
+    if(window.RHB_TX) RHB_META.forEach(m=>add('rhb','🏋️',RHB_TX.p[m[0]].t,K('rhb'),()=>{ exitAll('rhb'); rhbShow(m[0]); detSet(true); }));
+    Object.entries(tx('mapT')||{}).forEach(([k,t])=>add('map','🗺️',t,K('map'),()=>{ exitAll('maps'); prnShow(k); detSet(true); }));
+    const F=tx('obF')||{}, TA={loc:()=>{ exitAll('prac'); locShow(); }, case:()=>{ exitAll('prac'); caseShow(); }, quiz:()=>{ exitAll('prac'); qzShow(true); }, les:()=>{ exitAll('prac'); lesBtn.click(); }, listen:()=>{ $('listen').open=true; }, lay:()=>{ $('layers').open=true; }};
+    Object.keys(TA).forEach(k=>{ if(F[k]) add('tool',F[k][0],F[k][1],F[k][2],()=>{ TA[k](); if(['loc','case','quiz','les'].includes(k)) detSet(true); }); });
+    add('tool','📚',tx('mrLib'),K('tool'),libOpen); add('tool','⭐',tx('mrFav'),K('tool'),favOpen);
+    return out; }
+  const ORDK=['root','mus','nerve','bone','joint','rom','test','rhb','map','tend','comp','tool'];
+  function find(q){ const f=fold(q).trim(); if(!f) return []; const ws=f.split(/\s+/);
+    const sc=[]; for(const it of IDX){ let s=-1; if(it.f.startsWith(f)) s=0; else if(it.f.includes(' '+f)||it.f.includes('('+f)) s=1; else if(it.f.includes(f)) s=2; else if(ws.length>1&&ws.every(w=>it.f.includes(w))) s=3; if(s>=0) sc.push([s,ORDK.indexOf(it.k),it.t.length,it]); }
+    sc.sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]); return sc.slice(0,40).map(x=>x[3]); }
+  function render(){ const q=srIn.value; if(!q.trim()){ srRes.hidden=true; srIn.setAttribute('aria-expanded','false'); return; } if(!IDX) IDX=build();
+    srList=find(q); srSel=srList.length?0:-1;
+    srRes.innerHTML=srList.length?srList.map((it,i)=>`<button type="button" class="sri${i===srSel?' on':''}" role="option" data-i="${i}"><span class="si" aria-hidden="true">${it.ic}</span><span>${esc(it.t)}</span><small>${esc(K(it.k))}</small></button>`).join(''):`<div class="srno">${esc(tx('srNone'))}</div>`;
+    srRes.hidden=false; srIn.setAttribute('aria-expanded','true'); }
+  function pickIt(i){ const it=srList[i]; if(!it) return; srRes.hidden=true; srIn.value=''; srIn.blur(); document.querySelectorAll('dialog[open]').forEach(d=>d.close()); try{ it.go(); }catch(e){ console.warn(e); } tabSync(); }
+  srIn.addEventListener('focus',()=>{ stLoad(()=>{ IDX=null; if(srIn.value) render(); }); rhbLoad(()=>{ IDX=null; if(srIn.value) render(); }); if(srIn.value) render(); });
+  srIn.addEventListener('input',()=>{ clearTimeout(idxT); idxT=setTimeout(render,60); });
+  srIn.addEventListener('keydown',e=>{ if(e.key==='ArrowDown'||e.key==='ArrowUp'){ if(!srList.length) return; e.preventDefault(); srSel=(srSel+(e.key==='ArrowDown'?1:-1)+srList.length)%srList.length; srRes.querySelectorAll('.sri').forEach((b,i)=>b.classList.toggle('on',i===srSel)); const on=srRes.querySelector('.sri.on'); if(on) on.scrollIntoView({block:'nearest'}); }
+    else if(e.key==='Enter'){ e.preventDefault(); if(!srList.length&&srIn.value) render(); if(srList.length) pickIt(Math.max(0,srSel)); else if(srIn.value) window.__srchGo(srIn.value); }
+    else if(e.key==='Escape'){ srRes.hidden=true; srIn.blur(); } });
+  srRes.addEventListener('pointerdown',e=>e.preventDefault());
+  srRes.addEventListener('click',e=>{ const b=e.target.closest('.sri'); if(b) pickIt(+b.dataset.i); });
+  srIn.addEventListener('blur',()=>setTimeout(()=>{ srRes.hidden=true; srIn.setAttribute('aria-expanded','false'); },150));
+  document.addEventListener('langchange',()=>{ IDX=null; });
+  function boneGo(ix){ exitAll(); const bi=BN.info[ix]; ['lyMus','lySkin'].forEach(i=>{ const el=$(i); if(el.checked) el.click(); }); const lb=$('lyBone'); if(!lb.checked) lb.click();
+    const a=BN.geo.attributes.position, b=new THREE.Box3(), q=new THREE.Vector3(); for(let v=bi.v0;v<bi.v0+bi.vn;v+=3) b.expandByPoint(q.fromBufferAttribute(a,v));
+    focusBox(b.expandByScalar(0.03)); bonePick({b:ix,pt:b.getCenter(new THREE.Vector3())}); }
+
+  // ---- κινήσεις αφής: διπλό πάτημα για ζουμ εκεί, μικρή δόνηση στην επιλογή ----
+  { let last=null; renderer.domElement.addEventListener('pointerup',ev=>{ if(ev.pointerType==='mouse') return; const t=performance.now();
+      if(last&&t-last.t<320&&Math.hypot(ev.clientX-last.x,ev.clientY-last.y)<30){ last=null; const r=renderer.domElement.getBoundingClientRect();
+        ptr.set(((ev.clientX-r.left)/r.width)*2-1,-((ev.clientY-r.top)/r.height)*2+1); ray.setFromCamera(ptr,camera);
+        const tg=[G.mus.visible&&musMesh,G.bone.visible&&boneMesh,G.skin.visible&&skin].filter(Boolean), h=ray.intersectObjects(tg,false)[0];
+        if(h){ const d=camera.position.clone().sub(controls.target); const dist=Math.max(0.35,d.length()*0.5); flyTo(h.point.clone(),h.point.clone().addScaledVector(d.normalize(),dist),500); } return; }
+      last={t,x:ev.clientX,y:ev.clientY}; }); }
+  if(navigator.vibrate&&COARSE){ let was=true; new MutationObserver(()=>{ if(was&&!nowEl.hidden){ try{ navigator.vibrate(8); }catch(e){} } was=nowEl.hidden; }).observe(nowEl,{attributes:true,attributeFilter:['hidden']}); }
 }
 
 window.V3D={show};
