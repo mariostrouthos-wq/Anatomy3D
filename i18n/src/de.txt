@@ -2076,3 +2076,4 @@
 2076	Eileiter
 2077	Scheide (Vagina)
 2078	Haut (Frau)
+2079	Bänder

@@ -29,12 +29,43 @@
   try{ var th=localStorage.getItem('v3dTheme'); if(th==='light'||th==='dark') h.dataset.theme=th; var fz=localStorage.getItem('v3dFs'); if(fz&&fz!=='m') h.dataset.fs=fz; }catch(e){}
   window.I18N={ui:{},data:{}};
   if(/[?&]collect=1/.test(location.search)) window.__collect=new Set();
-  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=24"><\/script>');
+  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=25"><\/script>');
 })();
 </script>
 <script>
 /* Ελληνικό κείμενο της διεπαφής (πηγή για όλες τις μεταφράσεις στο i18n/src/ui.*.js) */
 const UI_EL={
+ srKlig:"Σύνδεσμος",
+ ligL:"Σύνδεσμος", lgOf:"Σύνδεσμοι της άρθρωσης:", lgTen:"Σύνδεσμοι που τεντώνονται σε αυτή την κίνηση:",
+ lgH:["Προσφύσεις","Λειτουργία","Τεντώνεται","Κάκωση","Κλινικά τεστ"],
+ lgSrc:"Πηγές: Gray's Anatomy· Moore, Clinically Oriented Anatomy· Neumann, Kinesiology of the Musculoskeletal System· Magee, Orthopedic Physical Assessment· StatPearls· Golanó και συν. 2010· Athwal και συν. 2020. Οι σύνδεσμοι είναι σχηματική απόδοση πάνω στα οστά του μοντέλου.",
+ lgT:"Οι σύνδεσμοι φαίνονται μπλε πάνω στα οστά. Πάτα έναν για προσφύσεις, λειτουργία, κάκωση και τεστ.",
+ lg:{
+  acl:["Πρόσθιος χιαστός σύνδεσμος (ΠΧΣ)","Lig. cruciatum anterius (ACL)","Από την πρόσθια μεσοκονδύλια περιοχή της κνήμης (μπροστά από το έσω μεσοκονδύλιο φύμα), προς τα πάνω, πίσω και έξω, στην οπίσθια έσω επιφάνεια του έξω μηριαίου κονδύλου. Δύο δεσμίδες: προσθιοέσω και οπισθιοέξω.","Κύριος περιορισμός της πρόσθιας μετατόπισης της κνήμης κάτω από το μηριαίο. Δευτερεύων περιορισμός της έσω στροφής κοντά στην έκταση.","Η οπισθιοέξω δεσμίδα τεντώνεται στην έκταση, η προσθιοέσω στην κάμψη. Περιορίζει την υπερέκταση.","Περίπου 70% χωρίς επαφή: απότομη αλλαγή κατεύθυνσης ή προσγείωση με το πόδι σταθερό, με βλαισότητα και στροφή. Συχνά μαζί με τον έσω μηνίσκο και τον έσω πλάγιο. 2 έως 7 φορές συχνότερα στις γυναίκες.","Lachman (το πιο ευαίσθητο), πρόσθιο συρτάρι στις 90°, pivot shift."],
+  pcl:["Οπίσθιος χιαστός σύνδεσμος (ΟΧΣ)","Lig. cruciatum posterius (PCL)","Από την οπίσθια μεσοκονδύλια περιοχή της κνήμης (περίπου 1 cm κάτω από τη γραμμή της άρθρωσης), προς τα πάνω και εμπρός, στην πρόσθια έξω επιφάνεια του έσω μηριαίου κονδύλου μέσα στον μεσοκονδύλιο βόθρο. Δεσμίδες: προσθιοέξω (μεγαλύτερη) και οπισθιοέσω.","Κύριος περιορισμός της οπίσθιας μετατόπισης της κνήμης. Περίπου διπλάσια αντοχή από τον ΠΧΣ. Δευτερεύων περιορισμός της στροφής στις 90° έως 120° κάμψης.","Η προσθιοέξω δεσμίδα τεντώνεται στην κάμψη. Περιορίζει την υπερκάμψη.","«Τραύμα ταμπλό»: χτύπημα στο πρόσθιο άνω μέρος της κνήμης με το γόνατο λυγισμένο, ή πτώση στο λυγισμένο γόνατο με το πόδι σε πελματιαία κάμψη. Έως 95% μαζί με άλλες κακώσεις.","Οπίσθιο συρτάρι στις 90° (το πιο ακριβές), σημείο οπίσθιας «βύθισης» (sag), δοκιμασία ενεργητικής σύσπασης τετρακεφάλου."],
+  mcl:["Έσω πλάγιος σύνδεσμος γόνατος","Lig. collaterale tibiale (MCL)","Επιπολής μοίρα: από το έσω επικόνδυλο του μηριαίου (1 έως 2 mm πάνω και πίσω του), κάθετα προς τα κάτω, στην έσω επιφάνεια της κνήμης περίπου 6 cm κάτω από τη γραμμή της άρθρωσης, κάτω από τον «χήνειο πόδα». Εν τω βάθει μοίρα: κοντές ίνες προς τον έσω μηνίσκο (μηνισκομηριαίες και μηνισκοκνημιαίες).","Κύριος περιορισμός της βλαισότητας (valgus) σε όλο το τόξο κάμψης. Το περιφερικό τμήμα και η εν τω βάθει μοίρα περιορίζουν και την έξω στροφή της κνήμης.","Τεντώνεται στην έκταση. Στις 30° κάμψης είναι ο κύριος σταθεροποιητής έναντι της βλαισότητας.","Ο συχνότερα τραυματιζόμενος σύνδεσμος του γόνατος: πλήγμα στην έξω πλευρά του γόνατος (βλαισότητα), ή χωρίς επαφή (σκι, αλλαγή κατεύθυνσης). Μαζί με ΠΧΣ και έσω μηνίσκο συνθέτει την «καταστροφική τριάδα».","Δοκιμασία βλαισότητας στις 30° (μεμονωμένη κάκωση) και στις 0° (συνοδός κάκωση χιαστού ή οπίσθιου θυλάκου). Βαθμοί: Ι κάτω από 5 mm, ΙΙ 5 έως 9 mm, ΙΙΙ 10 mm και πάνω."],
+  lcl:["Έξω πλάγιος σύνδεσμος γόνατος","Lig. collaterale fibulare (LCL)","Στρογγυλή χορδή από το έξω επικόνδυλο του μηριαίου (λίγο πίσω από την πρόσφυση του ιγνυακού), προς τα κάτω και πίσω, στην έξω επιφάνεια της κεφαλής της περόνης, όπου χωρίζει στα δύο τον τένοντα του δικέφαλου μηριαίου. Δεν συμφύεται με τον θύλακο ή τον έξω μηνίσκο.","Κύριος περιορισμός της ραιβότητας (varus) και, μαζί με την οπισθοέξω γωνία, της οπισθοέξω στροφής της κνήμης.","Τεντώνεται στην έκταση. Κύριος σταθεροποιητής από 0° έως 30° κάμψης, χαλαρώνει στη βαθύτερη κάμψη.","Πλήγμα στην έσω πλευρά του γόνατος (ραιβότητα) ή υπερέκταση χωρίς επαφή. Συχνά μαζί με την οπισθοέξω γωνία. Ελέγξτε το κοινό περονιαίο νεύρο.","Δοκιμασία ραιβότητας στις 0° και 30° (θετική μόνο στις 30° σημαίνει μεμονωμένη κάκωση), dial test, έξω στροφή και υπερέκταση (recurvatum), ανάστροφο pivot shift."],
+  patl:["Επιγονατιδικός σύνδεσμος","Lig. patellae","Από την κορυφή (κάτω πόλο) της επιγονατίδας στο κνημιαίο κύρτωμα. Συνέχεια του τένοντα του τετρακεφάλου, μήκος περίπου 4,5 cm (3 έως 6 cm). Πίσω του βρίσκεται το υποεπιγονατιδικό λιπώδες σώμα.","Μεταφέρει τη δύναμη του τετρακεφάλου στην κνήμη (μηχανισμός έκτασης) και κρατά το ύψος της επιγονατίδας.","Η τάση του αυξάνεται στην κάμψη με σύσπαση του τετρακεφάλου (προσγείωση, κάθισμα).","Τενοντοπάθεια («γόνατο του άλτη»), ρήξη σε έκκεντρη φόρτιση, νόσος Osgood–Schlatter στο κνημιαίο κύρτωμα στους εφήβους. Το μεσαίο τριτημόριο χρησιμοποιείται ως μόσχευμα ΠΧΣ.","Σε ρήξη: αδυναμία ενεργητικής ανύψωσης του τεντωμένου ποδιού και ψηλή επιγονατίδα. Τενοντοπάθεια: ψηλάφηση του κάτω πόλου, κάθισμα στο ένα πόδι σε κεκλιμένο επίπεδο."],
+  mpfl:["Έσω επιγονατιδομηριαίος σύνδεσμος","Lig. patellofemorale mediale (MPFL)","Από την περιοχή ανάμεσα στο φύμα του μεγάλου προσαγωγού και το έσω επικόνδυλο του μηριαίου, εγκάρσια προς τα εμπρός, στο άνω έσω χείλος της επιγονατίδας.","Κύριος περιορισμός της έξω μετατόπισης της επιγονατίδας (περίπου 50 έως 60% της αντίστασης), ιδίως στις πρώτες 0° έως 30° κάμψης, πριν η επιγονατίδα μπει στην τροχιλία.","Σημαντικότερος στην έκταση και στις πρώτες μοίρες κάμψης.","Σπάει σχεδόν πάντα στο πρώτο εξάρθρημα της επιγονατίδας προς τα έξω (στροφή με το πόδι σταθερό και βλαισότητα).","Δοκιμασία ανησυχίας (apprehension) της επιγονατίδας, έξω ολίσθηση της επιγονατίδας κατά τεταρτημόρια."],
+  atfl:["Πρόσθιος αστραγαλοπερονιαίος σύνδεσμος","Lig. talofibulare anterius (ATFL)","Από το πρόσθιο χείλος του έξω σφυρού (περίπου 1 cm πάνω από την κορυφή), οριζόντια προς τα εμπρός και μέσα, στον αυχένα του αστραγάλου μπροστά από την αρθρική επιφάνεια για το σφυρό. Συνήθως δύο δεσμίδες, πλάτος 6 έως 10 mm, μήκος περίπου 20 mm.","Περιορίζει την πρόσθια μετατόπιση και την έσω στροφή του αστραγάλου, και την πελματιαία κάμψη με αναστροφή.","Τεντώνεται στην πελματιαία κάμψη με αναστροφή (τότε γίνεται σχεδόν κάθετος).","Ο πιο αδύναμος και ο συχνότερα τραυματιζόμενος σύνδεσμος της ποδοκνημικής: αναστροφή με το πόδι σε πελματιαία κάμψη. Μόνος του στο 65 έως 73% των διαστρεμμάτων, μαζί με τον πτερνοπερονιαίο στο 20 έως 40%.","Πρόσθιο συρτάρι ποδοκνημικής (5 mm και πάνω ή διαφορά από την άλλη πλευρά), anterolateral drawer, ανάκλιση αστραγάλου σε πελματιαία κάμψη."],
+  cfl:["Πτερνοπερονιαίος σύνδεσμος","Lig. calcaneofibulare (CFL)","Στρογγυλή χορδή (διάμετρος 6 έως 8 mm, μήκος περίπου 20 mm) από το πρόσθιο χείλος της κορυφής του έξω σφυρού, προς τα κάτω και πίσω, στην έξω επιφάνεια της πτέρνας, πάνω και πίσω από το περονιαίο φύμα. Από πάνω του περνούν οι περονιαίοι τένοντες.","Ο μόνος σύνδεσμος που γεφυρώνει και την ποδοκνημική και την υπαστραγαλική άρθρωση. Περιορίζει την αναστροφή (ραιβότητα) της πτέρνας.","Τεντώνεται στη ραχιαία κάμψη με αναστροφή. Έχει κάποια τάση σε όλο το τόξο, χαλαρώνει στη βλαισότητα.","Αναστροφή με το πόδι σε ραχιαία κάμψη. Σχεδόν πάντα μαζί με τον πρόσθιο αστραγαλοπερονιαίο (μόνος του περίπου 2%). Αντοχή 2 έως 3,5 φορές μεγαλύτερη.","Ανάκλιση αστραγάλου (talar tilt) σε ραχιαία κάμψη: πάνω από 10° έως 15°, ή πάνω από 5° διαφορά από την άλλη πλευρά."],
+  ptfl:["Οπίσθιος αστραγαλοπερονιαίος σύνδεσμος","Lig. talofibulare posterius (PTFL)","Από τον βόθρο στην έσω επιφάνεια του έξω σφυρού, σχεδόν οριζόντια προς τα μέσα, στο οπίσθιο έξω φύμα του αστραγάλου (ή στο os trigonum). Ο ισχυρότερος από τους τρεις έξω συνδέσμους.","Περιορίζει την οπίσθια μετατόπιση και την έξω στροφή του αστραγάλου. Βοηθά στον περιορισμό της ραχιαίας κάμψης.","Τεντώνεται στη ραχιαία κάμψη. Χαλαρός στην ουδέτερη θέση και στην πελματιαία κάμψη.","Σπάνια τραυματίζεται, μόνο σε βαριές κακώσεις ή εξάρθρημα της ποδοκνημικής, μαζί με τους άλλους δύο.","Δεν υπάρχει ειδική δοκιμασία. Εκτίμηση με ακτινογραφίες φόρτισης και μαγνητική."],
+  aitfl:["Πρόσθιος κάτω κνημοπερονιαίος σύνδεσμος","Lig. tibiofibulare anterius (AITFL)","Από το πρόσθιο φύμα της κνήμης (περίπου 5 mm πάνω από την αρθρική επιφάνεια), λοξά προς τα κάτω και έξω, στο πρόσθιο χείλος του έξω σφυρού. Μαζί με τον οπίσθιο και τον μεσόστεο σύνδεσμο σχηματίζει τη συνδέσμωση.","Κρατά ενωμένες κνήμη και περόνη, ώστε η «λαβίδα» να αγκαλιάζει τον αστράγαλο. Επιτρέπει μικρή άνοδο και στροφή της περόνης στη ραχιαία κάμψη.","Τεντώνεται στη ραχιαία κάμψη (ο αστράγαλος είναι φαρδύτερος μπροστά και ανοίγει τη λαβίδα) και στην έξω στροφή του ποδιού.","«Ψηλό διάστρεμμα»: έξω στροφή του ποδιού με ραχιαία κάμψη. Αργή αποκατάσταση. Μπορεί να συνυπάρχει με κάταγμα της περόνης (Maisonneuve).","Squeeze test (συμπίεση κνήμης και περόνης στη μέση της κνήμης), δοκιμασία έξω στροφής (Kleiger), ραχιαία κάμψη με συμπίεση."],
+  delt:["Δελτοειδής σύνδεσμος","Lig. deltoideum (collaterale mediale)","Από την κορυφή και τα χείλη του έσω σφυρού, σε σχήμα βεντάλιας. Επιπολής στιβάδα: κνημοσκαφοειδής, κνημοελατηριακός, κνημοπτερνικός (στο υποστήριγμα του αστραγάλου). Εν τω βάθει στιβάδα: πρόσθιος και οπίσθιος κνημοαστραγαλικός (ο ισχυρότερος).","Περιορίζει την εκστροφή (βλαισότητα) και την έξω στροφή του αστραγάλου. Σταθεροποιεί την έσω πλευρά της ποδοκνημικής.","Οι πρόσθιες ίνες τεντώνονται στην πελματιαία κάμψη, οι οπίσθιες στη ραχιαία. Όλος τεντώνεται στην εκστροφή.","Εκστροφή και έξω στροφή του ποδιού, συχνά με κάταγμα του έξω σφυρού ή κάκωση της συνδέσμωσης. Σπανιότερα από τα έξω διαστρέμματα.","Δοκιμασία εκστροφής και έξω στροφής (Kleiger), διεύρυνση του έσω διαστήματος (medial clear space) στην ακτινογραφία φόρτισης."],
+  ilf:["Λαγονομηριαίος σύνδεσμος (Υ του Bigelow)","Lig. iliofemorale","Από την πρόσθια κάτω λαγόνια άκανθα και το παρακείμενο χείλος της κοτύλης, σαν ανεστραμμένο «Υ», στη διατροχαντήρια γραμμή του μηριαίου. Άνω (έξω) δεσμίδα παράλληλα με τον αυχένα, κάτω (έσω) δεσμίδα παράλληλα με τη διάφυση.","Ο ισχυρότερος σύνδεσμος του σώματος (πάνω από 350 kg). Περιορίζει την υπερέκταση. Η άνω δεσμίδα περιορίζει και την έξω στροφή και την προσαγωγή. Μας επιτρέπει να στεκόμαστε όρθιοι σχεδόν χωρίς μυϊκή δράση.","Τεντώνεται στην έκταση και στην έξω στροφή. Χαλαρώνει στην κάμψη.","Σπάνια τραυματίζεται λόγω αντοχής. Κινδυνεύει στο πρόσθιο εξάρθρημα του ισχίου. Στο οπίσθιο εξάρθρημα (90% των εξαρθρημάτων) συχνά μένει ακέραιος.","Δοκιμασία Thomas και FABER για τον πρόσθιο θύλακο. Πόνος στην παθητική υπερέκταση με έξω στροφή σε χαλάρωση ή βλάβη."],
+  pubf:["Ηβομηριαίος σύνδεσμος","Lig. pubofemorale","Από τον άνω κλάδο του ηβικού οστού και το λαγονοηβικό έπαρμα, προς τα κάτω και έξω, στο κάτω μέρος της διατροχαντήριας γραμμής, όπου ενώνεται με την κάτω δεσμίδα του λαγονομηριαίου.","Ενισχύει τον κάτω και πρόσθιο θύλακο. Περιορίζει την απαγωγή και την έκταση (και την έξω στροφή).","Τεντώνεται στην απαγωγή και στην έκταση με έξω στροφή.","Τραυματίζεται μαζί με τον θύλακο σε βίαιη απαγωγή ή στο πρόσθιο εξάρθρημα.","Δεν υπάρχει ειδική δοκιμασία. Παθητική απαγωγή και έκταση στο τέλος της τροχιάς."],
+  iscf:["Ισχιομηριαίος σύνδεσμος","Lig. ischiofemorale","Από το ισχιακό οστό, πίσω και κάτω από την κοτύλη, σπειροειδώς προς τα πάνω και έξω πίσω από τον αυχένα, στο άνω μέρος του αυχένα κοντά στον μείζονα τροχαντήρα. Οι βαθύτερες ίνες σχηματίζουν τη ζώνη (zona orbicularis).","Περιορίζει την έσω στροφή σε κάθε θέση και, με το ισχίο σε κάμψη, την προσαγωγή.","Τεντώνεται στην έσω στροφή και στην προσαγωγή με κάμψη.","Τραυματίζεται στο οπίσθιο εξάρθρημα (π.χ. τραύμα ταμπλό με το ισχίο σε κάμψη και προσαγωγή).","FADIR (κάμψη, προσαγωγή, έσω στροφή) για τον οπίσθιο θύλακο και ενδαρθρική παθολογία."],
+  ca:["Κορακοακρωμιακός σύνδεσμος","Lig. coracoacromiale","Τριγωνικός, από το έξω χείλος της κορακοειδούς απόφυσης στην κορυφή του ακρωμίου, μπροστά από την ακρωμιοκλειδική. Δύο περιφερικές δεσμίδες με λεπτότερο μέσο τμήμα.","Μαζί με το ακρώμιο και την κορακοειδή σχηματίζει την κορακοακρωμιακή «καμάρα», που προστατεύει την κεφαλή του βραχιονίου και εμποδίζει την άνοδό της.","Δεν συνδέει δύο κινούμενα οστά. Φορτίζεται όταν η κεφαλή ανεβαίνει (απαγωγή, ιδίως με ρήξη του στροφικού πετάλου).","Η πάχυνση ή η άκανθα στην πρόσφυσή του συμμετέχει στο σύνδρομο υπακρωμιακής πρόσκρουσης. Στην ακρωμιοπλαστική συχνά απελευθερώνεται.","Neer, Hawkins–Kennedy, επώδυνο τόξο (60° έως 120°) για υπακρωμιακή πρόσκρουση."],
+  chl:["Κορακοβραχιόνιος σύνδεσμος","Lig. coracohumerale","Από τη βάση της κορακοειδούς απόφυσης, πάνω από τον θύλακο στο «διάστημα του στροφικού πετάλου», στο μείζον και στο έλασσον βραχιόνιο όγκωμα, γεφυρώνοντας την αύλακα του δικέφαλου.","Περιορίζει την έξω στροφή με το χέρι στο πλάι και την κάτω μετατόπιση της κεφαλής. Σταθεροποιεί τον τένοντα της μακράς κεφαλής του δικέφαλου.","Τεντώνεται στην έξω στροφή σε προσαγωγή και στην έκταση.","Παχαίνει και ρικνώνεται στον «παγωμένο ώμο» (συμφυτική θυλακίτιδα), με χαρακτηριστική απώλεια της έξω στροφής.","Παθητική έξω στροφή με το χέρι στο πλάι (καψικό πρότυπο: έξω στροφή > απαγωγή > έσω στροφή)."],
+  trapz:["Τραπεζοειδής σύνδεσμος","Lig. trapezoideum (coracoclaviculare)","Πρόσθια και έξω μοίρα του κορακοκλειδικού: από την άνω επιφάνεια της κορακοειδούς απόφυσης, προς τα πάνω και έξω, στην τραπεζοειδή γραμμή της κάτω επιφάνειας της κλείδας.","Περιορίζει την οριζόντια μετατόπιση της κλείδας και τη συμπίεση της ακρωμιοκλειδικής. Με τον κωνοειδή κρεμά την ωμοπλάτη από την κλείδα.","Τεντώνεται όταν η ωμοπλάτη κατεβαίνει ή κινείται προς τα μέσα σε σχέση με την κλείδα.","Σπάει στα εξαρθρήματα της ακρωμιοκλειδικής βαθμού ΙΙΙ και πάνω (πτώση πάνω στον ώμο με το χέρι προσαγμένο).","Ψηλάφηση και «σημείο πλήκτρου πιάνου», οριζόντια προσαγωγή (cross-body), ακτινογραφία με βάρη."],
+  conoid:["Κωνοειδής σύνδεσμος","Lig. conoideum (coracoclaviculare)","Οπίσθια και έσω μοίρα του κορακοκλειδικού: από τη βάση («γόνατο») της κορακοειδούς απόφυσης, κάθετα προς τα πάνω, στο κωνοειδές φύμα της κάτω επιφάνειας της κλείδας. Σχήμα ανεστραμμένου κώνου.","Κύριος περιορισμός της άνω μετατόπισης της κλείδας σε σχέση με το ακρώμιο. Οδηγεί την οπίσθια στροφή της κλείδας όταν σηκώνουμε το χέρι.","Τεντώνεται στην ανύψωση του χεριού (στροφή της κλείδας) και όταν ο ώμος «πέφτει».","Σπάει στα εξαρθρήματα της ακρωμιοκλειδικής βαθμού ΙΙΙ έως VI, οπότε η κλείδα φαίνεται «ανεβασμένη».","«Σημείο πλήκτρου πιάνου», σύγκριση της κορακοκλειδικής απόστασης με την άλλη πλευρά στην ακτινογραφία."],
+  ac:["Ακρωμιοκλειδικός σύνδεσμος","Lig. acromioclaviculare","Πάχυνση του θυλάκου της ακρωμιοκλειδικής: από το έξω άκρο της κλείδας στην άνω επιφάνεια του ακρωμίου. Η άνω μοίρα είναι ισχυρότερη και πλέκεται με τις απονευρώσεις του τραπεζοειδούς μυός και του δελτοειδούς.","Κύριος περιορισμός της οριζόντιας (προσθιοπίσθιας) μετατόπισης της κλείδας πάνω στο ακρώμιο.","Τεντώνεται στην οριζόντια προσαγωγή και στην έκταση του ώμου.","Πτώση πάνω στον ώμο: από διάστρεμμα βαθμού Ι (μόνο αυτός) έως εξάρθρημα με ρήξη και του κορακοκλειδικού.","Ευαισθησία στην άρθρωση, οριζόντια προσαγωγή (cross-body), O'Brien (πόνος στην κορυφή του ώμου)."],
+  ucl:["Έσω πλάγιος (ωλένιος παράπλευρος) σύνδεσμος αγκώνα","Lig. collaterale ulnare (UCL)","Από το έσω επικόνδυλο του βραχιονίου. Πρόσθια δεσμίδα στο υψηλό φύμα (sublime tubercle) της κορωνοειδούς απόφυσης, οπίσθια δεσμίδα στο έσω χείλος του ωλεκράνου, εγκάρσια δεσμίδα ανάμεσά τους.","Κύριος περιορισμός της βλαισότητας (valgus) του αγκώνα, κυρίως η πρόσθια δεσμίδα από 20° έως 120° κάμψης.","Η πρόσθια δεσμίδα τεντώνεται σε όλο το τόξο, η οπίσθια στην κάμψη. Μέγιστη φόρτιση στη ρίψη πάνω από το κεφάλι.","Χρόνια υπερφόρτιση στους ρίπτες (μπέιζμπολ, ακόντιο, βόλεϊ) ή πτώση σε τεντωμένο χέρι. Συχνά συνυπάρχει ερεθισμός του ωλένιου νεύρου.","Δοκιμασία βλαισότητας στις 20° έως 30°, moving valgus stress test, milking manoeuvre."],
+  rcl:["Έξω πλάγιος (κερκιδικός παράπλευρος) σύνδεσμος αγκώνα","Lig. collaterale radiale (RCL)","Από το έξω επικόνδυλο του βραχιονίου, κάτω από τον κοινό τένοντα των εκτεινόντων, στον δακτυλιοειδή σύνδεσμο (όχι απευθείας στην κερκίδα).","Περιορίζει τη ραιβότητα (varus) του αγκώνα και σταθεροποιεί τον δακτυλιοειδή σύνδεσμο.","Τεντώνεται σε όλο το τόξο κάμψης με ραιβή φόρτιση.","Τραυματίζεται στα εξαρθρήματα του αγκώνα. Συμμετέχει στην έξω επικονδυλίτιδα (αγκώνας του τενίστα).","Δοκιμασία ραιβότητας στις 20° έως 30° κάμψης."],
+  lucl:["Έξω ωλένιος πλάγιος σύνδεσμος","Lig. collaterale ulnare laterale (LUCL)","Από το έξω επικόνδυλο, πίσω από την κεφαλή της κερκίδας, στην ακρολοφία του υπτιαστή της ωλένης.","Κύριος σταθεροποιητής έναντι της οπισθοέξω στροφικής αστάθειας: δεν αφήνει την κεφαλή της κερκίδας και το ωλέκρανο να ξεφύγουν προς τα πίσω από το βραχιόνιο.","Τεντώνεται στον υπτιασμό με βλαισή φόρτιση και έκταση.","Πτώση σε τεντωμένο χέρι σε υπτιασμό: η πρώτη δομή που σπάει στο οπίσθιο εξάρθρημα του αγκώνα. Μπορεί να τραυματιστεί και στο χειρουργείο της επικονδυλίτιδας.","Pivot shift αγκώνα (O'Driscoll), σήκωμα από καρέκλα με τα χέρια (chair push-up), push-up test."],
+  ann:["Δακτυλιοειδής σύνδεσμος κερκίδας","Lig. anulare radii","Ισχυρή ταινία που ξεκινά από το πρόσθιο χείλος της κερκιδικής εντομής της ωλένης, αγκαλιάζει την κεφαλή της κερκίδας και καταφύεται στο οπίσθιο χείλος της ίδιας εντομής. Σχηματίζει περίπου τα 4/5 του δακτυλίου.","Κρατά την κεφαλή της κερκίδας στην κερκιδική εντομή και της επιτρέπει να στρέφεται (πρηνισμός και υπτιασμός).","Η τάση του αλλάζει λίγο στον πρηνισμό και στον υπτιασμό. Δεν περιορίζει κάποια κίνηση.","«Αγκώνας της νταντάς» (υπεξάρθρημα της κεφαλής της κερκίδας) σε παιδιά 1 έως 4 ετών από απότομο τράβηγμα του χεριού. Στα κατάγματα Monteggia η κεφαλή βγαίνει από τον δακτύλιο.","Ιστορικό και στάση (χέρι σε πρηνισμό, το παιδί δεν το χρησιμοποιεί). Ανάταξη με υπτιασμό και κάμψη ή με υπερπρηνισμό."]
+ },
+
  tb_view:"3D", tb_maps:"Χάρτες", tb_prac:"Εξάσκηση", tb_rhb:"Αποκατάσταση", tb_more:"Περισσότερα",
  mrTools:"Εργαλεία", mrView:"Προβολή", mrSet:"Ρυθμίσεις", mrRom:"Εύρος κίνησης και ολισθήσεις", mrBones:"Οστά και αρθρώσεις", mrLib:"Βιβλιοθήκη", mrFav:"Αγαπημένα και πρόσφατα",
  mrLay:"Στρώματα και τομές", mrListen:"Ακρόαση χωρίς χέρια", mrHome:"Αρχική", mrFb:"Στείλε πρόταση", mrLang:"Γλώσσα", mrTheme:"Θέμα", mrSize:"Γράμματα", mrClose:"Κλείσιμο",
@@ -871,7 +902,7 @@ body.f3d.uioff .tb.views,body.f3d.uioff .layers,body.f3d.uioff .hint,body.f3d.ui
 .arth .ar .r i,.arth .ar .g i{display:inline-block;width:10px;height:10px;border-radius:50%}.arth .ar .r i{background:#ff9d3b}.arth .ar .g i{background:#3fa2ff}
 .arth dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:8px 0 0;font-size:14px}.arth dt{font-weight:700}.arth dd{margin:0}
 .arth .mob{font-style:italic}
-.bnbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.bnbtns .vb{height:auto;min-height:40px;padding:6px 12px}
+.bnbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.lgd{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:8px 0 2px;font-size:.92em;line-height:1.4}.lgd dt{font-weight:700;color:var(--muted,#6b7684);white-space:nowrap}.lgd dd{margin:0}.lgchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.lgchips .vb{height:auto;min-height:32px;padding:4px 10px;font-size:.88em}.lgchips .lbl{width:100%;font-size:.85em;color:var(--muted,#6b7684)}@media (max-width:520px){.lgd{grid-template-columns:1fr}.lgd dt{margin-top:4px}}.bnbtns .vb{height:auto;min-height:40px;padding:6px 12px}
 html[data-fs="l"] :is(.detail,.now,.fbd,.layers,.srres,.toast){zoom:1.12}
 html[data-fs="xl"] :is(.detail,.now,.fbd,.layers,.srres,.toast){zoom:1.25}
 html[data-fs="s"] :is(.detail,.now,.fbd,.layers,.srres){zoom:.92}
@@ -954,6 +985,7 @@ html[data-fs="s"] :is(.detail,.now,.fbd,.layers,.srres){zoom:.92}
         <label><input type="checkbox" id="lyMusOnly"> Μόνο οι μύες της ρίζας</label>
         <label><input type="checkbox" id="lyTend" checked> Τένοντες τονισμένοι (λευκό)</label>
         <label><input type="checkbox" id="lyBone" checked> Σκελετός</label>
+        <label><input type="checkbox" id="lyLig" checked> Σύνδεσμοι</label>
         <label><input type="checkbox" id="lyNerve" checked> Μυελός και ρίζες</label>
         <label><input type="checkbox" id="lyPN" checked> Περιφερικά νεύρα (πλέγματα και κλάδοι)</label>
         <label><input type="checkbox" id="lyPath" checked> Πορεία νεύρου και σημείο ASIA</label>
@@ -2601,6 +2633,7 @@ function applyHash(h){ h=(h||'').replace(/^#/,''); let v; try{ v=decodeURICompon
   if(k==='n'&&NBY[a]){ const lp=document.getElementById('lyPN'); if(!lp.checked) lp.click(); nervSelect(a); const n=NBY[a], b=new THREE.Box3(); (n.pts||n.segs.flat()).forEach(q=>b.expandByPoint(v3(rp(q)))); if(!b.isEmpty()) focusBox(b); return true; }
   if(k==='les'&&/^[nprc]:/.test(a)){ const [t,id]=a.split(':'); if((t==='n'&&(LES_UL.includes(id)||LES_LL.includes(id)))||(t==='p'&&LES_PL[id])||(t==='r'&&LES_R.includes(id))||(t==='c'&&LES_SC.includes(id))){ lesApply(a); return true; } return false; }
   if(k==='rom'&&ROMBY[a]){ romShow(a); return true; }
+  if(k==='lig'){ try{ if(LIGBY[a]){ ligGo(a); return true; } }catch(e){} return false; }
   if(k==='print'||k==='maps'){ prnShow(a); return true; }
   if(k==='rhb'){ rhbShow(a||null); return true; }
   if(k==='loc'){ locShow(); return true; }
@@ -3144,7 +3177,7 @@ function romSet(a){ if(!ROM) return; const R=ROMBY[ROM.key]; a=Math.max(0,Math.m
   const on=new Set(); R.list.forEach(x=>{ if(a>=x.from||!a&&!x.from) x.infos.forEach(i=>on.add(i)); });
   musLabs.clear(); MUSC.forEach(info=>{ const act=on.has(info); info.parts.forEach(p=>{ let mi=(R.ax||p.sg>=0)&&act?2:0; if(ROMMV==='none') mi=3; else if(ROMMV==='act'&&mi!==2) mi=3; setMat(p,mi); });
     if(act){ const p=info.parts.find(q=>q.sg>0)||info.parts[0]; musLabs.add(mkLabel(shortNm(info),'dim mus',p.c)); } });
-  arthUpd(a); const el=document.getElementById('romDeg'); if(el) el.textContent=a+'°'; const sl=document.getElementById('romSl'); if(sl&&+sl.value!==a) sl.value=a;
+  arthUpd(a); if(typeof ligTension==='function') ligTension(ROM.key,a/R.max); const el=document.getElementById('romDeg'); if(el) el.textContent=a+'°'; const sl=document.getElementById('romSl'); if(sl&&+sl.value!==a) sl.value=a;
   document.querySelectorAll('#romList li').forEach(li=>li.classList.toggle('on',a>=+li.dataset.from));
   document.querySelectorAll('#romPh li').forEach((li,k,all)=>li.classList.toggle('on',a>=+li.dataset.f&&(a<+li.dataset.t||k===all.length-1&&a>=+li.dataset.t)&&!(a===0&&k>0))); }
 function romShow(key){ if(LES) lesOff(); orgUnpick(); clearAttach(); if(PLAY) endPlay(); HOLD=[]; nervClear(); G.path.clear(); dynLabs.clear(); pulse=[]; nowEl.hidden=true;
@@ -3196,13 +3229,14 @@ function arthHtml(key){ const A=ARTH[key], R=ROMBY[key], S=tx('arS')||{}, D=tx('
     h+=`<p class="mob">${esc(tx('arMob',M[R.m],D[gl]))}</p>`; }
   const n=N[key]||(/^kn_/.test(key)?N.kn_flex:/^fa_/.test(key)?'':''); if(n) h+=`<p>${esc(n)}</p>`;
   if(J) h+=`<dl><dt>${esc(tx('arRest'))}</dt><dd>${esc(J[0])}</dd><dt>${esc(tx('arCpp'))}</dt><dd>${esc(J[1])}</dd><dt>${esc(tx('arCap'))}</dt><dd>${esc(J[2])}</dd></dl>`;
+  const lgs=typeof LIGD!=='undefined'?LIGD.filter(d=>d[2].includes(key)).map(d=>d[0]):[]; if(lgs.length) h+=`<div class="lgchips"><span class="lbl">${esc(tx('lgTen'))}</span>${lgs.map(i=>`<button type="button" class="vb lgc" data-lg="${i}">${esc(ligT(i)[0]||i)}</button>`).join('')}</div>`;
   if(!h) return '';
   return `<div class="arth"><h4>🦴 ${esc(tx('arH'))}</h4>${h}${A&&!/^fa_/.test(key)?`<p class="sysn">${esc(tx('arLeg'))}</p>`:''}<p class="sysn">${esc(tx('arSrc'))}</p></div>`; }
 const arG=new THREE.Group(); scene.add(arG); arG.visible=false; let arK=null;
 function arMk(col){ const a=new THREE.ArrowHelper(new THREE.Vector3(0,1,0),new THREE.Vector3(),0.07,col,0.024,0.018);
   a.traverse(o=>{ if(o.material){ o.material=o.material.clone(); o.material.depthTest=false; o.material.depthWrite=false; o.material.transparent=true; o.renderOrder=999; } }); return a; }
 const arRo=arMk(0xff9d3b), arGl=arMk(0x3fa2ff); arG.add(arRo,arGl);
-function arthOn(key){ arK=key&&ARTH[key]&&!/^fa_/.test(key)?key:null; arG.visible=!!arK; if(arK) arthUpd(ROM?ROM.a:0); }
+function arthOn(key){ arK=key&&ARTH[key]&&!/^fa_/.test(key)?key:null; arG.visible=!!arK; if(arK) arthUpd(ROM?ROM.a:0); else if(typeof ligTension==='function') ligTension(null,0); }
 function arthUpd(a){ if(!arK) return; const A=ARTH[arK], R=ROMBY[arK], c=v3(R.c), u=0.45+0.55*Math.min(1,(a||0)/R.max), L=0.08*u;
   const dr=A[3]==='spin'?null:v3(ARV[A[3]]).normalize(), dg=v3(ARV[A[4]]).normalize();
   const side=new THREE.Vector3().crossVectors(dg,Math.abs(dg.z)>0.8?new THREE.Vector3(0,1,0):new THREE.Vector3(0,0,1)).normalize().multiplyScalar(0.022);
@@ -3544,7 +3578,7 @@ controls.addEventListener('start',()=>{ anim=null; });
 /* ================= 13. Στρώματα ================= */
 const setOp=()=>{ const o=op.value/100; skinM.opacity=o; skinM.transparent=o<0.99; skinM.needsUpdate=true; }; op.addEventListener('input',setOp); setOp();
 const bind=(id,fn)=>{ const el=document.getElementById(id); el.addEventListener('change',()=>fn(el.checked)); fn(el.checked); };
-bind('lySkin',v=>G.skin.visible=v); bind('lyBone',v=>G.bone.visible=v); bind('lyNerve',v=>G.nerve.visible=v);
+bind('lySkin',v=>G.skin.visible=v); bind('lyBone',v=>G.bone.visible=v); bind('lyLig',v=>{ if(G.lig) G.lig.visible=v; }); bind('lyNerve',v=>G.nerve.visible=v);
 bind('lyPath',v=>G.path.visible=v); bind('lyLab',v=>{ G.lab.visible=v; document.getElementById('labels').style.display=v?'':'none'; });
 const dermLabs=new THREE.Group(); G.lab.add(dermLabs);
 function syncDermLabs(){ dermLabs.clear(); if(!allMode) return; Object.keys(KP).forEach(id=>{ const k=KP[id]; const p=k.p.clone().addScaledVector(k.n,0.004); const L=mkLabel(byId[id].gr,'derm',p); L.userData.n=k.n.clone(); dermLabs.add(L); }); }
@@ -3633,7 +3667,7 @@ function boneInfo(h){ const bi=BN.info[h.b], nm=boneName(bi.name), sg=Math.abs(b
 function bonePick(h){ orgUnpick(); if(PLAY) endPlay(); nervClear(); clearAttach(); joints(); const I=boneInfo(h), col=BN.geo.attributes.color;
   for(let v=I.bi.v0;v<I.bi.v0+I.bi.vn;v++){ col.setXYZ(v,BSEL.r,BSEL.g,BSEL.b); attDirty.push(v); } col.needsUpdate=true;
   nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true;
-  nowTxt.innerHTML=`<b>${esc(I.nm)}</b>${I.en?` <span class="en">${esc(I.en)}</span>`:''}${sideTxt(I.sg)} · ${tx('boneL')}${I.J?` · ${tx('jointL')}: <b class="jt">${esc(tx('joints')[I.J.k])}</b>`:''}<span class="bnbtns">${G.mus.visible?`<button type="button" class="vb" data-bn="clr" title="${esc(tx('bnClearT'))}">${esc(tx('bnClear'))}</button>`:''}${I.J&&JROM[I.J.k]?`<button type="button" class="vb" data-bn="mv" data-k="${JROM[I.J.k]}">${esc(tx('bnMove'))}</button>`:''}</span>`; BNPT=(I.J?I.J.p:h.pt).clone();
+  nowTxt.innerHTML=`<b>${esc(I.nm)}</b>${I.en?` <span class="en">${esc(I.en)}</span>`:''}${sideTxt(I.sg)} · ${tx('boneL')}${I.J?` · ${tx('jointL')}: <b class="jt">${esc(tx('joints')[I.J.k])}</b>`:''}<span class="bnbtns">${G.mus.visible?`<button type="button" class="vb" data-bn="clr" title="${esc(tx('bnClearT'))}">${esc(tx('bnClear'))}</button>`:''}${I.J&&JROM[I.J.k]?`<button type="button" class="vb" data-bn="mv" data-k="${JROM[I.J.k]}">${esc(tx('bnMove'))}</button>`:''}</span>${I.J&&typeof ligsOfJoint==='function'?ligJointHtml(I.J.k):''}`; BNPT=(I.J?I.J.p:h.pt).clone();
   if(voiceOn&&!LN&&spkReady) say([clean(I.nm)+'.',I.J?tx('jointL')+': '+clean(tx('joints')[I.J.k])+'.':''].filter(Boolean)); }
 // Καθαρή άρθρωση: κρύβει μόνο τους μύες που περνούν κοντά στην άρθρωση (με «Αναίρεση» / «Εμφάνιση όλων»), ώστε να φαίνονται τα οστά χωρίς να σβήσεις όλους τους μύες
 const JROM={sho:'sh_abd',elb:'el_flex',wri:'wr_flex',hip:'hip_flex',kne:'kn_flex',pf:'kn_flex',ank:'an_df',ao:'neck_flex',aa:'neck_rot'};
@@ -3647,17 +3681,127 @@ function jointClear(pt,rad){ if(!pt) return 0; rad=rad||0.1; const a=MU.geo.attr
 function jointShow(k){ const J=joints().filter(j=>j.k===k).sort((a,b)=>b.p.x-a.p.x)[0]; if(!J) return; if(typeof romOff==='function') romOff(); if(PLAY) endPlay(); orgUnpick(); clearAttach(); nervClear();
   BNPT=J.p.clone(); jointClear(BNPT);
   nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true;
-  nowTxt.innerHTML=`<b>${esc(tx('joints')[k])}</b> · ${tx('jointL')}<span class="bnbtns">${JROM[k]?`<button type="button" class="vb" data-bn="mv" data-k="${JROM[k]}">${esc(tx('bnMove'))}</button>`:''}</span>`; }
+  nowTxt.innerHTML=`<b>${esc(tx('joints')[k])}</b> · ${tx('jointL')}<span class="bnbtns">${JROM[k]?`<button type="button" class="vb" data-bn="mv" data-k="${JROM[k]}">${esc(tx('bnMove'))}</button>`:''}</span>${ligJointHtml(k)}`; }
 function bonesMode(){ if(typeof romOff==='function') romOff(); ['lyMus','lySkin'].forEach(i=>{ const el=document.getElementById(i); if(el.checked) el.click(); }); const lb=document.getElementById('lyBone'); if(!lb.checked) lb.click();
-  if(window.toast) toast(tx('bnT'),4200); }
+  const ll=document.getElementById('lyLig'); if(ll&&!ll.checked) ll.click(); if(window.toast) toast(tx('bnT')+' '+tx('lgT'),5200); }
 nowTxt.addEventListener('click',e=>{ const b=e.target.closest('[data-bn]'); if(!b) return; e.stopPropagation();
   if(b.dataset.bn==='clr'){ jointClear(BNPT); b.remove(); }
   else if(b.dataset.bn==='mv'){ ROMMV='act'; const lm=document.getElementById('lyMus'); if(!lm.checked) lm.click(); romShow(b.dataset.k); if(typeof detSet==='function') detSet(true); } });
+/* ================= 11ζ3. Σύνδεσμοι (σχηματικές ταινίες πάνω στα οστά, ακολουθούν την κίνηση) ================= */
+// Προσφύσεις κατά Gray's Anatomy, StatPearls (ACL, MCL, Hip), Golanó 2010 (ποδοκνημική), Athwal 2020 (MCL), Physiopedia/Kenhub.
+// Συντεταγμένες για τη δεξιά πλευρά του μοντέλου (x<0)· καθρεφτίζονται. Κάθε σημείο «κουμπώνει» στην πλησιέστερη επιφάνεια του οστού.
+// [id, άρθρωση, κινήσεις που περιορίζει (ROM), ταινίες: [οστό Α, σημείο Α, οστό Β, σημείο Β, μισό πλάτος, μισό πάχος, κύρτωση]]
+const LIGD=[
+ ['acl','kne',['kn_ext'],[['tibia',[-0.069,0.452,-0.001],'femur',[-0.081,0.47,-0.034],0.0045,0.0042,0]]],
+ ['pcl','kne',['kn_flex'],[['tibia',[-0.072,0.441,-0.041],'femur',[-0.063,0.469,-0.006],0.005,0.0048,0]]],
+ ['mcl','kne',['kn_ext'],[['femur',[-0.033,0.482,-0.022],'tibia',[-0.05,0.393,-0.01],0.0055,0.0013,0.006]]],
+ ['lcl','kne',['kn_ext'],[['femur',[-0.113,0.478,-0.023],'fibula',[-0.119,0.428,-0.032],0.0024,0.0022,0.004]]],
+ ['patl','pf',['kn_flex'],[['patella',[-0.083,0.443,0.012],'tibia',[-0.085,0.414,0.014],0.011,0.0025,0.004]]],
+ ['mpfl','pf',[],[['femur',[-0.035,0.49,-0.024],'patella',[-0.065,0.47,0.014],0.004,0.0012,0.006]]],
+ ['atfl','ank',['an_pf','an_inv'],[['fibula',[-0.093,0.065,-0.028],'talus',[-0.083,0.062,-0.006],0.0038,0.0013,0.002]]],
+ ['cfl','ank',['an_inv','an_df'],[['fibula',[-0.097,0.056,-0.04],'calcaneus',[-0.098,0.03,-0.056],0.003,0.0028,0.004]]],
+ ['ptfl','ank',['an_df'],[['fibula',[-0.09,0.068,-0.048],'talus',[-0.072,0.058,-0.05],0.004,0.002,0.002]]],
+ ['aitfl','ank',['an_df'],[['tibia',[-0.083,0.092,-0.012],'fibula',[-0.095,0.078,-0.028],0.005,0.0012,0.002]]],
+ ['delt','ank',['an_ev'],[['tibia',[-0.047,0.076,-0.024],'calcaneus',[-0.05,0.043,-0.036],0.0042,0.0013,0.003],
+   ['tibia',[-0.047,0.077,-0.016],'talus',[-0.056,0.06,0.0],0.004,0.0013,0.003],['tibia',[-0.048,0.076,-0.03],'talus',[-0.058,0.055,-0.045],0.004,0.0013,0.003]]],
+ ['ilf','hip',['hip_ext','hip_er'],[['hip bone',[-0.122,0.952,0.022],'femur',[-0.132,0.882,0.0],0.007,0.0025,0.014],['hip bone',[-0.115,0.948,0.025],'femur',[-0.108,0.842,-0.004],0.006,0.0025,0.014]]],
+ ['pubf','hip',['hip_abd','hip_ext'],[['hip bone',[-0.078,0.915,0.025],'femur',[-0.103,0.85,-0.01],0.005,0.002,0.012]]],
+ ['iscf','hip',['hip_ir'],[['hip bone',[-0.088,0.885,-0.05],'femur',[-0.132,0.895,-0.022],0.006,0.002,0.012]]],
+ ['ca','sho',[],[['scapula',[-0.136,1.403,-0.002],'scapula',[-0.157,1.423,-0.022],0.006,0.0012,0.004]]],
+ ['chl','sho',['sh_er','sh_ext'],[['scapula',[-0.137,1.4,-0.008],'humerus',[-0.183,1.405,-0.015],0.0045,0.0015,0.008]]],
+ ['trapz','ac',[],[['scapula',[-0.133,1.408,-0.01],'clavicle',[-0.138,1.423,-0.03],0.004,0.0018,0.002]]],
+ ['conoid','ac',[],[['scapula',[-0.128,1.404,-0.018],'clavicle',[-0.128,1.422,-0.037],0.003,0.0018,0.002]]],
+ ['ac','ac',[],[['clavicle',[-0.146,1.431,-0.03],'scapula',[-0.153,1.428,-0.034],0.004,0.0012,0.002]]],
+ ['ucl','elb',['el_flex','el_ext'],[['humerus',[-0.18,1.127,-0.03],'ulna',[-0.199,1.098,-0.024],0.003,0.0018,0.003],['humerus',[-0.181,1.124,-0.04],'ulna',[-0.2,1.115,-0.047],0.004,0.0012,0.003]]],
+ ['rcl','elb',[],[['humerus',[-0.241,1.13,-0.034],'radius',[-0.243,1.104,-0.03],0.003,0.0012,0.002]]],
+ ['lucl','elb',[],[['humerus',[-0.24,1.128,-0.038],'ulna',[-0.222,1.08,-0.04],0.0025,0.0015,0.006]]],
+ ['ann','elb',[],'ring']];
+const LIGBY={}; LIGD.forEach(d=>LIGBY[d[0]]=d);
+G.lig=new THREE.Group(); scene.add(G.lig); G.lig.visible=document.getElementById('lyLig').checked; const LIGM=[]; let ligSel=null;
+const ligTex=(()=>{ const c=document.createElement('canvas'); c.width=8; c.height=128; const g=c.getContext('2d'); g.fillStyle='#ffffff'; g.fillRect(0,0,8,128);
+  for(let y=0;y<128;y++){ const v=0.78+0.22*Math.random(); g.fillStyle=`rgba(${Math.round(150*v)},${Math.round(140*v)},${Math.round(120*v)},${0.25+0.4*Math.random()*(y%3?0.5:1)})`; g.fillRect(0,y,8,1); }
+  const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(1,2); t.colorSpace=THREE.SRGBColorSpace; return t; })();
+const LIGC=new THREE.Color(0xc9dce8), LIGT=new THREE.Color(0xff9d3b), LIGS=new THREE.Color(0x5ab8ff);
+function ligPart(bone,sg){ return BN.info.findIndex((p,i)=>boneBase[i]===bone&&Math.sign(p.c.x)===sg); }
+const _ta=new THREE.Vector3(), _tb=new THREE.Vector3(), _tc=new THREE.Vector3(), _tq=new THREE.Vector3(), _tri=new THREE.Triangle();
+// το δέντρο BVH αναδιατάσσει τα τρίγωνα: τα τρίγωνα κάθε οστού συλλέγονται μία φορά από τις κορυφές του
+let LIGTRI=null;
+function ligTris(pi){ if(!LIGTRI){ LIGTRI={}; const X=BN.geo.index, need=new Map(); [-1,1].forEach(sg=>LIGD.forEach(d=>{ if(d[3]==='ring') return; d[3].forEach(b=>[b[0],b[2]].forEach(n=>{ const i=ligPart(n,sg); if(i>=0) need.set(i,BN.info[i]); })); }));
+    need.forEach((I,i)=>LIGTRI[i]=[]); const ent=[...need.entries()];
+    for(let k=0;k<X.count;k+=3){ const v=X.getX(k); for(const [i,I] of ent) if(v>=I.v0&&v<I.v0+I.vn){ LIGTRI[i].push(v,X.getX(k+1),X.getX(k+2)); break; } } }
+  return LIGTRI[pi]||[]; }
+function ligSnap(pi,t){ const P=BN.geo.attributes.position, T=ligTris(pi); let bd=1e9; const best=new THREE.Vector3(), n=new THREE.Vector3();
+  for(let k=0;k<T.length;k+=3){ _ta.fromBufferAttribute(P,T[k]); _tb.fromBufferAttribute(P,T[k+1]); _tc.fromBufferAttribute(P,T[k+2]); _tri.set(_ta,_tb,_tc);
+    _tri.closestPointToPoint(t,_tq); const d=_tq.distanceToSquared(t); if(d<bd){ bd=d; best.copy(_tq); _tri.getNormal(n); } }
+  return {p:best,n:n.clone()}; }
+// ταινία: ελλειπτική διατομή κατά μήκος καμπύλης· ίνες στην υφή, φαρδαίνει λίγο στις προσφύσεις
+function ligBand(pts,nrm,w,th,segA,segB,closed){ const N=pts.length, S=12, pos=[], uv=[], si=[], sw=[], idx=[]; const t=new THREE.Vector3(), b=new THREE.Vector3(), n=new THREE.Vector3();
+  for(let i=0;i<N;i++){ const u=i/(N-1); if(closed) t.copy(pts[(i+1)%N]).sub(pts[(i-1+N)%N]); else t.copy(pts[Math.min(N-1,i+1)]).sub(pts[Math.max(0,i-1)]); t.normalize();
+    n.copy(nrm[i]).addScaledVector(t,-nrm[i].dot(t)).normalize(); b.crossVectors(t,n).normalize(); const fl=closed?1:1+0.3*Math.pow(Math.abs(2*u-1),4), wb=closed?0:u*u*(3-2*u);
+    for(let j=0;j<=S;j++){ const a=j/S*Math.PI*2; const p=pts[i].clone().addScaledVector(b,Math.cos(a)*w*fl).addScaledVector(n,Math.sin(a)*th*(closed?1:(0.75+0.25*fl)));
+      pos.push(p.x,p.y,p.z); uv.push(j/S,u*Math.max(1,pts[0].distanceTo(pts[N-1])/0.02)); si.push(segA,segB,0,0); sw.push(1-wb,wb,0,0); } }
+  for(let i=0;i<N-1;i++) for(let j=0;j<S;j++){ const a=i*(S+1)+j, c=a+S+1; idx.push(a,c,a+1,a+1,c,c+1); }
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  g.setAttribute('skinIndex',new THREE.Uint16BufferAttribute(si,4)); g.setAttribute('skinWeight',new THREE.Float32BufferAttribute(sw,4)); g.setIndex(idx); g.computeVertexNormals(); return g; }
+function ligSeg(pi){ return BN.geo.attributes.skinIndex.getX(BN.info[pi].v0); }
+function ligBuild(){ const geos={};
+  [-1,1].forEach(sg=>LIGD.forEach(([id,,,bands])=>{ const list=[];
+    if(bands==='ring'){ const pr=ligPart('radius',sg); if(pr<0) return; const c=new THREE.Vector3(sg<0?-0.2316:0.2316,1.1035,-0.0292);
+      const pts=[], nrm=[]; for(let i=0;i<=32;i++){ const a=i/32*Math.PI*2, d=new THREE.Vector3(Math.cos(a),0,Math.sin(a)); pts.push(c.clone().addScaledVector(d,0.0118)); nrm.push(d); }
+      list.push(ligBand(pts,nrm,0.0045,0.0011,ligSeg(pr),ligSeg(pr),true)); }
+    else bands.forEach(([ba,pa,bb,pb,w,th,bu])=>{ const ia=ligPart(ba,sg), ib=ligPart(bb,sg); if(ia<0||ib<0) return; const m=sg<0?1:-1;
+      const A=ligSnap(ia,new THREE.Vector3(pa[0]*m,pa[1],pa[2])), B=ligSnap(ib,new THREE.Vector3(pb[0]*m,pb[1],pb[2]));
+      const nA=A.n, nB=B.n.clone(), nm=nA.clone().add(nB); if(nm.lengthSq()<1e-6) nm.set(0,0,1); nm.normalize();
+      const a=A.p.clone().addScaledVector(nA,th*0.7), b=B.p.clone().addScaledVector(nB,th*0.7), mid=a.clone().lerp(b,0.5).addScaledVector(nm,bu);
+      const cur=new THREE.QuadraticBezierCurve3(a,mid,b), pts=cur.getPoints(20);
+      const wrap=()=>{ for(let i=1;i<20;i++) for(const bi of [ia,ib]){ const q=ligSnap(bi,pts[i]), off=pts[i].clone().sub(q.p); if(off.dot(q.n)<th*1.2) pts[i].copy(q.p).addScaledVector(q.n,th*1.2); } };
+      const doWrap=bu>=0.003&&ia!==ib; if(doWrap) wrap();
+      const smooth=n=>{ for(let r=0;r<n;r++) for(let i=1;i<20;i++) pts[i].lerp(pts[i-1].clone().add(pts[i+1]).multiplyScalar(0.5),0.4); };
+      smooth(3); if(doWrap){ wrap(); smooth(3); wrap(); smooth(1); }
+      if(nA.dot(nB)<0) nB.negate();
+      const nrm=pts.map((_,i)=>{ const u=i/20; return nA.clone().lerp(nB,u).lerp(nm,Math.sin(Math.PI*u)).normalize(); });
+      list.push(ligBand(pts,nrm,w,th,ligSeg(ia),ligSeg(ib),false)); });
+    list.forEach(g=>{ const mat=new THREE.MeshStandardMaterial({color:LIGC.clone(),map:ligTex,roughness:0.36,metalness:0,emissive:0x000000});
+      const ms=new THREE.SkinnedMesh(g,mat); ms.frustumCulled=false; ms.bind(skeleton); ms.userData={lig:id,sg}; if(SHADOWS){ ms.castShadow=true; ms.receiveShadow=true; } G.lig.add(ms); LIGM.push(ms); }); })); }
+ligBuild();
+function ligPaint(){ const T=ligTen||{}; LIGM.forEach(m=>{ const id=m.userData.lig, sel=ligSel&&ligSel.id===id&&ligSel.sg===m.userData.sg, k=m.userData.sg>0?(T[id]||0):0;
+  m.material.color.copy(sel?LIGS:LIGC).lerp(LIGT,k); m.material.emissive.set(sel?0x0a84ff:k>0.05?0x7a3200:0x000000); m.material.emissiveIntensity=sel?1:k*0.8; }); }
+let ligTen=null;
+// στο Εύρος κίνησης: οι σύνδεσμοι που περιορίζουν την κίνηση «τεντώνονται» (πορτοκαλί) όσο πλησιάζει το τέλος της τροχιάς
+function ligTension(key,u){ ligTen={}; if(key) LIGD.forEach(d=>{ if(d[2].includes(key)) ligTen[d[0]]=Math.max(0,Math.min(1,(u-0.35)/0.65)); }); ligPaint(); }
+const ligT=id=>(tx('lg')||{})[id]||[];
+function ligsOfJoint(k){ return LIGD.filter(d=>d[1]===k||(k==='kne'&&d[1]==='pf')).map(d=>d[0]); }
+function ligChips(ids){ return ids.length?`<span class="lgchips">${ids.map(i=>`<button type="button" class="vb lgc" data-lg="${i}">${esc(ligT(i)[0]||i)}</button>`).join('')}</span>`:''; }
+function ligJointHtml(k){ const ids=ligsOfJoint(k); return ids.length?`<span class="lgchips"><span class="lbl">${esc(tx('lgOf'))}</span>${ids.map(i=>`<button type="button" class="vb lgc" data-lg="${i}">${esc(ligT(i)[0]||i)}</button>`).join('')}</span>`:''; }
+function ligCard(id,sg){ const L=ligT(id), d=LIGBY[id], J=tx('joints')[d[1]]||'', H=tx('lgH')||[];
+  const row=(h,v)=>v?`<dt>${esc(h)}</dt><dd>${esc(v)}</dd>`:''; const rk=d[2][0]||JROM[d[1]];
+  return `<b>${esc(L[0]||id)}</b>${L[1]?` <span class="en">${esc(L[1])}</span>`:''}${sideTxt(sg)} · ${esc(tx('ligL'))}${J?` · ${tx('jointL')}: <b class="jt">${esc(J)}</b>`:''}
+   <dl class="lgd">${row(H[0],L[2])}${row(H[1],L[3])}${row(H[2],L[4])}${row(H[3],L[5])}${row(H[4],L[6])}</dl>
+   <span class="bnbtns">${rk?`<button type="button" class="vb" data-bn="mv" data-k="${rk}">${esc(tx('bnMove'))}</button>`:''}</span><p class="sysn">${esc(tx('lgSrc'))}</p>`; }
+const LIGIN=new Set(['acl','pcl']);
+function ligXray(on){ boneM.transparent=on; boneM.opacity=on?0.42:1; boneM.depthWrite=!on; boneM.needsUpdate=true; }
+function ligPick(id,sg,pt){ orgUnpick(); if(PLAY) endPlay(); nervClear(); clearAttach(); ligSel={id,sg}; ligPaint(); ligXray(LIGIN.has(id));
+  nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true; nowTxt.innerHTML=ligCard(id,sg); if(pt) BNPT=pt.clone();
+  if(typeof setHash==='function') setHash('lig='+id);
+  if(voiceOn&&!LN&&spkReady){ const L=ligT(id); say([clean(L[0]||'')+'.',clean(L[3]||'')]); } }
+function ligUnsel(){ if(ligSel){ ligSel=null; ligPaint(); ligXray(false); } }
+new MutationObserver(()=>{ if(nowEl.hidden) ligUnsel(); }).observe(nowEl,{attributes:true,attributeFilter:['hidden']});
+// από την αναζήτηση/σύνδεσμο: μόνο σκελετός και σύνδεσμοι, εστίαση στον σύνδεσμο
+function ligGo(id){ if(!LIGBY[id]) return; if(typeof romOff==='function') romOff(); ['lyMus','lySkin'].forEach(i=>{ const el=document.getElementById(i); if(el.checked) el.click(); });
+  ['lyBone','lyLig'].forEach(i=>{ const el=document.getElementById(i); if(el&&!el.checked) el.click(); });
+  const ms=LIGM.filter(m=>m.userData.lig===id&&m.userData.sg>0); const box=new THREE.Box3(); ms.forEach(m=>{ m.geometry.computeBoundingBox(); box.union(m.geometry.boundingBox); });
+  if(!box.isEmpty()){ const c=box.getCenter(new THREE.Vector3()), v=LIGV[id]||'a', dir=new THREE.Vector3(v==='l'?1:v==='m'?-0.9:v==='am'?-0.45:0.35, v==='am'?0.05:0.18, v==='p'?-1:v==='l'||v==='m'?0.35:1).normalize();
+    flyTo(c,c.clone().addScaledVector(dir,0.2+box.getSize(new THREE.Vector3()).length()*1.6)); ligPick(id,1,c); } }
+// από πού φαίνεται καλύτερα κάθε σύνδεσμος (a εμπρός, p πίσω, l έξω, m έσω)
+const LIGV={acl:'am',pcl:'p',mcl:'m',lcl:'l',patl:'a',mpfl:'m',atfl:'l',cfl:'l',ptfl:'p',aitfl:'a',delt:'m',ilf:'a',pubf:'a',iscf:'p',ca:'a',chl:'a',trapz:'a',conoid:'p',ac:'a',ucl:'a',rcl:'l',lucl:'l',ann:'l'};
+nowTxt.addEventListener('click',e=>{ const b=e.target.closest('[data-lg]'); if(!b) return; e.stopPropagation(); ligGo(b.dataset.lg); });
+document.getElementById('detail').addEventListener('click',e=>{ const b=e.target.closest('[data-lg]'); if(!b) return; e.stopPropagation(); const id=b.dataset.lg;
+  if(ROM){ ligSel={id,sg:1}; ligPaint(); if(window.toast){ const L=ligT(id); toast((L[0]||id)+': '+(L[4]||''),5000); } } else ligGo(id); });
 const ray=new THREE.Raycaster(), ptr=new THREE.Vector2(); let hoverReq=false, lastEv=null, downAt=null;
 function pick(ev){ const r=renderer.domElement.getBoundingClientRect();
   ptr.set(((ev.clientX-r.left)/r.width)*2-1, -((ev.clientY-r.top)/r.height)*2+1); ray.setFromCamera(ptr,camera);
-  const targets=[]; if(G.nerve.visible) targets.push(...G.nerve.children.filter(m=>m.userData.root)); if(G.mus.visible) targets.push(musMesh); if(G.bone.visible) targets.push(boneMesh); if(orgMesh&&sysM.some(m=>m.visible)) targets.push(orgMesh); if(G.skin.visible) targets.push(skin);
-  const hits=ray.intersectObjects(targets,false).filter(h=>!(h.object===musMesh&&h.face&&h.face.materialIndex===3)&&!(h.object===orgMesh&&h.face&&!orgMesh.material[h.face.materialIndex].visible)); if(!hits.length){ if(G.pn.visible){ const nh=ray.intersectObjects(nervPick.children,false)[0]; if(nh) return {id:null, what:'nerve', nid:nh.object.userData.nerve}; } return null; }
+  const targets=[]; if(G.nerve.visible) targets.push(...G.nerve.children.filter(m=>m.userData.root)); if(G.mus.visible) targets.push(musMesh); if(G.bone.visible) targets.push(boneMesh); if(orgMesh&&sysM.some(m=>m.visible)) targets.push(orgMesh); if(G.skin.visible) targets.push(skin); const lh=G.lig&&G.lig.visible?ray.intersectObjects(LIGM,false)[0]:null;
+  const hits=ray.intersectObjects(targets,false).filter(h=>!(h.object===musMesh&&h.face&&h.face.materialIndex===3)&&!(h.object===orgMesh&&h.face&&!orgMesh.material[h.face.materialIndex].visible)); { const h0=hits.find(x=>x.object!==skin); if(lh&&(!h0||lh.distance<=h0.distance+0.002)) return {id:null, what:'lig', lig:lh.object.userData.lig, sg:lh.object.userData.sg, pt:lh.point}; } if(!hits.length){ if(G.pn.visible){ const nh=ray.intersectObjects(nervPick.children,false)[0]; if(nh) return {id:null, what:'nerve', nid:nh.object.userData.nerve}; } return null; }
   if(G.pn.visible){ const nh=ray.intersectObjects(nervPick.children,false)[0]; if(nh&&(nh.distance<=hits[0].distance+0.02||(hits[0].object===skin&&nh.distance-hits[0].distance<0.06))) return {id:null, what:'nerve', nid:nh.object.userData.nerve}; }
   const oh=hits.find(x=>x.object===orgMesh); if(oh&&(hits[0].object===orgMesh||hits[0].object===skin&&oh.distance-hits[0].distance<0.25)) return {id:null, what:'org', oi:orgOfFace(oh.faceIndex)};
   const hit=hits[0]; if(hit.object.userData.root) return {id:hit.object.userData.root, what:'root'};
@@ -3669,10 +3813,10 @@ function pick(ev){ const r=renderer.domElement.getBoundingClientRect();
 const musTip=p=>{ const mu=p.info, oi=oiT(mu); return `${PICKT?`<b>${tendName(mu,PICKT)}</b><br><i>${tx('belongsL')}</i> `:''}<b>${mu.nm}</b>${enSpan(mu)}${sideTxt(p.sg)}<br>${mu.actT}<br>${oi?`<span class="oi o">${tx('origin')}</span> ${oi[0]}<br><span class="oi i">${tx('insertion')}</span> ${oi[1]}<br>`:''}${mu.roots.length?tx('roots')+' '+rng(mu.roots)+' · ':''}${mu.nerveT}${mu.sch?`<br><i>${tx('schemTip')}</i>`:''}${mu.anim!=='none'?`<br><i>${tx('tapMove')}</i>`:''}`; };
 function hover(){ hoverReq=false; const ev=lastEv; if(!ev||PLAY) return; const h=pick(ev), r=viewerEl.getBoundingClientRect();
   if(!h){ tipEl.style.display='none'; renderer.domElement.style.cursor=''; return; }
-  let html=h.what==='bone'?(()=>{ const I=boneInfo(h); return `<b>${esc(I.nm)}</b>${sideTxt(I.sg)}${I.J?`<br>${tx('jointL')}: ${esc(tx('joints')[I.J.k])}`:''}<br><i>${tx('tapBone')}</i>`; })():h.what==='nerve'?`<b>${NBY[h.nid].nm}</b><br>${tx('roots')} ${rootsTxt(NBY[h.nid].roots)}<br><i>${tx('tapNerve')}</i>`:h.what==='org'?`<b>${ORG[h.oi].nm}</b>${sideTxt(ORG[h.oi].side)}<br>${SYS[ORG[h.oi].sys][0]}<br><i>${tx('tapSel')}</i>`:h.what==='mus'?musTip(h.mp):h.id?`<b>${byId[h.id].gr}</b> · ${h.what==='root'?tx('spRootL'):tx('dermL')} · ${REG[byId[h.id].plex].name}<br>${tx('tapSel')}`:tx('face');
+  let html=h.what==='lig'?(()=>{ const L=ligT(h.lig); return `<b>${esc(L[0]||h.lig)}</b>${sideTxt(h.sg)}<br>${esc(L[3]||'')}<br><i>${tx('tapBone')}</i>`; })():h.what==='bone'?(()=>{ const I=boneInfo(h); return `<b>${esc(I.nm)}</b>${sideTxt(I.sg)}${I.J?`<br>${tx('jointL')}: ${esc(tx('joints')[I.J.k])}`:''}<br><i>${tx('tapBone')}</i>`; })():h.what==='nerve'?`<b>${NBY[h.nid].nm}</b><br>${tx('roots')} ${rootsTxt(NBY[h.nid].roots)}<br><i>${tx('tapNerve')}</i>`:h.what==='org'?`<b>${ORG[h.oi].nm}</b>${sideTxt(ORG[h.oi].side)}<br>${SYS[ORG[h.oi].sys][0]}<br><i>${tx('tapSel')}</i>`:h.what==='mus'?musTip(h.mp):h.id?`<b>${byId[h.id].gr}</b> · ${h.what==='root'?tx('spRootL'):tx('dermL')} · ${REG[byId[h.id].plex].name}<br>${tx('tapSel')}`:tx('face');
   if(h.what==='skin'&&h.mp) html+='<hr style="border:0;border-top:1px solid #cfd6de;margin:6px 0">'+tx('beneath')+' '+musTip(h.mp);
   tipEl.innerHTML=html; tipEl.style.display='block'; tipEl.style.left=Math.min(ev.clientX-r.left+14,r.width-270)+'px'; tipEl.style.top=(ev.clientY-r.top+14)+'px';
-  renderer.domElement.style.cursor=(h.id||h.mp||h.what==='org'||h.what==='nerve'||h.what==='bone')?'pointer':''; }
+  renderer.domElement.style.cursor=(h.id||h.mp||h.what==='org'||h.what==='nerve'||h.what==='bone'||h.what==='lig')?'pointer':''; }
 renderer.domElement.addEventListener('pointermove',ev=>{ if(ev.pointerType!=='mouse') return; lastEv=ev; if(!hoverReq){hoverReq=true; requestAnimationFrame(hover);} });
 renderer.domElement.addEventListener('pointerleave',()=>{ tipEl.style.display='none'; lastEv=null; });
 renderer.domElement.addEventListener('pointerdown',ev=>{ downAt=[ev.clientX,ev.clientY]; });
@@ -3683,6 +3827,8 @@ renderer.domElement.addEventListener('pointerup',ev=>{ if(!downAt) return; const
   if(LES&&LES[0]==='z'){ const h=pick(ev); if(h&&h.mp) qzTap(h.mp); return; }
   if(LES&&LES[0]==='l'&&LOC.tap!=='off'){ locTap(ev); return; }
   if(PLAY) endPlay(); const h=pick(ev);
+  if(!h||h.what!=='lig') ligUnsel();
+  if(h&&h.what==='lig'){ ligPick(h.lig,h.sg,h.pt); return; }
   if(h&&h.what==='nerve'){ nervSelect(h.nid); return; }
   if(h&&h.what==='org'){ orgPick(h.oi); return; }
   if(h&&h.what==='bone'){ bonePick(h); return; }
@@ -4367,6 +4513,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
     try{
       if(k==='m'){ const i=MUSC.find(i=>mslug(i)===a); return i&&{k,l:i.nm}; }
       if(k==='n'&&NBY[a]) return {k,l:NBY[a].nm};
+      if(k==='lig'&&LIGBY[a]) return {k,l:ligT(a)[0]||a};
       if(k==='rom'&&ROMBY[a]){ const R=ROMBY[a]; return {k,l:tx('romJ')[R.j]+': '+tx('romM')[R.m]}; }
       if(k==='rhb') return {k,l:a&&window.RHB_TX&&RHB_TX.p[a]?RHB_TX.p[a].t:tx('tb_rhb')};
       if(k==='test') return {k,l:stT(a)[0]||a};
@@ -4412,7 +4559,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   // ---- Αναζήτηση για όλα: ρίζες, μύες, νεύρα, τένοντες, διαμερίσματα, οστά, αρθρώσεις, κινήσεις, τεστ, αποκατάσταση, χάρτες, εργαλεία ----
   const srIn=$('musSearch'), srRes=$('srRes'); srIn.placeholder=tx('srPh'); srIn.setAttribute('aria-label',tx('srPh')); srIn.removeAttribute('list');
   let IDX=null, idxT=0, srSel=-1, srList=[];
-  const K=k=>(tx('srK')||{})[k]||k;
+  const K=k=>k==='lig'?tx('srKlig'):(tx('srK')||{})[k]||k;
   function build(){ const out=[], add=(k,ic,t,sub,go,alt)=>out.push({k,ic,t,sub,go,f:fold(t+' '+(alt||''))});
     IDS.forEach(id=>{ const d=byId[id]; add('root','🧬',d.gr+(d.gr!==id?' ('+id+')':''),ordName(id).trim(),()=>{ exitAll(); window.selectRoot(id); setHash(id); sheetUp(); },id); });
     MUSC.forEach(i=>add('mus','💪',i.nm,K('mus'),()=>{ exitAll(); window.__srchGo(i.nm); },(i.en||'')+' '+enOf(i)));
@@ -4421,6 +4568,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
     COMP.forEach(([k])=>add('comp','🧩',tx('comp')[k][0],K('comp'),()=>{ exitAll(); compShow(k); }));
     const seen=new Set(); BN.info.forEach((bi,ix)=>{ const nm=boneName(bi.name); if(!nm||seen.has(nm)) return; seen.add(nm); add('bone','🦴',nm,K('bone'),()=>boneGo(ix),bi.name.replace(/\b(right|left) ?/gi,'')); });
     Object.entries(tx('joints')||{}).forEach(([k,t])=>add('joint','🦴',t,K('joint'),()=>{ exitAll(); jointShow(k); }));
+    LIGD.forEach(d=>{ const L=ligT(d[0]); if(L[0]) add('lig','🔗',L[0],K('lig')+' · '+(tx('joints')[d[1]]||''),()=>{ exitAll(); ligGo(d[0]); },L[1]); });
     ROMS.forEach(r=>add('rom','📐',tx('romJ')[r[1]]+': '+tx('romM')[r[2]],K('rom'),()=>{ exitAll('rom'); romShow(r[0]); detSet(true); }));
     if(window.STX) STESTS.forEach(t=>{ const x=stT(t[0]); add('test','🧪',x[0],K('test')+(x[1]?' · '+x[1]:''),()=>{ exitAll('prac'); stShow(t[0]); detSet(true); },x[1]); });
     if(window.RHB_TX) RHB_META.forEach(m=>add('rhb','🏋️',RHB_TX.p[m[0]].t,K('rhb'),()=>{ exitAll('rhb'); rhbShow(m[0]); detSet(true); }));
@@ -4429,7 +4577,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
     Object.keys(TA).forEach(k=>{ if(F[k]) add('tool',F[k][0],F[k][1],F[k][2],()=>{ TA[k](); if(['loc','case','quiz','les'].includes(k)) detSet(true); }); });
     add('tool','📚',tx('mrLib'),K('tool'),libOpen); add('tool','⭐',tx('mrFav'),K('tool'),favOpen);
     return out; }
-  const ORDK=['root','mus','nerve','bone','joint','rom','test','rhb','map','tend','comp','tool'];
+  const ORDK=['root','mus','nerve','bone','joint','lig','rom','test','rhb','map','tend','comp','tool'];
   function find(q){ const f=fold(q).trim(); if(!f) return []; const ws=f.split(/\s+/);
     const sc=[]; for(const it of IDX){ let s=-1; if(it.f.startsWith(f)) s=0; else if(it.f.includes(' '+f)||it.f.includes('('+f)) s=1; else if(it.f.includes(f)) s=2; else if(ws.length>1&&ws.every(w=>it.f.includes(w))) s=3; if(s>=0) sc.push([s,ORDK.indexOf(it.k),it.t.length,it]); }
     sc.sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]); return sc.slice(0,40).map(x=>x[3]); }

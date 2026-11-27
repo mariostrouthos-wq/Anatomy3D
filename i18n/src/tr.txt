@@ -2076,3 +2076,4 @@
 2076	Tuba uterina (fallop tüpleri)
 2077	Vajina
 2078	Deri (kadın)
+2079	Bağlar

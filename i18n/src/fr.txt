@@ -2076,3 +2076,4 @@
 2076	Trompes utérines (de Fallope)
 2077	Vagin
 2078	Peau (femme)
+2079	Ligaments

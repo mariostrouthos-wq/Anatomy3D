@@ -2076,3 +2076,4 @@
 2076	Trompas uterinas (de Falopio)
 2077	Vagina
 2078	Piel (mujer)
+2079	Ligamentos
