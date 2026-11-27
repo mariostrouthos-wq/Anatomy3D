@@ -3764,8 +3764,10 @@ function ligBuild(){ const geos={};
     list.forEach(g=>{ const mat=new THREE.MeshStandardMaterial({color:LIGC.clone(),map:ligTex,roughness:0.36,metalness:0,emissive:0x000000});
       const ms=new THREE.SkinnedMesh(g,mat); ms.frustumCulled=false; ms.bind(skeleton); ms.userData={lig:id,sg}; if(SHADOWS){ ms.castShadow=true; ms.receiveShadow=true; } G.lig.add(ms); LIGM.push(ms); }); })); }
 ligBuild();
+const LIGIN=new Set(['acl','pcl']);
 function ligPaint(){ const T=ligTen||{}; LIGM.forEach(m=>{ const id=m.userData.lig, sel=ligSel&&ligSel.id===id&&ligSel.sg===m.userData.sg, k=m.userData.sg>0?(T[id]||0):0;
-  m.material.color.copy(sel?LIGS:LIGC).lerp(LIGT,k); m.material.emissive.set(sel?0x0a84ff:k>0.05?0x7a3200:0x000000); m.material.emissiveIntensity=sel?1:k*0.8; }); }
+  m.material.color.copy(sel?LIGS:LIGC).lerp(LIGT,k); m.material.emissive.set(sel?0x0a84ff:k>0.05?0x7a3200:0x000000); m.material.emissiveIntensity=sel?1:k*0.8;
+  const xr=!!(sel&&LIGIN.has(id)); if(m.material.depthTest===xr){ m.material.transparent=xr; m.material.depthTest=!xr; m.renderOrder=xr?10:0; m.material.needsUpdate=true; } }); } // οι χιαστοί σχεδιάζονται πάνω από τα διάφανα οστά
 let ligTen=null;
 // στο Εύρος κίνησης: οι σύνδεσμοι που περιορίζουν την κίνηση «τεντώνονται» (πορτοκαλί) όσο πλησιάζει το τέλος της τροχιάς
 function ligTension(key,u){ ligTen={}; if(key) LIGD.forEach(d=>{ if(d[2].includes(key)) ligTen[d[0]]=Math.max(0,Math.min(1,(u-0.35)/0.65)); }); ligPaint(); }
@@ -3778,7 +3780,7 @@ function ligCard(id,sg){ const L=ligT(id), d=LIGBY[id], J=tx('joints')[d[1]]||''
   return `<b>${esc(L[0]||id)}</b>${L[1]?` <span class="en">${esc(L[1])}</span>`:''}${sideTxt(sg)} · ${esc(tx('ligL'))}${J?` · ${tx('jointL')}: <b class="jt">${esc(J)}</b>`:''}
    <dl class="lgd">${row(H[0],L[2])}${row(H[1],L[3])}${row(H[2],L[4])}${row(H[3],L[5])}${row(H[4],L[6])}</dl>
    <span class="bnbtns">${rk?`<button type="button" class="vb" data-bn="mv" data-k="${rk}">${esc(tx('bnMove'))}</button>`:''}</span><p class="sysn">${esc(tx('lgSrc'))}</p>`; }
-const LIGIN=new Set(['acl','pcl']);
+
 function ligXray(on){ boneM.transparent=on; boneM.opacity=on?0.42:1; boneM.depthWrite=!on; boneM.needsUpdate=true; }
 function ligPick(id,sg,pt){ orgUnpick(); if(PLAY) endPlay(); nervClear(); clearAttach(); ligSel={id,sg}; ligPaint(); ligXray(LIGIN.has(id));
   nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true; nowTxt.innerHTML=ligCard(id,sg); if(pt) BNPT=pt.clone();
@@ -3791,7 +3793,8 @@ function ligGo(id){ if(!LIGBY[id]) return; if(typeof romOff==='function') romOff
   ['lyBone','lyLig'].forEach(i=>{ const el=document.getElementById(i); if(el&&!el.checked) el.click(); });
   const ms=LIGM.filter(m=>m.userData.lig===id&&m.userData.sg>0); const box=new THREE.Box3(); ms.forEach(m=>{ m.geometry.computeBoundingBox(); box.union(m.geometry.boundingBox); });
   if(!box.isEmpty()){ const c=box.getCenter(new THREE.Vector3()), v=LIGV[id]||'a', dir=new THREE.Vector3(v==='l'?1:v==='m'?-0.9:v==='am'?-0.45:0.35, v==='am'?0.05:0.18, v==='p'?-1:v==='l'||v==='m'?0.35:1).normalize();
-    flyTo(c,c.clone().addScaledVector(dir,0.2+box.getSize(new THREE.Vector3()).length()*1.6)); ligPick(id,1,c); } }
+    const d=0.2+box.getSize(new THREE.Vector3()).length()*1.6, t=c.clone(); if(innerWidth<=700) t.y-=d*0.17; // στο κινητό η κάρτα καλύπτει το κάτω μισό
+    flyTo(t,t.clone().addScaledVector(dir,d)); ligPick(id,1,c); } }
 // από πού φαίνεται καλύτερα κάθε σύνδεσμος (a εμπρός, p πίσω, l έξω, m έσω)
 const LIGV={acl:'am',pcl:'p',mcl:'m',lcl:'l',patl:'a',mpfl:'m',atfl:'l',cfl:'l',ptfl:'p',aitfl:'a',delt:'m',ilf:'a',pubf:'a',iscf:'p',ca:'a',chl:'a',trapz:'a',conoid:'p',ac:'a',ucl:'a',rcl:'l',lucl:'l',ann:'l'};
 nowTxt.addEventListener('click',e=>{ const b=e.target.closest('[data-lg]'); if(!b) return; e.stopPropagation(); ligGo(b.dataset.lg); });
