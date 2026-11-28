@@ -515,6 +515,7 @@ mhHide:"✂️ Ocultar", mhHideT:"Oculte este músculo para ver o que há embaix
  secOff:"Fechar o corte",
  secPosL:"Posição do corte",
  secCol:{"an": "Anatomia", "mri": "RM T1", "ct": "TC"},
+ realAx:"Os cortes reais existem apenas no plano transversal.", realB:"Real", realCap:"Corte humano real (Visible Human)", realNote:"Mesmo plano, nível aproximado; um corpo diferente do modelo. Toque para ampliar.", realCr:"Courtesy of the U.S. National Library of Medicine",
  secTile:"Cortes",
  vwH:"Minhas vistas",
  vwIntro:"Salve o que você vê agora (ângulo, camadas, corte, posição do corpo, músculos ocultos) e abra de novo com um toque, ou envie como link.",

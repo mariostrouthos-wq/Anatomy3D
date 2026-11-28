@@ -521,3 +521,17 @@ body.pat .lab:not(.mus){display:none!important}
 .secbar .sbc span{font-size:15px}
 .lab.seclab{font-size:11px;padding:2px 7px;background:rgba(10,16,22,.72);border-color:rgba(246,233,220,.35)}
 body.pat .lab.seclab{font-size:13px}
+/* Πραγματική τομή (Visible Human) */
+.realc{position:absolute;top:12px;right:12px;z-index:4;width:min(44%,360px);margin:0;background:rgba(14,21,29,.94);border:1px solid #6d9df055;border-radius:12px;padding:6px;color:#d7e0ea;font-size:11.5px;line-height:1.35}
+.realc[hidden]{display:none}
+.realc img{width:100%;display:block;border-radius:8px;cursor:zoom-in;background:#0e151d}
+.realc img[hidden]{display:none}
+.realc.big{width:calc(100% - 24px);max-width:960px;right:12px;z-index:6}
+.realc.big img{cursor:zoom-out}
+.realc figcaption{display:flex;flex-direction:column;gap:2px;margin-top:5px}
+.realc .realn{display:none;color:#b9c4d0}
+.realc.big .realn{display:block}
+.realc small{opacity:.65;font-size:10px}
+.realc .realax{margin:4px;color:#b9c4d0}
+body.mob .realc{top:62px;width:min(62%,360px)}
+body.mob .realc.big{width:calc(100% - 24px)}

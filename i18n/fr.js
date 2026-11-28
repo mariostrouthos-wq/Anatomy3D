@@ -515,6 +515,7 @@ mhHide:"✂️ Masquer", mhHideT:"Masquer ce muscle pour voir ce qu’il y a des
  secOff:"Fermer la coupe",
  secPosL:"Position de la coupe",
  secCol:{"an": "Anatomie", "mri": "IRM T1", "ct": "TDM"},
+ realAx:"Les coupes réelles n'existent qu'en plan transversal.", realB:"Réelle", realCap:"Coupe humaine réelle (Visible Human)", realNote:"Même plan, niveau approximatif ; un autre corps que le modèle. Touchez pour agrandir.", realCr:"Courtesy of the U.S. National Library of Medicine",
  secTile:"Coupes",
  vwH:"Mes vues",
  vwIntro:"Enregistre ce que tu vois (angle, couches, coupe, position du corps, muscles masqués) et rouvre-le d'un geste, ou envoie-le par lien.",

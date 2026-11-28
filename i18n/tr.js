@@ -515,6 +515,7 @@ mhHide:"✂️ Gizle", mhHideT:"Altında ne olduğunu görmek için bu kası giz
  secOff:"Kesiti kapat",
  secPosL:"Kesit konumu",
  secCol:{"an": "Anatomi", "mri": "MR T1", "ct": "BT"},
+ realAx:"Gerçek kesitler yalnızca enine düzlemde vardır.", realB:"Gerçek", realCap:"Gerçek insan kesiti (Visible Human)", realNote:"Aynı düzlem, yaklaşık aynı seviye; modelden farklı bir beden. Büyütmek için dokunun.", realCr:"Courtesy of the U.S. National Library of Medicine",
  secTile:"Kesitler",
  vwH:"Görünümlerim",
  vwIntro:"Şu an gördüğünü (açı, katmanlar, kesit, vücut pozisyonu, gizlenen kaslar) kaydet; tek dokunuşla yeniden aç ya da bağlantı olarak gönder.",

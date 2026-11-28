@@ -514,6 +514,7 @@ mhHide:"✂️ Hide", mhHideT:"Hide this muscle to see what lies beneath", mhDig
  secOff:"Close the section",
  secPosL:"Section position",
  secCol:{"an": "Anatomy", "mri": "MRI T1", "ct": "CT"},
+ realAx:"Real sections are available for transverse cuts only.", realB:"Real", realCap:"Real human section (Visible Human)", realNote:"Same plane, about the same level; a different body from the model. Tap to enlarge.", realCr:"Courtesy of the U.S. National Library of Medicine",
  secTile:"Sections",
  vwH:"My views",
  vwIntro:"Save what you see now (angle, layers, section, body position, hidden muscles) and open it again with one tap, or send it as a link.",

@@ -3407,9 +3407,20 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   // ---- Γρήγορη μπάρα τομών πάνω στο 3D (ίδια ρύθμιση με το «Στρώματα → Τομές») ----
   const secBar=document.createElement('div'); secBar.className='secbar'; secBar.id='secBar'; secBar.hidden=true; viewerEl.appendChild(secBar);
   secBar.innerHTML=`<div class="sbr">${['ax','sag','cor'].map(m=>`<button type="button" class="vb" data-sm="${m}">${esc(tx('secM')[m])}</button>`).join('')}<button type="button" class="vb ico" data-sf="1" title="${esc(tx('secFlipT'))}" aria-label="${esc(tx('secFlipT'))}">⇅</button><button type="button" class="vb ico" data-sx="1" aria-label="${esc(tx('secOff'))}" title="${esc(tx('secOff'))}">✕</button></div>
-    <div class="sbr sbc"><span>🎨</span>${['an','mri','ct'].map((k,i)=>`<button type="button" class="vb" data-sc="${i}" aria-pressed="${i===0}">${esc(tx('secCol')[k])}</button>`).join('')}</div>
+    <div class="sbr sbc"><span>🎨</span>${['an','mri','ct'].map((k,i)=>`<button type="button" class="vb" data-sc="${i}" aria-pressed="${i===0}">${esc(tx('secCol')[k])}</button>`).join('')}<button type="button" class="vb" data-sr="1" aria-pressed="false">📷 ${esc(tx('realB'))}</button></div>
     <input type="range" min="0" max="1000" id="secBarPos" aria-label="${esc(tx('secPosL'))}"><div class="sbt" id="secBarTxt"></div>`;
   const sbPos=secBar.querySelector('#secBarPos'), sbTxt=secBar.querySelector('#secBarTxt');
+  // Πραγματική τομή ανθρώπου (Visible Human Project, NLM: δημόσιο κτήμα) στο ίδιο ύψος, δίπλα στην τομή του μοντέλου
+  const realCard=document.createElement('figure'); realCard.className='realc'; realCard.hidden=true;
+  realCard.innerHTML=`<img alt="" decoding="async"><p class="realax" hidden>${esc(tx('realAx'))}</p><figcaption><b>${esc(tx('realCap'))}</b><span class="realn">${esc(tx('realNote'))}</span><small>${esc(tx('realCr'))}</small></figcaption>`;
+  viewerEl.appendChild(realCard); const realImg=realCard.querySelector('img'), realAx=realCard.querySelector('.realax'); let realOn=false, realIx=-1;
+  const REALN=373, MODEL_TOP=1.75;
+  function realSync(){ const m=secMode.value, show=realOn&&m!=='off'; realCard.hidden=!show; secBar.querySelector('[data-sr]').setAttribute('aria-pressed',realOn); if(!show) return;
+    const ax=m==='ax'; realImg.hidden=!ax; realAx.hidden=ax; if(!ax) return;
+    const s=SEC.ax, y=s.min+(s.max-s.min)*(+secPos.value/1000), ix=Math.max(0,Math.min(REALN-1,Math.round((MODEL_TOP-y)/MODEL_TOP*(REALN-1))));
+    if(ix!==realIx){ realIx=ix; realImg.src='vhp/ax/'+String(ix).padStart(3,'0')+'.jpg'; [ix-1,ix+1].forEach(k=>{ if(k>=0&&k<REALN){ const im=new Image(); im.src='vhp/ax/'+String(k).padStart(3,'0')+'.jpg'; } }); } }
+  realImg.addEventListener('click',()=>realCard.classList.toggle('big'));
+  [secMode,secPos,secFlip].forEach(el=>{ el.addEventListener('change',realSync); el.addEventListener('input',realSync); });
   function secBarSync(){ const m=secMode.value; secBar.hidden=m==='off'||body.classList.contains('pat')&&!PATSEC; sbPos.value=secPos.value; secBar.querySelectorAll('[data-sm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sm===m));
     secBar.querySelector('[data-sf]').setAttribute('aria-pressed',secFlip.checked); sbTxt.textContent=(secTxt.textContent||'').split(' · ').slice(0,2).join(' · '); }
   let PATSEC=false;
@@ -3418,6 +3429,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
     if(b.dataset.sm){ secSet(b.dataset.sm); if(b.dataset.sm==='ax'){ const lb=$('lyBone'); if(!lb.checked) lb.click(); } }
     else if(b.dataset.sf){ secFlip.checked=!secFlip.checked; secFlip.dispatchEvent(new Event('change')); secBarSync(); }
     else if(b.dataset.sx) secSet('off');
+    else if(b.dataset.sr){ realOn=!realOn; realCard.classList.remove('big'); realSync(); }
     else if(b.dataset.sc!=null){ capU.mode.value=+b.dataset.sc; secBar.querySelectorAll('[data-sc]').forEach(x=>x.setAttribute('aria-pressed',x===b)); if(window.v3dWake) v3dWake(); } });
   sbPos.addEventListener('input',()=>{ secPos.value=sbPos.value; secPos.dispatchEvent(new Event('input')); sbTxt.textContent=(secTxt.textContent||'').split(' · ').slice(0,2).join(' · '); });
   [secMode,secPos,secFlip].forEach(el=>el.addEventListener('change',secBarSync)); secPos.addEventListener('input',()=>{ if(document.activeElement!==sbPos) secBarSync(); });

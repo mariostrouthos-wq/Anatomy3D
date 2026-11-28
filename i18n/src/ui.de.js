@@ -514,6 +514,7 @@ mhHide:"✂️ Ausblenden", mhHideT:"Diesen Muskel ausblenden, um zu sehen, was 
  secOff:"Schnitt schließen",
  secPosL:"Schnittposition",
  secCol:{"an": "Anatomie", "mri": "MRT T1", "ct": "CT"},
+ realAx:"Echte Schnitte gibt es nur für Querschnitte.", realB:"Echt", realCap:"Echter menschlicher Schnitt (Visible Human)", realNote:"Gleiche Ebene, ungefähr gleiche Höhe; ein anderer Körper als das Modell. Tippen zum Vergrößern.", realCr:"Courtesy of the U.S. National Library of Medicine",
  secTile:"Schnitte",
  vwH:"Meine Ansichten",
  vwIntro:"Speichere, was du gerade siehst (Blickwinkel, Schichten, Schnitt, Lage, ausgeblendete Muskeln), öffne es mit einem Tipp wieder oder sende es als Link.",

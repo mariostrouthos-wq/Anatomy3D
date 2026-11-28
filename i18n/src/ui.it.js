@@ -514,6 +514,7 @@ mhHide:"✂️ Nascondi", mhHideT:"Nascondi questo muscolo per vedere cosa c’�
  secOff:"Chiudi la sezione",
  secPosL:"Posizione della sezione",
  secCol:{"an": "Anatomia", "mri": "RM T1", "ct": "TC"},
+ realAx:"Le sezioni reali sono disponibili solo per il piano trasversale.", realB:"Reale", realCap:"Sezione umana reale (Visible Human)", realNote:"Stesso piano, livello circa uguale; un corpo diverso dal modello. Tocca per ingrandire.", realCr:"Courtesy of the U.S. National Library of Medicine",
  secTile:"Sezioni",
  vwH:"Le mie viste",
  vwIntro:"Salva quello che vedi ora (angolo, strati, sezione, posizione del corpo, muscoli nascosti) e riaprilo con un tocco, o invialo come link.",

@@ -515,6 +515,7 @@ mhHide:"✂️ 隐藏", mhHideT:"隐藏这块肌肉，看看下面是什么", mh
  secOff:"关闭切面",
  secPosL:"切面位置",
  secCol:{"an": "解剖", "mri": "MRI T1", "ct": "CT"},
+ realAx:"真实断面仅提供横断面。", realB:"真实", realCap:"真实人体断面（Visible Human）", realNote:"同一平面、大致相同高度；与模型不是同一人体。点击放大。", realCr:"Courtesy of the U.S. National Library of Medicine",
  secTile:"切面",
  vwH:"我的视图",
  vwIntro:"保存当前所见（角度、图层、切面、体位、隐藏的肌肉），一点即可重新打开，或以链接发送。",
