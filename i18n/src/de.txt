@@ -2106,3 +2106,11 @@
 2106	Rand der Epiglottis und Plica aryepiglottica
 2107	Fortsetzung der zirkulären glatten Muskelschicht des Rektums
 2108	Umgibt die oberen 3/4 des Analkanals
+2109	N. cutaneus femoris lateralis
+2110	N. genitofemoralis
+2111	N. cutaneus femoris posterior
+2112	Nn. clunium inferiores
+2113	Nn. clunium superiores
+2114	Nn. clunium medii
+2115	N. suralis
+2116	N. accessorius (XI)

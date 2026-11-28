@@ -336,10 +336,11 @@ const musHide=new THREE.MeshBasicMaterial({visible:false});
 const musPara=new THREE.MeshStandardMaterial({color:0x5b6472, roughness:0.85});
 // «Δες στο οστό»: ο μυς διάφανος πάνω από τα χρωματισμένα σημεία του οστού
 const musGhost=new THREE.MeshStandardMaterial({color:0xff7a5c, roughness:0.5, transparent:true, opacity:0.3, depthWrite:false});
+const musStr=new THREE.MeshStandardMaterial({color:0x3f8cff, roughness:0.5, emissive:0x0a2a66, emissiveIntensity:0.45}); // ανταγωνιστές που διατείνονται (εύρος κίνησης)
 const musWeak=new THREE.MeshStandardMaterial({color:0xf2a03d, roughness:0.5, emissive:0x7a3a00, emissiveIntensity:0.35});
 const skinM=new THREE.MeshPhysicalMaterial({vertexColors:true, roughness:0.62, clearcoat:0.15, clearcoatRoughness:0.6, transparent:true, opacity:0.45});
 MU.info.forEach(p=>MU.geo.addGroup(p.i0,p.in,0));
-const boneMesh=new THREE.SkinnedMesh(BN.geo,boneM), musMesh=new THREE.SkinnedMesh(MU.geo,[musBase,musOn,musAct,musHide,musPara,musWeak,musGhost]), skin=new THREE.SkinnedMesh(SK.geo,skinM);
+const boneMesh=new THREE.SkinnedMesh(BN.geo,boneM), musMesh=new THREE.SkinnedMesh(MU.geo,[musBase,musOn,musAct,musHide,musPara,musWeak,musGhost,musStr]), skin=new THREE.SkinnedMesh(SK.geo,skinM);
 if(SHADOWS) [boneMesh,musMesh].forEach(m=>{ m.castShadow=true; m.receiveShadow=true; });
 [boneMesh,musMesh,skin].forEach(m=>{ m.frustumCulled=false; m.bind(skeleton); if(!m.geometry.boundsTree) m.geometry.computeBoundsTree(); });
 skin.renderOrder=5; G.bone.add(boneMesh); G.mus.add(musMesh); G.skin.add(skin);
@@ -500,6 +501,7 @@ function bvApply(){ if(!BV) return; const own=new Set(BV.info.parts.map(p=>p.gi)
 function bvOn(info){ if(BV) bvOff(); BV={info,prev:new Map(),skin:G.skin.visible,bone:G.bone.visible,mus:G.mus.visible}; G.skin.visible=false; G.bone.visible=true; G.mus.visible=true; bvApply(); bvBtnSync(); }
 function bvOff(){ if(!BV) return; const b=BV; BV=null; b.prev.forEach((mi,gi)=>{ if(MU.geo.groups[gi].materialIndex===6||MU.geo.groups[gi].materialIndex===3) MU.geo.groups[gi].materialIndex=mi; }); G.skin.visible=b.skin; G.bone.visible=b.bone; G.mus.visible=b.mus; bvBtnSync(); }
 function bvBtnSync(){ const b=document.getElementById('nowBone'); if(!b) return; b.setAttribute('aria-pressed',BV?'true':'false'); b.textContent=BV?tx('bvBack'):tx('bvBtn'); }
+const bldHtml=info=>{ const b=window.BLD&&BLD.of(info.name); return b?` · <span class="bld">🩸 ${tx('bldL')}: ${esc(b.join(tx('sep')))}</span>`:''; };
 const oiHtml=info=>{ const oi=oiT(info); return oi?` · <span class="oi o">${tx('origin')}</span> ${oi[0]} · <span class="oi i">${tx('insertion')}</span> ${oi[1]}`:''; };
 /* ================= 11γ. Οι άκρες κάθε μυός ακολουθούν το οστό έκφυσης και κατάφυσης ================= */
 // Χωρίς αυτό, η άκρη ενός μυός δένεται με την περιοχή του σώματος όπου βρίσκεται (π.χ. ο τένοντας του τρικεφάλου με τον βραχίονα)
@@ -739,7 +741,7 @@ const nowEl=document.getElementById('now'), nowTxt=document.getElementById('nowT
 const sideTxt=sg=>sg>0?' ('+tx('left')+')':sg<0?' ('+tx('right')+')':'';
 function play(info,sg){ if(typeof romOff==='function') romOff(); setHash('m='+mslug(info)); if(MHID) mhUnhide(info);
   nowEl.hidden=false; document.getElementById('nowAgain').hidden=false; orgUnpick(); if(typeof nervCur!=='undefined'&&nervCur) nervClear(); nowEl.dataset.idx=MUSC.indexOf(info); nowEl.dataset.sg=sg;
-  nowTxt.innerHTML=`<b>${info.nm}</b>${enSpan(info)}${sideTxt(sg)} · ${info.actT}${info.roots.length?' · '+rng(info.roots):''} · ${info.nerveT}${oiHtml(info)}${info.sch?` · <i>${tx('schem')}</i>`:''}`; if(playTend) nowTxt.innerHTML=`<b class="tn">${tendName(info,playTend)}</b> · ${tx('belongsL')}: `+nowTxt.innerHTML; nowTxt.insertAdjacentHTML('beforeend',mlayChips(info)+romChips(info)+stChips(stFor('m',info))); mhNowBtns(info); showAttach(info,sg); if(voiceOn&&!LN) say(playTend?[clean(tendName(info,playTend))+'.',tx('belongsU')+':'].concat(musText(info)):musText(info));
+  nowTxt.innerHTML=`<b>${info.nm}</b>${enSpan(info)}${sideTxt(sg)} · ${info.actT}${info.roots.length?' · '+rng(info.roots):''} · ${info.nerveT}${oiHtml(info)}${bldHtml(info)}${info.sch?` · <i>${tx('schem')}</i>`:''}`; if(playTend) nowTxt.innerHTML=`<b class="tn">${tendName(info,playTend)}</b> · ${tx('belongsL')}: `+nowTxt.innerHTML; nowTxt.insertAdjacentHTML('beforeend',mlayChips(info)+romChips(info)+stChips(stFor('m',info))); mhNowBtns(info); showAttach(info,sg); if(voiceOn&&!LN) say(playTend?[clean(tendName(info,playTend))+'.',tx('belongsU')+':'].concat(musText(info)):musText(info));
   const fr=ANIM[info.anim];
   if(PLAY) endPlay(); holdClear();
   if(!fr){ nowTxt.innerHTML+=` · <i>${tx('noAnim')}</i>`; return; }
@@ -792,7 +794,15 @@ const NERVES=[
  ['cpn','Κοινό περονιαίο νεύρο','L4-S2','sci',0.0022,/Κοινό περονιαίο/,[[0.083,0.56,-0.055],[0.092,0.52,-0.056],[0.102,0.47,-0.052],[0.11,0.43,-0.046],[0.117,0.405,-0.036],[0.116,0.39,-0.022]]],
  ['dpn','Εν τω βάθει περονιαίο νεύρο','L4-S1','cpn',0.0016,/Εν τω βάθει περονιαίο/,[[0.116,0.39,-0.022],[0.104,0.37,-0.012],[0.098,0.33,-0.006],[0.096,0.26,-0.002],[0.092,0.2,-0.004],[0.085,0.14,-0.001],[0.076,0.095,0.0],[0.078,0.07,0.012],[0.082,0.06,0.04],[0.078,0.045,0.08],[0.075,0.035,0.11]]],
  ['spn','Επιπολής περονιαίο νεύρο','L5-S1','cpn',0.0015,/Επιπολής περονιαίο/,[[0.116,0.39,-0.022],[0.113,0.34,-0.02],[0.11,0.27,-0.018],[0.104,0.19,-0.012],[0.098,0.13,0.0],[0.096,0.085,0.015],[0.098,0.06,0.045],[0.1,0.045,0.09],[0.1,0.035,0.12]]],
- ['pud','Αιδοιικό νεύρο','S2-S4',null,0.0014,/Αιδοιικό|αιδοιικό/,[[0.04,0.915,-0.08],[0.05,0.895,-0.09],[0.045,0.87,-0.075],[0.035,0.86,-0.05],[0.025,0.855,-0.02]]]
+ ['pud','Αιδοιικό νεύρο','S2-S4',null,0.0014,/Αιδοιικό|αιδοιικό/,[[0.04,0.915,-0.08],[0.05,0.895,-0.09],[0.045,0.87,-0.075],[0.035,0.86,-0.05],[0.025,0.855,-0.02]]],
+ ['lfc','Έξω μηροδερματικό νεύρο','L2-L3',null,0.0012,null,[['R:L2'],[0.08,1.0,0.0],[0.105,0.975,0.03],[0.12,0.952,0.05],[0.128,0.925,0.058],[0.138,0.86,0.055],[0.147,0.8,0.045],[0.153,0.74,0.03],[0.148,0.67,0.02],[0.138,0.61,0.012]]],
+ ['gfn','Γεννητομηριαίο νεύρο','L1-L2',null,0.0011,/γεννητομηριαίου/,[['R:L1'],[0.04,1.06,0.015],[0.048,1.0,0.03],[0.056,0.95,0.045],[0.062,0.91,0.058],[0.07,0.87,0.06],[0.08,0.83,0.06]]],
+ ['pfc','Οπίσθιο μηροδερματικό νεύρο','S1-S3',null,0.0013,null,[LP.SCI,[0.075,0.9,-0.1],[0.085,0.86,-0.113],[0.088,0.8,-0.098],[0.087,0.7,-0.088],[0.084,0.6,-0.078],[0.08,0.52,-0.07]]],
+ ['icn','Κάτω γλουτιαία δερματικά νεύρα (κάτω cluneal)','S1-S3','pfc',0.0009,null,[[0.085,0.86,-0.113],[0.092,0.852,-0.12],[0.105,0.862,-0.12],[0.12,0.88,-0.098]]],
+ ['scn','Άνω γλουτιαία δερματικά νεύρα (άνω cluneal)','L1-L3',null,0.0009,null,[['R:L2'],[0.035,1.07,-0.06],[0.055,1.055,-0.085],[0.075,1.03,-0.085],[0.085,1.0,-0.087],[0.095,0.96,-0.108],[0.1,0.93,-0.12]]],
+ ['mcn','Μέσα γλουτιαία δερματικά νεύρα (μέσο cluneal)','S1-S3',null,0.0009,null,[['R:S2'],[0.03,0.94,-0.112],[0.045,0.932,-0.128],[0.065,0.915,-0.132]]],
+ ['sur','Γαστροκνημιαίο νεύρο (sural)','S1-S2','tib',0.0012,null,[[0.079,0.5,-0.056],[0.076,0.42,-0.098],[0.08,0.3,-0.097],[0.088,0.2,-0.07],[0.094,0.14,-0.058],[0.1,0.08,-0.045],[0.118,0.035,-0.012],[0.124,0.016,0.04],[0.12,0.012,0.09]]],
+ ['acc','Παραπληρωματικό νεύρο (XI)','C1-C5',null,0.0013,/Παραπληρωματικό/,[[0.03,1.575,0.0],[0.045,1.54,0.0],[0.05,1.5,-0.012],[0.06,1.47,-0.03],[0.075,1.44,-0.048],[0.08,1.42,-0.062],[0.07,1.37,-0.075],[0.062,1.32,-0.08]]]
 ];
 // τμήματα πλέγματος (γονέας bpl / lspl)
 const PLEX=[['bpl',['R:C5'],BP.UT],['bpl',['R:C6'],BP.UT],['bpl',['R:C7'],BP.MT],['bpl',['R:C8'],BP.LT],['bpl',['R:T1'],BP.LT],
@@ -801,7 +811,7 @@ const PLEX=[['bpl',['R:C5'],BP.UT],['bpl',['R:C6'],BP.UT],['bpl',['R:C7'],BP.MT]
 const rp=p=>p.length===1&&typeof p[0]==='string'?NX(p[0].slice(2)):p;
 const NBY={}; NERVES.forEach(([id,gr,roots,par,r,re,pts])=>{ NBY[id]={id,gr,nm:tr(gr),roots,par,r,re,pts,kids:[],segs:[]}; });
 const rootsTxt=s=>(LANG==='el'?s.replace(/C/g,'Α').replace(/T/g,'Θ').replace(/L/g,'Ο').replace(/S/g,'Ι'):s).replace('-','–');
-Object.values(NBY).forEach(n=>{ if(n.par) NBY[n.par].kids.push(n.id); else if(n.pts&&n.id!=='phr') NBY[/^C|^T/.test(n.roots)?'bpl':'lspl'].kids.push(n.id); });
+Object.values(NBY).forEach(n=>{ if(n.par) NBY[n.par].kids.push(n.id); else if(n.pts&&!['phr','acc','scn','mcn'].includes(n.id)) NBY[/^C|^T/.test(n.roots)?'bpl':'lspl'].kids.push(n.id); });
 PLEX.forEach(([pid,a,b])=>NBY[pid].segs.push([rp(a),rp(b)]));
 const famOf=id=>[id,...NBY[id].kids.flatMap(famOf)];
 // μύες κάθε νεύρου (με τους κλάδους του)
@@ -923,6 +933,7 @@ function applyHash(h){ h=(h||'').replace(/^#/,''); let v; try{ v=decodeURICompon
     const p=info.parts.find(q=>q.sg>0)||info.parts[0]; focusBox(new THREE.Box3().setFromCenterAndSize(p.c,new THREE.Vector3(0.25,0.25,0.25))); setTimeout(()=>play(info,p.sg||1),RM?0:700); return true; }
   if(k==='n'&&NBY[a]){ const lp=document.getElementById('lyPN'); if(!lp.checked) lp.click(); nervSelect(a); const n=NBY[a], b=new THREE.Box3(); (n.pts||n.segs.flat()).forEach(q=>b.expandByPoint(v3(rp(q)))); if(!b.isEmpty()) focusBox(b); return true; }
   if(k==='les'&&/^[nprc]:/.test(a)){ const [t,id]=a.split(':'); if((t==='n'&&(LES_UL.includes(id)||LES_LL.includes(id)))||(t==='p'&&LES_PL[id])||(t==='r'&&LES_R.includes(id))||(t==='c'&&LES_SC.includes(id))){ lesApply(a); return true; } return false; }
+  if(k==='v'){ if(window.__vwOpen) window.__vwOpen(a); return true; }
   if(k==='rom'&&ROMBY[a]){ romShow(a); return true; }
   if(k==='lig'){ try{ if(LIGBY[a]){ ligGo(a); return true; } }catch(e){} return false; }
   if(k==='print'||k==='maps'){ prnShow(a); return true; }
@@ -1459,6 +1470,12 @@ const ROMS=[
 const ROMPH={sh_flex:[[0,60,'f1'],[60,120,'f2'],[120,180,'f3']], sh_abd:[[0,90,'a1'],[90,150,'a2'],[150,180,'a3']]};
 const ROMBY={}; ROMS.forEach(r=>{ ROMBY[r[0]]={key:r[0],j:r[1],m:r[2],max:r[3],pose:r[4],view:r[5],c:r[6],mus:r[7],ax:!!r[8],note:r[9],
   ph:ROMPH[r[0]]||null, list:r[7].map(([re,from])=>({from,infos:MUSC.filter(i=>re.test(i.name))})).filter(x=>x.infos.length)}; });
+// ανταγωνιστές: οι μύες της αντίθετης κίνησης διατείνονται όσο προχωρά η κίνηση
+const ROMANT={sh_flex:'sh_ext',sh_ext:'sh_flex',sh_hab:'sh_had',sh_had:'sh_hab',sh_er:'sh_ir',sh_ir:'sh_er',el_flex:'el_ext',el_ext:'el_flex',fa_pron:'fa_sup',fa_sup:'fa_pron',wr_flex:'wr_ext',wr_ext:'wr_flex',wr_rd:'wr_ud',wr_ud:'wr_rd',
+ hip_flex:'hip_ext',hip_ext:'hip_flex',hip_abd:'hip_add',hip_add:'hip_abd',hip_er:'hip_ir',hip_ir:'hip_er',kn_flex:'kn_ext',kn_ext:'kn_flex',an_df:'an_pf',an_pf:'an_df',an_inv:'an_ev',an_ev:'an_inv',neck_flex:'neck_ext',neck_ext:'neck_flex',tr_flex:'tr_ext',tr_ext:'tr_flex'};
+const ROMANTX={sh_abd:/^Μείζων θωρακικός|^Πλατύς ραχιαίος|^Μείζων στρογγύλος|^Κορακοβραχιόνιος/};
+Object.values(ROMBY).forEach(R=>{ const own=new Set(R.list.flatMap(x=>x.infos)); const o=ROMANT[R.key]&&ROMBY[ROMANT[R.key]];
+  R.anti=[...new Set(o?o.list.flatMap(x=>x.infos):ROMANTX[R.key]?MUSC.filter(i=>ROMANTX[R.key].test(i.name)):[])].filter(i=>!own.has(i)); });
 let ROM=null, romLast='sh_abd', ROMMV='act';
 const romBtn=document.getElementById('romBtn');
 function romOff(){ if(!ROM) return; if(ROM.raf) cancelAnimationFrame(ROM.raf); arthOn(null); G.skin.visible=ROM.skin; ROM=null; romBtn.setAttribute('aria-pressed','false'); applyPose({},1); updateRig(); musLabs.clear();
@@ -1466,8 +1483,9 @@ function romOff(){ if(!ROM) return; if(ROM.raf) cancelAnimationFrame(ROM.raf); a
 function romExit(){ romOff(); setHash(window.currentRoot()||''); const c=window.currentRoot(); if(c) select(c); }
 function romSet(a){ if(!ROM) return; const R=ROMBY[ROM.key]; a=Math.max(0,Math.min(R.max,Math.round(a))); ROM.a=a; applyPose(R.pose(a),1); updateRig();
   const on=new Set(); R.list.forEach(x=>{ if(a>=x.from||!a&&!x.from) x.infos.forEach(i=>on.add(i)); });
-  musLabs.clear(); MUSC.forEach(info=>{ const act=on.has(info); info.parts.forEach(p=>{ let mi=(R.ax||p.sg>=0)&&act?2:0; if(ROMMV==='none') mi=3; else if(ROMMV==='act'&&mi!==2) mi=3; setMat(p,mi); });
-    if(act){ const p=info.parts.find(q=>q.sg>0)||info.parts[0]; musLabs.add(mkLabel(shortNm(info),'dim mus',p.c)); } });
+  const anti=new Set(a>0?R.anti:[]);
+  musLabs.clear(); MUSC.forEach(info=>{ const act=on.has(info), st=!act&&anti.has(info); info.parts.forEach(p=>{ const sd=R.ax||p.sg>=0; let mi=sd&&act?2:sd&&st?7:0; if(ROMMV==='none') mi=3; else if(ROMMV==='act'&&mi!==2&&mi!==7) mi=3; setMat(p,mi); });
+    if(act||st&&ROMMV!=='none'){ const p=info.parts.find(q=>q.sg>0)||info.parts[0]; musLabs.add(mkLabel(shortNm(info),'dim mus'+(st?' str':''),p.c)); } });
   arthUpd(a); if(typeof ligTension==='function') ligTension(ROM.key,a/R.max); const el=document.getElementById('romDeg'); if(el) el.textContent=a+'°'; const sl=document.getElementById('romSl'); if(sl&&+sl.value!==a) sl.value=a;
   document.querySelectorAll('#romList li').forEach(li=>li.classList.toggle('on',a>=+li.dataset.from));
   document.querySelectorAll('#romPh li').forEach((li,k,all)=>li.classList.toggle('on',a>=+li.dataset.f&&(a<+li.dataset.t||k===all.length-1&&a>=+li.dataset.t)&&!(a===0&&k>0))); }
@@ -1484,7 +1502,8 @@ function romShow(key){ if(LES) lesOff(); orgUnpick(); clearAttach(); if(PLAY) en
   <div class="rom-sl"><input type="range" id="romSl" min="0" max="${R.max}" value="0" step="1" aria-label="${esc(tx('romAngle'))}"><button class="vb" id="romPlay" type="button">${tx('romPlay')}</button></div>
   <div class="rom-mv seg" id="romMv"><span>🦴 ${esc(tx('romMV'))}</span>${['act','none','all'].map(k=>`<button type="button" data-v="${k}" aria-pressed="${ROMMV===k}">${esc(tx('romMVo')[k])}</button>`).join('')}</div>
   ${R.ph?`<div class="lbl" style="margin-top:12px">${tx('romPhH')}</div><ol class="rom-ph" id="romPh">${R.ph.map(([f,t,k])=>`<li data-f="${f}" data-t="${t}"><b>${f}–${t}°</b> ${esc(tx('romPh')[k])}</li>`).join('')}</ol>`:''}
-  ${arthHtml(key)}<div class="lbl" style="margin-top:12px">${tx('romMus')}</div><ul class="rom-list" id="romList">${rows}</ul>
+  ${arthHtml(key)}<div class="rom-lg"><span><i class="c"></i>${esc(tx('romLgC'))}</span>${R.anti.length?`<span><i class="s"></i>${esc(tx('romLgS'))}</span>`:''}</div><div class="lbl" style="margin-top:12px">${tx('romMus')}</div><ul class="rom-list" id="romList">${rows}</ul>
+  ${R.anti.length?`<div class="lbl" style="margin-top:12px">🔵 ${esc(tx('romAnt'))}</div><ul class="rom-list rom-ant">${[...new Map(R.anti.map(i=>[i.nm.split(' – ')[0],i])).values()].map(i=>`<li><b>${esc(i.nm.split(' – ')[0])}</b><small>${i.roots.length?esc(rng(i.roots))+' · ':''}${esc(i.nerveT)}</small></li>`).join('')}</ul>`:''}
   ${R.note?`<div class="note"><span class="lbl">${tx('lblNote')}</span>${esc(tx('romN')[R.note])}</div>`:''}
   <p class="sysn rom-src">${esc(tx('romSrc'))}</p>`;
   el.querySelector('#romX').onclick=romExit; el.querySelector('#romSel').onchange=e=>romShow(e.target.value);
@@ -2615,6 +2634,7 @@ function camPadSet(w,h){ camPad.top=camPad.bot=0;
     const sm=ly&&ly.querySelector('summary'); if(sm){ const r=sm.getBoundingClientRect(); if(r.height) camPad.bot=Math.max(0,Math.min(h*0.2,V.bottom-r.top)); } }
   if(document.body.classList.contains('mdet')){ const V=viewerEl.getBoundingClientRect(), d=document.getElementById('detail').getBoundingClientRect(); if(d.height) camPad.bot=Math.max(camPad.bot,Math.min(h*0.6,V.bottom-d.top)); }
   else if(w<=700){ const nw=document.getElementById('now'); if(nw&&!nw.hidden){ const V=viewerEl.getBoundingClientRect(), d=nw.getBoundingClientRect(); if(d.height&&d.top<V.bottom) camPad.bot=Math.max(camPad.bot,Math.min(h*0.45,V.bottom-d.top)); } }
+  { const pc=document.getElementById('patCard'); if(pc&&!pc.hidden){ const V=viewerEl.getBoundingClientRect(), d=pc.getBoundingClientRect(); if(d.height&&d.top<V.bottom&&w<=900) camPad.bot=Math.max(camPad.bot,Math.min(h*0.55,V.bottom-d.top)); } }
   const dy=(camPad.top-camPad.bot)/2; if(Math.abs(dy)>2) camera.setViewOffset(w,h,0,-dy,w,h); else camera.clearViewOffset(); camera.updateProjectionMatrix(); }
 const ro=new ResizeObserver(resize); ro.observe(viewerEl); { const nw=document.getElementById('now'); if(nw) new ResizeObserver(()=>resize()).observe(nw); } resize();
 const clock=new THREE.Clock(); let clipTick=0;
@@ -3027,8 +3047,8 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   const tile=(k,i,t,pr)=>`<button type="button" class="mrt" data-m="${k}"${pr!=null?` aria-pressed="${!!pr}"`:''}><span class="oi" aria-hidden="true">${i}</span><span>${esc(t)}</span></button>`;
   function moreOpen(){ const v=[...document.querySelectorAll('.vbs [data-view]')], th=LS.get('v3dTheme')||'auto', fs=LS.get('v3dFs')||'m';
     moreW.innerHTML=`<h2 id="moreT">${esc(tx('tb_more'))}</h2>
-    <h3>${esc(tx('mrTools'))}</h3><div class="mrg">${tile('rom','📐',tx('mrRom'),!!ROM)}${tile('bones','🦴',tx('mrBones'))}${tile('ask','🤖',tx('askT'))}${tile('lib','📚',tx('mrLib'))}${tile('fav','⭐',tx('mrFav'))}${tile('lay','🧱',tx('mrLay'))}${tile('listen','🎧',tx('mrListen'))}${tile('home','🏠',tx('mrHome'))}${tile('pro','💎',tx('mrPro'))}</div>
-    <h3>${esc(tx('mrView'))}</h3><div class="mrc">${v.map((b,i)=>`<button type="button" data-v="${i}">${esc(b.textContent)}</button>`).join('')}</div>
+    <h3>${esc(tx('mrTools'))}</h3><div class="mrg">${tile('rom','📐',tx('mrRom'),!!ROM)}${tile('bones','🦴',tx('mrBones'))}${tile('ask','🤖',tx('askT'))}${tile('lib','📚',tx('mrLib'))}${tile('fav','⭐',tx('mrFav'))}${tile('lay','🧱',tx('mrLay'))}${tile('listen','🎧',tx('mrListen'))}${tile('home','🏠',tx('mrHome'))}${tile('vw','📸',tx('vwH'))}${tile('pat','👤',tx('pat').h)}${tile('sec','✂️',tx('secTile'),secMode.value!=='off')}${tile('pro','💎',tx('mrPro'))}</div>
+    <h3>${esc(tx('mrView'))}</h3><div class="mrc">${v.map((b,i)=>`<button type="button" data-v="${i}">${esc(b.textContent)}</button>`).join('')}</div>${posSeg('mrpos')}
     <div class="mrg">${tile('spin','🔄',$('spinBtn').textContent,$('spinBtn').getAttribute('aria-pressed')==='true')}${tile('sex','🚻',$('sexBtn').textContent)}${tile('voice','🔊',$('voiceBtn').textContent.replace(/^\S+\s/,''),$('voiceBtn').getAttribute('aria-pressed')==='true')}${tile('ui','👁',tx('uiHide'))}${mob()?'':tile('fs','⛶',tx('fsOn'))}</div>
     <h3>${esc(tx('mrSet'))}</h3>
     <div class="seg mrl"><span>🌐 ${esc(tx('mrLang'))}</span><select id="mrLang">${$('langSel').innerHTML}</select></div>
@@ -3046,7 +3066,8 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
     if(b.dataset.th){ themeSet(b.dataset.th); moreW.querySelectorAll('[data-th]').forEach(x=>x.setAttribute('aria-pressed',x===b)); return; }
     if(b.dataset.fs){ fsSet(b.dataset.fs); moreW.querySelectorAll('[data-fs]').forEach(x=>x.setAttribute('aria-pressed',x===b)); return; }
     const m=b.dataset.m; if(!m) return; moreDlg.close();
-    ({ rom:()=>{ exitAll('rom'); if(ROM) romExit(); else { romShow(romLast); detSet(true); } }, bones:()=>{ exitAll(); bonesMode(); }, ask:()=>$('askBtn').click(), lib:libOpen, fav:favOpen,
+    ({ vw:()=>{ favOpen(); setTimeout(()=>{ const i=$('vwName'); if(i&&!COARSE) i.focus(); },50); }, pat:()=>patOn(), sec:()=>{ if(secMode.value!=='off') secSet('off'); else { detSet(false); secSet('ax'); const lb=$('lyBone'); if(!lb.checked) lb.click(); } },
+      rom:()=>{ exitAll('rom'); if(ROM) romExit(); else { romShow(romLast); detSet(true); } }, bones:()=>{ exitAll(); bonesMode(); }, ask:()=>$('askBtn').click(), lib:libOpen, fav:favOpen,
        lay:()=>{ detSet(false); $('layers').open=true; }, pro:()=>paywall(''), listen:()=>{ detSet(false); $('listen').open=true; }, home:homeOpen,
        spin:()=>$('spinBtn').click(), sex:()=>$('sexBtn').click(), voice:()=>$('voiceBtn').click(), ui:()=>{ detSet(false); f3dUi(false); }, fs:()=>fsBtn.click(),
        guide:()=>$('obBtn').click(), tour:()=>window.obTour&&window.obTour(), fb:()=>$('fbBtn').click(), close:()=>{} })[m](); });
@@ -3098,9 +3119,9 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
     const k=v.split('=')[0]; if(['m','n'].includes(k)) exitAll(); applyHash(h); if(['rom','rhb','test','maps','print','les','case','quiz','loc'].includes(k)) sheetUp(); tabSync(); }
   const favDlg=$('favDlg'), favW=$('favW');
   const row=(x,rm)=>`<div class="fvi"><button type="button" class="go" data-h="${esc(x.h)}">${KI[x.k]||'•'} ${esc(x.l)}</button>${rm?`<button type="button" class="rm" data-rm="${esc(x.h)}" aria-label="${esc(tx('favDel'))}">✕</button>`:''}</div>`;
-  function favOpen(){ favW.innerHTML=`<h2 id="favT">${esc(tx('mrFav'))}</h2><h3>${esc(tx('favH'))}</h3><div class="fvl">${FAV.length?FAV.map(x=>row(x,1)).join(''):`<p class="fvn">${esc(tx('favNone'))}</p>`}</div>
+  function favOpen(){ favW.innerHTML=`<h2 id="favT">${esc(tx('mrFav'))}</h2>${vwHtml()}<h3>${esc(tx('favH'))}</h3><div class="fvl">${FAV.length?FAV.map(x=>row(x,1)).join(''):`<p class="fvn">${esc(tx('favNone'))}</p>`}</div>
     <h3>${esc(tx('recH'))}</h3><div class="fvl">${REC.length?REC.map(x=>row(x,0)).join(''):`<p class="fvn">${esc(tx('recNone'))}</p>`}</div><div class="fbbtns"><button type="button" class="vb" data-x="1">${esc(tx('mrClose'))}</button></div>`; dlgOpen(favDlg); }
-  favW.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.x){ favDlg.close(); return; }
+  favW.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.x){ favDlg.close(); return; } if(vwClick(b)) return;
     if(b.dataset.rm){ FAV=FAV.filter(x=>x.h!==b.dataset.rm); save(); favSync(); favOpen(); return; } if(b.dataset.h) go(b.dataset.h); });
   window.favOpen=favOpen;
 
@@ -3127,7 +3148,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   const K=k=>k==='lig'?tx('srKlig'):k==='les'?tx('srKles'):(tx('srK')||{})[k]||k;
   /* Έξυπνη αναζήτηση: αγγλικά ονόματα νεύρων, παθήσεις και συνώνυμα σε όλες τις γλώσσες, greeklish,
      και πάντα μια διέξοδος προς τον βοηθό ή τον εντοπισμό βλάβης όταν η ερώτηση μοιάζει με σύμπτωμα. */
-  const NEN={bpl:'brachial plexus',phr:'phrenic nerve',dsc:'dorsal scapular nerve',lth:'long thoracic nerve',ssc:'suprascapular nerve',pec:'pectoral nerves',tdo:'thoracodorsal nerve',sub:'subscapular nerves',ax:'axillary nerve',mc:'musculocutaneous nerve',med:'median nerve',uln:'ulnar nerve',rad:'radial nerve',pin:'posterior interosseous nerve',srad:'superficial radial nerve',lspl:'lumbosacral plexus',ilh:'iliohypogastric ilioinguinal nerve',fem:'femoral nerve',saph:'saphenous nerve',obt:'obturator nerve',sgl:'superior gluteal nerve',igl:'inferior gluteal nerve',sci:'sciatic nerve',tib:'tibial nerve',mpl:'medial plantar nerve',lpl:'lateral plantar nerve',cpn:'common peroneal fibular nerve',dpn:'deep peroneal fibular nerve',spn:'superficial peroneal fibular nerve',pud:'pudendal nerve'};
+  const NEN={lfc:'lateral femoral cutaneous nerve meralgia paresthetica',gfn:'genitofemoral nerve',pfc:'posterior femoral cutaneous nerve',icn:'inferior cluneal nerves',scn:'superior cluneal nerves',mcn:'middle cluneal nerves',sur:'sural nerve',acc:'accessory nerve cranial nerve XI spinal accessory',bpl:'brachial plexus',phr:'phrenic nerve',dsc:'dorsal scapular nerve',lth:'long thoracic nerve',ssc:'suprascapular nerve',pec:'pectoral nerves',tdo:'thoracodorsal nerve',sub:'subscapular nerves',ax:'axillary nerve',mc:'musculocutaneous nerve',med:'median nerve',uln:'ulnar nerve',rad:'radial nerve',pin:'posterior interosseous nerve',srad:'superficial radial nerve',lspl:'lumbosacral plexus',ilh:'iliohypogastric ilioinguinal nerve',fem:'femoral nerve',saph:'saphenous nerve',obt:'obturator nerve',sgl:'superior gluteal nerve',igl:'inferior gluteal nerve',sci:'sciatic nerve',tib:'tibial nerve',mpl:'medial plantar nerve',lpl:'lateral plantar nerve',cpn:'common peroneal fibular nerve',dpn:'deep peroneal fibular nerve',spn:'superficial peroneal fibular nerve',pud:'pudendal nerve'};
   const LEN={'p:erb':'erb duchenne palsy upper trunk','p:klu':'klumpke palsy lower trunk','p:bpl':'brachial plexus injury'};
   const SALI=[ // [μοτίβο (μετά το fold), στόχοι]
     [/^(sciatica|sciatique|ciatica|ischias|sciatalgia|ишиас|siyatik|عرق النسا|坐骨神经痛|ισχιαλγ|ischialg)/,['les:r:L5','les:r:S1','nerve:sci','test:slr','test:slump']],
@@ -3202,9 +3223,129 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
         if(h){ const d=camera.position.clone().sub(controls.target); const dist=Math.max(0.35,d.length()*0.5); flyTo(h.point.clone(),h.point.clone().addScaledVector(d.normalize(),dist),500); } return; }
       last={t,x:ev.clientX,y:ev.clientY}; }); }
   if(navigator.vibrate&&COARSE){ let was=true; new MutationObserver(()=>{ if(was&&!nowEl.hidden){ try{ navigator.vibrate(8); }catch(e){} } was=nowEl.hidden; }).observe(nowEl,{attributes:true,attributeFilter:['hidden']}); }
+
+  /* ================= 13ν. Θέση σώματος, αποθηκευμένες προβολές, λειτουργία για τον ασθενή, γρήγορη μπάρα τομών ================= */
+  // Θέσεις: το μοντέλο δεν περιστρέφεται (σημεία, ετικέτες και κινήσεις μένουν ίδια)· αλλάζει το «πάνω» της κάμερας, οπότε το σώμα φαίνεται ξαπλωμένο.
+  // Ο ασθενής κοιτά προς +z, η αριστερή του πλευρά είναι στο +x.
+  const POSU={stand:[0,1,0],sup:[0,0,1],prone:[0,0,-1],sideR:[1,0,0],sideL:[-1,0,0]}, POSK=Object.keys(POSU);
+  let POS='stand';
+  function posSet(k,fly=true){ if(!POSU[k]) k='stand'; POS=k; const U=v3(POSU[k]);
+    camera.up.copy(U); controls._quat.setFromUnitVectors(camera.up,new THREE.Vector3(0,1,0)); controls._quatInverse.copy(controls._quat).invert();
+    ground.visible=k==='stand'; body.classList.toggle('lying',k!=='stand');
+    if(fly){ const t=new THREE.Vector3(0,0.9,0); if(k==='stand') flyTo(t,v3(VIEWS.front[1]));
+      else flyTo(t,t.clone().addScaledVector(U,2.1).add(new THREE.Vector3(0,-1.5,0)).add(k.startsWith('side')?new THREE.Vector3(0,0,0.35):new THREE.Vector3(0.35,0,0))); }
+    else { camera.lookAt(controls.target); controls.update(); }
+    if(window.v3dWake) v3dWake(); posSync(); }
+  function posSync(){ document.querySelectorAll('[data-pos]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pos===POS)); }
+  const posSeg=cls=>`<div class="seg pos ${cls||''}"><span>🛏 ${esc(tx('posL'))}</span>${POSK.map(k=>`<button type="button" data-pos="${k}" aria-pressed="${POS===k}">${esc(tx('pos')[k])}</button>`).join('')}</div>`;
+  document.addEventListener('click',e=>{ const b=e.target.closest('[data-pos]'); if(b){ e.preventDefault(); posSet(b.dataset.pos); } });
+  // οι όψεις (πρόσθια, οπίσθια…) και το εύρος κίνησης δουλεύουν με το σώμα όρθιο
+  document.querySelector('.vbs').addEventListener('click',e=>{ if(e.target.closest('[data-view]')&&POS!=='stand') posSet('stand',false); },true);
+  { const _rs=romShow; romShow=function(){ if(POS!=='stand') posSet('stand',false); return _rs.apply(this,arguments); }; }
+  window.posSet=posSet;
+
+  // ---- Γρήγορη μπάρα τομών πάνω στο 3D (ίδια ρύθμιση με το «Στρώματα → Τομές») ----
+  const secBar=document.createElement('div'); secBar.className='secbar'; secBar.id='secBar'; secBar.hidden=true; viewerEl.appendChild(secBar);
+  secBar.innerHTML=`<div class="sbr">${['ax','sag','cor'].map(m=>`<button type="button" class="vb" data-sm="${m}">${esc(tx('secM')[m])}</button>`).join('')}<button type="button" class="vb ico" data-sf="1" title="${esc(tx('secFlipT'))}" aria-label="${esc(tx('secFlipT'))}">⇅</button><button type="button" class="vb ico" data-sx="1" aria-label="${esc(tx('secOff'))}" title="${esc(tx('secOff'))}">✕</button></div>
+    <input type="range" min="0" max="1000" id="secBarPos" aria-label="${esc(tx('secPosL'))}"><div class="sbt" id="secBarTxt"></div>`;
+  const sbPos=secBar.querySelector('#secBarPos'), sbTxt=secBar.querySelector('#secBarTxt');
+  function secBarSync(){ const m=secMode.value; secBar.hidden=m==='off'||body.classList.contains('pat')&&!PATSEC; sbPos.value=secPos.value; secBar.querySelectorAll('[data-sm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sm===m));
+    secBar.querySelector('[data-sf]').setAttribute('aria-pressed',secFlip.checked); sbTxt.textContent=(secTxt.textContent||'').split(' · ').slice(0,2).join(' · '); }
+  let PATSEC=false;
+  function secSet(m){ secMode.value=m; secMode.dispatchEvent(new Event('change')); secBarSync(); }
+  secBar.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.sm){ secSet(b.dataset.sm); if(b.dataset.sm==='ax'){ const lb=$('lyBone'); if(!lb.checked) lb.click(); } }
+    else if(b.dataset.sf){ secFlip.checked=!secFlip.checked; secFlip.dispatchEvent(new Event('change')); secBarSync(); }
+    else if(b.dataset.sx) secSet('off'); });
+  sbPos.addEventListener('input',()=>{ secPos.value=sbPos.value; secPos.dispatchEvent(new Event('input')); sbTxt.textContent=(secTxt.textContent||'').split(' · ').slice(0,2).join(' · '); });
+  [secMode,secPos,secFlip].forEach(el=>el.addEventListener('change',secBarSync)); secPos.addEventListener('input',()=>{ if(document.activeElement!==sbPos) secBarSync(); });
+
+  // ---- Αποθηκευμένες προβολές: ό,τι βλέπεις (κάμερα, στρώματα, τομή, θέση, κρυμμένοι μύες, επιλογή) με όνομα, και σύνδεσμος για να τη στείλεις ----
+  const LYIDS=['lySkin','lyAll','lyMus','lyMusOnly','lyTend','lyBone','lyLig','lyNerve','lyPN','lyPath','lyLab'];
+  const r3=x=>Math.round(x*1000)/1000;
+  const sysIn=()=>[...document.querySelectorAll('#sysList input[type=checkbox]')];
+  function vwGet(){ const h=location.hash.slice(1);
+    return {c:camera.position.toArray().map(r3),t:controls.target.toArray().map(r3),p:POS,l:LYIDS.map(id=>$(id)&&$(id).checked?1:0).join(''),o:+op.value,pe:+peelEl.value,
+      s:[secMode.value,+secPos.value,secFlip.checked?1:0],x:SEX,h:/^v=/.test(h)?'':h,m:[...MHID].map(p=>p.gi),y:sysIn().map(i=>i.checked?1:0).join(''),r:RHB&&RHB.id?[RHB.id,RHBS.ph[RHB.id]||0]:null}; }
+  const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  const b64d=s=>{ try{ s=s.replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4) s+='='; return JSON.parse(decodeURIComponent(escape(atob(s)))); }catch(e){ return null; } };
+  const vwSleep=ms=>new Promise(r=>setTimeout(r,ms));
+  async function vwApply(st){ if(!st||!Array.isArray(st.c)) return false; exitAll(); document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+    try{ if(st.x&&st.x!==SEX) await setSex(st.x); }catch(e){}
+    const h=st.h||''; let v=h; try{ v=decodeURIComponent(h); }catch(e){}
+    if(h&&!(PAT&&/^rhb=/.test(v))){ if(byId[v]){ window.selectRoot(v); setHash(v); } else applyHash(h); }
+    if(st.r&&st.r[0]) RHBS.ph[st.r[0]]=st.r[1]||0;
+    if(st.pe!=null&&+peelEl.value!==st.pe){ peelEl.value=st.pe; peelEl.dispatchEvent(new Event('input')); }
+    (st.l||'').split('').forEach((c,i)=>{ const el=$(LYIDS[i]); if(el&&el.checked!==(c==='1')) el.click(); });
+    if(st.o!=null){ op.value=st.o; op.dispatchEvent(new Event('input')); }
+    if(st.y&&/1/.test(st.y)){ try{ await loadOrgans(); }catch(e){} await vwSleep(50); sysIn().forEach((el,i)=>{ const want=st.y[i]==='1'; if(el.checked!==want) el.click(); }); }
+    else sysIn().forEach(el=>{ if(el.checked) el.click(); });
+    mhClear(); if(st.m&&st.m.length) mhHide(st.m.map(g=>GROUP2PART[g]).filter(Boolean));
+    if(st.s&&SEC[st.s[0]]||st.s&&st.s[0]==='off'){ secMode.value=st.s[0]; secPos.value=st.s[1]; secFlip.checked=!!st.s[2]; updClip(); secBarSync(); }
+    posSet(st.p||'stand',false);
+    const go=()=>{ anim=null; flyTo(v3(st.t),v3(st.c),RM?0:700); }; if(h) setTimeout(go,RM?0:1100); else go();
+    return true; }
+  let VWS=jget('v3dViews');
+  const vwSave=()=>LS.set('v3dViews',JSON.stringify(VWS.slice(0,40)));
+  const vwName=()=>{ const h=location.hash.slice(1), L=h&&!/^v=/.test(h)&&hashLabel(h); return L?L.l:tx('vwDef',VWS.length+1); };
+  const vwUrl=(st,n,pat)=>shareUrl().replace(/[?#].*$/,'')+(pat?'?pat=1':'')+'#v='+b64e(Object.assign({n},st));
+  async function vwShare(u,title){ if(navigator.share&&COARSE){ try{ await navigator.share({url:u,title}); return; }catch(e){ if(e&&e.name==='AbortError') return; } }
+    try{ await navigator.clipboard.writeText(u); toast(tx('linkCopied')); }catch(e){ toast(u,8000); } }
+  function vwHtml(){ return `<h3>📸 ${esc(tx('vwH'))}</h3><p class="fvn vwi">${esc(tx('vwIntro'))}</p>
+    <div class="vwadd"><input type="text" id="vwName" maxlength="60" placeholder="${esc(vwName())}" aria-label="${esc(tx('vwNameL'))}"><button type="button" class="vb fbgo" data-va="1">📸 ${esc(tx('vwSave'))}</button></div>
+    <div class="fvl">${VWS.length?VWS.map((x,i)=>`<div class="fvi vwr"><button type="button" class="go" data-vw="${i}">📸 ${esc(x.n)}<small>${esc(new Date(x.d).toLocaleDateString(LANG))}</small></button><button type="button" class="rm" data-vs="${i}" aria-label="${esc(tx('vwShare'))}" title="${esc(tx('vwShare'))}">🔗</button><button type="button" class="rm" data-vd="${i}" aria-label="${esc(tx('favDel'))}">✕</button></div>`).join(''):`<p class="fvn">${esc(tx('vwNone'))}</p>`}</div>`; }
+  function vwClick(b){ if(b.dataset.va){ const inp=$('vwName'), n=(inp&&inp.value.trim())||vwName(); VWS.unshift({n,d:Date.now(),s:vwGet()}); vwSave(); toast(tx('vwSaved',n)); favOpen(); return true; }
+    if(b.dataset.vw!=null){ const x=VWS[+b.dataset.vw]; if(x){ favDlg.close(); vwApply(x.s); toast('📸 '+x.n); } return true; }
+    if(b.dataset.vs!=null){ const x=VWS[+b.dataset.vs]; if(x) vwShare(vwUrl(x.s,x.n),x.n); return true; }
+    if(b.dataset.vd!=null){ VWS.splice(+b.dataset.vd,1); vwSave(); favOpen(); return true; }
+    return false; }
+  window.__vwOpen=a=>{ const st=b64d(a); if(!st) return; setTimeout(()=>vwApply(st).then(()=>{ if(st.n&&!PAT) toast('📸 '+st.n); if(PAT){ if(st.r&&st.r[0]&&RHBBY[st.r[0]]){ patRid=st.r[0]; RHBS.ph[patRid]=st.r[1]||0; } patDraw(); } }),0); };
+
+  // ---- Λειτουργία για τον ασθενή: καθαρή οθόνη, μεγάλες ετικέτες, απλή κάρτα και ασκήσεις του πρωτοκόλλου ----
+  const PATLINK=/[?&]pat=1\b/.test(location.search);
+  const patEl=document.createElement('div'); patEl.id='patCard'; patEl.className='patc'; patEl.hidden=true; patEl.setAttribute('role','region'); document.body.appendChild(patEl);
+  let PAT=false, patT=0;
+  function patOn(){ if(!PATLINK&&!isPro()){ paywall('pat'); return; } const rk=RHB&&RHB.id; exitAll(); if(rk){ patRid=rk; patHiId=null; setHash('rhb='+rk); } try{ window.scrollTo(0,0); }catch(e){} document.querySelectorAll('dialog[open]').forEach(d=>d.close()); PAT=true; body.classList.add('pat'); patEl.hidden=false; secBarSync(); patDraw(); setTimeout(resize,60); }
+  function patOff(){ if(PATLINK){ location.href=location.pathname; return; } PAT=false; patHiId=null; body.classList.remove('pat'); patEl.hidden=true; patHi(null); secBarSync(); setTimeout(resize,60); }
+  let PHI=null; // μύες του πρωτοκόλλου τονισμένοι στο 3D
+  function patHi(list){ if(PHI) PHI.forEach(i=>i.parts.forEach(p=>setMat(p,0))); PHI=list&&list.length?list:null; musLabs.clear();
+    if(PHI){ const b=new THREE.Box3(); PHI.forEach(i=>i.parts.forEach(p=>{ setMat(p,1); b.expandByPoint(p.c); })); PHI.forEach(i=>{ const p=i.parts.find(q=>q.sg>0)||i.parts[0]; musLabs.add(mkLabel(shortNm(i),'mus pt',p.c)); }); return b; } return null; }
+  function patSel(){ const h=location.hash.slice(1); let v=h; try{ v=decodeURIComponent(h); }catch(e){} const P=tx('pat');
+    if(byId[v]) return {t:byId[v].gr+' · '+ordName(v).trim(),d:[[P.root,tr(byId[v].derm||'')]].filter(x=>x[1])};
+    const [k,...r]=v.split('='), a=r.join('=');
+    if(k==='m'){ const i=MUSC.find(i=>mslug(i)===a); if(i) return {t:shortNm(i),d:[[P.does,i.actT],[P.nerve,i.nerveT]]}; }
+    if(k==='n'&&NBY[a]){ const ms=musclesOf(a).map(i=>i.nm.split(' – ')[0]); return {t:NBY[a].nm,d:[[P.nerveMus,ms.length?[...new Set(ms)].slice(0,8).join(tx('sep')):tx('sensory')]]}; }
+    if(k==='lig'){ const L=ligT(a); if(L[0]) return {t:L[0],d:[[P.does,L[3]||'']]}; }
+    const b=!nowEl.hidden&&nowTxt.querySelector('b'); if(b) return {t:b.textContent,d:[]};
+    return null; }
+  function patRhb(id){ if(!window.RHB_TX){ rhbLoad(()=>patDraw()); return `<p class="sysn">${esc(tx('loading'))}</p>`; }
+    const P=RHB_TX.p[id], m=RHBBY[id]; if(!P||!m) return ''; const n=P.ph.length, k=Math.min(RHBS.ph[id]||0,n-1), f=P.ph[k];
+    return `<div class="pat-rx"><div class="pat-rt">🏋️ ${esc(P.t.split(' (')[0])}</div><div class="pat-ph"><button type="button" class="vb ico" data-pp="-1" ${k?'':'disabled'} aria-label="${esc(rhbU('prev'))}">◀</button><b>${esc(rhbU('phase'))} ${k+1}/${n}: ${esc(f[0])}</b><button type="button" class="vb ico" data-pp="1" ${k<n-1?'':'disabled'} aria-label="${esc(rhbU('next'))}">▶</button></div>
+      <span class="lbl">${esc(rhbU('ex'))}</span><ol class="pat-ex">${f[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${f[5]?`<p class="pat-w">⚠️ ${esc(f[5])}</p>`:''}</div>`; }
+  let patRid=null, patHiId=null;
+  function patDraw(){ if(!PAT) return; const P=tx('pat'), h=location.hash.slice(1); let v=h; try{ v=decodeURIComponent(h); }catch(e){}
+    const rid=/^rhb=/.test(v)?v.slice(4):/^(m|n|lig)=/.test(v)?null:(RHB&&RHB.id)||patRid; const s=rid?null:patSel();
+    if(rid&&RHBBY[rid]&&rid!==patHiId){ patRid=patHiId=rid; rhbLoad(()=>{ const b=patHi(RHBBY[rid][3].map(rhbMus).filter(Boolean)); if(b&&!b.isEmpty()) focusBox(b.expandByScalar(0.05)); }); }
+    patEl.innerHTML=`<div class="pat-h"><span class="lbl">👤 ${esc(P.h)}</span><button type="button" class="vb ico" data-px="1" aria-label="${esc(P.exit)}" title="${esc(P.exit)}">✕</button></div>
+      ${rid&&RHBBY[rid]?patRhb(rid):s?`<h2 class="pat-t">${esc(s.t)}</h2>${s.d.filter(x=>x[1]).map(([l,t])=>`<p class="pat-d"><b>${esc(l)}:</b> ${esc(t)}</p>`).join('')}`:`<p class="pat-d">${esc(P.none)}</p>`}
+      <div class="pat-b"><button type="button" class="vb" data-pv="front">${esc(P.front)}</button><button type="button" class="vb" data-pv="back">${esc(P.back)}</button><button type="button" class="vb" data-pspin="1" aria-pressed="${controls.autoRotate}">🔄</button>${PATLINK?'':`<button type="button" class="vb fbgo" data-psh="1">🔗 ${esc(P.send)}</button>`}<button type="button" class="vb" data-px="1">${esc(PATLINK?P.full:P.exit)}</button></div>
+      ${posSeg('pat-pos')}`;
+    posSync(); }
+  patEl.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.px) patOff();
+    else if(b.dataset.pv){ if(POS!=='stand') posSet('stand',false); flyTo(v3(VIEWS[b.dataset.pv][0]),v3(VIEWS[b.dataset.pv][1])); }
+    else if(b.dataset.pspin){ spinBtn.click(); b.setAttribute('aria-pressed',controls.autoRotate); }
+    else if(b.dataset.psh){ const st=vwGet(), s=patSel(), n=s?s.t:(patRid&&window.RHB_TX&&RHB_TX.p[patRid]?RHB_TX.p[patRid].t:tx('pat').h); if(patRid) st.r=[patRid,RHBS.ph[patRid]||0], st.h='rhb='+patRid; vwShare(vwUrl(st,n,true),n); }
+    else if(b.dataset.pp){ const id=patRid; if(!id) return; const n=RHB_TX.p[id].ph.length; RHBS.ph[id]=Math.max(0,Math.min(n-1,(RHBS.ph[id]||0)+ +b.dataset.pp)); patDraw(); } });
+  new MutationObserver(()=>{ if(!PAT) return; clearTimeout(patT); patT=setTimeout(()=>{ if(/^(m|n|lig)=/.test(location.hash.slice(1))){ patRid=null; if(patHiId){ patHiId=null; patHi(null); } } patDraw(); },120); }).observe(nowTxt,{childList:true,subtree:true,characterData:true});
+  new ResizeObserver(()=>{ if(PAT) resize(); }).observe(patEl);
+  window.patOn=patOn;
+  if(PATLINK) setTimeout(()=>{ patOn(); const st=b64d((location.hash.match(/^#v=(.+)$/)||[])[1]||''); if(st&&st.r) { patRid=null; RHBS.ph[st.r[0]]=st.r[1]||0; history.replaceState(null,'','#rhb='+st.r[0]); patDraw(); } },0);
+
 }
 
 window.V3D={show};
+if(/[?&]dbg=1/.test(location.search)) window.__dbg={THREE,scene,camera,controls,MU,MUSC,skin,BN,NBY,LV,ROOT,v3,rp,LP,BP};
 show(window.currentRoot()||'C5'); ready=true; if(lastBox) focusBox(lastBox);
 applyHash(window.__deep); addEventListener('hashchange',()=>applyHash(location.hash));
 { const b=document.getElementById('nowLink'); b.title=tx('linkTip'); b.setAttribute('aria-label',tx('linkTip'));

@@ -2106,3 +2106,11 @@
 2106	Margin of the epiglottis and aryepiglottic fold
 2107	Continuation of the circular smooth-muscle layer of the rectum
 2108	Surrounds the upper 3/4 of the anal canal
+2109	Lateral femoral cutaneous nerve
+2110	Genitofemoral nerve
+2111	Posterior femoral cutaneous nerve
+2112	Inferior cluneal nerves
+2113	Superior cluneal nerves
+2114	Middle cluneal nerves
+2115	Sural nerve
+2116	Accessory nerve (XI)

@@ -2106,3 +2106,11 @@
 2106	Margem da epiglote e prega ariepiglótica
 2107	Continuação da camada circular de músculo liso do reto
 2108	Envolve os 3/4 superiores do canal anal
+2109	Nervo cutâneo femoral lateral
+2110	Nervo genitofemoral
+2111	Nervo cutâneo femoral posterior
+2112	Nervos clúnios inferiores
+2113	Nervos clúnios superiores
+2114	Nervos clúnios médios
+2115	Nervo sural
+2116	Nervo acessório (XI)

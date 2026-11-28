@@ -2106,3 +2106,11 @@
 2106	Margine dell'epiglottide e plica ariepiglottica
 2107	Continuazione dello strato circolare di muscolo liscio del retto
 2108	Circonda i 3/4 superiori del canale anale
+2109	Nervo cutaneo femorale laterale
+2110	Nervo genitofemorale
+2111	Nervo cutaneo femorale posteriore
+2112	Nervi clunei inferiori
+2113	Nervi clunei superiori
+2114	Nervi clunei medi
+2115	Nervo surale
+2116	Nervo accessorio (XI)

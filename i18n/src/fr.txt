@@ -2106,3 +2106,11 @@
 2106	Bord de l'épiglotte et pli ary-épiglottique
 2107	Prolongement de la couche circulaire de muscle lisse du rectum
 2108	Entoure les 3/4 supérieurs du canal anal
+2109	Nerf cutané latéral de la cuisse
+2110	Nerf génitofémoral
+2111	Nerf cutané postérieur de la cuisse
+2112	Nerfs cluniaux inférieurs
+2113	Nerfs cluniaux supérieurs
+2114	Nerfs cluniaux moyens
+2115	Nerf sural
+2116	Nerf accessoire (XI)

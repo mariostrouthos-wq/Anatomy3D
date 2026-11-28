@@ -465,3 +465,56 @@ html[data-fs="s"] :is(.detail,.now,.fbd,.layers,.srres){zoom:.92}
 .pw-lg{margin:0;font-size:12px;color:var(--muted)}.pw-lg a{color:inherit}
 .pw-sts{display:flex;flex-wrap:wrap;gap:8px}.pw-st{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:10px;background:#111;color:#fff;text-decoration:none;font-weight:600}
 .rhb-it[data-lock] .rhb-k::before{content:'🔒 '}
+/* ===== 13ν: αιμάτωση, ανταγωνιστές, θέσεις, μπάρα τομών, προβολές, λειτουργία ασθενή ===== */
+.bld{color:#ff8f8f}
+[data-theme=light] .bld{color:#b3261e}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]) .bld{color:#b3261e}}
+.rom-lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin:10px 0 2px}
+.rom-lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.rom-lg i.c{background:#ff7a2f}.rom-lg i.s{background:#3f8cff}
+.rom-ant li b{color:#5aa0ff}
+.lab.mus.str{border-color:#3f8cff99;color:#cfe2ff}
+.seg.pos{margin:10px 0 4px}
+.seg.pos button{min-height:40px;padding:0 12px;font-size:13.5px}
+.secbar{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;z-index:4;width:min(560px,calc(100% - 24px));background:rgba(14,21,29,.92);backdrop-filter:blur(8px);border:1px solid #6d9df055;border-radius:14px;padding:8px 10px;color:#dfe8f5;display:grid;gap:6px}
+.secbar[hidden]{display:none}
+.secbar .sbr{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.secbar .vb{height:34px;padding:0 10px;font-size:13px}
+.secbar .vb.ico{width:38px;padding:0}
+.secbar .vb[aria-pressed=true]{background:#3d7fe0;border-color:#3d7fe0;color:#fff}
+.secbar input[type=range]{width:100%;height:28px;accent-color:#6d9df0}
+.secbar .sbt{font-size:12.5px;color:#b9c4d0;min-height:1em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.mob .secbar{bottom:calc(var(--tbh,0px) + 10px)}
+body.mob.mdet .secbar{display:none}
+.vwi{margin:0 0 8px}
+.vwadd{display:flex;gap:8px;margin:0 0 10px}
+.vwadd input{flex:1;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit;font:inherit;padding:0 12px}
+.vwadd .vb{height:44px;flex:none}
+.fvi.vwr{grid-template-columns:minmax(0,1fr) auto auto}
+/* Λειτουργία για τον ασθενή: μόνο το 3D και μια απλή κάρτα */
+body.pat{overflow:hidden}
+body.pat .viewer{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-height:none!important;margin:0!important;border-radius:0!important;z-index:60}
+body.pat .wrap>header,body.pat #detail,body.pat .dgrab,body.pat #tabBar,body.pat .tb.views,body.pat .layers,body.pat .hint,body.pat .now,body.pat #mhBar,body.pat .f3dtip,body.pat .fsb,body.pat #fsBtn,body.pat #detBtn{display:none!important}
+body.pat .lab{font-size:15px;padding:4px 10px}
+body.pat .lab.dim{display:none!important}
+body.pat .secbar{bottom:auto;top:12px}
+.patc{position:fixed;z-index:70;left:50%;transform:translateX(-50%);bottom:12px;width:min(620px,calc(100vw - 24px));max-height:min(56dvh,560px);overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:12px 14px 14px;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.patc[hidden]{display:none}
+.pat-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pat-h .vb.ico{width:44px;height:44px;padding:0;color:inherit;background:var(--bg);border-color:var(--line)}
+.pat-t{font-size:clamp(22px,5.5vw,30px);line-height:1.15;margin:4px 0 6px}
+.pat-d{font-size:17px;line-height:1.45;margin:4px 0}
+.pat-rt{font-size:20px;font-weight:700;margin:2px 0 6px}
+.pat-ph{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:15px}
+.pat-ph .vb{width:40px;height:40px;padding:0;color:inherit;background:var(--bg);border-color:var(--line)}
+.pat-ph .vb:disabled{opacity:.35}
+.pat-ex{margin:4px 0 6px;padding-inline-start:22px;font-size:17px;line-height:1.5}
+.pat-ex li{margin:3px 0}
+.pat-w{font-size:14.5px;color:var(--muted)}
+.pat-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pat-b .vb{height:46px;padding:0 14px;font-size:15px;color:inherit;background:var(--bg);border-color:var(--line)}
+.pat-b .vb.fbgo{background:#3d7fe0;border-color:#3d7fe0;color:#fff}
+.pat-b .vb[aria-pressed=true]{outline:2px solid #3d7fe0}
+.patc .seg.pos span{display:none}
+body.pat .lab:not(.mus){display:none!important}
+@media (max-width:700px){.patc{max-height:46dvh;bottom:8px;padding:10px 12px 12px}.pat-t{font-size:22px}.pat-d,.pat-ex{font-size:16px}.pat-rt{font-size:18px}}

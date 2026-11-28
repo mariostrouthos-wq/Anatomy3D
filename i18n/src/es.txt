@@ -2106,3 +2106,11 @@
 2106	Borde de la epiglotis y pliegue ariepiglótico
 2107	Continuación de la capa circular de músculo liso del recto
 2108	Rodea los 3/4 superiores del conducto anal
+2109	Nervio cutáneo femoral lateral
+2110	Nervio genitofemoral
+2111	Nervio cutáneo femoral posterior
+2112	Nervios clúneos inferiores
+2113	Nervios clúneos superiores
+2114	Nervios clúneos medios
+2115	Nervio sural
+2116	Nervio accesorio (XI)

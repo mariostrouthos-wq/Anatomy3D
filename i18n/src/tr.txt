@@ -2106,3 +2106,11 @@
 2106	Epiglot kenarı ve ariepiglottik plika
 2107	Rektumun dairesel düz kas tabakasının devamı
 2108	Anal kanalın üst 3/4'ünü çevreler
+2109	Lateral femoral kutanöz sinir
+2110	Genitofemoral sinir
+2111	Posterior femoral kutanöz sinir
+2112	İnferior kluneal sinirler
+2113	Süperior kluneal sinirler
+2114	Orta kluneal sinirler
+2115	Sural sinir
+2116	Aksesuar sinir (XI)
