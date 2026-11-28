@@ -513,6 +513,7 @@ mhHide:"✂️ 隐藏", mhHideT:"隐藏这块肌肉，看看下面是什么", mh
  secFlipT:"显示另一半",
  secOff:"关闭切面",
  secPosL:"切面位置",
+ secCol:{"an": "解剖", "mri": "MRI T1", "ct": "CT"},
  secTile:"切面",
  vwH:"我的视图",
  vwIntro:"保存当前所见（角度、图层、切面、体位、隐藏的肌肉），一点即可重新打开，或以链接发送。",

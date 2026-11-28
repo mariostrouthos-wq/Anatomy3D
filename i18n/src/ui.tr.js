@@ -513,6 +513,7 @@ mhHide:"✂️ Gizle", mhHideT:"Altında ne olduğunu görmek için bu kası giz
  secFlipT:"Diğer yarıyı göster",
  secOff:"Kesiti kapat",
  secPosL:"Kesit konumu",
+ secCol:{"an": "Anatomi", "mri": "MR T1", "ct": "BT"},
  secTile:"Kesitler",
  vwH:"Görünümlerim",
  vwIntro:"Şu an gördüğünü (açı, katmanlar, kesit, vücut pozisyonu, gizlenen kaslar) kaydet; tek dokunuşla yeniden aç ya da bağlantı olarak gönder.",

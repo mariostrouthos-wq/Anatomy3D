@@ -513,6 +513,7 @@ mhHide:"✂️ Ausblenden", mhHideT:"Diesen Muskel ausblenden, um zu sehen, was 
  secFlipT:"Andere Hälfte zeigen",
  secOff:"Schnitt schließen",
  secPosL:"Schnittposition",
+ secCol:{"an": "Anatomie", "mri": "MRT T1", "ct": "CT"},
  secTile:"Schnitte",
  vwH:"Meine Ansichten",
  vwIntro:"Speichere, was du gerade siehst (Blickwinkel, Schichten, Schnitt, Lage, ausgeblendete Muskeln), öffne es mit einem Tipp wieder oder sende es als Link.",

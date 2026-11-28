@@ -518,3 +518,6 @@ body.pat .secbar{bottom:auto;top:12px}
 .patc .seg.pos span{display:none}
 body.pat .lab:not(.mus){display:none!important}
 @media (max-width:700px){.patc{max-height:46dvh;bottom:8px;padding:10px 12px 12px}.pat-t{font-size:22px}.pat-d,.pat-ex{font-size:16px}.pat-rt{font-size:18px}}
+.secbar .sbc span{font-size:15px}
+.lab.seclab{font-size:11px;padding:2px 7px;background:rgba(10,16,22,.72);border-color:rgba(246,233,220,.35)}
+body.pat .lab.seclab{font-size:13px}

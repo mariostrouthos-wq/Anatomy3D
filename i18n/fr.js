@@ -514,6 +514,7 @@ mhHide:"✂️ Masquer", mhHideT:"Masquer ce muscle pour voir ce qu’il y a des
  secFlipT:"Montrer l'autre moitié",
  secOff:"Fermer la coupe",
  secPosL:"Position de la coupe",
+ secCol:{"an": "Anatomie", "mri": "IRM T1", "ct": "TDM"},
  secTile:"Coupes",
  vwH:"Mes vues",
  vwIntro:"Enregistre ce que tu vois (angle, couches, coupe, position du corps, muscles masqués) et rouvre-le d'un geste, ou envoie-le par lien.",

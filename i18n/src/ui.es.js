@@ -513,6 +513,7 @@ mhHide:"✂️ Ocultar", mhHideT:"Oculta este músculo para ver lo que hay debaj
  secFlipT:"Mostrar la otra mitad",
  secOff:"Cerrar el corte",
  secPosL:"Posición del corte",
+ secCol:{"an": "Anatomía", "mri": "RM T1", "ct": "TC"},
  secTile:"Cortes",
  vwH:"Mis vistas",
  vwIntro:"Guarda lo que ves ahora (ángulo, capas, corte, posición del cuerpo, músculos ocultos) y ábrelo de nuevo con un toque o envíalo como enlace.",

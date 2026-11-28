@@ -513,6 +513,7 @@ mhHide:"✂️ Nascondi", mhHideT:"Nascondi questo muscolo per vedere cosa c’�
  secFlipT:"Mostra l'altra metà",
  secOff:"Chiudi la sezione",
  secPosL:"Posizione della sezione",
+ secCol:{"an": "Anatomia", "mri": "RM T1", "ct": "TC"},
  secTile:"Sezioni",
  vwH:"Le mie viste",
  vwIntro:"Salva quello che vedi ora (angolo, strati, sezione, posizione del corpo, muscoli nascosti) e riaprilo con un tocco, o invialo come link.",
