@@ -2077,3 +2077,32 @@
 2077	Vajina
 2078	Deri (kadın)
 2079	Bağlar
+2080	Spinalis servisis
+2081	Spinalis kapitis
+2082	Skalenus minimus
+2083	Dilin iç kasları
+2084	Depressor septi nazi
+2085	Tiroepiglottik
+2086	İç anal sfinkter
+2087	Plevra kubbesini gerer; herkeste bulunmaz
+2088	Konuşma ve yutma için dilin şeklini değiştirir (kısaltır, daraltır, genişletir, kıvırır)
+2089	Burun septumunu ve burun ucunu aşağı çeker
+2090	Gırtlak girişini genişletir
+2091	İstirahatte anüsün istemsiz kapanması (istirahat tonusunun çoğu); düz kas
+2092	C7 ön dalı
+2093	Alt laringeal (rekürren laringeal, X)
+2094	Otonom sinir sistemi (sempatik ve parasempatik)
+2095	C7–T2 dikensi çıkıntıları ve ense bağı
+2096	C2–C4 dikensi çıkıntıları
+2097	C7–T1 dikensi çıkıntıları (sıklıkla semispinalis kapitis ile kaynaşık)
+2098	Oksipital kemik, üst ve alt ense çizgileri arasında
+2099	C7 transvers çıkıntısının ön tüberkülü
+2100	1. kaburganın iç kenarı ve plevra kubbesi
+2101	Dilin içinde: üst ve alt longitudinal, transvers ve vertikal kaslar
+2102	Dilin submukozası ve septumu
+2103	Maksilla, orta kesici dişin üstünde
+2104	Burun septumunun hareketli kısmı
+2105	Tiroid kıkırdağın iç yüzü
+2106	Epiglot kenarı ve ariepiglottik plika
+2107	Rektumun dairesel düz kas tabakasının devamı
+2108	Anal kanalın üst 3/4'ünü çevreler

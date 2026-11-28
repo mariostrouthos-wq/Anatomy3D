@@ -2077,3 +2077,32 @@
 2077	Vagin
 2078	Peau (femme)
 2079	Ligaments
+2080	Épineux du cou
+2081	Épineux de la tête
+2082	Petit scalène
+2083	Muscles intrinsèques de la langue
+2084	Abaisseur du septum nasal
+2085	Thyro-épiglottique
+2086	Sphincter interne de l'anus
+2087	Tend le dôme pleural ; absent chez certaines personnes
+2088	Modifient la forme de la langue (raccourcir, rétrécir, élargir, enrouler) pour la parole et la déglutition
+2089	Abaisse le septum nasal et la pointe du nez
+2090	Élargit l'entrée du larynx
+2091	Fermeture involontaire de l'anus au repos (l'essentiel du tonus de repos) ; muscle lisse
+2092	Rameau antérieur de C7
+2093	Laryngé inférieur (laryngé récurrent, X)
+2094	Système nerveux autonome (sympathique et parasympathique)
+2095	Processus épineux C7–T2 et ligament nucal
+2096	Processus épineux C2–C4
+2097	Processus épineux C7–T1 (souvent fusionné avec le semi-épineux de la tête)
+2098	Os occipital, entre les lignes nucales supérieure et inférieure
+2099	Tubercule antérieur du processus transverse de C7
+2100	Bord interne de la 1re côte et dôme pleural
+2101	Dans la langue : longitudinal supérieur et inférieur, transverse et vertical
+2102	Sous-muqueuse et septum de la langue
+2103	Maxillaire, au-dessus de l'incisive centrale
+2104	Partie mobile du septum nasal
+2105	Face interne du cartilage thyroïde
+2106	Bord de l'épiglotte et pli ary-épiglottique
+2107	Prolongement de la couche circulaire de muscle lisse du rectum
+2108	Entoure les 3/4 supérieurs du canal anal

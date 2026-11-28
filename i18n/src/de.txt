@@ -2077,3 +2077,32 @@
 2077	Scheide (Vagina)
 2078	Haut (Frau)
 2079	Bänder
+2080	Spinalis cervicis
+2081	Spinalis capitis
+2082	Scalenus minimus
+2083	Innere Zungenmuskeln
+2084	Depressor septi nasi
+2085	Thyroepiglotticus
+2086	Sphincter ani internus
+2087	Spannt die Pleurakuppel; nicht bei allen Menschen vorhanden
+2088	Verändern die Form der Zunge (verkürzen, verschmälern, verbreitern, rollen) beim Sprechen und Schlucken
+2089	Zieht das Nasenseptum und die Nasenspitze nach unten
+2090	Erweitert den Kehlkopfeingang
+2091	Unwillkürlicher Verschluss des Anus in Ruhe (größter Teil des Ruhetonus); glatter Muskel
+2092	Ramus anterior C7
+2093	N. laryngeus inferior (N. laryngeus recurrens, X)
+2094	Vegetatives Nervensystem (Sympathikus und Parasympathikus)
+2095	Dornfortsätze C7–Th2 und Lig. nuchae
+2096	Dornfortsätze C2–C4
+2097	Dornfortsätze C7–Th1 (oft mit dem Semispinalis capitis verschmolzen)
+2098	Os occipitale, zwischen Linea nuchalis superior und inferior
+2099	Tuberculum anterius des Querfortsatzes C7
+2100	Innenrand der 1. Rippe und Pleurakuppel
+2101	In der Zunge: Longitudinalis superior und inferior, Transversus und Verticalis
+2102	Submukosa und Septum der Zunge
+2103	Maxilla, oberhalb des mittleren Schneidezahns
+2104	Beweglicher Teil des Nasenseptums
+2105	Innenfläche des Schildknorpels
+2106	Rand der Epiglottis und Plica aryepiglottica
+2107	Fortsetzung der zirkulären glatten Muskelschicht des Rektums
+2108	Umgibt die oberen 3/4 des Analkanals

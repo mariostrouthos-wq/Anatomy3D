@@ -2077,3 +2077,32 @@
 2077	Vagina
 2078	Pelle (donna)
 2079	Legamenti
+2080	Spinale del collo
+2081	Spinale della testa
+2082	Scaleno minimo
+2083	Muscoli intrinseci della lingua
+2084	Depressore del setto nasale
+2085	Tiroepiglottico
+2086	Sfintere anale interno
+2087	Tende la cupola pleurica; non presente in tutte le persone
+2088	Cambiano la forma della lingua (accorciano, restringono, allargano, arrotolano) per parlare e deglutire
+2089	Abbassa il setto nasale e la punta del naso
+2090	Allarga l'ingresso della laringe
+2091	Chiusura involontaria dell'ano a riposo (la maggior parte del tono di riposo); muscolo liscio
+2092	Ramo anteriore di C7
+2093	Laringeo inferiore (laringeo ricorrente, X)
+2094	Sistema nervoso autonomo (simpatico e parasimpatico)
+2095	Processi spinosi C7–T2 e legamento nucale
+2096	Processi spinosi C2–C4
+2097	Processi spinosi C7–T1 (spesso fuso con il semispinale della testa)
+2098	Osso occipitale, tra le linee nucali superiore e inferiore
+2099	Tubercolo anteriore del processo trasverso di C7
+2100	Margine interno della 1ª costa e cupola pleurica
+2101	Nella lingua: longitudinale superiore e inferiore, trasverso e verticale
+2102	Sottomucosa e setto della lingua
+2103	Mascella, sopra l'incisivo centrale
+2104	Parte mobile del setto nasale
+2105	Superficie interna della cartilagine tiroidea
+2106	Margine dell'epiglottide e plica ariepiglottica
+2107	Continuazione dello strato circolare di muscolo liscio del retto
+2108	Circonda i 3/4 superiori del canale anale

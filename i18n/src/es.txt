@@ -2077,3 +2077,32 @@
 2077	Vagina
 2078	Piel (mujer)
 2079	Ligamentos
+2080	Espinoso cervical
+2081	Espinoso de la cabeza
+2082	Escaleno mínimo
+2083	Músculos intrínsecos de la lengua
+2084	Depresor del tabique nasal
+2085	Tiroepiglótico
+2086	Esfínter anal interno
+2087	Tensa la cúpula pleural; no existe en todas las personas
+2088	Cambian la forma de la lengua (acortan, estrechan, ensanchan, curvan) para hablar y tragar
+2089	Desciende el tabique nasal y la punta de la nariz
+2090	Ensancha la entrada de la laringe
+2091	Cierre involuntario del ano en reposo (la mayor parte del tono de reposo); músculo liso
+2092	Ramo anterior de C7
+2093	Laríngeo inferior (laríngeo recurrente, X)
+2094	Sistema nervioso autónomo (simpático y parasimpático)
+2095	Apófisis espinosas C7–T2 y ligamento nucal
+2096	Apófisis espinosas C2–C4
+2097	Apófisis espinosas C7–T1 (a menudo unido al semiespinoso de la cabeza)
+2098	Hueso occipital, entre las líneas nucales superior e inferior
+2099	Tubérculo anterior de la apófisis transversa de C7
+2100	Borde interno de la 1.ª costilla y cúpula pleural
+2101	Dentro de la lengua: longitudinal superior e inferior, transverso y vertical
+2102	Submucosa y tabique de la lengua
+2103	Maxilar, por encima del incisivo central
+2104	Parte móvil del tabique nasal
+2105	Cara interna del cartílago tiroides
+2106	Borde de la epiglotis y pliegue ariepiglótico
+2107	Continuación de la capa circular de músculo liso del recto
+2108	Rodea los 3/4 superiores del conducto anal

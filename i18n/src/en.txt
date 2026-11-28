@@ -2077,3 +2077,32 @@
 2077	Vagina
 2078	Skin (female)
 2079	Ligaments
+2080	Spinalis cervicis
+2081	Spinalis capitis
+2082	Scalenus minimus
+2083	Intrinsic muscles of the tongue
+2084	Depressor septi nasi
+2085	Thyroepiglotticus
+2086	Internal anal sphincter
+2087	Tenses the dome of the pleura; not present in everyone
+2088	Change the shape of the tongue (shorten, narrow, widen, curl) for speech and swallowing
+2089	Pulls the nasal septum and the tip of the nose down
+2090	Widens the inlet of the larynx
+2091	Involuntary closure of the anus at rest (most of the resting tone); smooth muscle
+2092	Anterior ramus of C7
+2093	Inferior laryngeal (recurrent laryngeal, X)
+2094	Autonomic nervous system (sympathetic and parasympathetic)
+2095	Spinous processes C7–T2 and nuchal ligament
+2096	Spinous processes C2–C4
+2097	Spinous processes C7–T1 (often blended with semispinalis capitis)
+2098	Occipital bone, between the superior and inferior nuchal lines
+2099	Anterior tubercle of the C7 transverse process
+2100	Inner border of the 1st rib and dome of the pleura
+2101	Within the tongue: superior and inferior longitudinal, transverse and vertical muscles
+2102	Submucosa and septum of the tongue
+2103	Maxilla, above the central incisor
+2104	Mobile part of the nasal septum
+2105	Inner surface of the thyroid cartilage
+2106	Margin of the epiglottis and aryepiglottic fold
+2107	Continuation of the circular smooth-muscle layer of the rectum
+2108	Surrounds the upper 3/4 of the anal canal

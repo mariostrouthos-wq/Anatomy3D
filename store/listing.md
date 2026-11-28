@@ -8,7 +8,7 @@
 
 **Υπότιτλος (Apple):** Ρίζες, νεύρα και μύες σε 3D
 
-**Σύντομη περιγραφή (Play):** Ρίζες, νεύρα, 256 μύες, κλινικά τεστ και αποκατάσταση σε 3D.
+**Σύντομη περιγραφή (Play):** Ρίζες, νεύρα, 262 μύες, κλινικά τεστ και αποκατάσταση σε 3D.
 
 **Λέξεις-κλειδιά (Apple):** ανατομία,φυσικοθεραπεία,νεύρα,μύες,δερμοτόμια,κλινικά τεστ,αποκατάσταση,εύρος κίνησης
 
@@ -18,7 +18,7 @@
 
 ΜΑΘΕ ΤΗΝ ΑΝΑΤΟΜΙΑ
 • Νωτιαίες ρίζες Α1 έως Κ1: η ρίζα φωτίζεται από τον μυελό ως το τρήμα, μαζί με το δερμοτόμιο, το μυοτόμιο, το αντανακλαστικό και το σημείο ASIA.
-• 256 μύες από πραγματικό ανατομικό μοντέλο: νεύρο, ρίζες, δράση, έκφυση και κατάφυση πάνω στο οστό, και η κίνηση σε 3D.
+• 262 μύες από πραγματικό ανατομικό μοντέλο: νεύρο, ρίζες, δράση, έκφυση και κατάφυση πάνω στο οστό, και η κίνηση σε 3D.
 • Νεύρα: κινούμενη διαδρομή από τη ρίζα, μέσα από το πλέγμα, ως τους μύες που νευρώνει.
 • Οστά, αρθρώσεις και όργανα με ένα άγγιγμα. Στρώσεις, τομές σαν αξονική ή μαγνητική, ανδρικό και γυναικείο σώμα.
 • Χάρτες δερμοτομίων, μυοτομίων και αντανακλαστικών, συνδεδεμένοι με το 3D.
@@ -50,7 +50,7 @@
 
 **Subtitle (Apple):** Spinal roots, nerves & muscles
 
-**Short description (Play):** Roots, nerves, 256 muscles, clinical tests and rehab in 3D.
+**Short description (Play):** Roots, nerves, 262 muscles, clinical tests and rehab in 3D.
 
 **Keywords (Apple):** anatomy,physiotherapy,nerves,muscles,dermatomes,myotomes,special tests,rehab,ROM,medical
 
@@ -60,7 +60,7 @@ The 3D atlas for physiotherapy and medical students and health professionals. Ro
 
 LEARN THE ANATOMY
 • Spinal roots C1 to Co1: the root lights up from the cord to its foramen, with its dermatome, myotome, reflex and ASIA key point.
-• 256 muscles from a real anatomical model: nerve, roots, action, origin and insertion on the bone, and the movement in 3D.
+• 262 muscles from a real anatomical model: nerve, roots, action, origin and insertion on the bone, and the movement in 3D.
 • Nerves: an animated path from the root, through the plexus, to the muscles it supplies.
 • Bones, joints and organs with one tap. Layers, CT/MRI-style sections, male and female body.
 • Dermatome, myotome and reflex maps, linked to the 3D model.
