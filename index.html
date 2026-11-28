@@ -13,6 +13,10 @@
 <meta name="apple-mobile-web-app-title" content="3D Anatomy Ultimate">
 
 <title>3D Anatomy Ultimate · Νωτιαίες ρίζες σε 3D</title>
+<!-- Γρηγορότερο πρώτο άνοιγμα: το μοντέλο και το three.js κατεβαίνουν παράλληλα με τη σελίδα -->
+<link rel="preload" href="anatomy.json" as="fetch" crossorigin>
+<link rel="preload" href="anatomy.bin" as="fetch" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js">
 <script>
 /* Γλώσσες. Τα ελληνικά είναι η πηγή· κάθε άλλη γλώσσα φορτώνεται από το i18n/<κωδικός>.js (δημιουργείται από το i18n/build.py).
    Σειρά επιλογής: ?lang=xx στη διεύθυνση, μετά η αποθηκευμένη επιλογή, μετά η γλώσσα της συσκευής, αλλιώς αγγλικά. */
@@ -29,7 +33,7 @@
   try{ var th=localStorage.getItem('v3dTheme'); if(th==='light'||th==='dark') h.dataset.theme=th; var fz=localStorage.getItem('v3dFs'); if(fz&&fz!=='m') h.dataset.fs=fz; }catch(e){}
   window.I18N={ui:{},data:{}};
   if(/[?&]collect=1/.test(location.search)) window.__collect=new Set();
-  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=27"><\/script>');
+  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=28"><\/script>');
 })();
 </script>
 <script>
@@ -104,7 +108,7 @@ const UI_EL={
  favAdd:"Πρόσθεσε στα αγαπημένα", favDel:"Αφαίρεση από τα αγαπημένα", favSaved:"Στα αγαπημένα", favRm:"Αφαιρέθηκε από τα αγαπημένα",
  hmT:"Τι θέλεις να κάνεις;", hmSub:"Διάλεξε από πού να ξεκινήσεις. Τα βρίσκεις όλα και στη μπάρα κάτω.", hmCont:"Συνέχισε: {0}", hmShow:"Να εμφανίζεται όταν ανοίγει η εφαρμογή",
  hm:{root:["🧬","Μάθε μια ρίζα","Δερμοτόμιο, μυοτόμιο, αντανακλαστικό"],mus:["💪","Βρες έναν μυ","Νεύρο, ρίζες, έκφυση, κατάφυση"],bones:["🦴","Οστά και αρθρώσεις","Καθαρή άρθρωση, κινήσεις, ολισθήσεις"],rom:["📐","Εύρος κίνησης","Μοίρες, μύες, κύλιση και ολίσθηση"],prac:["🩺","Εξάσκηση για εξετάσεις","Κουίζ, περιστατικά, βλάβες, τεστ"],loc:["🧭","Βρες τη βλάβη","Από τα ευρήματα στη ρίζα ή το νεύρο"],maps:["🗺️","Χάρτες","Δερμοτόμια, μυοτόμια, αντανακλαστικά"],rhb:["🏋️","Αποκατάσταση","Πρωτόκολλα ανά πάθηση"],ask:["🤖","Ρώτα τον βοηθό","Γράψε ή πες την ερώτησή σου"]},
- srPh:"Ψάξε μυ, νεύρο, ρίζα, οστό, τεστ…", srNone:"Δεν βρέθηκε τίποτα. Δοκίμασε άλλη λέξη.",
+ srPh:"Ψάξε μυ, νεύρο, πάθηση…", srNone:"Δεν βρέθηκε τίποτα. Δοκίμασε άλλη λέξη.", srAsk:"Ρώτα τον βοηθό: «{0}»", srLoc:"Βρες τη βλάβη από τα ευρήματα", srKles:"Προσομοίωση βλάβης", askNoReach:"Δεν υπάρχει σύνδεση με τον διακομιστή. Έλεγξε το ίντερνετ ή δοκίμασε σε λίγο. Οι απαντήσεις «Από την εφαρμογή» δουλεύουν και χωρίς ίντερνετ.", hmG:{"learn":"Μάθε","prac":"Εξάσκησε","clin":"Στην κλινική"},
  srK:{root:"Ρίζα",mus:"Μυς",nerve:"Νεύρο",tend:"Τένοντας",comp:"Διαμέρισμα",bone:"Οστό",joint:"Άρθρωση",rom:"Κίνηση",test:"Κλινικό τεστ",rhb:"Αποκατάσταση",map:"Χάρτης",tool:"Εργαλείο"},
  bnT:"Μόνο σκελετός. Πάτα ένα οστό: όνομα, άρθρωση, κινήσεις και ολισθήσεις.", bnClear:"🦴 Καθαρή άρθρωση", bnClearT:"Κρύβει μόνο τους μύες γύρω από την άρθρωση", bnMove:"↔ Κινήσεις και ολισθήσεις",
  bnHidden:"Κρύφτηκαν {0} μύες γύρω από την άρθρωση. Το «Εμφάνιση όλων» τους φέρνει πίσω.",
@@ -523,7 +527,7 @@ function i18nStatic(){ if(LANG==='el') return;
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@500;700;800&family=Noto+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@500;700;800&family=Noto+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@500;700;800&family=Noto+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"></noscript>
 <style>
 /* VOICE: κλινικό, ήρεμο, ακριβές — εργαλείο μελέτης για φοιτητή ιατρικής/φυσικοθεραπείας.
    IDEA: διαφανές ανατομικό ομοίωμα σε φωτεινή τράπεζα ακτινολογίας· η ρίζα «ανάβει» από τον μυελό ως το δέρμα.
@@ -558,6 +562,9 @@ html:not([lang=el]) td.lv small{display:none}
 [dir=rtl] .now{direction:rtl}[dir=rtl] .tb.views,[dir=rtl] .layers,[dir=rtl] .hint,[dir=rtl] .tip{direction:rtl}[dir=rtl] th,[dir=rtl] td{text-align:right}[dir=rtl] .rule ul{padding-left:0;padding-right:18px}[dir=rtl] .note{border-left:0;border-right:3px solid var(--rc);border-radius:10px 0 0 10px}[dir=rtl] td.lv{border-left:0;border-right:4px solid var(--cc)}[dir=rtl] .myo button{text-align:right}
 .top h1{font-size:clamp(28px,4vw,44px);font-weight:800;line-height:1.05;letter-spacing:-.01em}
 .top p{margin:0;color:var(--muted);max-width:76ch}
+@media (min-width:701px){ body.ret .top p[data-t=intro]{display:none} body.ret .top h1{font-size:clamp(22px,2.4vw,30px)} body.ret .top{margin-bottom:10px}
+  body.ret .wrap{padding-top:14px} body.ret .viewer{height:max(520px,calc(100vh - 150px));height:max(520px,calc(100dvh - 150px))}
+  #voiceBtn,#spinBtn,#sexBtn{display:none} }
 .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .lg{display:inline-flex;align-items:center;gap:7px;font-size:13px;padding:4px 10px 4px 8px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
 .lg i{width:10px;height:10px;border-radius:3px;display:block}
@@ -581,6 +588,7 @@ html:not([lang=el]) td.lv small{display:none}
 .lab{font:600 12px/1.2 var(--f-body);color:#fff;background:rgba(10,16,22,.78);border:1px solid rgba(255,255,255,.18);padding:3px 8px;border-radius:7px;white-space:nowrap;transform:translateY(-14px)}
 .lab.main{font:800 15px/1.1 var(--f-display);border-color:var(--sel,#6d9df0);box-shadow:0 0 0 1px var(--sel,#6d9df0) inset}
 .lab.dim{font-weight:500;font-size:11px;color:#b9c4d0;background:rgba(10,16,22,.55)}
+.lab{transition:opacity .15s}.lab.lhid{opacity:0!important;pointer-events:none}
 .lab.att{font-weight:800;border-color:transparent;transform:translate(10px,-50%)}.lab.att.o{background:#c2352acc}.lab.att.i{background:#2a63bfcc}
 [dir=rtl] .lab.att{transform:translate(-10px,-50%)}
 .now .vb[aria-pressed=true]{background:#ffd16633;border-color:#ffd166}
@@ -909,6 +917,8 @@ body.f3d.uioff .tb.views,body.f3d.uioff .layers,body.f3d.uioff .hint,body.f3d.ui
 .seg{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.seg span{min-width:110px;font-size:14px;font-weight:600}.seg button[aria-pressed=true]{background:#3d7fe0;border-color:#3d7fe0;color:#fff}
 .mrl select{min-height:44px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 10px}
 .hmg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.hmh{margin:14px 0 6px;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}.hmh:first-of-type{margin-top:8px}
+@media (min-width:701px){.hmg{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .hmt{display:grid;gap:4px;align-content:start;min-height:104px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:inherit;font:inherit;text-align:start;cursor:pointer}
 .hmt .oi{font-size:26px}.hmt b{font-size:15.5px}.hmt span{font-size:13px;color:var(--muted);line-height:1.35}
 .hmc{display:flex;gap:10px;align-items:center;min-height:52px;padding:8px 14px;border-radius:14px;border:1px solid color-mix(in srgb,#6d9df0 55%,var(--line));background:color-mix(in srgb,#6d9df0 14%,var(--surface));color:inherit;font:inherit;font-weight:600;text-align:start;cursor:pointer}
@@ -950,9 +960,9 @@ html[data-fs="s"] :is(.detail,.now,.fbd,.layers,.srres){zoom:.92}
   body.mob .now{bottom:0}
   body.mob .mhbar{top:64px;right:8px}
   body.mob.uioff .tb.views,body.mob.uioff .now{display:none!important}
-  body.mob .stage>#detail{display:none;position:fixed;z-index:60;left:0;right:0;bottom:var(--tbh);top:auto;height:var(--dh,55dvh);overflow:auto;border-radius:18px 18px 0 0;padding:40px 16px 20px;box-shadow:0 -10px 40px rgba(0,0,0,.45);overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  body.mob .stage>#detail{display:none;position:fixed;z-index:60;left:0;right:0;bottom:var(--tbh);top:auto;height:var(--dh,46dvh);overflow:auto;border-radius:18px 18px 0 0;padding:40px 16px 20px;box-shadow:0 -10px 40px rgba(0,0,0,.45);overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
   body.mob.mdet .stage>#detail{display:block}
-  body.mob.mdet .dgrab{display:flex;position:fixed;z-index:61;left:0;right:0;bottom:calc(var(--tbh) + var(--dh,55dvh) - 40px);height:40px;align-items:center;justify-content:center;touch-action:none}
+  body.mob.mdet .dgrab{display:flex;position:fixed;z-index:61;left:0;right:0;bottom:calc(var(--tbh) + var(--dh,46dvh) - 40px);height:40px;align-items:center;justify-content:center;touch-action:none}
   body.mob.mdet .dgrab::before{content:'';width:48px;height:5px;border-radius:3px;background:var(--line-strong)}
   .dgrab .dx{position:absolute;right:8px;top:2px;width:44px;height:36px;border:0;border-radius:10px;background:none;color:var(--ink);font-size:18px;cursor:pointer}
   .dgrab .dm{position:absolute;left:0;right:56px;top:0;bottom:0;border:0;background:none;cursor:pointer}
@@ -962,7 +972,7 @@ html[data-fs="s"] :is(.detail,.now,.fbd,.layers,.srres){zoom:.92}
   .tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;border:0;background:none;color:var(--muted);font:inherit;font-size:11px;font-weight:600;cursor:pointer;padding:4px 2px;-webkit-tap-highlight-color:transparent}
   .tabbar button .ti{font-size:21px;line-height:1;filter:grayscale(.6);opacity:.8}
   .tabbar button[aria-current=true]{color:light-dark(#2a61c4,#8fb6ff)}.tabbar button[aria-current=true] .ti{filter:none;opacity:1}
-  .tabbar button .tl{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tabbar button .tl{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:min(11px,2.65vw);letter-spacing:-.01em}
   .mored,.homed,.favd,.libd{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:18px 18px 0 0;max-height:88dvh;border:0}
   .libd{height:100dvh;max-height:100dvh;border-radius:0}
   .tbl-wrap{overflow:visible}
@@ -978,6 +988,7 @@ html[data-fs="s"] :is(.detail,.now,.fbd,.layers,.srres){zoom:.92}
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
 </head>
 <body>
+<script>try{ if(localStorage.getItem('v3dOb')) document.body.classList.add('ret'); }catch(e){}</script>
 <div class="wrap">
   <header class="top">
     <div class="toprow"><h1 data-short="3D Anatomy">Ανατομία σε 3D: ρίζες, δερμοτόμια και μύες</h1><span class="beta" id="betaTag" title="Δοκιμαστική έκδοση">BETA</span><button type="button" class="fbb askb" id="askBtn">🤖 Ρώτα</button><button type="button" class="fbb obb" id="obBtn">❓ Οδηγός</button><button type="button" class="fbb" id="fbBtn">💬 Πρόταση</button><label class="langw" title="Γλώσσα · Language"><span aria-hidden="true">🌐</span><select id="langSel" aria-label="Γλώσσα · Language"></select></label></div>
@@ -1505,10 +1516,11 @@ addEventListener("keydown",e=>{
   const i=IDS.indexOf(cur)+(e.key==="ArrowDown"?1:-1);
   if(IDS[i]){e.preventDefault();select(IDS[i]);}
 });
-if(matchMedia('(min-width: 900px)').matches) document.getElementById('layers').open=true;
+{ const ly=document.getElementById('layers'), wide=()=>matchMedia('(min-width: 900px)').matches; let v=null; try{ v=localStorage.getItem('v3dLy'); }catch(e){}
+  if(v==='1'&&wide()) ly.open=true; ly.addEventListener('toggle',()=>{ if(wide()) try{ localStorage.setItem('v3dLy',ly.open?'1':'0'); }catch(e){} }); }
 setTimeout(()=>{if(!window.V3D){const l=document.getElementById("load");if(l)l.textContent=tx("slow3d");}},15000);
 { const ls=document.getElementById("langSel"); ls.innerHTML=LANGS.filter(l=>l[3]).map(l=>`<option value="${l[0]}"${l[0]===LANG?" selected":""}>${l[1]}</option>`).join("");
-  ls.addEventListener("change",()=>{ try{ localStorage.setItem("v3dLang",ls.value); }catch(e){} const u=new URL(location.href); u.searchParams.delete("lang"); location.replace(u.pathname+u.search+location.hash); }); }
+  ls.addEventListener("change",()=>{ try{ localStorage.setItem("v3dLang",ls.value); }catch(e){} const u=new URL(location.href); if(u.searchParams.has("lang")){ u.searchParams.delete("lang"); location.replace(u.pathname+u.search+location.hash); } else location.reload(); }); }
 }
 </script>
 
@@ -2145,6 +2157,13 @@ const boneMesh=new THREE.SkinnedMesh(BN.geo,boneM), musMesh=new THREE.SkinnedMes
 if(SHADOWS) [boneMesh,musMesh].forEach(m=>{ m.castShadow=true; m.receiveShadow=true; });
 [boneMesh,musMesh,skin].forEach(m=>{ m.frustumCulled=false; m.bind(skeleton); if(!m.geometry.boundsTree) m.geometry.computeBoundsTree(); });
 skin.renderOrder=5; G.bone.add(boneMesh); G.mus.add(musMesh); G.skin.add(skin);
+/* Λιγότερες σχεδιάσεις ανά καρέ: η λογική δουλεύει με τις ομάδες του MU.geo (μία ανά μυ),
+   ενώ η κάρτα γραφικών παίρνει ένα αντίγραφο όπου συνεχόμενες ομάδες με το ίδιο υλικό ενώνονται. */
+function rgeoOf(src){ const g=new THREE.BufferGeometry(); g.index=src.index; g.attributes=src.attributes; g.morphAttributes=src.morphAttributes; g.morphTargetsRelative=src.morphTargetsRelative;
+  if(src.boundsTree) g.boundsTree=src.boundsTree; g.userData.lg=src; return g; }
+function compactGroups(rg){ const src=rg.userData.lg, out=rg.groups; out.length=0; let cur=null;
+  for(const q of src.groups){ if(cur&&cur.materialIndex===q.materialIndex&&cur.start+cur.count===q.start) cur.count+=q.count; else { cur={start:q.start,count:q.count,materialIndex:q.materialIndex}; out.push(cur); } } }
+const RGEO=[]; { const rg=rgeoOf(MU.geo); musMesh.geometry=rg; RGEO.push(rg); }
 SK.geo.setAttribute('color',new THREE.BufferAttribute(new Float32Array(SK.geo.attributes.position.count*3),3));
 let posA=SK.geo.attributes.position, colA=SK.geo.attributes.color, nrmA=SK.geo.attributes.normal;
 let LAB=new Int8Array(posA.count);
@@ -2588,7 +2607,7 @@ function musclesOf(id){ const res=new Set(); famOf(id).forEach(k=>{ const re=NBY
 const nervMat=new THREE.MeshStandardMaterial({color:0xf1cf78, roughness:0.45, emissive:0x3a2a00, emissiveIntensity:0.3});
 const nervSel=new THREE.MeshStandardMaterial({color:0xff8c1a, roughness:0.35, emissive:0xff5a00, emissiveIntensity:0.7});
 const NG=[]; // ομάδες: {id, i0, n}
-let nervMesh=null, nervPick=null, nervCur=null;
+let nervMesh=null, nervGeo=null, nervPick=null, nervCur=null;
 { const geos=[], fats=[]; let io=0;
   const add=(id,pts,r)=>{ [1,-1].forEach(sg=>{ const P=pts.map(p=>new THREE.Vector3(sg*p[0],p[1],p[2])); const curve=new THREE.CatmullRomCurve3(P,false,'centripetal');
     const len=curve.getLength(), seg=Math.max(6,Math.round(len/0.006));
@@ -2602,11 +2621,11 @@ let nervMesh=null, nervPick=null, nervCur=null;
   const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(pos,3)); geo.setAttribute('normal',new THREE.BufferAttribute(nor,3)); geo.setIndex(new THREE.BufferAttribute(idx,1));
   NG.forEach(gr=>geo.addGroup(gr.i0,gr.n,0));
   { const pa=geo.attributes.position; weigh(geo,v=>{ const x=pa.getX(v),y=pa.getY(v),z=pa.getZ(v); if(y<0.84&&Math.abs(x)>0.02){ const s=segOf(x,y,z); if(s==='root'||s==='trunk') return 'hip'+(x>=0?'R':'L'); } return null; }); }
-  nervMesh=new THREE.SkinnedMesh(geo,[nervMat,nervSel]); nervMesh.frustumCulled=false; nervMesh.bind(skeleton); G.pn=new THREE.Group(); G.pn.add(nervMesh); scene.add(G.pn);
+  nervGeo=geo; nervMesh=new THREE.SkinnedMesh(geo,[nervMat,nervSel]); { const rg=rgeoOf(geo); nervMesh.geometry=rg; RGEO.push(rg); } nervMesh.frustumCulled=false; nervMesh.bind(skeleton); G.pn=new THREE.Group(); G.pn.add(nervMesh); scene.add(G.pn);
   nervPick=new THREE.Group(); fats.forEach(([f,id])=>{ const m=new THREE.Mesh(f,new THREE.MeshBasicMaterial()); m.visible=false; m.userData.nerve=id; nervPick.add(m); }); scene.add(nervPick); }
-function nervClear(){ npStop(); if(!nervCur) return; NG.forEach((g,i)=>{ nervMesh.geometry.groups[i].materialIndex=0; }); nervCur=null; if(curId) paintMus(curId); else MUSC.forEach(info=>info.parts.forEach(p=>setMat(p,0))); }
+function nervClear(){ npStop(); if(!nervCur) return; NG.forEach((g,i)=>{ nervGeo.groups[i].materialIndex=0; }); nervCur=null; if(curId) paintMus(curId); else MUSC.forEach(info=>info.parts.forEach(p=>setMat(p,0))); }
 function nervSelect(id){ if(LES) lesOff(); if(typeof romOff==='function') romOff(); setHash('n='+id); orgUnpick(); clearAttach(); if(PLAY) endPlay(); HOLD=[]; nervClear(); nervCur=id; const fam=new Set(famOf(id)); setTimeout(()=>speakSel('nerve',id),0);
-  NG.forEach((g,i)=>{ if(fam.has(g.id)) nervMesh.geometry.groups[i].materialIndex=1; });
+  NG.forEach((g,i)=>{ if(fam.has(g.id)) nervGeo.groups[i].materialIndex=1; });
   const ms=musclesOf(id); MUSC.forEach(info=>info.parts.forEach(p=>setMat(p,ms.includes(info)?1:3)));
   musLabs.clear(); ms.forEach(info=>{ const p=info.parts.find(q=>q.sg>=0)||info.parts[0]; musLabs.add(mkLabel(shortNm(info),'dim mus',p.c)); });
   const n=NBY[id], names=[...new Set(ms.map(m=>m.nm.split(' – ')[0]))].sort((a,b)=>(/^\d/.test(a)-/^\d/.test(b))||a.localeCompare(b,LANG));
@@ -2755,7 +2774,7 @@ function lesNames(set){ const a=[...new Set([...set].map(shortNm))].sort((x,y)=>
   if(!a.length) return esc(tx('lesNone')); const more=a.length>30?`<li>${esc(tx('andOthersN',a.length-30))}</li>`:'';
   return `<ul class="mus">${a.slice(0,30).map(n=>`<li>${esc(n)}</li>`).join('')}${more}</ul>`; }
 function lesOff(){ if(!LES) return; if(LES[0]==='l') locHide(); LES=null; LESN=null; lesBtn.setAttribute('aria-pressed','false');
-  NG.forEach((g,i)=>{ nervMesh.geometry.groups[i].materialIndex=0; }); musLabs.clear(); }
+  NG.forEach((g,i)=>{ nervGeo.groups[i].materialIndex=0; }); musLabs.clear(); }
 function lesExit(){ if(LMODE==='quiz'&&QZ.deep&&peel>=2) setPeel(0); lesOff(); nowEl.hidden=true; const c=window.currentRoot(); if(c) select(c); }
 function lesApply(key,quiet){ if(!/^[nprc]:/.test(key)) return; if(typeof romOff==='function') romOff(); orgUnpick(); clearAttach(); if(PLAY) endPlay(); HOLD=[]; nervClear();
   const [k,id]=key.split(':'); LES=key; if(!quiet){ lesLast=key; locHide(); } lesBtn.setAttribute('aria-pressed','true');
@@ -2774,7 +2793,7 @@ function lesApply(key,quiet){ if(!/^[nprc]:/.test(key)) return; if(typeof romOff
   LESN=new Uint8Array(posA.count); let nn=0;
   for(let v=0;v<posA.count;v++){ if((bil||posA.getX(v)>0.001)&&numb(v)){ LESN[v]=1; nn++; if(!bil&&nn%7===0) box.expandByPoint(new THREE.Vector3(posA.getX(v),posA.getY(v),posA.getZ(v))); } }
   // νεύρα και ρίζες
-  NG.forEach((g,i)=>{ nervMesh.geometry.groups[i].materialIndex=nfam&&nfam.has(g.id)&&g.sg===1?1:0; });
+  NG.forEach((g,i)=>{ nervGeo.groups[i].materialIndex=nfam&&nfam.has(g.id)&&g.sg===1?1:0; });
   G.path.clear(); dynLabs.clear(); pulse=[]; D.forEach(o=>ROOT[o.id].meshes.forEach(m=>{ m.material=nerveM; }));
   if(k==='r'){ const col=new THREE.Color(HEX[byId[id].reg]); ROOT[id].meshes.forEach(m=>{ m.material=selM(col); }); }
   paint();
@@ -2846,7 +2865,7 @@ const CASES=[['n:rad','r:C7','n:pin','n:uln'],['n:med','n:uln','r:C6','p:klu'],[
 var LMODE='sim', CS={order:null,i:0,ok:0,done:0,ans:null,opts:null};
 const shuf=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 function caseNeutral(){ if(typeof romOff==='function') romOff(); orgUnpick(); clearAttach(); if(PLAY) endPlay(); HOLD=[]; nervClear(); musLabs.clear(); G.path.clear(); dynLabs.clear(); pulse=[];
-  MUSC.forEach(info=>info.parts.forEach(p=>setMat(p,0))); NG.forEach((g,i)=>{ nervMesh.geometry.groups[i].materialIndex=0; });
+  MUSC.forEach(info=>info.parts.forEach(p=>setMat(p,0))); NG.forEach((g,i)=>{ nervGeo.groups[i].materialIndex=0; });
   D.forEach(o=>ROOT[o.id].meshes.forEach(m=>{ m.material=nerveM; })); LESN=new Uint8Array(posA.count); paint();
   ['lyMus','lySkin'].forEach(i=>{ const el=document.getElementById(i); if(!el.checked) el.click(); }); flyTo(v3(VIEWS.front[0]),v3(VIEWS.front[1])); }
 function caseShow(){ CS.last=CS.last||[]; const ci=prgPick(CASES.map((_,i)=>i),'c',i=>i,CS.last); CS.last.push(ci); if(CS.last.length>4) CS.last.shift(); CS.n=(CS.n||0)+1; CS.cur=ci;
@@ -2974,7 +2993,7 @@ function stApply(id){ const t=STBY[id]; if(!t) return; ST.id=id; LES='t:'+id; LM
     else if(k==='j'){ const J=stJoint(v); if(J){ box.expandByPoint(J.p.clone().addScalar(0.07)); box.expandByPoint(J.p.clone().addScalar(-0.07)); dynLabs.add(mkLabel(tx('joints')[v]||v,'dim',J.p)); } } });
   MUSC.forEach(info=>info.parts.forEach(p=>{ setMat(p,mus.has(info)&&p.sg>=0?1:mus.size?3:0); if(mus.has(info)&&p.sg>0) box.expandByPoint(p.c); }));
   musLabs.clear(); [...mus].slice(0,10).forEach(info=>{ const p=info.parts.find(q=>q.sg>0)||info.parts[0]; musLabs.add(mkLabel(shortNm(info),'dim mus',p.c)); });
-  NG.forEach((g,i)=>{ nervMesh.geometry.groups[i].materialIndex=fam.has(g.id)&&g.sg===1?1:0; });
+  NG.forEach((g,i)=>{ nervGeo.groups[i].materialIndex=fam.has(g.id)&&g.sg===1?1:0; });
   if(fam.size&&!document.getElementById('lyPN').checked) document.getElementById('lyPN').click();
   const sk=document.getElementById('lySkin'), hasR=t[2].some(h=>h[0]==='r'); if((hasMus||fam.size||hasR)&&sk.checked) sk.click();
   if(hasR&&!hasMus){ const lm=document.getElementById('lyMus'); if(lm.checked) lm.click(); }
@@ -3138,7 +3157,7 @@ function locTap(ev){ const r=renderer.domElement.getBoundingClientRect(); ptr.se
   if(LOC.pts.length>=24) LOC.pts.shift();
   const n=f.normal.clone().normalize(); LOC.pts.push({v:lzMirror(v),k:LOC.tap,p:[P.x+n.x*0.003,P.y+n.y*0.003,P.z+n.z*0.003]}); lzChanged(); }
 // 3D: χωρίς βλάβη (κρατάμε τα σημάδια)
-function lzNeutral(){ musLabs.clear(); G.path.clear(); dynLabs.clear(); pulse=[]; MUSC.forEach(info=>info.parts.forEach(p=>setMat(p,0))); NG.forEach((g,i)=>{ nervMesh.geometry.groups[i].materialIndex=0; });
+function lzNeutral(){ musLabs.clear(); G.path.clear(); dynLabs.clear(); pulse=[]; MUSC.forEach(info=>info.parts.forEach(p=>setMat(p,0))); NG.forEach((g,i)=>{ nervGeo.groups[i].materialIndex=0; });
   D.forEach(o=>ROOT[o.id].meshes.forEach(m=>{ m.material=nerveM; })); LESN=new Uint8Array(posA.count); paint(); }
 function lzShow(key,fly){ LOC.on3d=key; lesApply(key,fly?1:2); LES='l:'; LMODE='loc'; setHash('loc'); }
 function lzNow(R){ nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true; const top=R&&R[0];
@@ -3321,7 +3340,7 @@ const prnBtn=document.getElementById('prnBtn'); let PRN=false;
 function dermSnap(view){ const W=640, H=1180, s={all:allMode,cur:curId,LESN,op:skinM.opacity,vis:Object.fromEntries(Object.entries(G).map(([k,g])=>[k,g.visible])),att:attG.visible,cam:camera.position.clone(),tgt:controls.target.clone(),asp:camera.aspect,pr:renderer.getPixelRatio(),sz:renderer.getSize(new THREE.Vector2())};
   allMode=true; curId=null; LESN=null; paint(); skinM.opacity=1; skinM.transparent=false; skinM.needsUpdate=true; const fl=scene.children.filter(o=>o.isMesh&&o.visible&&!Object.values(G).includes(o)&&o!==attG); fl.forEach(o=>o.visible=false); Object.values(G).forEach(g=>g.visible=false); G.skin.visible=true; attG.visible=false;
   const tgt=new THREE.Vector3(0,0.875,0), dir=view==='back'?-1:1; camera.position.set(0,0.9,dir*3.3); controls.target.copy(tgt); camera.lookAt(tgt);
-  renderer.setPixelRatio(1); renderer.setSize(W,H,false); camera.clearViewOffset(); camera.aspect=W/H; camera.updateProjectionMatrix(); renderer.render(scene,camera);
+  renderer.setPixelRatio(1); renderer.setSize(W,H,false); camera.clearViewOffset(); camera.aspect=W/H; camera.updateProjectionMatrix(); RGEO.forEach(compactGroups); renderer.render(scene,camera);
   const c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,W,H); g.drawImage(renderer.domElement,0,0);
   // σημεία ASIA (και στις δύο πλευρές), μόνο όσα κοιτάζουν προς την κάμερα
   g.font='bold 15px system-ui,sans-serif'; g.textBaseline='middle'; const v=new THREE.Vector3(), n=new THREE.Vector3();
@@ -3356,7 +3375,7 @@ function snap3d(parts,box,view,mark){ const W=480,H=360;
   const c=box.getCenter(new THREE.Vector3()), sz=box.getSize(new THREE.Vector3()), r=Math.max(sz.x,sz.y,sz.z);
   const dir=new THREE.Vector3(0.38,0.12,view==='back'?-1:1).normalize(), dist=Math.min(3,Math.max(0.42,r*1.55+0.16));
   camera.position.copy(c).addScaledVector(dir,dist); controls.target.copy(c); camera.lookAt(c);
-  renderer.setPixelRatio(1); renderer.setSize(W,H,false); camera.clearViewOffset(); camera.aspect=W/H; camera.updateProjectionMatrix(); renderer.render(scene,camera);
+  renderer.setPixelRatio(1); renderer.setSize(W,H,false); camera.clearViewOffset(); camera.aspect=W/H; camera.updateProjectionMatrix(); RGEO.forEach(compactGroups); renderer.render(scene,camera);
   const cv=document.createElement('canvas'); cv.width=W; cv.height=H; const g=cv.getContext('2d'); const gr=g.createLinearGradient(0,0,0,H); gr.addColorStop(0,'#1a2532'); gr.addColorStop(1,'#0c1219'); g.fillStyle=gr; g.fillRect(0,0,W,H); g.drawImage(renderer.domElement,0,0);
   if(mark){ const v=mark.clone().project(camera), x=(v.x+1)/2*W, y=(1-v.y)/2*H; g.lineWidth=3; g.strokeStyle='#ff6b3d'; [10,18].forEach((rr,i)=>{ g.globalAlpha=i?0.55:1; g.beginPath(); g.arc(x,y,rr,0,7); g.stroke(); }); g.globalAlpha=1;
     g.fillStyle='#ff6b3d'; g.beginPath(); g.arc(x,y,4.5,0,7); g.fill();
@@ -4201,17 +4220,39 @@ function camPadSet(w,h){ camPad.top=camPad.bot=0;
     if(tb){ const r=tb.getBoundingClientRect(); if(r.height) camPad.top=Math.max(0,Math.min(h*0.35,r.bottom-V.top)); }
     const sm=ly&&ly.querySelector('summary'); if(sm){ const r=sm.getBoundingClientRect(); if(r.height) camPad.bot=Math.max(0,Math.min(h*0.2,V.bottom-r.top)); } }
   if(document.body.classList.contains('mdet')){ const V=viewerEl.getBoundingClientRect(), d=document.getElementById('detail').getBoundingClientRect(); if(d.height) camPad.bot=Math.max(camPad.bot,Math.min(h*0.6,V.bottom-d.top)); }
+  else if(w<=700){ const nw=document.getElementById('now'); if(nw&&!nw.hidden){ const V=viewerEl.getBoundingClientRect(), d=nw.getBoundingClientRect(); if(d.height&&d.top<V.bottom) camPad.bot=Math.max(camPad.bot,Math.min(h*0.45,V.bottom-d.top)); } }
   const dy=(camPad.top-camPad.bot)/2; if(Math.abs(dy)>2) camera.setViewOffset(w,h,0,-dy,w,h); else camera.clearViewOffset(); camera.updateProjectionMatrix(); }
-const ro=new ResizeObserver(resize); ro.observe(viewerEl); resize();
+const ro=new ResizeObserver(resize); ro.observe(viewerEl); { const nw=document.getElementById('now'); if(nw) new ResizeObserver(()=>resize()).observe(nw); } resize();
 const clock=new THREE.Clock(); let clipTick=0;
-renderer.setAnimationLoop(()=>{ const t=clock.getElapsedTime(); cullDermLabs();
+/* Ετικέτες χωρίς επικάλυψη: κρατάμε τις πιο σημαντικές (ρίζα, έκφυση/κατάφυση, ASIA) και κρύβουμε
+   όσες πέφτουν πάνω τους ή κάτω από μπάρες και κάρτες (αναζήτηση, κάρτα κινητού, κάτω μπάρα). */
+const labHost=document.getElementById('labels'); let declN=0;
+const labPri=el=>{ const c=el.classList; return c.contains('main')?0:c.contains('att')?1:c.contains('lz-pin')?2:!c.contains('dim')&&!c.contains('derm')?3:c.contains('derm')?4:c.contains('mus')?6:5; };
+function declutter(){ const els=[...labHost.querySelectorAll('.lab')].filter(e=>e.style.display!=='none'); if(!els.length) return;
+  const B=[]; const add=e=>{ if(!e) return; const r=e.getBoundingClientRect(); if(r.width&&r.height) B.push(r); };
+  document.querySelectorAll('#viewer .srow, #viewer .tb.views, #tabBar').forEach(e=>{ if(getComputedStyle(e).visibility!=='hidden') add(e); });
+  const now=document.getElementById('now'); if(now&&!now.hidden) add(now);
+  if(document.body.classList.contains('mdet')) add(document.getElementById('detail'));
+  const ly=document.getElementById('layers'); if(ly&&ly.open) add(ly);
+  const R=els.map(e=>({e,p:labPri(e),r:e.getBoundingClientRect()})).sort((a,b)=>a.p-b.p), kept=[];
+  const hit=(a,b,m)=>a.left<b.right+m&&a.right>b.left-m&&a.top<b.bottom+m&&a.bottom>b.top-m;
+  R.forEach(o=>{ const hide=B.some(b=>hit(o.r,b,0))||kept.some(k=>hit(o.r,k,2)); o.e.classList.toggle('lhid',hide); if(!hide) kept.push(o.r); }); }
+/* Σχεδίαση κατ' απαίτηση: πλήρης ρυθμός μόνο όταν κάτι κινείται ή ο χρήστης αγγίζει την οθόνη·
+   αλλιώς λίγα καρέ το δευτερόλεπτο (κρατούν τους παλμούς ASIA ζωντανούς), ώστε το κινητό να μη ζεσταίνεται. */
+let actT=performance.now(), drawT=0; const wake=()=>{ actT=performance.now(); }; window.v3dWake=wake;
+['pointerdown','pointermove','pointerup','wheel','keydown','touchstart','touchmove','input','change','click'].forEach(ev=>addEventListener(ev,wake,{passive:true,capture:true}));
+controls.addEventListener('change',wake); controls.addEventListener('start',wake);
+renderer.setAnimationLoop(()=>{ const now=performance.now();
+  const busy=anim||PLAY||(NP&&!NP.done)||ATTP.length||clipOn||controls.autoRotate||now-actT<1800;
+  if(!busy&&now-drawT<(pulse.length&&!RM?66:250)) return; drawT=now;
+  const t=clock.getElapsedTime(); cullDermLabs();
   if(anim){ const u=anim.ms?Math.min(1,(performance.now()-anim.t0)/anim.ms):1, e=u<0.5?4*u*u*u:1-((-2*u+2)**3)/2;
     controls.target.lerpVectors(anim.fromT,anim.toT,e); camera.position.lerpVectors(anim.fromP,anim.toP,e); if(u>=1) anim=null; }
   if(!RM) pulse.forEach(r=>{ const s=1+((t*0.9)%1)*1.6; r.scale.setScalar(s); r.material.opacity=0.85*(1-((t*0.9)%1)); });
   if(PLAY) stepPlay(); if(ATTP.length) attSync(); if(NP&&!NP.done) npStep();
   const dist=camera.position.distanceTo(controls.target); staticLabs.visible=dist<1.6&&!clipOn; musLabs.visible=G.mus.visible&&dist<1.1&&!clipOn&&!BV; dynLabs.visible=!BV;
   if(clipOn){ if(++clipTick%30===0) applyClip(); syncCaps(); }
-  controls.update(); renderer.render(scene,camera); if(G.lab.visible) labelR.render(scene,camera); });
+  controls.update(); for(const rg of RGEO) compactGroups(rg); renderer.render(scene,camera); if(G.lab.visible){ labelR.render(scene,camera); if(++declN%2===0) declutter(); } });
 loadEl.remove();
 /* ================= 13η. Μεγάλο 3D: πάνελ που μαζεύει, πλήρης οθόνη ================= */
 // Πάνελ επιλογής με 3 θέσεις (μικρό, μισό, πλήρες): σύρσιμο ή πάτημα στη λαβή. Πλήρης οθόνη 3D· πάτημα σε κενό σημείο κρύβει/δείχνει τα κουμπιά.
@@ -4437,7 +4478,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
     const w=bubble('bot wait',`<span class="ask-dots" aria-hidden="true"><i></i><i></i><i></i></span> ${esc(tx('askWait'))}`);
     let r, j={}; try{ r=await fetch(ASK_CFG.url+'/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({q,lang:LANG,device:dev(),pro:isPro()})}); j=await r.json().catch(()=>({})); }catch(e){ r=null; }
     w.remove();
-    if(!r){ answer({kind:'err',badge:'⚠️',h:`<p>${esc(tx('askErr'))}</p>`}); return; }
+    if(!r){ answer({kind:'err',badge:'📡',h:`<p>${esc(tx('askNoReach'))}</p>`}); return; }
     if(j.error==='limit'){ answer({kind:'err',badge:'🔒',h:`<p>${esc(tx('askLimit',j.limit))}</p>`,pro:!isPro()}); return; }
     if(j.error==='busy'){ answer({kind:'err',badge:'⏳',h:`<p>${esc(tx('askBusy'))}</p>`}); return; }
     if(j.error==='refused'){ answer({kind:'err',badge:'ℹ️',h:`<p>${esc(tx('askRef'))}</p>`}); return; }
@@ -4520,7 +4561,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
     t.list=STEPS.filter(([k,s])=>qv(s)); go(0); }
   function tourEnd(){ LS.set('v3dOb','1'); if(T&&T.o.isConnected) T.o.remove(); }
   function welcome(){ const t=ui(); t.list=[]; t.el=null; show1(tx('obWT'),tx('obW'),`<span class="k"></span><button type="button" class="vb" data-a="x">${esc(tx('obLater'))}</button><button type="button" class="vb fbgo" data-a="g">${esc(tx('obGo'))}</button>`);
-    t.x.querySelectorAll('button').forEach(b=>b.onclick=()=>{ if(b.dataset.a==='g') tourStart(); else tourEnd(); }); }
+    t.x.querySelectorAll('button').forEach(b=>b.onclick=()=>{ if(b.dataset.a==='g') tourStart(); else { tourEnd(); setTimeout(()=>{ if(window.homeOpen&&!document.querySelector('dialog[open]')) window.homeOpen(); },250); } }); }
   window.obTour=tourStart; window.obGuide=()=>btn.click();
   if(!LS.get('v3dOb')&&!window.__deep&&!/[?&](notour|shot)=/.test(location.search)) setTimeout(()=>{ if(!LS.get('v3dOb')&&!document.querySelector('dialog[open]')) welcome(); },1200);
 }
@@ -4541,7 +4582,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
 
   // ---- κάτω πάνελ (στο κινητό): μισό / όλη η οθόνη, σύρσιμο για κλείσιμο ----
   const dG=$('dGrab'), dX=$('dX'), dM=$('dMore'); let dFull=false;
-  const dh=full=>{ dFull=full; H.style.setProperty('--dh',full?'calc(100dvh - var(--tbh) - 4px)':'56dvh'); dM.setAttribute('aria-label',tx(full?'shLess':'shMore')); setTimeout(resize,40); };
+  const dh=full=>{ dFull=full; H.style.setProperty('--dh',full?'calc(100dvh - var(--tbh) - 4px)':'46dvh'); dM.setAttribute('aria-label',tx(full?'shLess':'shMore')); setTimeout(resize,40); };
   dh(false); dX.setAttribute('aria-label',tx('mrClose')); dX.onclick=()=>detSet(false); dM.onclick=()=>dh(!dFull);
   { let y0=null; dG.addEventListener('pointerdown',e=>{ if(e.target===dX) return; y0=e.clientY; try{ dG.setPointerCapture(e.pointerId); }catch(_){} });
     const up=e=>{ if(y0==null) return; const dy=e.clientY-y0; y0=null; if(Math.abs(dy)<12) return; if(dy>60) { if(dFull) dh(false); else detSet(false); } else if(dy<-40) dh(true); };
@@ -4656,10 +4697,11 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
 
   // ---- Αρχική: «Τι θέλεις να κάνεις;» ----
   const homeDlg=$('homeDlg'), homeW=$('homeW');
+  const HMG=[['learn',['root','mus','bones','rom','maps']],['prac',['prac']],['clin',['loc','rhb','ask']]];
   function homeOpen(){ const HM=tx('hm')||{}, last=REC.find(x=>x.h!==location.hash.slice(1))||REC[0];
     homeW.innerHTML=`<h2 id="homeT">${esc(tx('hmT'))}</h2><p class="fbi">${esc(tx('hmSub'))}</p>
     ${last?`<button type="button" class="hmc" data-h="${esc(last.h)}">↩ ${esc(tx('hmCont',last.l))}</button>`:''}
-    <div class="hmg">${Object.keys(HM).map(k=>`<button type="button" class="hmt" data-a="${k}"><span class="oi" aria-hidden="true">${HM[k][0]}</span><b>${esc(HM[k][1])}</b><span>${esc(HM[k][2])}</span></button>`).join('')}</div>
+    ${HMG.map(([g,ks])=>`<h3 class="hmh">${esc((tx('hmG')||{})[g]||g)}</h3><div class="hmg">${ks.filter(k=>HM[k]).map(k=>`<button type="button" class="hmt" data-a="${k}"><span class="oi" aria-hidden="true">${HM[k][0]}</span><b>${esc(HM[k][1])}</b><span>${esc(HM[k][2])}</span></button>`).join('')}</div>`).join('')}
     <label class="hmf"><input type="checkbox" id="hmShow"${LS.get('v3dHome')==='0'?'':' checked'}> ${esc(tx('hmShow'))}</label>
     <div class="fbbtns"><button type="button" class="vb" data-x="1">${esc(tx('mrClose'))}</button></div>`; dlgOpen(homeDlg); }
   homeW.addEventListener('change',e=>{ if(e.target.id==='hmShow') LS.set('v3dHome',e.target.checked?'1':'0'); });
@@ -4673,31 +4715,61 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   // ---- Αναζήτηση για όλα: ρίζες, μύες, νεύρα, τένοντες, διαμερίσματα, οστά, αρθρώσεις, κινήσεις, τεστ, αποκατάσταση, χάρτες, εργαλεία ----
   const srIn=$('musSearch'), srRes=$('srRes'); srIn.placeholder=tx('srPh'); srIn.setAttribute('aria-label',tx('srPh')); srIn.removeAttribute('list');
   let IDX=null, idxT=0, srSel=-1, srList=[];
-  const K=k=>k==='lig'?tx('srKlig'):(tx('srK')||{})[k]||k;
-  function build(){ const out=[], add=(k,ic,t,sub,go,alt)=>out.push({k,ic,t,sub,go,f:fold(t+' '+(alt||''))});
+  const K=k=>k==='lig'?tx('srKlig'):k==='les'?tx('srKles'):(tx('srK')||{})[k]||k;
+  /* Έξυπνη αναζήτηση: αγγλικά ονόματα νεύρων, παθήσεις και συνώνυμα σε όλες τις γλώσσες, greeklish,
+     και πάντα μια διέξοδος προς τον βοηθό ή τον εντοπισμό βλάβης όταν η ερώτηση μοιάζει με σύμπτωμα. */
+  const NEN={bpl:'brachial plexus',phr:'phrenic nerve',dsc:'dorsal scapular nerve',lth:'long thoracic nerve',ssc:'suprascapular nerve',pec:'pectoral nerves',tdo:'thoracodorsal nerve',sub:'subscapular nerves',ax:'axillary nerve',mc:'musculocutaneous nerve',med:'median nerve',uln:'ulnar nerve',rad:'radial nerve',pin:'posterior interosseous nerve',srad:'superficial radial nerve',lspl:'lumbosacral plexus',ilh:'iliohypogastric ilioinguinal nerve',fem:'femoral nerve',saph:'saphenous nerve',obt:'obturator nerve',sgl:'superior gluteal nerve',igl:'inferior gluteal nerve',sci:'sciatic nerve',tib:'tibial nerve',mpl:'medial plantar nerve',lpl:'lateral plantar nerve',cpn:'common peroneal fibular nerve',dpn:'deep peroneal fibular nerve',spn:'superficial peroneal fibular nerve',pud:'pudendal nerve'};
+  const LEN={'p:erb':'erb duchenne palsy upper trunk','p:klu':'klumpke palsy lower trunk','p:bpl':'brachial plexus injury'};
+  const SALI=[ // [μοτίβο (μετά το fold), στόχοι]
+    [/^(sciatica|sciatique|ciatica|ischias|sciatalgia|ишиас|siyatik|عرق النسا|坐骨神经痛|ισχιαλγ|ischialg)/,['les:r:L5','les:r:S1','nerve:sci','test:slr','test:slump']],
+    [/(herni|κηλη|δισκοκηλ|bandscheib|ernia|грыж|fitik|fıtık|انزلاق|椎间盘|disc prol|slipped disc|disk)/,['les:r:L5','les:r:S1','les:r:C6','les:r:C7','test:slr','test:spur']],
+    [/(rotator|στροφικ|manguito|coiffe|rotatorenmansch|cuffia|вращательн|rotator manset|الكفة|肩袖)/,['comp:rot','rhb:rcr','rhb:rct','test:drop','test:belly']],
+    [/(wrist ?drop|πτωση καρπ|mano caida|main tombante|fallhand|mano cadente|punho caido|свисающая кисть|dusuk el|腕下垂)/,['les:n:rad','nerve:rad']],
+    [/(foot ?drop|πτωση (ποδ|ακρου)|pie caido|pied tombant|fallfu|piede cadente|pe caido|свисающая стопа|dusuk ayak|足下垂)/,['les:n:cpn','les:r:L5','nerve:cpn']],
+    [/(winging|πτερυγοειδ|escapula alada|scapula alata|omoplate ailee|scapula alata|крыловидн)/,['les:n:lth','nerve:lth']],
+    [/(carpal|καρπιαι|carpiano|carpien|karpaltunnel|carpale|carpo|запястн|karpal)/,['les:n:med','test:phal','test:durk']],
+    [/^(acl|προσθιος χιαστ|πχσ|lca|vkb|ligamento cruzado anterior|передн.. крестообр|on capraz)/,['lig:acl','test:lach','test:pdk','rhb:acl']],
+  ];
+  const SYMP=/(πον|αλγ|μουδι|αδυνα|μυρμηγκ|pain|ache|numb|tingl|weak|dolor|entumec|debil|douleur|engourd|faibless|schmerz|taub|schwach|dolore|intorpid|debolez|dor|dorm|fraquez|боль|онем|слабост|agri|uyusm|guçsuz|güçsüz|ألم|خدر|ضعف|痛|麻|无力)/;
+  const GLK=[['th','θ'],['ch','χ'],['ps','ψ'],['ks','ξ'],['ou','ου'],['mp','μπ'],['nt','ντ'],['a','α'],['b','μπ'],['c','κ'],['d','δ'],['e','ε'],['f','φ'],['g','γ'],['h','η'],['i','ι'],['j','τζ'],['k','κ'],['l','λ'],['m','μ'],['n','ν'],['o','ο'],['p','π'],['q','κ'],['r','ρ'],['s','σ'],['t','τ'],['u','υ'],['v','β'],['w','ω'],['x','χ'],['y','υ'],['z','ζ']];
+  const glk=t=>{ let o=''; for(let i=0;i<t.length;){ const m=GLK.find(([a])=>t.startsWith(a,i)); if(m){ o+=m[1]; i+=m[0].length; } else { o+=t[i]; i++; } } return o; };
+  const pf=t=>t.replace(/ει|οι|η|υ/g,'ι').replace(/ω/g,'ο').replace(/αι/g,'ε').replace(/ου/g,'υ');
+  function build(){ const out=[], add=(k,ic,t,sub,go,alt,id)=>out.push({k,ic,t,sub,go,id,f:fold(t+' '+(alt||''))});
     IDS.forEach(id=>{ const d=byId[id]; add('root','🧬',d.gr+(d.gr!==id?' ('+id+')':''),ordName(id).trim(),()=>{ exitAll(); window.selectRoot(id); setHash(id); sheetUp(); },id); });
     MUSC.forEach(i=>add('mus','💪',i.nm,K('mus'),()=>{ exitAll(); window.__srchGo(i.nm); },(i.en||'')+' '+enOf(i)));
-    Object.values(NBY).forEach(n=>add('nerve','⚡',n.nm,K('nerve'),()=>{ exitAll(); window.__srchGo(n.nm); }));
+    Object.values(NBY).forEach(n=>add('nerve','⚡',n.nm,K('nerve'),()=>{ exitAll(); window.__srchGo(n.nm); },NEN[n.id]||'','nerve:'+n.id));
+    [...LES_UL.map(i=>'n:'+i),'p:erb','p:klu','p:bpl',...LES_LL.map(i=>'n:'+i),...LES_R.map(i=>'r:'+i),...LES_SC.map(i=>'c:'+i)].forEach(key=>{ const t=lesTitle(key); if(t) add('les','🩺',t,tx('srKles'),()=>{ exitAll('prac'); lesApply(key); detSet(true); },(LEN[key]||(key[0]==='n'?NEN[key.slice(2)]:key[0]==='r'?key.slice(2)+' radiculopathy':key[0]==='c'?'spinal cord injury '+key.slice(2):'')),'les:'+key); });
     (window.__TSRCH||[]).forEach(t=>add('tend','🦵',t[3],K('tend'),()=>{ exitAll(); window.__srchGo(t[3]); }));
-    COMP.forEach(([k])=>add('comp','🧩',tx('comp')[k][0],K('comp'),()=>{ exitAll(); compShow(k); }));
+    COMP.forEach(([k])=>add('comp','🧩',tx('comp')[k][0],K('comp'),()=>{ exitAll(); compShow(k); },'','comp:'+k));
     const seen=new Set(); BN.info.forEach((bi,ix)=>{ const nm=boneName(bi.name); if(!nm||seen.has(nm)) return; seen.add(nm); add('bone','🦴',nm,K('bone'),()=>boneGo(ix),bi.name.replace(/\b(right|left) ?/gi,'')); });
     Object.entries(tx('joints')||{}).forEach(([k,t])=>add('joint','🦴',t,K('joint'),()=>{ exitAll(); jointShow(k); }));
-    LIGD.forEach(d=>{ const L=ligT(d[0]); if(L[0]) add('lig','🔗',L[0],K('lig')+(ligJ(d[1])?' · '+ligJ(d[1]):''),()=>{ exitAll(); ligGo(d[0]); },L[1]); });
+    LIGD.forEach(d=>{ const L=ligT(d[0]); if(L[0]) add('lig','🔗',L[0],K('lig')+(ligJ(d[1])?' · '+ligJ(d[1]):''),()=>{ exitAll(); ligGo(d[0]); },L[1],'lig:'+d[0]); });
     ROMS.forEach(r=>add('rom','📐',tx('romJ')[r[1]]+': '+tx('romM')[r[2]],K('rom'),()=>{ exitAll('rom'); romShow(r[0]); detSet(true); }));
-    if(window.STX) STESTS.forEach(t=>{ const x=stT(t[0]); add('test','🧪',x[0],K('test')+(x[1]?' · '+x[1]:''),()=>{ exitAll('prac'); stShow(t[0]); detSet(true); },x[1]); });
-    if(window.RHB_TX) RHB_META.forEach(m=>add('rhb','🏋️',RHB_TX.p[m[0]].t,K('rhb'),()=>{ exitAll('rhb'); rhbShow(m[0]); detSet(true); }));
+    if(window.STX) STESTS.forEach(t=>{ const x=stT(t[0]); add('test','🧪',x[0],K('test')+(x[1]?' · '+x[1]:''),()=>{ exitAll('prac'); stShow(t[0]); detSet(true); },x[1],'test:'+t[0]); });
+    if(window.RHB_TX) RHB_META.forEach(m=>add('rhb','🏋️',RHB_TX.p[m[0]].t,K('rhb'),()=>{ exitAll('rhb'); rhbShow(m[0]); detSet(true); },'','rhb:'+m[0]));
     Object.entries(tx('mapT')||{}).forEach(([k,t])=>add('map','🗺️',t,K('map'),()=>{ exitAll('maps'); prnShow(k); detSet(true); }));
     const F=tx('obF')||{}, TA={loc:()=>{ exitAll('prac'); locShow(); }, case:()=>{ exitAll('prac'); caseShow(); }, quiz:()=>{ exitAll('prac'); qzShow(true); }, les:()=>{ exitAll('prac'); lesBtn.click(); }, listen:()=>{ $('listen').open=true; }, lay:()=>{ $('layers').open=true; }};
     Object.keys(TA).forEach(k=>{ if(F[k]) add('tool',F[k][0],F[k][1],F[k][2],()=>{ TA[k](); if(['loc','case','quiz','les'].includes(k)) detSet(true); }); });
     add('tool','📚',tx('mrLib'),K('tool'),libOpen); add('tool','⭐',tx('mrFav'),K('tool'),favOpen);
+    if(LANG==='el') out.forEach(it=>it.p=pf(it.f));
     return out; }
-  const ORDK=['root','mus','nerve','bone','joint','lig','rom','test','rhb','map','tend','comp','tool'];
+  const ORDK=['root','mus','nerve','bone','joint','lig','rom','test','les','rhb','map','tend','comp','tool'];
+  function score(f,ws,txt){ if(txt.startsWith(f)) return 0; if(txt.includes(' '+f)||txt.includes('('+f)) return 1; if(txt.includes(f)) return 2; if(ws.length>1&&ws.every(w=>txt.includes(w))) return 3; return -1; }
   function find(q){ const f=fold(q).trim(); if(!f) return []; const ws=f.split(/\s+/);
-    const sc=[]; for(const it of IDX){ let s=-1; if(it.f.startsWith(f)) s=0; else if(it.f.includes(' '+f)||it.f.includes('('+f)) s=1; else if(it.f.includes(f)) s=2; else if(ws.length>1&&ws.every(w=>it.f.includes(w))) s=3; if(s>=0) sc.push([s,ORDK.indexOf(it.k),it.t.length,it]); }
-    sc.sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]); return sc.slice(0,40).map(x=>x[3]); }
+    const gr=LANG==='el'&&/[a-z]/.test(f)&&!/[α-ω]/.test(f)?pf(glk(f)):null, grs=gr&&gr.split(/\s+/), gp=LANG==='el'&&/[α-ω]/.test(f)?pf(f):null, gps=gp&&gp.split(/\s+/);
+    const al=new Map(); SALI.forEach(([re,ids])=>{ if(re.test(f)) ids.forEach((id,j)=>{ if(!al.has(id)) al.set(id,j); }); });
+    const sc=[]; for(const it of IDX){ let s=score(f,ws,it.f); if(s<0&&gr&&it.p&&f.length>=3){ const g=score(gr,grs,it.p); if(g>=0) s=g+1; } if(s<0&&gp&&it.p&&f.length>=4){ const g=score(gp,gps,it.p); if(g>=0) s=g+1; }
+      if(it.id&&al.has(it.id)) s=-2+al.get(it.id)/100; if(s!==-1) sc.push([s,ORDK.indexOf(it.k),it.t.length,it]); }
+    sc.sort((a,b)=>a[0]-b[0]||(a[0]<0?0:a[1]-b[1])||a[2]-b[2]); const res=sc.slice(0,40).map(x=>x[3]);
+    if(!res.some(it=>it.ic!=='🤖')&&ws.length>1){ const seen=new Set(); ws.filter(w=>w.length>=4).sort((a,b)=>b.length-a.length).forEach(w=>find(w).filter(it=>it.id!==undefined||it.k!=='tool').slice(0,4).forEach(it=>{ if(!seen.has(it)){ seen.add(it); res.push(it); } })); }
+    if(SYMP.test(f)) res.unshift({k:'tool',ic:'🧭',t:tx('srLoc'),go:()=>{ exitAll('prac'); locShow(); detSet(true); }});
+    if(f.length>=3) res.push({k:'tool',ic:'🤖',t:tx('srAsk',q.trim()),go:()=>askWith(q.trim())});
+    return res; }
+  function askWith(q){ $('askBtn').click(); setTimeout(()=>{ const i=$('askIn'); if(i){ i.value=q; const g=$('askGo'); if(g) g.click(); } },120); }
   function render(){ const q=srIn.value; if(!q.trim()){ srRes.hidden=true; srIn.setAttribute('aria-expanded','false'); return; } if(!IDX) IDX=build();
     srList=find(q); srSel=srList.length?0:-1;
-    srRes.innerHTML=srList.length?srList.map((it,i)=>`<button type="button" class="sri${i===srSel?' on':''}" role="option" data-i="${i}"><span class="si" aria-hidden="true">${it.ic}</span><span>${esc(it.t)}</span><small>${esc(K(it.k))}</small></button>`).join(''):`<div class="srno">${esc(tx('srNone'))}</div>`;
+    const real=srList.some(it=>it.ic!=='🤖'&&it.ic!=='🧭'), btns=srList.map((it,i)=>`<button type="button" class="sri${i===srSel?' on':''}" role="option" data-i="${i}"><span class="si" aria-hidden="true">${it.ic}</span><span>${esc(it.t)}</span><small>${esc(K(it.k))}</small></button>`).join('');
+    srRes.innerHTML=(real?'':`<div class="srno">${esc(tx('srNone'))}</div>`)+btns;
     srRes.hidden=false; srIn.setAttribute('aria-expanded','true'); }
   function pickIt(i){ const it=srList[i]; if(!it) return; srRes.hidden=true; srIn.value=''; srIn.blur(); document.querySelectorAll('dialog[open]').forEach(d=>d.close()); try{ it.go(); }catch(e){ console.warn(e); } tabSync(); }
   srIn.addEventListener('focus',()=>{ stLoad(()=>{ IDX=null; if(srIn.value) render(); }); rhbLoad(()=>{ IDX=null; if(srIn.value) render(); }); if(srIn.value) render(); });
