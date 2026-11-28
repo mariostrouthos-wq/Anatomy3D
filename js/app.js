@@ -3414,10 +3414,10 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   const realCard=document.createElement('figure'); realCard.className='realc'; realCard.hidden=true;
   realCard.innerHTML=`<img alt="" decoding="async"><p class="realax" hidden>${esc(tx('realAx'))}</p><figcaption><b>${esc(tx('realCap'))}</b><span class="realn">${esc(tx('realNote'))}</span><small>${esc(tx('realCr'))}</small></figcaption>`;
   viewerEl.appendChild(realCard); const realImg=realCard.querySelector('img'), realAx=realCard.querySelector('.realax'); let realOn=false, realIx=-1;
-  const REALN=373, MODEL_TOP=1.75;
+  const REALN=376, MODEL_TOP=1.75; // εικόνες 1–375 (κορυφή κεφαλιού → πέλματα), λείπουν οι 285–286 (όριο τεμαχίων)
   function realSync(){ const m=secMode.value, show=realOn&&m!=='off'; realCard.hidden=!show; secBar.querySelector('[data-sr]').setAttribute('aria-pressed',realOn); if(!show) return;
     const ax=m==='ax'; realImg.hidden=!ax; realAx.hidden=ax; if(!ax) return;
-    const s=SEC.ax, y=s.min+(s.max-s.min)*(+secPos.value/1000), ix=Math.max(0,Math.min(REALN-1,Math.round((MODEL_TOP-y)/MODEL_TOP*(REALN-1))));
+    const s=SEC.ax, y=s.min+(s.max-s.min)*(+secPos.value/1000), ix0=Math.max(1,Math.min(REALN-1,1+Math.round((MODEL_TOP-y)/MODEL_TOP*(REALN-2)))), ix=ix0===285?284:ix0===286?287:ix0;
     if(ix!==realIx){ realIx=ix; realImg.src='vhp/ax/'+String(ix).padStart(3,'0')+'.jpg'; [ix-1,ix+1].forEach(k=>{ if(k>=0&&k<REALN){ const im=new Image(); im.src='vhp/ax/'+String(k).padStart(3,'0')+'.jpg'; } }); } }
   realImg.addEventListener('click',()=>realCard.classList.toggle('big'));
   [secMode,secPos,secFlip].forEach(el=>{ el.addEventListener('change',realSync); el.addEventListener('input',realSync); });
