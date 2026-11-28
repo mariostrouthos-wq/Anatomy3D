@@ -1624,7 +1624,7 @@ function mapRfx(){ const T=tx('rfx'), G3=tx('mapGr');
   <h4 class="mp-rh">${esc(tx('mapDtr'))}</h4><div class="mp-g big">${grp('dtr')}</div>
   <h4 class="mp-rh">${esc(tx('mapSup'))}</h4><div class="mp-g">${grp('sup')}</div>
   <h4 class="mp-rh">${esc(tx('mapUmn'))}</h4><div class="mp-g">${grp('umn')}</div>`; }
-const mapLock=t=>t!=='derm'&&typeof isPro==='function'&&!isPro();
+const mapLock=t=>false;
 function prnShow(tab){ if(tab&&['derm','myo','rfx'].includes(tab)) MAPT=tab; if(mapLock(MAPT)) MAPT='derm';
   if(LES) lesOff(); if(typeof romOff==='function') romOff(); PRN=true; prnBtn.setAttribute('aria-pressed','true'); setHash('maps='+MAPT); try{ localStorage.setItem('v3dMapT',MAPT); }catch(e){}
   const el=document.getElementById('detail'), TT=tx('mapT');
@@ -1991,7 +1991,7 @@ function rhbShow(id){ if(LES) lesOff(); if(typeof romOff==='function') romOff();
     <div class="rhb-l" id="rhbL"></div><p class="rhb-d">${esc(rhbU('disc'))}</p></div>`;
     const L=el.querySelector('#rhbL'), fold=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
     const draw=()=>{ const q=fold(RHBS.q.trim()); const list=RHB_META.filter(m=>(!RHBS.reg||m[1]===RHBS.reg)&&(!q||fold(RHB_TX.p[m[0]].t+' '+rhbU('reg')[m[1]]).includes(q)));
-      L.innerHTML=list.length?list.map(m=>`<button type="button" class="rhb-it" data-id="${m[0]}"><span>${esc(RHB_TX.p[m[0]].t)}<small>${esc(rhbU('reg')[m[1]])} · ${RHB_TX.p[m[0]].ph.length} ${esc(rhbU('phases'))}</small></span>${badge(m)}</button>`).join(''):`<p class="sysn">${esc(rhbU('none'))}</p>`;
+      L.innerHTML=list.length?list.map(m=>`<button type="button" class="rhb-it" data-id="${m[0]}"${window.__rhbLock&&window.__rhbLock(m[0])?' data-lock="1"':''}><span>${esc(RHB_TX.p[m[0]].t)}<small>${esc(rhbU('reg')[m[1]])} · ${RHB_TX.p[m[0]].ph.length} ${esc(rhbU('phases'))}</small></span>${badge(m)}</button>`).join(''):`<p class="sysn">${esc(rhbU('none'))}</p>`;
       L.querySelectorAll('.rhb-it').forEach(b=>b.onclick=()=>rhbShow(b.dataset.id)); };
     el.querySelectorAll('.rhb-f button').forEach(b=>b.onclick=()=>{ RHBS.reg=b.dataset.r; el.querySelectorAll('.rhb-f button').forEach(x=>x.setAttribute('aria-pressed',x===b)); draw(); });
     el.querySelector('#rhbQ').oninput=e=>{ RHBS.q=e.target.value; draw(); };
@@ -2698,16 +2698,25 @@ addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.body.classList.con
 fsLbl();
 
 /* ================= 13θ. Έκδοση Pro: τι μένει δωρεάν, τι κλειδώνει, αγορά ================= */
-// Αγορές μόνο μέσα στην εφαρμογή (Google Play / App Store) μέσω RevenueCat (Capacitor). Η ιστοσελίδα μένει ανοιχτή όσο PRO_CFG.webFree=true.
-const PRO_CFG={ webFree:true, rcApple:'', rcGoogle:'', ent:'pro', year:'24,99 €', life:'39,99 €',
-  freeLes:new Set(['n:rad','r:C5','r:L5']), freeRom:new Set(['sh_abd','sh_flex','el_flex','hip_flex','kn_flex']), freeCases:3, freeQuiz:10,
-  freeTst:new Set(['spur','ultta','neer','ecan','phal','slr','slump','tren','lach','mcm','thomp','otta']) };
+// Δωρεάν: όλη η ανατομία (3D, μύες, νεύρα, ρίζες, οστά, σύνδεσμοι, χάρτες, εύρος κίνησης).
+// Pro: αποκατάσταση, κλινικά τεστ, εντοπισμός βλάβης, εξάσκηση (βλάβες, περιστατικά, κουίζ, ακρόαση), βοηθός 🤖 (όριο στον server).
+// Αγορές μόνο μέσα στην εφαρμογή (Google Play / App Store) μέσω RevenueCat (Capacitor).
+// Ιστοσελίδα: webFree:true = όλα ανοιχτά (ως την κυκλοφορία στα καταστήματα). Με false η ιστοσελίδα έχει την ίδια δωρεάν έκδοση και δείχνει τα καταστήματα.
+// ?free=1 στη διεύθυνση δείχνει τη δωρεάν έκδοση για δοκιμή.
+const PRO_CFG={ webFree:true, rcApple:'', rcGoogle:'', ent:'pro', year:'19,99 €', life:'39,99 €',
+  ios:'', play:'', terms:'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/', privacy:'privacy.html',
+  freeLes:new Set(['n:rad','r:C5','r:L5']), freeCases:3, freeQuiz:10,
+  freeTst:new Set(['spur','slr','lach','neer','phal','thomp']), freeRhb:new Set(['neckpain','lbp','ank']) };
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
-const RC=NATIVE&&window.Capacitor.Plugins?window.Capacitor.Plugins.Purchases:null;
+// Χωρίς bundler: το πρόσθετο RevenueCat φτάνει από τη γέφυρα του Capacitor (registerPlugin), με το ίδιο όνομα «Purchases».
+const RC=NATIVE?((window.Capacitor.Plugins&&window.Capacitor.Plugins.Purchases)||(window.Capacitor.registerPlugin&&window.Capacitor.registerPlugin('Purchases'))||null):null;
 let PROON=LS.get('v3dPro')==='1', PKG={year:null,life:null};
-const isPro=()=>PROON||(!NATIVE&&PRO_CFG.webFree);
-function proSet(on){ PROON=!!on; LS.set('v3dPro',on?'1':'0'); document.body.classList.toggle('pro',isPro()); }
-document.body.classList.toggle('pro',isPro());
+const FREEDEMO=/[?&]free=1\b/.test(location.search);
+const isPro=()=>PROON||(!NATIVE&&PRO_CFG.webFree&&!FREEDEMO);
+window.__rhbLock=id=>!isPro()&&!PRO_CFG.freeRhb.has(id);
+function proSet(on){ PROON=!!on; LS.set('v3dPro',on?'1':'0'); proUi(); }
+function proUi(){ const on=isPro(); document.body.classList.toggle('pro',on); const c=document.getElementById('proChip'); if(c){ c.textContent=on?'PRO ✓':'PRO'; c.classList.toggle('on',on); c.title=tx(on?'proHave':'mrPro'); } }
+{ const c=document.getElementById('proChip'); if(c) c.onclick=()=>paywall(''); proUi(); }
 function proActive(ci){ try{ return !!(ci&&ci.entitlements&&ci.entitlements.active&&ci.entitlements.active[PRO_CFG.ent]); }catch(e){ return false; } }
 async function proInit(){ if(!RC) return; const key=window.Capacitor.getPlatform()==='ios'?PRO_CFG.rcApple:PRO_CFG.rcGoogle; if(!key) return;
   try{ await RC.configure({apiKey:key}); const r=await RC.getCustomerInfo(); proSet(proActive(r.customerInfo||r));
@@ -2718,37 +2727,43 @@ proInit();
 function freeUse(k,add){ let u={}; try{ u=JSON.parse(LS.get('v3dFree')||'{}'); }catch(e){} const d=new Date().toISOString().slice(0,10); if(u.d!==d) u={d};
   if(add){ u[k]=(u[k]||0)+1; LS.set('v3dFree',JSON.stringify(u)); } return u[k]||0; }
 let pwBack=null;
-function paywall(why){ if(ROM) romExit(); if(LES) lesExit(); if(PRN){ PRN=false; prnBtn.setAttribute('aria-pressed','false'); }
-  const el=document.getElementById('detail'), L=tx('proList'), canBuy=!!RC&&!!(PKG.year||PKG.life);
+function paywall(why){ if(ROM) romExit(); if(LES) lesExit(); if(typeof rhbOff==='function') rhbOff(); if(PRN){ PRN=false; prnBtn.setAttribute('aria-pressed','false'); }
+  document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+  const el=document.getElementById('detail'), L=tx('proList'), have=isPro(), canBuy=!have&&!!RC&&!!(PKG.year||PKG.life);
   const py=PKG.year&&PKG.year.product?PKG.year.product.priceString:PRO_CFG.year, pl=PKG.life&&PKG.life.product?PKG.life.product.priceString:PRO_CFG.life;
+  const store=[PRO_CFG.ios&&`<a class="pw-st" href="${esc(PRO_CFG.ios)}" target="_blank" rel="noopener"> App Store</a>`,PRO_CFG.play&&`<a class="pw-st" href="${esc(PRO_CFG.play)}" target="_blank" rel="noopener">▶ Google Play</a>`].filter(Boolean).join('');
+  const legal=`<p class="pw-lg"><a href="${esc(PRO_CFG.terms)}" target="_blank" rel="noopener">${esc(tx('proTermsL'))}</a> · <a href="${esc(PRO_CFG.privacy)}" target="_blank" rel="noopener">${esc(tx('proPrivL'))}</a></p>`;
   el.innerHTML=`<div class="pw"><div class="pw-h"><span class="pw-b">PRO</span><h2>${esc(tx('proT'))}</h2><button class="vb" id="pwX" type="button" aria-label="${esc(tx('proLater'))}">✕</button></div>
-   ${why?`<p class="pw-why">🔒 ${esc(tx('proWhy')[why]||'')}</p>`:''}
+   ${have?`<p class="pw-ok">✓ ${esc(tx('proHave'))}</p>`:why?`<p class="pw-why">🔒 ${esc(tx('proWhy')[why]||'')}</p>`:''}
    <ul class="pw-l">${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-   ${canBuy?`<button class="pw-buy" type="button" data-p="year"><b>${esc(tx('proYear',py))}</b><span>${esc(tx('proTrial'))}</span></button>
-   <button class="pw-buy alt" type="button" data-p="life"><b>${esc(tx('proLife',pl))}</b><span>${esc(tx('proLifeSub'))}</span></button>
-   <p class="pw-t">${esc(tx('proTerms'))}</p><button class="pw-r" type="button" id="pwR">${esc(tx('proRestore'))}</button>`
-   :`<div class="pw-p"><div><b>${esc(tx('proYear',PRO_CFG.year))}</b> · ${esc(tx('proTrial'))}</div><div><b>${esc(tx('proLife',PRO_CFG.life))}</b> · ${esc(tx('proLifeSub'))}</div></div><p class="pw-t">${esc(tx('proWeb'))}</p>`}
+   <p class="pw-free">🎁 ${esc(tx('proFree'))}</p>
+   ${have?(RC?`<button class="pw-r" type="button" id="pwR">${esc(tx('proRestore'))}</button>`:'')
+   :canBuy?`<button class="pw-buy" type="button" data-p="year"><b>${esc(tx('proYear',py))}</b><span>${esc(tx('proTrial'))}</span></button>
+   <button class="pw-buy alt" type="button" data-p="life"><i class="pw-tag">${esc(tx('proBest'))}</i><b>${esc(tx('proLife',pl))}</b><span>${esc(tx('proLifeSub'))}</span></button>
+   <p class="pw-t">${esc(tx('proTerms'))}</p><button class="pw-r" type="button" id="pwR">${esc(tx('proRestore'))}</button>${legal}`
+   :`<div class="pw-p"><div><b>${esc(tx('proYear',PRO_CFG.year))}</b> · ${esc(tx('proTrial'))}</div><div><b>${esc(tx('proLife',PRO_CFG.life))}</b> · ${esc(tx('proLifeSub'))}</div></div>
+   <p class="pw-t">${esc(tx(NATIVE?'proSoon':'proWeb'))}</p>${store?`<div class="pw-sts">${store}</div>`:''}`}
+   <button class="pw-later" type="button" id="pwL">${esc(tx(have?'mrClose':'proLater'))}</button>
    <p class="pw-msg" id="pwMsg" aria-live="polite"></p></div>`;
   nowEl.hidden=true; if(typeof detOn==='function'&&!detOn()) detSet(true);
-  el.querySelector('#pwX').onclick=()=>{ const c=window.currentRoot(); if(c) select(c); };
+  const close=()=>{ const c=window.currentRoot(); if(c) select(c); };
+  el.querySelector('#pwX').onclick=close; el.querySelector('#pwL').onclick=close;
   const msg=t=>{ el.querySelector('#pwMsg').textContent=t; };
   el.querySelectorAll('.pw-buy').forEach(b=>b.onclick=async()=>{ const k=PKG[b.dataset.p]; if(!k) return; b.disabled=true;
-    try{ const r=await RC.purchasePackage({aPackage:k}); proSet(proActive(r.customerInfo||r)); msg(tx(isPro()?'proOk':'proErr')); if(isPro()) setTimeout(()=>{ const c=window.currentRoot(); if(c) select(c); },1500); }
+    try{ const r=await RC.purchasePackage({aPackage:k}); proSet(proActive(r.customerInfo||r)); msg(tx(isPro()?'proOk':'proErr')); if(isPro()) setTimeout(close,1500); }
     catch(e){ msg(e&&(e.userCancelled||e.code==='1')?'':tx('proErr')); } b.disabled=false; });
   const rb=el.querySelector('#pwR'); if(rb) rb.onclick=async()=>{ try{ const r=await RC.restorePurchases(); proSet(proActive(r.customerInfo||r)); msg(tx(isPro()?'proOk':'proNone')); }catch(e){ msg(tx('proErr')); } };
   el.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'}); }
+window.paywall=paywall;
 // Κλειδώματα
 { const _les=lesApply; lesApply=function(key,quiet){ if(!isPro()&&!quiet&&!PRO_CFG.freeLes.has(key)){ paywall('les'); return; } const r=_les.apply(this,arguments);
     if(!isPro()){ const sel=document.getElementById('lesSel'); if(sel) [...sel.options].forEach(o=>{ if(!PRO_CFG.freeLes.has(o.value)&&!o.text.endsWith('🔒')) o.text+=' 🔒'; }); } return r; };
   if(!isPro()&&!PRO_CFG.freeLes.has(lesLast)) lesLast='n:rad';
   const _case=caseShow; caseShow=function(){ if(!isPro()){ if(freeUse('c')>=PRO_CFG.freeCases){ paywall('case'); return; } freeUse('c',true); } return _case.apply(this,arguments); };
   const _qn=qzNext; qzNext=function(){ if(!isPro()&&freeUse('q')>=PRO_CFG.freeQuiz){ QZ.target=null; setTimeout(()=>paywall('quiz'),0); return; } const r=_qn.apply(this,arguments); if(!isPro()&&QZ.target) freeUse('q',true); return r; };
-  const _rom=romShow; romShow=function(key){ if(!isPro()&&!PRO_CFG.freeRom.has(ROMBY[key]?key:romLast)){ paywall('rom'); return; } const r=_rom.apply(this,arguments);
-    if(!isPro()){ const sel=document.getElementById('romSel'); if(sel) [...sel.options].forEach(o=>{ if(!PRO_CFG.freeRom.has(o.value)&&!o.text.endsWith('🔒')) o.text+=' 🔒'; }); } return r; };
-  if(!isPro()&&!PRO_CFG.freeRom.has(romLast)) romLast='sh_abd';
-  const _chips=romChips; romChips=function(info){ const h=_chips(info); return isPro()?h:h.replace(/<button type="button" class="romc" data-k="([^"]+)">/g,(m,k)=>PRO_CFG.freeRom.has(k)?m:m.replace('class="romc"','class="romc lock"')); };
   const _st=stApply; stApply=function(id){ if(!isPro()&&!PRO_CFG.freeTst.has(id)){ paywall('tst'); return; } return _st.apply(this,arguments); };
   if(!isPro()&&!PRO_CFG.freeTst.has(ST.id)) ST.id='spur';
+  const _rhb=rhbShow; rhbShow=function(id){ if(id&&window.__rhbLock(id)){ paywall('rhb'); return; } return _rhb.apply(this,arguments); };
   
   lnBtn.addEventListener('click',e=>{ if(!isPro()&&!LN){ e.stopImmediatePropagation(); paywall('ln'); } },true); }
 
@@ -3012,7 +3027,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   const tile=(k,i,t,pr)=>`<button type="button" class="mrt" data-m="${k}"${pr!=null?` aria-pressed="${!!pr}"`:''}><span class="oi" aria-hidden="true">${i}</span><span>${esc(t)}</span></button>`;
   function moreOpen(){ const v=[...document.querySelectorAll('.vbs [data-view]')], th=LS.get('v3dTheme')||'auto', fs=LS.get('v3dFs')||'m';
     moreW.innerHTML=`<h2 id="moreT">${esc(tx('tb_more'))}</h2>
-    <h3>${esc(tx('mrTools'))}</h3><div class="mrg">${tile('rom','📐',tx('mrRom'),!!ROM)}${tile('bones','🦴',tx('mrBones'))}${tile('ask','🤖',tx('askT'))}${tile('lib','📚',tx('mrLib'))}${tile('fav','⭐',tx('mrFav'))}${tile('lay','🧱',tx('mrLay'))}${tile('listen','🎧',tx('mrListen'))}${tile('home','🏠',tx('mrHome'))}</div>
+    <h3>${esc(tx('mrTools'))}</h3><div class="mrg">${tile('rom','📐',tx('mrRom'),!!ROM)}${tile('bones','🦴',tx('mrBones'))}${tile('ask','🤖',tx('askT'))}${tile('lib','📚',tx('mrLib'))}${tile('fav','⭐',tx('mrFav'))}${tile('lay','🧱',tx('mrLay'))}${tile('listen','🎧',tx('mrListen'))}${tile('home','🏠',tx('mrHome'))}${tile('pro','💎',tx('mrPro'))}</div>
     <h3>${esc(tx('mrView'))}</h3><div class="mrc">${v.map((b,i)=>`<button type="button" data-v="${i}">${esc(b.textContent)}</button>`).join('')}</div>
     <div class="mrg">${tile('spin','🔄',$('spinBtn').textContent,$('spinBtn').getAttribute('aria-pressed')==='true')}${tile('sex','🚻',$('sexBtn').textContent)}${tile('voice','🔊',$('voiceBtn').textContent.replace(/^\S+\s/,''),$('voiceBtn').getAttribute('aria-pressed')==='true')}${tile('ui','👁',tx('uiHide'))}${mob()?'':tile('fs','⛶',tx('fsOn'))}</div>
     <h3>${esc(tx('mrSet'))}</h3>
@@ -3032,7 +3047,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
     if(b.dataset.fs){ fsSet(b.dataset.fs); moreW.querySelectorAll('[data-fs]').forEach(x=>x.setAttribute('aria-pressed',x===b)); return; }
     const m=b.dataset.m; if(!m) return; moreDlg.close();
     ({ rom:()=>{ exitAll('rom'); if(ROM) romExit(); else { romShow(romLast); detSet(true); } }, bones:()=>{ exitAll(); bonesMode(); }, ask:()=>$('askBtn').click(), lib:libOpen, fav:favOpen,
-       lay:()=>{ detSet(false); $('layers').open=true; }, listen:()=>{ detSet(false); $('listen').open=true; }, home:homeOpen,
+       lay:()=>{ detSet(false); $('layers').open=true; }, pro:()=>paywall(''), listen:()=>{ detSet(false); $('listen').open=true; }, home:homeOpen,
        spin:()=>$('spinBtn').click(), sex:()=>$('sexBtn').click(), voice:()=>$('voiceBtn').click(), ui:()=>{ detSet(false); f3dUi(false); }, fs:()=>fsBtn.click(),
        guide:()=>$('obBtn').click(), tour:()=>window.obTour&&window.obTour(), fb:()=>$('fbBtn').click(), close:()=>{} })[m](); });
 

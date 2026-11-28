@@ -453,3 +453,15 @@ html[data-fs="s"] :is(.detail,.now,.fbd,.layers,.srres){zoom:.92}
   .tbl-wrap td.lv{font-size:20px;font-weight:700}
   .tbl-wrap tr.grp,.tbl-wrap tr:has(>th:only-child),.tbl-wrap tr:has(>td[colspan]){border:0;background:none;padding:8px 0 0}
 }
+
+/* Pro: κουμπί στην κεφαλίδα και πρόσθετα του paywall */
+.prochip{flex:none;margin-top:10px;font:800 11px/1 system-ui,sans-serif;letter-spacing:.06em;color:#fff;background:linear-gradient(135deg,#3d7fe0,#7a5fe6);border:0;border-radius:6px;padding:5px 8px;cursor:pointer}
+.prochip.on{background:transparent;color:var(--muted);border:1px solid var(--line-strong)}
+@media (max-width:700px){.prochip{margin-top:0;font-size:10px;padding:4px 6px}}
+.pw-free{margin:0;padding:10px 12px;border-radius:10px;background:#3cc6c018;border:1px solid #3cc6c055;font-size:14px}
+.pw-ok{margin:0;padding:10px 12px;border-radius:10px;background:#3cc6c022;border:1px solid #3cc6c066;font-weight:600}
+.pw-buy{position:relative}.pw-tag{position:absolute;top:-9px;inset-inline-end:10px;font:700 11px/1 system-ui,sans-serif;font-style:normal;background:#ffd166;color:#1b1020;border-radius:6px;padding:4px 7px}
+.pw-later{justify-self:center;background:none;border:0;color:var(--muted);font:inherit;font-size:14px;cursor:pointer;min-height:40px;padding:0 12px}
+.pw-lg{margin:0;font-size:12px;color:var(--muted)}.pw-lg a{color:inherit}
+.pw-sts{display:flex;flex-wrap:wrap;gap:8px}.pw-st{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:10px;background:#111;color:#fff;text-decoration:none;font-weight:600}
+.rhb-it[data-lock] .rhb-k::before{content:'🔒 '}
