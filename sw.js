@@ -1,6 +1,9 @@
 /* Service worker: η εφαρμογή δουλεύει χωρίς ίντερνετ μετά την πρώτη φόρτωση. */
-const VERSION = 'anatomy3d-v44';
+const VERSION = 'anatomy3d-v45';
+// Τα αρχεία κώδικα έχουν ?v=… στο index.html· άλλαξέ το και εδώ (AV) σε κάθε έκδοση.
+const AV = '45';
 const CORE = ['./', './index.html', './manifest.webmanifest',
+  ...['js/ui-el.js', 'js/regions.js', 'js/muscles.js', 'js/app.js', 'css/app.css'].map(f => './' + f + '?v=' + AV),
   './anatomy.json', './anatomy.bin',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 // Τα αρχεία γλώσσας (i18n/*.js) αποθηκεύονται όταν ζητηθούν (cache-first παρακάτω).
@@ -47,7 +50,9 @@ self.addEventListener('fetch', e => {
   }
   // Δεδομένα, εικονίδια, βιβλιοθήκες, γραμματοσειρές: πρώτα η μνήμη, αλλιώς δίκτυο και αποθήκευση.
   e.respondWith((async () => {
-    const hit = await caches.match(req, {ignoreSearch: same});
+    // Κώδικας (.js/.css) με ?v=: ταιριάζει μόνο η ίδια έκδοση, ώστε νέα σελίδα να μη πάρει παλιό κώδικα.
+    const code = same && /\.(js|css)$/.test(url.pathname) && url.search;
+    const hit = await caches.match(req, {ignoreSearch: same && !code});
     if (hit) return hit;
     const r = await fetch(req);
     if (r.ok || r.type === 'opaque') { const cp = r.clone(); caches.open(VERSION).then(c => c.put(req, cp)); }

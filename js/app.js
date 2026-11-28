@@ -1,0 +1,3025 @@
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {CSS2DRenderer, CSS2DObject} from 'three/addons/renderers/CSS2DRenderer.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {computeBoundsTree, acceleratedRaycast} from 'three-mesh-bvh';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+THREE.BufferGeometry.prototype.computeBoundsTree=computeBoundsTree;
+THREE.Mesh.prototype.raycast=acceleratedRaycast;
+
+const {D, IDS, byId, REG, GR} = window.RD;
+const viewerEl=document.getElementById('viewer'), loadEl=document.getElementById('load'), tipEl=document.getElementById('tip');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HEX={cerv:'#36bdbb', brach:'#6d9df0', thor:'#a688e6', lumb:'#e6a546', sacr:'#ec6d95', cocc:'#c2aa9e'};
+const deg=Math.PI/180;
+const v3=a=>new THREE.Vector3(a[0],a[1],a[2]);
+
+/* ================= 0. Φόρτωση του ανατομικού μοντέλου (BodyParts3D) ================= */
+loadEl.textContent=tx('ld1');
+const META=await (await fetch('anatomy.json')).json();
+async function fetchProgress(url,label){ const r=await fetch(url); if(!r.ok) throw new Error(url+' '+r.status); const tot=+r.headers.get('content-length')||0; if(!r.body||!tot||!label) return new Uint8Array(await r.arrayBuffer());
+  const rd=r.body.getReader(), parts=[]; let got=0; for(;;){ const {done,value}=await rd.read(); if(done) break; parts.push(value); got+=value.length; loadEl.textContent=label+' '+Math.min(99,Math.round(got/tot*100))+'%'; }
+  return new Uint8Array(await new Blob(parts).arrayBuffer()); }
+// το .bin· όπου δεν σερβίρεται δυαδικό αρχείο (π.χ. στο claude.ai), το ίδιο σε base64 (.bin.txt)
+async function fetchBin(name,label){ let b=null; try{ b=await fetchProgress(name+'.bin',label); }catch(e){}
+  if(b&&b[0]===0x1f&&b[1]===0x8b) return b; const t=new TextDecoder().decode(await fetchProgress(name+'.bin.txt',label)); return Uint8Array.from(atob(t.replace(/\s/g,'')),c=>c.charCodeAt(0)); }
+// <name>.bin = gzip( διαφορές θέσεων (χαμηλά bytes, μετά υψηλά, ανά άξονα) + δείκτες τριγώνων σε κωδικοποίηση meshoptimizer )
+async function unpack(meta,bin){ const raw=new Uint8Array(await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  const nv=meta.nv, n3=nv*3, sh=meta.sh, qp=new Uint16Array(n3);
+  for(let a=0;a<3;a++){ let q=0; for(let i=0;i<nv;i++){ const z=raw[a*nv+i]|raw[n3+a*nv+i]<<8; q+=(z>>>1)^-(z&1); qp[i*3+a]=q<<sh; } }
+  await MeshoptDecoder.ready; const qi=new Uint16Array(meta.ni); MeshoptDecoder.decodeIndexBuffer(new Uint8Array(qi.buffer),meta.ni,2,raw.subarray(2*n3,2*n3+meta.il));
+  return {qp,qi}; }
+const {qp:QP,qi:QI}=await unpack(META,await fetchBin('anatomy',tx('ld2')));
+loadEl.textContent=tx('ld3');
+await new Promise(r=>setTimeout(r,30));
+const deq=(k,a)=>META.B0[a]+QP[k]/65535*(META.B1[a]-META.B0[a]);
+
+/* ================= 1. Περιοχές σώματος (για δερμοτόμια και αρθρώσεις) ================= */
+// Σύστημα του μοντέλου: μέτρα, y προς τα πάνω (πέλματα στο 0), z προς τα εμπρός. Οι συντεταγμένες είναι για x>0 και καθρεφτίζονται.
+const ARM={S:[0.159,1.388,-0.015], E:[0.21,1.124,-0.031], W:[0.262,0.891,0.016]};
+const LEG={H:[0.1,0.889,-0.024], K:[0.075,0.462,-0.024], A:[0.069,0.082,-0.025]};
+const PR=[];
+const E=(part,c,r)=>PR.push({t:0,part,cx:c[0],cy:c[1],cz:c[2],rx:r[0],ry:r[1],rz:r[2]});
+const Cc=(part,a,b,r1,r2)=>{ const bx=b[0]-a[0],by=b[1]-a[1],bz=b[2]-a[2]; PR.push({t:1,part,ax:a[0],ay:a[1],az:a[2],bx,by,bz,il2:1/(bx*bx+by*by+bz*bz),r1,r2}); };
+E('head',[0,1.625,-0.01],[0.078,0.095,0.1]); E('jaw',[0,1.54,0.03],[0.052,0.045,0.05]);
+Cc('neck',[0,1.43,-0.035],[0,1.53,-0.02],0.055,0.05); Cc('girdle',[0,1.4,-0.03],[0.15,1.4,-0.03],0.06,0.05);
+E('chest',[0,1.28,-0.01],[0.15,0.15,0.125]); E('pec',[0.07,1.31,0.07],[0.07,0.06,0.05]);
+E('abd',[0,1.09,0.0],[0.14,0.15,0.105]); E('pelvis',[0,0.93,-0.02],[0.16,0.1,0.11]); E('butt',[0.065,0.86,-0.08],[0.075,0.08,0.06]);
+E('delt',[0.165,1.37,-0.02],[0.055,0.07,0.055]); Cc('uarm',ARM.S,ARM.E,0.045,0.035); Cc('farm',ARM.E,ARM.W,0.037,0.025);
+E('palm',[0.262,0.835,0.03],[0.035,0.045,0.02]); E('fing',[0.258,0.765,0.065],[0.035,0.04,0.028]); Cc('thumb',[0.29,0.86,0.04],[0.318,0.8,0.066],0.012,0.009);
+Cc('thigh',LEG.H,LEG.K,0.085,0.052); Cc('leg',LEG.K,LEG.A,0.05,0.03); E('calf',[0.08,0.33,-0.05],[0.045,0.11,0.045]);
+E('foot',[0.095,0.03,0.035],[0.042,0.03,0.11]); E('heel',[0.073,0.04,-0.055],[0.03,0.04,0.03]);
+let PART='';
+function nearestPart(x,y,z){ x=Math.abs(x); let bd=1e9, best='';
+  for(const p of PR){ let di;
+    if(p.t===0){ const px=(x-p.cx)/p.rx,py=(y-p.cy)/p.ry,pz=(z-p.cz)/p.rz, k0=Math.sqrt(px*px+py*py+pz*pz), qx=px/p.rx,qy=py/p.ry,qz=pz/p.rz, k1=Math.sqrt(qx*qx+qy*qy+qz*qz);
+      di=k1>1e-9?k0*(k0-1)/k1:-Math.min(p.rx,p.ry,p.rz); }
+    else { const px=x-p.ax,py=y-p.ay,pz=z-p.az; let t=(px*p.bx+py*p.by+pz*p.bz)*p.il2; t=t<0?0:t>1?1:t;
+      const dx=px-p.bx*t,dy=py-p.by*t,dz=pz-p.bz*t; di=Math.sqrt(dx*dx+dy*dy+dz*dz)-(p.r1+(p.r2-p.r1)*t); }
+    if(di<bd){bd=di; best=p.part;} }
+  PART=best; return best; }
+function segParam(p,a,b){ const bx=b[0]-a[0],by=b[1]-a[1],bz=b[2]-a[2];
+  let t=((p[0]-a[0])*bx+(p[1]-a[1])*by+(p[2]-a[2])*bz)/(bx*bx+by*by+bz*bz); t=Math.max(0,Math.min(1,t));
+  return {t, phi:Math.atan2(p[2]-(a[2]+bz*t), p[0]-(a[0]+bx*t))}; } // phi: 0 πλάγια, +90° εμπρός, ±180° έσω, −90° πίσω
+const BANDS=[['T2',1.375],['T3',1.345],['T4',1.315],['T5',1.285],['T6',1.255],['T7',1.21],['T8',1.165],['T9',1.115],['T10',1.065],['T11',1.015],['T12',0.96]];
+function dermOf(x,y,z,part){
+  const P=[x,y,z];
+  switch(part){
+    case 'head': case 'jaw':
+      if(z<-0.02 && y<1.69) return 'C2';
+      if(y<1.565 && z<0.035 && x>0.035) return 'C2';
+      return null; // πρόσωπο: τρίδυμο νεύρο
+    case 'neck': return (z<-0.045 && y<1.465) ? 'C4' : 'C3';
+    case 'delt': return y>1.405 ? 'C4' : 'C5';
+    case 'uarm': { const {t,phi}=segParam(P,ARM.S,ARM.E); if(t<0.08&&y>1.4) return 'C4'; if(Math.cos(phi)>-0.1) return 'C5'; return t<0.45?'T2':'T1'; }
+    case 'farm': { const {t,phi}=segParam(P,ARM.E,ARM.W); if(phi>-115*deg&&phi<-65*deg) return 'C7'; if(Math.cos(phi)>0) return 'C6'; return t<0.35?'T1':'C8'; }
+    case 'thumb': return 'C6';
+    case 'palm': case 'fing': { const dx=x-0.262; return dx>0.012?'C6':dx>-0.012?'C7':'C8'; }
+    case 'thigh': { const {t,phi}=segParam(P,LEG.H,LEG.K); if(phi<-40*deg&&phi>-140*deg) return 'S2'; const s=t+0.15*Math.cos(phi); return s<0.15?'L1':s<0.55?'L2':'L3'; }
+    case 'leg': case 'calf': { const {t,phi}=segParam(P,LEG.K,LEG.A); if(t<0.06&&Math.cos(phi)<0.3) return 'L3'; if(phi<-90*deg) return 'S2'; if(phi<-35*deg) return 'S1'; return Math.cos(phi)<-0.15?'L4':'L5'; }
+    case 'foot': case 'heel': { const ax=0.073+(z+0.06)*0.205, dx=x-ax;
+      if(part==='heel'||z<-0.03) return 'S1'; if(dx>0.02||(dx>0.005&&y<0.012)) return 'S1'; if(dx<-0.02&&z<0.05) return 'L4'; return 'L5'; }
+  }
+  if(part==='girdle'&&x>0.12&&y>1.38) return 'C4';
+  if(x<0.1&&z>-0.01&&y>1.41) return 'C3';
+  const zn=Math.max(-1,Math.min(1,(z+0.01)/0.12)), back=(1-zn)/2, yp=y-0.07*back;
+  if(yp>1.39) return 'C4';
+  if(back>0.6&&y<0.965){ const da=Math.hypot(x,y-0.8,z+0.075);
+    if(Math.hypot(x,y-0.85,z+0.105)<0.018) return 'Co1';
+    if(da<0.02) return 'S5'; if(da<0.04) return 'S4'; if(da<0.075) return 'S3';
+    if(y>0.93) return 'L1'; if(y>0.89) return 'L2'; return 'S2'; }
+  if(back<=0.6){ const yb=0.9+0.4*x; if(y<yb&&yp<0.985){ if(x<0.045&&y<0.875) return 'S3'; return 'L1'; } }
+  let best='T12', bd=1e9; for(const [id,c] of BANDS){ const dd=Math.abs(yp-c); if(dd<bd){bd=dd; best=id;} } return best;
+}
+const KEY={C2:[0.025,1.64,-0.11],C3:[0.07,1.42,0.03],C4:[0.16,1.425,-0.01],C5:[0.235,1.135,0.0],C6:[0.305,0.835,0.05],C7:[0.27,0.76,0.06],C8:[0.226,0.775,0.06],
+  T1:[0.185,1.12,-0.01],T2:[0.14,1.35,-0.02],T3:[0.085,1.345,0.13],T4:[0.085,1.315,0.13],T5:[0.085,1.285,0.13],T6:[0.02,1.255,0.13],T7:[0.085,1.21,0.13],
+  T8:[0.085,1.165,0.13],T9:[0.085,1.115,0.13],T10:[0.015,1.065,0.12],T11:[0.085,1.015,0.12],T12:[0.08,0.94,0.09],L1:[0.08,0.84,0.07],L2:[0.1,0.68,0.06],
+  L3:[0.045,0.47,-0.02],L4:[0.05,0.085,-0.02],L5:[0.09,0.04,0.07],S1:[0.1,0.03,-0.06],S2:[0.075,0.47,-0.07],S3:[0.06,0.8,-0.09],S4:[0.02,0.8,-0.08],S5:[0.012,0.8,-0.075]};
+
+/* ================= 2. Σκηνή ================= */
+const renderer=new THREE.WebGLRenderer({antialias:true, alpha:true, stencil:true});
+const COARSE=matchMedia('(pointer:coarse)').matches; renderer.setPixelRatio(Math.min(devicePixelRatio,COARSE?1.6:2)); renderer.toneMapping=THREE.ACESFilmicToneMapping;
+// απαλές σκιές από το κύριο φως μόνο σε υπολογιστή (στο κινητό κοστίζουν σε ταχύτητα)
+const SHADOWS=!COARSE; if(SHADOWS){ renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap; } renderer.toneMappingExposure=1.05;
+viewerEl.prepend(renderer.domElement);
+const labelR=new CSS2DRenderer({element:document.getElementById('labels')});
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+scene.add(new THREE.HemisphereLight(0xdfe8f5,0x1a2230,0.6));
+const keyL=new THREE.DirectionalLight(0xfff4e8,1.7); keyL.position.set(1.2,2.4,2.0); scene.add(keyL);
+if(SHADOWS){ keyL.castShadow=true; keyL.target.position.set(0,0.9,0); scene.add(keyL.target); const sc=keyL.shadow.camera; sc.left=-0.75; sc.right=0.75; sc.top=0.95; sc.bottom=-0.95; sc.near=1.5; sc.far=5.5;
+  keyL.shadow.mapSize.set(2048,2048); keyL.shadow.bias=-0.0004; keyL.shadow.normalBias=0.004; keyL.shadow.radius=4; }
+const rimL=new THREE.DirectionalLight(0x8fb4ff,1.2); rimL.position.set(-1.5,1.6,-2.2); scene.add(rimL);
+const camera=new THREE.PerspectiveCamera(32,1,0.01,30);
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true; controls.dampingFactor=0.09; controls.minDistance=0.15; controls.maxDistance=5.5;
+controls.target.set(0,0.9,0); camera.position.set(0.3,1.1,3.1);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(0.6,64),new THREE.MeshBasicMaterial({color:0x6d9df0,transparent:true,opacity:0.07}));
+ground.rotation.x=-Math.PI/2; ground.position.y=-0.002; scene.add(ground);
+const G={skin:new THREE.Group(), bone:new THREE.Group(), mus:new THREE.Group(), nerve:new THREE.Group(), path:new THREE.Group(), lab:new THREE.Group()};
+Object.values(G).forEach(g=>scene.add(g));
+const tube=(pts,r,mat,seg=48)=>new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>p.isVector3?p:v3(p))),seg,r,10,false),mat);
+function blob(c,r,mat){ const m=new THREE.Mesh(new THREE.SphereGeometry(1,20,14),mat); m.position.set(c[0],c[1],c[2]); m.scale.set(r[0],r[1],r[2]); return m; }
+
+/* ================= 3. Γεωμετρίες BodyParts3D ================= */
+const baseName=n=>{ n=n.replace(/\b(right|left)\b ?/gi,'').trim(); return n.charAt(0).toUpperCase()+n.slice(1); };
+function buildGroup(g, extra){
+  const parts=META.parts.filter(p=>p[2]===g);
+  // Το BodyParts3D έχει μόνο τον αριστερό μακρύ τραχήλου: ο δεξιός φτιάχνεται κατοπτρικά (x → −x), στο τέλος της λίστας για να μένει σωστή η αντιστοίχιση του ao.bin
+  if(g==='mus') parts.filter(p=>/ of left longus colli$/i.test(p[1])).forEach(p=>parts.push([p[0]+'m',p[1].replace(/\bleft\b/i,'right'),p[2],p[3],p[4],p[5],p[6],META.parts.indexOf(p)]));
+  let nv=0, ni=0; parts.forEach(p=>{nv+=p[4]; ni+=p[6];});
+  if(extra) extra.forEach(e=>{ nv+=e.pos.length/3; ni+=e.idx.length; });
+  const pos=new Float32Array(nv*3), idx=new Uint32Array(ni), info=[]; let vo=0, io=0;
+  for(const p of parts){ const [id,name,,pv,pn,pi,pc,mir]=p, M=mir!=null; let cx=0,cy=0,cz=0;
+    for(let k=0;k<pn;k++) for(let a=0;a<3;a++){ let v=deq((pv+k)*3+a,a); if(M&&a===0) v=-v; pos[(vo+k)*3+a]=v; if(a===0)cx+=v; else if(a===1)cy+=v; else cz+=v; }
+    for(let k=0;k<pc;k++) idx[io+k]=QI[pi+(M?k+[0,1,-1][k%3]:k)]+vo; // κατοπτρισμός: αντίστροφη φορά τριγώνων
+    info.push({id,name,v0:vo,vn:pn,i0:io,in:pc,c:new THREE.Vector3(cx/pn,cy/pn,cz/pn),mir:M?mir:undefined}); vo+=pn; io+=pc; }
+  if(extra) for(const e of extra){ const n=e.pos.length/3; pos.set(e.pos,vo*3); for(let k=0;k<e.idx.length;k++) idx[io+k]=e.idx[k]+vo;
+    let cx=0,cy=0,cz=0; for(let k=0;k<n;k++){cx+=e.pos[3*k];cy+=e.pos[3*k+1];cz+=e.pos[3*k+2];}
+    info.push({id:'sch',name:e.name,sch:e,v0:vo,vn:n,i0:io,in:e.idx.length,c:new THREE.Vector3(cx/n,cy/n,cz/n)}); vo+=n; io+=e.idx.length; }
+  const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(pos,3)); geo.setIndex(new THREE.BufferAttribute(idx,1));
+  geo.computeVertexNormals(); return {geo,info}; }
+// σχηματικοί μύες που λείπουν από το BodyParts3D
+function spindleGeo(a,b,r,flat,out){
+  const A=v3(a),B=v3(b),L=A.distanceTo(B),prof=[]; const r0=r*0.4,r2=r*0.3;
+  for(let i=0;i<=16;i++){ const t=i/16; prof.push(new THREE.Vector2(Math.max(0.0006,r0*(1-t)+r2*t+(r-(r0+r2)/2)*Math.sin(Math.PI*t)),t*L)); }
+  prof[0].x=0.0004; prof[16].x=0.0004;
+  const g=new THREE.LatheGeometry(prof,16).toNonIndexed(); const y=B.clone().sub(A).normalize(), z=v3(out).normalize(); z.addScaledVector(y,-z.dot(y)).normalize();
+  const x=new THREE.Vector3().crossVectors(y,z); g.applyMatrix4(new THREE.Matrix4().makeBasis(x,y,z.multiplyScalar(flat)).setPosition(A));
+  const p=g.attributes.position.array; return {pos:p, idx:Array.from({length:p.length/3},(_,i)=>i), A, B}; }
+const SK=buildGroup('skin'), BN=buildGroup('bone'), BNG=BN.geo;
+// Πλατιοί σχηματικοί μύες: αντί για «άτρακτο», ένα φύλλο που ακολουθεί το δέρμα από μέσα (προβολή περιγράμματος πάνω στο δέρμα).
+// [προβολή, περίγραμμα ή δακτύλιος (δεξιά πλευρά), βάθος κάτω από το δέρμα, μέγιστο πάχος, πλάτος λέπτυνσης στις άκρες, βήμα πλέγματος, τένοντας(u,v)]
+// front: (x,y) με ακτίνες από εμπρός · back: (x,y) από πίσω · side: (z,y) από το πλάι · top: (x,z) από πάνω. Μονάδες: μέτρα.
+// Βαθιοί μύες της ράχης: επιφάνεια «από πίσω» πάνω στα οστά. Τα κενά ανάμεσα στις αποφύσεις γεφυρώνονται κάθετα (το πιο οπίσθιο σημείο σε ±rad)
+// και η επιφάνεια εξομαλύνεται. Επιστρέφει προβολή (u,v,sg)→{p,n} για το patchGeo.
+function boneBack(u0,u1,v0,v1,st,rad,it){ const cache={}; return (u,v,sg)=>(cache[sg]||(cache[sg]=build(sg)))(u,v);
+  function build(sg){ const bvh=BNG.boundsTree||(BNG.computeBoundsTree(),BNG.boundsTree), ray=new THREE.Ray(), nu=Math.round((u1-u0)/st)+1, nv=Math.round((v1-v0)/st)+1, R=Math.round(rad/st);
+    let z=new Float32Array(nu*nv).fill(NaN);
+    for(let j=0;j<nv;j++) for(let i=0;i<nu;i++){ ray.set(new THREE.Vector3(sg*(u0+i*st),v0+j*st,-1),new THREE.Vector3(0,0,1)); const h=bvh.raycastFirst(ray,THREE.DoubleSide); if(h&&h.point.z<0.02) z[j*nu+i]=h.point.z; }
+    const z2=new Float32Array(nu*nv).fill(NaN);
+    for(let j=0;j<nv;j++) for(let i=0;i<nu;i++){ let m=NaN; for(let k=Math.max(0,j-R);k<=Math.min(nv-1,j+R);k++){ const q=z[k*nu+i]; if(q===q&&!(q>=m)) m=q; } z2[j*nu+i]=m; }
+    z=z2; for(let n=0;n<it;n++){ const z3=new Float32Array(nu*nv); for(let j=0;j<nv;j++) for(let i=0;i<nu;i++){ let a=0,c=0; for(const [di,dj] of [[0,0],[1,0],[-1,0],[0,1],[0,-1]]){ const ii=i+di, jj=j+dj; if(ii<0||jj<0||ii>=nu||jj>=nv) continue; const q=z[jj*nu+ii]; if(q===q){ a+=q; c++; } } z3[j*nu+i]=c?a/c:NaN; } z=z3; }
+    return (u,v)=>{ const fi=Math.max(0,Math.min(nu-1.001,(u-u0)/st)), fj=Math.max(0,Math.min(nv-1.001,(v-v0)/st)), i=Math.floor(fi), j=Math.floor(fj), a=fi-i, b=fj-j;
+      const q=[z[j*nu+i],z[j*nu+i+1],z[(j+1)*nu+i],z[(j+1)*nu+i+1]], w=[(1-a)*(1-b),a*(1-b),(1-a)*b,a*b]; let s=0,c=0; q.forEach((x,k)=>{ if(x===x){ s+=x*w[k]; c+=w[k]; } }); if(!c) return null;
+      return {p:new THREE.Vector3(sg*u,v,s/c), n:new THREE.Vector3(0,0,-1)}; }; } }
+const lerpT=T=>x=>{ if(x<=T[0][0]) return T[0][1]; for(let i=1;i<T.length;i++) if(x<=T[i][0]){ const [a,p]=T[i-1],[b,q]=T[i]; return p+(q-p)*(x-a)/(b-a); } return T[T.length-1][1]; };
+const PATCH={
+ 'Πλατύς ραχιαίος':['back',[[0.012,0.985],[0.03,1.1],[0.06,1.19],[0.095,1.235],[0.13,1.28],[0.148,1.325],[0.166,1.31],[0.17,1.22],[0.162,1.1],[0.142,1.0],[0.1,0.972],[0.05,0.968]],0.004,0.009,0.025,0.006,(u,v)=>u<0.07&&v<1.1?Math.min(1,(0.07-u)/0.02)*Math.min(1,(1.1-v)/0.03):0],
+ 'Ορθός κοιλιακός':['front',[[0.008,0.905],[0.03,0.905],[0.055,1.0],[0.07,1.12],[0.085,1.24],[0.075,1.27],[0.035,1.265],[0.008,1.25]],0.0025,0.012,0.015,0.005,(u,v)=>Math.max(...[1.075,1.15,1.21].map(y=>Math.exp(-(((v-y)/0.0045)**2))))*0.6],
+ 'Έσω λοξός κοιλιακός':['front',[[0.06,0.93],[0.1,0.92],[0.14,0.98],[0.15,1.06],[0.13,1.16],[0.09,1.17],[0.07,1.08],[0.06,0.99]],0.014,0.006,0.02,0.006,(u,v)=>u<0.08?Math.min(1,(0.08-u)/0.015):0],
+ 'Εγκάρσιος κοιλιακός':['front',[[0.045,0.93],[0.1,0.92],[0.15,0.99],[0.155,1.1],[0.13,1.2],[0.08,1.22],[0.05,1.15],[0.045,1.0]],0.02,0.004,0.02,0.006,(u,v)=>u<0.07?Math.min(1,(0.07-u)/0.015):0],
+ 'Τετράγωνος οσφυϊκός':[(u,v,sg)=>({p:new THREE.Vector3(sg*u,v,-0.058+0.1*(u-0.034)),n:new THREE.Vector3(0,0,-1)}),[[0.034,1.035],[0.05,1.025],[0.07,1.025],[0.09,1.03],[0.094,1.045],[0.08,1.098],[0.06,1.112],[0.04,1.128],[0.032,1.13]],0,0.013,0.012,0.003,(u,v)=>Math.max(u<0.042?Math.min(1,(0.042-u)/0.008):0,v<1.035?Math.min(1,(1.035-v)/0.01):0)*0.8],
+ 'Πολυσχιδής':[boneBack(0.004,0.04,0.88,1.55,0.002,0.012,6),[[0.006,0.905],[0.02,0.9],[0.03,0.93],[0.036,0.99],[0.036,1.09],[0.028,1.15],[0.024,1.25],[0.024,1.38],[0.022,1.45],[0.018,1.52],[0.01,1.535],[0.005,1.53]],-0.0008,lerpT([[0.9,0.012],[0.95,0.022],[1.1,0.022],[1.18,0.011],[1.4,0.011],[1.53,0.008]]),0.006,0.003,null],
+ 'Μασητήρας':['side',[[0.008,1.6],[0.048,1.6],[0.044,1.55],[0.03,1.515],[0.002,1.515],[-0.006,1.535],[0,1.575]],-0.0005,0.009,0.01,0.003,null],
+ 'Κροταφίτης':['side',[[-0.065,1.645],[-0.055,1.685],[-0.02,1.705],[0.02,1.705],[0.045,1.675],[0.05,1.635],[0.04,1.605],[0.02,1.6],[0.008,1.62],[0.005,1.645]],-0.0005,0.005,0.012,0.003,null],
+ 'Μετωπιαίος':['front',[[0.004,1.645],[0.05,1.64],[0.06,1.67],[0.055,1.715],[0.03,1.735],[0.004,1.74]],-0.0004,0.0022,0.008,0.003,(u,v)=>v>1.715?Math.min(1,(v-1.715)/0.012):0],
+ 'Σφιγκτήρας των βλεφάρων':['front',{c:[0.033,1.627],o:[0.027,0.022],i:[0.014,0.005]},0.0015,0.0028,0.006,0.002,null],
+ 'Σφιγκτήρας του στόματος':['front',{c:[0,1.556],o:[0.03,0.018],i:[0.021,0.003],half:1},0.002,0.005,0.006,0.002,null],
+ 'Βραχύς εκτείνων τους δακτύλους (ποδιού)':['top',[[0.105,0.035],[0.126,0.04],[0.122,0.065],[0.112,0.1],[0.076,0.1],[0.082,0.075],[0.095,0.045]],0.003,0.005,0.008,0.003,(u,v)=>v>0.07?Math.min(1,(v-0.07)/0.012):0]};
+function polySD(P,u,v){ let d=1e9, ins=false; for(let i=0,j=P.length-1;i<P.length;j=i++){ const [ax,ay]=P[j],[bx,by]=P[i];
+    if(((ay>v)!==(by>v))&&(u<(bx-ax)*(v-ay)/(by-ay)+ax)) ins=!ins;
+    const ex=bx-ax, ey=by-ay, t=Math.max(0,Math.min(1,((u-ax)*ex+(v-ay)*ey)/(ex*ex+ey*ey))); d=Math.min(d,Math.hypot(u-ax-ex*t,v-ay-ey*t)); }
+  return ins?d:-d; } // θετικό μέσα: απόσταση από το περίγραμμα
+function ringSD(R,u,v){ const e=(r)=>{ const x=(u-R.c[0])/r[0], y=(v-R.c[1])/r[1], k=Math.hypot(x,y); return (k-1)*Math.min(r[0],r[1]); }; let d=Math.min(-e(R.o),e(R.i)); if(R.half) d=Math.min(d,u+0.0005); return d; }
+function patchGeo(def,sg){ const [proj,shape,depth,thick,taper,st,tendF]=def, onBone=depth<0, G_=onBone?BNG:SK.geo, bvh=G_.boundsTree||(G_.computeBoundsTree(),G_.boundsTree);
+  const sd=Array.isArray(shape)?(u,v)=>polySD(shape,u,v):(u,v)=>ringSD(shape,u,v);
+  const pts=Array.isArray(shape)?shape:[[shape.c[0]-shape.o[0],shape.c[1]-shape.o[1]],[shape.c[0]+shape.o[0],shape.c[1]+shape.o[1]]];
+  let u0=1e9,u1=-1e9,v0=1e9,v1=-1e9; pts.forEach(([u,v])=>{ u0=Math.min(u0,u); u1=Math.max(u1,u); v0=Math.min(v0,v); v1=Math.max(v1,v); }); if(!Array.isArray(shape)&&shape.half) u0=0;
+  const nu=Math.ceil((u1-u0)/st)+1, nv=Math.ceil((v1-v0)/st)+1, ray=new THREE.Ray(), nA=new THREE.Vector3(), nB=new THREE.Vector3(), nC=new THREE.Vector3(), pA=new THREE.Vector3(), pB=new THREE.Vector3(), pC=new THREE.Vector3(), nrm=new THREE.Vector3();
+  const SP=G_.attributes.position, SN=G_.attributes.normal;
+  const top=[], bot=[], tnd=[], id=new Int32Array(nu*nv).fill(-1);
+  for(let j=0;j<nv;j++) for(let i=0;i<nu;i++){ let u=u0+i*st, v=v0+j*st, d=sd(u,v); if(d<-st*1.5) continue;
+    if(d<0){ for(let it=0;it<3&&d<0;it++){ const e=1e-4, gu=(sd(u+e,v)-sd(u-e,v))/(2*e), gv=(sd(u,v+e)-sd(u,v-e))/(2*e), g=Math.hypot(gu,gv)||1; u-=gu/g*d; v-=gv/g*d; d=sd(u,v); } d=0; } // οι κορυφές έξω από το περίγραμμα πάνε πάνω του: λεία άκρη
+    let h; if(typeof proj==='function'){ const q=proj(u,v,sg); if(!q) continue; h={point:q.p}; nrm.copy(q.n); ray.direction.copy(q.n).negate(); } else {
+    if(proj==='front') ray.set(new THREE.Vector3(sg*u,v,1),new THREE.Vector3(0,0,-1)); else if(proj==='back') ray.set(new THREE.Vector3(sg*u,v,-1),new THREE.Vector3(0,0,1));
+    else if(proj==='side') ray.set(new THREE.Vector3(sg*1,v,u),new THREE.Vector3(-sg,0,0)); else ray.set(new THREE.Vector3(sg*u,0.12,v),new THREE.Vector3(0,-1,0));
+    h=bvh.raycastFirst(ray,THREE.DoubleSide); if(!h) continue; const f=h.face;
+    [[pA,nA,f.a],[pB,nB,f.b],[pC,nC,f.c]].forEach(([p,n,k])=>{ p.fromBufferAttribute(SP,k); n.fromBufferAttribute(SN,k); });
+    THREE.Triangle.getInterpolation(h.point,pA,pB,pC,nA,nB,nC,nrm); nrm.normalize(); if(nrm.dot(ray.direction)>0) nrm.negate(); }
+    const w=Math.max(0,Math.min(1,d/taper)), th=(typeof thick==='function'?thick(u,v):thick)*(0.12+0.88*w*w*(3-2*w));
+    id[j*nu+i]=top.length; if(onBone){ top.push(h.point.clone().addScaledVector(nrm,-depth+th)); bot.push(h.point.clone().addScaledVector(nrm,-depth)); } else { top.push(h.point.clone().addScaledVector(nrm,-depth)); bot.push(h.point.clone().addScaledVector(nrm,-depth-th)); } tnd.push(tendF?Math.max(0,Math.min(1,tendF(u,v))):0); }
+  const cin=(i,j)=>i>=0&&j>=0&&i<nu-1&&j<nv-1&&[id[j*nu+i],id[j*nu+i+1],id[(j+1)*nu+i],id[(j+1)*nu+i+1]].every(x=>x>=0)&&sd(u0+(i+0.5)*st,v0+(j+0.5)*st)>-st*0.75;
+  const n=top.length, pos=new Float32Array(n*6), idx=[], tend=new Float32Array(n*2);
+  for(let k=0;k<n;k++){ pos.set(top[k].toArray(),3*k); pos.set(bot[k].toArray(),3*(n+k)); tend[k]=tend[n+k]=tnd[k]; }
+  // σωστή φορά τριγώνων: η πάνω όψη κοιτάζει προς τα έξω (αντίθετα από την ακτίνα)
+  const tri=(a,b,c)=>idx.push(a,b,c);
+  for(let j=0;j<nv-1;j++) for(let i=0;i<nu-1;i++){ if(!cin(i,j)) continue; const a=id[j*nu+i], b=id[j*nu+i+1], c=id[(j+1)*nu+i], d=id[(j+1)*nu+i+1];
+    tri(a,b,d); tri(a,d,c); tri(n+a,n+d,n+b); tri(n+a,n+c,n+d);
+    // τοιχώματα στα όρια
+    if(!cin(i,j-1)) { tri(a,n+a,n+b); tri(a,n+b,b); } if(!cin(i,j+1)) { tri(c,n+d,n+c); tri(c,d,n+d); }
+    if(!cin(i-1,j)) { tri(a,n+c,n+a); tri(a,c,n+c); } if(!cin(i+1,j)) { tri(b,n+b,n+d); tri(b,n+d,d); } }
+  if(idx.length<60) return null;
+  { const a=idx[0],b=idx[1],c=idx[2], A=top[a], e1=top[b].clone().sub(A), e2=top[c].clone().sub(A); if(e1.cross(e2).dot(ray.direction)>0) for(let k=0;k<idx.length;k+=3){ const t=idx[k+1]; idx[k+1]=idx[k+2]; idx[k+2]=t; } }
+  // μη αναφερόμενες κορυφές δεν πειράζουν· άκρα για συμβατότητα
+  const C=new THREE.Vector3(); top.forEach(p=>C.add(p)); C.multiplyScalar(1/n);
+  return {pos, idx, A:C.clone(), B:C.clone(), tend, patch:true}; }
+// Κυκλικοί μύες γύρω από σωλήνα (π.χ. έσω σφιγκτήρας του πρωκτού): μισός παχύς δακτύλιος για κάθε πλευρά, από το P0 στο P1
+function halfTube(sg,P0,P1,ri,ro,seg=10,ns=8){ const A=v3(P0),B=v3(P1),ax=B.clone().sub(A),L=ax.length(); ax.normalize(); const ex=new THREE.Vector3(1,0,0).addScaledVector(ax,-ax.x).normalize(), ey=new THREE.Vector3().crossVectors(ax,ex);
+  const pos=[], idx=[], vi=(i,j,k)=>(i*(ns+1)+j)*2+k;
+  for(let i=0;i<=seg;i++){ const t=i/seg, c=A.clone().addScaledVector(ax,t*L), sh=Math.sin(Math.PI*Math.min(1,Math.max(0,t*1.15)))**0.35;
+    for(let j=0;j<=ns;j++){ const a=-Math.PI/2+Math.PI*j/ns, d=ex.clone().multiplyScalar(sg*Math.cos(a)).addScaledVector(ey,Math.sin(a));
+      for(const r of [ri,ri+(ro-ri)*Math.max(0.15,sh)]) pos.push(...c.clone().addScaledVector(d,r).toArray()); } }
+  const q=(a,b,c,d)=>idx.push(a,b,c,a,c,d);
+  for(let i=0;i<seg;i++) for(let j=0;j<ns;j++){ q(vi(i,j,1),vi(i+1,j,1),vi(i+1,j+1,1),vi(i,j+1,1)); q(vi(i,j,0),vi(i,j+1,0),vi(i+1,j+1,0),vi(i+1,j,0)); }
+  for(let i=0;i<seg;i++) for(const j of [0,ns]) (j?q:(a,b,c,d)=>q(d,c,b,a))(vi(i,j,0),vi(i+1,j,0),vi(i+1,j,1),vi(i,j,1));
+  for(const i of [0,seg]) for(let j=0;j<ns;j++) (i?q:(a,b,c,d)=>q(d,c,b,a))(vi(i,j,0),vi(i,j,1),vi(i,j+1,1),vi(i,j+1,0));
+  if(sg<0) for(let k=0;k<idx.length;k+=3){ const t=idx[k+1]; idx[k+1]=idx[k+2]; idx[k+2]=t; }
+  return {pos:new Float32Array(pos), idx, A, B, patch:true}; }
+const TUBE={'Έσω σφιγκτήρας του πρωκτού':[[0,0.838,-0.0745],[0,0.868,-0.0665],0.0045,0.0085]};
+const schem=[]; SCHEM.forEach(([name,rs,nerve,act,anim,a,b,r,flat,out])=>[1,-1].forEach(sg=>{
+  const s=(TUBE[name]&&halfTube(sg,...TUBE[name]))||(PATCH[name]&&patchGeo(PATCH[name],sg))||spindleGeo([sg*a[0],a[1],a[2]],[sg*b[0],b[1],b[2]],r,flat,[sg*out[0],out[1],out[2]]); s.name=name; s.meta=[name,rs,nerve,act,anim]; s.sg=sg; schem.push(s); }));
+const MU=buildGroup('mus',schem);
+// οι σχηματικοί μύες μένουν κάτω από το δέρμα (ακτίνα από τον άξονα του μυός προς κάθε κορυφή)
+{ if(!SK.geo.boundsTree) SK.geo.computeBoundsTree(); const bvh=SK.geo.boundsTree, mp=MU.geo.attributes.position;
+  const q=new THREE.Vector3(), c=new THREE.Vector3(), ab=new THREE.Vector3(), ray=new THREE.Ray();
+  const px=new THREE.Ray(), inside=pt=>{ px.set(pt,new THREE.Vector3(1,0.013,0.007).normalize()); return bvh.raycast(px,THREE.DoubleSide).length%2===1; };
+  for(const p of MU.info){ if(!p.sch||p.sch.patch) continue; const {A,B}=p.sch; ab.subVectors(B,A); const L2=ab.lengthSq();
+    for(let v=p.v0;v<p.v0+p.vn;v++){ q.fromBufferAttribute(mp,v); const t=Math.min(0.97,Math.max(0.03,q.clone().sub(A).dot(ab)/L2)); c.copy(A).addScaledVector(ab,t); if(!inside(c)){ if(Math.abs(c.x)>0.2) continue; c.set(0,q.y,q.y>1.5?-0.01:0); }
+      const L=q.distanceTo(c); if(L<1e-5) continue; ray.set(c,q.clone().sub(c).divideScalar(L)); const h=bvh.raycastFirst(ray,THREE.DoubleSide);
+      const off=q.y>1.5?0.004:0.012; if(h&&h.distance<L+off) mp.setXYZ(v,...c.clone().addScaledVector(ray.direction,Math.max(0.0005,h.distance-off)).toArray()); } }
+  MU.geo.computeVertexNormals(); }
+loadEl.textContent=tx('ld4'); await new Promise(r=>setTimeout(r,20));
+
+/* ================= 4. Σπονδυλική στήλη από τους πραγματικούς σπονδύλους ================= */
+const VB=[["C1",1.5418,1.5595,-0.0124,0.016],["C2",1.524,1.5449,-0.0135,0.016],["C3",1.5083,1.5239,-0.0122,0.016],["C4",1.4931,1.5091,-0.0109,0.016],["C5",1.4756,1.4961,-0.0092,0.016],["C6",1.4602,1.4789,-0.0083,0.016],["C7",1.4443,1.4637,-0.01,0.016],["T1",1.4253,1.455,-0.0131,0.022],["T2",1.4047,1.4385,-0.0173,0.022],["T3",1.3835,1.4104,-0.0233,0.022],["T4",1.3616,1.3866,-0.0304,0.022],["T5",1.3385,1.3608,-0.034,0.022],["T6",1.314,1.335,-0.0348,0.022],["T7",1.287,1.3101,-0.033,0.022],["T8",1.2609,1.285,-0.028,0.022],["T9",1.235,1.26,-0.0223,0.022],["T10",1.2063,1.234,-0.0159,0.022],["T11",1.1783,1.2074,-0.0075,0.022],["T12",1.1494,1.1797,0.0014,0.022],["L1",1.1178,1.1501,0.0095,0.03],["L2",1.0872,1.1179,0.0147,0.03],["L3",1.051,1.0828,0.0154,0.03],["L4",1.0168,1.0523,0.0104,0.03],["L5",0.9827,1.0213,-0.0009,0.03]];
+const LV=VB.map(([id,bb,bt,zf,dep],i)=>{ const k=id[0]; return {id,kind:k,top:i?(bt+VB[i-1][1])/2:1.565,bot:i<VB.length-1?(bb+VB[i+1][2])/2:0.976,z:zf-dep/2,r:dep/2,cr:{C:0.0085,T:0.0072,L:0.0085}[k]}; });
+const lvBy=Object.fromEntries(LV.map(l=>[l.id,l]));
+const SACF=[[0.976,-0.03],[0.965,-0.04],[0.95,-0.058],[0.925,-0.08],[0.9,-0.083],[0.878,-0.083],[0.86,-0.08]]; // πρόσθια επιφάνεια ιερού
+const sacFront=y=>{ for(let i=0;i<SACF.length-1;i++){ const [y0,z0]=SACF[i],[y1,z1]=SACF[i+1]; if(y<=y0&&y>=y1) return z0+(z1-z0)*(y0-y)/(y0-y1); } return y>SACF[0][0]?SACF[0][1]:SACF[SACF.length-1][1]; };
+const SPC=new THREE.CatmullRomCurve3([v3([0,1.6,-0.02]),...LV.map(l=>v3([0,(l.top+l.bot)/2,l.z])),v3([0,0.955,-0.05]),v3([0,0.92,-0.075]),v3([0,0.87,-0.08])]);
+const SPS=SPC.getPoints(500);
+function spineAt(y){ let a=SPS[0],b=SPS[1]; for(let i=0;i<SPS.length-1;i++){ if(SPS[i].y>=y&&SPS[i+1].y<=y){a=SPS[i];b=SPS[i+1];break;} }
+  const t=(a.y-y)/((a.y-b.y)||1); return {z:a.z+(b.z-a.z)*t}; }
+const canalZ=y=>{ if(y<0.976) return sacFront(y)-0.016; const lv=LV.find(l=>y<=l.top+1e-6&&y>=l.bot-1e-6)||(y>1.5?LV[0]:LV[LV.length-1]); return spineAt(y).z-lv.r-lv.cr*0.9; };
+
+/* ---------- 4α. Νωτιαίος μυελός και ρίζες ---------- */
+const nerveM=new THREE.MeshStandardMaterial({color:0xf1cf78, roughness:0.45, emissive:0x3a2a00, emissiveIntensity:0.3});
+const cordM=new THREE.MeshStandardMaterial({color:0xf4d58a, roughness:0.4, emissive:0x3a2a00, emissiveIntensity:0.25});
+const CONUS=lvBy.L1.bot, CTOP=1.595;
+{ const pts=[]; for(let y=CTOP;y>=CONUS;y-=0.008) pts.push(new THREE.Vector3(0,y,y>1.565?canalZ(1.565)+(y-1.565)*0.3:canalZ(y)));
+  const curve=new THREE.CatmullRomCurve3(pts), geo=new THREE.TubeGeometry(curve,180,1,14,false), p=geo.attributes.position;
+  const yc=(lvBy.C5.top+lvBy.C6.bot)/2, yl=lvBy.T12.top;
+  const rad=y=>{ let r=0.0052; r+=0.0016*Math.exp(-(((y-yc)/0.045)**2)); r+=0.0012*Math.exp(-(((y-yl)/0.03)**2)); if(y<CONUS+0.035) r*=Math.max(0.25,(y-CONUS)/0.035); if(y>1.565) r=0.0072; return r; };
+  const ptsF=curve.getSpacedPoints(180);
+  for(let i=0;i<p.count;i++){ const c=ptsF[Math.min(Math.floor(i/15),180)], r=rad(c.y); p.setXYZ(i,c.x+(p.getX(i)-c.x)*r,c.y+(p.getY(i)-c.y)*r,c.z+(p.getZ(i)-c.z)*r); }
+  p.needsUpdate=true; geo.computeVertexNormals(); G.nerve.add(new THREE.Mesh(geo,cordM));
+  G.nerve.add(tube([[0,CONUS,canalZ(CONUS)],[0,1.0,canalZ(1.0)],[0,0.95,canalZ(0.95)],[0,0.88,canalZ(0.88)]],0.0008,cordM,24)); }
+const SACY={S1:0.962,S2:0.942,S3:0.92,S4:0.9,S5:0.88,Co1:0.866};
+function foramenY(id){ const p=id.match(/^[A-Za-z]+/)[0], n=+id.replace(/^[A-Za-z]+/,'');
+  if(p==='C') return n===8?lvBy.C7.bot:lvBy['C'+n].top-0.003; if(p==='T'||p==='L') return lvBy[id].bot+0.005; return SACY[id]; }
+function segY(id){ const i=IDS.indexOf(id), lerp=(a,b,t)=>a+(b-a)*t;
+  if(i<8) return lerp(1.56,lvBy.T1.top,i/8); if(i<20) return lerp(lvBy.T1.top,lvBy.T10.top,(i-8)/12);
+  if(i<25) return lerp(lvBy.T10.top,lvBy.T12.bot,(i-20)/5); return lerp(lvBy.T12.bot,CONUS+0.006,(i-25)/6); }
+const ROOT={};
+D.forEach(d=>{ const yf=foramenY(d.id), ys=segY(d.id), sz=canalZ(ys), lv=LV.find(l=>yf<=l.top+0.01&&yf>=l.bot-0.01), sac=yf<0.976;
+  const fz=sac?sacFront(yf)+0.002:spineAt(yf).z-lv.r*0.7, fx=sac?0.026:lv.r+0.012;
+  ROOT[d.id]={yf,fx,fz,sac}; const meshes=[];
+  [-1,1].forEach(sg=>{ const pts=[[sg*0.004,ys,sz]];
+    if(ys-yf>0.03){ pts.push([sg*0.0055,ys-0.012,canalZ(ys-0.012)]); pts.push([sg*0.006,(ys+yf)/2,canalZ((ys+yf)/2)]); }
+    pts.push([sg*0.0065,yf+0.006,canalZ(yf+0.006)]); pts.push([sg*fx,yf,fz]); pts.push([sg*(fx+0.022),yf-0.006,fz+(sac?0.012:0.008)]);
+    if(sg>0) ROOT[d.id].pts=pts.map(p=>p.slice());
+    const m=tube(pts,0.0015,nerveM,36); m.userData.root=d.id; G.nerve.add(m); meshes.push(m);
+    const gang=blob([sg*(fx-0.002),yf,fz],[0.0032,0.0026,0.0026],nerveM); gang.userData.root=d.id; G.nerve.add(gang); meshes.push(gang); });
+  ROOT[d.id].meshes=meshes; });
+
+/* ================= 5. Αρθρώσεις και «δέρμα» κίνησης ================= */
+const JD=[['root',null,[0,0.95,-0.03]],['trunk','root',[0,1.067,-0.01]],['neck','trunk',[0,1.45,-0.03]],['head','neck',[0,1.55,-0.03]],['dia','trunk',[0,1.2,-0.02]],['pel','root',[0,0.85,-0.05]]];
+[['R',1],['L',-1]].forEach(([s,sg])=>{ JD.push(['sh'+s,'trunk',[sg*0.159,1.388,-0.015]],['el'+s,'sh'+s,[sg*0.21,1.124,-0.031]],['wr'+s,'el'+s,[sg*0.262,0.891,0.016]],
+  ['fi'+s,'wr'+s,[sg*0.262,0.8,0.03]],['th'+s,'wr'+s,[sg*0.285,0.87,0.04]],['hip'+s,'root',[sg*0.1,0.889,-0.024]],['kn'+s,'hip'+s,[sg*0.075,0.462,-0.024]],['an'+s,'kn'+s,[sg*0.069,0.082,-0.025]]); });
+const BONE={}, BL=[];
+JD.forEach(([n,p,w])=>{ const b=new THREE.Bone(); b.name=n; b.userData.w=v3(w); if(p){ BONE[p].add(b); b.position.copy(b.userData.w).sub(BONE[p].userData.w); } else { b.position.copy(b.userData.w); scene.add(b); }
+  b.userData.rest=b.position.clone(); BONE[n]=b; BL.push(b); });
+scene.updateMatrixWorld(true); BL.forEach(b=>{ b.userData.inv=b.matrixWorld.clone().invert(); });
+const BI=Object.fromEntries(BL.map((b,i)=>[b.name,i]));
+const PSEG={head:'head',jaw:'head',neck:'neck',chest:'trunk',pec:'trunk',girdle:'trunk',pelvis:'root',butt:'root',delt:'sh',uarm:'sh',farm:'el',palm:'wr',thumb:'th',fing:'fi',thigh:'hip',leg:'kn',calf:'kn',foot:'an',heel:'an'};
+function segOf(x,y,z){ nearestPart(x,y,z); let s=PART==='abd'?(y>1.067?'trunk':'root'):PSEG[PART]; if(s==='neck'&&y>1.55) s='head'; if(s==='head'&&y<1.45) s='neck';
+  if(['trunk','root','neck','head'].includes(s)) return s; return s+(x>=0?'R':'L'); }
+const RB={sh:0.035,el:0.035,wr:0.025,fi:0.015,th:0.012,hip:0.06,kn:0.04,an:0.03,trunk:0.06,neck:0.035,head:0.03};
+const _P=new THREE.Vector3(), _U=new THREE.Vector3();
+function blendW(child){ const c=BONE[child], par=c.parent, ch=c.children.find(x=>x.isBone&&!['dia','pel'].includes(x.name));
+  if(ch) _U.copy(ch.userData.w).sub(c.userData.w).normalize(); else _U.copy(c.userData.w).sub(par.userData.w).normalize();
+  if(child.startsWith('an')) _U.set(0,-1,0);
+  const d=_P.clone().sub(c.userData.w).dot(_U), rb=RB[child.replace(/[RL]$/,'')]||0.03; return Math.min(1,Math.max(0,0.5+d/(2*rb))); }
+function weigh(geo, fixed){ // fixed(v) -> όνομα άρθρωσης για άκαμπτη σύνδεση, αλλιώς ομαλή
+  const pa=geo.attributes.position, n=pa.count, si=new Uint16Array(n*4), sw=new Float32Array(n*4);
+  for(let v=0;v<n;v++){ _P.fromBufferAttribute(pa,v); const f=fixed&&fixed(v);
+    if(f){ si[4*v]=BI[f]; sw[4*v]=1; continue; }
+    let s=segOf(_P.x,_P.y,_P.z), w1=1, s2=s; const b=BONE[s];
+    if(s!=='root'&&b.parent&&b.parent.isBone){ const wc=blendW(s); if(wc<1){ w1=wc; s2=b.parent.name; } }
+    if(w1===1){ let best=null, bd=1e9; b.children.forEach(c=>{ if(!c.isBone||c.name==='dia'||c.name==='pel') return; const dd=_P.distanceTo(c.userData.w); if(dd<bd){bd=dd;best=c;} });
+      if(best&&!/^(th|fi)/.test(best.name)&&!(/^(sh|hip)/.test(best.name)&&bd>(best.name.startsWith('sh')?0.06:0.085))){ const wc=blendW(best.name); if(wc>0){ s2=s; s=best.name; w1=wc; } } }
+    si[4*v]=BI[s]; sw[4*v]=w1; si[4*v+1]=BI[s2]; sw[4*v+1]=s2===s?0:1-w1; }
+  geo.setAttribute('skinIndex',new THREE.Uint16BufferAttribute(si,4)); geo.setAttribute('skinWeight',new THREE.Float32BufferAttribute(sw,4)); }
+const skeleton=new THREE.Skeleton(BL);
+// οστά: κάθε οστό άκαμπτα σε μία άρθρωση
+{ const vseg=new Array(BN.geo.attributes.position.count);
+  BN.info.forEach(p=>{ let s=segOf(p.c.x,p.c.y,p.c.z); if(/patella/i.test(p.name)) s='kn'+(p.c.x>=0?'R':'L'); for(let k=0;k<p.vn;k++) vseg[p.v0+k]=s; });
+  weigh(BN.geo,v=>vseg[v]); }
+// μύες: ομαλή σύνδεση· το διάφραγμα και το πυελικό έδαφος σε δικές τους «αρθρώσεις»
+{ const vfix=new Array(MU.geo.attributes.position.count);
+  MU.info.forEach(p=>{ const f=/diaphragm/i.test(p.name)?'dia':/coccygeus|puborectalis|anal sphincter|perineal/i.test(p.name)?'pel':null; if(f) for(let k=0;k<p.vn;k++) vfix[p.v0+k]=f; });
+  weigh(MU.geo,v=>vfix[v]); }
+weigh(SK.geo);
+loadEl.textContent=tx('ld5'); await new Promise(r=>setTimeout(r,20));
+
+/* ================= 6. Υλικά και πλέγματα ================= */
+const boneM=new THREE.MeshStandardMaterial({color:0xffffff, vertexColors:true, roughness:0.55});
+const BONEC=new THREE.Color(0xe8dfcb), ORIC=new THREE.Color(0xe5483c), INSC=new THREE.Color(0x3c7fe6), BOTHC=new THREE.Color(0xa65ad8);
+{ const n=BN.geo.attributes.position.count, c=new Float32Array(n*3); for(let i=0;i<n;i++){ c[3*i]=BONEC.r; c[3*i+1]=BONEC.g; c[3*i+2]=BONEC.b; } BN.geo.setAttribute('color',new THREE.BufferAttribute(c,3)); }
+// μυς: υγρή μεμβράνη (περιμύιο) πάνω από τις ίνες, σαν σε ανατομικό παρασκεύασμα
+const musBase=new THREE.MeshPhysicalMaterial({color:0x8a2f2b, roughness:0.62, clearcoat:0.35, clearcoatRoughness:0.32});
+const musOn=new THREE.MeshStandardMaterial({color:0xff5d48, roughness:0.45, emissive:0x7a1608, emissiveIntensity:0.6});
+const musAct=new THREE.MeshStandardMaterial({color:0xffd166, roughness:0.4, emissive:0xff8a00, emissiveIntensity:0.6});
+const musHide=new THREE.MeshBasicMaterial({visible:false});
+// προσομοίωση βλάβης: παράλυτος (γκρι) και αδύναμος (πορτοκαλί) μυς
+const musPara=new THREE.MeshStandardMaterial({color:0x5b6472, roughness:0.85});
+// «Δες στο οστό»: ο μυς διάφανος πάνω από τα χρωματισμένα σημεία του οστού
+const musGhost=new THREE.MeshStandardMaterial({color:0xff7a5c, roughness:0.5, transparent:true, opacity:0.3, depthWrite:false});
+const musWeak=new THREE.MeshStandardMaterial({color:0xf2a03d, roughness:0.5, emissive:0x7a3a00, emissiveIntensity:0.35});
+const skinM=new THREE.MeshPhysicalMaterial({vertexColors:true, roughness:0.62, clearcoat:0.15, clearcoatRoughness:0.6, transparent:true, opacity:0.45});
+MU.info.forEach(p=>MU.geo.addGroup(p.i0,p.in,0));
+const boneMesh=new THREE.SkinnedMesh(BN.geo,boneM), musMesh=new THREE.SkinnedMesh(MU.geo,[musBase,musOn,musAct,musHide,musPara,musWeak,musGhost]), skin=new THREE.SkinnedMesh(SK.geo,skinM);
+if(SHADOWS) [boneMesh,musMesh].forEach(m=>{ m.castShadow=true; m.receiveShadow=true; });
+[boneMesh,musMesh,skin].forEach(m=>{ m.frustumCulled=false; m.bind(skeleton); if(!m.geometry.boundsTree) m.geometry.computeBoundsTree(); });
+skin.renderOrder=5; G.bone.add(boneMesh); G.mus.add(musMesh); G.skin.add(skin);
+/* Λιγότερες σχεδιάσεις ανά καρέ: η λογική δουλεύει με τις ομάδες του MU.geo (μία ανά μυ),
+   ενώ η κάρτα γραφικών παίρνει ένα αντίγραφο όπου συνεχόμενες ομάδες με το ίδιο υλικό ενώνονται. */
+function rgeoOf(src){ const g=new THREE.BufferGeometry(); g.index=src.index; g.attributes=src.attributes; g.morphAttributes=src.morphAttributes; g.morphTargetsRelative=src.morphTargetsRelative;
+  if(src.boundsTree) g.boundsTree=src.boundsTree; g.userData.lg=src; return g; }
+function compactGroups(rg){ const src=rg.userData.lg, out=rg.groups; out.length=0; let cur=null;
+  for(const q of src.groups){ if(cur&&cur.materialIndex===q.materialIndex&&cur.start+cur.count===q.start) cur.count+=q.count; else { cur={start:q.start,count:q.count,materialIndex:q.materialIndex}; out.push(cur); } } }
+const RGEO=[]; { const rg=rgeoOf(MU.geo); musMesh.geometry=rg; RGEO.push(rg); }
+SK.geo.setAttribute('color',new THREE.BufferAttribute(new Float32Array(SK.geo.attributes.position.count*3),3));
+let posA=SK.geo.attributes.position, colA=SK.geo.attributes.color, nrmA=SK.geo.attributes.normal;
+let LAB=new Int8Array(posA.count);
+function labelSkin(){ LAB=new Int8Array(posA.count); for(let v=0;v<posA.count;v++){ const x=posA.getX(v),y=posA.getY(v),z=posA.getZ(v); nearestPart(x,y,z); const r=dermOf(Math.abs(x),y,z,PART); LAB[v]=r?IDS.indexOf(r):-1; } }
+labelSkin();
+const SKINC=new THREE.Color(0xc4ccd6), TMP=new THREE.Color(), DARK=new THREE.Color(0x0b1016), WHITE=new THREE.Color(0xffffff);
+const KP={};
+function keyPoints(){ Object.entries(KEY).forEach(([id,p])=>{ const li=IDS.indexOf(id); let bi=-1, bd=1e9;
+  for(let v=0;v<posA.count;v++){ if(LAB[v]!==li||posA.getX(v)<0) continue; const d=(posA.getX(v)-p[0])**2+(posA.getY(v)-p[1])**2+(posA.getZ(v)-p[2])**2; if(d<bd){bd=d;bi=v;} }
+  if(bi>=0) KP[id]={p:new THREE.Vector3(posA.getX(bi),posA.getY(bi),posA.getZ(bi)), n:new THREE.Vector3(nrmA.getX(bi),nrmA.getY(bi),nrmA.getZ(bi))}; }); }
+keyPoints();
+/* Ενωμένη γεωμετρία: πολλά μικρά κομμάτια γίνονται μία mesh (μία ομάδα ανά κομμάτι), άρα λίγες κλήσεις σχεδίασης.
+   Τα αρχικά κομμάτια μένουν αόρατα για το πάτημα και τη λογική. */
+function joinGeos(list,skinned){ let nv=0, ni=0; list.forEach(g=>{ nv+=g.attributes.position.count; ni+=g.index.count; });
+  const names=['position','normal','uv'].concat(skinned?['skinIndex','skinWeight']:[]), A={}; list[0]&&names.forEach(n=>{ const a=list[0].attributes[n]; A[n]=new a.array.constructor(nv*a.itemSize); });
+  const I=new Uint32Array(ni), out=new THREE.BufferGeometry(), R=[]; let v0=0, i0=0;
+  list.forEach(g=>{ const n=g.attributes.position.count, X=g.index;
+    names.forEach(k=>{ const a=g.attributes[k]; A[k].set(a.array.subarray(0,n*a.itemSize),v0*a.itemSize); });
+    for(let i=0;i<X.count;i++) I[i0+i]=X.getX(i)+v0; R.push({v0,vn:n,i0,in:X.count}); out.addGroup(i0,X.count,0); v0+=n; i0+=X.count; });
+  names.forEach(k=>{ const a=list[0].attributes[k]; out.setAttribute(k,new THREE.BufferAttribute(A[k],a.itemSize,a.normalized)); }); out.setIndex(new THREE.BufferAttribute(I,1));
+  return {geo:out,R}; }
+// άκαμπτα: μυελός και ρίζες
+const RIGID=[], nervPickR=new THREE.Group(); nervPickR.visible=false;
+G.nerve.children.forEach(o=>{ o.updateMatrix(); const c=new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()); o.matrixAutoUpdate=false; RIGID.push({o,seg:segOf(c.x,c.y,c.z),rest:o.matrix.clone()}); });
+{ const bySeg={}; RIGID.filter(r=>r.o.userData.root).forEach(r=>(bySeg[r.seg]=bySeg[r.seg]||[]).push(r));
+  Object.entries(bySeg).forEach(([seg,rs])=>{ const {geo,R}=joinGeos(rs.map(r=>r.o.geometry.clone().applyMatrix4(r.rest)));
+    const rg=rgeoOf(geo); RGEO.push(rg); const M=new THREE.Mesh(rg,[nerveM]); M.matrixAutoUpdate=false; G.nerve.add(M); RIGID.push({o:M,seg,rest:new THREE.Matrix4()});
+    rs.forEach((r,k)=>{ const o=r.o, gr=geo.groups[k]; G.nerve.remove(o); nervPickR.add(o);
+      const px={get material(){ return M.material[gr.materialIndex]; }, set material(m){ let j=M.material.indexOf(m); if(j<0){ j=M.material.length; M.material.push(m); } gr.materialIndex=j; }};
+      const L=ROOT[o.userData.root].meshes; L[L.indexOf(o)]=px; }); }); }
+G.nerve.add(nervPickR);
+
+/* ================= 7. Κατάλογος μυών ================= */
+const span=(a,b)=>{ const i=IDS.indexOf(a), j=IDS.indexOf(b); return IDS.slice(i,j+1); };
+const parseRoots=s=>{ const out=[]; (s||'').split(',').forEach(tk=>{ const m=tk.trim().match(/^([A-Za-z]+\d+)(?:-([A-Za-z]+\d+))?$/); if(m&&byId[m[1]]) (m[2]?span(m[1],m[2]):[m[1]]).forEach(i=>{ if(!out.includes(i)) out.push(i); }); }); return out; };
+const rng=ids=>ids.length?(ids.length>1?GR(ids[0])+'–'+GR(ids[ids.length-1]):GR(ids[0])):'';
+const MUSC=[], MBY={}, GROUP2PART=[];
+MU.info.forEach((p,gi)=>{ let key, m;
+  if(p.sch){ m=p.sch.meta; key='S:'+m[0]; } else { key=baseName(p.name); m=MMETA[key]||[key,'','—','—','none']; }
+  let info=MBY[key]; if(!info){ info=MBY[key]={name:m[0],nm:tr(m[0]),roots:parseRoots(m[1]),nerve:m[2],act:m[3],nerveT:tr(m[2]),actT:tr(m[3]),anim:m[4],sch:!!p.sch,en:p.sch?'':key,parts:[]}; MUSC.push(info); }
+  const sg=p.sch?p.sch.sg:/\bright\b/i.test(p.name)?-1:/\bleft\b/i.test(p.name)?1:(Math.abs(p.c.x)<0.01?0:Math.sign(p.c.x));
+  const part={gi,sg,c:p.c,info}; info.parts.push(part); GROUP2PART[gi]=part; });
+MUSC.sort((a,b)=>a.nm.localeCompare(b.nm,LANG));
+const shortNm=info=>info.nm.split(' (')[0].split(' – ')[0];
+const enSpan=info=>{ const e=enOf(info); return e&&e.toLowerCase()!==info.nm.toLowerCase()?` <span class="en">${e}</span>`:''; };
+const musStarts=MU.info.map(p=>p.i0);
+function partOfFace(fi){ const i=fi*3; let lo=0, hi=musStarts.length-1; while(lo<hi){ const mid=(lo+hi+1)>>1; if(musStarts[mid]<=i) lo=mid; else hi=mid-1; } return GROUP2PART[lo]; }
+const setMat=(part,mi)=>{ MU.geo.groups[part.gi].materialIndex=mi; };
+
+/* ================= 8. Πορεία νεύρου προς το δέρμα (σχηματική) ================= */
+function viaFor(id){ const r=byId[id].plex, R=ROOT[id], k=KP[id]?KP[id].p:null, st=[R.fx+0.022,R.yf-0.006,R.fz+0.008];
+  if(id==='C1') return [st,[0.03,1.53,-0.07]];
+  if(r==='cerv'){ if(id==='C2') return [st,[0.04,1.53,-0.07]]; if(id==='C3') return [st,[0.05,1.46,-0.01]]; return [st,[0.06,1.44,0.0],[0.11,1.42,0.0]]; }
+  if(r==='brach'){ const b=[st,[0.05,1.43,-0.01],[0.09,1.4,0.015],[0.135,1.345,-0.01]];
+    if(id==='C5') return [...b,[0.19,1.25,-0.005]]; if(id==='T1') return [...b,[0.17,1.25,-0.03]]; return [...b,[0.18,1.25,-0.02],[0.205,1.12,0.0],[0.255,0.89,0.025]]; }
+  if(r==='thor'){ if(id==='T2') return [st,[0.08,R.yf,-0.08],[0.13,1.36,-0.03]];
+    const y=k?k.y:R.yf-0.05; return [st,[0.07,R.yf-0.01,-0.1],[0.14,(R.yf+y)/2,-0.01],[0.1,y+0.005,0.09]]; }
+  if(r==='lumb'){ const b=[st,[0.04,R.yf-0.03,-0.02],[0.07,0.95,0.02],[0.08,0.87,0.06]];
+    if(id==='L4') return [...b,[0.05,0.55,0.0],[0.055,0.3,-0.03]]; if(id==='L3') return [...b,[0.06,0.62,0.03]]; return b; }
+  if(id==='L5'||id==='S1'||id==='S2'){ const b=[st,[0.04,0.95,-0.05],[0.07,0.9,-0.08],[0.085,0.8,-0.07],[0.09,0.62,-0.06]];
+    if(id==='S2') return b; b.push([0.08,0.5,-0.05]); if(id==='L5') return [...b,[0.105,0.42,-0.03],[0.09,0.16,0.0]]; return [...b,[0.08,0.3,-0.05],[0.08,0.1,-0.05]]; }
+  if(id==='Co1') return [st,[0.004,0.85,-0.105]];
+  return [st,[0.03,0.9,-0.05],[0.04,0.83,-0.07]]; }
+const kpM=new THREE.MeshBasicMaterial({color:0xffffff});
+const ringM=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.8,side:THREE.DoubleSide,depthWrite:false});
+let pulse=[];
+
+/* ================= 9. Ετικέτες ================= */
+function mkLabel(text,cls,pos){ const el=document.createElement('div'); el.className='lab '+(cls||''); el.textContent=text; const o=new CSS2DObject(el); o.position.copy(pos); return o; }
+const staticLabs=new THREE.Group(); G.lab.add(staticLabs);
+[['C1','Άτλαντας (Α1)'],['C7','Α7'],['T1','Θ1'],['T12','Θ12'],['L5','Ο5']].forEach(([id,t])=>{ const l=lvBy[id]; staticLabs.add(mkLabel(tr(t),'dim',new THREE.Vector3(-0.09,(l.top+l.bot)/2,l.z-0.03))); });
+staticLabs.add(mkLabel(tr('Ιερό οστό'),'dim',new THREE.Vector3(-0.08,0.93,-0.09)));
+staticLabs.add(mkLabel(tr('Κώνος μυελού (Ο1–Ο2)'),'dim',new THREE.Vector3(0.08,CONUS,canalZ(CONUS))));
+const dynLabs=new THREE.Group(); G.lab.add(dynLabs);
+const musLabs=new THREE.Group(); G.lab.add(musLabs);
+let musOnly=false;
+function paintMus(id){ musLabs.clear(); HOLD=[];
+  MUSC.forEach(info=>{ const on=info.roots.includes(id);
+    info.parts.forEach(p=>setMat(p,on?1:(musOnly?3:0)));
+    if(on){ const p=info.parts.find(q=>q.sg>=0)||info.parts[0]; musLabs.add(mkLabel(shortNm(info),'dim mus',p.c)); } }); }
+
+/* ================= 10. Επιλογή ρίζας ================= */
+let curId=null, allMode=false;
+function paint(){ const sel=curId?IDS.indexOf(curId):-99;
+  const LN_=LESN&&LESN.length===posA.count?LESN:null;
+  for(let v=0;v<posA.count;v++){ const li=LAB[v];
+    if(LN_) TMP.copy(LN_[v]?NUMBC:SKINC); else if(li===sel) TMP.set(HEX[D[li].reg]); else if(allMode&&li>=0) TMP.setHSL((li*0.381966)%1,0.62,li%2?0.5:0.62); else TMP.copy(SKINC);
+    colA.setXYZ(v,TMP.r,TMP.g,TMP.b); }
+  colA.needsUpdate=true; }
+const selCache={}; const selM=col=>{ const k=col.getHexString(); return selCache[k]||(selCache[k]=new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:0.75,roughness:0.35})); };
+let anim=null, lastBox=null, autoFocus=true, ready=false;
+function show(id){
+  if(LES) lesOff(); if(typeof romOff==='function') romOff(); curId=id; const d=byId[id], col=new THREE.Color(HEX[d.reg]); viewerEl.style.setProperty('--sel',HEX[d.reg]);
+  paint(); D.forEach(o=>ROOT[o.id].meshes.forEach(m=>{ m.material=o.id===id?selM(col):nerveM; }));
+  G.path.clear(); dynLabs.clear(); pulse=[]; paintMus(id); speakSel('root',id); fillMyo(id);
+  const R=ROOT[id], via=viaFor(id), k=KP[id], box=new THREE.Box3();
+  [-1,1].forEach(sg=>{ const pts=via.map(p=>new THREE.Vector3(sg*p[0],p[1],p[2]));
+    if(k){ const kp=k.p.clone().addScaledVector(k.n,-0.006); kp.x*=sg; pts.push(kp); }
+    if(pts.length>1) G.path.add(tube(pts,0.0019,selM(col),90));
+    if(k){ const kp=k.p.clone(); kp.x*=sg; const n=k.n.clone(); n.x*=sg;
+      const dot=new THREE.Mesh(new THREE.SphereGeometry(0.0065,16,12),kpM); dot.position.copy(kp).addScaledVector(n,0.002); G.path.add(dot);
+      const ring=new THREE.Mesh(new THREE.RingGeometry(0.009,0.0115,32),ringM); ring.position.copy(dot.position).addScaledVector(n,0.001); ring.lookAt(dot.position.clone().add(n)); G.path.add(ring); pulse.push(ring);
+      if(sg>0){ dynLabs.add(mkLabel(tx('asiaPt')+' · '+d.gr,'',kp.clone().addScaledVector(n,0.01))); box.expandByPoint(kp); } }
+    if(sg>0) pts.forEach(p=>box.expandByPoint(p)); });
+  const fp=new THREE.Vector3(R.fx+0.03,R.yf,R.fz); dynLabs.add(mkLabel(d.gr+' · '+tx('exitLow')+' '+d.exit,'main',fp)); box.expandByPoint(fp);
+  if(!k) box.expandByPoint(new THREE.Vector3(0.05,R.yf-0.05,0.0));
+  lastBox=box; if(autoFocus&&ready) focusBox(box); }
+
+
+/* ================= 11β. Έκφυση και κατάφυση πάνω στα οστά ================= */
+const boneStarts=BN.info.map(p=>p.v0), boneBase=BN.info.map(p=>p.name.replace(/\b(right|left) ?/gi,'').trim().toLowerCase());
+const boneOfV=v=>{ let lo=0, hi=boneStarts.length-1; while(lo<hi){ const mid=(lo+hi+1)>>1; if(boneStarts[mid]<=v) lo=mid; else hi=mid-1; } return lo; };
+let attDirty=[];
+const oiOf=info=>OI[info.sch?info.name:info.en]||null;
+const OIT={}; for(const k in OI) OIT[k]=[tr(OI[k][0]),tr(OI[k][1])];
+const oiT=info=>OIT[info.sch?info.name:info.en]||null;
+function clearAttach(){ attPinsClear(); bvOff(); if(!attDirty.length) return; const c=BN.geo.attributes.color; attDirty.forEach(v=>c.setXYZ(v,BONEC.r,BONEC.g,BONEC.b)); c.needsUpdate=true; attDirty=[]; }
+function showAttach(info,sg){ clearAttach(); const oi=oiOf(info); if(!oi) return 0;
+  const reO=oi[2]?new RegExp('\\b(?:'+oi[2]+')'):null, reI=oi[3]?new RegExp('\\b(?:'+oi[3]+')'):null; // \b: το «tibia» να μη ταιριάζει στο «iliotibial tract» if(!reO&&!reI) return 0;
+  const bvh=BN.geo.boundsTree, idx=BN.geo.index, mp=MU.geo.attributes.position, bp=BN.geo.attributes.position, q=new THREE.Vector3(), hit={}, contacts=new Map();
+  info.parts.filter(p=>p.sg===sg||p.sg===0).forEach(p=>{ const mi=MU.info[p.gi], step=Math.max(1,Math.floor(mi.vn/2500));
+    for(let v=mi.v0;v<mi.v0+mi.vn;v+=step){ q.fromBufferAttribute(mp,v); const r=bvh.closestPointToPoint(q,hit,0,0.009); if(!r) continue;
+      const b=boneOfV(idx.getX(3*r.faceIndex)), nm=boneBase[b], o=reO&&reO.test(nm), i=reI&&reI.test(nm); if(!o&&!i) continue;
+      const cls=o&&i?2:o?0:1; let L=contacts.get(b); if(!L){ L=[[],[],[]]; contacts.set(b,L); } const pt=r.point.clone(); pt.vx=idx.getX(3*r.faceIndex); L[cls].push(pt); } });
+  const col=BN.geo.attributes.color, C=[ORIC,INSC,BOTHC]; let n=0;
+  contacts.forEach((L,b)=>{ const bi=BN.info[b]; L.forEach((pts,cls)=>{ if(!pts.length) return; const sub=pts.length>220?pts.filter((_,k)=>k%Math.ceil(pts.length/220)===0):pts;
+    for(let v=bi.v0;v<bi.v0+bi.vn;v++){ q.fromBufferAttribute(bp,v); for(const p of sub){ if(q.distanceToSquared(p)<0.0081*0.0081){ col.setXYZ(v,C[cls].r,C[cls].g,C[cls].b); attDirty.push(v); n++; break; } } } }); });
+  col.needsUpdate=true; attPins(contacts,info); return n; }
+// Σημάδια έκφυσης (κόκκινο) και κατάφυσης (μπλε): φαίνονται και μέσα από τον μυ, και ακολουθούν το οστό στην κίνηση
+const attG=new THREE.Group(); attG.renderOrder=20; scene.add(attG); const attLabs=new THREE.Group(); G.lab.add(attLabs); let ATTP=[];
+const pinGeo=new THREE.SphereGeometry(0.0058,18,14), pinRing=new THREE.RingGeometry(0.0072,0.0096,32);
+const pinMat=c=>new THREE.MeshBasicMaterial({color:c,depthTest:false,transparent:true,opacity:0.95});
+const PINM=[pinMat(0xe5483c),pinMat(0x3c7fe6)], PINR=[0,1].map(k=>new THREE.MeshBasicMaterial({color:k?0x3c7fe6:0xe5483c,depthTest:false,transparent:true,opacity:0.8,side:THREE.DoubleSide}));
+let attInfo=null;
+function attPinsClear(){ attG.clear(); attLabs.clear(); ATTP=[]; attInfo=null; const b=document.getElementById('nowBone'); if(b) b.hidden=true; }
+function attPins(contacts,info){ attPinsClear(); const oi=oiT(info);
+  [0,1].forEach(cls=>{ let best=null; contacts.forEach((L,b)=>{ const pts=L[cls].concat(L[2]); if(pts.length&&(!best||pts.length>best.length)) best=pts; }); if(!best) return;
+    const c=new THREE.Vector3(); best.forEach(p=>c.add(p)); c.multiplyScalar(1/best.length); let near=best[0], d=1e9; best.forEach(p=>{ const e=p.distanceToSquared(c); if(e<d){ d=e; near=p; } });
+    const si=BN.geo.attributes.skinIndex, sw=BN.geo.attributes.skinWeight; let seg=si.getX(near.vx), w=sw.getX(near.vx); for(let k=1;k<4;k++) if(sw.getComponent(near.vx,k)>w){ w=sw.getComponent(near.vx,k); seg=si.getComponent(near.vx,k); }
+    const dot=new THREE.Mesh(pinGeo,PINM[cls]); dot.renderOrder=21; const ring=new THREE.Mesh(pinRing,PINR[cls]); ring.renderOrder=21; ring.userData.bill=1; attG.add(dot,ring); pulse.push(ring);
+    const lab=mkLabel(tx(cls?'insertion':'origin'),'att '+(cls?'i':'o'),near); attLabs.add(lab); ATTP.push({rest:near.clone(),bone:skeleton.bones[seg],dot,ring,lab}); });
+  attInfo=ATTP.length?info:null; const bb=document.getElementById('nowBone'); if(bb){ bb.hidden=!ATTP.length; bvBtnSync(); } attSync(); }
+const _pq=new THREE.Vector3();
+function attSync(){ ATTP.forEach(a=>{ _pq.copy(a.rest); const M=a.bone&&DM[a.bone.name]; if(M&&PLAY) _pq.applyMatrix4(M); a.dot.position.copy(_pq); a.ring.position.copy(_pq); a.ring.quaternion.copy(camera.quaternion); a.lab.position.copy(_pq); }); }
+// «Δες στο οστό»: κρύβει το δέρμα και τους άλλους μύες, κάνει τον μυ διάφανο, ώστε να φαίνονται τα χρωματισμένα σημεία στο οστό
+let BV=null;
+function bvApply(){ if(!BV) return; const own=new Set(BV.info.parts.map(p=>p.gi)); MU.geo.groups.forEach((g,gi)=>{ const want=own.has(gi)?6:3; if(g.materialIndex!==want){ BV.prev.set(gi,g.materialIndex); g.materialIndex=want; } }); }
+function bvOn(info){ if(BV) bvOff(); BV={info,prev:new Map(),skin:G.skin.visible,bone:G.bone.visible,mus:G.mus.visible}; G.skin.visible=false; G.bone.visible=true; G.mus.visible=true; bvApply(); bvBtnSync(); }
+function bvOff(){ if(!BV) return; const b=BV; BV=null; b.prev.forEach((mi,gi)=>{ if(MU.geo.groups[gi].materialIndex===6||MU.geo.groups[gi].materialIndex===3) MU.geo.groups[gi].materialIndex=mi; }); G.skin.visible=b.skin; G.bone.visible=b.bone; G.mus.visible=b.mus; bvBtnSync(); }
+function bvBtnSync(){ const b=document.getElementById('nowBone'); if(!b) return; b.setAttribute('aria-pressed',BV?'true':'false'); b.textContent=BV?tx('bvBack'):tx('bvBtn'); }
+const oiHtml=info=>{ const oi=oiT(info); return oi?` · <span class="oi o">${tx('origin')}</span> ${oi[0]} · <span class="oi i">${tx('insertion')}</span> ${oi[1]}`:''; };
+/* ================= 11γ. Οι άκρες κάθε μυός ακολουθούν το οστό έκφυσης και κατάφυσης ================= */
+// Χωρίς αυτό, η άκρη ενός μυός δένεται με την περιοχή του σώματος όπου βρίσκεται (π.χ. ο τένοντας του τρικεφάλου με τον βραχίονα)
+// και δεν «τυλίγεται» γύρω από την άρθρωση. Εδώ οι κορυφές κοντά στην κατάφυση πηγαίνουν σταδιακά στο οστό κατάφυσης (π.χ. ωλένη),
+// και κοντά στην έκφυση στο οστό έκφυσης.
+const TEND=new Float32Array(MU.geo.attributes.position.count), TEND_END=new Int8Array(MU.geo.attributes.position.count);
+{ const mp=MU.geo.attributes.position, bp=BN.geo.attributes.position, bsi=BN.geo.attributes.skinIndex, msi=MU.geo.attributes.skinIndex, msw=MU.geo.attributes.skinWeight;
+  const q=new THREE.Vector3(), A=new THREE.Vector3(), B=new THREE.Vector3(), C=new THREE.Vector3(), AX=new THREE.Vector3();
+  const ss=(a,b,x)=>{ const t=Math.min(1,Math.max(0,(x-a)/(b-a))); return t*t*(3-2*t); };
+  const nearBone=(re,p,sg)=>{ let best=null, bd=1e9; BN.info.forEach((bi,b)=>{ if(!re.test(boneBase[b])) return; if(sg&&bi.c&&Math.sign(bi.c.x)===-sg&&Math.abs(bi.c.x)>0.02) return;
+      const st=Math.max(1,Math.floor(bi.vn/600)); for(let v=bi.v0;v<bi.v0+bi.vn;v+=st){ q.fromBufferAttribute(bp,v); const d=q.distanceToSquared(p); if(d<bd){ bd=d; best=v; } } });
+    return best==null?null:{d:Math.sqrt(bd), seg:bsi.getX(best)}; };
+  let nFix=0;
+  MUSC.forEach(info=>{ if(info.sch) return; const oi=oiOf(info); if(!oi) return;
+    const reO=oi[2]?new RegExp('\\b(?:'+oi[2]+')'):null, reI=oi[3]?new RegExp('\\b(?:'+oi[3]+')'):null; if(!reO&&!reI) return;
+    info.parts.forEach(p=>{ const mi=MU.info[p.gi]; if(/diaphragm|coccygeus|puborectalis|anal sphincter|perineal/i.test(mi.name)) return;
+      C.set(0,0,0); for(let v=mi.v0;v<mi.v0+mi.vn;v++){ q.fromBufferAttribute(mp,v); C.add(q); } C.multiplyScalar(1/mi.vn);
+      let bd=-1; for(let v=mi.v0;v<mi.v0+mi.vn;v++){ q.fromBufferAttribute(mp,v); const d=q.distanceToSquared(C); if(d>bd){ bd=d; A.copy(q); } }
+      bd=-1; for(let v=mi.v0;v<mi.v0+mi.vn;v++){ q.fromBufferAttribute(mp,v); const d=q.distanceToSquared(A); if(d>bd){ bd=d; B.copy(q); } }
+      const len=A.distanceTo(B); if(len<0.03) return; AX.copy(B).sub(A).normalize();
+      // ποια άκρη είναι η κατάφυση
+      const iA=reI&&nearBone(reI,A,p.sg), iB=reI&&nearBone(reI,B,p.sg), oA=reO&&nearBone(reO,A,p.sg), oB=reO&&nearBone(reO,B,p.sg);
+      let insAtB; if(iA&&iB) insAtB=iB.d<iA.d; else if(oA&&oB) insAtB=oA.d<oB.d; else return;
+      const ins=insAtB?iB:iA, org=insAtB?oA:oB;
+      // τένοντες: λεπτά τμήματα στις άκρες του μυός (ακτίνα διατομής < ~30% της κοιλίας)
+      if(len>0.06&&!/rectus$|oblique$|levator palpebrae|crico|aryt|vocalis|pharyng|platysma|glossus|veli|uvul|pectoralis|trapezius|serratus|intercostal|rhomboid|subclavius|levatores|transversus|external oblique|diaphragm|splenius|semispinalis|longissimus|iliocostalis|spinalis|multifid|rotator|interspinal|intertransvers|scalenus|longus colli|hyoid|digastric/i.test(mi.name)){
+        const NB=24, cen=Array.from({length:NB},()=>[0,0,0,0]), tv=new Float32Array(mi.vn);
+        for(let v=mi.v0;v<mi.v0+mi.vn;v++){ q.fromBufferAttribute(mp,v); const tt=Math.min(0.9999,Math.max(0,q.clone().sub(A).dot(AX)/len)); tv[v-mi.v0]=tt; const b=Math.floor(tt*NB); cen[b][0]+=q.x; cen[b][1]+=q.y; cen[b][2]+=q.z; cen[b][3]++; }
+        const rad=new Float32Array(NB); const rs=Array.from({length:NB},()=>[]);
+        for(let v=mi.v0;v<mi.v0+mi.vn;v++){ const b=Math.floor(tv[v-mi.v0]*NB), c=cen[b]; if(!c[3]) continue; q.fromBufferAttribute(mp,v); rs[b].push(Math.hypot(q.x-c[0]/c[3],q.y-c[1]/c[3],q.z-c[2]/c[3])); }
+        rs.forEach((r,b)=>{ if(!r.length){ rad[b]=-1; return; } r.sort((x,y)=>x-y); rad[b]=r[Math.floor(r.length*0.85)]; });
+        const rmax=Math.max(...rad); if(rmax>0.004){
+          const tb=new Float32Array(NB); const lim=Math.floor(NB*0.5);
+          const run=(from,step)=>{ for(let k=0,b=from;k<lim;k++,b+=step){ if(rad[b]<0){ tb[b]=1; continue; } const f=rad[b]/rmax; if(f>0.42) break; tb[b]=Math.max(tb[b],1-ss(0.24,0.42,f)); } };
+          run(0,1); run(NB-1,-1);
+          for(let v=mi.v0;v<mi.v0+mi.vn;v++){ const tt=tv[v-mi.v0], x=tt*NB-0.5, b0=Math.max(0,Math.min(NB-1,Math.floor(x))), b1=Math.min(NB-1,b0+1), u=Math.min(1,Math.max(0,x-b0)); const w=tb[b0]*(1-u)+tb[b1]*u;
+            if(w>0.02){ TEND[v]=w; TEND_END[v]=((tt>0.5)===insAtB)?1:-1; } } }
+      }
+      const ends=[]; if(ins&&ins.d<0.05) ends.push([insAtB?1:0, ins.seg]); if(org&&org.d<0.05) ends.push([insAtB?0:1, org.seg]);
+      if(!ends.length) return;
+      for(let v=mi.v0;v<mi.v0+mi.vn;v++){ q.fromBufferAttribute(mp,v); const t=q.clone().sub(A).dot(AX)/len;
+        const W=new Map(); for(let k=0;k<4;k++){ const w=msw.getComponent(v,k); if(w>0){ const s=msi.getComponent(v,k); W.set(s,(W.get(s)||0)+w); } }
+        let ch=false;
+        ends.forEach(([te,seg])=>{ const dEnd=Math.abs(te-t)*len, a=1-ss(0.012,Math.min(0.07,len*0.35),dEnd); if(a<=0.001) return; ch=true;
+          W.forEach((w,s)=>W.set(s,w*(1-a))); W.set(seg,(W.get(seg)||0)+a); });
+        if(!ch) continue; const L=[...W.entries()].filter(e=>e[1]>0.001).sort((x,y)=>y[1]-x[1]).slice(0,4), tot=L.reduce((s,e)=>s+e[1],0);
+        for(let k=0;k<4;k++){ msi.setComponent(v,k,L[k]?L[k][0]:0); msw.setComponent(v,k,L[k]?L[k][1]/tot:0); } }
+      nFix++; }); });
+  msi.needsUpdate=true; msw.needsUpdate=true; window.__wrapN=nFix; }
+MU.info.forEach(p=>{ if(p.sch&&p.sch.tend) TEND.set(p.sch.tend,p.v0); }); // απονευρώσεις των σχηματικών φύλλων
+// Τένοντες: ανοιχτόχρωμοι (σαν μαργαριτάρι) πάνω στο ίδιο πλέγμα του μυός
+let tendOn=true; const tendU={value:1};
+MU.geo.setAttribute('tend',new THREE.BufferAttribute(TEND,1));
+// Ίνες μυών: κάθε κορυφή παίρνει συντεταγμένες «γραμμής πεδίου» ανάμεσα στις δύο άκρες του μυός
+// (όπως οι γραμμές πεδίου ανάμεσα σε δύο φορτία): οι ίνες ακολουθούν τον άξονα στους ατρακτοειδείς
+// και ανοίγουν σαν βεντάλια στους πλατιούς μύες. fco = (θέση εγκάρσια στις ίνες x, y, θέση κατά μήκος), σε μέτρα.
+const FCO=new Float32Array(MU.geo.attributes.position.count*3);
+{ const mp=MU.geo.attributes.position, q=new THREE.Vector3(), C=new THREE.Vector3(), A=new THREE.Vector3(), B=new THREE.Vector3(), AX=new THREE.Vector3(), E0=new THREE.Vector3(), E1=new THREE.Vector3(), P1=new THREE.Vector3(), P2=new THREE.Vector3(), a=new THREE.Vector3(), b=new THREE.Vector3();
+  MU.info.forEach(mi=>{ const n=mi.vn; if(n<3) return;
+    C.set(0,0,0); for(let v=mi.v0;v<mi.v0+n;v++){ q.fromBufferAttribute(mp,v); C.add(q); } C.multiplyScalar(1/n);
+    let bd=-1; for(let v=mi.v0;v<mi.v0+n;v++){ q.fromBufferAttribute(mp,v); const d=q.distanceToSquared(C); if(d>bd){ bd=d; A.copy(q); } }
+    bd=-1; for(let v=mi.v0;v<mi.v0+n;v++){ q.fromBufferAttribute(mp,v); const d=q.distanceToSquared(A); if(d>bd){ bd=d; B.copy(q); } }
+    const len=A.distanceTo(B)||1e-3; AX.copy(B).sub(A).normalize();
+    E0.set(0,0,0); E1.set(0,0,0); let n0=0, n1=0;
+    for(let v=mi.v0;v<mi.v0+n;v++){ q.fromBufferAttribute(mp,v); const t=q.clone().sub(A).dot(AX)/len; if(t<0.1){ E0.add(q); n0++; } else if(t>0.9){ E1.add(q); n1++; } }
+    if(n0) E0.multiplyScalar(1/n0); else E0.copy(A); if(n1) E1.multiplyScalar(1/n1); else E1.copy(B);
+    E0.addScaledVector(AX,-len*0.04); E1.addScaledVector(AX,len*0.04); const L=E0.distanceTo(E1)||1e-3; AX.copy(E1).sub(E0).normalize();
+    P1.set(Math.abs(AX.y)<0.9?0:1,Math.abs(AX.y)<0.9?1:0,0).cross(AX).normalize(); P2.crossVectors(AX,P1);
+    for(let v=mi.v0;v<mi.v0+n;v++){ q.fromBufferAttribute(mp,v); a.subVectors(q,E0); b.subVectors(q,E1); const la=a.length()||1e-5, lb=b.length()||1e-5;
+      const Lb=(a.dot(AX)/la-b.dot(AX)/lb)/2, u=Math.acos(Math.max(-1,Math.min(1,Lb)))*L/2, ph=Math.atan2(a.dot(P2),a.dot(P1));
+      FCO[3*v]=u*Math.cos(ph); FCO[3*v+1]=u*Math.sin(ph); FCO[3*v+2]=a.dot(AX); } }); }
+MU.geo.setAttribute('fco',new THREE.BufferAttribute(FCO,3));
+// Λεπτομέρεια επιφάνειας χωρίς υφές: θόρυβος 3D στις θέσεις ηρεμίας (μένει «κολλημένος» στο πλέγμα όταν κινούνται οι αρθρώσεις)
+// και ανάγλυφο από τις παραγώγους οθόνης (όπως το bump map του three.js).
+const DETAIL_GLSL=`
+float dHash(vec3 p){ p=fract(p*0.1031); p+=dot(p,p.zyx+31.32); return fract((p.x+p.y)*p.z); }
+float dNoise(vec3 x){ vec3 i=floor(x), f=fract(x); f=f*f*(3.0-2.0*f);
+  return mix(mix(mix(dHash(i),dHash(i+vec3(1,0,0)),f.x),mix(dHash(i+vec3(0,1,0)),dHash(i+vec3(1,1,0)),f.x),f.y),
+             mix(mix(dHash(i+vec3(0,0,1)),dHash(i+vec3(1,0,1)),f.x),mix(dHash(i+vec3(0,1,1)),dHash(i+vec3(1,1,1)),f.x),f.y),f.z); }
+vec3 dPerturb(vec3 surf_pos, vec3 surf_norm, vec2 dHdxy, float faceDirection){
+  vec3 vSigmaX=normalize(dFdx(surf_pos.xyz)), vSigmaY=normalize(dFdy(surf_pos.xyz)), vN=surf_norm;
+  vec3 R1=cross(vSigmaY,vN), R2=cross(vN,vSigmaX); float fDet=dot(vSigmaX,R1)*faceDirection;
+  vec3 vGrad=sign(fDet)*(dHdxy.x*R1+dHdxy.y*R2); return normalize(abs(fDet)*surf_norm-vGrad); }
+`;
+const detU={value:1};
+[musBase,musOn,musAct,musPara,musWeak].forEach(m=>{ const K0=m===musBase?'0.85':'0.5'; m.onBeforeCompile=sh=>{ sh.uniforms.tendK=tendU; sh.uniforms.detK=detU;
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute float tend; varying float vTend; attribute vec3 fco; varying vec3 vFco; varying vec3 vRest;').replace('#include <begin_vertex>','#include <begin_vertex>\nvTend=tend; vFco=fco; vRest=position;');
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vTend; uniform float tendK; uniform float detK; varying vec3 vFco; varying vec3 vRest;'+DETAIL_GLSL)
+    .replace('vec4 diffuseColor = vec4( diffuse, opacity );',`vec4 diffuseColor = vec4( diffuse, opacity );
+      float tdW=clamp(vTend*tendK,0.0,1.0);
+            // δέσμες ινών (~1 mm) και λεπτότερες ίνες, κατά μήκος της κατεύθυνσης των ινών
+      vec3 fS=vec3(vFco.xy*mix(300.0,600.0,tdW),vFco.z*mix(10.0,5.0,tdW));
+      float fAA=1.0-smoothstep(0.45,1.2,length(fwidth(fS)));
+      float fAA2=1.0-smoothstep(0.45,1.2,2.9*length(fwidth(fS)));
+      vec3 fS2=vec3(0.8*fS.x-0.6*fS.y,0.6*fS.x+0.8*fS.y,fS.z*1.7)*2.6+vec3(7.1,3.3,0.37);
+      float fH=(dNoise(fS)*0.7+dNoise(fS+vec3(0.0,0.0,0.5))*0.3)*0.6+(dNoise(fS2)-0.5)*0.4*fAA2+0.2*(1.0-fAA2);
+      float fLo=dNoise(vRest*38.0);
+      float fTone=mix(1.0,0.80+0.34*fH,fAA*detK)*mix(1.0,0.9+0.2*fLo,detK);
+      diffuseColor.rgb*=mix(fTone,1.0,tdW*0.6);
+      diffuseColor.rgb=mix(diffuseColor.rgb, vec3(0.93,0.90,0.84), tdW*`+K0+`);`)
+    .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+      { float fB=fH*fAA*detK*mix(0.03,0.012,tdW); normal=dPerturb(-vViewPosition,normal,vec2(dFdx(fB),dFdy(fB))*60.0,faceDirection); }`)
+    .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n roughnessFactor=clamp(roughnessFactor+(0.5-fH)*0.2*fAA*detK-tdW*0.15,0.2,1.0);')
+    // φως που περνά μέσα από τον ιστό (υποδόρια σκέδαση, προσέγγιση): κοκκινωπή λάμψη στις άκρες και στις σκιές
+    .replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
+      { float sss=pow(1.0-clamp(dot(normal,normalize(vViewPosition)*-1.0),0.0,1.0),2.0); vec3 sssC=diffuseColor.rgb*vec3(1.0,0.35,0.28)*(1.0-tdW*0.7);
+        reflectedLight.indirectDiffuse+=sssC*(0.08+0.4*sss)*detK; }`); };
+  m.customProgramCacheKey=()=>'tend2'; m.needsUpdate=true; });
+// Οστά: πορώδης επιφάνεια και ελαφριές αποχρώσεις φίλντισιού
+boneM.onBeforeCompile=sh=>{ sh.uniforms.detK=detU;
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vRest;').replace('#include <begin_vertex>','#include <begin_vertex>\nvRest=position;');
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float detK; varying vec3 vRest;'+DETAIL_GLSL)
+    .replace('#include <color_fragment>',`#include <color_fragment>
+      vec3 bS=vRest*700.0; float bH=dNoise(bS)*0.6+dNoise(bS*2.3+3.3)*0.4; float bAA=1.0-smoothstep(0.35,0.9,length(fwidth(bS)));
+      float bLo=dNoise(vRest*30.0)*0.6+dNoise(vRest*90.0)*0.4;
+      diffuseColor.rgb*=mix(vec3(1.0),mix(vec3(0.90,0.86,0.78),vec3(1.03,1.02,0.99),bLo)*(0.94+0.1*bH*bAA),detK);`)
+    .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+      { float bB=bH*bAA*detK*0.006; normal=dPerturb(-vViewPosition,normal,vec2(dFdx(bB),dFdy(bB))*60.0,faceDirection); }`); };
+boneM.customProgramCacheKey=()=>'bone2'; boneM.needsUpdate=true;
+// Σκίαση στις εσοχές (ambient occlusion), υπολογισμένη εκ των προτέρων για κάθε κορυφή (ao.bin, 2 bytes ανά κορυφή:
+// [από όλους τους μύες και τα οστά, μόνο από τον ίδιο τον μυ και τα οστά]). Φορτώνεται στο παρασκήνιο· μέχρι τότε όλα 1.
+const aoMixU={value:1};
+const aoAttr=g=>{ const a=new THREE.BufferAttribute(new Uint8Array(g.attributes.position.count*2).fill(255),2,true); g.setAttribute('ao',a); return a; };
+const AO_MU=aoAttr(MU.geo), AO_BN=aoAttr(BN.geo);
+const AO_V='#include <common>\nattribute vec2 ao; varying float vAo; uniform float aoMix;', AO_B='#include <begin_vertex>\nvAo=mix(ao.y,ao.x,aoMix);';
+const AO_F='#include <aomap_fragment>\n { float aoF=clamp(vAo,0.0,1.0); aoF=pow(aoF,2.2); reflectedLight.indirectDiffuse*=aoF; reflectedLight.indirectSpecular*=aoF; reflectedLight.directDiffuse*=mix(1.0,aoF,0.7); reflectedLight.directSpecular*=aoF; }';
+[musBase,musOn,musAct,musPara,musWeak,boneM].forEach(m=>{ const f=m.onBeforeCompile; m.onBeforeCompile=sh=>{ f(sh); sh.uniforms.aoMix=aoMixU;
+  sh.vertexShader=sh.vertexShader.replace('#include <common>',AO_V).replace('#include <begin_vertex>',AO_B);
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vAo;').replace('#include <aomap_fragment>',AO_F); }; m.needsUpdate=true; });
+(async()=>{ try{ const raw=new Uint8Array(await new Response(new Blob([await fetchBin('ao')]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  if(raw.length!==META.nv*2) return;
+  const fill=(grp,G_,A)=>{ const ps=META.parts.filter(p=>p[2]===grp), arr=A.array; ps.forEach((p,i)=>{ const v0=G_.info[i].v0; arr.set(raw.subarray(p[3]*2,(p[3]+p[4])*2),v0*2); });
+    G_.info.forEach(f=>{ if(f.mir==null) return; const p=META.parts[f.mir]; arr.set(raw.subarray(p[3]*2,(p[3]+p[4])*2),f.v0*2); }); A.needsUpdate=true; };
+  fill('mus',MU,AO_MU); fill('bone',BN,AO_BN); }catch(e){ console.warn('ao',e); } })();
+// Ονόματα τενόντων (Moore, Gray's): [κανόνας για το όνομα του μυός, άκρη (1 κατάφυση, -1 έκφυση, 0 και οι δύο), όνομα]
+const TNAME=[
+ [/^Γαστροκνήμιος|^Υποκνημίδιος|^Πελματικός/,1,'Αχίλλειος τένοντας (πτερνιαίος)'],
+ [/^Ορθός μηριαίος|πλατύς$/,1,'Τένοντας του τετρακεφάλου → επιγονατιδικός σύνδεσμος'],
+ [/^Τρικέφαλος βραχιόνιος/,1,'Τένοντας του τρικεφάλου'],
+ [/^Δικέφαλος βραχιόνιος – μακρά/,-1,'Τένοντας της μακράς κεφαλής του δικεφάλου (μέσα στην άρθρωση του ώμου)'],
+ [/^Δικέφαλος βραχιόνιος/,1,'Κατώτερος τένοντας του δικεφάλου και δικεφαλική απονεύρωση'],
+ [/^Υπερακάνθιος|^Υπακάνθιος|^Ελάσσων στρογγύλος|^Υποπλάτιος/,1,'Τένοντας του στροφικού πετάλου'],
+ [/^Δικέφαλος μηριαίος/,1,'Τένοντας του δικεφάλου μηριαίου (έξω οπίσθιος μηριαίος)'],
+ [/^Ημιτενοντώδης|^Ισχνός|^Ραπτικός/,1,'Χήνειος πους (κοινός τένοντας ραπτικού, ισχνού, ημιτενοντώδους)'],
+ [/^Ημιυμενώδης/,1,'Τένοντας του ημιυμενώδους'],
+ [/^Πρόσθιος κνημιαίος/,1,'Τένοντας του πρόσθιου κνημιαίου'],
+ [/^Οπίσθιος κνημιαίος/,1,'Τένοντας του οπίσθιου κνημιαίου (πίσω από το έσω σφυρό)'],
+ [/περονιαίος/,1,'Τένοντας περονιαίου (πίσω από το έξω σφυρό)'],
+ [/^Μακρός καμπτήρας|^Μακρός εκτείνων/,1,'Μακρύς τένοντας προς τα δάκτυλα'],
+ [/καμπτήρας των δακτύλων$|Εν τω βάθει καμπτήρας|Επιπολής καμπτήρας/,1,'Καμπτήρες τένοντες των δακτύλων (καρπιαίος σωλήνας)'],
+ [/^Εκτείνων τους δακτύλους|^Εκτείνων τον/,1,'Εκτείνοντες τένοντες των δακτύλων'],
+ [/^Μακρός παλαμικός/,1,'Τένοντας του μακρού παλαμικού'],
+ [/καρπιαίος|καρπού/,1,'Τένοντας καρπιαίου μυός'],
+ [/αντίχειρα/,1,'Τένοντας του αντίχειρα (ανατομική ταμπακιέρα για τους εκτείνοντες)'],
+ [/^Λαγόνιος$|^Μείζων ψοΐτης/,1,'Τένοντας του λαγονοψοΐτη'],
+ [/γλουτιαίος/,1,'Τένοντας γλουτιαίου στον μείζονα τροχαντήρα'],
+ [/^Βραχιονοκερκιδικός/,1,'Τένοντας του βραχιονοκερκιδικού'],
+];
+TNAME.forEach(t=>t[3]=tr(t[2]));
+function tendName(info,end){ for(const [re,e,,n] of TNAME){ if(re.test(info.name)&&(e===0||e===end)) return n; } return tx(end>0?'tendIns':'tendOri',info.nm.split(' – ')[0]); }
+const TND_IDX=MU.geo.index; let PICKT=null, playTend=null;
+function tendOfFace(fi){ if(!tendOn||fi==null) return null; let best=0, v0=-1; for(let k=0;k<3;k++){ const v=TND_IDX.getX(3*fi+k); if(TEND[v]>best){ best=TEND[v]; v0=v; } } return best>0.5?TEND_END[v0]:null; }
+/* ================= 11. Κίνηση ================= */
+const K=(prep,act)=>prep?[[0,{}],[0.9,prep],[1.4,prep],[2.4,act,1],[3.1,act,1],[3.8,{}]]:[[0,{}],[0.6,{}],[1.6,act,1],[2.3,act,1],[3.0,{}]];
+const phaseOf=(fr,t)=>fr.length===6?(t<1.4?tx('phStart'):t<3.1?tx('phMove'):tx('phBack')):(t<0.6?tx('phNeutral'):t<2.3?tx('phMove'):tx('phBack'));
+const ANIM={
+  sh_flex:K(null,{sh:[-85]}), sh_abd:K(null,{sh:[0,0,85]}), sh_abd30:K(null,{sh:[0,0,30]}), sh_ext:K(null,{sh:[40]}),
+  sh_er:K({el:[-90]},{el:[-90],sh:[0,55]}), sh_ir:K({el:[-90]},{el:[-90],sh:[0,-60]}), sh_hadd:K({sh:[0,0,85]},{sh:[-80,0,-25]}),
+  sh_lat:K(null,{sh:[35,-35]}), shrug:K(null,{sh:[0,0,4,0,0.025,0]}), retract:K(null,{sh:[0,0,0,-0.016,0.004,-0.02]}),
+  depress:K({sh:[0,0,0,0,0.018,0]},{sh:[0,0,0,0,-0.01,0]}), protract:K({sh:[-85]},{sh:[-85,0,0,0,0,0.03]}),
+  el_flex:K(null,{el:[-125]}), el_flex_sup:K({el:[0,-75]},{el:[-115,0]}), el_ext:K({sh:[35],el:[-110]},{sh:[35],el:[0]}), el_ext_lh:K({el:[-110]},{sh:[40],el:[0]}), pron:K({el:[-90]},{el:[-90,-80]}), sup:K({el:[-90,-80]},{el:[-90,0]}),
+  wr_flex:K(null,{wr:[-65]}), wr_ext:K(null,{wr:[60]}), wr_fcr:K(null,{wr:[-60,0,15]}), wr_fcu:K(null,{wr:[-60,0,-25]}), wr_ecr:K(null,{wr:[55,0,15]}), wr_ecu:K(null,{wr:[55,0,-25]}),
+  fi_flex:K(null,{fi:[-80],wr:[-10]}), fi_ext:K({fi:[-60]},{fi:[25]}), fi_lumb:K(null,{fi:[-60]}),
+  th_flex:K(null,{th:[0,0,-35]}), th_ext:K({th:[0,0,-25]},{th:[0,0,25]}), th_abd:K(null,{th:[-55]}), th_add:K({th:[-55]},{th:[0,0,-10]}), th_opp:K(null,{th:[-45,0,-35]}),
+  scm:K(null,{neck:[20,-45,-8]}), neck_lat:K(null,{neck:[0,0,-30]}), neck_flex:K(null,{neck:[35]}), neck_ext:K(null,{neck:[-35]}), neck_rot:K(null,{neck:[0,40]}),
+  head_nod:K(null,{head:[22]}), head_ext:K(null,{head:[-25]}), head_rot:K(null,{head:[0,35]}),
+  trunk_flex:K(null,{trunk:[35]}), trunk_ext:K(null,{trunk:[-20]}), trunk_rot:K(null,{trunk:[0,35]}), trunk_rot_opp:K(null,{trunk:[0,-35]}), trunk_lat:K(null,{trunk:[0,0,-25]}), abd_press:K(null,{trunk:[8]}),
+  breathe:K(null,{dia:[0,0,0,0,-0.022,0],trunk:[-3]}), pelvic:K(null,{pel:[0,0,0,0,0.009,0]}),
+  hip_flex:K(null,{hip:[-100],kn:[95]}), hip_ext:K(null,{hip:[25,30]}), hip_abd:K(null,{hip:[0,0,35]}), hip_add:K({hip:[0,0,35]},{hip:[0,0,-8]}),
+  hip_er:K(null,{hip:[0,45]}), hip_tfl:K(null,{hip:[-40,-25,30]}), rf:K({kn:[80]},{hip:[-45],kn:[0]}), sartorius:K(null,{hip:[-60,35,25],kn:[85]}),
+  kn_ext:K({kn:[90]},{kn:[0]}), kn_flex:K(null,{kn:[100]}), hams:K(null,{hip:[15],kn:[95]}), popl:K(null,{kn:[20,-15]}),
+  an_df:K(null,{an:[-25]}), an_pf:K(null,{an:[40]}), gastro:K(null,{an:[40],kn:[10]}), an_inv:K(null,{an:[20,0,-25]}),
+  tib_ant:K(null,{an:[-25,0,-15]}), an_ev:K(null,{an:[20,0,25]}), an_ev_df:K(null,{an:[-20,0,20]})
+};
+/* ================= 11δ. Μυοτόμια: κινήσεις ανά ρίζα (ISNCSCI/ASIA 2019 για τους βασικούς μυς· Moore, Gray's για τα υπόλοιπα) ================= */
+// [κίνηση, κλειδί κίνησης, βασικός μυς ASIA;]
+const MYO={
+ C1:[['Κάμψη αυχένα (μικροί πρόσθιοι μύες)','head_nod']],
+ C2:[['Κάμψη κεφαλής και αυχένα','neck_flex'],['Έκταση κεφαλής','head_ext']],
+ C3:[['Πλάγια κάμψη αυχένα','neck_lat'],['Διάφραγμα (Α3–Α5)','breathe']],
+ C4:[['Ανύψωση ωμοπλάτης («σηκώνω τους ώμους»)','shrug'],['Διάφραγμα (Α3–Α5)','breathe']],
+ C5:[['Κάμψη αγκώνα · καμπτήρες αγκώνα','el_flex',1],['Απαγωγή ώμου','sh_abd'],['Έξω στροφή ώμου','sh_er']],
+ C6:[['Έκταση καρπού · εκτείνοντες τον καρπό','wr_ext',1],['Υπτιασμός','sup'],['Κάμψη αγκώνα σε μέση θέση','el_flex']],
+ C7:[['Έκταση αγκώνα · τρικέφαλος','el_ext',1],['Κάμψη καρπού','wr_flex'],['Έκταση δακτύλων','fi_ext']],
+ C8:[['Κάμψη ονυχοφόρου φάλαγγας μέσου δακτύλου · εν τω βάθει καμπτήρας','fi_flex',1],['Έκταση αντίχειρα','th_ext']],
+ T1:[['Απαγωγή μικρού δακτύλου · απαγωγός του μικρού δακτύλου','fi_lumb',1],['Ενδοστέοι μύες του χεριού','fi_lumb']],
+ T2:[['Μεσοπλεύριοι (αναπνοή)','breathe']], T3:[['Μεσοπλεύριοι (αναπνοή)','breathe']], T4:[['Μεσοπλεύριοι (αναπνοή)','breathe']], T5:[['Μεσοπλεύριοι (αναπνοή)','breathe']],
+ T6:[['Μεσοπλεύριοι (αναπνοή)','breathe'],['Άνω κοιλιακοί: κάμψη κορμού','trunk_flex']],
+ T7:[['Κάμψη κορμού (ορθός κοιλιακός)','trunk_flex'],['Μεσοπλεύριοι','breathe']], T8:[['Κάμψη κορμού (ορθός κοιλιακός)','trunk_flex'],['Στροφή κορμού (λοξοί)','trunk_rot_opp']],
+ T9:[['Κάμψη κορμού (ορθός κοιλιακός)','trunk_flex'],['Στροφή κορμού (λοξοί)','trunk_rot_opp']], T10:[['Κάμψη κορμού (ορθός κοιλιακός)','trunk_flex'],['Στροφή κορμού (λοξοί)','trunk_rot_opp']],
+ T11:[['Κάμψη κορμού (κάτω κοιλιακοί)','trunk_flex'],['Στροφή κορμού (λοξοί)','trunk_rot_opp']], T12:[['Κάμψη κορμού (κάτω κοιλιακοί)','trunk_flex'],['Πλάγια κάμψη (τετράγωνος οσφυϊκός)','trunk_lat']],
+ L1:[['Κάμψη ισχίου','hip_flex'],['Συμπίεση κοιλιάς (εγκάρσιος, έσω λοξός)','trunk_flex']],
+ L2:[['Κάμψη ισχίου · λαγονοψοΐτης','hip_flex',1],['Προσαγωγή ισχίου','hip_add']],
+ L3:[['Έκταση γόνατος · τετρακέφαλος','kn_ext',1],['Προσαγωγή ισχίου','hip_add']],
+ L4:[['Ραχιαία κάμψη ποδοκνημικής · πρόσθιος κνημιαίος','an_df',1],['Αναστροφή ποδιού','an_inv'],['Έκταση γόνατος','kn_ext']],
+ L5:[['Έκταση μεγάλου δακτύλου · μακρός εκτείνων τον μεγάλο δάκτυλο','an_df',1],['Απαγωγή ισχίου','hip_abd'],['Κάμψη γόνατος (οπίσθιοι μηριαίοι)','hams']],
+ S1:[['Πελματιαία κάμψη · γαστροκνήμιος, υποκνημίδιος','an_pf',1],['Εκστροφή ποδιού','an_ev'],['Έκταση ισχίου (μέγας γλουτιαίος)','hip_ext'],['Κάμψη γόνατος','hams']],
+ S2:[['Κάμψη γόνατος (οπίσθιοι μηριαίοι)','hams'],['Πελματιαία κάμψη','an_pf']],
+ S3:[['Πυελικό έδαφος','pelvic']], S4:[['Πυελικό έδαφος και έξω σφιγκτήρας του πρωκτού (εκούσια σύσπαση, ISNCSCI)','pelvic']],
+ S5:[['Έξω σφιγκτήρας του πρωκτού','pelvic']], Co1:[['Κοκκυγικός μυς (υποτυπώδης)','pelvic']]
+};
+for(const k in MYO) MYO[k].forEach(m=>{ m[0]=tr(m[0]); });
+function fillMyo(id){ const box=document.getElementById('myoBox'); if(!box) return; const L=MYO[id]||[];
+  box.innerHTML=L.length?`<span class="lbl">${tx('myoLbl')}</span><div class="mv">${L.map((m,i)=>`<button type="button" data-i="${i}" class="${m[2]?'key':''}">${m[0]}${m[2]?`<small>${tx('myoKey')}</small>`:''}</button>`).join('')}</div><div class="sn">${tx('myoNote')}</div>`:'';
+  box.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>playMyo(id,L[+b.dataset.i]))); }
+function playMyo(id,m){ const fr=ANIM[m[1]]; if(!fr) return; if(PLAY) endPlay(); holdClear(); orgUnpick(); clearAttach();
+  const ms=MUSC.filter(i=>i.roots.includes(id)&&!i.sch), parts=[]; ms.forEach(i=>i.parts.forEach(p=>{ if(p.sg>=0) parts.push(p); }));
+  paintMus(id); parts.forEach(p=>setMat(p,2));
+  nowEl.hidden=false; document.getElementById('nowAgain').hidden=true; nowEl.dataset.idx=-1;
+  nowTxt.innerHTML=`<span id="nowPhase" class="ph"></span> <b>${tx('myotome')} ${byId[id].gr}</b> · ${m[0]}${m[2]?` · <i>${tx('keyMus')}</i>`:''} · ${tx('myoLit',ms.length)}`;
+  if(typeof voiceOn!=='undefined'&&voiceOn&&!LN) say([tx('myotome')+' '+spokenRoots([id],true)+'.', clean(m[0])+'.']);
+  PLAY={info:{parts:[]},sg:1,fr,t0:performance.now(),labs:G.lab.visible,path:G.path.visible}; G.path.visible=false; document.getElementById('viewer').scrollIntoView({block:'nearest',behavior:'smooth'}); }
+const AXIAL=['trunk','neck','head','root','dia','pel'];
+const DM={}; BL.forEach(b=>DM[b.name]=new THREE.Matrix4());
+function applyPose(pose,sg){ BL.forEach(b=>{ b.rotation.set(0,0,0); b.position.copy(b.userData.rest); });
+  for(const k in pose){ const a=pose[k], b=BONE[AXIAL.includes(k)?k:k+(sg>0?'R':'L')]; if(!b) continue;
+    const v=[0,1,2,3,4,5].map(i=>a[i]||0), f=i=>(sg<0&&(i===1||i===2||i===3))?-1:1;
+    b.rotation.set(v[0]*deg*f(0),v[1]*deg*f(1),v[2]*deg*f(2)); b.position.x+=v[3]*f(3); b.position.y+=v[4]; b.position.z+=v[5]; } }
+function updateRig(){ BONE.root.updateMatrixWorld(true); BL.forEach(b=>DM[b.name].multiplyMatrices(b.matrixWorld,b.userData.inv));
+  RIGID.forEach(r=>{ r.o.matrix.multiplyMatrices(DM[r.seg],r.rest); r.o.matrixWorldNeedsUpdate=true; }); }
+function poseAt(fr,t){ let i=0; while(i<fr.length-2&&t>=fr[i+1][0]) i++;
+  const [t0,p0]=fr[i],[t1,p1,act]=fr[i+1]; let u=Math.min(1,Math.max(0,(t-t0)/(t1-t0))); u=u*u*(3-2*u); const out={};
+  new Set([...Object.keys(p0),...Object.keys(p1)]).forEach(k=>{ const a=p0[k]||[],b=p1[k]||[]; out[k]=[0,1,2,3,4,5].map(j=>(a[j]||0)+((b[j]||0)-(a[j]||0))*u); });
+  return {pose:out, active:!!act||(fr[i][2]&&u<1)}; }
+let PLAY=null;
+const nowEl=document.getElementById('now'), nowTxt=document.getElementById('nowTxt');
+const sideTxt=sg=>sg>0?' ('+tx('left')+')':sg<0?' ('+tx('right')+')':'';
+function play(info,sg){ if(typeof romOff==='function') romOff(); setHash('m='+mslug(info)); if(MHID) mhUnhide(info);
+  nowEl.hidden=false; document.getElementById('nowAgain').hidden=false; orgUnpick(); if(typeof nervCur!=='undefined'&&nervCur) nervClear(); nowEl.dataset.idx=MUSC.indexOf(info); nowEl.dataset.sg=sg;
+  nowTxt.innerHTML=`<b>${info.nm}</b>${enSpan(info)}${sideTxt(sg)} · ${info.actT}${info.roots.length?' · '+rng(info.roots):''} · ${info.nerveT}${oiHtml(info)}${info.sch?` · <i>${tx('schem')}</i>`:''}`; if(playTend) nowTxt.innerHTML=`<b class="tn">${tendName(info,playTend)}</b> · ${tx('belongsL')}: `+nowTxt.innerHTML; nowTxt.insertAdjacentHTML('beforeend',mlayChips(info)+romChips(info)+stChips(stFor('m',info))); mhNowBtns(info); showAttach(info,sg); if(voiceOn&&!LN) say(playTend?[clean(tendName(info,playTend))+'.',tx('belongsU')+':'].concat(musText(info)):musText(info));
+  const fr=ANIM[info.anim];
+  if(PLAY) endPlay(); holdClear();
+  if(!fr){ nowTxt.innerHTML+=` · <i>${tx('noAnim')}</i>`; return; }
+  nowTxt.innerHTML='<span id="nowPhase" class="ph"></span> '+nowTxt.innerHTML;
+  const axial=Object.keys(fr[2][1]).concat(Object.keys(fr[1][1])).every(k=>AXIAL.includes(k));
+  const parts=info.parts.filter(p=>axial||p.sg===sg||p.sg===0); parts.forEach(p=>setMat(p,2));
+  PLAY={info,sg,fr,t0:performance.now(),labs:G.lab.visible,path:G.path.visible};
+  G.path.visible=false; G.lab.visible=false; document.getElementById('labels').style.display='none'; tipEl.style.display='none'; }
+function stepPlay(){ const t=window.__fixT!=null?window.__fixT:(performance.now()-PLAY.t0)/1000*(RM?0.6:1), end=PLAY.fr[PLAY.fr.length-1][0];
+  if(t>=end){ endPlay(); const ph=document.getElementById('nowPhase'); if(ph) ph.textContent=''; return; } const ph=document.getElementById('nowPhase'); if(ph){ const v=phaseOf(PLAY.fr,t); if(ph.textContent!==v) ph.textContent=v; } const {pose,active}=poseAt(PLAY.fr,t); applyPose(pose,PLAY.sg); updateRig(); musAct.emissiveIntensity=active?0.9+0.3*Math.sin(t*12):0.4; }
+let HOLD=[]; const holdClear=()=>{ HOLD.forEach(q=>{ if(MU.geo.groups[q.gi].materialIndex===1) setMat(q,0); }); HOLD=[]; };
+function endPlay(){ if(!PLAY) return; const p=PLAY; PLAY=null; applyPose({},1); updateRig();
+  G.path.visible=p.path; G.lab.visible=p.labs; document.getElementById('labels').style.display=p.labs?'':'none'; if(curId) paintMus(curId); HOLD=p.info.parts.filter(q=>(q.sg===p.sg||q.sg===0)&&MU.geo.groups[q.gi].materialIndex!==1); HOLD.forEach(q=>setMat(q,1)); if(BV) bvApply(); }
+document.getElementById('nowBone').addEventListener('click',()=>{ if(BV) bvOff(); else if(attInfo){ bvOn(attInfo); const b=new THREE.Box3(); ATTP.forEach(a=>b.expandByPoint(a.rest)); if(!b.isEmpty()){ b.expandByScalar(0.04); focusBox(b); } } });
+document.getElementById('nowAgain').addEventListener('click',()=>{ if(typeof nervCur!=='undefined'&&nervCur&&+nowEl.dataset.idx<0){ npPlay(nervCur); return; } const info=MUSC[+nowEl.dataset.idx]; if(info) play(info,+nowEl.dataset.sg||1); });
+document.getElementById('nowClose').addEventListener('click',()=>{ endPlay(); holdClear(); if(typeof hush==='function'&&!LN) hush(); nowEl.hidden=true; clearAttach(); });
+/* ================= 13γ. Περιφερικά νεύρα (πορείες κατά μήκος των πραγματικών αγγείων και οστών του BodyParts3D) ================= */
+// Συντεταγμένες για την αριστερή πλευρά (x>0)· καθρεφτίζονται για τη δεξιά. 'R:C5' = σημείο εξόδου της ρίζας.
+const NX=id=>{ const R=ROOT[id]; return [R.fx+0.022,R.yf-0.006,R.fz+0.008]; };
+const BP={UT:[0.074,1.416,-0.004], MT:[0.078,1.405,-0.01], LT:[0.074,1.394,-0.016], LC:[0.128,1.401,0.002], PC:[0.126,1.388,-0.017], MC:[0.126,1.384,0.002]};
+const LP={L:[0.055,0.985,-0.012], LST:[0.05,0.955,-0.05], SCI:[0.062,0.925,-0.075]};
+// [id, όνομα, ρίζες, γονέας, ακτίνα, κανόνας μυών (RegExp ή null), σημεία]
+const NERVES=[
+ ['bpl','Βραχιόνιο πλέγμα (ρίζες, στελέχη, δεσμίδες)','C5-T1',null,0.0019,null,null],
+ ['phr','Φρενικό νεύρο','C3-C5',null,0.0013,/Φρενικό/,[['R:C4'],[0.045,1.43,0.006],[0.035,1.38,0.02],[0.05,1.3,0.035],[0.065,1.22,0.03],[0.07,1.18,0.0]]],
+ ['dsc','Ραχιαίο ωμοπλατιαίο νεύρο','C5',null,0.0012,/Ραχιαίο ωμοπλατιαίο/,[['R:C5'],[0.055,1.44,-0.035],[0.06,1.41,-0.065],[0.065,1.35,-0.075],[0.07,1.28,-0.075]]],
+ ['lth','Μακρύ θωρακικό νεύρο','C5-C7',null,0.0013,/Μακρύ θωρακικό/,[[0.07,1.405,-0.025],[0.1,1.37,-0.035],[0.125,1.31,-0.03],[0.135,1.24,-0.01],[0.13,1.18,0.0]]],
+ ['ssc','Υπερπλάτιο νεύρο','C5-C6',null,0.0013,/Υπερπλάτιο/,[BP.UT,[0.1,1.42,-0.03],[0.12,1.415,-0.06],[0.14,1.39,-0.075],[0.15,1.35,-0.085]]],
+ ['pec','Έσω και έξω θωρακικά νεύρα','C5-T1',null,0.0012,/(Έσω|Έξω|έξω) θωρακικό/,[BP.LC,[0.12,1.39,0.025],[0.11,1.37,0.045],[0.09,1.33,0.06]]],
+ ['tdo','Θωρακοραχιαίο νεύρο','C6-C8',null,0.0013,/Θωρακοραχιαίο/,[BP.PC,[0.135,1.36,-0.04],[0.14,1.3,-0.06],[0.14,1.22,-0.07],[0.13,1.14,-0.075]]],
+ ['sub','Υποπλάτια νεύρα','C5-C6',null,0.0011,/υποπλάτιο/,[BP.PC,[0.125,1.37,-0.035],[0.12,1.35,-0.05]]],
+ ['ax','Μασχαλιαίο νεύρο','C5-C6',null,0.0016,/Μασχαλιαίο/,[BP.PC,[0.145,1.365,-0.03],[0.165,1.345,-0.05],[0.185,1.335,-0.045],[0.2,1.325,-0.025]]],
+ ['mc','Μυοδερματικό νεύρο','C5-C7',null,0.0016,/Μυοδερματικό/,[BP.LC,[0.145,1.37,0.0],[0.165,1.32,0.002],[0.18,1.25,0.0],[0.195,1.17,-0.003],[0.215,1.12,0.0],[0.24,1.07,0.0],[0.255,0.98,0.0]]],
+ ['med','Μέσο νεύρο','C6-T1',null,0.0021,/Μέσο(?![α-ωά-ώ])|μεσόστεο \(μέσο\)/,[BP.LC,[0.14,1.37,-0.004],[0.152,1.335,-0.008],[0.163,1.3,-0.012],[0.178,1.25,-0.016],[0.188,1.2,-0.012],[0.196,1.15,-0.008],[0.205,1.11,-0.009],[0.222,1.06,-0.004],[0.238,1.0,0.0],[0.246,0.95,0.008],[0.252,0.91,0.02],[0.258,0.885,0.027],[0.265,0.855,0.035],[0.272,0.83,0.038]]],
+ ['uln','Ωλένιο νεύρο','C8-T1',null,0.002,/[Ωω]λένιο/,[BP.MC,[0.14,1.365,-0.008],[0.152,1.33,-0.02],[0.162,1.28,-0.03],[0.17,1.22,-0.042],[0.176,1.16,-0.05],[0.181,1.127,-0.052],[0.19,1.095,-0.04],[0.2,1.06,-0.026],[0.206,1.0,-0.006],[0.213,0.96,0.002],[0.226,0.93,0.012],[0.236,0.9,0.025],[0.24,0.875,0.03],[0.245,0.84,0.033],[0.25,0.81,0.035]]],
+ ['rad','Κερκιδικό νεύρο','C5-T1',null,0.0021,/Κερκιδικό|κερκιδικού|κερκιδικό\)/,[BP.PC,[0.145,1.355,-0.03],[0.16,1.315,-0.045],[0.178,1.27,-0.054],[0.196,1.225,-0.056],[0.214,1.19,-0.048],[0.226,1.16,-0.035],[0.232,1.13,-0.022],[0.236,1.105,-0.018]]],
+ ['pin','Οπίσθιο μεσόστεο νεύρο (εν τω βάθει κλάδος κερκιδικού)','C7-C8','rad',0.0014,/Οπίσθιο μεσόστεο|Εν τω βάθει κλάδος κερκιδικού/,[[0.236,1.105,-0.018],[0.242,1.075,-0.03],[0.246,1.03,-0.036],[0.25,0.98,-0.032],[0.255,0.94,-0.022],[0.26,0.91,-0.012]]],
+ ['srad','Επιπολής κλάδος του κερκιδικού (αισθητικός)','C6-C7','rad',0.0012,null,[[0.236,1.105,-0.018],[0.248,1.06,-0.006],[0.258,1.0,-0.008],[0.264,0.95,0.0],[0.272,0.905,0.012],[0.28,0.88,0.02],[0.288,0.86,0.025]]],
+ ['lspl','Οσφυοϊερό πλέγμα (ρίζες και οσφυοϊερό στέλεχος)','L1-S4',null,0.0022,null,null],
+ ['ilh','Λαγονοϋπογάστριο και λαγονοβουβωνικό νεύρο','L1',null,0.0012,/λαγονοϋπογάστριο|λαγονοβουβωνικό/,[['R:L1'],[0.07,1.03,-0.02],[0.11,0.99,0.0],[0.11,0.94,0.04],[0.08,0.9,0.07],[0.04,0.87,0.08]]],
+ ['fem','Μηριαίο νεύρο','L2-L4',null,0.0024,/Μηριαίο/,[LP.L,[0.065,0.95,0.0],[0.068,0.92,0.018],[0.063,0.895,0.032],[0.066,0.87,0.04],[0.075,0.83,0.045],[0.082,0.76,0.048],[0.085,0.68,0.045]]],
+ ['saph','Σαφηνές νεύρο (αισθητικός κλάδος μηριαίου)','L3-L4','fem',0.0012,null,[[0.066,0.87,0.04],[0.055,0.8,0.04],[0.045,0.7,0.03],[0.045,0.6,0.008],[0.048,0.53,-0.012],[0.045,0.46,-0.02],[0.048,0.36,-0.012],[0.05,0.25,-0.012],[0.052,0.14,-0.01],[0.05,0.085,-0.005]]],
+ ['obt','Θυροειδές νεύρο','L2-L4',null,0.0017,/Θυροειδές|θυροειδές/,[LP.L,[0.045,0.95,-0.03],[0.05,0.92,-0.035],[0.045,0.895,-0.018],[0.04,0.875,-0.002],[0.04,0.83,0.012],[0.04,0.76,0.008],[0.042,0.68,0.0]]],
+ ['sgl','Άνω γλουτιαίο νεύρο','L4-S1',null,0.0015,/Άνω γλουτιαίο/,[LP.LST,[0.06,0.955,-0.08],[0.08,0.955,-0.09],[0.1,0.94,-0.075],[0.12,0.925,-0.05],[0.135,0.905,-0.02]]],
+ ['igl','Κάτω γλουτιαίο νεύρο','L5-S2',null,0.0015,/Κάτω γλουτιαίο/,[LP.SCI,[0.07,0.91,-0.095],[0.08,0.89,-0.11],[0.1,0.87,-0.11]]],
+ ['sci','Ισχιακό νεύρο','L4-S3',null,0.0036,/Ισχιακό|ισχιακό/,[LP.SCI,[0.072,0.905,-0.088],[0.085,0.875,-0.088],[0.092,0.84,-0.08],[0.094,0.78,-0.07],[0.092,0.7,-0.064],[0.087,0.62,-0.058],[0.083,0.56,-0.055]]],
+ ['tib','Κνημιαίο νεύρο','L4-S3','sci',0.0028,/Κνημιαίο|κνημιαίο σκέλος/,[[0.083,0.56,-0.055],[0.079,0.5,-0.056],[0.078,0.45,-0.054],[0.078,0.4,-0.052],[0.073,0.34,-0.05],[0.067,0.28,-0.046],[0.063,0.21,-0.046],[0.058,0.14,-0.052],[0.055,0.095,-0.05],[0.056,0.06,-0.038]]],
+ ['mpl','Έσω πελματιαίο νεύρο','L4-L5','tib',0.0014,/Έσω πελματιαίο/,[[0.056,0.06,-0.038],[0.055,0.03,-0.01],[0.055,0.02,0.03],[0.058,0.015,0.07],[0.06,0.015,0.11]]],
+ ['lpl','Έξω πελματιαίο νεύρο','S1-S2','tib',0.0014,/Έξω πελματιαίο/,[[0.056,0.06,-0.038],[0.065,0.03,-0.01],[0.08,0.02,0.02],[0.09,0.015,0.06],[0.095,0.015,0.1]]],
+ ['cpn','Κοινό περονιαίο νεύρο','L4-S2','sci',0.0022,/Κοινό περονιαίο/,[[0.083,0.56,-0.055],[0.092,0.52,-0.056],[0.102,0.47,-0.052],[0.11,0.43,-0.046],[0.117,0.405,-0.036],[0.116,0.39,-0.022]]],
+ ['dpn','Εν τω βάθει περονιαίο νεύρο','L4-S1','cpn',0.0016,/Εν τω βάθει περονιαίο/,[[0.116,0.39,-0.022],[0.104,0.37,-0.012],[0.098,0.33,-0.006],[0.096,0.26,-0.002],[0.092,0.2,-0.004],[0.085,0.14,-0.001],[0.076,0.095,0.0],[0.078,0.07,0.012],[0.082,0.06,0.04],[0.078,0.045,0.08],[0.075,0.035,0.11]]],
+ ['spn','Επιπολής περονιαίο νεύρο','L5-S1','cpn',0.0015,/Επιπολής περονιαίο/,[[0.116,0.39,-0.022],[0.113,0.34,-0.02],[0.11,0.27,-0.018],[0.104,0.19,-0.012],[0.098,0.13,0.0],[0.096,0.085,0.015],[0.098,0.06,0.045],[0.1,0.045,0.09],[0.1,0.035,0.12]]],
+ ['pud','Αιδοιικό νεύρο','S2-S4',null,0.0014,/Αιδοιικό|αιδοιικό/,[[0.04,0.915,-0.08],[0.05,0.895,-0.09],[0.045,0.87,-0.075],[0.035,0.86,-0.05],[0.025,0.855,-0.02]]]
+];
+// τμήματα πλέγματος (γονέας bpl / lspl)
+const PLEX=[['bpl',['R:C5'],BP.UT],['bpl',['R:C6'],BP.UT],['bpl',['R:C7'],BP.MT],['bpl',['R:C8'],BP.LT],['bpl',['R:T1'],BP.LT],
+ ['bpl',BP.UT,BP.LC],['bpl',BP.MT,BP.LC],['bpl',BP.UT,BP.PC],['bpl',BP.MT,BP.PC],['bpl',BP.LT,BP.PC],['bpl',BP.LT,BP.MC],['bpl',BP.MC,[0.14,1.372,-0.003]],
+ ['lspl',['R:L2'],LP.L],['lspl',['R:L3'],LP.L],['lspl',['R:L4'],LP.L],['lspl',['R:L4'],LP.LST],['lspl',['R:L5'],LP.LST],['lspl',LP.LST,LP.SCI],['lspl',['R:S1'],LP.SCI],['lspl',['R:S2'],LP.SCI],['lspl',['R:S3'],LP.SCI],['lspl',['R:S2'],[0.04,0.915,-0.08]],['lspl',['R:S3'],[0.04,0.915,-0.08]],['lspl',['R:S4'],[0.04,0.915,-0.08]]];
+const rp=p=>p.length===1&&typeof p[0]==='string'?NX(p[0].slice(2)):p;
+const NBY={}; NERVES.forEach(([id,gr,roots,par,r,re,pts])=>{ NBY[id]={id,gr,nm:tr(gr),roots,par,r,re,pts,kids:[],segs:[]}; });
+const rootsTxt=s=>(LANG==='el'?s.replace(/C/g,'Α').replace(/T/g,'Θ').replace(/L/g,'Ο').replace(/S/g,'Ι'):s).replace('-','–');
+Object.values(NBY).forEach(n=>{ if(n.par) NBY[n.par].kids.push(n.id); else if(n.pts&&n.id!=='phr') NBY[/^C|^T/.test(n.roots)?'bpl':'lspl'].kids.push(n.id); });
+PLEX.forEach(([pid,a,b])=>NBY[pid].segs.push([rp(a),rp(b)]));
+const famOf=id=>[id,...NBY[id].kids.flatMap(famOf)];
+// μύες κάθε νεύρου (με τους κλάδους του)
+function musclesOf(id){ const res=new Set(); famOf(id).forEach(k=>{ const re=NBY[k].re; if(re) MUSC.forEach(m=>{ if(re.test(m.nerve)) res.add(m); }); });
+  return [...res]; }
+const nervMat=new THREE.MeshStandardMaterial({color:0xf1cf78, roughness:0.45, emissive:0x3a2a00, emissiveIntensity:0.3});
+const nervSel=new THREE.MeshStandardMaterial({color:0xff8c1a, roughness:0.35, emissive:0xff5a00, emissiveIntensity:0.7});
+const NG=[]; // ομάδες: {id, i0, n}
+let nervMesh=null, nervGeo=null, nervPick=null, nervCur=null;
+{ const geos=[], fats=[]; let io=0;
+  const add=(id,pts,r)=>{ [1,-1].forEach(sg=>{ const P=pts.map(p=>new THREE.Vector3(sg*p[0],p[1],p[2])); const curve=new THREE.CatmullRomCurve3(P,false,'centripetal');
+    const len=curve.getLength(), seg=Math.max(6,Math.round(len/0.006));
+    const g=new THREE.TubeGeometry(curve,seg,r,8,false); const f=new THREE.TubeGeometry(curve,Math.max(4,Math.round(seg/2)),Math.max(0.006,r*2.5),6,false);
+    const n=g.index.count; NG.push({id,i0:io,n,sg}); io+=n; geos.push(g); fats.push([f,id]); }); };
+  NERVES.forEach(([id,,,,r,,pts])=>{ const n=NBY[id]; n.segs.forEach(([a,b])=>add(id,[a,[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2],b],r)); if(pts) add(id,pts.map(rp),r); });
+  // συγχώνευση
+  let nv=0, ni=0; geos.forEach(g=>{ nv+=g.attributes.position.count; ni+=g.index.count; });
+  const pos=new Float32Array(nv*3), nor=new Float32Array(nv*3), idx=new Uint32Array(ni); let vo=0, ii=0;
+  geos.forEach(g=>{ pos.set(g.attributes.position.array,vo*3); nor.set(g.attributes.normal.array,vo*3); const a=g.index.array; for(let k=0;k<a.length;k++) idx[ii+k]=a[k]+vo; vo+=g.attributes.position.count; ii+=a.length; });
+  const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(pos,3)); geo.setAttribute('normal',new THREE.BufferAttribute(nor,3)); geo.setIndex(new THREE.BufferAttribute(idx,1));
+  NG.forEach(gr=>geo.addGroup(gr.i0,gr.n,0));
+  { const pa=geo.attributes.position; weigh(geo,v=>{ const x=pa.getX(v),y=pa.getY(v),z=pa.getZ(v); if(y<0.84&&Math.abs(x)>0.02){ const s=segOf(x,y,z); if(s==='root'||s==='trunk') return 'hip'+(x>=0?'R':'L'); } return null; }); }
+  nervGeo=geo; nervMesh=new THREE.SkinnedMesh(geo,[nervMat,nervSel]); { const rg=rgeoOf(geo); nervMesh.geometry=rg; RGEO.push(rg); } nervMesh.frustumCulled=false; nervMesh.bind(skeleton); G.pn=new THREE.Group(); G.pn.add(nervMesh); scene.add(G.pn);
+  nervPick=new THREE.Group(); fats.forEach(([f,id])=>{ const m=new THREE.Mesh(f,new THREE.MeshBasicMaterial()); m.visible=false; m.userData.nerve=id; nervPick.add(m); }); scene.add(nervPick); }
+function nervClear(){ npStop(); if(!nervCur) return; NG.forEach((g,i)=>{ nervGeo.groups[i].materialIndex=0; }); nervCur=null; if(curId) paintMus(curId); else MUSC.forEach(info=>info.parts.forEach(p=>setMat(p,0))); }
+function nervSelect(id){ if(LES) lesOff(); if(typeof romOff==='function') romOff(); setHash('n='+id); orgUnpick(); clearAttach(); if(PLAY) endPlay(); HOLD=[]; nervClear(); nervCur=id; const fam=new Set(famOf(id)); setTimeout(()=>speakSel('nerve',id),0);
+  NG.forEach((g,i)=>{ if(fam.has(g.id)) nervGeo.groups[i].materialIndex=1; });
+  const ms=musclesOf(id); MUSC.forEach(info=>info.parts.forEach(p=>setMat(p,ms.includes(info)?1:3)));
+  musLabs.clear(); ms.forEach(info=>{ const p=info.parts.find(q=>q.sg>=0)||info.parts[0]; musLabs.add(mkLabel(shortNm(info),'dim mus',p.c)); });
+  const n=NBY[id], names=[...new Set(ms.map(m=>m.nm.split(' – ')[0]))].sort((a,b)=>(/^\d/.test(a)-/^\d/.test(b))||a.localeCompare(b,LANG));
+  nowEl.hidden=false; document.getElementById('nowAgain').hidden=true; nowEl.dataset.idx=-1;
+  nowTxt.innerHTML=`<b>${n.nm}</b> · ${tx('roots')} ${rootsTxt(n.roots)}`+(names.length?` · ${tx('innervates',names.length)}: ${names.slice(0,8).join(tx('sep'))}${names.length>8?' '+tx('andOthersN',names.length-8):''}`:' · '+tx('sensory'))+` <i>· ${tx('nervHint')}</i>`+stChips(stFor('n',id));
+  if(!document.getElementById('lyMus').checked) document.getElementById('lyMus').click();
+  const ag=document.getElementById('nowAgain'); ag.hidden=false; npPlay(id); }
+document.getElementById('nowClose').addEventListener('click',()=>{ nervClear(); });
+
+/* ================= 13γ2. Διαδρομή νεύρου: από τον νωτιαίο μυελό, μέσα από το πλέγμα, ως τους μύες ================= */
+// Γράφος με κατεύθυνση (κεντρικά → περιφερικά): ρίζα (μυελός → τρήμα), τμήματα πλέγματος (PLEX), κλάδοι (NERVES).
+// Για κάθε ρίζα του νεύρου βρίσκουμε τη συντομότερη πορεία ως το νεύρο, π.χ. Α5 → άνω στέλεχος → οπίσθια δεσμίδα → μασχαλιαίο.
+const PLXN=[[BP.UT,'UT'],[BP.MT,'MT'],[BP.LT,'LT'],[BP.LC,'LC'],[BP.PC,'PC'],[BP.MC,'MC'],[LP.L,'L'],[LP.LST,'LST'],[LP.SCI,'SCI']];
+let NPG=null;
+function npGraph(){ if(NPG) return NPG; const N=[];
+  const node=(p,merge)=>{ if(merge) for(let i=0;i<N.length;i++){ const q=N[i].p; if(N[i].m&&(q[0]-p[0])**2+(q[1]-p[1])**2+(q[2]-p[2])**2<0.0045**2) return i; } N.push({p:[p[0],p[1],p[2]],out:[],inn:0,tag:null,m:merge}); return N.length-1; };
+  const link=(i,j,nid)=>{ if(i===j) return; const a=N[i].p, b=N[j].p; N[i].out.push({j,len:Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]),nid}); if(!nid.startsWith('r:')) N[j].inn++; };
+  IDS.forEach(id=>{ const P=ROOT[id].pts; if(!P) return; const ix=P.map((p,k)=>node(k===P.length-1?NX(id):p,k===P.length-1)); for(let k=0;k<ix.length-1;k++) link(ix[k],ix[k+1],'r:'+id); ROOT[id].n0=ix[0]; ROOT[id].nx=ix[ix.length-1]; });
+  PLEX.forEach(([pid,a,b])=>link(node(rp(a),1),node(rp(b),1),pid));
+  NERVES.forEach(([id,,,,,,pts])=>{ if(!pts) return; const ix=pts.map(p=>node(rp(p),1)); NBY[id].nodes=ix; for(let k=0;k<ix.length-1;k++) link(ix[k],ix[k+1],id); });
+  // νεύρα που βγαίνουν κατευθείαν από τις ρίζες (μακρύ θωρακικό Α5–Α7, φρενικό Α3–Α5)
+  NERVES.forEach(([id,,roots,par,,,pts])=>{ if(!pts||par) return; const f=NBY[id].nodes[0]; if(N[f].inn) return; parseRoots(roots).forEach(r=>{ const x=ROOT[r]&&ROOT[r].nx; if(x!=null&&x!==f) link(x,f,id); }); });
+  PLXN.forEach(([p,k])=>{ N[node(p,1)].tag=k; });
+  return NPG=N; }
+function npDijkstra(N,srcs,ok){ const dist=new Float64Array(N.length).fill(Infinity), prev=new Int32Array(N.length).fill(-1), done=new Uint8Array(N.length), q=[];
+  srcs.forEach(s=>{ dist[s]=0; q.push(s); });
+  while(q.length){ let bi=0; for(let k=1;k<q.length;k++) if(dist[q[k]]<dist[q[bi]]) bi=k; const u=q.splice(bi,1)[0]; if(done[u]) continue; done[u]=1;
+    N[u].out.forEach(e=>{ if(!ok(e)) return; const d=dist[u]+e.len; if(d<dist[e.j]-1e-9){ dist[e.j]=d; prev[e.j]=u; q.push(e.j); } }); }
+  return {dist,prev}; }
+function npRoute(id){ const N=npGraph(), fam=new Set(famOf(id)), anc=[]; for(let p=NBY[id].par;p;p=NBY[p].par) anc.unshift(p);
+  const roots=parseRoots(NBY[id].roots).filter(r=>ROOT[r]&&ROOT[r].n0!=null);
+  const own=new Set(); fam.forEach(f=>(NBY[f].nodes||[]).forEach(i=>own.add(i)));
+  const allowR=r=>e=>e.nid.startsWith('r:')?e.nid==='r:'+r:(e.nid==='bpl'||e.nid==='lspl'||e.nid===id||anc.includes(e.nid)||fam.has(e.nid));
+  const E=new Set(), used=[];
+  roots.forEach(r=>{ const {dist,prev}=npDijkstra(N,[ROOT[r].n0],allowR(r)); let best=-1; own.forEach(i=>{ if(dist[i]<Infinity&&(best<0||dist[i]<dist[best])) best=i; }); if(best<0) return; used.push(r);
+    for(let v=best;prev[v]>=0;v=prev[v]) E.add(prev[v]+'>'+v); });
+  // από την είσοδο στο νεύρο προς τα περιφερικά: όλος ο κορμός και οι κλάδοι του
+  fam.forEach(f=>{ const ix=NBY[f].nodes||[]; for(let k=0;k<ix.length-1;k++) E.add(ix[k]+'>'+ix[k+1]); });
+  anc.forEach(a=>{ const ix=NBY[a].nodes||[]; for(let k=0;k<ix.length-1;k++) E.add(ix[k]+'>'+ix[k+1]); });
+  const out=new Map(); E.forEach(k=>{ const [a,b]=k.split('>').map(Number); if(!out.has(a)) out.set(a,[]); out.get(a).push(b); });
+  // χρόνος άφιξης: απόσταση από τον μυελό μέσα στο δέντρο
+  const dist=new Float64Array(N.length).fill(Infinity), q=used.map(r=>ROOT[r].n0); q.forEach(s=>dist[s]=0);
+  for(let it=0;it<N.length&&q.length;it++){ const u=q.shift(); (out.get(u)||[]).forEach(v=>{ const a=N[u].p,b=N[v].p, d=dist[u]+Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]); if(d<dist[v]-1e-9){ dist[v]=d; q.push(v); } }); }
+  // αν ένα κομμάτι του νεύρου δεν «φτάνει» από τις ρίζες (π.χ. γονικό νεύρο χωρίς πορεία), ξεκινά από την αρχή του
+  E.forEach(k=>{ const [a,b]=k.split('>').map(Number); if(dist[a]===Infinity){ dist[a]=0; } });
+  for(let pass=0;pass<4;pass++) E.forEach(k=>{ const [a,b]=k.split('>').map(Number); const A=N[a].p,B=N[b].p, d=dist[a]+Math.hypot(A[0]-B[0],A[1]-B[1],A[2]-B[2]); if(d<dist[b]) dist[b]=d; });
+  const edges=[...E].map(k=>k.split('>').map(Number)).filter(([a,b])=>dist[a]<Infinity&&dist[b]<Infinity);
+  const tags=[...new Set(edges.flatMap(e=>e).filter(i=>N[i].tag).sort((x,y)=>dist[x]-dist[y]).map(i=>N[i].tag))];
+  return {N,edges,dist,roots:used,anc,tags,own}; }
+const npU={front:{value:0},w:{value:0.035}};
+const npMat=new THREE.ShaderMaterial({uniforms:npU,transparent:true,depthWrite:false,depthTest:false,
+  vertexShader:'attribute float d; varying float vd; void main(){ vd=d; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+  fragmentShader:'uniform float front, w; varying float vd; void main(){ float lit=step(vd,front); float x=(front-vd)/w; float band=exp(-x*x); vec3 c=mix(vec3(1.0,0.55,0.12),vec3(1.0,0.97,0.75),band); float a=clamp(lit*0.55+band*0.95,0.0,1.0); if(a<0.02) discard; gl_FragColor=vec4(c,a); }'});
+let NP=null;
+function mergeGeos(gs){ let nv=0, ni=0; gs.forEach(g=>{ nv+=g.attributes.position.count; ni+=g.index.count; });
+  const pos=new Float32Array(nv*3), dd=new Float32Array(nv), idx=new Uint32Array(ni); let vo=0, io=0;
+  gs.forEach(g=>{ pos.set(g.attributes.position.array,vo*3); dd.set(g.attributes.d.array,vo); const a=g.index.array; for(let k=0;k<a.length;k++) idx[io+k]=a[k]+vo; vo+=g.attributes.position.count; io+=a.length; g.dispose(); });
+  const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(pos,3)); geo.setAttribute('d',new THREE.BufferAttribute(dd,1)); geo.setIndex(new THREE.BufferAttribute(idx,1)); return geo; }
+function npStop(){ if(!NP) return; G.pn.remove(NP.mesh); NP.mesh.geometry.dispose(); NP=null; }
+function npPlay(id){ npStop(); const R=npRoute(id); if(!R.edges.length) return; const {N,dist}=R;
+  const geos=[]; [1,-1].forEach(sg=>R.edges.forEach(([a,b])=>{ const A=N[a].p,B=N[b].p, va=new THREE.Vector3(sg*A[0],A[1],A[2]), vb=new THREE.Vector3(sg*B[0],B[1],B[2]);
+    const len=va.distanceTo(vb), seg=Math.max(2,Math.round(len/0.004)), g=new THREE.TubeGeometry(new THREE.LineCurve3(va,vb),seg,0.0034,8,false), n=g.attributes.position.count, d=new Float32Array(n);
+    for(let i=0;i<=seg;i++) for(let j=0;j<=8;j++) d[i*9+j]=dist[a]+(dist[b]-dist[a])*(i/seg);
+    g.setAttribute('d',new THREE.BufferAttribute(d,1)); g.deleteAttribute('normal'); g.deleteAttribute('uv'); geos.push(g); }));
+  const geo=mergeGeos(geos), mesh=new THREE.Mesh(geo,npMat); mesh.renderOrder=22; mesh.frustumCulled=false; G.pn.add(mesh);
+  const maxD=Math.max(...R.edges.map(([a,b])=>dist[b])), dur=RM?0:Math.min(6,Math.max(2.6,maxD/0.28));
+  // κάθε μυς ανάβει όταν το «σήμα» φτάσει στο πιο κοντινό σημείο του νεύρου του
+  const ms=musclesOf(id).map(info=>{ const p=info.parts.find(q=>q.sg>0)||info.parts[0]; let bi=-1, bd=1e9; const fam=famOf(id).filter(f=>info.nerve&&NBY[f].re&&NBY[f].re.test(info.nerve));
+      const cand=new Set(); (fam.length?fam:famOf(id)).forEach(f=>(NBY[f].nodes||[]).forEach(i=>cand.add(i)));
+      cand.forEach(i=>{ if(dist[i]===Infinity) return; const q=N[i].p, e=(q[0]-Math.abs(p.c.x))**2+(q[1]-p.c.y)**2+(q[2]-p.c.z)**2; if(e<bd){ bd=e; bi=i; } });
+      return {info,p,t:bi>=0?dist[bi]+Math.sqrt(bd)*0.5:maxD,lit:0}; }).sort((a,b)=>a.t-b.t);
+  ms.forEach(m=>m.info.parts.forEach(q=>setMat(q,0))); musLabs.clear();
+  NP={id,mesh,R,ms,maxD,dur,t0:performance.now()}; npText();
+  if(!dur) npStep(); }
+function npStep(){ if(!NP) return; const u=NP.dur?Math.min(1,(performance.now()-NP.t0)/1000/NP.dur):1, f=u*(NP.maxD+0.04); npU.front.value=u>=1?1e3:f;
+  NP.ms.forEach(m=>{ if(m.lit===0&&f>=m.t){ m.lit=1; m.at=performance.now(); m.info.parts.forEach(q=>setMat(q,2)); musLabs.add(mkLabel(shortNm(m.info),'dim mus',m.p.c)); }
+    else if(m.lit===1&&(u>=1||performance.now()-m.at>700)){ m.lit=2; m.info.parts.forEach(q=>setMat(q,1)); } });
+  if(u>=1&&NP.ms.every(m=>m.lit===2)) NP.done=true; }
+function npText(){ const R=NP.R, n=NBY[NP.id], arrow=' → ', parts=[];
+  if(R.roots.length) parts.push(rng(R.roots));
+  [['UT','MT','LT'],['LC','PC','MC'],['L','LST'],['SCI']].forEach(lv=>{ const t=lv.filter(k=>R.tags.includes(k)); if(t.length) parts.push(t.map(k=>tx('plx')[k]).join(' + ')); });
+  R.anc.forEach(a=>parts.push(NBY[a].nm)); parts.push(n.nm);
+  if(NP.ms.length) parts.push(tx('npMus'));
+  let el=document.getElementById('npRoute'); if(!el){ el=document.createElement('div'); el.id='npRoute'; el.className='nproute'; nowTxt.appendChild(el); }
+  el.innerHTML=`<b>${tx('npRoute')}:</b> `+parts.map(esc).join(`<span class="ar">${arrow}</span>`); }
+/* ================= 11γ2. Σύνδεσμοι απευθείας (#C5, #m=infraspinatus, #n=rad, #les=n:rad, #case, #quiz) ================= */
+const mslug=info=>info.en?info.en.toLowerCase().replace(/\s+muscles?\b/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''):encodeURIComponent(info.name);
+function setHash(h){ try{ history.replaceState(null,'','#'+h); }catch(e){} if(window.__recNote) window.__recNote(h); }
+function applyHash(h){ h=(h||'').replace(/^#/,''); let v; try{ v=decodeURIComponent(h); }catch(e){ v=h; } if(!v||byId[v]) return false;
+  const [k,...rest]=v.split('='), a=rest.join('=');
+  if(k==='m'){ const info=MUSC.find(i=>mslug(i)===a||mslug(i)===encodeURIComponent(a)); if(!info) return false; const lm=document.getElementById('lyMus'); if(!lm.checked) lm.click();
+    const p=info.parts.find(q=>q.sg>0)||info.parts[0]; focusBox(new THREE.Box3().setFromCenterAndSize(p.c,new THREE.Vector3(0.25,0.25,0.25))); setTimeout(()=>play(info,p.sg||1),RM?0:700); return true; }
+  if(k==='n'&&NBY[a]){ const lp=document.getElementById('lyPN'); if(!lp.checked) lp.click(); nervSelect(a); const n=NBY[a], b=new THREE.Box3(); (n.pts||n.segs.flat()).forEach(q=>b.expandByPoint(v3(rp(q)))); if(!b.isEmpty()) focusBox(b); return true; }
+  if(k==='les'&&/^[nprc]:/.test(a)){ const [t,id]=a.split(':'); if((t==='n'&&(LES_UL.includes(id)||LES_LL.includes(id)))||(t==='p'&&LES_PL[id])||(t==='r'&&LES_R.includes(id))||(t==='c'&&LES_SC.includes(id))){ lesApply(a); return true; } return false; }
+  if(k==='rom'&&ROMBY[a]){ romShow(a); return true; }
+  if(k==='lig'){ try{ if(LIGBY[a]){ ligGo(a); return true; } }catch(e){} return false; }
+  if(k==='print'||k==='maps'){ prnShow(a); return true; }
+  if(k==='rhb'){ rhbShow(a||null); return true; }
+  if(k==='loc'){ locShow(); return true; }
+  if(k==='case'){ caseShow(); return true; } if(k==='test'){ stShow(a); return true; } if(k==='quiz'){ qzShow(true); return true; }
+  return false; }
+function shareUrl(){ const here=/github\.io$|^localhost$|^127\./.test(location.hostname); return (here?location.origin+location.pathname:'https://mariostrouthos-wq.github.io/Anatomy3D/')+location.hash; }
+
+/* ================= 11δ. Προσομοίωση βλάβης: νεύρο, πλέγμα, ρίζα, νωτιαίος μυελός ================= */
+// Οι μονόπλευρες βλάβες φαίνονται στην αριστερή πλευρά του ασθενούς (x>0)· η δεξιά μένει για σύγκριση.
+const NUMBC=new THREE.Color(0x2f7df6);
+var LES=null, LESN=null, lesLast='n:rad';
+const LES_UL=['ax','mc','med','uln','rad','pin','lth','ssc','dsc','tdo','phr'], LES_LL=['fem','obt','sgl','igl','sci','tib','cpn','dpn','spn'];
+const LES_R=['C5','C6','C7','C8','T1','L2','L3','L4','L5','S1'], LES_SC=['C4','C5','C6','C7','T1','T6','T10','L1'];
+const LES_PL={erb:['C5','C6'],klu:['C8','T1'],bpl:['C5','C6','C7','C8','T1']};
+const DISC={C5:'C4-C5',C6:'C5-C6',C7:'C6-C7',C8:'C7-T1',T1:'T1-T2',L2:'L1-L2',L3:'L2-L3',L4:'L3-L4',L5:'L4-L5',S1:'L5-S1'};
+const discTxt=k=>DISC[k].split('-').map(GR).join('–');
+const LES_DIR={back:[0.3,0.15,-1],side:[1,0.12,0.25],front:[0.3,0.12,1]};
+const LES_VIEW={rad:'back',pin:'back',lth:'back',ssc:'back',dsc:'back',tdo:'back',ax:'side',sgl:'back',igl:'back',sci:'back',tib:'back',cpn:'side',spn:'side','r:C7':'back','r:S1':'back'};
+const plRng=rs=>GR(rs[0])+'–'+GR(rs[rs.length-1]);
+// αισθητική περιοχή κάθε νεύρου πάνω στο δέρμα (προσέγγιση, όπως τα δερμοτόμια)
+function skinNerve(x,y,z,part,ny,nz){ const P=[x,y,z];
+  switch(part){
+    case 'thumb': return nz>0?'med':'srad';
+    case 'palm': case 'fing': { const dx=x-0.262; if(dx<-0.018) return 'uln'; if(nz>0) return 'med'; return part==='fing'&&y<0.745?'med':'srad'; }
+    case 'farm': { const {phi}=segParam(P,ARM.E,ARM.W), c=Math.cos(phi); if(phi>-125*deg&&phi<-55*deg) return 'rad'; if(c>0.2) return 'mc'; if(c<-0.3) return 'bpl'; return null; }
+    case 'uarm': { const {t,phi}=segParam(P,ARM.S,ARM.E), c=Math.cos(phi); if(c>0.2&&t<0.5) return 'ax'; if(c>0.2||(phi>-135*deg&&phi<-45*deg)) return 'rad'; if(c<-0.3) return 'bpl'; return null; }
+    case 'delt': return y<1.395?'ax':null;
+    case 'thigh': { const {t,phi}=segParam(P,LEG.H,LEG.K); if(Math.cos(phi)<-0.6&&t>0.25&&t<0.65) return 'obt'; if(Math.sin(phi)>0.4) return t>0.1?'fem':'ilh'; return null; }
+    case 'leg': case 'calf': { const {t,phi}=segParam(P,LEG.K,LEG.A); if(Math.cos(phi)<-0.35) return 'saph'; if(phi<-35*deg) return t>0.45?'tib':null; return t<0.35?'cpn':'spn'; }
+    case 'foot': case 'heel': { const dx=x-(0.073+(z+0.06)*0.205);
+      if(part==='heel'||z<-0.03) return 'tib'; if(ny<-0.55) return dx<0?'mpl':'lpl';
+      if(dx<-0.02&&z<0.05) return 'saph'; if(dx>0.02) return 'tib'; if(z>0.075&&dx>-0.017&&dx<0.002) return 'dpn'; return 'spn'; }
+    case 'pelvis': case 'abd': return z>0.02&&y<0.95&&y>0.86&&x>0.02?'ilh':null;
+  }
+  return null; }
+let terA=null, terPos=null;
+function TER(){ if(terPos===posA) return terA; terPos=posA; terA=new Array(posA.count).fill(null);
+  for(let v=0;v<posA.count;v++){ const x=posA.getX(v); if(x<=0.001) continue; const y=posA.getY(v), z=posA.getZ(v); nearestPart(x,y,z); terA[v]=skinNerve(x,y,z,PART,nrmA.getY(v),nrmA.getZ(v)); }
+  return terA; }
+const lesTitle=key=>{ const [k,id]=key.split(':');
+  if(k==='n') return NBY[id].nm; if(k==='p') return tx({erb:'lesErb',klu:'lesKlu',bpl:'lesBplAll'}[id],plRng(LES_PL[id]));
+  if(k==='r') return tx('lesRootOpt',GR(id)); return tx('lesCordOpt',GR(id)); };
+function lesInfo(key){ const [k,id]=key.split(':'), C=tx('les');
+  if(k==='n'||k==='p'){ const c=C[id]; return {cause:c[0],sign:c[1],sens:c[2]||tx('lesNoSens'),refl:c[3]||tx('lesReflNone'),note:tx('lesSide')}; }
+  if(k==='r'){ const d=byId[id]; return {cause:tx('lesRootCause',discTxt(id)),sign:tx('lesRootSign',d.move),sens:tx('lesRootSens',d.gr,d.derm),refl:d.reflex&&d.reflex!=='—'?tx('lesRootRefl',d.reflex):tx('lesReflNone'),note:tx('lesRootNote')+' '+tx('lesSide')}; }
+  const li=IDS.indexOf(id); let sign=tx('lesCordSign',li<IDS.indexOf('T1')?tx('lesTetra'):tx('lesParapl'),GR(id));
+  if(li<=IDS.indexOf('C4')) sign+=' '+tx('lesCordDia'); if(li<=IDS.indexOf('T6')) sign+=' '+tx('lesCordAD');
+  return {cause:tx('lesCordCause'),sign,sens:tx('lesCordSens',GR(id)),refl:tx('lesCordRefl'),note:''}; }
+function lesNames(set){ const a=[...new Set([...set].map(shortNm))].sort((x,y)=>(/^\d/.test(x)-/^\d/.test(y))||x.localeCompare(y,LANG));
+  if(!a.length) return esc(tx('lesNone')); const more=a.length>30?`<li>${esc(tx('andOthersN',a.length-30))}</li>`:'';
+  return `<ul class="mus">${a.slice(0,30).map(n=>`<li>${esc(n)}</li>`).join('')}${more}</ul>`; }
+function lesOff(){ if(!LES) return; if(LES[0]==='l') locHide(); LES=null; LESN=null; lesBtn.setAttribute('aria-pressed','false');
+  NG.forEach((g,i)=>{ nervGeo.groups[i].materialIndex=0; }); musLabs.clear(); }
+function lesExit(){ if(LMODE==='quiz'&&QZ.deep&&peel>=2) setPeel(0); lesOff(); nowEl.hidden=true; const c=window.currentRoot(); if(c) select(c); }
+function lesApply(key,quiet){ if(!/^[nprc]:/.test(key)) return; if(typeof romOff==='function') romOff(); orgUnpick(); clearAttach(); if(PLAY) endPlay(); HOLD=[]; nervClear();
+  const [k,id]=key.split(':'); LES=key; if(!quiet){ lesLast=key; locHide(); } lesBtn.setAttribute('aria-pressed','true');
+  const para=new Set(), weak=new Set(); let bil=false, numb=()=>false, nfam=null;
+  if(k==='n'){ musclesOf(id).forEach(m=>para.add(m)); const f=new Set(famOf(id)), T=TER(); numb=v=>T[v]!=null&&f.has(T[v]); nfam=f; }
+  else if(k==='p'){ const rs=LES_PL[id]; musclesOf('bpl').forEach(m=>{ const n=m.roots.filter(r=>rs.includes(r)).length; if(n) (n===m.roots.length?para:weak).add(m); });
+    const ls=new Set(rs.map(r=>IDS.indexOf(r))); numb=v=>ls.has(LAB[v]); nfam=new Set(['bpl']); }
+  else if(k==='r'){ MUSC.forEach(m=>{ if(m.roots.includes(id)) weak.add(m); }); const li=IDS.indexOf(id); numb=v=>LAB[v]===li; }
+  else { bil=true; const li=IDS.indexOf(id); MUSC.forEach(m=>{ if(!m.roots.length) return; const n=m.roots.filter(r=>IDS.indexOf(r)>li).length; if(n) (n===m.roots.length?para:weak).add(m); }); numb=v=>LAB[v]>li; }
+  // μύες
+  const box=new THREE.Box3(); musLabs.clear();
+  MUSC.forEach(info=>info.parts.forEach(p=>{ const side=bil||p.sg>0, half=!bil&&p.sg===0; let mi=0;
+    if(para.has(info)) mi=side?4:half?5:0; else if(weak.has(info)) mi=side||half?5:0; setMat(p,mi); if(mi&&!bil) box.expandByPoint(p.c); }));
+  if(!bil&&para.size+weak.size<=16) [...para,...weak].forEach(info=>{ const p=info.parts.find(q=>q.sg>0)||info.parts[0]; musLabs.add(mkLabel(shortNm(info),'dim mus',p.c)); });
+  // δέρμα
+  LESN=new Uint8Array(posA.count); let nn=0;
+  for(let v=0;v<posA.count;v++){ if((bil||posA.getX(v)>0.001)&&numb(v)){ LESN[v]=1; nn++; if(!bil&&nn%7===0) box.expandByPoint(new THREE.Vector3(posA.getX(v),posA.getY(v),posA.getZ(v))); } }
+  // νεύρα και ρίζες
+  NG.forEach((g,i)=>{ nervGeo.groups[i].materialIndex=nfam&&nfam.has(g.id)&&g.sg===1?1:0; });
+  G.path.clear(); dynLabs.clear(); pulse=[]; D.forEach(o=>ROOT[o.id].meshes.forEach(m=>{ m.material=nerveM; }));
+  if(k==='r'){ const col=new THREE.Color(HEX[byId[id].reg]); ROOT[id].meshes.forEach(m=>{ m.material=selM(col); }); }
+  paint();
+  ['lyMus','lySkin'].forEach(i=>{ const el=document.getElementById(i); if(!el.checked) el.click(); });
+  if(nfam&&!document.getElementById('lyPN').checked) document.getElementById('lyPN').click();
+  if(quiet===2){} else if(bil) flyTo(v3(VIEWS.front[0]),v3(VIEWS.front[1]));
+  else if(!box.isEmpty()){ const c=box.getCenter(new THREE.Vector3()), dist=Math.min(3.2,Math.max(0.5,box.getSize(new THREE.Vector3()).length()*1.9+0.25));
+    flyTo(c,c.clone().addScaledVector(v3(LES_DIR[LES_VIEW[id]||LES_VIEW[key]||'front']).normalize(),dist)); }
+  // κείμενα
+  const t=lesTitle(key), I=lesInfo(key);
+  nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true;
+  nowTxt.innerHTML=`<b>${esc(t)}</b> · ${tx('lesNow',para.size,weak.size)}${nn?` · <span class="numb">${tx('lesNumbNow')}</span>`:''}`;
+  if(quiet) return {t,I,para,weak,nn};
+  LMODE='sim'; setHash('les='+key); renderLes(key,para,weak,I);
+  if(voiceOn&&!LN&&spkReady) say([clean(t)+'.',clean(I.sign),nn?clean(I.sens):'',clean(I.refl)].filter(Boolean)); }
+const lesHead=()=>`<div class="les-h"><h3>🩺 ${tx('pracH')}</h3><button class="nb" id="lesX" aria-label="${tx('lesExit')}">✕</button></div>
+  <div class="les-tabs" role="tablist"><button type="button" role="tab" data-m="loc" aria-selected="${LMODE==='loc'}">🧭 ${tx('lzTab')}</button><button type="button" role="tab" data-m="sim" aria-selected="${LMODE==='sim'}">${tx('lesTabSim')}</button><button type="button" role="tab" data-m="case" aria-selected="${LMODE==='case'}">${tx('lesTabCase')}</button><button type="button" role="tab" data-m="quiz" aria-selected="${LMODE==='quiz'}">${tx('qzTab')}</button><button type="button" role="tab" data-m="test" aria-selected="${LMODE==='test'}">🧪 ${tx('stTab')}</button></div>`;
+const lesLegend=()=>`<div class="les-lg"><span><i style="background:#5b6472"></i>${tx('lgPara')}</span><span><i style="background:#f2a03d"></i>${tx('lgWeak')}</span><span><i style="background:#2f7df6"></i>${tx('lgNumb')}</span></div>`;
+const lesBody=(I,para,weak)=>`<div class="move"><div class="lbl">${tx('lesSign')}</div><div class="txt">${esc(I.sign)}</div></div>
+  <dl class="facts">
+    <div class="fact wide"><dt class="lbl">${tx('lesCause')}</dt><dd>${esc(I.cause)}</dd></div>
+    <div class="fact"><dt class="lbl">${tx('lesSens')}</dt><dd>${esc(I.sens)}</dd></div>
+    <div class="fact"><dt class="lbl">${tx('lesRefl')}</dt><dd>${esc(I.refl)}</dd></div>
+    <div class="fact wide"><dt class="lbl">${tx('lesPara')} (${para.size})</dt><dd>${lesNames(para)}</dd></div>
+    <div class="fact wide"><dt class="lbl">${tx('lesWeak')} (${weak.size})</dt><dd>${lesNames(weak)}</dd></div>
+  </dl>${I.note?`<div class="note"><span class="lbl">${tx('lblNote')}</span>${esc(I.note)}</div>`:''}`;
+function lesWire(el){ el.querySelector('#lesX').onclick=lesExit;
+  el.querySelectorAll('.les-tabs button').forEach(b=>b.onclick=()=>{ if(b.dataset.m===LMODE) return; if(LMODE==='loc') locHide(); if(b.dataset.m==='loc') locShow(); else if(b.dataset.m==='case') caseShow(); else if(b.dataset.m==='quiz') qzShow(); else if(b.dataset.m==='test') stShow(); else lesApply(lesLast); }); }
+function renderLes(key,para,weak,I){ const el=document.getElementById('detail');
+  const opt=k=>`<option value="${k}"${k===key?' selected':''}>${esc(lesTitle(k))}</option>`, grp=(lbl,ks)=>`<optgroup label="${esc(lbl)}">${ks.map(opt).join('')}</optgroup>`;
+  el.innerHTML=lesHead()+`
+  <label class="les-sel"><span>${tx('lesPick')}</span><select id="lesSel">${grp(tx('lesGrpUL'),LES_UL.map(i=>'n:'+i))}${grp(tx('lesGrpPl'),['p:erb','p:klu','p:bpl'])}${grp(tx('lesGrpLL'),LES_LL.map(i=>'n:'+i))}${grp(tx('lesGrpR'),LES_R.map(i=>'r:'+i))}${grp(tx('lesGrpSC'),LES_SC.map(i=>'c:'+i))}</select></label>
+  ${lesLegend()}${lesBody(I,para,weak)}`;
+  lesWire(el); el.querySelector('#lesSel').onchange=e=>lesApply(e.target.value); }
+
+/* ================= 11ε0. Πρόοδος και επανάληψη (Leitner): ό,τι απαντάς λάθος ξανάρχεται σύντομα ================= */
+// αποθηκεύεται μόνο σε αυτή τη συσκευή· κλειδιά: ελληνικό όνομα μυός (ίδιο σε όλες τις γλώσσες) και αριθμός σεναρίου
+const PRG=(()=>{ let d=null; try{ d=JSON.parse(localStorage.getItem('v3dProg')); }catch(e){} d=d&&typeof d==='object'?d:{}; d.q=d.q||{}; d.c=d.c||{}; return d; })();
+const prgSave=()=>{ try{ localStorage.setItem('v3dProg',JSON.stringify(PRG)); }catch(e){} };
+const PRG_IV=[0,6e5,864e5,2592e5,6048e5]; // 0, 10 λεπτά, 1, 3 και 7 ημέρες
+function prgRec(kind,key,ok){ const m=PRG[kind], r=m[key]||(m[key]={n:0,ok:0,b:0,d:0}); r.n++; if(ok){ r.ok++; r.b=Math.min(4,r.b+1); } else r.b=0; r.d=Date.now()+PRG_IV[r.b]; prgSave(); }
+// σειρά: λάθη που ήρθε η ώρα τους → επαναλήψεις που ήρθε η ώρα τους → καινούργια → τα υπόλοιπα
+function prgPick(items,kind,keyOf,avoid){ const now=Date.now(), m=PRG[kind], G=[[],[],[],[]];
+  items.forEach(i=>{ if(avoid&&avoid.includes(i)&&items.length>avoid.length) return; const r=m[keyOf(i)]; G[!r?2:r.d>now?3:r.b===0?0:1].push(i); });
+  if(G[0].length&&G[2].length&&Math.random()<0.3) return G[2][Math.floor(Math.random()*G[2].length)];
+  const g=G.find(a=>a.length)||items; return g[Math.floor(Math.random()*g.length)]; }
+const prgDueWrong=(items,kind,keyOf)=>items.filter(i=>{ const r=PRG[kind][keyOf(i)]; return r&&r.b===0; });
+function prgHtml(kind){ let rows='', tot='';
+  if(kind==='q'){ const V=qzVisible(); const regs=[['all',tx('allBody')],...LREG].map(([k,nm])=>{ const L=[...V].filter(i=>k==='all'||regionOf(i)===k); if(!L.length) return '';
+      let n=0,ok=0,le=0; L.forEach(i=>{ const r=PRG.q[i.name]; if(r){ n+=r.n; ok+=r.ok; if(r.b>=2) le++; } }); const pc=Math.round(le/L.length*100);
+      return `<tr${k==='all'?' class="all"':''}><td>${k==='all'?`<b>${esc(nm)}</b>`:esc(nm)}</td><td>${n?`${ok}/${n}`:'–'}</td><td><span class="prg-bar"><i style="width:${pc}%"></i></span> ${le}/${L.length}</td></tr>`; }).join('');
+    rows=regs; tot=prgDueWrong([...V],'q',i=>i.name).length; }
+  else { let le=0,n=0,ok=0; CASES.forEach((_,i)=>{ const r=PRG.c[i]; if(r){ n+=r.n; ok+=r.ok; if(r.b>=1) le++; } });
+    rows=`<tr class="all"><td><b>${tx('lesTabCase')}</b></td><td>${n?`${ok}/${n}`:'–'}</td><td><span class="prg-bar"><i style="width:${Math.round(le/CASES.length*100)}%"></i></span> ${le}/${CASES.length}</td></tr>`;
+    tot=prgDueWrong(CASES.map((_,i)=>i),'c',i=>i).length; }
+  return `<details class="prg"${PRG_OPEN?' open':''}><summary>${tx('prgH')}</summary>
+  <table><thead><tr><th>${tx('qzReg')}</th><th>${tx('prgOk')}</th><th>${tx(kind==='q'?'prgLearnt':'prgSolved')}</th></tr></thead><tbody>${rows}</tbody></table>
+  <p class="prg-n">${tx('prgDue',tot)}</p><p class="prg-n">${tx('prgNote')}</p><button type="button" class="case-o prg-reset" id="prgReset">${tx('prgReset')}</button></details>`; }
+var PRG_OPEN=false;
+function prgWire(el,again){ const d=el.querySelector('details.prg'); if(!d) return; d.ontoggle=()=>{ PRG_OPEN=d.open; };
+  const b=el.querySelector('#prgReset'); b.onclick=()=>{ if(!b.dataset.sure){ b.dataset.sure=1; b.textContent=tx('prgSure'); return; } PRG.q={}; PRG.c={}; prgSave(); again(); }; }
+
+/* ================= 11ε. Κλινικά σενάρια: συμπτώματα → πού είναι η βλάβη → εξήγηση στο 3D ================= */
+// [σωστή βλάβη, τρεις παγίδες]· τα κείμενα (περιστατικό, κλειδί) στο tx('cases') με την ίδια σειρά
+const CASES=[['n:rad','r:C7','n:pin','n:uln'],['n:med','n:uln','r:C6','p:klu'],['n:uln','r:C8','n:med','p:klu'],['n:ax','n:ssc','r:C5','p:erb'],
+ ['n:lth','n:dsc','n:ssc','n:ax'],['p:erb','p:klu','n:ax','n:mc'],['p:klu','n:uln','r:C8','p:erb'],['r:C6','n:mc','n:med','r:C7'],['r:C7','n:rad','r:C6','r:C8'],
+ ['n:cpn','r:L5','n:sci','n:dpn'],['r:L5','n:cpn','r:S1','r:L4'],['r:S1','n:tib','r:L5','n:sci'],['r:L4','n:fem','r:L3','r:L5'],['n:fem','r:L4','n:obt','r:L3'],
+ ['n:sgl','n:igl','n:sci','r:L5'],['c:C6','c:C5','c:C7','r:C6'],['c:T10','c:T6','c:L1','c:T1']];
+var LMODE='sim', CS={order:null,i:0,ok:0,done:0,ans:null,opts:null};
+const shuf=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+function caseNeutral(){ if(typeof romOff==='function') romOff(); orgUnpick(); clearAttach(); if(PLAY) endPlay(); HOLD=[]; nervClear(); musLabs.clear(); G.path.clear(); dynLabs.clear(); pulse=[];
+  MUSC.forEach(info=>info.parts.forEach(p=>setMat(p,0))); NG.forEach((g,i)=>{ nervGeo.groups[i].materialIndex=0; });
+  D.forEach(o=>ROOT[o.id].meshes.forEach(m=>{ m.material=nerveM; })); LESN=new Uint8Array(posA.count); paint();
+  ['lyMus','lySkin'].forEach(i=>{ const el=document.getElementById(i); if(!el.checked) el.click(); }); flyTo(v3(VIEWS.front[0]),v3(VIEWS.front[1])); }
+function caseShow(){ CS.last=CS.last||[]; const ci=prgPick(CASES.map((_,i)=>i),'c',i=>i,CS.last); CS.last.push(ci); if(CS.last.length>4) CS.last.shift(); CS.n=(CS.n||0)+1; CS.cur=ci;
+  const c=CASES[ci], T=tx('cases')[ci];
+  LES='q:'+ci; LMODE='case'; setHash('case'); lesBtn.setAttribute('aria-pressed','true'); CS.ans=null; CS.opts=shuf(c); caseNeutral();
+  nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true; nowTxt.innerHTML=`<b>${tx('caseQ')}</b> · <i>${tx('caseHint')}</i>`;
+  renderCase(ci); if(voiceOn&&!LN&&spkReady) say([T[0],tx('caseQ')]); }
+function renderCase(ci){ const el=document.getElementById('detail'), c=CASES[ci], T=tx('cases')[ci], a=CS.ans;
+  let res='';
+  if(a){ const ok=a===c[0];
+    res=`<div class="case-res ${ok?'ok':'bad'}" role="status"><b>${ok?tx('qRight'):tx('caseWrong',esc(lesTitle(c[0])))}</b> ${esc(T[1])}</div>
+    ${lesLegend()}${lesBody(CS.info.I,CS.info.para,CS.info.weak)}`; }
+  el.innerHTML=lesHead()+`<div class="case-top"><span>${tx('qzN',CS.n)}</span><span>${tx('caseScore',CS.ok,CS.done)}</span></div>
+  <div class="move case-v"><div class="lbl">${tx('casePt')}</div><div class="txt">${esc(T[0])}</div></div>
+  <div class="lbl case-ql">${tx('caseQ')}</div>
+  <div class="case-opts">${CS.opts.map(k=>`<button type="button" class="case-o${a?(k===c[0]?' ok':k===a?' bad':''):''}" data-k="${k}"${a?' disabled':''}>${esc(lesTitle(k))}</button>`).join('')}</div>
+  ${res}${a?`<button type="button" class="vb case-next" id="caseNext">${tx('caseNext')}</button>`:''}${prgHtml('c')}`;
+  lesWire(el); prgWire(el,()=>renderCase(ci));
+  el.querySelectorAll('.case-o').forEach(b=>b.onclick=()=>caseAnswer(ci,b.dataset.k));
+  const nx=el.querySelector('#caseNext'); if(nx) nx.onclick=()=>{ CS.i++; caseShow(); el.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'}); }; }
+function caseAnswer(ci,k){ if(CS.ans) return; const c=CASES[ci], ok=k===c[0]; CS.ans=k; CS.done++; if(ok) CS.ok++; prgRec('c',ci,ok);
+  CS.info=lesApply(c[0],true); LES='q:'+ci; renderCase(ci);
+  if(voiceOn&&!LN&&spkReady) say([ok?tx('qRight'):clean(tx('caseWrong',lesTitle(c[0]))),clean(tx('cases')[ci][1])]); }
+/* ================= 11στ. Κουίζ «Βρες στο 3D»: δείξε τον μυ πάνω στο μοντέλο ================= */
+var QZ={reg:'all',n:0,ok:0,done:0,target:null,tries:0,state:'ask',vis:null,last:[]};
+// ποιοι μύες φαίνονται από έξω (ακτίνες από εμπρός, πίσω και τα πλάγια)· οι βαθιοί δεν μπαίνουν στο κουίζ
+// οι σχηματικοί μύες μπαίνουν μόνο αν έχουν πραγματικό σχήμα (φύλλο πάνω στο δέρμα ή στο οστό)
+const qzOk=i=>!i.sch||i.parts.every(p=>MU.info[p.gi].sch&&MU.info[p.gi].sch.patch);
+function qzScan(){ const cnt=new Map(), bvh=MU.geo.boundsTree, bb=BN.geo.boundsTree, r=new THREE.Ray(), st=0.012;
+  const shoot=(o,d)=>{ r.origin.set(o[0],o[1],o[2]); r.direction.set(d[0],d[1],d[2]); const h=bvh.raycastFirst(r,THREE.DoubleSide); if(!h) return; const hb=bb.raycastFirst(r,THREE.DoubleSide); if(hb&&hb.distance<h.distance) return; const p=partOfFace(h.faceIndex); if(p) cnt.set(p.info,(cnt.get(p.info)||0)+1); };
+  for(let y=0.02;y<1.8;y+=st){ for(let x=-0.4;x<=0.4;x+=st){ shoot([x,y,2],[0,0,-1]); shoot([x,y,-2],[0,0,1]); } for(let z=-0.2;z<=0.2;z+=st){ shoot([2,y,z],[-1,0,0]); shoot([-2,y,z],[1,0,0]); } }
+  return cnt; }
+function qzVisible(){ if(QZ.vis) return QZ.vis; const cnt=qzLevel(0); QZ.vis=new Set(MUSC.filter(i=>qzOk(i)&&((cnt.get(i)||0)>=12||/^Πλατύς ραχιαίος/.test(i.name)))); return QZ.vis; }
+// ορατότητα σε κάθε βάθος του ρυθμιστικού (0 όλοι, 2 χωρίς επιφανειακούς, 3 μόνο οι εν τω βάθει)· οι κρυμμένοι από τον χρήστη δεν μετράνε
+function qzLevel(l){ const sp=peel, sh=MHID; peel=l; MHID=new Set(); applyPeel(); const c=qzScan(); peel=sp; MHID=sh; applyPeel(); return c; }
+// «Και εν τω βάθει»: κάθε μυς παίρνει το μικρότερο βάθος στο οποίο φαίνεται
+function qzDeepMap(){ if(QZ.dm) return QZ.dm; const V=qzVisible(), m=new Map(); V.forEach(i=>m.set(i,0));
+  [2,3].forEach(l=>{ const c=qzLevel(l); MUSC.forEach(i=>{ if(qzOk(i)&&!m.has(i)&&(c.get(i)||0)>=10&&layerOf(i)>=l) m.set(i,l); }); }); QZ.dm=m; return m; }
+function setPeel(l){ peelEl.value=l; peelEl.dispatchEvent(new Event('input')); }
+const qzRec=ok=>{ if(QZ.rec) return; QZ.rec=1; prgRec('q',QZ.target.name,ok); };
+const qzPool=()=>{ const V=QZ.deep?qzDeepMap():qzVisible(); return MUSC.filter(i=>V.has(i)&&(QZ.reg==='all'||regionOf(i)===QZ.reg)); };
+function qzNext(){ const pool=qzPool(); QZ.tries=0; QZ.rec=0; QZ.state='ask'; if(!pool.length){ QZ.target=null; return; }
+  let P=pool; if(QZ.wrongOnly){ const W=prgDueWrong(pool,'q',i=>i.name); if(!W.length){ QZ.target=null; QZ.noWrong=true; return; } P=W; } QZ.noWrong=false;
+  QZ.target=prgPick(P,'q',i=>i.name,QZ.last);
+  QZ.last.push(QZ.target); if(QZ.last.length>Math.min(8,pool.length-1)) QZ.last.shift(); QZ.n++; qzDepth(); }
+function qzDepth(){ mhClear(); const l=QZ.deep&&QZ.target?qzDeepMap().get(QZ.target)||0:0; const want=l>=2?l:1; if(QZ.deep||peel>=2){ if(peel!==want) setPeel(want); } }
+function qzShow(fresh){ LES='z:'; LMODE='quiz'; setHash('quiz'); lesBtn.setAttribute('aria-pressed','true'); caseNeutral();
+  const sk=document.getElementById('lySkin'); if(sk.checked) sk.click();
+  if(fresh||!QZ.target) qzNext(); qzRender(); qzSay(); }
+function qzSay(){ if(!QZ.target){ nowTxt.innerHTML=esc(tx(QZ.noWrong?'prgNoWrong':'qzNone')); return; }
+  nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true;
+  nowTxt.innerHTML=`<b>${esc(tx('qzAsk',QZ.target.nm))}</b> · <i>${tx('qzHint')}</i>`;
+  if(voiceOn&&!LN&&spkReady) say(clean(tx('qzAsk',QZ.target.nm))); }
+function qzMark(info,mi){ info.parts.forEach(p=>setMat(p,mi)); }
+function qzReveal(){ const t=QZ.target, p=t.parts.find(q=>q.sg>0)||t.parts[0]; qzMark(t,2); musLabs.clear(); musLabs.add(mkLabel(shortNm(t),'dim mus',p.c));
+  focusBox(new THREE.Box3().setFromCenterAndSize(p.c,new THREE.Vector3(0.28,0.28,0.28))); }
+function qzTap(mp){ if(QZ.state!=='ask'||!QZ.target) return; const t=QZ.target, ok=mp.info===t||shortNm(mp.info)===shortNm(t);
+  if(ok){ QZ.state='done'; QZ.done++; if(!QZ.tries) QZ.ok++; qzRec(!QZ.tries); qzReveal(); QZ.msg=['ok',tx('qzRight',t.nm)]; }
+  else { QZ.tries++; qzRec(false); MUSC.forEach(i=>{ if(i!==t) qzMark(i,0); }); qzMark(mp.info,4); QZ.msg=['bad',tx('qzNo',mp.info.nm)]; if(QZ.tries>=3){ QZ.state='done'; QZ.done++; qzReveal(); QZ.msg=['bad',tx('qzNo',mp.info.nm)+' '+tx('qzShown',t.nm)]; } }
+  qzRender(); if(voiceOn&&!LN&&spkReady) say(clean(QZ.msg[1])); }
+function qzRender(){ const el=document.getElementById('detail'), t=QZ.target, m=QZ.msg&&QZ.state!=='ask'||QZ.tries?QZ.msg:null;
+  const opts=`<option value="all"${QZ.reg==='all'?' selected':''}>${tx('allBody')}</option>`+LREG.map(([k,n])=>`<option value="${k}"${QZ.reg===k?' selected':''}>${n}</option>`).join('');
+  el.innerHTML=lesHead()+`<label class="les-sel"><span>${tx('qzReg')}</span><select id="qzReg">${opts}</select></label>
+  <div class="case-top"><span>${tx('qzN',QZ.n)}</span><span>${tx('caseScore',QZ.ok,QZ.done)}</span></div>
+  <label class="les-chk"><input type="checkbox" id="qzWrong"${QZ.wrongOnly?' checked':''}> ${tx('prgWrongOnly')}</label>
+  <label class="les-chk"><input type="checkbox" id="qzDeep"${QZ.deep?' checked':''}> ${tx('qzDeep')}</label>
+  ${t?`<div class="move case-v"><div class="lbl">${tx('qzTab')}</div><div class="txt">${esc(tx('qzAsk',t.nm))}</div><div class="qz-h">${tx('qzHint')}</div></div>`:`<p>${tx(QZ.noWrong?'prgNoWrong':'qzNone')}</p>`}
+  ${m?`<div class="case-res ${m[0]}" role="status">${esc(m[1])}</div>`:''}
+  ${t&&QZ.state==='done'?`<div class="note"><span class="lbl">${esc(t.nm)}</span>${esc(t.actT)}${t.roots.length?' · '+tx('roots')+' '+rng(t.roots):''} · ${esc(t.nerveT)}</div>`:''}
+  <div class="qz-b">${t&&QZ.state==='ask'?`<button type="button" class="case-o" id="qzShow">${tx('qzShowMe')}</button>`:''}<button type="button" class="vb case-next" id="qzNext">${tx('qzNext')}</button></div>${prgHtml('q')}`;
+  lesWire(el); prgWire(el,qzRender); el.querySelector('#qzWrong').onchange=e=>{ QZ.wrongOnly=e.target.checked; QZ.msg=null; qzShow(true); }; el.querySelector('#qzDeep').onchange=e=>{ QZ.deep=e.target.checked; QZ.msg=null; QZ.last=[]; qzShow(true); };
+  el.querySelector('#qzReg').onchange=e=>{ QZ.reg=e.target.value; QZ.last=[]; QZ.msg=null; qzShow(true); };
+  const sh=el.querySelector('#qzShow'); if(sh) sh.onclick=()=>{ QZ.state='done'; QZ.done++; qzRec(false); qzReveal(); QZ.msg=['bad',tx('qzShown',t.nm)]; qzRender(); };
+  el.querySelector('#qzNext').onclick=()=>{ QZ.msg=null; MUSC.forEach(i=>qzMark(i,0)); musLabs.clear(); qzNext(); qzRender(); qzSay(); flyTo(v3(VIEWS.front[0]),v3(VIEWS.front[1])); }; }
+/* ================= 11ζ. Κλινικά ειδικά τεστ: εκτέλεση, θετικό εύρημα, διαγνωστική αξία, δομές στο 3D ================= */
+// [id, περιοχή, δομές στο 3D (r: ρίζα, n: νεύρο, m: αρχή ονόματος μυός, j: άρθρωση), όψη, Sn, Sp, πηγή]· τα κείμενα στο tests/<γλώσσα>.js
+const STESTS=[
+ ['spur','neck',['r:C5','r:C6','r:C7','r:C8'],'back',.50,.86,'Wainner 2003'],['dist','neck',['r:C5','r:C6','r:C7','r:C8'],'back',.44,.90,'Wainner 2003'],
+ ['abdr','neck',['r:C5','r:C6','m:Υπερακάνθιος'],'back',.17,.92,'Wainner 2003'],['ultta','neck',['n:med','r:C5','r:C6','r:C7'],'front',.97,.22,'Wainner 2003'],
+ ['uttr','neck',['n:rad','n:srad'],'back'],['uttu','neck',['n:uln','r:C8','r:T1'],'front'],
+ ['adson','neck',['m:Πρόσθιος σκαληνός','m:Μέσος σκαληνός','n:bpl'],'front',.79,.76,'Gillard 2001'],['roos','neck',['n:bpl','m:Ελάσσων θωρακικός','m:Πρόσθιος σκαληνός'],'front',.84,.30,'Gillard 2001'],
+ ['hoff','neck',['r:C6','r:C7','r:C8','m:Εν τω βάθει καμπτήρας των δακτ','m:Μακρός καμπτήρας του αντίχειρα'],'front',.58,.78,'Glaser 2001'],
+ ['neer','sh',['m:Υπερακάνθιος','m:Δικέφαλος βραχιόνιος – μακρά','j:sho'],'side',.72,.60,'Hegedus 2012'],['hawk','sh',['m:Υπερακάνθιος','m:Υπακάνθιος','j:sho'],'side',.79,.59,'Hegedus 2012'],
+ ['arc','sh',['m:Υπερακάνθιος','m:Δελτοειδής – ακρωμιακή','j:ac'],'side',.74,.81,'Park 2005'],['ecan','sh',['m:Υπερακάνθιος','n:ssc'],'back'],
+ ['drop','sh',['m:Υπερακάνθιος','m:Δελτοειδής – ακρωμιακή'],'side',.27,.88,'Park 2005'],['erls','sh',['m:Υπερακάνθιος','m:Υπακάνθιος','m:Ελάσσων στρογγύλος','n:ssc','n:ax'],'back'],
+ ['belly','sh',['m:Υποπλάτιος','n:sub'],'front'],['lift','sh',['m:Υποπλάτιος','n:sub'],'front'],
+ ['speed','sh',['m:Δικέφαλος βραχιόνιος – μακρά'],'front',.32,.75,'Holtby 2004'],['yerg','sh',['m:Δικέφαλος βραχιόνιος – μακρά','m:Υπτιαστής'],'front',.43,.79,'Holtby 2004'],
+ ['obri','sh',['m:Δικέφαλος βραχιόνιος – μακρά','j:ac','j:sho'],'front'],['appr','sh',['m:Υποπλάτιος','j:sho'],'front',.72,.96,'Farber 2006'],
+ ['crossb','sh',['j:ac','m:Δελτοειδής – κλειδική'],'front',.77,.79,'Chronopoulos 2004'],
+ ['cozen','el',['m:Βραχύς κερκιδικός εκτείνων','m:Μακρός κερκιδικός εκτείνων','m:Εκτείνων τους δακτύλους'],'back'],['mill','el',['m:Βραχύς κερκιδικός εκτείνων','m:Μακρός κερκιδικός εκτείνων'],'back'],
+ ['golf','el',['m:Κερκιδικός καμπτήρας','m:Στρογγύλος πρηνιστής','m:Μακρός παλαμικός','m:Ωλένιος καμπτήρας'],'front'],['mvst','el',['j:elb','m:Ωλένιος καμπτήρας','m:Επιπολής καμπτήρας'],'front',1,.75,"O'Driscoll 2005"],
+ ['elfl','el',['n:uln','m:Ωλένιος καμπτήρας'],'front'],
+ ['phal','wr',['n:med','m:Βραχύς απαγωγός του αντίχειρα','m:Αντιθετικός του αντίχειρα'],'front',.68,.73,'MacDermid 2004'],['tinw','wr',['n:med','m:Βραχύς απαγωγός του αντίχειρα'],'front',.50,.77,'MacDermid 2004'],
+ ['durk','wr',['n:med','m:Αντιθετικός του αντίχειρα'],'front'],['fink','wr',['m:Μακρός απαγωγός του αντίχειρα','m:Βραχύς εκτείνων τον αντίχειρα','n:srad'],'back'],
+ ['from','wr',['n:uln','m:Προσαγωγός του αντίχειρα','m:Μακρός καμπτήρας του αντίχειρα'],'front'],['wats','wr',['j:wri'],'front',.69,.64,'LaStayo 1995'],
+ ['slr','lb',['n:sci','r:L4','r:L5','r:S1'],'back',.91,.26,'Devillé 2000'],['cslr','lb',['n:sci','r:L4','r:L5','r:S1'],'back',.29,.88,'Devillé 2000'],
+ ['slump','lb',['n:sci','n:tib','r:L5','r:S1'],'back',.84,.83,'Majlesi 2008'],['pkb','lb',['n:fem','r:L2','r:L3','r:L4'],'front'],
+ ['sij','lb',['j:si'],'back',.91,.78,'Laslett 2005'],['faber','hip',['j:hip','j:si','m:Λαγόνιος'],'front'],
+ ['fadir','hip',['j:hip','m:Λαγόνιος','m:Μείζων ψοΐτης'],'front'],['thom','hip',['m:Λαγόνιος','m:Μείζων ψοΐτης','m:Ορθός μηριαίος'],'front'],
+ ['ober','hip',['m:Τείνων την πλατεία περιτονία','m:Μέσος γλουτιαίος'],'side'],['tren','hip',['m:Μέσος γλουτιαίος','m:Ελάχιστος γλουτιαίος','n:sgl'],'back',.73,.77,'Bird 2001'],
+ ['fair','hip',['m:Απιοειδής','n:sci'],'back',.88,.83,'Fishman 2002'],
+ ['lach','kn',['j:kne'],'side',.85,.94,'Benjaminse 2006'],['adk','kn',['j:kne'],'side',.55,.92,'Benjaminse 2006'],['pivot','kn',['j:kne'],'side',.24,.98,'Benjaminse 2006'],
+ ['pdk','kn',['j:kne','m:Ιγνυακός'],'side',.90,.99,'Rubinstein 1994'],['mcm','kn',['j:kne'],'front',.70,.71,'Hegedus 2007'],['thes','kn',['j:kne'],'front',.89,.97,'Karachalios 2005'],
+ ['jlt','kn',['j:kne'],'front',.63,.77,'Hegedus 2007'],['vlg','kn',['j:kne','m:Ραπτικός','m:Ισχνός','m:Ημιτενοντώδης'],'front'],['vrs','kn',['j:kne','m:Δικέφαλος μηριαίος – μακρά'],'side'],
+ ['nobl','kn',['m:Τείνων την πλατεία περιτονία','j:kne'],'side'],['clar','kn',['j:pf','m:Ορθός μηριαίος','m:Έσω πλατύς','m:Έξω πλατύς'],'front'],
+ ['adan','an',['j:ank'],'side'],['tilt','an',['j:ank','m:Μακρός περονιαίος','m:Βραχύς περονιαίος'],'side'],['squ','an',['j:ank'],'front'],
+ ['thomp','an',['m:Γαστροκνήμιος','m:Υποκνημίδιος','n:tib'],'back',.96,.93,'Maffulli 1998'],['otta','an',['j:ank','m:Βραχύς περονιαίος'],'side',.98,null,'Bachmann 2003'],
+ ['wind','an',['m:Βραχύς καμπτήρας των δακτύλων','m:Απαγωγός του μεγάλου δακτύλου'],'side',.32,1,'De Garceau 2003'],['tint','an',['n:tib','n:mpl','n:lpl'],'side']];
+const STBY=Object.fromEntries(STESTS.map(t=>[t[0],t])), ST_REG=['neck','sh','el','wr','lb','hip','kn','an'];
+var ST={id:'spur',reg:'all',q:''}, STX_OK=false;
+function stLoad(cb){ if(window.STX) return cb&&cb(); const s=document.createElement('script'); s.src='tests/'+LANG+'.js?v=2';
+  s.onload=()=>{ STX_OK=true; cb&&cb(); }; s.onerror=()=>{ if(LANG==='el') return; const e=document.createElement('script'); e.src='tests/el.js?v=1'; e.onload=()=>cb&&cb(); document.head.appendChild(e); }; document.head.appendChild(s); }
+const stT=id=>(window.STX&&STX.t[id])||[id,'','','',''];
+const stMus=pre=>MUSC.filter(i=>i.name.startsWith(pre));
+// ποια τεστ αφορούν έναν μυ, ένα νεύρο ή μια ρίζα (για τα κουμπιά στις κάρτες)
+function stFor(kind,x){ return STESTS.filter(t=>t[2].some(h=>{ const [k,v]=[h.slice(0,1),h.slice(2)];
+  if(kind==='m') return k==='m'&&x.name.startsWith(v); if(kind==='n') return k==='n'&&(v===x||famOf(v).includes(x)&&v!=='bpl'); return k==='r'&&v===x; })).map(t=>t[0]); }
+const stJoint=k=>{ try{ return joints().filter(j=>j.k===k).sort((a,b)=>b.p.x-a.p.x)[0]; }catch(e){ return null; } };
+function stApply(id){ const t=STBY[id]; if(!t) return; ST.id=id; LES='t:'+id; LMODE='test'; setHash('test='+id); lesBtn.setAttribute('aria-pressed','true'); caseNeutral();
+  const box=new THREE.Box3(), mus=new Set(), fam=new Set(); let hasMus=false;
+  t[2].forEach(h=>{ const k=h[0], v=h.slice(2);
+    if(k==='m') stMus(v).forEach(i=>{ mus.add(i); hasMus=true; });
+    else if(k==='n'&&NBY[v]){ famOf(v).forEach(f=>fam.add(f)); const n=NBY[v]; (n.pts||n.segs.flat()).forEach(q=>box.expandByPoint(v3(rp(q)))); }
+    else if(k==='r'&&ROOT[v]){ const col=new THREE.Color(HEX[byId[v].reg]); ROOT[v].meshes.forEach(m=>{ m.material=selM(col); }); (ROOT[v].pts||[]).forEach(p=>box.expandByPoint(v3(p))); }
+    else if(k==='j'){ const J=stJoint(v); if(J){ box.expandByPoint(J.p.clone().addScalar(0.07)); box.expandByPoint(J.p.clone().addScalar(-0.07)); dynLabs.add(mkLabel(tx('joints')[v]||v,'dim',J.p)); } } });
+  MUSC.forEach(info=>info.parts.forEach(p=>{ setMat(p,mus.has(info)&&p.sg>=0?1:mus.size?3:0); if(mus.has(info)&&p.sg>0) box.expandByPoint(p.c); }));
+  musLabs.clear(); [...mus].slice(0,10).forEach(info=>{ const p=info.parts.find(q=>q.sg>0)||info.parts[0]; musLabs.add(mkLabel(shortNm(info),'dim mus',p.c)); });
+  NG.forEach((g,i)=>{ nervGeo.groups[i].materialIndex=fam.has(g.id)&&g.sg===1?1:0; });
+  if(fam.size&&!document.getElementById('lyPN').checked) document.getElementById('lyPN').click();
+  const sk=document.getElementById('lySkin'), hasR=t[2].some(h=>h[0]==='r'); if((hasMus||fam.size||hasR)&&sk.checked) sk.click();
+  if(hasR&&!hasMus){ const lm=document.getElementById('lyMus'); if(lm.checked) lm.click(); }
+  if(!box.isEmpty()){ const c=box.getCenter(new THREE.Vector3()), dist=Math.min(2.6,Math.max(0.55,box.getSize(new THREE.Vector3()).length()*1.7+0.3));
+    flyTo(c,c.clone().addScaledVector(v3(LES_DIR[t[3]]||LES_DIR.front).normalize(),dist)); }
+  nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true;
+  stLoad(()=>{ const T=stT(id); nowTxt.innerHTML=`<b>🧪 ${esc(T[0])}</b> · ${esc(T[1])}`; stRender(); if(voiceOn&&!LN&&spkReady) say([clean(T[0])+'.',clean(T[1])+'.',clean(T[2]),clean(T[3])]); }); }
+const stF=x=>x==null?'–':(Math.round(x*100)+'%');
+function stEv(t){ const sn=t[4], sp=t[5]; if(sn==null) return `<p class="st-nev">${esc(tx('stNoEv'))}</p>`;
+  const lp=sp==null?null:sp>=1?'>10':(sn/(1-sp)).toFixed(1), ln=sp?((1-sn)/sp).toFixed(2):null, bar=(l,v)=>`<div class="st-b"><span>${l}</span><span class="prg-bar"><i style="width:${v==null?0:Math.round(v*100)}%"></i></span><b>${stF(v)}</b></div>`;
+  return `${bar('Sn',sn)}${bar('Sp',sp)}<p class="st-lr">${lp?`LR+ ${lp}`:''}${ln?` · LR− ${ln}`:''} · <span class="st-src">${esc(t[6]||'')}</span></p><p class="st-n">${esc(tx('stSnSp'))}</p>`; }
+function stLinks(t){ const out=[];
+  t[2].forEach(h=>{ const k=h[0], v=h.slice(2);
+    if(k==='r'&&byId[v]) out.push(`<button type="button" class="st-l" data-h="r:${v}">${esc(GR(v))}</button>`);
+    else if(k==='n'&&NBY[v]) out.push(`<button type="button" class="st-l" data-h="n:${v}">${esc(NBY[v].nm.split(' (')[0])}</button>`);
+    else if(k==='j'&&tx('joints')[v]) out.push(`<span class="st-j">🦴 ${esc(tx('joints')[v])}</span>`);
+    else if(k==='m') [...new Set(stMus(v).map(i=>i))].forEach(i=>{ const s=mslug(i); if(!out.some(o=>o.includes('"m='+s+'"'))) out.push(`<button type="button" class="st-l" data-h="m=${s}">${esc(i.nm.split(' (')[0])}</button>`); }); });
+  return out.length?`<div class="st-ls"><span class="lbl">${esc(tx('st3D'))}</span>${out.join('')}</div>`:''; }
+const stList=()=>{ const q=(ST.q||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  return STESTS.filter(t=>(ST.reg==='all'||t[1]===ST.reg)&&(!q||stT(t[0]).slice(0,2).join(' ').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(q))); };
+function stRender(){ const el=document.getElementById('detail'); if(LMODE!=='test') return; const t=STBY[ST.id], T=stT(ST.id), G=(window.STX&&STX.g)||{};
+  const opts=`<option value="all"${ST.reg==='all'?' selected':''}>${esc(tx('stAll'))}</option>`+ST_REG.map(r=>`<option value="${r}"${ST.reg===r?' selected':''}>${esc(G[r]||r)}</option>`).join('');
+  const L=stList(), groups=ST_REG.filter(r=>L.some(x=>x[1]===r)).map(r=>`<div class="st-g"><div class="lbl">${esc(G[r]||r)}</div>${L.filter(x=>x[1]===r).map(x=>`<button type="button" class="st-o${x[0]===ST.id?' on':''}" data-id="${x[0]}" aria-pressed="${x[0]===ST.id}"${!isPro()&&!PRO_CFG.freeTst.has(x[0])?' data-lock="1"':''}>${esc(stT(x[0])[0])}</button>`).join('')}</div>`).join('');
+  el.innerHTML=lesHead()+`<div class="st-f"><label class="les-sel"><span>${tx('stReg')}</span><select id="stReg">${opts}</select></label>
+  <input type="search" id="stQ" class="st-q" placeholder="${esc(tx('stSearch'))}" value="${esc(ST.q||'')}" aria-label="${esc(tx('stSearch'))}"></div>
+  <div class="st-list">${groups||`<p>${esc(tx('stNone'))}</p>`}</div>
+  <div class="st-card"><h4>🧪 ${esc(T[0])}</h4><div class="st-for"><span class="lbl">${esc(tx('stFor'))}</span> ${esc(T[1])}</div>
+   <div class="move"><div class="lbl">${esc(tx('stHow'))}</div><div class="txt">${esc(T[2])}</div></div>
+   <div class="move st-pos"><div class="lbl">${esc(tx('stPos'))}</div><div class="txt">${esc(T[3])}</div></div>
+   <div class="st-ev"><div class="lbl">${esc(tx('stEvH'))}</div>${stEv(t)}</div>
+   ${T[4]?`<div class="note"><span class="lbl">${tx('lblNote')}</span>${esc(T[4])}</div>`:''}${stLinks(t)}${stRhb(t)}
+   <p class="st-n">${esc(tx('stDisc'))}</p></div>`;
+  lesWire(el);
+  el.querySelector('#stReg').onchange=e=>{ ST.reg=e.target.value; stRender(); };
+  const q=el.querySelector('#stQ'); q.oninput=()=>{ ST.q=q.value; const p=q.selectionStart; stRender(); const n=document.getElementById('stQ'); if(n){ n.focus(); try{ n.setSelectionRange(p,p); }catch(e){} } };
+  el.querySelectorAll('.st-o').forEach(b=>b.onclick=()=>{ stApply(b.dataset.id); setTimeout(()=>{ const c=document.querySelector('.st-card'); if(c) c.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'}); },60); });
+  el.querySelectorAll('.st-r').forEach(b=>b.onclick=()=>{ lesExit(); if(window.rhbShow) window.rhbShow(b.dataset.r); else location.hash='rhb='+b.dataset.r; });
+  el.querySelectorAll('.st-l:not(.st-r)').forEach(b=>b.onclick=()=>{ const h=b.dataset.h; lesExit(); if(h.startsWith('r:')) select(h.slice(2)); else if(h.startsWith('n:')) applyHash('n='+h.slice(2)); else applyHash(h); }); }
+function stShow(id){ stLoad(()=>stApply(id&&STBY[id]?id:ST.id)); }
+window.stShow=stShow;
+// σύνδεσμοι προς τα πρωτόκολλα αποκατάστασης της ίδιας περιοχής (αν υπάρχουν)
+function stRhb(t){ let L=[]; try{ L=window.rhbFor?window.rhbFor(t[1],t[0])||[]:[]; }catch(e){} if(!L.length) return '';
+  return `<div class="st-ls"><span class="lbl">🏋️ ${esc(tx('stRhb'))}</span>${L.map(r=>`<button type="button" class="st-l st-r" data-r="${esc(r.id)}">${esc(r.name||r.id)}</button>`).join('')}</div>`; }
+// κουμπιά «🧪 Τεστ» στις κάρτες μυός και νεύρου
+function stChips(ids){ if(!ids.length||!window.STX) return ''; return `<div class="romm st-c"><span class="lbl">🧪 ${esc(tx('stRel'))}</span>${ids.map(i=>`<button type="button" class="romc stc" data-st="${i}">${esc(stT(i)[0])}</button>`).join('')}</div>`; }
+nowTxt.addEventListener('click',e=>{ const b=e.target.closest('.stc'); if(b){ e.stopPropagation(); stShow(b.dataset.st); document.getElementById('detail').scrollIntoView({block:'nearest',behavior:'smooth'}); } });
+window.stRootHtml=id=>stChips(stFor('r',id));
+document.getElementById('detail').addEventListener('click',e=>{ const b=e.target.closest('.stc'); if(b){ e.stopPropagation(); stShow(b.dataset.st); } });
+setTimeout(()=>stLoad(()=>{ const c=window.currentRoot(); if(c&&!LES&&!ROM) renderDetail(byId[c]); }),4000);
+const lesBtn=document.getElementById('lesBtn'); lesBtn.title=tx('pracTip');
+lesBtn.addEventListener('click',()=>{ if(LES) lesExit(); else if(LMODE==='loc') locShow(); else if(LMODE==='case') caseShow(); else if(LMODE==='quiz') qzShow(); else if(LMODE==='test') stShow(); else lesApply(lesLast); });
+document.getElementById('nowClose').addEventListener('click',()=>{ if(LES) lesExit(); });
+window.__les={bn:()=>{ const out={}; BN.info.forEach(b=>{ out[b.name]=boneName(b.name); }); return out; },jt:()=>joints().map(j=>[j.k,j.p.toArray().map(x=>+x.toFixed(3))]),bp:b=>bonePick({b,pt:BN.info[b].c}),ah:h=>applyHash(h),ms:i=>mslug(i),qz:()=>{ qzShow(true); return QZ; },qtap:i=>qzTap(i.parts[0]),MUSC,apply:lesApply,cs:()=>{ caseShow(); return CS; },ans:k=>caseAnswer(+LES.slice(2),k),CASES,off:lesExit,dbg:()=>({T:TER(),P:posA,N:nrmA}),UL:LES_UL,LL:LES_LL,R:LES_R,SC:LES_SC};
+
+
+{ const inp=document.getElementById('musSearch'), dl=document.getElementById('musList');
+  const TSRCH=[['Αχίλλειος τένοντας','Υποκνημίδιος',1],['Τένοντας του τετρακεφάλου','Ορθός μηριαίος',1],['Τένοντας του τρικεφάλου','Τρικέφαλος βραχιόνιος – έξω κεφαλή',1],['Τένοντας του δικεφάλου','Δικέφαλος βραχιόνιος – βραχεία κεφαλή',1],['Τένοντας της μακράς κεφαλής του δικεφάλου','Δικέφαλος βραχιόνιος – μακρά κεφαλή',-1],['Τένοντας του στροφικού πετάλου (υπερακάνθιος)','Υπερακάνθιος',1],['Χήνειος πους','Ημιτενοντώδης',1],['Τένοντας του πρόσθιου κνημιαίου','Πρόσθιος κνημιαίος',1],['Τένοντας του οπίσθιου κνημιαίου','Οπίσθιος κνημιαίος',1],['Τένοντας του μακρού περονιαίου','Μακρός περονιαίος',1],['Τένοντας του δικεφάλου μηριαίου','Δικέφαλος μηριαίος – μακρά κεφαλή',1],['Καμπτήρες τένοντες των δακτύλων','Εν τω βάθει καμπτήρας των δακτύλων',1],['Εκτείνοντες τένοντες των δακτύλων','Εκτείνων τους δακτύλους',1],['Τένοντας του μακρού παλαμικού','Μακρός παλαμικός',1]];
+  TSRCH.forEach(t=>t[3]=tr(t[0])); window.__TSRCH=TSRCH; const tRe=new RegExp(tx('tendonRe'),'i');
+  dl.innerHTML=Object.values(NBY).map(n=>`<option value="${n.nm}"></option>`).join('')+TSRCH.map(t=>`<option value="${t[3]}"></option>`).join('')+MUSC.map(i=>`<option value="${i.nm}"></option>`).join('')+MUSC.filter(i=>enOf(i)&&enOf(i).toLowerCase()!==i.nm.toLowerCase()).map(i=>`<option value="${enOf(i)}"></option>`).join('');
+  window.__srchGo=val=>{ const v=String(val||'').trim().toLowerCase(); if(!v) return false; const ck=compByName(v); if(ck){ compShow(ck); return; }
+    const nv=Object.values(NBY).find(n=>n.nm.toLowerCase()===v)||(v.length>3&&Object.values(NBY).find(n=>n.nm.toLowerCase().startsWith(v)));
+    if(nv){ const lp=document.getElementById('lyPN'); if(!lp.checked) lp.click(); nervSelect(nv.id); const b=new THREE.Box3(); (nv.pts||nv.segs.flat()).forEach(p=>b.expandByPoint(v3(rp(p)))); focusBox(b); return; }
+    const ts=window.__TSRCH.find(t=>t[3].toLowerCase()===v)||(v.length>4&&tRe.test(v)&&window.__TSRCH.find(t=>t[3].toLowerCase().includes(v)));
+    if(ts){ const ti=MUSC.find(i=>i.name===ts[1]); if(ti){ document.getElementById('lyMus').checked=true; G.mus.visible=true; const p=ti.parts.find(q=>q.sg>0)||ti.parts[0]; focusBox(new THREE.Box3().setFromCenterAndSize(p.c,new THREE.Vector3(0.25,0.25,0.25))); setTimeout(()=>{ playTend=ts[2]; play(ti,p.sg||1); playTend=null; },RM?0:700); return; } }
+    const info=MUSC.find(i=>i.nm.toLowerCase()===v)||MUSC.find(i=>i.nm.toLowerCase().includes(v))||MUSC.find(i=>enOf(i).toLowerCase()===v)||MUSC.find(i=>i.en.toLowerCase().includes(v)||enOf(i).toLowerCase().includes(v)); if(!info) return false;
+    document.getElementById('lyMus').checked=true; G.mus.visible=true;
+    const p=info.parts.find(q=>q.sg>0)||info.parts[0]; const b=new THREE.Box3().setFromCenterAndSize(p.c,new THREE.Vector3(0.25,0.25,0.25));
+    focusBox(b); setTimeout(()=>play(info,p.sg||1),RM?0:700); }; }
+document.getElementById('musCount').textContent=MUSC.length;
+
+/* ================= 11ε2. Εντοπισμός βλάβης από τα ευρήματα: αδυναμία, αισθητικότητα, αντανακλαστικά → ρίζα, πλέγμα, νεύρο ή μυελός ================= */
+// Κινήσεις: [κλειδί, βασικές ρίζες, δευτερεύουσες ρίζες, {νεύρο: βάρος}] (ISNCSCI 2019, Moore, Gray's, «Aids to the Examination of the Peripheral Nervous System»).
+// Βάρος 1: η βλάβη την κάνει αδύναμη· 0,5: μερικώς. Τα κείμενα στο tx('lzM'), tx('lzR'), tx('lzS'), tx('lzEx').
+const LZ_MV=[
+ ['sh_abd',['C5'],['C6'],{ax:1,ssc:.5}], ['sh_er',['C5'],['C6'],{ssc:1,ax:.5}], ['scap',['C6','C7'],['C5'],{lth:1}],
+ ['el_flex',['C5','C6'],[],{mc:1}], ['el_ext',['C7'],['C6','C8'],{rad:.5}], ['wr_ext',['C6','C7'],['C8'],{rad:1,pin:.5}],
+ ['fi_ext',['C7','C8'],[],{rad:1,pin:1}], ['wr_flex',['C7'],['C6','C8'],{med:1,uln:.5}], ['fi_flex',['C8'],['C7'],{med:1}],
+ ['fi_flex5',['C8'],['T1'],{uln:1}], ['th_abd',['T1'],['C8'],{med:1}], ['fi_abd',['C8','T1'],[],{uln:1}],
+ ['hip_flex',['L2'],['L1','L3'],{fem:.5}], ['hip_add',['L2','L3'],['L4'],{obt:1}], ['kn_ext',['L3','L4'],['L2'],{fem:1}],
+ ['hip_abd',['L5'],['L4','S1'],{sgl:1}], ['hip_ext',['S1'],['L5','S2'],{igl:1}], ['kn_flex',['L5','S1'],['S2'],{sci:1}],
+ ['an_df',['L4'],['L5'],{dpn:1}], ['ehl',['L5'],[],{dpn:1}], ['an_inv',['L4','L5'],[],{tib:1}],
+ ['an_ev',['L5','S1'],[],{spn:1}], ['an_pf',['S1'],['S2'],{tib:1}]];
+const LZ_NUL=12;
+// αντανακλαστικά: [κλειδί, βασικές ρίζες, δευτερεύουσες, {νεύρο: βάρος}]
+const LZ_RF=[['bic',['C5','C6'],[],{mc:1}],['brr',['C6'],['C5'],{rad:1}],['tri',['C7'],['C6','C8'],{rad:.5}],
+ ['pat',['L4'],['L2','L3'],{fem:1}],['ham',['L5'],['S1'],{sci:1}],['ach',['S1'],['S2'],{tib:1}]];
+const LZ_SG=['umn','bil','rad'];
+const LZ_CAND=[...LES_UL.map(i=>'n:'+i),'p:erb','p:klu','p:bpl',...LES_LL.map(i=>'n:'+i),...LES_R.map(i=>'r:'+i),...LES_SC.map(i=>'c:'+i)];
+// έτοιμα παραδείγματα (μόνο ευρήματα· η εφαρμογή βρίσκει μόνη της τη βλάβη)
+const LZ_EX={wd:{m:{wr_ext:'w',fi_ext:'w',el_ext:'n',el_flex:'n',fi_abd:'n',th_abd:'n'},r:{brr:'d',tri:'n'}},
+ fd:{m:{an_df:'w',ehl:'w',an_ev:'w',an_inv:'n',hip_abd:'n',kn_flex:'n'},r:{ach:'n'}},
+ c6:{m:{el_flex:'w',wr_ext:'w',sh_abd:'n',el_ext:'n',fi_abd:'n'},r:{bic:'d',brr:'d',tri:'n'},s:{rad:1}},
+ l5:{m:{ehl:'w',hip_abd:'w',an_inv:'w',an_df:'w',kn_ext:'n',an_pf:'n'},r:{ach:'n',pat:'n'},s:{rad:1}},
+ uln:{m:{fi_abd:'w',fi_flex5:'w',th_abd:'n',fi_flex:'n',wr_ext:'n',fi_ext:'n'}},
+ erb:{m:{sh_abd:'w',sh_er:'w',el_flex:'w',wr_ext:'w',fi_abd:'n',fi_flex:'n'},r:{bic:'d'}},
+ cord:{m:{hip_flex:'w',kn_ext:'w',an_df:'w',el_flex:'n',fi_abd:'n'},r:{pat:'u',ach:'u',bic:'n'},s:{umn:1,bil:1}}};
+var LOC={m:{},r:{},s:{},pts:[],tap:'numb',on3d:null,flash:null}, locG=null;
+const lzCap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):'';
+const lzFams={}, lzF=id=>lzFams[id]||(lzFams[id]=new Set(famOf(id)));
+function lzRootW(P,S,key){ const [k,id]=key.split(':');
+  if(k==='r') return P.includes(id)?1:S.includes(id)?.5:0;
+  if(k==='p'){ const rs=LES_PL[id]; return P.some(r=>rs.includes(r))?1:S.some(r=>rs.includes(r))?.5:0; }
+  if(k==='c'){ const li=IDS.indexOf(id), below=r=>IDS.indexOf(r)>li; return P.some(below)?1:S.some(below)?.5:0; }
+  return 0; }
+function lzNerveW(N,key){ const f=lzF(key.slice(2)); let w=0; for(const n in N) if(f.has(n)) w=Math.max(w,N[n]); return w; }
+const lzMvP=(mv,key)=>key[0]==='n'?lzNerveW(mv[3],key):lzRootW(mv[1],mv[2],key);
+// αντανακλαστικό: {lost: μειωμένο, brisk: ζωηρό (ανώτερος κινητικός νευρώνας)}
+function lzRfP(rf,key){ const [k,id]=key.split(':');
+  if(k==='c'){ const li=IDS.indexOf(id), ri=IDS.indexOf(rf[1][0]); return ri===li+1?{lost:1,brisk:0}:ri>li+1?{lost:0,brisk:1}:{lost:0,brisk:0}; }
+  return {lost:k==='n'?lzNerveW(rf[3],key):lzRootW(rf[1],rf[2],key),brisk:0}; }
+// δέρμα: ίδιοι κανόνες με την προσομοίωση (δερμοτόμιο ή αισθητική περιοχή νεύρου)
+function lzSkP(v,key){ const [k,id]=key.split(':'), li=LAB[v];
+  if(k==='n'){ const T=TER(); return T[v]!=null&&lzF(id).has(T[v])?1:0; }
+  if(k==='r'){ const ri=IDS.indexOf(id); return li===ri?1:(li>=0&&Math.abs(li-ri)===1)?.25:0; }
+  if(k==='p') return li>=0&&LES_PL[id].includes(IDS[li])?1:0;
+  return li>IDS.indexOf(id)?1:0; }
+function lzScore(key){ let s=0, mx=0, extra=0; const good=[], bad=[];
+  const add=(v,m,it)=>{ s+=v; mx+=m; if(v>=.5) good.push(it); else if(v<=-.9) bad.push(it); };
+  LZ_MV.forEach(mv=>{ const st=LOC.m[mv[0]], p=lzMvP(mv,key), it={t:'m',k:mv[0],st};
+    if(st==='w') add(p>0?2*p:-1.5,2,it); else if(st==='n') add(p>=1?-2:p>0?-.6:.3,.3,it); else if(p>=1) extra++; });
+  LZ_RF.forEach(rf=>{ const st=LOC.r[rf[0]]; if(!st) return; const P=lzRfP(rf,key), it={t:'r',k:rf[0],st,P};
+    if(st==='d') add(P.lost>0?2*P.lost:P.brisk?-2:-1,2,it);
+    else if(st==='n') add(P.lost>=1||P.brisk?-1:.2,.2,it);
+    else add(P.brisk?2:P.lost?-2:-1.2,2,it); });
+  LOC.pts.forEach((pt,i)=>{ const p=lzSkP(pt.v,key), it={t:'p',i,st:pt.k};
+    if(pt.k==='numb') add(p>0?2*p:-1.5,2,it); else add(p>=1?-1.5:p>0?-.3:.3,.3,it); });
+  const k=key[0];
+  if(LOC.s.umn) add(k==='c'?3:-2,3,{t:'s',k:'umn'});
+  if(LOC.s.bil) add(k==='c'?3:-3,3,{t:'s',k:'bil'});
+  if(LOC.s.rad) add(k==='r'?2:k==='n'?-.5:0,2,{t:'s',k:'rad'});
+  s-=extra*.08;
+  return {key,s,mx,extra,fit:mx>0?Math.max(0,Math.min(1,s/mx)):0,good,bad}; }
+const lzPos=()=>Object.values(LOC.m).filter(v=>v==='w').length+Object.values(LOC.r).filter(v=>v!=='n').length+LOC.pts.filter(p=>p.k==='numb').length+LZ_SG.filter(k=>LOC.s[k]).length;
+function lzRank(){ if(!lzPos()) return []; return LZ_CAND.map(lzScore).filter(r=>r.s>0&&r.fit>=.15).sort((a,b)=>b.s-a.s||a.extra-b.extra).slice(0,5); }
+// επόμενο εύρημα που ξεχωρίζει τις δύο πρώτες βλάβες
+function lzNext(R){ if(R.length<2) return null; const a=R[0].key, b=R[1].key; let best=null;
+  LZ_MV.forEach(mv=>{ if(LOC.m[mv[0]]) return; const d=Math.abs(lzMvP(mv,a)-lzMvP(mv,b)); if(d>=.5&&(!best||d>best.d)) best={t:'m',k:mv[0],d}; });
+  LZ_RF.forEach(rf=>{ if(LOC.r[rf[0]]) return; const A=lzRfP(rf,a), B=lzRfP(rf,b), d=Math.max(Math.abs(A.lost-B.lost),Math.abs(A.brisk-B.brisk)); if(d>=.5&&(!best||d>best.d)) best={t:'r',k:rf[0],d}; });
+  return best&&Object.assign(best,{a,b}); }
+function lzPtNm(pt){ const li=LAB[pt.v], n=TER()[pt.v]; return [li>=0?GR(IDS[li]):'',n&&NBY[n]?NBY[n].nm.split(' (')[0]:''].filter(Boolean).join(' · '); }
+function lzItNm(it){ if(it.t==='m') return lzCap(tx('lzM')[it.k]); if(it.t==='r') return lzCap(tx('lzR')[it.k]); if(it.t==='p') return tx('lzPt',it.i+1); return tx('lzSs')[it.k]; }
+function lzBadTx(it){ const M=tx('lzM'), RF=tx('lzR');
+  if(it.t==='m') return tx(it.st==='w'?'lzBadW':'lzBadN',lzCap(M[it.k]));
+  if(it.t==='r'){ const n=RF[it.k]; if(it.st==='d') return tx('lzBadRd',n); if(it.st==='n') return tx(it.P.lost?'lzBadRn':'lzBadRb',n); return tx(it.P.lost?'lzBadRl':'lzBadRu',n); }
+  if(it.t==='p') return tx(it.st==='numb'?'lzBadPn':'lzBadPo',it.i+1,lzPtNm(LOC.pts[it.i]));
+  return tx('lzBadS')[it.k]; }
+// σημάδια στο δέρμα
+function locMarks(){ if(!locG){ locG=new THREE.Group(); locG.userData={g:new THREE.SphereGeometry(0.0075,14,10),n:new THREE.MeshBasicMaterial({color:0xff2d78}),o:new THREE.MeshBasicMaterial({color:0x1f9d55})}; scene.add(locG); }
+  locG.clear(); const U=locG.userData;
+  LOC.pts.forEach((pt,i)=>{ const m=new THREE.Mesh(U.g,pt.k==='numb'?U.n:U.o); m.position.fromArray(pt.p); m.userData.i=i; m.renderOrder=5; locG.add(m);
+    locG.add(mkLabel(String(i+1),'lz-pin',new THREE.Vector3().fromArray(pt.p))); }); }
+const locHide=()=>{ if(locG) locG.clear(); };
+function lzMirror(v){ const x=posA.getX(v); if(x>0.001) return v; const y=posA.getY(v), z=posA.getZ(v); let best=-1, bd=1e9;
+  for(let u=0;u<posA.count;u++){ const ux=posA.getX(u); if(ux<=0.001) continue; const d=(ux+x)**2+(posA.getY(u)-y)**2+(posA.getZ(u)-z)**2; if(d<bd){ bd=d; best=u; } }
+  return best<0?v:best; }
+function locTap(ev){ const r=renderer.domElement.getBoundingClientRect(); ptr.set(((ev.clientX-r.left)/r.width)*2-1,-((ev.clientY-r.top)/r.height)*2+1); ray.setFromCamera(ptr,camera);
+  if(locG){ const mh=ray.intersectObjects(locG.children.filter(o=>o.isMesh),false)[0]; if(mh){ LOC.pts.splice(mh.object.userData.i,1); lzChanged(); return; } }
+  const h=ray.intersectObject(skin,false)[0]; if(!h) return; const f=h.face, P=h.point;
+  const v=[f.a,f.b,f.c].map(i=>[i,(posA.getX(i)-P.x)**2+(posA.getY(i)-P.y)**2+(posA.getZ(i)-P.z)**2]).sort((a,b)=>a[1]-b[1])[0][0];
+  const near=LOC.pts.findIndex(q=>Math.hypot(q.p[0]-P.x,q.p[1]-P.y,q.p[2]-P.z)<0.02); if(near>=0){ LOC.pts.splice(near,1); lzChanged(); return; }
+  if(LOC.pts.length>=24) LOC.pts.shift();
+  const n=f.normal.clone().normalize(); LOC.pts.push({v:lzMirror(v),k:LOC.tap,p:[P.x+n.x*0.003,P.y+n.y*0.003,P.z+n.z*0.003]}); lzChanged(); }
+// 3D: χωρίς βλάβη (κρατάμε τα σημάδια)
+function lzNeutral(){ musLabs.clear(); G.path.clear(); dynLabs.clear(); pulse=[]; MUSC.forEach(info=>info.parts.forEach(p=>setMat(p,0))); NG.forEach((g,i)=>{ nervGeo.groups[i].materialIndex=0; });
+  D.forEach(o=>ROOT[o.id].meshes.forEach(m=>{ m.material=nerveM; })); LESN=new Uint8Array(posA.count); paint(); }
+function lzShow(key,fly){ LOC.on3d=key; lesApply(key,fly?1:2); LES='l:'; LMODE='loc'; setHash('loc'); }
+function lzNow(R){ nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true; const top=R&&R[0];
+  nowTxt.innerHTML=`<b>🧭 ${esc(tx('lzTab'))}</b> · `+(top?`${esc(lesTitle(LOC.on3d||top.key))} · ${tx('lzFit',Math.round((R.find(r=>r.key===LOC.on3d)||top).fit*100))}`:`<i>${esc(tx('lzNowNone'))}</i>`)+(LOC.tap!=='off'?` · <i>${esc(tx('lzTapHint'))}</i>`:''); }
+function lzChanged(keep){ const R=lzRank();
+  if(!keep){ if(R[0]){ if(R[0].key!==LOC.on3d) lzShow(R[0].key,false); } else if(LOC.on3d){ LOC.on3d=null; lzNeutral(); } }
+  locMarks(); lzRender(R); lzNow(R); }
+function locShow(){ if(typeof romOff==='function') romOff(); if(PLAY) endPlay(); orgUnpick(); clearAttach(); HOLD=[]; nervClear();
+  LES='l:'; LMODE='loc'; setHash('loc'); lesBtn.setAttribute('aria-pressed','true'); LOC.on3d=null; caseNeutral(); lzChanged(); }
+function lzRender(R){ if(LMODE!=='loc'||!LES||LES[0]!=='l') return; const el=document.getElementById('detail'), M=tx('lzM'), RF=tx('lzR'), S=tx('lzS'), EX=tx('lzEx'), TY=tx('lzTy');
+  R=R||lzRank(); const pro=isPro(), sc=el.scrollTop;
+  const chip=mv=>{ const s=LOC.m[mv[0]]||''; return `<button type="button" class="lz-c${LOC.flash==='m:'+mv[0]?' lz-flash':''}" data-mv="${mv[0]}" data-s="${s}" aria-label="${esc(lzCap(M[mv[0]]))}: ${esc(tx(s==='w'?'lzW':s==='n'?'lzN':'lzU'))}">${esc(lzCap(M[mv[0]]))}</button>`; };
+  const rfRow=rf=>{ const k=rf[0], cur=LOC.r[k]; return `<div class="lz-rf${LOC.flash==='r:'+k?' lz-flash':''}"><span>${esc(lzCap(RF[k]))}</span><span class="b">${['d','n','u'].map(s=>`<button type="button" class="lz-r" data-rf="${k}" data-v="${s}" aria-pressed="${cur===s}" aria-label="${esc(lzCap(RF[k]))}: ${esc(tx('lzR'+s+'T'))}">${esc(tx('lzR'+s))}</button>`).join('')}</span></div>`; };
+  const pts=LOC.pts.length?`<ol class="lz-pts">${LOC.pts.map((p,i)=>`<li class="${p.k}"><span>${esc(tx('lzPt',i+1))}: ${esc(lzPtNm(p))} · ${esc(tx(p.k==='numb'?'lzTapN':'lzTapO'))}</span><button type="button" class="lz-px" data-i="${i}" aria-label="✕ ${esc(tx('lzPt',i+1))}">✕</button></li>`).join('')}</ol>`:`<p class="lz-h">${esc(tx('lzNoPts'))}</p>`;
+  let res='';
+  if(!lzPos()) res=`<p class="lz-h">${esc(tx('lzNeed'))}</p>`;
+  else if(!R.length) res=`<p class="lz-none">${esc(tx('lzNoFit'))}</p>`;
+  else { const it=(r,i)=>{ const [k,id]=r.key.split(':'), pc=Math.round(r.fit*100), good=r.good.map(lzItNm), tests=(k==='n'||k==='r')&&window.STX?stFor(k,id).slice(0,3):[];
+      return `<div class="lz-it${i===0?' lz-first':''}"><div class="lz-top"><div><span class="lz-ty">${esc(TY[k])}</span><b>${i+1}. ${esc(lesTitle(r.key))}</b></div><span class="lz-pc">${pc}%</span></div>
+      <span class="prg-bar lz-bar"><i style="width:${pc}%"></i></span>
+      ${good.length?`<p class="lz-g">✓ <b>${esc(tx('lzGood'))}</b> ${esc(good.join(tx('sep')))}</p>`:''}
+      ${r.bad.length?`<ul class="lz-b">${r.bad.map(b=>`<li>✗ ${esc(lzBadTx(b))}</li>`).join('')}</ul>`:''}
+      <div class="st-ls"><button type="button" class="st-l lz-show" data-k="${r.key}" aria-pressed="${LOC.on3d===r.key}">${esc(tx('lzShow'))}</button><button type="button" class="st-l lz-sim" data-k="${r.key}">${esc(tx('lzSim'))}</button>${tests.map(t=>`<button type="button" class="st-l stc" data-st="${t}">🧪 ${esc(stT(t)[0])}</button>`).join('')}</div></div>`; };
+    const nx=pro?lzNext(R):null;
+    res=(pro?R:R.slice(0,1)).map(it).join('')+(!pro&&R.length>1?`<button type="button" class="lz-lock" id="lzLock">🔒 ${esc(tx('lzLock'))} <span>(+${R.length-1})</span></button>`:'')
+      +(nx?`<div class="lz-next"><span>💡 ${esc(tx('lzNext',lesTitle(nx.a),lesTitle(nx.b),nx.t==='m'?lzCap(M[nx.k]):lzCap(RF[nx.k])))}</span><button type="button" class="st-l" id="lzGo" data-f="${nx.t}:${nx.k}">${esc(tx('lzGo'))}</button></div>`:''); }
+  el.innerHTML=lesHead()+`<p class="lz-intro">${esc(tx('lzIntro'))}</p>
+  <div class="lz-ex"><span class="lbl">${esc(tx('lzExH'))}</span>${Object.keys(LZ_EX).map(k=>`<button type="button" class="st-o lz-e" data-e="${k}">${esc(EX[k])}</button>`).join('')}<button type="button" class="st-o lz-clr" id="lzClr">↺ ${esc(tx('lzClear'))}</button></div>
+  <div class="lz-res" id="lzRes"><h4>${esc(tx('lzRes'))}</h4>${res}</div>
+  <section class="lz-sec"><h4>${esc(tx('lzStr'))}</h4><p class="lz-h">${esc(tx('lzStrH'))}</p>
+   <div class="lbl">${esc(tx('lzUL'))}</div><div class="lz-cs">${LZ_MV.slice(0,LZ_NUL).map(chip).join('')}</div>
+   <div class="lbl">${esc(tx('lzLL'))}</div><div class="lz-cs">${LZ_MV.slice(LZ_NUL).map(chip).join('')}</div></section>
+  <section class="lz-sec"><h4>${esc(tx('lzSens'))}</h4><p class="lz-h">${esc(tx('lzSensH'))}</p>
+   <div class="lz-tap" role="group">${[['numb','lzTapN'],['ok','lzTapO'],['off','lzTapX']].map(([k,t])=>`<button type="button" data-t="${k}" aria-pressed="${LOC.tap===k}"><i class="${k}"></i>${esc(tx(t))}</button>`).join('')}</div>${pts}</section>
+  <section class="lz-sec"><h4>${esc(tx('lzRefl'))}</h4><p class="lz-h">${esc(tx('lzRflH'))}</p>${LZ_RF.map(rfRow).join('')}</section>
+  <section class="lz-sec"><h4>${esc(tx('lzOther'))}</h4><div class="lz-cs">${LZ_SG.map(k=>`<button type="button" class="lz-c lz-s" data-sg="${k}" data-s="${LOC.s[k]?'w':''}" aria-pressed="${!!LOC.s[k]}">${esc(S[k])}</button>`).join('')}</div></section>
+  <div class="les-lg">${lesLegend().replace(/^<div class="les-lg">|<\/div>$/g,'')}<span><i style="background:#ff2d78;border-radius:50%"></i>${esc(tx('lzTapN'))}</span><span><i style="background:#1f9d55;border-radius:50%"></i>${esc(tx('lzTapO'))}</span></div>
+  <p class="st-n">${esc(tx('lzSide'))} ${esc(tx('lzDisc'))}</p>`;
+  el.scrollTop=sc; LOC.flash=null; lesWire(el);
+  el.querySelectorAll('.lz-c[data-mv]').forEach(b=>b.onclick=()=>{ const k=b.dataset.mv, s=LOC.m[k]; if(!s) LOC.m[k]='w'; else if(s==='w') LOC.m[k]='n'; else delete LOC.m[k]; lzChanged(); });
+  el.querySelectorAll('.lz-r').forEach(b=>b.onclick=()=>{ const k=b.dataset.rf, v=b.dataset.v; if(LOC.r[k]===v) delete LOC.r[k]; else LOC.r[k]=v; lzChanged(); });
+  el.querySelectorAll('.lz-s').forEach(b=>b.onclick=()=>{ const k=b.dataset.sg; if(LOC.s[k]) delete LOC.s[k]; else LOC.s[k]=1; lzChanged(); });
+  el.querySelectorAll('.lz-tap button').forEach(b=>b.onclick=()=>{ LOC.tap=b.dataset.t; lzRender(); lzNow(lzRank()); if(LOC.tap!=='off'&&innerWidth<=700) document.getElementById('viewer').scrollIntoView({block:'start',behavior:RM?'auto':'smooth'}); });
+  el.querySelectorAll('.lz-px').forEach(b=>b.onclick=()=>{ LOC.pts.splice(+b.dataset.i,1); lzChanged(); });
+  el.querySelectorAll('.lz-e').forEach(b=>b.onclick=()=>{ const e=LZ_EX[b.dataset.e]; LOC.m=Object.assign({},e.m); LOC.r=Object.assign({},e.r||{}); LOC.s=Object.assign({},e.s||{}); LOC.pts=[]; lzChanged(); const r=document.getElementById('lzRes'); if(r) r.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'}); });
+  el.querySelector('#lzClr').onclick=()=>{ LOC.m={}; LOC.r={}; LOC.s={}; LOC.pts=[]; lzChanged(); };
+  el.querySelectorAll('.lz-show').forEach(b=>b.onclick=()=>{ lzShow(b.dataset.k,true); lzChanged(true); if(innerWidth<=700) document.getElementById('viewer').scrollIntoView({block:'start',behavior:RM?'auto':'smooth'}); });
+  el.querySelectorAll('.lz-sim').forEach(b=>b.onclick=()=>{ locHide(); lesApply(b.dataset.k); });
+  const lk=el.querySelector('#lzLock'); if(lk) lk.onclick=()=>paywall('loc');
+  const go=el.querySelector('#lzGo'); if(go) go.onclick=()=>{ LOC.flash=go.dataset.f; lzRender(); const f=el.querySelector('.lz-flash'); if(f) f.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'}); }; }
+window.locShow=locShow;
+window.__loc={LOC,vOf:(id,i)=>{ const li=IDS.indexOf(id), L=[]; for(let v=0;v<posA.count;v++) if(LAB[v]===li&&posA.getX(v)>0.001) L.push(v); return L[Math.floor((i||0.5)*L.length)]; },scr:v=>{ const p=new THREE.Vector3(posA.getX(v),posA.getY(v),posA.getZ(v)); skin.updateMatrixWorld(); p.project(camera); const r=renderer.domElement.getBoundingClientRect(); return [r.left+(p.x+1)/2*r.width, r.top+(1-p.y)/2*r.height]; },look:v=>{ const c=new THREE.Vector3(posA.getX(v),posA.getY(v),posA.getZ(v)); flyTo(c,c.clone().add(new THREE.Vector3(0.25,0.05,0.6))); },rank:lzRank,score:lzScore,ex:k=>{ const e=LZ_EX[k]; LOC.m=Object.assign({},e.m); LOC.r=Object.assign({},e.r||{}); LOC.s=Object.assign({},e.s||{}); LOC.pts=[]; return lzRank().map(r=>[r.key,Math.round(r.fit*100)]); },tapV:(v,k)=>{ LOC.pts.push({v:lzMirror(v),k:k||'numb',p:[posA.getX(v),posA.getY(v),posA.getZ(v)]}); lzChanged(); return lzRank().map(r=>[r.key,Math.round(r.fit*100)]); }};
+
+/* ================= 11ζ. Εύρος κίνησης αρθρώσεων: ρυθμιστικό γωνίας και οι μύες που δουλεύουν ================= */
+// Φυσιολογικό εύρος: AAOS (Greene & Heckman 1994). Μύες (κύριοι κινητές): Kendall, Neumann, Moore.
+// [κλειδί, άρθρωση, κίνηση, μέγιστη γωνία, στάση(γωνία), όψη, κέντρο, [[κανόνας μυός, από μοίρες]], αξονική;, σημείωση]
+const RX=(a)=>a.map(([r,f])=>[r,f||0]);
+const ROMS=[
+ ['sh_flex','sh','flex',180,a=>({sh:[-a]}),'side',ARM.S,RX([[/^Δελτοειδής – κλειδική/],[/^Μείζων θωρακικός – κλειδική/],[/^Κορακοβραχιόνιος/],[/^Δικέφαλος βραχιόνιος/],[/^Πρόσθιος οδοντωτός/,60],[/^Τραπεζοειδής – (κατιούσα|ανιούσα)/,60],[/^(Λαγονοπλευρικός|Λογγίσσιμος) (θώρακα|οσφύος)/,120]]),0,'shFlex'],
+ ['sh_ext','sh','ext',60,a=>({sh:[a]}),'side',ARM.S,RX([[/^Πλατύς ραχιαίος/],[/^Μείζων στρογγύλος/],[/^Δελτοειδής – ακανθική/],[/^Τρικέφαλος βραχιόνιος – μακρά/]]),0,''],
+ ['sh_abd','sh','abd',180,a=>({sh:[0,0,a]}),'front',ARM.S,RX([[/^Υπερακάνθιος/],[/^Δελτοειδής – ακρωμιακή/],[/^Πρόσθιος οδοντωτός/,90],[/^Τραπεζοειδής – (κατιούσα|ανιούσα)/,90],[/^(Λαγονοπλευρικός|Λογγίσσιμος) (θώρακα|οσφύος)/,150]]),0,'shAbd'],
+ ['sh_hab','sh','hab',45,a=>({sh:[0,-a,90]}),'top',ARM.S,RX([[/^Δελτοειδής – ακανθική/],[/^Υπακάνθιος/],[/^Ελάσσων στρογγύλος/],[/^Τραπεζοειδής – εγκάρσια/],[/ρομβοειδής$/]]),0,'shHor'],
+ ['sh_had','sh','had',135,a=>({sh:[0,a,90]}),'top',ARM.S,RX([[/^Μείζων θωρακικός – (κλειδική|στερνοπλευρική)/],[/^Δελτοειδής – κλειδική/],[/^Κορακοβραχιόνιος/],[/^Πρόσθιος οδοντωτός/]]),0,'shHor'],
+ ['sh_er','sh','er',90,a=>({el:[-90],sh:[0,a]}),'front',ARM.S,RX([[/^Υπακάνθιος/],[/^Ελάσσων στρογγύλος/],[/^Δελτοειδής – ακανθική/]]),0,'shRot'],
+ ['sh_ir','sh','ir',70,a=>({el:[-90],sh:[0,-a]}),'front',ARM.S,RX([[/^Υποπλάτιος/],[/^Μείζων θωρακικός/],[/^Πλατύς ραχιαίος/],[/^Μείζων στρογγύλος/],[/^Δελτοειδής – κλειδική/]]),0,'shRot'],
+ ['el_flex','el','flex',150,a=>({el:[-a]}),'side',ARM.E,RX([[/^Βραχιόνιος$/],[/^Δικέφαλος βραχιόνιος/],[/^Βραχιονοκερκιδικός/],[/^Στρογγύλος πρηνιστής/]]),0,''],
+ ['el_ext','el','extf',150,a=>({el:[-(150-a)]}),'side',ARM.E,RX([[/^Τρικέφαλος βραχιόνιος/],[/^Αγκωνιαίος/]]),0,'fromFlex'],
+ ['fa_pron','fa','pron',80,a=>({el:[-90]}),'front',[0.215,1.1,0.08],RX([[/^Στρογγύλος πρηνιστής/],[/^Τετράγωνος πρηνιστής/]]),0,'faMid'],
+ ['fa_sup','fa','sup',80,a=>({el:[-90]}),'front',[0.215,1.1,0.08],RX([[/^Υπτιαστής/],[/^Δικέφαλος βραχιόνιος/]]),0,'faMid'],
+ ['wr_flex','wr','flex',80,a=>({wr:[-a]}),'side',ARM.W,RX([[/^Κερκιδικός καμπτήρας καρπού/],[/^Ωλένιος καμπτήρας καρπού/],[/^Μακρός παλαμικός/],[/^Επιπολής καμπτήρας των δακτύλων/],[/^Εν τω βάθει καμπτήρας των δακτύλων/]]),0,''],
+ ['wr_ext','wr','ext',70,a=>({wr:[a]}),'side',ARM.W,RX([[/^Μακρός κερκιδικός εκτείνων/],[/^Βραχύς κερκιδικός εκτείνων/],[/^Ωλένιος εκτείνων τον καρπό/],[/^Εκτείνων τους δακτύλους$/]]),0,''],
+ ['wr_rd','wr','rd',20,a=>({wr:[0,0,a]}),'front',ARM.W,RX([[/^Κερκιδικός καμπτήρας καρπού/],[/^(Μακρός|Βραχύς) κερκιδικός εκτείνων/],[/^Μακρός απαγωγός του αντίχειρα/]]),0,''],
+ ['wr_ud','wr','ud',30,a=>({wr:[0,0,-a]}),'front',ARM.W,RX([[/^Ωλένιος καμπτήρας καρπού/],[/^Ωλένιος εκτείνων τον καρπό/]]),0,''],
+ ['hip_flex','hip','flex',120,a=>({hip:[-a],kn:[a*0.9]}),'side',LEG.H,RX([[/^Μείζων ψοΐτης/],[/^Λαγόνιος$/],[/^Ορθός μηριαίος/],[/^Ραπτικός/],[/^Τείνων την πλατεία/],[/^Κτενίτης/]]),0,'hipFlex'],
+ ['hip_ext','hip','ext',30,a=>({hip:[a]}),'side',LEG.H,RX([[/^Μέγας γλουτιαίος/],[/^Δικέφαλος μηριαίος – μακρά/],[/^Ημιτενοντώδης/],[/^Ημιυμενώδης/],[/^Μέγας προσαγωγός/]]),0,''],
+ ['hip_abd','hip','abd',45,a=>({hip:[0,0,a]}),'front',LEG.H,RX([[/^Μέσος γλουτιαίος/],[/^Ελάχιστος γλουτιαίος/],[/^Τείνων την πλατεία/]]),0,''],
+ ['hip_add','hip','add',30,a=>({hip:[0,0,-a]}),'front',LEG.H,RX([[/^(Μακρός|Βραχύς|Μέγας|Ελάχιστος) προσαγωγός$/],[/^Ισχνός/],[/^Κτενίτης/]]),0,'hipAdd'],
+ ['hip_er','hip','er',45,a=>({hip:[0,a]}),'front',LEG.H,RX([[/^Απιοειδής/],[/^(Έσω|Έξω) θυροειδής/],[/^(Άνω|Κάτω) δίδυμος/],[/^Τετράγωνος μηριαίος/],[/^Μέγας γλουτιαίος/],[/^Ραπτικός/]]),0,''],
+ ['hip_ir','hip','ir',45,a=>({hip:[0,-a]}),'front',LEG.H,RX([[/^Ελάχιστος γλουτιαίος/],[/^Μέσος γλουτιαίος/],[/^Τείνων την πλατεία/]]),0,''],
+ ['kn_flex','kn','flex',135,a=>({kn:[a]}),'side',LEG.K,RX([[/^Ιγνυακός/],[/^Δικέφαλος μηριαίος/],[/^Ημιτενοντώδης/],[/^Ημιυμενώδης/],[/^Γαστροκνήμιος/],[/^Ισχνός/],[/^Ραπτικός/]]),0,'knFlex'],
+ ['kn_ext','kn','extf',135,a=>({kn:[135-a]}),'side',LEG.K,RX([[/^Ορθός μηριαίος/],[/^(Έξω|Έσω|Μέσος) πλατύς/],[/^Αρθρικός του γόνατος/]]),0,'fromFlex'],
+ ['an_df','an','df',20,a=>({an:[-a]}),'side',LEG.A,RX([[/^Πρόσθιος κνημιαίος/],[/^Μακρός εκτείνων τον μεγάλο/],[/^Μακρός εκτείνων τους δακτύλους \(ποδιού\)/],[/^Τρίτος περονιαίος/]]),0,''],
+ ['an_pf','an','pf',50,a=>({an:[a]}),'side',LEG.A,RX([[/^Γαστροκνήμιος/],[/^Υποκνημίδιος/],[/^Πελματικός$/],[/^Οπίσθιος κνημιαίος/],[/^(Μακρός|Βραχύς) περονιαίος/],[/^Μακρός καμπτήρας (των δακτύλων \(ποδιού\)|του μεγάλου)/]]),0,''],
+ ['an_inv','an','inv',35,a=>({an:[0,0,-a]}),'front',LEG.A,RX([[/^Οπίσθιος κνημιαίος/],[/^Πρόσθιος κνημιαίος/],[/^Μακρός καμπτήρας (των δακτύλων \(ποδιού\)|του μεγάλου)/]]),0,''],
+ ['an_ev','an','ev',15,a=>({an:[0,0,a]}),'front',LEG.A,RX([[/^(Μακρός|Βραχύς|Τρίτος) περονιαίος/],[/^Μακρός εκτείνων τους δακτύλους \(ποδιού\)/]]),0,''],
+ ['neck_flex','neck','flex',45,a=>({neck:[a*0.75],head:[a*0.25]}),'side',[0,1.5,-0.02],RX([[/^Στερνοκλειδομαστοειδής/],[/^Μακρός τραχήλου/],[/^Μακρός κεφαλής/],[/^Πρόσθιος (σκαληνός|ορθός κεφαλής)/]]),1,''],
+ ['neck_ext','neck','ext',45,a=>({neck:[-a*0.75],head:[-a*0.25]}),'side',[0,1.5,-0.02],RX([[/^Σπληνοειδής/],[/^Ημιακανθώδης (κεφαλής|τραχήλου)/],[/^Λογγίσσιμος (κεφαλής|τραχήλου)/],[/^Τραπεζοειδής – κατιούσα/],[/οπίσθιος ορθός κεφαλής$/],[/^Άνω λοξός κεφαλής/]]),1,''],
+ ['neck_lat','neck','lat',45,a=>({neck:[0,0,-a]}),'front',[0,1.5,-0.02],RX([[/σκαληνός$/],[/^Στερνοκλειδομαστοειδής/],[/^Σπληνοειδής/],[/^Ανελκτήρας της ωμοπλάτης/],[/^Τραπεζοειδής – κατιούσα/],[/μεσεγκάρσιοι τραχήλου$/]]),1,'latIpsi'],
+ ['neck_rot','neck','rot',60,a=>({neck:[0,a*0.5],head:[0,a*0.5]}),'front',[0,1.5,-0.02],RX([[/^Στερνοκλειδομαστοειδής/],[/^Σπληνοειδής/],[/^Κάτω λοξός κεφαλής/],[/^Μείζων οπίσθιος ορθός κεφαλής/]]),1,'neckRot'],
+ ['tr_flex','trunk','flex',80,a=>({trunk:[a]}),'side',[0,1.05,-0.02],RX([[/^Ορθός κοιλιακός/],[/^(Έξω|Έσω) λοξός κοιλιακός/]]),1,''],
+ ['tr_ext','trunk','ext',25,a=>({trunk:[-a]}),'side',[0,1.05,-0.02],RX([[/^Λαγονοπλευρικός (θώρακα|οσφύος)/],[/^Λογγίσσιμος θώρακα/],[/^Ακανθώδης/],[/^Πολυσχιδής/],[/^Τετράγωνος οσφυϊκός/],[/^Ημιακανθώδης θώρακα/]]),1,''],
+ ['tr_lat','trunk','lat',35,a=>({trunk:[0,0,-a]}),'front',[0,1.05,-0.02],RX([[/^Τετράγωνος οσφυϊκός/],[/^(Έξω|Έσω) λοξός κοιλιακός/],[/^Λαγονοπλευρικός οσφύος/],[/οσφυϊκοί μεσεγκάρσιοι$/]]),1,'latIpsi'],
+ ['tr_rot','trunk','rot',45,a=>({trunk:[0,a]}),'front',[0,1.05,-0.02],RX([[/^(Έξω|Έσω) λοξός κοιλιακός/],[/^Πολυσχιδής/],[/^Στροφείς/]]),1,'trRot']
+];
+// Φάσεις κατά Kapandji: [από, έως, κλειδί κειμένου]
+const ROMPH={sh_flex:[[0,60,'f1'],[60,120,'f2'],[120,180,'f3']], sh_abd:[[0,90,'a1'],[90,150,'a2'],[150,180,'a3']]};
+const ROMBY={}; ROMS.forEach(r=>{ ROMBY[r[0]]={key:r[0],j:r[1],m:r[2],max:r[3],pose:r[4],view:r[5],c:r[6],mus:r[7],ax:!!r[8],note:r[9],
+  ph:ROMPH[r[0]]||null, list:r[7].map(([re,from])=>({from,infos:MUSC.filter(i=>re.test(i.name))})).filter(x=>x.infos.length)}; });
+let ROM=null, romLast='sh_abd', ROMMV='act';
+const romBtn=document.getElementById('romBtn');
+function romOff(){ if(!ROM) return; if(ROM.raf) cancelAnimationFrame(ROM.raf); arthOn(null); G.skin.visible=ROM.skin; ROM=null; romBtn.setAttribute('aria-pressed','false'); applyPose({},1); updateRig(); musLabs.clear();
+  MUSC.forEach(info=>info.parts.forEach(p=>setMat(p,0))); if(curId) paintMus(curId); }
+function romExit(){ romOff(); setHash(window.currentRoot()||''); const c=window.currentRoot(); if(c) select(c); }
+function romSet(a){ if(!ROM) return; const R=ROMBY[ROM.key]; a=Math.max(0,Math.min(R.max,Math.round(a))); ROM.a=a; applyPose(R.pose(a),1); updateRig();
+  const on=new Set(); R.list.forEach(x=>{ if(a>=x.from||!a&&!x.from) x.infos.forEach(i=>on.add(i)); });
+  musLabs.clear(); MUSC.forEach(info=>{ const act=on.has(info); info.parts.forEach(p=>{ let mi=(R.ax||p.sg>=0)&&act?2:0; if(ROMMV==='none') mi=3; else if(ROMMV==='act'&&mi!==2) mi=3; setMat(p,mi); });
+    if(act){ const p=info.parts.find(q=>q.sg>0)||info.parts[0]; musLabs.add(mkLabel(shortNm(info),'dim mus',p.c)); } });
+  arthUpd(a); if(typeof ligTension==='function') ligTension(ROM.key,a/R.max); const el=document.getElementById('romDeg'); if(el) el.textContent=a+'°'; const sl=document.getElementById('romSl'); if(sl&&+sl.value!==a) sl.value=a;
+  document.querySelectorAll('#romList li').forEach(li=>li.classList.toggle('on',a>=+li.dataset.from));
+  document.querySelectorAll('#romPh li').forEach((li,k,all)=>li.classList.toggle('on',a>=+li.dataset.f&&(a<+li.dataset.t||k===all.length-1&&a>=+li.dataset.t)&&!(a===0&&k>0))); }
+function romShow(key){ if(LES) lesOff(); orgUnpick(); clearAttach(); if(PLAY) endPlay(); HOLD=[]; nervClear(); G.path.clear(); dynLabs.clear(); pulse=[]; nowEl.hidden=true;
+  key=ROMBY[key]?key:romLast; romLast=key; const R=ROMBY[key]; if(ROM&&ROM.raf) cancelAnimationFrame(ROM.raf); ROM={key,a:0,skin:ROM&&ROM.skin!=null?ROM.skin:G.skin.visible}; G.skin.visible=false; romBtn.setAttribute('aria-pressed','true'); setHash('rom='+key);
+  ['lyMus'].forEach(i=>{ const el=document.getElementById(i); if(!el.checked) el.click(); });
+  const J=tx('romJ'), M=tx('romM'), el=document.getElementById('detail');
+  const opts=[...new Set(ROMS.map(r=>r[1]))].map(j=>`<optgroup label="${esc(J[j])}">${ROMS.filter(r=>r[1]===j).map(r=>`<option value="${r[0]}"${r[0]===key?' selected':''}>${esc(J[j]+': '+M[r[2]])}</option>`).join('')}</optgroup>`).join('');
+  const li=[]; R.list.forEach(x=>x.infos.forEach(i=>li.push({i,from:x.from}))); const seen=new Set();
+  const rows=li.filter(o=>{ const k=o.i.nm; if(seen.has(k)) return false; seen.add(k); return true; }).map(o=>`<li data-from="${o.from}"><b>${esc(o.i.nm)}</b>${o.from?` <span class="from">${esc(tx('romFrom',o.from))}</span>`:''}<small>${o.i.roots.length?esc(rng(o.i.roots))+' · ':''}${esc(o.i.nerveT)}</small></li>`).join('');
+  el.innerHTML=`<div class="les-h"><h3>📐 ${tx('romH')}</h3><button class="nb" id="romX" aria-label="${esc(tx('lesExit'))}">✕</button></div>
+  <label class="les-sel"><span>${tx('romPick')}</span><select id="romSel">${opts}</select></label>
+  <div class="rom-g"><div class="rom-deg" id="romDeg">0°</div><div class="rom-n">${tx('romNorm')}<b>${R.key.endsWith('_ext')&&R.m==='extf'?R.max+'° → 0°':'0–'+R.max+'°'}</b></div></div>
+  <div class="rom-sl"><input type="range" id="romSl" min="0" max="${R.max}" value="0" step="1" aria-label="${esc(tx('romAngle'))}"><button class="vb" id="romPlay" type="button">${tx('romPlay')}</button></div>
+  <div class="rom-mv seg" id="romMv"><span>🦴 ${esc(tx('romMV'))}</span>${['act','none','all'].map(k=>`<button type="button" data-v="${k}" aria-pressed="${ROMMV===k}">${esc(tx('romMVo')[k])}</button>`).join('')}</div>
+  ${R.ph?`<div class="lbl" style="margin-top:12px">${tx('romPhH')}</div><ol class="rom-ph" id="romPh">${R.ph.map(([f,t,k])=>`<li data-f="${f}" data-t="${t}"><b>${f}–${t}°</b> ${esc(tx('romPh')[k])}</li>`).join('')}</ol>`:''}
+  ${arthHtml(key)}<div class="lbl" style="margin-top:12px">${tx('romMus')}</div><ul class="rom-list" id="romList">${rows}</ul>
+  ${R.note?`<div class="note"><span class="lbl">${tx('lblNote')}</span>${esc(tx('romN')[R.note])}</div>`:''}
+  <p class="sysn rom-src">${esc(tx('romSrc'))}</p>`;
+  el.querySelector('#romX').onclick=romExit; el.querySelector('#romSel').onchange=e=>romShow(e.target.value);
+  el.querySelector('#romMv').onclick=e=>{ const b=e.target.closest('button'); if(!b||!ROM) return; ROMMV=b.dataset.v; el.querySelectorAll('#romMv button').forEach(x=>x.setAttribute('aria-pressed',x===b)); romSet(ROM.a); };
+  arthOn(key);
+  const sl=el.querySelector('#romSl'); sl.oninput=()=>{ if(ROM.raf){ cancelAnimationFrame(ROM.raf); ROM.raf=0; romPlayBtn(); } romSet(+sl.value); };
+  el.querySelector('#romPlay').onclick=()=>{ if(ROM.raf){ cancelAnimationFrame(ROM.raf); ROM.raf=0; romPlayBtn(); return; } const t0=performance.now(), T=Math.max(2.4,R.max/45);
+    const st=()=>{ if(!ROM) return; const u=((performance.now()-t0)/1000)/T; if(u>=1){ romSet(0); ROM.raf=0; romPlayBtn(); return; } romSet(R.max*(u<0.5?(1-Math.cos(u*2*Math.PI))/2:(1-Math.cos(u*2*Math.PI))/2)); ROM.raf=requestAnimationFrame(st); };
+    ROM.raf=requestAnimationFrame(st); romPlayBtn(); };
+  romSet(0);
+  const c=v3(R.c), dir=R.view==='side'?[1,0.12,0.15]:R.view==='top'?[0.35,1,0.45]:[0.25,0.12,1], dist=R.ax?1.3:(/^(sh|hip)/.test(key)?1.25:0.85);
+  flyTo(c,c.clone().addScaledVector(v3(dir).normalize(),dist)); }
+// κινήσεις και μοίρες κάθε μυός (από τον πίνακα εύρους κίνησης)
+function romChips(info){ const J=tx('romJ'), M=tx('romM'), out=[];
+  ROMS.forEach(r=>{ const R=ROMBY[r[0]]; let from=null; R.list.forEach(x=>{ if(x.infos.includes(info)&&(from==null||x.from<from)) from=x.from; }); if(from==null) return;
+    const rngTxt=R.m==='extf'?R.max+'° → 0°':from+'–'+R.max+'°'; out.push(`<button type="button" class="romc" data-k="${R.key}">${esc(J[R.j]+': '+M[R.m])} <b>${rngTxt}</b></button>`); });
+  return out.length?`<div class="romm"><span class="lbl">📐 ${esc(tx('romMusH'))}</span>${out.join('')}</div>`:''; }
+/* ================= 11ζ2. Αρθροκινηματική: κύλιση και ολίσθηση των αρθρικών επιφανειών, θέσεις χαλάρωσης και σφήνωσης, κάψικο πρότυπο ================= */
+// Πηγές: Neumann (Kinesiology of the Musculoskeletal System), Kaltenborn (κανόνας κυρτού–κοίλου), Magee (θέσεις, κάψικα πρότυπα).
+// [κινούμενη επιφάνεια, σταθερή, 1 = κινείται η κυρτή (αντίθετες κατευθύνσεις) / 0 = κινείται η κοίλη (ίδια κατεύθυνση), κύλιση, ολίσθηση]
+const ARTH={
+ sh_flex:['hh','gl',1,'spin','postinf'], sh_ext:['hh','gl',1,'spin','ant'], sh_abd:['hh','gl',1,'up','down'], sh_hab:['hh','gl',1,'post','ant'], sh_had:['hh','gl',1,'ant','post'], sh_er:['hh','gl',1,'post','ant'], sh_ir:['hh','gl',1,'ant','post'],
+ el_flex:['tn','tr',0,'ant','ant'], el_ext:['tn','tr',0,'post','post'], fa_pron:['un','uh',0,'palm','palm'], fa_sup:['un','uh',0,'dors','dors'],
+ wr_flex:['pr','rd',1,'palm','dors'], wr_ext:['pr','rd',1,'dors','palm'], wr_rd:['pr','rd',1,'rad','uln'], wr_ud:['pr','rd',1,'uln','rad'],
+ hip_flex:['fh','ac',1,'spin','post'], hip_ext:['fh','ac',1,'spin','ant'], hip_abd:['fh','ac',1,'up','down'], hip_add:['fh','ac',1,'down','up'], hip_er:['fh','ac',1,'post','ant'], hip_ir:['fh','ac',1,'ant','post'],
+ kn_flex:['tp','fc',0,'post','post'], kn_ext:['tp','fc',0,'ant','ant'], an_df:['ta','mo',1,'ant','post'], an_pf:['ta','mo',1,'post','ant'], an_inv:['ca','tl',1,'med','lat'], an_ev:['ca','tl',1,'lat','med'] };
+// κατευθύνσεις στο 3D (δεξί άκρο στο +x· εμπρός = +z· πάνω = +y)
+const ARV={up:[0,1,0],down:[0,-1,0],ant:[0,0,1],post:[0,0,-1],palm:[0,0,1],dors:[0,0,-1],rad:[1,0,0],uln:[-1,0,0],lat:[1,0,0],med:[-1,0,0],postinf:[0,-0.55,-1]};
+const arJk=key=>/^an_(inv|ev)/.test(key)?'st':ROMBY[key]?ROMBY[key].j:'';
+function arthHtml(key){ const A=ARTH[key], R=ROMBY[key], S=tx('arS')||{}, D=tx('arD')||{}, M=tx('romM'), N=tx('arN')||{}, J=(tx('arJ')||{})[arJk(key)]; let h='';
+  if(A){ const [mv,fx,cvx,ro,gl]=A;
+    h+=`<p>${esc(tx(cvx?'arCvx':'arCcv',S[mv],S[fx]))}</p><div class="ar"><span class="r"><i></i>${esc(tx('arRoll'))}: ${esc(ro==='spin'?tx('arSpin'):D[ro])}</span><span class="g"><i></i>${esc(tx('arGlide'))}: ${esc(D[gl])}</span></div>`;
+    h+=`<p class="mob">${esc(tx('arMob',M[R.m],D[gl]))}</p>`; }
+  const n=N[key]||(/^kn_/.test(key)?N.kn_flex:/^fa_/.test(key)?'':''); if(n) h+=`<p>${esc(n)}</p>`;
+  if(J) h+=`<dl><dt>${esc(tx('arRest'))}</dt><dd>${esc(J[0])}</dd><dt>${esc(tx('arCpp'))}</dt><dd>${esc(J[1])}</dd><dt>${esc(tx('arCap'))}</dt><dd>${esc(J[2])}</dd></dl>`;
+  const lgs=typeof LIGD!=='undefined'?LIGD.filter(d=>d[2].includes(key)).map(d=>d[0]):[]; if(lgs.length) h+=`<div class="lgchips"><span class="lbl">${esc(tx('lgTen'))}</span>${lgs.map(i=>`<button type="button" class="vb lgc" data-lg="${i}">${esc(ligT(i)[0]||i)}</button>`).join('')}</div>`;
+  if(!h) return '';
+  return `<div class="arth"><h4>🦴 ${esc(tx('arH'))}</h4>${h}${A&&!/^fa_/.test(key)?`<p class="sysn">${esc(tx('arLeg'))}</p>`:''}<p class="sysn">${esc(tx('arSrc'))}</p></div>`; }
+const arG=new THREE.Group(); scene.add(arG); arG.visible=false; let arK=null;
+function arMk(col){ const a=new THREE.ArrowHelper(new THREE.Vector3(0,1,0),new THREE.Vector3(),0.07,col,0.024,0.018);
+  a.traverse(o=>{ if(o.material){ o.material=o.material.clone(); o.material.depthTest=false; o.material.depthWrite=false; o.material.transparent=true; o.renderOrder=999; } }); return a; }
+const arRo=arMk(0xff9d3b), arGl=arMk(0x3fa2ff); arG.add(arRo,arGl);
+function arthOn(key){ arK=key&&ARTH[key]&&!/^fa_/.test(key)?key:null; arG.visible=!!arK; if(arK) arthUpd(ROM?ROM.a:0); else if(typeof ligTension==='function') ligTension(null,0); }
+function arthUpd(a){ if(!arK) return; const A=ARTH[arK], R=ROMBY[arK], c=v3(R.c), u=0.45+0.55*Math.min(1,(a||0)/R.max), L=0.08*u;
+  const dr=A[3]==='spin'?null:v3(ARV[A[3]]).normalize(), dg=v3(ARV[A[4]]).normalize();
+  const side=new THREE.Vector3().crossVectors(dg,Math.abs(dg.z)>0.8?new THREE.Vector3(0,1,0):new THREE.Vector3(0,0,1)).normalize().multiplyScalar(0.022);
+  const lift=new THREE.Vector3(0.035,0,0.03);
+  arRo.visible=!!dr; if(dr){ arRo.position.copy(c).add(lift).add(side); arRo.setDirection(dr); arRo.setLength(L,0.024,0.018); }
+  arGl.position.copy(c).add(lift).addScaledVector(side,dr?-1:0); arGl.setDirection(dg); arGl.setLength(L*0.9,0.024,0.018); }
+nowTxt.addEventListener('click',e=>{ const b=e.target.closest('.romc'); if(b){ e.stopPropagation(); romShow(b.dataset.k); document.getElementById('detail').scrollIntoView({block:'nearest',behavior:'smooth'}); } });
+function romPlayBtn(){ const b=document.getElementById('romPlay'); if(b) b.textContent=ROM&&ROM.raf?tx('romStop'):tx('romPlay'); }
+romBtn.addEventListener('click',()=>{ if(ROM) romExit(); else romShow(romLast); });
+/* ================= 11η. Χάρτες: δερμοτόμια, μυοτόμια, αντανακλαστικά ================= */
+const prnBtn=document.getElementById('prnBtn'); let PRN=false;
+// εικόνα του σώματος με όλα τα δερμοτόμια και τα σημεία ASIA, από μπροστά ή από πίσω
+function dermSnap(view){ const W=640, H=1180, s={all:allMode,cur:curId,LESN,op:skinM.opacity,vis:Object.fromEntries(Object.entries(G).map(([k,g])=>[k,g.visible])),att:attG.visible,cam:camera.position.clone(),tgt:controls.target.clone(),asp:camera.aspect,pr:renderer.getPixelRatio(),sz:renderer.getSize(new THREE.Vector2())};
+  allMode=true; curId=null; LESN=null; paint(); skinM.opacity=1; skinM.transparent=false; skinM.needsUpdate=true; const fl=scene.children.filter(o=>o.isMesh&&o.visible&&!Object.values(G).includes(o)&&o!==attG); fl.forEach(o=>o.visible=false); Object.values(G).forEach(g=>g.visible=false); G.skin.visible=true; attG.visible=false;
+  const tgt=new THREE.Vector3(0,0.875,0), dir=view==='back'?-1:1; camera.position.set(0,0.9,dir*3.3); controls.target.copy(tgt); camera.lookAt(tgt);
+  renderer.setPixelRatio(1); renderer.setSize(W,H,false); camera.clearViewOffset(); camera.aspect=W/H; camera.updateProjectionMatrix(); RGEO.forEach(compactGroups); renderer.render(scene,camera);
+  const c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,W,H); g.drawImage(renderer.domElement,0,0);
+  // σημεία ASIA (και στις δύο πλευρές), μόνο όσα κοιτάζουν προς την κάμερα
+  g.font='bold 15px system-ui,sans-serif'; g.textBaseline='middle'; const v=new THREE.Vector3(), n=new THREE.Vector3();
+  Object.keys(KP).forEach(id=>{ [1,-1].forEach(sg=>{ const k=KP[id]; v.copy(k.p); v.x*=sg; n.copy(k.n); n.x*=sg; if(n.z*dir<0.15) return; v.project(camera); const x=(v.x+1)/2*W, y=(1-v.y)/2*H;
+    g.fillStyle='#111'; g.beginPath(); g.arc(x,y,4,0,7); g.fill(); const t=byId[id].gr, tw=g.measureText(t).width, lx=sg*dir>0?x+7:x-7-tw-8;
+    g.fillStyle='rgba(255,255,255,.88)'; g.fillRect(lx,y-10,tw+8,20); g.fillStyle='#111'; g.fillText(t,lx+4,y); }); });
+  const url=c.toDataURL('image/png');
+  fl.forEach(o=>o.visible=true); allMode=s.all; curId=s.cur; LESN=s.LESN; skinM.opacity=s.op; skinM.transparent=true; skinM.needsUpdate=true; Object.entries(s.vis).forEach(([k,vv])=>G[k].visible=vv); attG.visible=s.att; camera.position.copy(s.cam); controls.target.copy(s.tgt);
+  renderer.setPixelRatio(s.pr); renderer.setSize(s.sz.x,s.sz.y,false); camera.aspect=s.asp; camera.updateProjectionMatrix(); paint(); resize(); return url; }
+const dermColor=li=>{ const c=new THREE.Color(); c.setHSL((li*0.381966)%1,0.62,li%2?0.5:0.62); return '#'+c.getHexString(); };
+/* Χάρτες: δερμοτόμια, μυοτόμια, αντανακλαστικά. Οι εικόνες βγαίνουν από το ίδιο το 3D μοντέλο (μία φορά, και μένουν στη μνήμη). */
+const MAPKEY=['C5','C6','C7','C8','T1','L2','L3','L4','L5','S1'];
+const MAPDIR={C5:'front',C6:'front',C7:'back',C8:'front',T1:'front',L2:'front',L3:'front',L4:'front',L5:'front',S1:'back'};
+// [κλειδί, ρίζες, νεύρο, μύες, όψη, μετατόπιση σημείου κρούσης από το κάτω άκρο του μυός (m), ομάδα]
+const RFX=[['bic','C5-C6','mc',/^Δικέφαλος βραχιόνιος/,'front',0.035,'dtr'],['brd','C5-C6','rad',/^Βραχιονοκερκιδικός/,'front',0.05,'dtr'],
+ ['tri','C6-C8','rad',/^Τρικέφαλος βραχιόνιος/,'back',0.03,'dtr'],['pat','L3-L4','fem',/^(Ορθός μηριαίος|(Έξω|Έσω|Μέσος) πλατύς)/,'front',-0.045,'dtr'],
+ ['ham','L5-S1','sci',/^(Ημιτενοντώδης|Ημιυμενώδης)/,'back',0.09,'dtr'],['ach','S1-S2','tib',/^(Γαστροκνήμιος|Υποκνημίδιος)/,'back',0.045,'dtr'],
+ ['abd','T8-T12',null,null,null,0,'sup'],['cre','L1-L2',null,null,null,0,'sup'],['pla','L5-S1',null,null,null,0,'sup'],['ana','S2-S4','pud',null,null,0,'sup'],
+ ['bab',null,null,null,null,0,'umn'],['hof',null,null,null,null,0,'umn'],['clo',null,null,null,null,0,'umn']];
+const SNAP={}; let MAPT='derm', snapQ=[], snapT=0;
+try{ MAPT=localStorage.getItem('v3dMapT')||'derm'; }catch(e){}
+const rngTxt=r=>{ const [a,b]=r.split('-'); return byId[a].gr+(b?'–'+byId[b].gr:''); };
+function partPts(p){ const P=MU.geo.attributes.position.array, I=MU.info[p.gi], out=[]; for(let k=0;k<I.vn;k+=3){ const o=(I.v0+k)*3; out.push(new THREE.Vector3(P[o],P[o+1],P[o+2])); } return out; }
+// εικόνα από το 3D: οι μύες-στόχοι τονισμένοι, το δέρμα αχνό, προαιρετικά σημάδι στο σημείο κρούσης
+function snap3d(parts,box,view,mark){ const W=480,H=360;
+  if(PLAY) endPlay(); const mi=MU.geo.groups.map(g=>g.materialIndex);
+  const s={vis:Object.fromEntries(Object.entries(G).map(([k,g])=>[k,g.visible])),att:attG.visible,cam:camera.position.clone(),tgt:controls.target.clone(),asp:camera.aspect,pr:renderer.getPixelRatio(),sz:renderer.getSize(new THREE.Vector2()),op:skinM.opacity,all:allMode,cur:curId,LESN,ai:musAct.emissiveIntensity};
+  const fl=scene.children.filter(o=>o.isMesh&&o.visible&&!Object.values(G).includes(o)&&o!==attG); fl.forEach(o=>o.visible=false);
+  Object.values(G).forEach(g=>g.visible=false); G.mus.visible=true; G.bone.visible=true; G.skin.visible=true; attG.visible=false;
+  allMode=false; curId=null; LESN=null; paint(); skinM.opacity=0.16; skinM.needsUpdate=true;
+  MU.geo.groups.forEach(g=>g.materialIndex=0); parts.forEach(p=>setMat(p,2)); musAct.emissiveIntensity=0.95;
+  const c=box.getCenter(new THREE.Vector3()), sz=box.getSize(new THREE.Vector3()), r=Math.max(sz.x,sz.y,sz.z);
+  const dir=new THREE.Vector3(0.38,0.12,view==='back'?-1:1).normalize(), dist=Math.min(3,Math.max(0.42,r*1.55+0.16));
+  camera.position.copy(c).addScaledVector(dir,dist); controls.target.copy(c); camera.lookAt(c);
+  renderer.setPixelRatio(1); renderer.setSize(W,H,false); camera.clearViewOffset(); camera.aspect=W/H; camera.updateProjectionMatrix(); RGEO.forEach(compactGroups); renderer.render(scene,camera);
+  const cv=document.createElement('canvas'); cv.width=W; cv.height=H; const g=cv.getContext('2d'); const gr=g.createLinearGradient(0,0,0,H); gr.addColorStop(0,'#1a2532'); gr.addColorStop(1,'#0c1219'); g.fillStyle=gr; g.fillRect(0,0,W,H); g.drawImage(renderer.domElement,0,0);
+  if(mark){ const v=mark.clone().project(camera), x=(v.x+1)/2*W, y=(1-v.y)/2*H; g.lineWidth=3; g.strokeStyle='#ff6b3d'; [10,18].forEach((rr,i)=>{ g.globalAlpha=i?0.55:1; g.beginPath(); g.arc(x,y,rr,0,7); g.stroke(); }); g.globalAlpha=1;
+    g.fillStyle='#ff6b3d'; g.beginPath(); g.arc(x,y,4.5,0,7); g.fill();
+    const ax=x+(x<W*0.6?1:-1)*58, ay=y-52; g.lineWidth=4; g.lineCap='round'; g.strokeStyle='#ffffff'; g.beginPath(); g.moveTo(ax,ay); g.lineTo(x+(ax>x?16:-16),y-14); g.stroke();
+    g.save(); g.translate(ax,ay); g.rotate(ax>x?0.6:-0.6); g.fillStyle='#e9eef3'; g.fillRect(-14,-7,28,14); g.fillStyle='#ff6b3d'; g.fillRect(-14,-7,7,14); g.restore(); }
+  const url=cv.toDataURL('image/jpeg',0.86);
+  MU.geo.groups.forEach((gq,i)=>gq.materialIndex=mi[i]); musAct.emissiveIntensity=s.ai;
+  fl.forEach(o=>o.visible=true); Object.entries(s.vis).forEach(([k,v])=>G[k].visible=v); attG.visible=s.att; allMode=s.all; curId=s.cur; LESN=s.LESN; skinM.opacity=s.op; skinM.needsUpdate=true; paint();
+  camera.position.copy(s.cam); controls.target.copy(s.tgt); renderer.setPixelRatio(s.pr); renderer.setSize(s.sz.x,s.sz.y,false); camera.aspect=s.asp; camera.updateProjectionMatrix(); resize(); return url; }
+function rfxGeo(R){ const ms=MUSC.filter(i=>!i.sch&&R[3].test(i.name)), parts=[]; ms.forEach(i=>i.parts.forEach(p=>{ if(p.sg>0) parts.push(p); }));
+  const box=new THREE.Box3(); let low=null; parts.forEach(p=>partPts(p).forEach(v=>{ box.expandByPoint(v); if(!low||v.y<low.y) low=v.clone(); }));
+  if(!low) return null; const mark=low.clone(); mark.y+=R[5]; mark.z+=R[4]==='back'?-0.012:0.012; box.expandByPoint(mark); box.expandByScalar(0.025); return {ms,parts,box,mark}; }
+function myoGeo(id){ const ms=MUSC.filter(i=>i.roots.includes(id)&&!i.sch), parts=[], box=new THREE.Box3(); ms.forEach(i=>i.parts.forEach(p=>{ if(p.sg>0){ parts.push(p); box.expandByPoint(p.c); } })); box.expandByScalar(0.06); return {ms,parts,box}; }
+const sexK=()=>typeof SEX!=='undefined'?SEX:'M';
+function snapGet(k){ const key=k+'|'+sexK()+'|'+LANG; if(SNAP[key]) return SNAP[key]; let u=null;
+  try{ if(k==='dF'||k==='dB') u=dermSnap(k==='dF'?'front':'back');
+    else if(k.startsWith('r:')){ const R=RFX.find(r=>r[0]===k.slice(2)), q=R&&rfxGeo(R); if(q) u=snap3d(q.parts,q.box,R[4],q.mark); }
+    else if(k.startsWith('m:')){ const id=k.slice(2), q=myoGeo(id); if(q.parts.length) u=snap3d(q.parts,q.box,MAPDIR[id]||'front',null); } }catch(e){ console.warn('snap',k,e); }
+  if(u) SNAP[key]=u; return u; }
+// οι εικόνες φτιάχνονται μία-μία, ώστε το πάνελ να ανοίγει αμέσως
+function snapFill(el){ clearTimeout(snapT); snapQ=[...el.querySelectorAll('img[data-snap]:not([src])')];
+  const step=()=>{ if(!PRN||!snapQ.length) return; const im=snapQ.shift(); if(!im.isConnected) return step(); const u=snapGet(im.dataset.snap); if(u){ im.src=u; im.closest('.mp-ph')?.classList.add('ok'); } else im.closest('.mp-ph')?.classList.add('none'); snapT=setTimeout(step,30); };
+  snapT=setTimeout(step,60); }
+const mpImg=(k,cls)=>`<button type="button" class="mp-ph ${cls||''}" data-zoom="1" aria-label="${esc(tx('mapZoom'))}"><img data-snap="${k}" alt=""></button>`;
+function mapDerm(){ const regs={}; D.filter(d=>d.id!=='C1').forEach(d=>(regs[d.reg]=regs[d.reg]||[]).push(d));
+  return `<p class="sysn">${esc(tx('mapDermI'))}</p>
+  <div class="mp-two">${mpImg('dF','tall')}${mpImg('dB','tall')}</div><div class="mp-cap"><span>${esc(tx('prnFront'))}</span><span>${esc(tx('prnBack'))}</span></div>
+  <button type="button" class="vb mp-all" id="mpAll" aria-pressed="${allMode}">${esc(tx('mapAll'))}</button>
+  ${Object.entries(regs).map(([r,L])=>`<h4 class="mp-rh">${esc(REG[r]?REG[r].name:'')}</h4><div class="mp-g">${L.map(d=>`<button type="button" class="mp-c" data-root="${d.id}"><i class="sw" style="background:${dermColor(IDS.indexOf(d.id))}"></i><b>${esc(d.gr)}</b><span>${esc(d.derm)}</span>${d.asia&&d.asia!=='—'?`<small>◉ ${esc(d.asia)}</small>`:''}</button>`).join('')}</div>`).join('')}`; }
+function mapMyo(){ const card=(id,img)=>{ const d=byId[id], L=MYO[id]||[], k=L.find(m=>m[2])||L[0];
+    return `<div class="mp-c mp-m${img?'':' sm'}" data-root="${id}" role="button" tabindex="0">${img?mpImg('m:'+id):''}<div class="mp-b"><b class="rb" style="background:var(--c-${d.reg})">${esc(d.gr)}</b>${k?`<div class="mp-k">★ ${esc(k[0])}</div>`:''}
+      ${L.filter(m=>m!==k).length?`<div class="mp-o">${L.filter(m=>m!==k).map(m=>esc(m[0])).join(' · ')}</div>`:''}<div class="mp-mu">${esc(d.mus.slice(0,4).join(tx('sep')))}</div>${k&&ANIM[k[1]]?`<span class="mp-go">${esc(tx('mapPlay'))}</span>`:''}</div></div>`; };
+  const rest=D.filter(d=>!MAPKEY.includes(d.id)&&(MYO[d.id]||[]).length).map(d=>d.id);
+  return `<p class="sysn">${esc(tx('mapMyoI'))}</p><div class="mp-g big">${MAPKEY.map(id=>card(id,true)).join('')}</div>
+  <details class="mp-more"><summary>${esc(tx('mapMyoMore'))}</summary><div class="mp-g">${rest.map(id=>card(id,false)).join('')}</div></details>`; }
+function mapRfx(){ const T=tx('rfx'), G3=tx('mapGr');
+  const card=R=>{ const t=T[R[0]]||['','','']; const nv=R[2]&&NBY[R[2]]?NBY[R[2]].nm:'';
+    return `<div class="mp-c mp-r${R[3]?'':' sm'}" data-rfx="${R[0]}"${R[3]?' role="button" tabindex="0"':''}>${R[3]?mpImg('r:'+R[0]):''}<div class="mp-b"><div class="mp-rt"><b>${esc(t[0])}</b>${R[1]?`<span class="rb">${esc(rngTxt(R[1]))}</span>`:`<span class="rb umn">${esc(tx('mapUmnB'))}</span>`}</div>
+      ${nv?`<div class="mp-nv">${esc(nv)}</div>`:''}<p><span class="lbl">${esc(tx('mapHow'))}</span> ${esc(t[1])}</p><p><span class="lbl">${esc(tx(R[6]==='umn'?'mapPos':'mapResp'))}</span> ${esc(t[2])}</p>${R[3]?`<span class="mp-go">${esc(tx('mapSee'))}</span>`:''}</div></div>`; };
+  const grp=g=>RFX.filter(r=>r[6]===g).map(card).join('');
+  return `<p class="sysn">${esc(tx('mapRfxI'))}</p>
+  <div class="mp-gr"><b>${esc(tx('mapGrade'))}</b>${G3.map((x,i)=>`<span class="g${i}">${esc(x)}</span>`).join('')}</div><p class="mp-lmn">${esc(tx('mapLmn'))}</p>
+  <h4 class="mp-rh">${esc(tx('mapDtr'))}</h4><div class="mp-g big">${grp('dtr')}</div>
+  <h4 class="mp-rh">${esc(tx('mapSup'))}</h4><div class="mp-g">${grp('sup')}</div>
+  <h4 class="mp-rh">${esc(tx('mapUmn'))}</h4><div class="mp-g">${grp('umn')}</div>`; }
+const mapLock=t=>t!=='derm'&&typeof isPro==='function'&&!isPro();
+function prnShow(tab){ if(tab&&['derm','myo','rfx'].includes(tab)) MAPT=tab; if(mapLock(MAPT)) MAPT='derm';
+  if(LES) lesOff(); if(typeof romOff==='function') romOff(); PRN=true; prnBtn.setAttribute('aria-pressed','true'); setHash('maps='+MAPT); try{ localStorage.setItem('v3dMapT',MAPT); }catch(e){}
+  const el=document.getElementById('detail'), TT=tx('mapT');
+  el.innerHTML=`<div class="les-h"><h3>🗺️ ${esc(tx('mapH'))}</h3><button class="nb" id="prnX" aria-label="${esc(tx('lesExit'))}">✕</button></div>
+  <div class="les-tabs mp-tabs" role="tablist">${['derm','myo','rfx'].map(t=>`<button type="button" role="tab" data-t="${t}" aria-selected="${t===MAPT}">${({derm:'🎨',myo:'💪',rfx:'🔨'})[t]} ${esc(TT[t])}${mapLock(t)?' 🔒':''}</button>`).join('')}</div>
+  <div class="mp" id="mpBody">${MAPT==='derm'?mapDerm():MAPT==='myo'?mapMyo():mapRfx()}</div>`;
+  el.querySelector('#prnX').onclick=prnExit;
+  el.querySelectorAll('.mp-tabs button').forEach(b=>b.onclick=()=>{ const t=b.dataset.t; if(t===MAPT) return; if(mapLock(t)){ MAPT='derm'; paywall('prn'); return; } prnShow(t); });
+  const all=el.querySelector('#mpAll'); if(all) all.onclick=()=>{ const c=document.getElementById('lyAll'); c.click(); all.setAttribute('aria-pressed',c.checked); if(c.checked) document.querySelector('.vb[data-view=front]')?.click(); };
+  const on=c=>{ el.querySelectorAll('.mp-c.on').forEach(x=>x.classList.remove('on')); c.classList.add('on'); };
+  const lay=id=>{ const x=document.getElementById(id); if(x&&!x.checked) x.click(); };
+  el.querySelectorAll('.mp-c[data-root]').forEach(c=>{ const go=e=>{ if(e.target.closest('[data-zoom]')) return; on(c); const id=c.dataset.root; lay(MAPT==='derm'?'lySkin':'lyMus'); window.V3D.show(id);
+      if(MAPT==='myo'){ const L=MYO[id]||[], k=L.find(m=>m[2])||L[0]; if(k&&ANIM[k[1]]) setTimeout(()=>playMyo(id,k),RM?0:500); } else document.getElementById('viewer').scrollIntoView({block:'nearest',behavior:'smooth'}); };
+    c.addEventListener('click',go); c.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(e); } }); });
+  el.querySelectorAll('.mp-c[data-rfx][role]').forEach(c=>{ const go=e=>{ if(e.target.closest('[data-zoom]')) return; on(c); const R=RFX.find(r=>r[0]===c.dataset.rfx), q=R&&rfxGeo(R); if(!q) return; lay('lyMus');
+      const b=q.box.clone(); focusBox(b); const info=q.ms.find(i=>ANIM[i.anim])||q.ms[0]; document.getElementById('viewer').scrollIntoView({block:'nearest',behavior:'smooth'}); if(info) setTimeout(()=>play(info,1),RM?0:800); };
+    c.addEventListener('click',go); c.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(e); } }); });
+  el.querySelectorAll('[data-zoom]').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); const im=b.querySelector('img'); if(!im.src) return; mapZoom(im.src); }));
+  snapFill(el); el.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'}); }
+function mapZoom(src){ let d=document.getElementById('mpZoom'); if(!d){ d=document.createElement('dialog'); d.id='mpZoom'; d.className='mpz'; d.innerHTML='<button type="button" class="vb" aria-label="✕">✕</button><img alt="">'; document.body.appendChild(d); d.addEventListener('click',()=>d.close()); }
+  d.querySelector('img').src=src; if(d.showModal) d.showModal(); else d.setAttribute('open',''); }
+function prnExit(){ PRN=false; clearTimeout(snapT); prnBtn.setAttribute('aria-pressed','false'); const c=window.currentRoot(); setHash(c||''); if(c) select(c); }
+prnBtn.addEventListener('click',()=>{ if(PRN) prnExit(); else prnShow(); });
+/* ================= 11θ. Πρωτόκολλα αποκατάστασης ανά πάθηση (δικές μας περιλήψεις· πηγές: MGH, Brigham, UW Health, HSS, MOON, JOSPT/APTA, Cochrane, ανασκοπήσεις) ================= */
+// Το κείμενο ζει στο rehab/<γλώσσα>.js (φορτώνεται όταν ανοίξει το πάνελ)· εδώ μόνο ό,τι δεν μεταφράζεται: περιοχή, είδος, μύες, πηγές, κλινικά τεστ.
+const RHB_REG=['neck','sh','el','wr','lb','hip','kn','an'];
+const CPGL='https://www.orthopt.org/content/practice/clinical-practice-guidelines/cpgs', PM=q=>'https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(q);
+const UWB='https://bynder.uwhealth.org/m/', MGHP='https://www.massgeneral.org/assets/MGH/pdf/orthopaedics/sports-medicine/physical-therapy/';
+const BWHP='https://www.brighamandwomens.org/assets/BWH/patients-and-families/rehabilitation-services/pdfs/';
+const RHB_SRC={
+ mghAcl:['MGH Sports Medicine – ACL reconstruction protocol',MGHP+'rehabilitation-protocol-for-ACL.pdf'],
+ mghAclN:['MGH Sports Medicine – Non-operative ACL protocol',MGHP+'rehabilitation-protocol-for-non-operative-ACL-repair.pdf'],
+ mghRc:['MGH Sports Medicine – Rotator cuff repair (small–medium tear)',MGHP+'rehabilitation-protocol-for-rotator-cuff-tear-small-to-medium-tear.pdf'],
+ mghRcL:['MGH Sports Medicine – Rotator cuff repair (large–massive tear)',MGHP+'rehabilitation-protocol-for-rotator-cuff-tear-large-to-massive-tear.pdf'],
+ moon:['Wright et al. – ACL reconstruction rehabilitation: MOON guidelines, Sports Health 2015','https://pmc.ncbi.nlm.nih.gov/articles/PMC4482298/'],
+ uwRcr:['UW Health – Rotator cuff repair guideline',UWB+'6a0614ab82d91431/original/Rehab-Guideline-Rotator-Cuff-Repair-and-Isolated-Subscapularis-Repair.pdf'],
+ uwBank:['UW Health – Arthroscopic Bankart repair guideline',UWB+'98cdcf76224c930c/original/Rehab-Guideline-Anterior-Shoulder-Reconstruction-with-Arthroscopic-Bankart-Repair.pdf'],
+ uwBic:['UW Health – Distal biceps tendon repair guideline',UWB+'dcd05f051d3b12a5/original/Rehab-Guideline-Distal-Bicep-Tendon-Repair.pdf'],
+ uwHip:['UW Health – Hip arthroscopy guideline',UWB+'53a29226c543dd0f/original/Rehab-Guideline-Hip-Arthroscopy-Procedures.pdf'],
+ uwSpon:['UW Health – Lumbar spondylolysis/spondylolisthesis guideline',UWB+'5990fa4984a2f754/original/Rehab-Guideline-Lumbar-Spondylolysis-Spondylolisthesis.pdf'],
+ uwAclH:['UW Health – ACL reconstruction (soft-tissue graft) guideline',UWB+'72081a70a4fafbc0/original/ACL-Reconstruction-in-the-Adult-Athlete-with-All-Soft-Tissue-Graft.pdf'],
+ uwMen:['UW Health – Meniscal repair guideline',UWB+'b4ed24b6616ad7a8/original/Rehab-Guideline-Meniscal-Repair.pdf'],
+ uwMenX:['UW Health – Knee debridement and partial meniscectomy guideline',UWB+'44bfc7ecbb894b24/original/Rehab-Guideline-Knee-Debridements-and-Partial-Menisectomie.pdf'],
+ uwAch:['UW Health – Achilles tendon repair guideline',UWB+'583f38cdd2a085b1/original/Rehab-Guideline-Achilles-Tendon-Repair.pdf'],
+ uwAll:['UW Health – All sports medicine rehabilitation guidelines','https://patient.uwhealth.org/education/sports-medicine-rehabilitation-guidelines'],
+ bwhTha:['Brigham and Women’s – Total hip arthroplasty standard of care','https://brighamandwomens.org/assets/BWH/patients-and-families/rehabilitation-services/pdfs/hip-total-hip-arthroplasty-bwh-pt.pdf'],
+ bwhTkr:['Brigham and Women’s – Total knee replacement protocol','https://brighamandwomens.org/assets/bwh/patients-and-families/pdfs/knee---tkr-protocol.pdf'],
+ cpgNeck:['Blanpied et al. – Neck pain CPG, JOSPT 2017',CPGL], cpgFrozen:['Kelley et al. – Adhesive capsulitis CPG, JOSPT 2013',CPGL],
+ cpgCts:['Erickson et al. – Carpal tunnel syndrome CPG, JOSPT 2019',CPGL], cpgHipOA:['Cibulka et al. – Hip osteoarthritis CPG, JOSPT 2017',CPGL],
+ cpgPfp:['Willy et al. – Patellofemoral pain CPG, JOSPT 2019',CPGL], cpgAch:['Martin et al. – Achilles tendinopathy CPG, JOSPT 2018',CPGL],
+ cpgMen:['Logerstedt et al. – Meniscal and articular cartilage lesions CPG, JOSPT 2018',CPGL],
+ cpgLbp:['George et al. – Low back pain CPG (revision 2021), JOSPT','https://pubmed.ncbi.nlm.nih.gov/34719942/'],
+ cpgAnk:['Martin et al. – Lateral ankle ligament sprains CPG (revision 2021), JOSPT','https://www.orthopt.org/uploads/content_files/files/jospt.2021.0302.pdf'],
+ cpgHeel:['Koc et al. – Heel pain / plantar fasciitis CPG (revision 2023), JOSPT','https://pubmed.ncbi.nlm.nih.gov/38037331/'],
+ cpgRc:['Rotator cuff tendinopathy CPG (diagnosis, non-surgical care, rehabilitation), JOSPT 2025','https://www.orthopt.org/uploads/content_files/files/Rotator_Cuff_CPG.pdf'],
+ cpgHam:['Martin et al. – Hamstring strain injury in athletes CPG, JOSPT 2022','https://www.orthopt.org/uploads/content_files/files/Hamstring_Strain_Injury_in_Athletes.pdf'],
+ cpgDrf:['Distal radius fracture rehabilitation CPG (AOPT / Academy of Hand & Upper Extremity PT), 2024','https://www.orthopt.org/uploads/content_files/files/mehta_et_al_2024_distal_radius_fracture_rehabilitation.pdf'],
+ le:['Coombes, Bisset, Vicenzino – Physiotherapy management of lateral epicondylalgia, J Physiother 2015','https://pubmed.ncbi.nlm.nih.gov/26361816/'],
+ oarsi:['Bannuru et al. – OARSI guidelines for non-surgical management of knee, hip and polyarticular OA, 2019',PM('OARSI guidelines non-surgical management knee hip polyarticular osteoarthritis Bannuru 2019')],
+ rathleff:['Rathleff et al. – High-load strength training for plantar fasciitis, Scand J Med Sci Sports 2015',PM('Rathleff high-load strength training plantar fasciitis 2015')],
+ alfredson:['Alfredson et al. – Heavy-load eccentric calf muscle training for Achilles tendinosis, Am J Sports Med 1998',PM('Alfredson heavy-load eccentric calf muscle training chronic Achilles tendinosis 1998')],
+ cprad:['Cervical radiculopathy: conservative management (Thoomes et al., 2013)',PM('Thoomes cervical radiculopathy conservative treatment systematic review')],
+ lrad:['Sciatica: conservative management (NICE NG59, 2016/2020)','https://www.nice.org.uk/guidance/ng59'],
+ mghSlap:['MGH Sports Medicine – SLAP type II repair protocol',MGHP+'rehabilitation-protocol-for-SLAP-type-II.pdf'],
+ mghBten:['MGH Sports Medicine – Biceps tenodesis protocol',MGHP+'rehabilitation-protocol-for-biceps-tenodesis.pdf'],
+ bwhBten:['Brigham and Women’s – Biceps tenodesis protocol',BWHP+'shoulder-biceps-tenodesis.pdf'],
+ bwhTsa:['Brigham and Women’s – Total shoulder arthroplasty guideline',BWHP+'total-shoulder-arthroplasty-guideline.pdf'],
+ bwhRtsa:['Brigham and Women’s – Reverse total shoulder arthroplasty protocol',BWHP+'shoulder-reverse-total-shoulder-arthroplasty-protocol.pdf'],
+ bwhAc:['Brigham and Women’s – Acromioclavicular separation protocol',BWHP+'shoulder-acromioclavicular-separation.pdf'],
+ acRev:['Cote et al. – Rehabilitation of acromioclavicular joint separations: operative and nonoperative considerations, Clin Sports Med 2010','https://pubmed.ncbi.nlm.nih.gov/20226315/'],
+ mghEpi:['MGH Sports Medicine – Medial and lateral epicondylitis protocol',MGHP+'rehabilitation-protocol-for-medial-lateral-epicondylitis.pdf'],
+ hssMe:['Hospital for Special Surgery (HSS) – Medial elbow pain, non-operative clinical guideline','https://www.hss.edu/files/HSSRehabilitationClinicalGuidelines-Elbow-MedialPain-Non-operative.pdf'],
+ cpgLe:['Lucado et al. – Lateral elbow pain and muscle function impairments CPG, JOSPT 2022','https://pubmed.ncbi.nlm.nih.gov/36453071/'],
+ mghUcl:['MGH Sports Medicine – UCL reconstruction (gracilis graft) protocol',MGHP+'rehabilitation-protocol-for-UCL-reconstruction-gracilis-graft.pdf'],
+ bwhUcl:['Brigham and Women’s – Elbow UCL reconstruction protocol','https://brighamandwomens.org/assets/bwh/patients-and-families/rehabilitation-services/pdfs/elbow-ulnar-collateral-ligament-reconstruction-protocol-bwh.pdf'],
+ uclRev:['Current concepts in rehabilitation following ulnar collateral ligament reconstruction (review)','https://pubmed.ncbi.nlm.nih.gov/23015887/'],
+ cubRev:['The effects of physiotherapy in the treatment of cubital tunnel syndrome: a systematic review, 2022','https://pmc.ncbi.nlm.nih.gov/articles/PMC9318553/'],
+ dqvRev:['Steroid injection therapy for de Quervain’s tenosynovitis: systematic review and meta-analysis','https://pubmed.ncbi.nlm.nih.gov/23412309/'],
+ bwhDqv:['Brigham and Women’s – De Quervain’s release, hand therapy standard of care',BWHP+'hand-dequervains-release-standard-of-care-ot-bwh.pdf'],
+ tfRev:['Orthotic intervention options to non-surgically manage adult and pediatric trigger finger: a systematic review','https://pubmed.ncbi.nlm.nih.gov/37391318/'],
+ cmcRev:['Exercise-based interventions for thumb carpometacarpal osteoarthritis: systematic review and meta-analysis, Healthcare 2024','https://pmc.ncbi.nlm.nih.gov/articles/PMC11049805/'],
+ mghScaph:['Mass General Hand Surgery – Scaphoid fractures','https://www.massgeneral.org/orthopaedics/hand/conditions-and-treatments/scaphoid-fractures'],
+ bwhUeFx:['Brigham and Women’s – Upper extremity distal fracture standard of care','https://www.brighamandwomens.org/assets/bwh/patients-and-families/rehabilitation-services/pdfs/upper-extremity-distal-fracture-pt-soc.pdf'],
+ discCoch:['Oosterhuis et al. – Rehabilitation after lumbar disc surgery, Cochrane Review 2014','https://pubmed.ncbi.nlm.nih.gov/24627325/'],
+ mghDisc:['MGH Sports Medicine – Conservative management of lumbar disc displacement',MGHP+'rehabilitation-protocol-conservative-management-of-lumbar-spine-disc-displacement.pdf'],
+ pgp:['Vleeming et al. – European guidelines for the diagnosis and treatment of pelvic girdle pain, Eur Spine J 2008','https://pubmed.ncbi.nlm.nih.gov/18259783/'],
+ leap:['Mellor et al. – Education plus exercise vs corticosteroid injection vs wait and see for gluteal tendinopathy (LEAP), BMJ 2018','https://pubmed.ncbi.nlm.nih.gov/29720374/'],
+ warwick:['Griffin et al. – The Warwick Agreement on femoroacetabular impingement syndrome, Br J Sports Med 2016','https://pubmed.ncbi.nlm.nih.gov/27629403/'],
+ holmich:['Hölmich et al. – Active physical training for long-standing adductor-related groin pain, Lancet 1999','https://pubmed.ncbi.nlm.nih.gov/9989713/'],
+ cpgHipFx:['McDonough et al. – Physical therapy management of older adults with hip fracture CPG, JOSPT 2021','https://www.orthopt.org/uploads/content_files/files/PT_Management_of_Older_Adults_with_Hip_Fracture.pdf'],
+ malliaras:['Malliaras et al. – Patellar tendinopathy: clinical diagnosis, load management and advice for challenging case presentations, JOSPT 2015','https://pubmed.ncbi.nlm.nih.gov/26390269/'],
+ mghMcl:['MGH Sports Medicine – Medial collateral ligament injury protocol',MGHP+'rehabilitation-protocol-for-medial-collateral-ligament-injury-MCL.pdf'],
+ cpgKls:['Logerstedt et al. – Knee ligament sprain CPG (revision 2017), JOSPT','https://www.orthopt.org/uploads/content_files/files/Knee%20Ligament%20Sprain%20CPG%20-%202017.pdf'],
+ mghPcl:['MGH Sports Medicine – PCL reconstruction protocol',MGHP+'rehabilitation-protocol-for-posterior-cruciate-ligament-PCLR.pdf'],
+ mghMpfl:['MGH Sports Medicine – MPFL reconstruction protocol',MGHP+'rehabilitation-protocol-for-MPFL.pdf'],
+ mghAnkFx:['MGH Sports Medicine – Ankle fracture with ORIF protocol',MGHP+'rehabilitation-protocol-for-ankle-fracture-with-ORIF.pdf'],
+ mghBros:['MGH Sports Medicine – Broström repair protocol',MGHP+'rehabilitation-protocol-for-brostrom-repair.pdf'],
+ bwhBros:['Brigham and Women’s – Broström-Gould repair for lateral ankle instability','https://www.brighamandwomens.org/assets/bwh/patients-and-families/rehabilitation-services/pdfs/ankle-brostrom-gould-repair-for-lateral-ankle-instablility-bwh.pdf'],
+ willits:['Willits et al. – Operative vs nonoperative treatment of acute Achilles rupture with accelerated functional rehabilitation, JBJS 2010','https://pubmed.ncbi.nlm.nih.gov/21037028/'],
+ sira:['SIRA NSW – Guidelines for the management of acute whiplash-associated disorders','https://www.sira.nsw.gov.au/resources-library/motor-accident-resources/publications/for-professionals/whiplash-resources/SIRA08104-Whiplash-Guidelines-1117-396479.pdf'],
+ wadEx:['Guided neck-specific exercise after whiplash: systematic review and meta-analysis','https://pubmed.ncbi.nlm.nih.gov/38466196/'],
+ jull:['Jull et al. – Exercise and manipulative therapy for cervicogenic headache (RCT), Spine 2002',PM('Jull randomized controlled trial exercise manipulative therapy cervicogenic headache 2002')],
+ mghAll:['MGH Sports Medicine – All rehabilitation protocols','https://www.massgeneral.org/orthopaedics/sports-medicine/physical-therapy/sports-rehab-protocols'],
+ hssAll:['Hospital for Special Surgery (HSS) – Rehabilitation clinical guidelines','https://www.hss.edu/departments/rehabilitation/prof-ed/rehabilitation-clinical-guidelines'],};
+// [id, περιοχή, 1=μετεγχειρητικό, μύες (ελληνικό όνομα του καταλόγου), πηγές, κλινικά τεστ]
+const RHB_META=[
+ ['neckpain','neck',0,['Μακρός τραχήλου','Τραπεζοειδής – ανιούσα (κάτω) μοίρα','Ημιακανθώδης κεφαλής','Ανελκτήρας της ωμοπλάτης','Στερνοκλειδομαστοειδής'],['cpgNeck'],['dist']],
+ ['cervrad','neck',0,['Πρόσθιος σκαληνός','Μακρός τραχήλου','Τρικέφαλος βραχιόνιος','Δικέφαλος βραχιόνιος'],['cpgNeck','cprad'],['spur','dist','abdr','ultta','uttr','uttu']],
+ ['wad','neck',0,['Μακρός τραχήλου','Ημιακανθώδης κεφαλής','Τραπεζοειδής – κατιούσα (άνω) μοίρα','Σπληνοειδής κεφαλής','Στερνοκλειδομαστοειδής'],['cpgNeck','sira','wadEx'],['dist']],
+ ['cgh','neck',0,['Μακρός τραχήλου','Μακρός κεφαλής','Μείζων οπίσθιος ορθός κεφαλής','Κάτω λοξός κεφαλής','Τραπεζοειδής – ανιούσα (κάτω) μοίρα'],['cpgNeck','jull'],[]],
+ ['rcr','sh',1,['Υπερακάνθιος','Υπακάνθιος','Ελάσσων στρογγύλος','Υποπλάτιος','Πρόσθιος οδοντωτός','Δελτοειδής'],['mghRc','mghRcL','uwRcr'],['drop','erls','ecan','belly','lift']],
+ ['rct','sh',0,['Υπερακάνθιος','Υπακάνθιος','Πρόσθιος οδοντωτός','Τραπεζοειδής – ανιούσα (κάτω) μοίρα','Ελάσσων θωρακικός'],['cpgRc'],['neer','hawk','arc','ecan','erls']],
+ ['frozen','sh',0,['Υποπλάτιος','Υπερακάνθιος','Μείζων θωρακικός','Δελτοειδής'],['cpgFrozen'],[]],
+ ['bank','sh',1,['Υποπλάτιος','Υπακάνθιος','Πρόσθιος οδοντωτός','Μείζων θωρακικός'],['uwBank'],['appr']],
+ ['slap','sh',1,['Δικέφαλος βραχιόνιος','Υπερακάνθιος','Υπακάνθιος','Υποπλάτιος','Πρόσθιος οδοντωτός'],['mghSlap'],['obri','speed','yerg']],
+ ['bten','sh',1,['Δικέφαλος βραχιόνιος','Βραχιόνιος','Υπερακάνθιος','Πρόσθιος οδοντωτός'],['mghBten','bwhBten'],['speed','yerg']],
+ ['tsa','sh',1,['Υποπλάτιος','Υπερακάνθιος','Υπακάνθιος','Δελτοειδής','Πρόσθιος οδοντωτός'],['bwhTsa'],[]],
+ ['rtsa','sh',1,['Δελτοειδής','Ελάσσων στρογγύλος','Πρόσθιος οδοντωτός','Τραπεζοειδής – ανιούσα (κάτω) μοίρα'],['bwhRtsa'],[]],
+ ['acj','sh',0,['Τραπεζοειδής – κατιούσα (άνω) μοίρα','Δελτοειδής','Πρόσθιος οδοντωτός','Υπερακάνθιος'],['bwhAc','acRev'],['crossb','obri']],
+ ['le','el',0,['Βραχύς κερκιδικός εκτείνων τον καρπό','Μακρός κερκιδικός εκτείνων τον καρπό','Εκτείνων τους δακτύλους','Υπτιαστής'],['le','cpgLe','mghEpi'],['cozen','mill']],
+ ['me','el',0,['Στρογγύλος πρηνιστής','Κερκιδικός καμπτήρας καρπού','Ωλένιος καμπτήρας καρπού','Επιπολής καμπτήρας των δακτύλων','Μακρός παλαμικός'],['mghEpi','hssMe'],['golf']],
+ ['dbic','el',1,['Δικέφαλος βραχιόνιος','Βραχιόνιος','Υπτιαστής','Βραχιονοκερκιδικός'],['uwBic'],[]],
+ ['ucl','el',1,['Ωλένιος καμπτήρας καρπού','Επιπολής καμπτήρας των δακτύλων','Στρογγύλος πρηνιστής','Υπερακάνθιος','Υπακάνθιος'],['mghUcl','bwhUcl','uclRev'],['mvst']],
+ ['cubt','el',0,['Ωλένιος καμπτήρας καρπού','Ραχιαίοι μεσόστεοι (χεριού)','Προσαγωγός του αντίχειρα','Εν τω βάθει καμπτήρας των δακτύλων'],['cubRev'],['elfl','from']],
+ ['drf','wr',1,['Κερκιδικός καμπτήρας καρπού','Βραχύς κερκιδικός εκτείνων τον καρπό','Τετράγωνος πρηνιστής','Υπτιαστής','Επιπολής καμπτήρας των δακτύλων'],['cpgDrf'],[]],
+ ['cts','wr',0,['Βραχύς απαγωγός του αντίχειρα','Αντιθετικός του αντίχειρα','Επιπολής καμπτήρας των δακτύλων','Μακρός καμπτήρας του αντίχειρα'],['cpgCts'],['phal','tinw','durk']],
+ ['dqv','wr',0,['Μακρός απαγωγός του αντίχειρα','Βραχύς εκτείνων τον αντίχειρα','Κερκιδικός καμπτήρας καρπού'],['dqvRev','bwhDqv'],['fink']],
+ ['tf','wr',0,['Επιπολής καμπτήρας των δακτύλων','Εν τω βάθει καμπτήρας των δακτύλων','Μακρός καμπτήρας του αντίχειρα'],['tfRev'],[]],
+ ['cmc','wr',0,['Ραχιαίοι μεσόστεοι (χεριού)','Βραχύς απαγωγός του αντίχειρα','Αντιθετικός του αντίχειρα','Μακρός απαγωγός του αντίχειρα'],['cmcRev','oarsi'],[]],
+ ['scaph','wr',0,['Μακρός απαγωγός του αντίχειρα','Βραχύς εκτείνων τον αντίχειρα','Κερκιδικός καμπτήρας καρπού','Βραχύς κερκιδικός εκτείνων τον καρπό'],['mghScaph','bwhUeFx'],['wats']],
+ ['lbp','lb',0,['Πολυσχιδής','Εγκάρσιος κοιλιακός','Μέγας γλουτιαίος','Λαγονοπλευρικός οσφύος','Τετράγωνος οσφυϊκός'],['cpgLbp'],[]],
+ ['lrad','lb',0,['Πολυσχιδής','Εγκάρσιος κοιλιακός','Μέσος γλουτιαίος','Μακρός εκτείνων τον μεγάλο δάκτυλο','Γαστροκνήμιος'],['cpgLbp','lrad','mghDisc'],['slr','cslr','slump','pkb']],
+ ['disc','lb',1,['Πολυσχιδής','Εγκάρσιος κοιλιακός','Μέγας γλουτιαίος','Μέσος γλουτιαίος'],['discCoch'],['slr','slump']],
+ ['sij','lb',0,['Μέγας γλουτιαίος','Μέσος γλουτιαίος','Εγκάρσιος κοιλιακός','Πολυσχιδής','Πλατύς ραχιαίος'],['pgp'],['sij','faber']],
+ ['spondy','lb',0,['Εγκάρσιος κοιλιακός','Ορθός κοιλιακός','Πολυσχιδής','Λαγόνιος','Μέγας γλουτιαίος'],['uwSpon'],[]],
+ ['tha','hip',1,['Μέσος γλουτιαίος','Μέγας γλουτιαίος','Ορθός μηριαίος','Μείζων ψοΐτης','Τείνων την πλατεία περιτονία'],['bwhTha'],['tren']],
+ ['hipoa','hip',0,['Μέσος γλουτιαίος','Μέγας γλουτιαίος','Λαγόνιος','Έξω πλατύς'],['cpgHipOA','oarsi'],['faber','fadir','thom']],
+ ['hipa','hip',1,['Μέσος γλουτιαίος','Ελάχιστος γλουτιαίος','Μέγας γλουτιαίος','Λαγόνιος','Μείζων ψοΐτης'],['uwHip'],['fadir','faber']],
+ ['ham','hip',0,['Δικέφαλος μηριαίος','Ημιτενοντώδης','Ημιυμενώδης','Μέγας γλουτιαίος'],['cpgHam'],[]],
+ ['gtps','hip',0,['Μέσος γλουτιαίος','Ελάχιστος γλουτιαίος','Τείνων την πλατεία περιτονία','Μέγας γλουτιαίος'],['leap'],['tren','ober']],
+ ['fai','hip',0,['Μέσος γλουτιαίος','Μέγας γλουτιαίος','Λαγόνιος','Μείζων ψοΐτης','Εγκάρσιος κοιλιακός'],['warwick'],['fadir','faber']],
+ ['groin','hip',0,['Μακρός προσαγωγός','Βραχύς προσαγωγός','Ισχνός','Έσω λοξός κοιλιακός','Εγκάρσιος κοιλιακός'],['holmich'],[]],
+ ['hipfx','hip',1,['Μέσος γλουτιαίος','Μέγας γλουτιαίος','Ορθός μηριαίος','Έσω πλατύς'],['cpgHipFx'],[]],
+ ['acl','kn',1,['Έσω πλατύς','Έξω πλατύς','Ορθός μηριαίος','Δικέφαλος μηριαίος','Ημιτενοντώδης','Μέσος γλουτιαίος'],['mghAcl','moon','uwAclH','mghAclN'],['lach','adk','pivot']],
+ ['menr','kn',1,['Έσω πλατύς','Ορθός μηριαίος','Ημιυμενώδης','Ιγνυακός'],['uwMen','cpgMen'],['mcm','thes','jlt']],
+ ['menx','kn',1,['Έσω πλατύς','Έξω πλατύς','Μέσος γλουτιαίος'],['uwMenX','cpgMen'],['mcm','thes','jlt']],
+ ['pfp','kn',0,['Έσω πλατύς','Μέσος γλουτιαίος','Μέγας γλουτιαίος','Τείνων την πλατεία περιτονία','Ορθός μηριαίος'],['cpgPfp'],['clar']],
+ ['tka','kn',1,['Έσω πλατύς','Ορθός μηριαίος','Μέσος γλουτιαίος','Δικέφαλος μηριαίος'],['bwhTkr'],[]],
+ ['knoa','kn',0,['Έσω πλατύς','Έξω πλατύς','Μέσος γλουτιαίος','Υποκνημίδιος'],['oarsi'],[]],
+ ['pt','kn',0,['Ορθός μηριαίος','Έσω πλατύς','Έξω πλατύς','Μέγας γλουτιαίος'],['malliaras'],[]],
+ ['mcl','kn',0,['Έσω πλατύς','Ημιτενοντώδης','Ραπτικός','Ισχνός','Μέσος γλουτιαίος'],['mghMcl','cpgKls'],['vlg']],
+ ['pcl','kn',1,['Έσω πλατύς','Έξω πλατύς','Ορθός μηριαίος','Ιγνυακός','Γαστροκνήμιος'],['mghPcl','cpgKls'],['pdk']],
+ ['mpfl','kn',1,['Έσω πλατύς','Μέσος γλουτιαίος','Μέγας γλουτιαίος','Ορθός μηριαίος'],['mghMpfl'],[]],
+ ['ank','an',0,['Μακρός περονιαίος','Βραχύς περονιαίος','Πρόσθιος κνημιαίος','Υποκνημίδιος','Μέσος γλουτιαίος'],['cpgAnk'],['adan','tilt','otta']],
+ ['ankfx','an',1,['Γαστροκνήμιος','Υποκνημίδιος','Πρόσθιος κνημιαίος','Μακρός περονιαίος','Οπίσθιος κνημιαίος'],['mghAnkFx'],[]],
+ ['cai','an',1,['Μακρός περονιαίος','Βραχύς περονιαίος','Πρόσθιος κνημιαίος','Μέσος γλουτιαίος'],['mghBros','bwhBros','cpgAnk'],['adan','tilt']],
+ ['achr','an',1,['Γαστροκνήμιος','Υποκνημίδιος','Πελματικός','Οπίσθιος κνημιαίος'],['uwAch'],['thomp']],
+ ['achn','an',0,['Γαστροκνήμιος','Υποκνημίδιος','Πελματικός'],['willits'],['thomp']],
+ ['acht','an',0,['Γαστροκνήμιος','Υποκνημίδιος','Μακρός καμπτήρας του μεγάλου δακτύλου'],['cpgAch','alfredson'],[]],
+ ['pf','an',0,['Βραχύς καμπτήρας των δακτύλων (ποδιού)','Απαγωγός του μεγάλου δακτύλου','Τετράγωνος πελματικός','Υποκνημίδιος','Γαστροκνήμιος'],['cpgHeel','rathleff'],['wind']]];
+const RHBBY=Object.fromEntries(RHB_META.map(m=>[m[0],m]));
+const RHB_BTN={el:'🏋️ Αποκατάσταση',en:'🏋️ Rehab',es:'🏋️ Rehabilitación',fr:'🏋️ Rééducation',de:'🏋️ Reha',it:'🏋️ Riabilitazione',pt:'🏋️ Reabilitação',ru:'🏋️ Реабилитация',tr:'🏋️ Rehabilitasyon',ar:'🏋️ التأهيل',zh:'🏋️ 康复'};
+const rhbBtn=document.getElementById('rhbBtn'); rhbBtn.textContent=RHB_BTN[LANG]||RHB_BTN.en;
+const RHB_LANGS=['el','en','es','fr','de','it','pt','ru','tr','ar','zh']; // γλώσσες με δικό τους rehab/<γλώσσα>.js· οι άλλες δείχνουν τα αγγλικά
+var RHB=null; const RHBS={reg:'',q:'',ph:{}};
+let rhbLoading=null;
+function rhbLoad(cb){ if(window.RHB_TX) return cb(); if(rhbLoading){ rhbLoading.push(cb); return; } rhbLoading=[cb]; const done=()=>{ const q=rhbLoading; rhbLoading=null; q.forEach(f=>f()); }; cb=done; const add=(l,fb)=>{ const sc=document.createElement('script'); sc.src='rehab/'+l+'.js?v=3'; sc.onload=()=>cb(); sc.onerror=()=>fb?fb():cb(); document.head.appendChild(sc); };
+  const l=RHB_LANGS.includes(LANG)?LANG:'en'; add(l,l==='el'?null:()=>add('el',null)); }
+const rhbU=k=>(window.RHB_TX&&RHB_TX.ui[k])||k;
+const rhbMus=nm=>MUSC.find(i=>i.name===nm)||MUSC.find(i=>i.name.startsWith(nm+' – '));
+const rhbTestName=id=>{ try{ const t=window.STX&&STX.t&&STX.t[id]; if(t) return Array.isArray(t)?t[0]:t; }catch(e){} return null; };
+// rhbFor(περιοχή, τεστ;): με id τεστ δίνει μόνο τα πρωτόκολλα που το χρησιμοποιούν (αν υπάρχουν), αλλιώς όλη την περιοχή
+window.rhbFor=(reg,test)=>{ let L=RHB_META.filter(m=>m[1]===reg); if(test){ const T=L.filter(m=>m[5].includes(test)); if(T.length) L=T; }
+  if(!window.RHB_TX) rhbLoad(()=>{}); return L.map(m=>({id:m[0],name:window.RHB_TX?RHB_TX.p[m[0]].t:m[0]})); };
+// το κείμενο φορτώνεται στο παρασκήνιο, ώστε τα ονόματα να είναι έτοιμα όταν τα ζητήσει η κάρτα τεστ
+setTimeout(()=>{ if(!window.RHB_TX) rhbLoad(()=>{}); },5000);
+window.rhbShow=id=>rhbShow(id||null);
+function rhbOff(){ if(!RHB) return; RHB=null; rhbBtn.setAttribute('aria-pressed','false'); }
+function rhbExit(){ rhbOff(); const c=window.currentRoot(); setHash(c||''); if(c) select(c); }
+function rhbShow(id){ if(LES) lesOff(); if(typeof romOff==='function') romOff(); if(PRN){ PRN=false; prnBtn.setAttribute('aria-pressed','false'); }
+  if(id&&!RHBBY[id]) id=null; RHB={id}; rhbBtn.setAttribute('aria-pressed','true'); setHash(id?'rhb='+id:'rhb');
+  if(typeof detOn==='function'&&!detOn()) detSet(true);
+  const el=document.getElementById('detail');
+  if(!window.RHB_TX){ el.innerHTML=`<div class="rhb"><p class="sysn">${esc(tx('loading'))}</p></div>`; rhbLoad(()=>{ if(RHB&&RHB.id===id&&window.RHB_TX) rhbShow(id); }); return; }
+  const head=`<div class="les-h"><h3>🏋️ ${esc(rhbU('h'))}</h3><button class="nb" id="rhbX" aria-label="${esc(tx('lesExit'))}">✕</button></div>`;
+  const badge=m=>`<span class="rhb-k ${m[2]?'op':'cons'}">${esc(rhbU(m[2]?'op':'cons'))}</span>`;
+  if(!id){ el.innerHTML=`<div class="rhb">${head}<p class="sysn" style="margin:8px 0 0">${esc(rhbU('intro'))}</p>
+    <input class="rhb-q" id="rhbQ" type="search" placeholder="${esc(rhbU('find'))}" aria-label="${esc(rhbU('find'))}" value="${esc(RHBS.q)}">
+    <div class="rhb-f" role="group">${['',...RHB_REG].map(r=>`<button type="button" data-r="${r}" aria-pressed="${RHBS.reg===r}">${esc(r?rhbU('reg')[r]:rhbU('all'))}</button>`).join('')}</div>
+    <div class="rhb-l" id="rhbL"></div><p class="rhb-d">${esc(rhbU('disc'))}</p></div>`;
+    const L=el.querySelector('#rhbL'), fold=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+    const draw=()=>{ const q=fold(RHBS.q.trim()); const list=RHB_META.filter(m=>(!RHBS.reg||m[1]===RHBS.reg)&&(!q||fold(RHB_TX.p[m[0]].t+' '+rhbU('reg')[m[1]]).includes(q)));
+      L.innerHTML=list.length?list.map(m=>`<button type="button" class="rhb-it" data-id="${m[0]}"><span>${esc(RHB_TX.p[m[0]].t)}<small>${esc(rhbU('reg')[m[1]])} · ${RHB_TX.p[m[0]].ph.length} ${esc(rhbU('phases'))}</small></span>${badge(m)}</button>`).join(''):`<p class="sysn">${esc(rhbU('none'))}</p>`;
+      L.querySelectorAll('.rhb-it').forEach(b=>b.onclick=()=>rhbShow(b.dataset.id)); };
+    el.querySelectorAll('.rhb-f button').forEach(b=>b.onclick=()=>{ RHBS.reg=b.dataset.r; el.querySelectorAll('.rhb-f button').forEach(x=>x.setAttribute('aria-pressed',x===b)); draw(); });
+    el.querySelector('#rhbQ').oninput=e=>{ RHBS.q=e.target.value; draw(); };
+    draw(); el.querySelector('#rhbX').onclick=rhbExit; el.scrollIntoView({block:'nearest',behavior:'smooth'}); return; }
+  const m=RHBBY[id], P=RHB_TX.p[id], n=P.ph.length; let k=Math.min(RHBS.ph[id]||0,n-1);
+  const mus=m[3].map(rhbMus).filter(Boolean), tests=(typeof window.stShow==='function'?m[5]:[]);
+  el.innerHTML=`<div class="rhb">${head}<button type="button" class="rhb-back" id="rhbBack">${esc(rhbU('back'))}</button>
+   <div class="rhb-t"><h4>${esc(P.t)}</h4>${badge(m)}</div><p class="rhb-s">${esc(P.s)}</p>
+   <div class="rhb-ph" role="tablist" aria-label="${esc(rhbU('phase'))}">${P.ph.map((f,i)=>`<button type="button" role="tab" data-i="${i}" aria-selected="${i===k}" title="${esc(f[0])}">${i+1}<small>${esc(f[1])}</small></button>`).join('')}</div>
+   <div id="rhbP"></div>
+   ${mus.length?`<span class="lbl" style="display:block;margin-top:14px">${esc(rhbU('mus'))}</span><div class="rhb-m">${mus.map(i=>`<button type="button" data-m="${esc(i.name)}">${esc(shortNm(i))}</button>`).join('')}</div>`:''}
+   ${tests.length?`<span class="lbl" style="display:block;margin-top:14px">${esc(rhbU('tests'))}</span><div class="rhb-m">${tests.map(t=>`<button type="button" data-t="${t}">🩺 ${esc(rhbTestName(t)||t)}</button>`).join('')}</div>`:''}
+   <span class="lbl" style="display:block;margin-top:14px">${esc(rhbU('src'))}</span><ol class="rhb-src">${m[4].map(s=>RHB_SRC[s]).filter(Boolean).map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ol>
+   <p class="rhb-d">${esc(rhbU('disc'))}</p></div>`;
+  const drawP=()=>{ const f=P.ph[k], box=el.querySelector('#rhbP');
+    box.innerHTML=`<div class="rhb-b"><h5>${esc(rhbU('phase'))} ${k+1}: ${esc(f[0])}</h5><span class="w">⏱ ${esc(f[1])}</span>
+     <span class="lbl">${esc(rhbU('goals'))}</span><p>${esc(f[2])}</p>
+     <span class="lbl">${esc(rhbU('ex'))}</span><ul>${f[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+     ${f[4]?`<div class="rhb-c">✅ <b>${esc(rhbU(k<n-1?'crit':'critEnd'))}:</b> ${esc(f[4])}</div>`:''}${f[5]?`<div class="rhb-w">⚠️ <b>${esc(rhbU('caut'))}:</b> ${esc(f[5])}</div>`:''}
+     <div class="rhb-nav">${k>0?`<button type="button" class="case-o" id="rhbPrev">${esc(rhbU('prev'))}</button>`:''}${k<n-1?`<button type="button" class="vb case-next" id="rhbNext" style="margin-top:0">${esc(rhbU('next'))}</button>`:''}</div></div>`;
+    el.querySelectorAll('.rhb-ph button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.i===k));
+    const go=d=>{ k+=d; RHBS.ph[id]=k; drawP(); el.querySelector('.rhb-ph [aria-selected=true]').scrollIntoView({block:'nearest',inline:'nearest'}); };
+    const pv=box.querySelector('#rhbPrev'), nx=box.querySelector('#rhbNext'); if(pv) pv.onclick=()=>go(-1); if(nx) nx.onclick=()=>go(1); };
+  el.querySelectorAll('.rhb-ph button').forEach(b=>b.onclick=()=>{ k=+b.dataset.i; RHBS.ph[id]=k; drawP(); });
+  el.querySelectorAll('.rhb-m button[data-m]').forEach(b=>b.onclick=()=>{ const info=rhbMus(b.dataset.m); if(!info) return; const lm=document.getElementById('lyMus'); if(!lm.checked) lm.click(); showMus(info); setHash('rhb='+id); });
+  el.querySelectorAll('.rhb-m button[data-t]').forEach(b=>b.onclick=()=>{ try{ window.stShow(b.dataset.t); }catch(e){} });
+  el.querySelector('#rhbBack').onclick=()=>rhbShow(null); el.querySelector('#rhbX').onclick=rhbExit;
+  drawP(); el.scrollIntoView({block:'nearest',behavior:'smooth'}); }
+rhbBtn.addEventListener('click',()=>{ if(RHB) rhbExit(); else rhbShow(null); });
+// Όταν άλλο εργαλείο γράψει στο πάνελ, το κουμπί σβήνει
+new MutationObserver(()=>{ if(RHB&&!document.querySelector('#detail .rhb')) rhbOff(); }).observe(document.getElementById('detail'),{childList:true});
+/* ================= 12. Κάμερα ================= */
+const camPad={top:0,bot:0};
+// Στενή (κάθετη) οθόνη κινητού: η κάμερα απομακρύνεται ώστε το σημείο να χωρά και σε πλάτος, όχι μόνο σε ύψος
+function fitK(){ const t=Math.tan(THREE.MathUtils.degToRad(camera.fov/2)), w=viewerEl.clientWidth||1, h=viewerEl.clientHeight||1, free=Math.max(0.5,(h-(camPad.top+camPad.bot))/h);
+  return Math.min(1.9,Math.max(1,t/Math.min(t*free,t*w/h))); }
+function flyTo(target,posn,ms=900){ if(RM) ms=0; anim={t0:performance.now(),ms,fromT:controls.target.clone(),toT:target,fromP:camera.position.clone(),toP:posn}; }
+function focusBox(box){ const c=box.getCenter(new THREE.Vector3()), sz=box.getSize(new THREE.Vector3()).length(), k=fitK(); const dist=Math.min(3.2*Math.min(k,1.4),Math.max(0.5,(sz*1.9+0.25)*k));
+  const dir=camera.position.clone().sub(controls.target).normalize(); if(c.z<-0.04&&dir.z>0.2) dir.set(dir.x*0.4,0.15,-0.9).normalize(); flyTo(c,c.clone().addScaledVector(dir,dist)); }
+const VIEWS={front:[[0,0.9,0],[0.25,1.05,3.1]], back:[[0,0.9,0],[-0.2,1.05,-3.1]], side:[[0,0.9,0],[3.1,1.05,0.15]], spine:[[0,1.2,-0.05],[-0.55,1.3,-1.15]]};
+const op=document.getElementById('lyOp');
+document.querySelectorAll('.vb[data-view]').forEach(b=>b.addEventListener('click',()=>{ const v=b.dataset.view;
+  if(v==='focus'){ if(lastBox) focusBox(lastBox); return; } if(v==='spine'){ op.value=20; op.dispatchEvent(new Event('input')); const lm=document.getElementById('lyMus'); if(lm.checked) lm.click(); }
+  flyTo(v3(VIEWS[v][0]),v3(VIEWS[v][1])); }));
+const spinBtn=document.getElementById('spinBtn');
+spinBtn.addEventListener('click',()=>{ controls.autoRotate=!controls.autoRotate; controls.autoRotateSpeed=1.4; spinBtn.setAttribute('aria-pressed',controls.autoRotate); });
+controls.addEventListener('start',()=>{ anim=null; });
+
+/* ================= 13. Στρώματα ================= */
+const setOp=()=>{ const o=op.value/100; skinM.opacity=o; skinM.transparent=o<0.99; skinM.needsUpdate=true; }; op.addEventListener('input',setOp); setOp();
+const bind=(id,fn)=>{ const el=document.getElementById(id); el.addEventListener('change',()=>fn(el.checked)); fn(el.checked); };
+bind('lySkin',v=>G.skin.visible=v); bind('lyBone',v=>G.bone.visible=v); bind('lyLig',v=>{ if(G.lig) G.lig.visible=v; }); bind('lyNerve',v=>G.nerve.visible=v);
+bind('lyPath',v=>G.path.visible=v); bind('lyLab',v=>{ G.lab.visible=v; document.getElementById('labels').style.display=v?'':'none'; });
+const dermLabs=new THREE.Group(); G.lab.add(dermLabs);
+function syncDermLabs(){ dermLabs.clear(); if(!allMode) return; Object.keys(KP).forEach(id=>{ const k=KP[id]; const p=k.p.clone().addScaledVector(k.n,0.004); const L=mkLabel(byId[id].gr,'derm',p); L.userData.n=k.n.clone(); dermLabs.add(L); }); }
+const _cv=new THREE.Vector3(), _ray=new THREE.Ray(), _lastCam=new THREE.Vector3(1e9,0,0); let _cullN=0;
+function cullDermLabs(){ if(!dermLabs.children.length) return; if((_cullN++%4)&&camera.position.distanceToSquared(_lastCam)<1e-8) return; _lastCam.copy(camera.position);
+  const bvh=SK.geo.boundsTree; dermLabs.children.forEach(L=>{ _cv.copy(L.position).sub(camera.position); const d=_cv.length(); _cv.normalize();
+    _ray.set(camera.position,_cv); const h=bvh&&bvh.raycastFirst(_ray,THREE.DoubleSide); L.visible=!h||h.distance>d-0.012; }); }
+bind('lyTend',v=>{ tendOn=v; tendU.value=v?1:0; });
+bind('lyAll',v=>{ allMode=v; if(curId) paint(); syncDermLabs(); const o=document.getElementById('lyOp'), sk=document.getElementById('lySkin'); if(v){ if(!sk.checked) sk.click(); if(+o.value<85){ o.dataset.prev=o.value; o.value=90; o.dispatchEvent(new Event('input')); } } else if(o.dataset.prev){ o.value=o.dataset.prev; delete o.dataset.prev; o.dispatchEvent(new Event('input')); } });
+bind('lyPN',v=>{ if(G.pn) G.pn.visible=v; }); bind('lyMus',v=>{ G.mus.visible=v; musLabs.visible=v; }); bind('lyMusOnly',v=>{ musOnly=v; if(curId) paintMus(curId); });
+
+/* ================= 13β. Συστήματα οργάνων (BodyParts3D, φορτώνονται στο παρασκήνιο) ================= */
+const SYS=[['Αρτηρίες',0xd8433b],['Φλέβες',0x4a78d6],['Καρδιά',0xb5303c],['Εγκέφαλος και κρανιακά νεύρα',0xe9b8b0],['Αναπνευστικό',0x8fc7d9],['Πεπτικό και ήπαρ',0xc98a5a],['Ουροποιητικό και γεννητικό',0xd6a64a],['Ενδοκρινείς αδένες, σπλήνας, θύμος',0x8bc06a],['Μάτι και αισθητήρια',0xe8e2d0]];
+SYS.forEach(x=>{ x[0]=tr(x[0]); });
+const sysM=SYS.map(([,c])=>new THREE.MeshStandardMaterial({color:c, roughness:0.5, visible:false}));
+const orgSel=new THREE.MeshStandardMaterial({color:0xffd166, roughness:0.4, emissive:0xff8a00, emissiveIntensity:0.6});
+let orgMesh=null, ORG=null, orgStarts=null, orgPicked=null, orgLoading=null;
+const sysBox=document.getElementById('sysList'), sysNote=document.getElementById('sysNote');
+SYS.forEach(([n,c],i)=>{ const l=document.createElement('label'); l.innerHTML=`<input type="checkbox" data-sys="${i}"> <span class="sw" style="background:#${c.toString(16).padStart(6,'0')}"></span> ${n}`; sysBox.appendChild(l); });
+const lungM=new THREE.MeshPhysicalMaterial({color:0xe8909f, roughness:0.6, transparent:true, opacity:0.5, depthWrite:false, side:THREE.DoubleSide, visible:false});
+const femM=new THREE.MeshStandardMaterial({color:0xe48aa8, roughness:0.5, visible:false}), maleRepM=new THREE.MeshStandardMaterial({color:SYS[6][1], roughness:0.5, visible:false});
+const MALEREP=/πέους|Βάλανος|Σπερματ|Επιδιδυμίδα|Όρχις|Προστάτης|Ουρήθρα/;
+let SEX='M';
+function syncOrgVis(){ lungM.visible=sysM[4].visible; femM.visible=sysM[6].visible&&SEX==='F'; maleRepM.visible=sysM[6].visible&&SEX==='M'; }
+async function fetchPack(name){ const meta=await (await fetch(name+'.json')).json();
+  const {qp,qi}=await unpack(meta,await fetchBin(name)), pos=new Float32Array(meta.nv*3);
+  for(let k=0;k<qp.length;k++){ const a=k%3; pos[k]=meta.B0[a]+qp[k]/65535*(meta.B1[a]-meta.B0[a]); } return {meta,pos,qi}; }
+let extraP=null; const loadExtra=()=>extraP||(extraP=fetchPack('extra').catch(e=>{ extraP=null; throw e; }));
+function loadOrgans(){ if(orgLoading) return orgLoading; sysNote.textContent=tx('ldOrg');
+  orgLoading=(async()=>{ const [A,X]=await Promise.all([fetchPack('organs'),loadExtra()]);
+    const xp=X.meta.parts.filter(p=>p[7]==='lung'||p[7]==='fem'); let nv=A.meta.nv, ni=A.meta.ni; xp.forEach(p=>{ nv+=p[4]; ni+=p[6]; });
+    const pos=new Float32Array(nv*3), idx=new Uint32Array(ni); pos.set(A.pos); const parts=[];
+    A.meta.parts.forEach(([name,sys,side,vo,pnv,io,pni])=>{ for(let k=0;k<pni;k++) idx[io+k]=A.qi[io+k]+vo; parts.push([name,sys,side,vo,pnv,io,pni,MALEREP.test(name)&&sys===6?12:sys]); });
+    let vo2=A.meta.nv, io2=A.meta.ni;
+    xp.forEach(([name,sys,side,vo,pnv,io,pni,kind])=>{ pos.set(X.pos.subarray(vo*3,(vo+pnv)*3),vo2*3); for(let k=0;k<pni;k++) idx[io2+k]=X.qi[io+k]+vo2;
+      parts.push([name,sys,side,vo2,pnv,io2,pni,kind==='lung'?10:11]); vo2+=pnv; io2+=pni; });
+    const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+    ORG=parts.map(([name,sys,side,vo,pnv,io,pni,mi])=>{ geo.addGroup(io,pni,mi); return {name,nm:tr(name),sys,side,i0:io,mi}; });
+    geo.setIndex(new THREE.BufferAttribute(idx,1)); geo.computeVertexNormals();
+    const vfix=new Array(nv); parts.forEach(([,sys,,vo,pnv])=>{ if(sys<2) return; let cx=0,cy=0,cz=0; for(let k=vo;k<vo+pnv;k++){ cx+=pos[3*k]; cy+=pos[3*k+1]; cz+=pos[3*k+2]; }
+      const sg=segOf(cx/pnv,cy/pnv,cz/pnv), f=/^(sh|el|wr|th|fi|hip|kn|an)/.test(sg)?null:sg; if(f) for(let k=vo;k<vo+pnv;k++) vfix[k]=f; });
+    weigh(geo,v=>vfix[v]);
+    orgMesh=new THREE.SkinnedMesh(geo,[...sysM,orgSel,lungM,femM,maleRepM]); orgMesh.frustumCulled=false; orgMesh.bind(skeleton); geo.computeBoundsTree();
+    orgStarts=ORG.map(p=>p.i0); G.org=orgMesh; scene.add(orgMesh); syncOrgVis(); sysNote.textContent=''; })().catch(e=>{ sysNote.textContent=tx('orgErr')+e.message; orgLoading=null; });
+  return orgLoading; }
+function orgOfFace(fi){ const i=fi*3; let lo=0, hi=orgStarts.length-1; while(lo<hi){ const mid=(lo+hi+1)>>1; if(orgStarts[mid]<=i) lo=mid; else hi=mid-1; } return lo; }
+function orgUnpick(){ if(orgPicked!=null&&orgMesh){ orgMesh.geometry.groups[orgPicked].materialIndex=ORG[orgPicked].mi; } orgPicked=null; }
+function orgPick(i){ orgUnpick(); clearAttach(); orgPicked=i; orgMesh.geometry.groups[i].materialIndex=SYS.length; const p=ORG[i];
+  if(PLAY) endPlay(); holdClear(); nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true; nowTxt.innerHTML=`<b>${p.nm}</b>${sideTxt(p.side)} · ${SYS[p.sys][0]}`; speakSel('org',i); }
+sysBox.querySelectorAll('input[data-sys]').forEach(cb=>cb.addEventListener('change',async()=>{ const i=+cb.dataset.sys; sysM[i].visible=cb.checked; syncOrgVis();
+  if(cb.checked){ await loadOrgans(); if(i!==8){ const sk=document.getElementById('lySkin'); if(sk.checked){ op.value=Math.min(+op.value,25); setOp(); } } } }));
+document.getElementById('nowClose').addEventListener('click',orgUnpick);
+
+/* ================= 14. Δείκτης: ρίζες, μύες, δέρμα ================= */
+/* ================= 13ε2. Οστά και αρθρώσεις με πάτημα ================= */
+const ORD={first:1,second:2,third:3,fourth:4,fifth:5,sixth:6,seventh:7,eighth:8,ninth:9,tenth:10,eleventh:11,twelfth:12};
+const vcode=s=>{ if(s==='axis') return 'C2'; if(s==='atlas') return 'C1'; const m=s.match(/^(\w+) (cervical|thoracic|lumbar) vertebra$/); return m?({cervical:'C',thoracic:'T',lumbar:'L'})[m[2]]+ORD[m[1]]:null; };
+function boneName(raw){ const n=raw.replace(/\b(right|left) ?/gi,'').trim().toLowerCase(), B=tx('bones')||{}, W=tx('bWords')||{}; let m, c;
+  if(B[n]) return B[n];
+  if((m=n.match(/^intervertebral disk of (.+)$/))&&(c=vcode(m[1]))) return tx('bDisc',GR(c));
+  if(c=vcode(n)) return tx('bVert',GR(c));
+  if(m=n.match(/^(\w+) rib$/)) return tx('bRib',ORD[m[1]]);
+  if(m=n.match(/^(\w+) costal cartilage$/)) return tx('bCost',ORD[m[1]]);
+  if(m=n.match(/^(\w+) metacarpal bone$/)) return tx('bMc',ORD[m[1]]);
+  if(m=n.match(/^(\w+) metatarsal bone$/)) return tx('bMt',ORD[m[1]]);
+  if((m=n.match(/^(proximal|middle|distal) phalanx of (.+)$/))&&W[m[1]]&&W[m[2]]) return tx('bPh',W[m[1]],W[m[2]]);
+  if((m=n.match(/^(upper|lower) (.+) tooth$/))&&W[m[1]]&&W[m[2]]) return tx('bTooth',W[m[2]],W[m[1]]);
+  if(window.__collect) __collect.add('bone:'+n); return raw.replace(/\b(right|left) ?/gi,'').trim(); }
+// κέντρα αρθρώσεων: εκεί όπου ακουμπούν τα δύο οστά (υπολογίζεται μία φορά, στο πρώτο πάτημα οστού)
+const JDEF=[['sho',/^scapula$/,/^humerus$/],['elb',/^humerus$/,/^ulna$/],['wri',/^radius$/,/^(scaphoid|lunate)$/],['hip',/^hip bone$/,/^femur$/],['kne',/^femur$/,/^tibia$/],['pf',/^patella$/,/^femur$/],['ank',/^tibia$/,/^talus$/],
+ ['ac',/^clavicle$/,/^scapula$/],['sc',/^clavicle$/,/^manubrium$/],['si',/^sacrum$/,/^hip bone$/],['sym',/^hip bone$/,/^hip bone$/],['tmj',/^mandible$/,/^temporal bone$/],['ao',/^atlas$/,/^occipital bone$/],['aa',/^atlas$/,/^axis$/]];
+let JOINTS=null;
+function joints(){ if(JOINTS) return JOINTS; JOINTS=[]; const bp=BN.geo.attributes.position, q=new THREE.Vector3(), all=BN.info.map((_,i)=>i);
+  JDEF.forEach(([k,ra,rb])=>{ const A=all.filter(i=>ra.test(boneBase[i])), Bs=all.filter(i=>rb.test(boneBase[i]));
+    A.forEach(a=>Bs.forEach(b=>{ if(a===b||(k==='sym'&&a>b)) return; const ia=BN.info[a], ib=BN.info[b];
+      if(k!=='sym'&&Math.abs(ia.c.x)>0.02&&Math.abs(ib.c.x)>0.02&&Math.sign(ia.c.x)!==Math.sign(ib.c.x)) return;
+      const sb=[], stb=Math.max(1,Math.floor(ib.vn/1200)); for(let v=ib.v0;v<ib.v0+ib.vn;v+=stb) sb.push(new THREE.Vector3().fromBufferAttribute(bp,v));
+      const c=new THREE.Vector3(); let n=0; const sta=Math.max(1,Math.floor(ia.vn/1200));
+      for(let v=ia.v0;v<ia.v0+ia.vn;v+=sta){ q.fromBufferAttribute(bp,v); for(const p of sb){ if(q.distanceToSquared(p)<1e-4){ c.add(q); n++; break; } } }
+      if(n>=3) JOINTS.push({k,p:c.multiplyScalar(1/n)}); })); });
+  return JOINTS; }
+const BSEL=new THREE.Color(0x8fd0ff);
+const jointAt=pt=>pt&&JOINTS?JOINTS.filter(j=>j.p.distanceTo(pt)<0.04).sort((a,b)=>a.p.distanceTo(pt)-b.p.distanceTo(pt))[0]:null;
+function boneInfo(h){ const bi=BN.info[h.b], nm=boneName(bi.name), sg=Math.abs(bi.c.x)<0.01?0:Math.sign(bi.c.x); let en=bi.name.replace(/\b(right|left) ?/gi,'').trim(); en=en.charAt(0).toUpperCase()+en.slice(1);
+  return {bi,nm,sg,en:LANG!=='en'&&en.toLowerCase()!==nm.toLowerCase()?en:'',J:jointAt(h.pt)}; }
+function bonePick(h){ orgUnpick(); if(PLAY) endPlay(); nervClear(); clearAttach(); joints(); const I=boneInfo(h), col=BN.geo.attributes.color;
+  for(let v=I.bi.v0;v<I.bi.v0+I.bi.vn;v++){ col.setXYZ(v,BSEL.r,BSEL.g,BSEL.b); attDirty.push(v); } col.needsUpdate=true;
+  nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true;
+  nowTxt.innerHTML=`<b>${esc(I.nm)}</b>${I.en?` <span class="en">${esc(I.en)}</span>`:''}${sideTxt(I.sg)} · ${tx('boneL')}${I.J?` · ${tx('jointL')}: <b class="jt">${esc(tx('joints')[I.J.k])}</b>`:''}<span class="bnbtns">${G.mus.visible?`<button type="button" class="vb" data-bn="clr" title="${esc(tx('bnClearT'))}">${esc(tx('bnClear'))}</button>`:''}${I.J&&JROM[I.J.k]?`<button type="button" class="vb" data-bn="mv" data-k="${JROM[I.J.k]}">${esc(tx('bnMove'))}</button>`:''}</span>${I.J&&typeof ligsOfJoint==='function'?ligJointHtml(I.J.k):''}`; BNPT=(I.J?I.J.p:h.pt).clone();
+  if(voiceOn&&!LN&&spkReady) say([clean(I.nm)+'.',I.J?tx('jointL')+': '+clean(tx('joints')[I.J.k])+'.':''].filter(Boolean)); }
+// Καθαρή άρθρωση: κρύβει μόνο τους μύες που περνούν κοντά στην άρθρωση (με «Αναίρεση» / «Εμφάνιση όλων»), ώστε να φαίνονται τα οστά χωρίς να σβήσεις όλους τους μύες
+const JROM={sho:'sh_abd',elb:'el_flex',wri:'wr_flex',hip:'hip_flex',kne:'kn_flex',pf:'kn_flex',ank:'an_df',ao:'neck_flex',aa:'neck_rot'};
+let BNPT=null;
+function jointClear(pt,rad){ if(!pt) return 0; rad=rad||0.1; const a=MU.geo.attributes.position, r2=rad*rad, parts=[];
+  MUSC.forEach(info=>info.parts.forEach(q=>{ if(MHID&&MHID.has(q)) return; const g=MU.info[q.gi];
+    for(let v=g.v0;v<g.v0+g.vn;v+=4){ const dx=a.getX(v)-pt.x, dy=a.getY(v)-pt.y, dz=a.getZ(v)-pt.z; if(dx*dx+dy*dy+dz*dz<r2){ parts.push(q); break; } } }));
+  const sk=document.getElementById('lySkin'); if(sk.checked) sk.click(); const lb=document.getElementById('lyBone'); if(!lb.checked) lb.click();
+  const n=mhHide(parts); focusBox(new THREE.Box3().setFromCenterAndSize(pt,new THREE.Vector3(0.22,0.22,0.22)));
+  if(window.toast) toast(tx('bnHidden',new Set(parts.map(q=>q.info)).size)); return n; }
+function jointShow(k){ const J=joints().filter(j=>j.k===k).sort((a,b)=>b.p.x-a.p.x)[0]; if(!J) return; if(typeof romOff==='function') romOff(); if(PLAY) endPlay(); orgUnpick(); clearAttach(); nervClear();
+  BNPT=J.p.clone(); jointClear(BNPT);
+  nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true;
+  nowTxt.innerHTML=`<b>${esc(tx('joints')[k])}</b> · ${tx('jointL')}<span class="bnbtns">${JROM[k]?`<button type="button" class="vb" data-bn="mv" data-k="${JROM[k]}">${esc(tx('bnMove'))}</button>`:''}</span>${ligJointHtml(k)}`; }
+function bonesMode(){ if(typeof romOff==='function') romOff(); ['lyMus','lySkin'].forEach(i=>{ const el=document.getElementById(i); if(el.checked) el.click(); }); const lb=document.getElementById('lyBone'); if(!lb.checked) lb.click();
+  const ll=document.getElementById('lyLig'); if(ll&&!ll.checked) ll.click(); if(window.toast) toast(tx('bnT')+' '+tx('lgT'),5200); }
+nowTxt.addEventListener('click',e=>{ const b=e.target.closest('[data-bn]'); if(!b) return; e.stopPropagation();
+  if(b.dataset.bn==='clr'){ jointClear(BNPT); b.remove(); }
+  else if(b.dataset.bn==='mv'){ ROMMV='act'; const lm=document.getElementById('lyMus'); if(!lm.checked) lm.click(); romShow(b.dataset.k); if(typeof detSet==='function') detSet(true); } });
+/* ================= 11ζ3. Σύνδεσμοι (σχηματικές ταινίες πάνω στα οστά, ακολουθούν την κίνηση) ================= */
+// Προσφύσεις κατά Gray's Anatomy, StatPearls (ACL, MCL, Hip), Golanó 2010 (ποδοκνημική), Athwal 2020 (MCL), Physiopedia/Kenhub.
+// Συντεταγμένες για τη δεξιά πλευρά του μοντέλου (x<0)· καθρεφτίζονται. Κάθε σημείο «κουμπώνει» στην πλησιέστερη επιφάνεια του οστού.
+// [id, άρθρωση, κινήσεις που περιορίζει (ROM), ταινίες: [οστό Α, σημείο Α, οστό Β, σημείο Β, μισό πλάτος, μισό πάχος, κύρτωση]]
+const LIGD=[
+ ['acl','kne',['kn_ext'],[['tibia',[-0.069,0.452,-0.001],'femur',[-0.081,0.47,-0.034],0.0045,0.0042,0]]],
+ ['pcl','kne',['kn_flex'],[['tibia',[-0.072,0.441,-0.041],'femur',[-0.063,0.469,-0.006],0.005,0.0048,0]]],
+ ['mcl','kne',['kn_ext'],[['femur',[-0.033,0.482,-0.022],'tibia',[-0.05,0.393,-0.01],0.0055,0.0013,0.006]]],
+ ['lcl','kne',['kn_ext'],[['femur',[-0.113,0.478,-0.023],'fibula',[-0.119,0.428,-0.032],0.0024,0.0022,0.004]]],
+ ['patl','pf',['kn_flex'],[['patella',[-0.083,0.443,0.012],'tibia',[-0.085,0.414,0.014],0.011,0.0025,0.004]]],
+ ['mpfl','pf',[],[['femur',[-0.035,0.49,-0.024],'patella',[-0.065,0.47,0.014],0.004,0.0012,0.006]]],
+ ['atfl','ank',['an_pf','an_inv'],[['fibula',[-0.093,0.065,-0.028],'talus',[-0.083,0.062,-0.006],0.0038,0.0013,0.002]]],
+ ['cfl','ank',['an_inv','an_df'],[['fibula',[-0.097,0.056,-0.04],'calcaneus',[-0.098,0.03,-0.056],0.003,0.0028,0.004]]],
+ ['ptfl','ank',['an_df'],[['fibula',[-0.09,0.068,-0.048],'talus',[-0.072,0.058,-0.05],0.004,0.002,0.002]]],
+ ['aitfl','ank',['an_df'],[['tibia',[-0.083,0.092,-0.012],'fibula',[-0.095,0.078,-0.028],0.005,0.0012,0.002]]],
+ ['delt','ank',['an_ev'],[['tibia',[-0.047,0.076,-0.024],'calcaneus',[-0.05,0.043,-0.036],0.0042,0.0013,0.003],
+   ['tibia',[-0.047,0.077,-0.016],'talus',[-0.056,0.06,0.0],0.004,0.0013,0.003],['tibia',[-0.048,0.076,-0.03],'talus',[-0.058,0.055,-0.045],0.004,0.0013,0.003]]],
+ ['ilf','hip',['hip_ext','hip_er'],[['hip bone',[-0.122,0.952,0.022],'femur',[-0.132,0.882,0.0],0.007,0.0025,0.014],['hip bone',[-0.115,0.948,0.025],'femur',[-0.108,0.842,-0.004],0.006,0.0025,0.014]]],
+ ['pubf','hip',['hip_abd','hip_ext'],[['hip bone',[-0.078,0.915,0.025],'femur',[-0.103,0.85,-0.01],0.005,0.002,0.012]]],
+ ['iscf','hip',['hip_ir'],[['hip bone',[-0.088,0.885,-0.05],'femur',[-0.132,0.895,-0.022],0.006,0.002,0.012]]],
+ ['ca','sho',[],[['scapula',[-0.136,1.403,-0.002],'scapula',[-0.157,1.423,-0.022],0.006,0.0012,0.004]]],
+ ['chl','sho',['sh_er','sh_ext'],[['scapula',[-0.137,1.4,-0.008],'humerus',[-0.183,1.405,-0.015],0.0045,0.0015,0.008]]],
+ ['trapz','ac',[],[['scapula',[-0.133,1.408,-0.01],'clavicle',[-0.138,1.423,-0.03],0.004,0.0018,0.002]]],
+ ['conoid','ac',[],[['scapula',[-0.128,1.404,-0.018],'clavicle',[-0.128,1.422,-0.037],0.003,0.0018,0.002]]],
+ ['ac','ac',[],[['clavicle',[-0.146,1.431,-0.03],'scapula',[-0.153,1.428,-0.034],0.004,0.0012,0.002]]],
+ ['ucl','elb',['el_flex','el_ext'],[['humerus',[-0.18,1.127,-0.03],'ulna',[-0.199,1.098,-0.024],0.003,0.0018,0.003],['humerus',[-0.181,1.124,-0.04],'ulna',[-0.2,1.115,-0.047],0.004,0.0012,0.003]]],
+ ['rcl','elb',[],[['humerus',[-0.241,1.13,-0.034],'radius',[-0.243,1.104,-0.03],0.003,0.0012,0.002]]],
+ ['lucl','elb',[],[['humerus',[-0.24,1.128,-0.038],'ulna',[-0.222,1.08,-0.04],0.0025,0.0015,0.006]]],
+ ['ann','elb',[],'ring'],
+ // ---- σπονδυλική στήλη (μέση γραμμή) και άνω αυχενική
+ ['all','spn',['neck_ext','tr_ext'],{chain:[['atlas',[0,1.546,-0.0127]],['axis',[0,1.5406,-0.0135]],['third cervical vertebra',[0,1.5157,-0.0122]],['fourth cervical vertebra',[0,1.4995,-0.011]],['fifth cervical vertebra',[0,1.4805,-0.0096]],['sixth cervical vertebra',[0,1.4646,-0.0083]],['seventh cervical vertebra',[0,1.4554,-0.01]],['first thoracic vertebra',[0,1.429,-0.0133]],['second thoracic vertebra',[0,1.4123,-0.0173]],['third thoracic vertebra',[0,1.3906,-0.0234]],['fourth thoracic vertebra',[0,1.3707,-0.0304]],['fifth thoracic vertebra',[0,1.3483,-0.034]],['sixth thoracic vertebra',[0,1.3246,-0.0348]],['seventh thoracic vertebra',[0,1.3006,-0.033]],['eighth thoracic vertebra',[0,1.2747,-0.0281]],['ninth thoracic vertebra',[0,1.2508,-0.0223]],['tenth thoracic vertebra',[0,1.2222,-0.0159]],['eleventh thoracic vertebra',[0,1.1936,-0.0075]],['twelfth thoracic vertebra',[0,1.1675,0.0013]],['first lumbar vertebra',[0,1.1368,0.0095]],['second lumbar vertebra',[0,1.1064,0.0147]],['third lumbar vertebra',[0,1.0666,0.0153]],['fourth lumbar vertebra',[0,1.0409,0.0104]],['fifth lumbar vertebra',[0,0.9967,-0.0009]],['sacrum',[0,0.9741,-0.0186]]],w:0.007,th:0.0013},1],
+ ['pll','spn',['neck_flex','tr_flex'],{chain:[['axis',[0,1.5406,-0.0285]],['third cervical vertebra',[0,1.5157,-0.0272]],['fourth cervical vertebra',[0,1.4995,-0.026]],['fifth cervical vertebra',[0,1.4805,-0.0246]],['sixth cervical vertebra',[0,1.4646,-0.0233]],['seventh cervical vertebra',[0,1.4554,-0.025]],['first thoracic vertebra',[0,1.429,-0.0333]],['second thoracic vertebra',[0,1.4123,-0.0373]],['third thoracic vertebra',[0,1.3906,-0.0434]],['fourth thoracic vertebra',[0,1.3707,-0.0584]],['fifth thoracic vertebra',[0,1.3483,-0.062]],['sixth thoracic vertebra',[0,1.3246,-0.0628]],['seventh thoracic vertebra',[0,1.3006,-0.061]],['eighth thoracic vertebra',[0,1.2747,-0.0561]],['ninth thoracic vertebra',[0,1.2508,-0.0503]],['tenth thoracic vertebra',[0,1.2222,-0.0469]],['eleventh thoracic vertebra',[0,1.1936,-0.0385]],['twelfth thoracic vertebra',[0,1.1675,-0.0297]],['first lumbar vertebra',[0,1.1368,-0.0245]],['second lumbar vertebra',[0,1.1064,-0.0193]],['third lumbar vertebra',[0,1.0666,-0.0187]],['fourth lumbar vertebra',[0,1.0409,-0.0236]],['fifth lumbar vertebra',[0,0.9967,-0.0349]],['sacrum',[0,0.975,-0.052]]],w:0.004,th:0.0012},1],
+ ['flav','spn',['neck_flex','tr_flex'],[['axis',[0,1.5346,-0.0415],'third cervical vertebra',[0,1.5217,-0.0402],0.0045,0.0014,0],['third cervical vertebra',[0,1.5097,-0.0402],'fourth cervical vertebra',[0,1.5055,-0.039],0.0045,0.0014,0],['fourth cervical vertebra',[0,1.4935,-0.039],'fifth cervical vertebra',[0,1.4865,-0.0376],0.0045,0.0014,0],['fifth cervical vertebra',[0,1.4745,-0.0376],'sixth cervical vertebra',[0,1.4706,-0.0363],0.0045,0.0014,0],['sixth cervical vertebra',[0,1.4586,-0.0363],'seventh cervical vertebra',[0,1.4614,-0.038],0.0045,0.0014,0],['seventh cervical vertebra',[0,1.4494,-0.038],'first thoracic vertebra',[0,1.435,-0.0463],0.0045,0.0014,0],['first thoracic vertebra',[0,1.423,-0.0463],'second thoracic vertebra',[0,1.4183,-0.0503],0.0045,0.0014,0],['second thoracic vertebra',[0,1.4063,-0.0503],'third thoracic vertebra',[0,1.3966,-0.0564],0.0045,0.0014,0],['third thoracic vertebra',[0,1.3846,-0.0564],'fourth thoracic vertebra',[0,1.3767,-0.0714],0.0045,0.0014,0],['fourth thoracic vertebra',[0,1.3647,-0.0714],'fifth thoracic vertebra',[0,1.3543,-0.075],0.0045,0.0014,0],['fifth thoracic vertebra',[0,1.3423,-0.075],'sixth thoracic vertebra',[0,1.3306,-0.0758],0.0045,0.0014,0],['sixth thoracic vertebra',[0,1.3186,-0.0758],'seventh thoracic vertebra',[0,1.3066,-0.074],0.0045,0.0014,0],['seventh thoracic vertebra',[0,1.2946,-0.074],'eighth thoracic vertebra',[0,1.2807,-0.0691],0.0045,0.0014,0],['eighth thoracic vertebra',[0,1.2687,-0.0691],'ninth thoracic vertebra',[0,1.2568,-0.0633],0.0045,0.0014,0],['ninth thoracic vertebra',[0,1.2448,-0.0633],'tenth thoracic vertebra',[0,1.2282,-0.0599],0.0045,0.0014,0],['tenth thoracic vertebra',[0,1.2162,-0.0599],'eleventh thoracic vertebra',[0,1.1996,-0.0515],0.0045,0.0014,0],['eleventh thoracic vertebra',[0,1.1876,-0.0515],'twelfth thoracic vertebra',[0,1.1735,-0.0427],0.0045,0.0014,0],['twelfth thoracic vertebra',[0,1.1615,-0.0427],'first lumbar vertebra',[0,1.1428,-0.0375],0.0045,0.0014,0],['first lumbar vertebra',[0,1.1308,-0.0375],'second lumbar vertebra',[0,1.1124,-0.0323],0.0045,0.0014,0],['second lumbar vertebra',[0,1.1004,-0.0323],'third lumbar vertebra',[0,1.0726,-0.0317],0.0045,0.0014,0],['third lumbar vertebra',[0,1.0606,-0.0317],'fourth lumbar vertebra',[0,1.0469,-0.0366],0.0045,0.0014,0],['fourth lumbar vertebra',[0,1.0349,-0.0366],'fifth lumbar vertebra',[0,1.0027,-0.0479],0.0045,0.0014,0],['fifth lumbar vertebra',[0,0.9907,-0.0479],'sacrum',[0,0.985,-0.066],0.0045,0.0014,0]],1],
+ ['ssp','spn',['tr_flex'],{chain:[['seventh cervical vertebra',[0,1.447,-0.0787]],['first thoracic vertebra',[0,1.4308,-0.0827]],['second thoracic vertebra',[0,1.407,-0.0876]],['third thoracic vertebra',[0,1.3822,-0.0986]],['fourth thoracic vertebra',[0,1.3637,-0.0998]],['fifth thoracic vertebra',[0,1.3207,-0.1]],['sixth thoracic vertebra',[0,1.2925,-0.0986]],['seventh thoracic vertebra',[0,1.2672,-0.0991]],['eighth thoracic vertebra',[0,1.2409,-0.0991]],['ninth thoracic vertebra',[0,1.2149,-0.0938]],['tenth thoracic vertebra',[0,1.1836,-0.0922]],['eleventh thoracic vertebra',[0,1.1664,-0.0867]],['twelfth thoracic vertebra',[0,1.1402,-0.0773]],['first lumbar vertebra',[0,1.1081,-0.0708]],['second lumbar vertebra',[0,1.0759,-0.0657]],['third lumbar vertebra',[0,1.051,-0.0704]],['fourth lumbar vertebra',[0,1.0328,-0.0738]]],w:0.0025,th:0.002},1],
+ ['nuch','spn',['neck_flex'],{chain:[['occipital bone',[0,1.6036,-0.1145]],['axis',[0,1.5162,-0.063]],['third cervical vertebra',[0,1.4972,-0.0619]],['fourth cervical vertebra',[0,1.4846,-0.0592]],['fifth cervical vertebra',[0,1.4734,-0.0639]],['sixth cervical vertebra',[0,1.4651,-0.0707]],['seventh cervical vertebra',[0,1.447,-0.0787]]],w:0.002,th:0.0035},1],
+ ['tla','aa',['neck_flex'],[['atlas',[-0.0105,1.5478,-0.0297],'atlas',[0.0105,1.5478,-0.0297],0.0035,0.0018,0.006,[0,0,-1]]],1],
+ ['alar','aa',['neck_rot','neck_lat'],[['axis',[-0.004,1.5555,-0.024],'occipital bone',[-0.0112,1.5581,-0.0205],0.0028,0.0024,0]]],
+ // ---- λεκάνη
+ ['stub','si',[],[['hip bone',[-0.0404,0.8387,-0.0567],'sacrum',[-0.0104,0.8985,-0.0899],0.006,0.002,0.004],['hip bone',[-0.042,0.842,-0.058],'sacrum',[-0.0368,0.9295,-0.0878],0.005,0.002,0.004]]],
+ ['sspn','si',[],[['hip bone',[-0.0551,0.8847,-0.0609],'sacrum',[-0.014,0.885,-0.08],0.005,0.0015,0.002]]],
+ ['ilio','si',['tr_lat'],[['fifth lumbar vertebra',[-0.051,1.0217,-0.0433],'hip bone',[-0.0612,1.0187,-0.0723],0.005,0.002,0.003]]],
+ ['ingu','',[],[['hip bone',[-0.1279,0.98,0.0378],'hip bone',[-0.0183,0.8808,0.0376],0.003,0.002,0.006]]],
+ ['asil','si',[],[['sacrum',[-0.048,0.975,-0.035],'hip bone',[-0.068,0.975,-0.04],0.008,0.0015,0.002]]],
+ ['psil','si',[],[['hip bone',[-0.0446,0.9865,-0.0989],'sacrum',[-0.0368,0.9295,-0.0878],0.005,0.002,0.003]]],
+ // ---- ώμος / στερνοκλειδική
+ ['ghl','sho',['sh_er','sh_abd'],[['scapula',[-0.137,1.401,-0.016],'humerus',[-0.158,1.397,-0.006],0.0035,0.0015,0.004],['scapula',[-0.136,1.388,-0.012],'humerus',[-0.1623,1.3861,-0.0018],0.004,0.0015,0.004],['scapula',[-0.139,1.372,-0.016],'humerus',[-0.165,1.366,-0.012],0.0045,0.0018,0.004]]],
+ ['scl','sc',[],[['clavicle',[-0.02,1.41,0.038],'manubrium',[-0.01,1.395,0.045],0.005,0.0015,0.002]]],
+ ['ccl','sc',[],[['first rib',[-0.028,1.39,0.035],'clavicle',[-0.03,1.398,0.034],0.005,0.003,0]]],
+ // ---- καρπός / αντίχειρας
+ ['rcc','wri',['wr_ud'],[['radius',[-0.2774,0.8842,0.0187],'scaphoid',[-0.2729,0.8832,0.0247],0.0025,0.0015,0.001]]],
+ ['ucc','wri',['wr_rd'],[['ulna',[-0.2357,0.8833,0.0122],'triquetral',[-0.2322,0.874,0.0248],0.0025,0.0015,0.001]]],
+ ['drc','wri',['wr_flex'],[['radius',[-0.258,0.889,0.009],'triquetral',[-0.2377,0.8773,0.0148],0.003,0.0012,0.002]]],
+ ['rsc','wri',['wr_ext'],[['radius',[-0.272,0.887,0.026],'capitate',[-0.2553,0.8721,0.0265],0.0028,0.0013,0.003]]],
+ ['sl','wri',[],[['scaphoid',[-0.2525,0.882,0.012],'lunate',[-0.2475,0.882,0.011],0.0025,0.0012,0]]],
+ ['tucl','mcp1',[],[['first metacarpal bone',[-0.2955,0.843,0.043],'proximal phalanx of thumb',[-0.299,0.836,0.047],0.0022,0.0012,0.001]]],
+ // ---- άκρο πόδι
+ ['spring','ft',['an_ev'],[['calcaneus',[-0.0551,0.0532,-0.0246],'navicular bone of foot',[-0.0632,0.0495,0.0129],0.005,0.002,0.004]]],
+ ['bif','ft',['an_inv'],[['calcaneus',[-0.0886,0.0536,-0.0071],'navicular bone of foot',[-0.0895,0.0692,0.0072],0.0025,0.0012,0.001],['calcaneus',[-0.0886,0.0536,-0.0071],'cuboid bone',[-0.09,0.052,0.004],0.0025,0.0012,0.001]]],
+ ['lpl','ft',[],[['calcaneus',[-0.07,0.012,-0.045],'cuboid bone',[-0.1,0.028,0.006],0.006,0.002,0.002],['calcaneus',[-0.072,0.013,-0.04],'fourth metatarsal bone',[-0.112,0.034,0.012],0.004,0.0015,0.002]]],
+ ['lisf','tmt',[],[['medial cuneiform bone',[-0.0887,0.0414,0.0324],'second metatarsal bone',[-0.0932,0.0417,0.0248],0.003,0.002,0]]]];
+const LIGBY={}; LIGD.forEach(d=>LIGBY[d[0]]=d);
+// μέση γραμμή (σπονδυλική στήλη, εγκάρσιος του άτλαντα): ένα αντίγραφο, χωρίς πλευρά
+const LIGMID=new Set(LIGD.filter(d=>d[4]).map(d=>d[0]));
+const ligBands=d=>d[3]==='ring'?[]:Array.isArray(d[3])?d[3]:d[3].chain.slice(0,-1).map((c,i)=>[c[0],c[1],d[3].chain[i+1][0],d[3].chain[i+1][1]]);
+G.lig=new THREE.Group(); scene.add(G.lig); G.lig.visible=document.getElementById('lyLig').checked; const LIGM=[]; let ligSel=null;
+const ligTex=(()=>{ const c=document.createElement('canvas'); c.width=8; c.height=128; const g=c.getContext('2d'); g.fillStyle='#ffffff'; g.fillRect(0,0,8,128);
+  for(let y=0;y<128;y++){ const v=0.78+0.22*Math.random(); g.fillStyle=`rgba(${Math.round(150*v)},${Math.round(140*v)},${Math.round(120*v)},${0.25+0.4*Math.random()*(y%3?0.5:1)})`; g.fillRect(0,y,8,1); }
+  const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(1,2); t.colorSpace=THREE.SRGBColorSpace; return t; })();
+const LIGC=new THREE.Color(0xc9dce8), LIGT=new THREE.Color(0xff9d3b), LIGS=new THREE.Color(0x5ab8ff);
+function ligPart(bone,sg){ const i=BN.info.findIndex((p,i)=>boneBase[i]===bone&&Math.sign(p.c.x)===sg); return i>=0?i:BN.info.findIndex((p,i)=>boneBase[i]===bone&&Math.abs(p.c.x)<0.02); }
+const _ta=new THREE.Vector3(), _tb=new THREE.Vector3(), _tc=new THREE.Vector3(), _tq=new THREE.Vector3(), _tri=new THREE.Triangle();
+// το δέντρο BVH αναδιατάσσει τα τρίγωνα: τα τρίγωνα κάθε οστού συλλέγονται μία φορά από τις κορυφές του
+let LIGTRI=null;
+function ligTris(pi){ if(!LIGTRI){ LIGTRI={}; const X=BN.geo.index, need=new Map(); [-1,1].forEach(sg=>LIGD.forEach(d=>{ ligBands(d).forEach(b=>[b[0],b[2]].forEach(n=>{ const i=ligPart(n,sg); if(i>=0) need.set(i,BN.info[i]); })); }));
+    need.forEach((I,i)=>LIGTRI[i]=[]); const ent=[...need.entries()];
+    for(let k=0;k<X.count;k+=3){ const v=X.getX(k); for(const [i,I] of ent) if(v>=I.v0&&v<I.v0+I.vn){ LIGTRI[i].push(v,X.getX(k+1),X.getX(k+2)); break; } } }
+  return LIGTRI[pi]||[]; }
+function ligSnap(pi,t){ const P=BN.geo.attributes.position, T=ligTris(pi); let bd=1e9; const best=new THREE.Vector3(), n=new THREE.Vector3();
+  for(let k=0;k<T.length;k+=3){ _ta.fromBufferAttribute(P,T[k]); _tb.fromBufferAttribute(P,T[k+1]); _tc.fromBufferAttribute(P,T[k+2]); _tri.set(_ta,_tb,_tc);
+    _tri.closestPointToPoint(t,_tq); const d=_tq.distanceToSquared(t); if(d<bd){ bd=d; best.copy(_tq); _tri.getNormal(n); } }
+  return {p:best,n:n.clone()}; }
+// ταινία: ελλειπτική διατομή κατά μήκος καμπύλης· ίνες στην υφή, φαρδαίνει λίγο στις προσφύσεις
+function ligBand(pts,nrm,w,th,segA,segB,closed,skin){ const N=pts.length, S=12, pos=[], uv=[], si=[], sw=[], idx=[]; const t=new THREE.Vector3(), b=new THREE.Vector3(), n=new THREE.Vector3();
+  for(let i=0;i<N;i++){ const u=i/(N-1); if(closed) t.copy(pts[(i+1)%N]).sub(pts[(i-1+N)%N]); else t.copy(pts[Math.min(N-1,i+1)]).sub(pts[Math.max(0,i-1)]); t.normalize();
+    n.copy(nrm[i]).addScaledVector(t,-nrm[i].dot(t)).normalize(); b.crossVectors(t,n).normalize(); const fl=closed?1:1+(skin?0.15:0.3)*Math.pow(Math.abs(2*u-1),skin?12:4), wb=closed?0:u*u*(3-2*u);
+    for(let j=0;j<=S;j++){ const a=j/S*Math.PI*2; const p=pts[i].clone().addScaledVector(b,Math.cos(a)*w*fl).addScaledVector(n,Math.sin(a)*th*(closed?1:(0.75+0.25*fl)));
+      pos.push(p.x,p.y,p.z); uv.push(j/S,u*Math.max(1,pts[0].distanceTo(pts[N-1])/0.02)); if(skin){ const k=skin[i]; si.push(k[0],k[1],0,0); sw.push(1-k[2],k[2],0,0); } else { si.push(segA,segB,0,0); sw.push(1-wb,wb,0,0); } } }
+  for(let i=0;i<N-1;i++) for(let j=0;j<S;j++){ const a=i*(S+1)+j, c=a+S+1; idx.push(a,c,a+1,a+1,c,c+1); }
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  g.setAttribute('skinIndex',new THREE.Uint16BufferAttribute(si,4)); g.setAttribute('skinWeight',new THREE.Float32BufferAttribute(sw,4)); g.setIndex(idx); g.computeVertexNormals(); return g; }
+function ligSeg(pi){ return BN.geo.attributes.skinIndex.getX(BN.info[pi].v0); }
+function ligBuild(){ const geos={};
+  [-1,1].forEach(sg=>LIGD.forEach(([id,,,bands,mid])=>{ const list=[]; if(mid&&sg<0) return;
+    if(bands==='ring'){ const pr=ligPart('radius',sg); if(pr<0) return; const c=new THREE.Vector3(sg<0?-0.2316:0.2316,1.1035,-0.0292);
+      const pts=[], nrm=[]; for(let i=0;i<=32;i++){ const a=i/32*Math.PI*2, d=new THREE.Vector3(Math.cos(a),0,Math.sin(a)); pts.push(c.clone().addScaledVector(d,0.0118)); nrm.push(d); }
+      list.push(ligBand(pts,nrm,0.0045,0.0011,ligSeg(pr),ligSeg(pr),true)); }
+    else if(bands.chain){ const m=sg<0?1:-1, C=bands.chain.map(([bn,p])=>{ const pi=ligPart(bn,sg); if(pi<0) return null; const s=ligSnap(pi,new THREE.Vector3(p[0]*m,p[1],p[2])); return {p:s.p.addScaledVector(s.n,bands.th*0.7),n:s.n,seg:ligSeg(pi)}; }).filter(Boolean);
+      if(C.length>1){ const cur=new THREE.CatmullRomCurve3(C.map(c=>c.p),false,'centripetal'), K=6, N=(C.length-1)*K+1, pts=[], nrm=[], sk=[];
+        for(let i=0;i<N;i++){ const sp=Math.min(C.length-2,Math.floor(i/K)), f=i/K-sp; pts.push(cur.getPoint(i/(N-1))); nrm.push(C[sp].n.clone().lerp(C[sp+1].n,f).normalize()); sk.push([C[sp].seg,C[sp+1].seg,f*f*(3-2*f)]); }
+        list.push(ligBand(pts,nrm,bands.w,bands.th,0,0,false,sk)); } }
+    else bands.forEach(([ba,pa,bb,pb,w,th,bu,nmo])=>{ const ia=ligPart(ba,sg), ib=ligPart(bb,sg); if(ia<0||ib<0) return; const m=sg<0?1:-1;
+      const A=ligSnap(ia,new THREE.Vector3(pa[0]*m,pa[1],pa[2])), B=ligSnap(ib,new THREE.Vector3(pb[0]*m,pb[1],pb[2]));
+      const nA=A.n, nB=B.n.clone(), nm=nmo?new THREE.Vector3(...nmo):nA.clone().add(nB); if(nm.lengthSq()<1e-6) nm.set(0,0,1); nm.normalize();
+      const a=A.p.clone().addScaledVector(nA,th*0.7), b=B.p.clone().addScaledVector(nB,th*0.7), mid=a.clone().lerp(b,0.5).addScaledVector(nm,bu);
+      const cur=new THREE.QuadraticBezierCurve3(a,mid,b), pts=cur.getPoints(20);
+      const wrap=()=>{ for(let i=1;i<20;i++) for(const bi of [ia,ib]){ const q=ligSnap(bi,pts[i]), off=pts[i].clone().sub(q.p); if(off.dot(q.n)<th*1.2) pts[i].copy(q.p).addScaledVector(q.n,th*1.2); } };
+      const doWrap=bu>=0.003&&ia!==ib; if(doWrap) wrap();
+      const smooth=n=>{ for(let r=0;r<n;r++) for(let i=1;i<20;i++) pts[i].lerp(pts[i-1].clone().add(pts[i+1]).multiplyScalar(0.5),0.4); };
+      smooth(3); if(doWrap){ wrap(); smooth(3); wrap(); smooth(1); }
+      if(nA.dot(nB)<0) nB.negate();
+      const nrm=pts.map((_,i)=>{ const u=i/20; return nA.clone().lerp(nB,u).lerp(nm,Math.sin(Math.PI*u)).normalize(); });
+      list.push(ligBand(pts,nrm,w,th,ligSeg(ia),ligSeg(ib),false)); });
+    list.forEach(g=>{ const ms=new THREE.SkinnedMesh(g,LIGPM); ms.frustumCulled=false; ms.bind(skeleton); ms.userData={lig:id,sg}; ligPickG.add(ms); LIGM.push(ms); }); }));
+  // όλοι οι σύνδεσμοι σε μία mesh· χρώμα και λάμψη ανά κορυφή, ώστε να βάφεται ο καθένας χωριστά
+  const {geo,R}=joinGeos(LIGM.map(m=>m.geometry),true); LIGM.forEach((m,k)=>Object.assign(m.userData,R[k])); geo.clearGroups();
+  const n=geo.attributes.position.count; geo.setAttribute('color',new THREE.BufferAttribute(new Float32Array(n*3),3)); geo.setAttribute('lemis',new THREE.BufferAttribute(new Float32Array(n*3),3));
+  const mk=()=>{ const m=new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,map:ligTex,roughness:0.36,metalness:0});
+    m.onBeforeCompile=sh=>{ sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 lemis;\nvarying vec3 vLemis;').replace('#include <begin_vertex>','#include <begin_vertex>\nvLemis=lemis;');
+      sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vLemis;').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vLemis;'); };
+    m.customProgramCacheKey=()=>'lig'; return m; };
+  ligMesh=new THREE.SkinnedMesh(geo,mk()); ligMesh.frustumCulled=false; ligMesh.bind(skeleton); if(SHADOWS){ ligMesh.castShadow=true; ligMesh.receiveShadow=true; } G.lig.add(ligMesh);
+  // ο επιλεγμένος εσωτερικός σύνδεσμος (π.χ. χιαστοί) σχεδιάζεται ξανά πάνω από τα διάφανα οστά
+  const xg=new THREE.BufferGeometry(); xg.index=geo.index; xg.attributes=geo.attributes; xg.setDrawRange(0,0);
+  const xm=mk(); xm.transparent=true; xm.depthTest=false; ligX=new THREE.SkinnedMesh(xg,xm); ligX.frustumCulled=false; ligX.bind(skeleton); ligX.renderOrder=10; ligX.visible=false; G.lig.add(ligX); }
+let ligMesh=null, ligX=null; const LIGPM=new THREE.MeshBasicMaterial(); const ligPickG=new THREE.Group(); ligPickG.visible=false; G.lig.add(ligPickG);
+ligBuild();
+const LIGIN=new Set(['acl','pcl','pll','flav','tla','alar','all','ssp','nuch','sspn','asil','sl','ccl','lisf','lpl','spring']);
+const _lc=new THREE.Color(), _le=new THREE.Color();
+function ligPaint(){ if(!ligMesh) return; const T=ligTen||{}, CA=ligMesh.geometry.attributes.color, EA=ligMesh.geometry.attributes.lemis; let lo=1e9, hi=-1, x0=1e9, x1=-1;
+  LIGM.forEach(m=>{ const u=m.userData, id=u.lig, sel=ligSel&&ligSel.id===id&&ligSel.sg===u.sg, k=u.sg>0?(T[id]||0):0;
+    _lc.copy(sel?LIGS:LIGC).lerp(LIGT,k); _le.set(sel?0x0a84ff:k>0.05?0x7a3200:0x000000).multiplyScalar(sel?1:k*0.8);
+    if(sel&&LIGIN.has(id)){ x0=Math.min(x0,u.i0); x1=Math.max(x1,u.i0+u.in); } // οι χιαστοί σχεδιάζονται πάνω από τα διάφανα οστά
+    const key=_lc.getHex()+':'+_le.r.toFixed(4)+','+_le.g.toFixed(4)+','+_le.b.toFixed(4); if(u.pk===key) return; u.pk=key;
+    for(let v=u.v0;v<u.v0+u.vn;v++){ CA.setXYZ(v,_lc.r,_lc.g,_lc.b); EA.setXYZ(v,_le.r,_le.g,_le.b); } lo=Math.min(lo,u.v0); hi=Math.max(hi,u.v0+u.vn); });
+  if(hi>=0){ [CA,EA].forEach(a=>{ a.clearUpdateRanges(); a.addUpdateRange(lo*3,(hi-lo)*3); a.needsUpdate=true; }); }
+  if(x1>=0){ ligX.geometry.setDrawRange(x0,x1-x0); ligX.visible=true; } else ligX.visible=false; }
+let ligTen=null; ligPaint();
+// στο Εύρος κίνησης: οι σύνδεσμοι που περιορίζουν την κίνηση «τεντώνονται» (πορτοκαλί) όσο πλησιάζει το τέλος της τροχιάς
+function ligTension(key,u){ ligTen={}; if(key) LIGD.forEach(d=>{ if(d[2].includes(key)) ligTen[d[0]]=Math.max(0,Math.min(1,(u-0.35)/0.65)); }); ligPaint(); }
+const ligT=id=>(tx('lg')||{})[id]||(tx('lg2')||{})[id]||[];
+const ligJ=k=>tx('joints')[k]||(tx('lgJ')||{})[k]||'';
+function ligsOfJoint(k){ return LIGD.filter(d=>d[1]===k||(k==='kne'&&d[1]==='pf')).map(d=>d[0]); }
+function ligChips(ids){ return ids.length?`<span class="lgchips">${ids.map(i=>`<button type="button" class="vb lgc" data-lg="${i}">${esc(ligT(i)[0]||i)}</button>`).join('')}</span>`:''; }
+function ligJointHtml(k){ const ids=ligsOfJoint(k); return ids.length?`<span class="lgchips"><span class="lbl">${esc(tx('lgOf'))}</span>${ids.map(i=>`<button type="button" class="vb lgc" data-lg="${i}">${esc(ligT(i)[0]||i)}</button>`).join('')}</span>`:''; }
+function ligCard(id,sg){ const L=ligT(id), d=LIGBY[id], J=ligJ(d[1]), H=tx('lgH')||[]; if(LIGMID.has(id)) sg=0;
+  const row=(h,v)=>v?`<dt>${esc(h)}</dt><dd>${esc(v)}</dd>`:''; const rk=d[2][0]||JROM[d[1]];
+  return `<b>${esc(L[0]||id)}</b>${L[1]?` <span class="en">${esc(L[1])}</span>`:''}${sideTxt(sg)} · ${esc(tx('ligL'))}${J?` · ${tx('jointL')}: <b class="jt">${esc(J)}</b>`:''}
+   <dl class="lgd">${row(H[0],L[2])}${row(H[1],L[3])}${row(H[2],L[4])}${row(H[3],L[5])}${row(H[4],L[6])}</dl>
+   <span class="bnbtns">${rk?`<button type="button" class="vb" data-bn="mv" data-k="${rk}">${esc(tx('bnMove'))}</button>`:''}</span><p class="sysn">${esc(tx('lgSrc'))}${LIGD.indexOf(d)>=23?' '+esc(tx('lgSrc2')):''}</p>`; }
+
+function ligXray(on){ boneM.transparent=on; boneM.opacity=on?0.42:1; boneM.depthWrite=!on; boneM.needsUpdate=true; }
+function ligPick(id,sg,pt){ orgUnpick(); if(PLAY) endPlay(); nervClear(); clearAttach(); ligSel={id,sg}; ligPaint(); ligXray(LIGIN.has(id));
+  nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true; nowTxt.innerHTML=ligCard(id,sg); if(pt) BNPT=pt.clone();
+  if(typeof setHash==='function') setHash('lig='+id);
+  if(voiceOn&&!LN&&spkReady){ const L=ligT(id); say([clean(L[0]||'')+'.',clean(L[3]||'')]); } }
+function ligUnsel(){ if(ligSel){ ligSel=null; ligPaint(); ligXray(false); } }
+new MutationObserver(()=>{ if(nowEl.hidden) ligUnsel(); }).observe(nowEl,{attributes:true,attributeFilter:['hidden']});
+// από την αναζήτηση/σύνδεσμο: μόνο σκελετός και σύνδεσμοι, εστίαση στον σύνδεσμο
+function ligGo(id){ if(!LIGBY[id]) return; if(typeof romOff==='function') romOff(); ['lyMus','lySkin'].concat(LIGMID.has(id)||LIGBY[id][1]==='aa'?['lyNerve','lyPN']:[]).forEach(i=>{ const el=document.getElementById(i); if(el.checked) el.click(); });
+  ['lyBone','lyLig'].forEach(i=>{ const el=document.getElementById(i); if(el&&!el.checked) el.click(); });
+  const ms=LIGM.filter(m=>m.userData.lig===id&&m.userData.sg>0); const box=new THREE.Box3(); ms.forEach(m=>{ m.geometry.computeBoundingBox(); box.union(m.geometry.boundingBox); });
+  const F=LIGF[id]; if(F) box.setFromCenterAndSize(new THREE.Vector3(F[0],F[1],F[2]),new THREE.Vector3(F[3],F[3],F[3]));
+  if(!box.isEmpty()){ const c=box.getCenter(new THREE.Vector3()), v=LIGV[id]||'a', dir=new THREE.Vector3(v==='l'?1:v==='m'?-0.9:v==='am'?-0.45:0.35, v==='am'?0.05:0.18, v==='p'?-1:v==='l'||v==='m'?0.35:1).normalize(); if(v==='b') dir.set(0.3,-1,0.2).normalize();
+    const d=0.2+box.getSize(new THREE.Vector3()).length()*1.6, t=c.clone(); if(innerWidth<=700) t.y-=d*0.17; // στο κινητό η κάρτα καλύπτει το κάτω μισό
+    flyTo(t,t.clone().addScaledVector(dir,d)); ligPick(id,1,c); } }
+// οι μακριοί σύνδεσμοι της σπονδυλικής στήλης: εστίαση σε ένα τμήμα (κέντρο x,y,z και μέγεθος)
+const LIGF={all:[0,1.08,0,0.09],pll:[0,1.08,-0.02,0.09],flav:[0,1.06,-0.04,0.09],ssp:[0,1.07,-0.07,0.09],nuch:[0,1.53,-0.08,0.09],tla:[0,1.55,-0.027,0.03],alar:[0,1.556,-0.023,0.03]};
+// από πού φαίνεται καλύτερα κάθε σύνδεσμος (a εμπρός, p πίσω, l έξω, m έσω)
+const LIGV={acl:'am',pcl:'p',mcl:'m',lcl:'l',patl:'a',mpfl:'m',atfl:'l',cfl:'l',ptfl:'p',aitfl:'a',delt:'m',ilf:'a',pubf:'a',iscf:'p',ca:'a',chl:'a',trapz:'a',conoid:'p',ac:'a',ucl:'a',rcl:'l',lucl:'l',ann:'l',all:'l',pll:'l',flav:'l',ssp:'l',nuch:'l',tla:'p',alar:'p',stub:'p',sspn:'p',ilio:'p',ingu:'a',asil:'a',psil:'p',ghl:'a',scl:'a',ccl:'a',rcc:'l',ucc:'m',drc:'p',rsc:'a',sl:'p',tucl:'a',spring:'m',bif:'l',lpl:'b',lisf:'a'};
+nowTxt.addEventListener('click',e=>{ const b=e.target.closest('[data-lg]'); if(!b) return; e.stopPropagation(); ligGo(b.dataset.lg); });
+document.getElementById('detail').addEventListener('click',e=>{ const b=e.target.closest('[data-lg]'); if(!b) return; e.stopPropagation(); const id=b.dataset.lg;
+  if(ROM){ ligSel={id,sg:1}; ligPaint(); if(window.toast){ const L=ligT(id); toast((L[0]||id)+': '+(L[4]||''),5000); } } else ligGo(id); });
+const ray=new THREE.Raycaster(), ptr=new THREE.Vector2(); let hoverReq=false, lastEv=null, downAt=null;
+function pick(ev){ const r=renderer.domElement.getBoundingClientRect();
+  ptr.set(((ev.clientX-r.left)/r.width)*2-1, -((ev.clientY-r.top)/r.height)*2+1); ray.setFromCamera(ptr,camera);
+  const targets=[]; if(G.nerve.visible) targets.push(...nervPickR.children); if(G.mus.visible) targets.push(musMesh); if(G.bone.visible) targets.push(boneMesh); if(orgMesh&&sysM.some(m=>m.visible)) targets.push(orgMesh); if(G.skin.visible) targets.push(skin); const lh=G.lig&&G.lig.visible?ray.intersectObjects(LIGM,false)[0]:null;
+  const hits=ray.intersectObjects(targets,false).filter(h=>!(h.object===musMesh&&h.face&&h.face.materialIndex===3)&&!(h.object===orgMesh&&h.face&&!orgMesh.material[h.face.materialIndex].visible)); { const h0=hits.find(x=>x.object!==skin); if(lh&&(!h0||lh.distance<=h0.distance+0.002)) return {id:null, what:'lig', lig:lh.object.userData.lig, sg:lh.object.userData.sg, pt:lh.point}; } if(!hits.length){ if(G.pn.visible){ const nh=ray.intersectObjects(nervPick.children,false)[0]; if(nh) return {id:null, what:'nerve', nid:nh.object.userData.nerve}; } return null; }
+  if(G.pn.visible){ const nh=ray.intersectObjects(nervPick.children,false)[0]; if(nh&&(nh.distance<=hits[0].distance+0.02||(hits[0].object===skin&&nh.distance-hits[0].distance<0.06))) return {id:null, what:'nerve', nid:nh.object.userData.nerve}; }
+  const oh=hits.find(x=>x.object===orgMesh); if(oh&&(hits[0].object===orgMesh||hits[0].object===skin&&oh.distance-hits[0].distance<0.25)) return {id:null, what:'org', oi:orgOfFace(oh.faceIndex)};
+  const hit=hits[0]; if(hit.object.userData.root) return {id:hit.object.userData.root, what:'root'};
+  const mh=hits.find(x=>x.object===musMesh), mp=mh&&(hit.object===musMesh||mh.distance-hit.distance<0.05)?partOfFace(mh.faceIndex):null; PICKT=mp?tendOfFace(mh.faceIndex):null;
+  if(hit.object===musMesh) return {id:null, what:'mus', mp};
+  if(hit.object===boneMesh) return {id:null, what:'bone', b:boneOfV(BN.geo.index.getX(3*hit.faceIndex)), pt:hit.point};
+  if(hit.object===skin&&!G.mus.visible){ const bh=hits.find(x=>x.object===boneMesh); if(bh&&bh.distance-hit.distance<0.08) return {id:null, what:'bone', b:boneOfV(BN.geo.index.getX(3*bh.faceIndex)), pt:bh.point}; }
+  const f=hit.face, li=[f.a,f.b,f.c].map(i=>LAB[i]).sort((a,b)=>a-b)[1]; return {id:li>=0?IDS[li]:null, what:'skin', mp}; }
+const musTip=p=>{ const mu=p.info, oi=oiT(mu); return `${PICKT?`<b>${tendName(mu,PICKT)}</b><br><i>${tx('belongsL')}</i> `:''}<b>${mu.nm}</b>${enSpan(mu)}${sideTxt(p.sg)}<br>${mu.actT}<br>${oi?`<span class="oi o">${tx('origin')}</span> ${oi[0]}<br><span class="oi i">${tx('insertion')}</span> ${oi[1]}<br>`:''}${mu.roots.length?tx('roots')+' '+rng(mu.roots)+' · ':''}${mu.nerveT}${mu.sch?`<br><i>${tx('schemTip')}</i>`:''}${mu.anim!=='none'?`<br><i>${tx('tapMove')}</i>`:''}`; };
+function hover(){ hoverReq=false; const ev=lastEv; if(!ev||PLAY) return; const h=pick(ev), r=viewerEl.getBoundingClientRect();
+  if(!h){ tipEl.style.display='none'; renderer.domElement.style.cursor=''; return; }
+  let html=h.what==='lig'?(()=>{ const L=ligT(h.lig); return `<b>${esc(L[0]||h.lig)}</b>${sideTxt(LIGMID.has(h.lig)?0:h.sg)}<br>${esc(L[3]||'')}<br><i>${tx('tapBone')}</i>`; })():h.what==='bone'?(()=>{ const I=boneInfo(h); return `<b>${esc(I.nm)}</b>${sideTxt(I.sg)}${I.J?`<br>${tx('jointL')}: ${esc(tx('joints')[I.J.k])}`:''}<br><i>${tx('tapBone')}</i>`; })():h.what==='nerve'?`<b>${NBY[h.nid].nm}</b><br>${tx('roots')} ${rootsTxt(NBY[h.nid].roots)}<br><i>${tx('tapNerve')}</i>`:h.what==='org'?`<b>${ORG[h.oi].nm}</b>${sideTxt(ORG[h.oi].side)}<br>${SYS[ORG[h.oi].sys][0]}<br><i>${tx('tapSel')}</i>`:h.what==='mus'?musTip(h.mp):h.id?`<b>${byId[h.id].gr}</b> · ${h.what==='root'?tx('spRootL'):tx('dermL')} · ${REG[byId[h.id].plex].name}<br>${tx('tapSel')}`:tx('face');
+  if(h.what==='skin'&&h.mp) html+='<hr style="border:0;border-top:1px solid #cfd6de;margin:6px 0">'+tx('beneath')+' '+musTip(h.mp);
+  tipEl.innerHTML=html; tipEl.style.display='block'; tipEl.style.left=Math.min(ev.clientX-r.left+14,r.width-270)+'px'; tipEl.style.top=(ev.clientY-r.top+14)+'px';
+  renderer.domElement.style.cursor=(h.id||h.mp||h.what==='org'||h.what==='nerve'||h.what==='bone'||h.what==='lig')?'pointer':''; }
+renderer.domElement.addEventListener('pointermove',ev=>{ if(ev.pointerType!=='mouse') return; lastEv=ev; if(!hoverReq){hoverReq=true; requestAnimationFrame(hover);} });
+renderer.domElement.addEventListener('pointerleave',()=>{ tipEl.style.display='none'; lastEv=null; });
+renderer.domElement.addEventListener('pointerdown',ev=>{ downAt=[ev.clientX,ev.clientY]; });
+// Στο κινητό δεν υπάρχει αναδυόμενη ετικέτα: ό,τι πατήθηκε στο δέρμα γράφεται στην κάρτα κάτω
+function skinNow(h){ orgUnpick(); clearAttach(); if(typeof nervCur!=='undefined'&&nervCur) nervClear(); nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true;
+  const d=h.id&&byId[h.id]; nowTxt.innerHTML=d?`<b>${d.gr}</b> · ${tx('dermL')} · ${REG[d.plex].name}`:tx('face'); }
+renderer.domElement.addEventListener('pointerup',ev=>{ if(!downAt) return; const moved=Math.hypot(ev.clientX-downAt[0],ev.clientY-downAt[1]); downAt=null; if(moved>(ev.pointerType==='touch'?12:5)) return; if(document.body.classList.contains('uioff')){ f3dUi(true); return; } if(innerWidth<700){ const L=document.getElementById('layers'); if(L&&L.open) L.open=false; }
+  if(LES&&LES[0]==='z'){ const h=pick(ev); if(h&&h.mp) qzTap(h.mp); return; }
+  if(LES&&LES[0]==='l'&&LOC.tap!=='off'){ locTap(ev); return; }
+  if(PLAY) endPlay(); const h=pick(ev);
+  if(!h||h.what!=='lig') ligUnsel();
+  if(h&&h.what==='lig'){ ligPick(h.lig,h.sg,h.pt); return; }
+  if(h&&h.what==='nerve'){ nervSelect(h.nid); return; }
+  if(h&&h.what==='org'){ orgPick(h.oi); return; }
+  if(h&&h.what==='bone'){ bonePick(h); return; }
+  if(h&&h.mp){ playTend=PICKT; play(h.mp.info,h.mp.sg||1); playTend=null; return; }
+  if(h&&h.id&&h.id!==window.currentRoot()) window.selectRoot(h.id); else if(h){ if(matchMedia('(max-width:700px)').matches) skinNow(h); else { lastEv=ev; hover(); } } else if(document.body.classList.contains('mob')){ if(!nowEl.hidden) document.getElementById('nowClose').click(); else if(detOn()) detSet(false); } else if(document.body.classList.contains('f3d')) f3dUi(); });
+
+/* ================= 13ζ. Ανδρικό ή γυναικείο σώμα ================= */
+// Γυναικείο δέρμα (MakeHuman, CC0) και γυναικεία όργανα (Human Reference Atlas, HuBMAP, CC BY 4.0), μέσω open-anatomy-3d,
+// προσαρμοσμένα με ομαλή παραμόρφωση στο σύστημα συντεταγμένων αυτού του μοντέλου.
+let femGeo=null; const sexBtn=document.getElementById('sexBtn'), sexNote=document.getElementById('sexNote');
+async function buildFemSkin(){ if(femGeo) return femGeo; const X=await loadExtra(); const pm=X.meta.parts.find(q=>q[7]==='skinM'), pp=X.meta.parts.find(q=>q[7]==='skinP');
+  const nv=pm[4]; if(nv!==SK.geo.attributes.position.count) throw new Error('ασυμφωνία δέρματος');
+  const pos=new Float32Array((nv+pp[4])*3); pos.set(X.pos.subarray(pm[3]*3,(pm[3]+nv)*3)); pos.set(X.pos.subarray(pp[3]*3,(pp[3]+pp[4])*3),nv*3);
+  const cut=new Uint8Array(nv); X.meta.cut.forEach(i=>cut[i]=1); const I0=SK.geo.index.array, idx=[];
+  for(let k=0;k<I0.length;k+=3){ if(cut[I0[k]]||cut[I0[k+1]]||cut[I0[k+2]]) continue; idx.push(I0[k],I0[k+1],I0[k+2]); }   // χωρίς τα ανδρικά έξω γεννητικά
+  for(let k=0;k<pp[6];k++) idx.push(X.qi[pp[5]+k]+nv);
+  const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(pos,3)); geo.setIndex(idx); geo.computeVertexNormals();
+  geo.setAttribute('color',new THREE.BufferAttribute(new Float32Array(pos.length),3)); weigh(geo); geo.computeBoundsTree(); return femGeo=geo; }
+async function setSex(s){ if(s===SEX) return; sexBtn.disabled=true; const old=sexBtn.textContent; sexBtn.textContent=tx('loading');
+  try{ const geo=s==='F'?await buildFemSkin():SK.geo; SEX=s; skin.geometry=geo;
+    posA=geo.attributes.position; colA=geo.attributes.color; nrmA=geo.attributes.normal; labelSkin(); keyPoints(); if(curId) show(curId); else paint();
+    syncOrgVis(); sexBtn.setAttribute('aria-pressed',s==='F'); sexBtn.textContent=s==='F'?tx('female'):tx('male');
+    sexNote.textContent=s==='F'?tx('femBody')+': '+tx('femDesc'):''; }
+  catch(e){ sexBtn.textContent=old; sexNote.textContent=tx('femErr')+e.message; }
+  sexBtn.disabled=false; }
+sexBtn.addEventListener('click',()=>setSex(SEX==='M'?'F':'M').then(()=>{ if(SEX==='F'){ nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true; nowTxt.innerHTML='<b>'+tx('femBody')+'</b> · '+tx('femDesc'); } }));
+const lyP=document.getElementById('layers'), lnP=document.getElementById('listen');
+[[lyP,lnP],[lnP,lyP]].forEach(([a,b])=>a.addEventListener('toggle',()=>{ if(a.open&&innerWidth<760) b.open=false; }));
+
+/* ================= 13δ. Στρώσεις (ξεφλούδισμα) και τομές ================= */
+// Στρώσεις ανάτομης (όπως σε άτλαντα ανατομής): 1 επιφανειακοί, 2 μέσοι, 3 εν τω βάθει
+const LAYR=[
+ [3,/πτερυγοειδής|Βελονογλωσσικός|Υπερωογλωσσικός|Αναβολέως|Τείνων το τύμπανο|Υποπλεύριοι|Εν τω βάθει εγκάρσιος|Σφιγκτήρας της ουρήθρας|Αρθρικός|φάρυγγα|φαρυγγικός|μεσόστεο|Προσαγωγός του αντίχειρα|Προσαγωγός του μεγάλου|Βραχύς καμπτήρας του μεγάλου|Βραχύς καμπτήρας του μικρού δακτύλου \(ποδιού\)|Αντιθετικός του μικρού δακτύλου \(ποδιού\)|Οπίσθιος κνημιαίος|Μακρός καμπτήρας των δακτύλων|Μακρός καμπτήρας του μεγάλου|Ιγνυακός|Ελάχιστος γλουτιαίος|Έξω θυροειδής|Εν τω βάθει καμπτήρας|Μακρός καμπτήρας του αντίχειρα|Τετράγωνος πρηνιστής|Υπτιαστής|Εκτείνων τον δείκτη|Υποπλάτιος|Λαγονοπλευρικός|Λογγίσσιμος|Ακανθώδης|Ημιακανθώδης (θώρακα|τραχήλου)|Πολυσχιδής|Στροφείς|Μεσακάνθιοι|μεσεγκάρσιοι|ανελκτήρες των πλευρών|οπίσθιος ορθός κεφαλής|λοξός κεφαλής|Τετράγωνος οσφυϊκός|Εγκάρσιος κοιλιακός|Έσω μεσοπλεύριοι|Εσώτατοι|Εγκάρσιος θωρακικός|Διάφραγμα|ψοΐτης|Λαγόνιος|Ηβοκοκκυγικός|Ηβοορθικός|Λαγονοκοκκυγικός|Κοκκυγικός|Στερνοθυρεοειδής|Θυρεοϋοειδής|Γενειοϋοειδής|Γενειογλωσσικός|Υογλωσσικός|Μακρός κεφαλής|Μακρός τραχήλου|ορθός κεφαλής|κρικο|Κρικο|αρυταινοειδής|Θυρεοαρυταινοειδής|Αρυεπιγλωττιδικός|Φωνητικός|υπερώιο|σταφυλής|οφθαλμού|άνω βλεφάρου/],
+ [2,/Ημιυμενώδης|Δικέφαλος μηριαίος – βραχεία|Μέσος πλατύς|Βραχύς προσαγωγός|Μέγας προσαγωγός|Ελάχιστος προσαγωγός|Κτενίτης|Μέσος γλουτιαίος|Απιοειδής|δίδυμος|Έσω θυροειδής|Τετράγωνος μηριαίος|Υποκνημίδιος|Πελματικός|Τρίτος περονιαίος|Μακρός εκτείνων τον μεγάλο|Τετράγωνος πελματικός|σκωληκοειδής \(ποδιού\)|Επιπολής καμπτήρας των δακτύλων|Βραχιόνιος$|Κορακοβραχιόνιος|Τρικέφαλος βραχιόνιος – έσω|Μακρός απαγωγός του αντίχειρα|εκτείνων τον αντίχειρα|Αντιθετικός του αντίχειρα|Αντιθετικός του μικρού δακτύλου \(χεριού\)|Σκωληκοειδείς \(χεριού\)|Υπερακάνθιος|Υπακάνθιος|Ελάσσων στρογγύλος|Ελάσσων θωρακικός|Υποκλείδιος|ρομβοειδής|Ανελκτήρας της ωμοπλάτης|οπίσθιος οδοντωτός|Σπληνοειδής|Ημιακανθώδης κεφαλής|Έσω λοξός κοιλιακός|Έξω μεσοπλεύριοι|Στερνοϋοειδής|Ωμοϋοειδής|Διγάστορας|Βελονοϋοειδής|Μυλοϋοειδής|σκαληνός|Βυκανητής/],
+ [1,/./]];
+const layerByName=n=>{ for(const [l,re] of LAYR) if(re.test(n)) return l; return 1; };
+let MLAY=null;
+function computeLayers(){ if(!MLAY){ MLAY={info:new Map()}; MUSC.forEach(info=>MLAY.info.set(info,layerByName(info.name))); } return MLAY; }
+const IDX0=MU.geo.index.array.slice();
+let peel=0;
+function applyPeel(){ aoMixU.value=peel>=2?0:1; const ix=MU.geo.index.array; const L=peel>=2?computeLayers():null;
+  MUSC.forEach(info=>{ const l=L?L.info.get(info):9, hide=peel>=4||(peel>=2&&l<peel); for(const p of info.parts){ const g=MU.info[p.gi];
+      if(hide||(MHID&&MHID.has(p))) ix.fill(IDX0[g.i0],g.i0,g.i0+g.in); else ix.set(IDX0.subarray(g.i0,g.i0+g.in),g.i0); } });
+  MU.geo.index.needsUpdate=true; }
+const PEEL=['Όλα ορατά','Χωρίς δέρμα','Χωρίς τους επιφανειακούς μύες','Χωρίς επιφανειακούς και μέσους μύες (εν τω βάθει)','Χωρίς μύες: σκελετός, νεύρα, όργανα'].map(tr);
+const peelEl=document.getElementById('peel'), peelTxt=document.getElementById('peelTxt');
+peelEl.addEventListener('input',()=>{ peel=+peelEl.value; const sk=document.getElementById('lySkin'), lm=document.getElementById('lyMus');
+  if((peel>=1)===sk.checked) sk.click(); if(peel>=1&&!lm.checked) lm.click();
+  applyPeel(); peelTxt.textContent=PEEL[peel]+peelList(); });
+function peelList(){ if(peel<1||peel>3) return ''; const L=computeLayers(); const lv=peel;   // ποιοι μύες είναι τώρα στην επιφάνεια
+  const ns=MUSC.filter(i=>L.info.get(i)===lv).map(i=>i.nm.split(' (')[0]); return ns.length?' · '+tx('surfNow')+' ('+ns.length+'): '+ns.slice(0,14).join(tx('sep'))+(ns.length>14?'…':''):''; }
+
+/* ================= 13δ2. Ανατομή: «Κρύψε» έναν μυ, στρώση, «Δείξε τον», διαμερίσματα ================= */
+var MHID=new Set(); const MHST=[];
+const mhBar=document.getElementById('mhBar'), mhTxt=document.getElementById('mhTxt'), nowHide=document.getElementById('nowHide'), nowDig=document.getElementById('nowDig');
+nowHide.textContent=tx('mhHide'); nowHide.title=tx('mhHideT'); nowDig.textContent=tx('mhDig'); nowDig.title=tx('mhDigT');
+document.getElementById('mhUndo').textContent=tx('mhUndo'); document.getElementById('mhAll').textContent=tx('mhAll');
+function mhSync(){ applyPeel(); const n=new Set([...MHID].map(p=>p.info)).size; mhBar.hidden=!n; if(n) mhTxt.textContent=tx('mhN',n); }
+function mhHide(parts){ parts=parts.filter(p=>!MHID.has(p)); if(!parts.length) return 0; parts.forEach(p=>MHID.add(p)); MHST.push(parts); mhSync(); return parts.length; }
+function mhUnhide(info){ let ch=false; info.parts.forEach(p=>{ if(MHID.delete(p)) ch=true; }); if(ch) mhSync(); }
+function mhClear(){ if(!MHID.size) return; MHID.clear(); MHST.length=0; mhSync(); }
+document.getElementById('mhUndo').onclick=()=>{ const g=MHST.pop(); if(g) g.forEach(p=>MHID.delete(p)); mhSync(); };
+document.getElementById('mhAll').onclick=mhClear;
+const layerOf=info=>computeLayers().info.get(info)||1;
+const sideParts=(info,sg)=>info.parts.filter(p=>!sg||p.sg===sg||p.sg===0);
+function mlayChips(info){ const l=layerOf(info), c=compOf(info);
+  return ` · <span class="mlay">${tx('mhLay')}: ${tx('mhL'+l)}</span>`+(c?`<button type="button" class="cmpc" data-c="${c}">${tx('cmpL')}: ${esc(tx('comp')[c][0])}</button>`:''); }
+function mhNowBtns(info){ nowHide.hidden=false; nowDig.hidden=layerOf(info)<2&&!info.parts.some(p=>MHID.has(p)); }
+new MutationObserver(()=>{ if(+nowEl.dataset.idx<0||nowEl.hidden){ nowHide.hidden=true; nowDig.hidden=true; } }).observe(nowEl,{attributes:true,attributeFilter:['data-idx','hidden']});
+// ποιοι μύες σκεπάζουν έναν μυ: ακτίνες από τις κορυφές του προς τα έξω (κατά την κάθετο), ως 10 cm
+function coversOf(info,sg){ const lt=layerOf(info), own=new Set(info.parts), pos=MU.geo.attributes.position, nrm=MU.geo.attributes.normal, bvh=MU.geo.boundsTree, r=new THREE.Ray(), cnt=new Map(); let ns=0;
+  sideParts(info,sg).forEach(p=>{ const g=MU.info[p.gi], st=Math.max(1,Math.floor(g.vn/300));
+    for(let v=g.v0;v<g.v0+g.vn;v+=st){ r.origin.fromBufferAttribute(pos,v); r.direction.fromBufferAttribute(nrm,v); if(r.direction.lengthSq()<1e-8) continue; r.direction.normalize(); r.origin.addScaledVector(r.direction,0.0015); ns++;
+      const hb=BN.geo.boundsTree.raycastFirst(r,THREE.DoubleSide), far=Math.min(0.1,hb?hb.distance:1);
+      const seen=new Set(); for(const h of bvh.raycast(r,THREE.DoubleSide)){ if(h.distance>far) continue; const q=partOfFace(h.faceIndex); if(!q||own.has(q)||seen.has(q)||MHID.has(q)) continue; seen.add(q); cnt.set(q,(cnt.get(q)||0)+1); } } });
+  return [...cnt].filter(([q,c])=>c>=Math.max(2,ns*0.03)&&(layerOf(q.info)<lt||c>=ns*0.15)).map(([q])=>q); }
+nowHide.addEventListener('click',()=>{ const info=MUSC[+nowEl.dataset.idx]; if(!info) return; const sg=+nowEl.dataset.sg||0;
+  document.getElementById('nowClose').click(); mhHide(sideParts(info,sg)); mhTxt.textContent=tx('mhN',new Set([...MHID].map(p=>p.info)).size); tipEl.style.display='none'; });
+nowDig.addEventListener('click',()=>{ const info=MUSC[+nowEl.dataset.idx]; if(!info) return; const sg=+nowEl.dataset.sg||0;
+  ['lySkin'].forEach(i=>{ const el=document.getElementById(i); if(el.checked) el.click(); }); const lm=document.getElementById('lyMus'); if(!lm.checked) lm.click();
+  const cv=coversOf(info,sg), n=mhHide(cv), names=[...new Set(cv.map(q=>shortNm(q.info)))];
+  const old=nowTxt.querySelector('.mhmsg'); if(old) old.remove();
+  nowTxt.insertAdjacentHTML('beforeend',`<br><i class="mhmsg">${n?esc(tx('mhDug',names.length,names.join(tx('sep')))):esc(tx('mhNone'))}</i>`);
+  const b=new THREE.Box3(); sideParts(info,sg).forEach(p=>{ const g=MU.info[p.gi], a=MU.geo.attributes.position; for(let v=g.v0;v<g.v0+g.vn;v+=7) b.expandByPoint(new THREE.Vector3().fromBufferAttribute(a,v)); }); if(!b.isEmpty()){ b.expandByScalar(0.03); focusBox(b); }
+  sideParts(info,sg).forEach(p=>setMat(p,1)); HOLD=sideParts(info,sg); nowDig.hidden=true; });
+// Διαμερίσματα (Moore, Gray's): κλειδί → κανόνας για το ελληνικό όνομα του μυός· κείμενα στο tx('comp')
+const COMP=[['armA',/^(Δικέφαλος βραχιόνιος|Βραχιόνιος$|Κορακοβραχιόνιος)/],['armP',/^(Τρικέφαλος βραχιόνιος|Αγκωνιαίος)/],
+ ['faA',/^(Στρογγύλος πρηνιστής|Τετράγωνος πρηνιστής|Κερκιδικός καμπτήρας|Μακρός παλαμικός|Ωλένιος καμπτήρας|Επιπολής καμπτήρας των δακτύλων|Εν τω βάθει καμπτήρας των δακτύλων|Μακρός καμπτήρας του αντίχειρα)/],
+ ['faP',/^(Βραχιονοκερκιδικός|Μακρός κερκιδικός εκτείνων|Βραχύς κερκιδικός εκτείνων|Ωλένιος εκτείνων|Εκτείνων τους δακτύλους|Εκτείνων τον μικρό|Εκτείνων τον δείκτη|Υπτιαστής|Μακρός απαγωγός του αντίχειρα|Βραχύς εκτείνων τον αντίχειρα|Μακρός εκτείνων τον αντίχειρα)/],
+ ['then',/^(Βραχύς απαγωγός του αντίχειρα|Βραχύς καμπτήρας του αντίχειρα|Αντιθετικός του αντίχειρα)/],['hyp',/μικρού δακτύλου \(χεριού\)$/],
+ ['rot',/^(Υπερακάνθιος|Υπακάνθιος|Ελάσσων στρογγύλος|Υποπλάτιος)$/],
+ ['glu',/^(Μέγας γλουτιαίος|Μέσος γλουτιαίος|Ελάχιστος γλουτιαίος|Τείνων την πλατεία|Απιοειδής|Έσω θυροειδής|Άνω δίδυμος|Κάτω δίδυμος|Τετράγωνος μηριαίος)/],
+ ['thA',/^(Ορθός μηριαίος|Έξω πλατύς|Έσω πλατύς|Μέσος πλατύς|Ραπτικός|Λαγόνιος|Μείζων ψοΐτης)/],['thM',/^(Κτενίτης|Μακρός προσαγωγός|Βραχύς προσαγωγός|Μέγας προσαγωγός|Ελάχιστος προσαγωγός|Ισχνός|Έξω θυροειδής)/],
+ ['thP',/^(Δικέφαλος μηριαίος|Ημιτενοντώδης|Ημιυμενώδης)/],['lgA',/^(Πρόσθιος κνημιαίος|Μακρός εκτείνων τους δακτύλους|Μακρός εκτείνων τον μεγάλο|Τρίτος περονιαίος)/],
+ ['lgL',/^(Μακρός περονιαίος|Βραχύς περονιαίος)/],['lgS',/^(Γαστροκνήμιος|Υποκνημίδιος|Πελματικός)/],['lgD',/^(Ιγνυακός|Οπίσθιος κνημιαίος|Μακρός καμπτήρας των δακτύλων|Μακρός καμπτήρας του μεγάλου)/],
+ ['abd',/^(Ορθός κοιλιακός|Έξω λοξός κοιλιακός|Έσω λοξός κοιλιακός|Εγκάρσιος κοιλιακός)/],['ere',/^(Λαγονοπλευρικός|Λογγίσσιμος|Ακανθώδης)/]];
+const compOf=info=>{ const c=COMP.find(([,re])=>re.test(info.name)); return c?c[0]:null; };
+const compMembers=k=>{ const re=COMP.find(c=>c[0]===k)[1]; return MUSC.filter(i=>re.test(i.name)); };
+const compByName=v=>{ const c=COMP.find(([k])=>tx('comp')[k][0].toLowerCase()===v)||(v.length>4&&COMP.find(([k])=>tx('comp')[k][0].toLowerCase().includes(v))); return c?c[0]:null; };
+document.getElementById('musList').insertAdjacentHTML('beforeend',COMP.map(([k])=>`<option value="${esc(tx('comp')[k][0])}"></option>`).join(''));
+function compShow(k){ const T=tx('comp')[k], M=compMembers(k); if(!M.length) return; if(PLAY) endPlay(); holdClear(); orgUnpick(); clearAttach(); if(typeof nervCur!=='undefined'&&nervCur) nervClear();
+  M.forEach(i=>mhUnhide(i)); const lm=document.getElementById('lyMus'); if(!lm.checked) lm.click(); const sk=document.getElementById('lySkin'); if(sk.checked) sk.click();
+  musLabs.clear(); HOLD=[]; const b=new THREE.Box3();
+  M.forEach(i=>{ i.parts.forEach(p=>{ if(p.sg>=0){ setMat(p,1); HOLD.push(p); b.expandByPoint(p.c); } }); const p=i.parts.find(q=>q.sg>0)||i.parts[0]; musLabs.add(mkLabel(shortNm(i),'dim mus',p.c)); });
+  if(!b.isEmpty()){ b.expandByScalar(0.08); focusBox(b); }
+  nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true;
+  nowTxt.innerHTML=`<b>${esc(T[0])}</b> · ${esc(T[1])} · ${esc(T[2])}<br><span class="mlay">${tx('cmpMem')} (${M.length})</span> ${M.map(i=>esc(shortNm(i))).join(tx('sep'))}`;
+  if(voiceOn&&!LN) say([T[0]+'.',T[1]+'.',T[2]+'.']); }
+nowTxt.addEventListener('click',e=>{ const b=e.target.closest('.cmpc'); if(b){ e.stopPropagation(); compShow(b.dataset.c); } });
+
+// Τομές: επίπεδο αποκοπής με «γεμισμένη» επιφάνεια ανά ιστό (τεχνική stencil), όπως σε αξονική ή μαγνητική
+const clipPlane=new THREE.Plane(new THREE.Vector3(0,-1,0),1.2), CLIPS=[clipPlane]; let clipOn=false;
+const CAPS=[['skin',0xe9d49b],['mus',0xb3483d],['org',0xd98b8b],['bone',0xf4ecd8]];
+const capGroup=new THREE.Group(); scene.add(capGroup); const capPlanes=[], stMeshes=[];
+const stBase={depthWrite:false, depthTest:false, colorWrite:false, stencilWrite:true, stencilFunc:THREE.AlwaysStencilFunc, clippingPlanes:CLIPS};
+const stBack=new THREE.MeshBasicMaterial({...stBase, side:THREE.BackSide, stencilFail:THREE.IncrementWrapStencilOp, stencilZFail:THREE.IncrementWrapStencilOp, stencilZPass:THREE.IncrementWrapStencilOp});
+const stFront=new THREE.MeshBasicMaterial({...stBase, side:THREE.FrontSide, stencilFail:THREE.DecrementWrapStencilOp, stencilZFail:THREE.DecrementWrapStencilOp, stencilZPass:THREE.DecrementWrapStencilOp});
+const stInv=new THREE.MeshBasicMaterial({...stBase, side:THREE.BackSide, stencilFail:THREE.InvertStencilOp, stencilZFail:THREE.InvertStencilOp, stencilZPass:THREE.InvertStencilOp}); // το δέρμα είναι λεπτό κέλυφος: μετράμε μόνο τις πίσω όψεις
+const stNone=new THREE.MeshBasicMaterial({visible:false});
+function srcOf(k){ return k==='skin'?skin:k==='mus'?musMesh:k==='bone'?boneMesh:orgMesh; }
+function visOf(k){ return k==='skin'?G.skin.visible:k==='mus'?G.mus.visible:k==='bone'?G.bone.visible:!!orgMesh&&orgMesh.visible!==false&&sysM.some(m=>m.visible); }
+function buildCaps(){ CAPS.forEach(([k,col],i)=>{ if(stMeshes[i]) return; const src=srcOf(k); if(!src) return;
+    const ms=(k==='skin'?[stInv]:[stBack,stFront]).map((m,j)=>{ const s=new THREE.SkinnedMesh(src.geometry,m); s.frustumCulled=false; s.bind(skeleton,src.bindMatrix); s.renderOrder=20+i*3+j; s.userData.src=src; s.userData.mat=m; capGroup.add(s); return s; });
+    const pm=new THREE.MeshStandardMaterial({color:col, roughness:0.85, metalness:0, side:THREE.DoubleSide, stencilWrite:true, stencilRef:0, stencilFunc:THREE.NotEqualStencilFunc, stencilFail:THREE.ReplaceStencilOp, stencilZFail:THREE.ReplaceStencilOp, stencilZPass:THREE.ReplaceStencilOp, polygonOffset:true, polygonOffsetFactor:-1});
+    const po=new THREE.Mesh(new THREE.PlaneGeometry(3,3),pm); po.renderOrder=22+i*3; po.onAfterRender=r=>r.clearStencil(); capGroup.add(po);
+    stMeshes[i]=ms; capPlanes[i]=po; }); }
+function syncCaps(){ CAPS.forEach(([k],i)=>{ const ms=stMeshes[i]; if(!ms) return; const on=clipOn&&visOf(k);
+    ms.forEach(s=>{ s.visible=on; if(s.geometry!==s.userData.src.geometry) s.geometry=s.userData.src.geometry; const sm=s.userData.src.material; if(on&&Array.isArray(sm)) s.material=sm.map(m=>m.visible===false?stNone:s.userData.mat); });
+    const po=capPlanes[i]; po.visible=on; clipPlane.coplanarPoint(po.position); po.lookAt(po.position.clone().sub(clipPlane.normal)); }); }
+function applyClip(){ scene.traverse(o=>{ if(!o.material||o.parent===capGroup||o===ground) return; (Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{ const want=clipOn?CLIPS:null; if(m.clippingPlanes!==want){ m.clippingPlanes=want; m.needsUpdate=true; } }); }); }
+renderer.localClippingEnabled=true;
+const secMode=document.getElementById('secMode'), secPos=document.getElementById('secPos'), secFlip=document.getElementById('secFlip'), secTxt=document.getElementById('secTxt');
+const SEC={ax:{n:[0,-1,0],min:0.02,max:1.72,def:1.25,nm:'Εγκάρσια (οριζόντια)'}, sag:{n:[-1,0,0],min:-0.3,max:0.3,def:0.0,nm:'Οβελιαία (μέση γραμμή = 0)'}, cor:{n:[0,0,-1],min:-0.16,max:0.16,def:0.0,nm:'Μετωπιαία'}};
+Object.values(SEC).forEach(x=>{ x.nm=tr(x.nm); });
+function levelName(y){ const l=LV.find(l=>y<=l.top&&y>=l.bot); return l?tx('axVert',GR(l.id)):(y<0.976&&y>0.86?tx('axSac'):''); }
+function updClip(){ const m=secMode.value; clipOn=m!=='off'; secPos.disabled=!clipOn; secFlip.disabled=!clipOn;
+  if(clipOn){ buildCaps(); const s=SEC[m]; const t=+secPos.value/1000, v=s.min+(s.max-s.min)*t, f=secFlip.checked?-1:1;
+    clipPlane.normal.set(...s.n).multiplyScalar(f); clipPlane.constant=-clipPlane.normal.dot(new THREE.Vector3(m==='sag'?v:0,m==='ax'?v:0,m==='cor'?v:0));
+    let txt=s.nm+' · '; if(m==='ax'){ const lv=levelName(v); txt+=tx('axH',Math.round(v*100))+(lv?' ('+lv+')':''); }
+    else { const mm=Math.round(Math.abs(v)*1000); txt+=(m==='sag'?(Math.abs(v)<0.004?tx('midline'):tx(v>0?'leftMm':'rightMm',mm)):tx(v>=0?'frontMm':'backMm',mm)); }
+    const cut=cutMuscles(m,v); secTxt.textContent=txt+(cut.length?' · '+tx('musCut')+' ('+cut.length+'): '+cut.slice(0,16).join(tx('sep'))+(cut.length>16?'…':''):''); }
+  else secTxt.textContent='';
+  applyClip(); syncCaps(); }
+const mbox=MU.info.map(p=>{ const b=new THREE.Box3(), q=new THREE.Vector3(), a=MU.geo.attributes.position; for(let v=p.v0;v<p.v0+p.vn;v+=3) b.expandByPoint(q.fromBufferAttribute(a,v)); return b; });
+function cutMuscles(m,v){ const ax=m==='ax'?'y':m==='sag'?'x':'z', out=new Set(); MUSC.forEach(info=>{ if(info.parts.some(p=>{ const b=mbox[p.gi]; return b.min[ax]<v&&b.max[ax]>v&&MU.geo.index.array[MU.info[p.gi].i0]!==MU.geo.index.array[MU.info[p.gi].i0+1]; })) out.add(info.nm.split(' (')[0]); }); return [...out]; }
+secMode.addEventListener('change',()=>{ const s=SEC[secMode.value]; if(s) secPos.value=Math.round((s.def-s.min)/(s.max-s.min)*1000); updClip(); });
+secPos.addEventListener('input',updClip); secFlip.addEventListener('change',updClip);
+document.getElementById('secLook').addEventListener('click',()=>{ const m=secMode.value; if(m==='off') return; const p=new THREE.Vector3(); clipPlane.coplanarPoint(p);
+  if(m!=='ax') p.y=controls.target.y; const n=clipPlane.normal.clone().negate(); flyTo(p.clone(),p.clone().addScaledVector(n,m==='ax'?1.1:1.6).add(m==='ax'?new THREE.Vector3(0,0,0.05):new THREE.Vector3())); });
+
+/* ================= 13ε. Φωνή: εκφώνηση στα ελληνικά και ακρόαση χωρίς χέρια ================= */
+const SS=window.speechSynthesis||null; let voiceOn=false, elVoice=null, vRate=1;
+const vNote=document.getElementById('vNote'), vSel=document.getElementById('vVoice');
+const SPL=SPEECH_LANG.toLowerCase(), SPP=SPL.split('-')[0];
+function loadVoices(){ if(!SS) return; const vl=v=>String(v.lang||'').toLowerCase().replace('_','-'); const vs=SS.getVoices().filter(v=>vl(v).split('-')[0]===SPP);
+  const score=v=>(/natural|neural|premium|enhanced|online/i.test(v.name)?4:0)+(/google/i.test(v.name)?2:0)+(vl(v)===SPL?3:0)+(/melina|nikos|athina|stefanos/i.test(v.name)?1:0)+(v.localService?0:1);
+  vs.sort((a,b)=>score(b)-score(a)); vSel.innerHTML=vs.map((v,i)=>`<option value="${i}">${v.name}</option>`).join(''); vSel._v=vs;
+  if(!elVoice||!vs.includes(elVoice)) elVoice=vs[0]||null;
+  vNote.textContent=vs.length?'':tx('noVoice'); }
+if(SS){ loadVoices(); SS.addEventListener?.('voiceschanged',loadVoices); } else vNote.textContent=tx('noTTS');
+vSel.addEventListener('change',()=>{ elVoice=vSel._v[+vSel.value]||null; say(tx('voiceTest')); });
+document.getElementById('vRate').addEventListener('input',e=>{ vRate=+e.target.value/100; });
+// Κείμενο για εκφώνηση: συντομογραφίες και ρίζες σε ολόκληρες λέξεις
+const RN={C:['αυχενική','αυχενικές'],T:['θωρακική','θωρακικές'],L:['οσφυϊκή','οσφυϊκές'],S:['ιερή','ιερές'],Co:['κοκκυγική','κοκκυγικές']};
+function spokenRoots(ids,bare){ if(!ids.length) return ''; const g={}; ids.forEach(id=>{ const m=id.match(/^([A-Za-z]+?)(\d+)$/); if(!m) return; (g[m[1]]=g[m[1]]||[]).push(+m[2]); });
+  const AND=tx('and'), TO=tx('to');
+  const parts=Object.entries(g).map(([k,ns])=>{ const el=LANG==='el', w=el?(RN[k]||[k,k]):[k,k], c=n=>el?n:k+n, last=ns[ns.length-1], h=n=>el?w[ns.length>1?1:0]+' ':''; if(ns.length===1) return h()+c(ns[0]); if(ns.length>2&&last-ns[0]===ns.length-1) return h()+c(ns[0])+' '+TO+' '+c(last); return h()+ns.slice(0,-1).map(c).join(tx('sep'))+' '+AND+' '+c(last); });
+  const body=parts.join(' '+AND+' '); return bare?body:tx(ids.length>1?'rootsLbl':'rootLbl')+': '+body+'.'; }
+const clean=s=>{ const F=tx('frac')||{}; return (s||'').replace(/(\d+)°\s*[–-]\s*(\d+)°/g,(m,a,b)=>tx('clRange',a,b)).replace(/(\d+)°/g,(m,a)=>tx('clDeg',a)).replace(/\b[123]\/[234]\b/g,m=>F[m]||m).replace(/[(（]([^)）]*)[)）]/g,' $1 ').replace(/–/g,', ').replace(/\s*\/\s*/g,' '+tx('or')+' ').replace(/\s+,/g,',').replace(/,\s*,/g,',').replace(/\bκ\.ά\./g,'και άλλα').trim(); };
+function musText(info){ const oi=oiT(info), out=[clean(info.nm)+'.'];
+  if(info.act&&info.act!=='—') out.push(tx('spAct')+': '+clean(info.actT)+'.');
+  if(oi){ out.push(tx('origin')+': '+clean(oi[0])+'.'); out.push(tx('insertion')+': '+clean(oi[1])+'.'); }
+  if(info.nerve&&info.nerve!=='—') out.push(tx('spNerve')+': '+clean(info.nerveT)+'.'); const r=spokenRoots(info.roots); if(r) out.push(r); return out; }
+// Εκφώνηση σε μικρές προτάσεις (ο Chrome κόβει τα μεγάλα κείμενα)
+let sayId=0;
+function say(text,{rate}={}){ return new Promise(res=>{ if(!SS){ res(); return; } const my=++sayId; SS.cancel();
+  const chunks=[].concat(text).flatMap(t=>String(t).split(/(?<=[.;!;?؟])\s+|(?<=[。！？；])/)).filter(s=>s&&s.trim()); let i=0;
+  const next=()=>{ if(my!==sayId||i>=chunks.length){ res(); return; } const u=new SpeechSynthesisUtterance(chunks[i++]); u.lang=SPEECH_LANG; if(elVoice) u.voice=elVoice; u.rate=(rate||1)*vRate;
+    u.onend=next; u.onerror=next; SS.speak(u); }; next(); }); }
+function hush(){ sayId++; SS&&SS.cancel(); }
+const vBtn=document.getElementById('voiceBtn');
+const vLbl=()=>{ vBtn.textContent=voiceOn?tx('sndOn'):tx('sndOff'); vBtn.setAttribute('aria-pressed',voiceOn); };
+vBtn.addEventListener('click',()=>{ voiceOn=!voiceOn; vLbl(); try{ localStorage.setItem('v3dVoice',voiceOn?'1':'0'); }catch(e){}
+  if(voiceOn){ loadVoices(); say(tx('sndHello')); } else hush(); });
+try{ if(localStorage.getItem('v3dVoice')==='1') voiceOn=true; }catch(e){} vLbl();
+let spkReady=false; addEventListener('pointerdown',()=>{ spkReady=true; },{once:true,capture:true});
+function speakSel(kind,arg){ if(!voiceOn||LN||!spkReady||!SS) return;
+  if(kind==='root'){ const d=byId[arg]; if(!d) return; say([tx('spinalRoot')+' '+spokenRoots([arg],true)+'.', d.move?tx('spMove')+': '+clean(d.move)+'.':'', d.derm?tx('spDerm')+': '+clean(d.derm)+'.':'', d.reflex?tx('spReflex')+': '+clean(d.reflex)+'.':''].filter(Boolean)); }
+  else if(kind==='nerve'){ const n=NBY[arg]; if(!n) return; const ms=musclesOf(arg), names=[...new Set(ms.map(m=>shortNm(m)))];
+    say([clean(n.nm)+'.', spokenRoots(parseRoots(n.roots)), names.length?tx('innervates',names.length)+': '+names.slice(0,10).join(tx('sep'))+(names.length>10?' '+tx('andMore')+'.':'.'):''].filter(Boolean)); }
+  else if(kind==='org'){ const p=ORG[arg]; if(!p) return; say([clean(p.nm)+(p.side>0?', '+tx('left'):p.side<0?', '+tx('right'):'')+'.', SYS[p.sys][0]+'.']); } }
+
+// Περιοχές για ακρόαση (από τη θέση του μυός στο μοντέλο, με διορθώσεις για ώμο και ισχίο)
+const LREG=[['head','Κεφαλή και πρόσωπο'],['neck','Τράχηλος'],['shoulder','Ώμος και ωμική ζώνη'],['arm','Βραχίονας'],['forearm','Αντιβράχιο'],['hand','Άκρα χείρα'],['trunk','Θώρακας και κοιλιά'],['back','Ράχη'],['hip','Πύελος, ισχίο και γλουτός'],['thigh','Μηρός'],['leg','Κνήμη'],['foot','Άκρος πόδας']];
+LREG.forEach(x=>{ x[1]=tr(x[1]); });
+const SHO=/Τραπεζοειδής|Δελτοειδής|ρομβοειδής|Ανελκτήρας της ωμοπλάτης|Υπερακάνθιος|Υπακάνθιος|στρογγύλος$|Υποπλάτιος|Πρόσθιος οδοντωτός|Ελάσσων θωρακικός|Υποκλείδιος|Πλατύς ραχιαίος|Μείζων θωρακικός/;
+const HIPR=/γλουτιαίος|Τείνων την πλατεία|Απιοειδής|δίδυμος|θυροειδής|Τετράγωνος μηριαίος|ψοΐτης|Λαγόνιος$|Ηβο|Λαγονοκοκκυγικός|Κοκκυγικός|πρωκτού|περινέου|σηραγγώδης|ουρήθρας|Κρεμαστήρας|Πυραμοειδής κοιλιακός|Ελάσσων ψοΐτης/;
+const NECKR=/φάρυγγ|υοειδής|ϋοειδής|Διγάστορας|σκαληνός|Μακρός τραχήλου|Μακρός κεφαλής|λοξός κεφαλής|ορθός κεφαλής|Σπληνοειδής|Ημιακανθώδης κεφαλής|Ημιακανθώδης τραχήλου/, FAR=/Εκτείνων τους δακτύλους$|Μακρός εκτείνων τον αντίχειρα|Μακρός παλαμικός/, LEGR=/Μακρός καμπτήρας των δακτύλων \(ποδιού\)/;
+function regionOf(info){ const n=info.name; if(SHO.test(n)) return 'shoulder'; if(HIPR.test(n)) return 'hip'; if(NECKR.test(n)) return 'neck'; if(FAR.test(n)) return 'forearm'; if(LEGR.test(n)) return 'leg';
+  const p=info.parts.find(q=>q.sg>=0)||info.parts[0], c=p.c, s=segOf(c.x,c.y,c.z).replace(/[RL]$/,'');
+  return {head:'head',neck:'neck',sh:'arm',el:'forearm',wr:'hand',fi:'hand',th:'hand',hip:'thigh',kn:'leg',an:'foot'}[s]||(c.z<-0.035?'back':'trunk'); }
+const regSel=document.getElementById('lnReg'); regSel.innerHTML=`<option value="all">${tx('allBody')}</option>`+LREG.map(([k,n])=>`<option value="${k}">${n} (${MUSC.filter(i=>regionOf(i)===k).length})</option>`).join('');
+// Αναγνώριση φωνής (προαιρετική· λειτουργεί μόνο αν ο φυλλομετρητής επιτρέπει μικρόφωνο σε αυτή τη σελίδα)
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition||null;
+const norm=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/ς/g,'σ').replace(/[^\p{L}\p{N} ]/gu,' ');
+function listen(ms){ return new Promise(res=>{ if(!SR||!document.getElementById('lnMic').checked){ setTimeout(()=>res(null),ms); return; }
+  let r; try{ r=new SR(); }catch(e){ setTimeout(()=>res(null),ms); return; } r.lang=SPEECH_LANG; r.interimResults=false; r.maxAlternatives=3; let out=null, done=false;
+  const fin=()=>{ if(done) return; done=true; clearTimeout(to); try{ r.stop(); }catch(e){} res(out); };
+  r.onresult=e=>{ out=[...e.results].map(x=>[...x].map(a=>a.transcript).join(' | ')).join(' '); fin(); };
+  r.onerror=e=>{ if(e.error==='not-allowed'||e.error==='service-not-allowed'){ document.getElementById('lnMic').checked=false; lnStat(tx('micDenied')); } setTimeout(fin, done?0:Math.max(0,ms-1500)); };
+  r.onend=()=>{ if(!done) setTimeout(fin,200); }; const to=setTimeout(fin,ms+2500); try{ r.start(); }catch(e){ fin(); } }); }
+const CMD=Object.fromEntries(Object.entries(tx('cmd')).map(([k,v])=>[k,new RegExp(v)]));
+const cmdOf=t=>{ if(!t) return null; const n=norm(t); for(const k in CMD) if(CMD[k].test(n)) return k; return null; };
+function matchScore(heard,answer){ const stop=new Set(norm(tx('stopw')).split(/\s+/));
+  const w=LANG==='zh'?s=>{ const c=[...norm(s).replace(/\s+/g,'')]; return c.slice(0,-1).map((x,i)=>x+c[i+1]); }:s=>norm(s).split(/\s+/).filter(x=>x.length>3&&!stop.has(x)).map(x=>x.slice(0,5)); const A=new Set(w(answer)), H=new Set(w(heard)); if(!A.size) return 0; let k=0; A.forEach(x=>{ if(H.has(x)) k++; }); return k/A.size; }
+// Ερωτήσεις κουίζ
+function quizOf(info){ const oi=oiT(info), nm=clean(info.nm), Q=[];
+  if(info.nerve&&info.nerve!=='—') Q.push([tx('qNerve',nm),tx('spNerve')+': '+clean(info.nerveT)+'.',info.nerveT]);
+  if(info.act&&info.act!=='—') Q.push([tx('qAct',nm),tx('spAct')+': '+clean(info.actT)+'.',info.actT]);
+  if(oi){ Q.push([tx('qOri',nm),tx('origin')+': '+clean(oi[0])+'.',oi[0]]); Q.push([tx('qIns',nm),tx('insertion')+': '+clean(oi[1])+'.',oi[1]]); }
+  if(info.roots.length) Q.push([tx('qRoots',nm),spokenRoots(info.roots),info.roots.join(' ')]);
+  return Q; }
+// Ο βρόχος της ακρόασης
+let LN=null, wakeLock=null;
+const lnStatEl=document.getElementById('lnStat'), lnStat=t=>{ lnStatEl.textContent=t; };
+async function keepAwake(on){ try{ if(on&&'wakeLock' in navigator&&!wakeLock){ wakeLock=await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release',()=>{ wakeLock=null; }); } else if(!on&&wakeLock){ await wakeLock.release(); wakeLock=null; } }catch(e){} }
+document.addEventListener('visibilitychange',()=>{ if(LN&&document.visibilityState==='visible') keepAwake(true); });
+function showMus(info){ const p=info.parts.find(q=>q.sg>=0)||info.parts[0]; const back=p.c.z<-0.02, c=p.c.clone();
+  flyTo(c, c.clone().add(new THREE.Vector3(0.12*(p.sg||0),0.05,back?-0.95:0.95))); try{ play(info,p.sg>=0?p.sg:1); }catch(e){} }
+const shuffle=a=>{ for(let i=a.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [a[i],a[j]]=[a[j],a[i]]; } return a; };
+async function lnRun(){ const my=LN; const mode=document.getElementById('lnMode').value, think=+document.getElementById('lnThink').value*1000;
+  while(LN===my&&my.i<my.list.length){ const info=my.list[my.i]; lnStat(`${my.i+1} / ${my.list.length} · ${info.nm}`); showMus(info); my.again=false;
+    if(mode==='learn'){ await say(musText(info)); if(LN!==my) return; const c=cmdOf(await listen(1600)); if(c==='stop'){ lnStop(); return; } if(c==='again') continue; }
+    else { const Q=quizOf(info); if(!Q.length){ my.i++; continue; } const [q,a,raw]=Q[Math.random()*Q.length|0]; await say(q); if(LN!==my) return;
+      lnStat(`${my.i+1} / ${my.list.length} · ${tx('thinkAns')}`); const heard=await listen(think); if(LN!==my) return; const c=cmdOf(heard);
+      if(c==='stop'){ lnStop(); return; } if(c==='again') continue; if(c==='next'){ my.i++; continue; }
+      if(heard){ const sc=matchScore(heard,raw); await say((sc>=0.5?tx('qRight'):sc>0?tx('qAlmost'):tx('qWrong'))+' '+a); } else await say(tx('theAns')+' '+a);
+      if(LN!==my) return; await new Promise(r=>setTimeout(r,900)); }
+    my.i++; if(my.i%10===0&&my.i<my.list.length){ await say(tx('progress',my.i,my.list.length)); } }
+  if(LN===my){ await say(tx('doneSay')); lnStop(); } }
+const lnBtn=document.getElementById('lnStart');
+function lnStop(){ LN=null; hush(); keepAwake(false); lnBtn.textContent=tx('start'); lnBtn.setAttribute('aria-pressed','false'); lnStat(tx('stopped')); }
+lnBtn.addEventListener('click',()=>{ if(LN){ lnStop(); return; } if(!SS){ lnStat(tx('noTTS')); return; } loadVoices();
+  const r=regSel.value; let list=MUSC.filter(i=>r==='all'||regionOf(i)===r); if(document.getElementById('lnShuf').checked) shuffle(list=list.slice());
+  LN={list,i:0}; lnBtn.textContent=tx('stop'); lnBtn.setAttribute('aria-pressed','true'); keepAwake(true);
+  const mode=document.getElementById('lnMode').value; say([tx('startSay',(r==='all'?tx('allBodyL'):LREG.find(x=>x[0]===r)[1]),list.length), mode==='quiz'?tx('quizIntro'):'']).then(()=>{ if(LN&&LN.list===list) lnRun(); }); });
+document.getElementById('lnNext').addEventListener('click',()=>{ if(!LN) return; const my=LN; LN={list:my.list,i:my.i+1}; hush(); lnRun(); });
+document.getElementById('lnPrev').addEventListener('click',()=>{ if(!LN) return; const my=LN; LN={list:my.list,i:Math.max(0,my.i-1)}; hush(); lnRun(); });
+if(!SR) document.getElementById('lnMicL').title=tx('noSR');
+
+/* ================= 15. Βρόχος ================= */
+function resize(){ const w=viewerEl.clientWidth, h=viewerEl.clientHeight; renderer.setSize(w,h,false); labelR.setSize(w,h); camera.aspect=w/h; camPadSet(w,h); }
+// Στο κινητό οι γραμμές εργαλείων σκεπάζουν πάνω και κάτω μέρος του 3D: το κέντρο της εικόνας μετακινείται στο ελεύθερο κομμάτι
+function camPadSet(w,h){ camPad.top=camPad.bot=0;
+  if(w<=700&&!document.body.classList.contains('uioff')){ const V=viewerEl.getBoundingClientRect(), tb=viewerEl.querySelector('.tb.views'), ly=document.getElementById('layers');
+    if(tb){ const r=tb.getBoundingClientRect(); if(r.height) camPad.top=Math.max(0,Math.min(h*0.35,r.bottom-V.top)); }
+    const sm=ly&&ly.querySelector('summary'); if(sm){ const r=sm.getBoundingClientRect(); if(r.height) camPad.bot=Math.max(0,Math.min(h*0.2,V.bottom-r.top)); } }
+  if(document.body.classList.contains('mdet')){ const V=viewerEl.getBoundingClientRect(), d=document.getElementById('detail').getBoundingClientRect(); if(d.height) camPad.bot=Math.max(camPad.bot,Math.min(h*0.6,V.bottom-d.top)); }
+  else if(w<=700){ const nw=document.getElementById('now'); if(nw&&!nw.hidden){ const V=viewerEl.getBoundingClientRect(), d=nw.getBoundingClientRect(); if(d.height&&d.top<V.bottom) camPad.bot=Math.max(camPad.bot,Math.min(h*0.45,V.bottom-d.top)); } }
+  const dy=(camPad.top-camPad.bot)/2; if(Math.abs(dy)>2) camera.setViewOffset(w,h,0,-dy,w,h); else camera.clearViewOffset(); camera.updateProjectionMatrix(); }
+const ro=new ResizeObserver(resize); ro.observe(viewerEl); { const nw=document.getElementById('now'); if(nw) new ResizeObserver(()=>resize()).observe(nw); } resize();
+const clock=new THREE.Clock(); let clipTick=0;
+/* Ετικέτες χωρίς επικάλυψη: κρατάμε τις πιο σημαντικές (ρίζα, έκφυση/κατάφυση, ASIA) και κρύβουμε
+   όσες πέφτουν πάνω τους ή κάτω από μπάρες και κάρτες (αναζήτηση, κάρτα κινητού, κάτω μπάρα). */
+const labHost=document.getElementById('labels'); let declN=0;
+const labPri=el=>{ const c=el.classList; return c.contains('main')?0:c.contains('att')?1:c.contains('lz-pin')?2:!c.contains('dim')&&!c.contains('derm')?3:c.contains('derm')?4:c.contains('mus')?6:5; };
+function declutter(){ const els=[...labHost.querySelectorAll('.lab')].filter(e=>e.style.display!=='none'); if(!els.length) return;
+  const B=[]; const add=e=>{ if(!e) return; const r=e.getBoundingClientRect(); if(r.width&&r.height) B.push(r); };
+  document.querySelectorAll('#viewer .srow, #viewer .tb.views, #tabBar').forEach(e=>{ if(getComputedStyle(e).visibility!=='hidden') add(e); });
+  const now=document.getElementById('now'); if(now&&!now.hidden) add(now);
+  if(document.body.classList.contains('mdet')) add(document.getElementById('detail'));
+  const ly=document.getElementById('layers'); if(ly&&ly.open) add(ly);
+  const R=els.map(e=>({e,p:labPri(e),r:e.getBoundingClientRect()})).sort((a,b)=>a.p-b.p), kept=[];
+  const hit=(a,b,m)=>a.left<b.right+m&&a.right>b.left-m&&a.top<b.bottom+m&&a.bottom>b.top-m;
+  R.forEach(o=>{ const hide=B.some(b=>hit(o.r,b,0))||kept.some(k=>hit(o.r,k,2)); o.e.classList.toggle('lhid',hide); if(!hide) kept.push(o.r); }); }
+/* Σχεδίαση κατ' απαίτηση: πλήρης ρυθμός μόνο όταν κάτι κινείται ή ο χρήστης αγγίζει την οθόνη·
+   αλλιώς λίγα καρέ το δευτερόλεπτο (κρατούν τους παλμούς ASIA ζωντανούς), ώστε το κινητό να μη ζεσταίνεται. */
+let actT=performance.now(), drawT=0; const wake=()=>{ actT=performance.now(); }; window.v3dWake=wake;
+['pointerdown','pointermove','pointerup','wheel','keydown','touchstart','touchmove','input','change','click'].forEach(ev=>addEventListener(ev,wake,{passive:true,capture:true}));
+controls.addEventListener('change',wake); controls.addEventListener('start',wake);
+renderer.setAnimationLoop(()=>{ const now=performance.now();
+  const busy=anim||PLAY||(NP&&!NP.done)||ATTP.length||clipOn||controls.autoRotate||now-actT<1800;
+  if(!busy&&now-drawT<(pulse.length&&!RM?66:250)) return; drawT=now;
+  const t=clock.getElapsedTime(); cullDermLabs();
+  if(anim){ const u=anim.ms?Math.min(1,(performance.now()-anim.t0)/anim.ms):1, e=u<0.5?4*u*u*u:1-((-2*u+2)**3)/2;
+    controls.target.lerpVectors(anim.fromT,anim.toT,e); camera.position.lerpVectors(anim.fromP,anim.toP,e); if(u>=1) anim=null; }
+  if(!RM) pulse.forEach(r=>{ const s=1+((t*0.9)%1)*1.6; r.scale.setScalar(s); r.material.opacity=0.85*(1-((t*0.9)%1)); });
+  if(PLAY) stepPlay(); if(ATTP.length) attSync(); if(NP&&!NP.done) npStep();
+  const dist=camera.position.distanceTo(controls.target); staticLabs.visible=dist<1.6&&!clipOn; musLabs.visible=G.mus.visible&&dist<1.1&&!clipOn&&!BV; dynLabs.visible=!BV;
+  if(clipOn){ if(++clipTick%30===0) applyClip(); syncCaps(); }
+  controls.update(); for(const rg of RGEO) compactGroups(rg); renderer.render(scene,camera); if(G.lab.visible){ labelR.render(scene,camera); if(++declN%2===0) declutter(); } });
+loadEl.remove();
+/* ================= 13η. Μεγάλο 3D: πάνελ που μαζεύει, πλήρης οθόνη ================= */
+// Πάνελ επιλογής με 3 θέσεις (μικρό, μισό, πλήρες): σύρσιμο ή πάτημα στη λαβή. Πλήρης οθόνη 3D· πάτημα σε κενό σημείο κρύβει/δείχνει τα κουμπιά.
+const LS={get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }};
+const grab=document.getElementById('nowGrab'), fsBtn=document.getElementById('fsBtn'), detBtn=document.getElementById('detBtn'), f3dTip=document.getElementById('f3dTip');
+const SHS=['peek','half','full'];
+function sheet(s){ if(!SHS.includes(s)) s='half'; nowEl.dataset.s=s; LS.set('v3dSheet',s); grab.setAttribute('aria-label',tx(s==='full'?'shLess':'shMore')); grab.title=grab.getAttribute('aria-label'); if(s!=='full') nowEl.scrollTop=0; }
+sheet(LS.get('v3dSheet')||'half');
+{ let y0=null,h0=0,moved=false;
+  let s0='half', hNow=0;
+  grab.addEventListener('pointerdown',e=>{ y0=e.clientY; h0=nowEl.getBoundingClientRect().height; hNow=h0; moved=false; s0=nowEl.dataset.s; try{ grab.setPointerCapture(e.pointerId); }catch(_){} });
+  grab.addEventListener('pointermove',e=>{ if(y0==null) return; const dy=e.clientY-y0; if(Math.abs(dy)>8) moved=true; if(!moved) return;
+    const top=nowEl.getBoundingClientRect().top>viewerEl.getBoundingClientRect().top+viewerEl.clientHeight/2; // πάνελ κάτω: σύρε πάνω για μεγάλο
+    if(!nowEl.classList.contains('drag')){ nowEl.classList.add('drag'); nowEl.dataset.s='full'; }
+    hNow=Math.min(viewerEl.clientHeight-80,Math.max(48,h0+(top?-dy:dy))); nowEl.style.maxHeight=hNow+'px'; nowEl.style.overflow='hidden'; });
+  const end=e=>{ if(y0==null) return; const dy=e.clientY-y0; y0=null; nowEl.classList.remove('drag');
+    if(!moved){ nowEl.style.maxHeight=''; nowEl.style.overflow=''; const i=SHS.indexOf(s0); sheet(SHS[(i+1)%3]); return; }
+    const r=hNow/viewerEl.clientHeight; nowEl.style.maxHeight=''; nowEl.style.overflow='';
+    if(r<.07&&dy>0){ sheet('peek'); document.getElementById('nowClose').click(); return; }
+    sheet(r<.16?'peek':r<.5?'half':'full'); };
+  grab.addEventListener('pointerup',end); grab.addEventListener('pointercancel',end); }
+// Πάνελ πληροφοριών (δεξιά στον υπολογιστή, πάνω από το 3D στην πλήρη οθόνη)
+function detSet(on){ const f=document.body.classList.contains('f3d');
+  if(document.body.classList.contains('mob')){ document.body.classList.toggle('mdet',!!on); setTimeout(()=>{ if(typeof resize==='function') resize(); },40); } else if(f) document.body.classList.toggle('f3ddet',on); else { document.body.classList.toggle('detc',!on); LS.set('v3dDet',on?'1':'0'); }
+  detBtn.setAttribute('aria-pressed',on); const t=tx(on?'detHide':'detShow'); detBtn.title=t; detBtn.setAttribute('aria-label',t); }
+function detOn(){ if(document.body.classList.contains('mob')) return document.body.classList.contains('mdet'); return document.body.classList.contains('f3d')?document.body.classList.contains('f3ddet'):!document.body.classList.contains('detc'); }
+detBtn.addEventListener('click',()=>detSet(!detOn()));
+// Στο κινητό σε πλήρη οθόνη το πάνελ της ρίζας κάθεται πάνω από την κάρτα: όταν πατηθεί κάτι νέο, το πάνελ κατεβαίνει για να φανεί η κάρτα (το 📋 το ξαναφέρνει)
+{ let nowKey=''; new MutationObserver(()=>{ const k=nowEl.hidden?'':nowTxt.innerHTML.replace(/<span id="nowPhase"[^>]*>.*?<\/span>/,'').slice(0,160); const was=nowKey; nowKey=k;
+  if(!k||k===was||!matchMedia('(max-width:700px)').matches||!document.body.classList.contains('f3ddet')) return;
+  if((typeof ROM!=='undefined'&&ROM)||(typeof LES!=='undefined'&&LES)||(typeof PRN!=='undefined'&&PRN)) return; detSet(false); }).observe(nowEl,{attributes:true,attributeFilter:['hidden'],childList:true,subtree:true}); }
+if(LS.get('v3dDet')==='0') detSet(false); else detSet(true);
+// Τα εργαλεία που ζουν στο πάνελ (εύρος κίνησης, εξάσκηση, φυλλάδια) το ανοίγουν μόνα τους
+new MutationObserver(()=>{ if((typeof ROM!=='undefined'&&ROM)||(typeof LES!=='undefined'&&LES)||(typeof PRN!=='undefined'&&PRN)){ if(!detOn()) detSet(true); } }).observe(document.getElementById('detail'),{childList:true});
+let tipT=0;
+function f3dUi(on){ const b=document.body; if(on==null) on=b.classList.contains('uioff'); b.classList.toggle('uioff',!on);  resize(); }
+function fsLbl(){ const on=document.body.classList.contains('f3d'); fsBtn.textContent=on?'✕':'⛶'; fsBtn.setAttribute('aria-pressed',on); const t=tx(on?'fsOff':'fsOn'); fsBtn.title=t; fsBtn.setAttribute('aria-label',t); }
+function f3d(on){ const b=document.body; if(on===b.classList.contains('f3d')) return;
+  if(on){ b.classList.add('f3d'); b.classList.remove('uioff','f3ddet');
+    const de=document.documentElement; if(de.requestFullscreen&&window.top===window) de.requestFullscreen({navigationUI:'hide'}).catch(()=>{});
+    if(!LS.get('v3dF3dTip')){ f3dTip.textContent=tx('f3dTip'); f3dTip.hidden=false; f3dTip.style.opacity=1; clearTimeout(tipT); tipT=setTimeout(()=>{ f3dTip.style.opacity=0; setTimeout(()=>f3dTip.hidden=true,450); },3200); LS.set('v3dF3dTip','1'); } }
+  else { b.classList.remove('f3d','uioff','f3ddet'); if(document.fullscreenElement&&document.exitFullscreen) document.exitFullscreen().catch(()=>{}); }
+  fsLbl(); detSet(on?false:LS.get("v3dDet")!=="0"); }
+document.getElementById('uiBtn').addEventListener('click',()=>f3dUi(false));
+{ const u=document.getElementById('uiBtn'); u.title=tx('uiHide'); u.setAttribute('aria-label',tx('uiHide')); }
+fsBtn.addEventListener('click',()=>f3d(!document.body.classList.contains('f3d')));
+document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement&&document.body.classList.contains('f3d')) f3d(false); });
+addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.body.classList.contains('f3d')&&!document.fullscreenElement) f3d(false); });
+fsLbl();
+
+/* ================= 13θ. Έκδοση Pro: τι μένει δωρεάν, τι κλειδώνει, αγορά ================= */
+// Αγορές μόνο μέσα στην εφαρμογή (Google Play / App Store) μέσω RevenueCat (Capacitor). Η ιστοσελίδα μένει ανοιχτή όσο PRO_CFG.webFree=true.
+const PRO_CFG={ webFree:true, rcApple:'', rcGoogle:'', ent:'pro', year:'24,99 €', life:'39,99 €',
+  freeLes:new Set(['n:rad','r:C5','r:L5']), freeRom:new Set(['sh_abd','sh_flex','el_flex','hip_flex','kn_flex']), freeCases:3, freeQuiz:10,
+  freeTst:new Set(['spur','ultta','neer','ecan','phal','slr','slump','tren','lach','mcm','thomp','otta']) };
+const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+const RC=NATIVE&&window.Capacitor.Plugins?window.Capacitor.Plugins.Purchases:null;
+let PROON=LS.get('v3dPro')==='1', PKG={year:null,life:null};
+const isPro=()=>PROON||(!NATIVE&&PRO_CFG.webFree);
+function proSet(on){ PROON=!!on; LS.set('v3dPro',on?'1':'0'); document.body.classList.toggle('pro',isPro()); }
+document.body.classList.toggle('pro',isPro());
+function proActive(ci){ try{ return !!(ci&&ci.entitlements&&ci.entitlements.active&&ci.entitlements.active[PRO_CFG.ent]); }catch(e){ return false; } }
+async function proInit(){ if(!RC) return; const key=window.Capacitor.getPlatform()==='ios'?PRO_CFG.rcApple:PRO_CFG.rcGoogle; if(!key) return;
+  try{ await RC.configure({apiKey:key}); const r=await RC.getCustomerInfo(); proSet(proActive(r.customerInfo||r));
+    const o=await RC.getOfferings(); const cur=o&&(o.current||(o.all&&Object.values(o.all)[0]));
+    (cur&&cur.availablePackages||[]).forEach(k=>{ if(k.packageType==='ANNUAL') PKG.year=k; else if(k.packageType==='LIFETIME') PKG.life=k; }); }catch(e){ console.warn('pro',e); } }
+proInit();
+// Μετρητές δωρεάν χρήσης ανά ημέρα
+function freeUse(k,add){ let u={}; try{ u=JSON.parse(LS.get('v3dFree')||'{}'); }catch(e){} const d=new Date().toISOString().slice(0,10); if(u.d!==d) u={d};
+  if(add){ u[k]=(u[k]||0)+1; LS.set('v3dFree',JSON.stringify(u)); } return u[k]||0; }
+let pwBack=null;
+function paywall(why){ if(ROM) romExit(); if(LES) lesExit(); if(PRN){ PRN=false; prnBtn.setAttribute('aria-pressed','false'); }
+  const el=document.getElementById('detail'), L=tx('proList'), canBuy=!!RC&&!!(PKG.year||PKG.life);
+  const py=PKG.year&&PKG.year.product?PKG.year.product.priceString:PRO_CFG.year, pl=PKG.life&&PKG.life.product?PKG.life.product.priceString:PRO_CFG.life;
+  el.innerHTML=`<div class="pw"><div class="pw-h"><span class="pw-b">PRO</span><h2>${esc(tx('proT'))}</h2><button class="vb" id="pwX" type="button" aria-label="${esc(tx('proLater'))}">✕</button></div>
+   ${why?`<p class="pw-why">🔒 ${esc(tx('proWhy')[why]||'')}</p>`:''}
+   <ul class="pw-l">${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+   ${canBuy?`<button class="pw-buy" type="button" data-p="year"><b>${esc(tx('proYear',py))}</b><span>${esc(tx('proTrial'))}</span></button>
+   <button class="pw-buy alt" type="button" data-p="life"><b>${esc(tx('proLife',pl))}</b><span>${esc(tx('proLifeSub'))}</span></button>
+   <p class="pw-t">${esc(tx('proTerms'))}</p><button class="pw-r" type="button" id="pwR">${esc(tx('proRestore'))}</button>`
+   :`<div class="pw-p"><div><b>${esc(tx('proYear',PRO_CFG.year))}</b> · ${esc(tx('proTrial'))}</div><div><b>${esc(tx('proLife',PRO_CFG.life))}</b> · ${esc(tx('proLifeSub'))}</div></div><p class="pw-t">${esc(tx('proWeb'))}</p>`}
+   <p class="pw-msg" id="pwMsg" aria-live="polite"></p></div>`;
+  nowEl.hidden=true; if(typeof detOn==='function'&&!detOn()) detSet(true);
+  el.querySelector('#pwX').onclick=()=>{ const c=window.currentRoot(); if(c) select(c); };
+  const msg=t=>{ el.querySelector('#pwMsg').textContent=t; };
+  el.querySelectorAll('.pw-buy').forEach(b=>b.onclick=async()=>{ const k=PKG[b.dataset.p]; if(!k) return; b.disabled=true;
+    try{ const r=await RC.purchasePackage({aPackage:k}); proSet(proActive(r.customerInfo||r)); msg(tx(isPro()?'proOk':'proErr')); if(isPro()) setTimeout(()=>{ const c=window.currentRoot(); if(c) select(c); },1500); }
+    catch(e){ msg(e&&(e.userCancelled||e.code==='1')?'':tx('proErr')); } b.disabled=false; });
+  const rb=el.querySelector('#pwR'); if(rb) rb.onclick=async()=>{ try{ const r=await RC.restorePurchases(); proSet(proActive(r.customerInfo||r)); msg(tx(isPro()?'proOk':'proNone')); }catch(e){ msg(tx('proErr')); } };
+  el.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'}); }
+// Κλειδώματα
+{ const _les=lesApply; lesApply=function(key,quiet){ if(!isPro()&&!quiet&&!PRO_CFG.freeLes.has(key)){ paywall('les'); return; } const r=_les.apply(this,arguments);
+    if(!isPro()){ const sel=document.getElementById('lesSel'); if(sel) [...sel.options].forEach(o=>{ if(!PRO_CFG.freeLes.has(o.value)&&!o.text.endsWith('🔒')) o.text+=' 🔒'; }); } return r; };
+  if(!isPro()&&!PRO_CFG.freeLes.has(lesLast)) lesLast='n:rad';
+  const _case=caseShow; caseShow=function(){ if(!isPro()){ if(freeUse('c')>=PRO_CFG.freeCases){ paywall('case'); return; } freeUse('c',true); } return _case.apply(this,arguments); };
+  const _qn=qzNext; qzNext=function(){ if(!isPro()&&freeUse('q')>=PRO_CFG.freeQuiz){ QZ.target=null; setTimeout(()=>paywall('quiz'),0); return; } const r=_qn.apply(this,arguments); if(!isPro()&&QZ.target) freeUse('q',true); return r; };
+  const _rom=romShow; romShow=function(key){ if(!isPro()&&!PRO_CFG.freeRom.has(ROMBY[key]?key:romLast)){ paywall('rom'); return; } const r=_rom.apply(this,arguments);
+    if(!isPro()){ const sel=document.getElementById('romSel'); if(sel) [...sel.options].forEach(o=>{ if(!PRO_CFG.freeRom.has(o.value)&&!o.text.endsWith('🔒')) o.text+=' 🔒'; }); } return r; };
+  if(!isPro()&&!PRO_CFG.freeRom.has(romLast)) romLast='sh_abd';
+  const _chips=romChips; romChips=function(info){ const h=_chips(info); return isPro()?h:h.replace(/<button type="button" class="romc" data-k="([^"]+)">/g,(m,k)=>PRO_CFG.freeRom.has(k)?m:m.replace('class="romc"','class="romc lock"')); };
+  const _st=stApply; stApply=function(id){ if(!isPro()&&!PRO_CFG.freeTst.has(id)){ paywall('tst'); return; } return _st.apply(this,arguments); };
+  if(!isPro()&&!PRO_CFG.freeTst.has(ST.id)) ST.id='spur';
+  
+  lnBtn.addEventListener('click',e=>{ if(!isPro()&&!LN){ e.stopImmediatePropagation(); paywall('ln'); } },true); }
+
+/* ================= 13ι. Beta: κουμπί προτάσεων ================= */
+// Τα μηνύματα στέλνονται μέσω Web3Forms (FB_CFG.web3) ή ανοίγουν email (FB_CFG.mailto). Χωρίς σύνδεση μένουν στη συσκευή και στέλνονται αργότερα.
+const APP_VER='0.9.0-beta', FB_CFG={ beta:true, web3:'a32adc73-8623-44e0-9a32-4fb180357529', mailto:'' };
+{ const dlg=document.getElementById('fbDlg'), f=id=>document.getElementById(id), stat=t=>{ f('fbStat').textContent=t||''; };
+  if(!FB_CFG.beta){ f('betaTag').hidden=true; }
+  f('betaTag').title=tx('fbBeta');
+  const C=tx('fbCats'); f('fbCat').innerHTML=Object.keys(C).map(k=>`<option value="${k}">${esc(C[k])}</option>`).join('');
+  f('fbBtn').innerHTML='💬<span class="fbl"> '+esc(tx('fbBtn'))+'</span>'; f('fbBtn').title=tx('fbT'); f('fbBtn').setAttribute('aria-label',tx('fbT')); f('fbT').textContent=tx('fbT'); f('fbIntro').textContent=tx('fbIntro'); f('fbCatL').textContent=tx('fbCat'); f('fbMsgL').textContent=tx('fbMsg');
+  f('fbMsg').placeholder=tx('fbPh'); f('fbMailL').textContent=tx('fbMail'); f('fbCtxL').textContent=tx('fbCtx'); f('fbCancel').textContent=tx('fbCancel'); f('fbSend').textContent=tx('fbSend');
+  const ctx=()=>{ const sel=(nowEl.hidden?'':(nowTxt.querySelector('b')||{}).textContent)||''; return { ver:APP_VER, lang:LANG, view:location.hash.slice(1)||'-', selected:sel, root:window.currentRoot()||'-',
+    screen:innerWidth+'x'+innerHeight+'@'+(devicePixelRatio||1), app:NATIVE?window.Capacitor.getPlatform():'web', pro:isPro(), ua:navigator.userAgent.slice(0,160), time:new Date().toISOString() }; };
+  const queue=()=>{ try{ return JSON.parse(LS.get('v3dFbQ')||'[]'); }catch(e){ return []; } };
+  async function post(m){ const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({access_key:FB_CFG.web3, subject:`[3D Anatomy ${APP_VER}] ${m.cat}`, from_name:'3D Anatomy Ultimate beta', email:m.mail||undefined, message:m.msg+(m.ctx?'\n\n---\n'+Object.entries(m.ctx).map(([k,v])=>k+': '+v).join('\n'):'')})});
+    const j=await r.json().catch(()=>({})); if(!r.ok||j.success===false) throw new Error('fb '+r.status); }
+  async function flush(){ if(!FB_CFG.web3||!navigator.onLine) return; let Q=queue(); while(Q.length){ try{ await post(Q[0]); Q.shift(); LS.set('v3dFbQ',JSON.stringify(Q)); }catch(e){ break; } } }
+  addEventListener('online',flush); setTimeout(flush,4000);
+  f('fbBtn').addEventListener('click',()=>{ stat(''); f('fbSend').disabled=false; if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open',''); setTimeout(()=>f('fbMsg').focus(),50); });
+  f('fbCancel').addEventListener('click',()=>dlg.close());
+  f('fbForm').addEventListener('submit',async e=>{ e.preventDefault(); const msg=f('fbMsg').value.trim(); if(!msg){ stat(tx('fbEmpty')); f('fbMsg').focus(); return; }
+    const m={cat:f('fbCat').selectedOptions[0].text, msg, mail:f('fbMail').value.trim(), ctx:f('fbCtx').checked?ctx():null}; f('fbSend').disabled=true;
+    const done=t=>{ stat(t); f('fbMsg').value=''; setTimeout(()=>{ if(dlg.open) dlg.close(); },1800); };
+    if(FB_CFG.web3){ try{ await post(m); done(tx('fbOk')); }catch(err){ const Q=queue(); Q.push(m); LS.set('v3dFbQ',JSON.stringify(Q)); done(tx('fbQueued')); } return; }
+    if(FB_CFG.mailto){ const body=m.msg+(m.ctx?'\n\n---\n'+Object.entries(m.ctx).map(([k,v])=>k+': '+v).join('\n'):''); location.href='mailto:'+FB_CFG.mailto+'?subject='+encodeURIComponent('[3D Anatomy '+APP_VER+'] '+m.cat)+'&body='+encodeURIComponent(body); done(tx('fbOk')); return; }
+    const Q=queue(); Q.push(m); LS.set('v3dFbQ',JSON.stringify(Q)); done(tx('fbSaved')); });
+}
+
+/* ================= 13λ. Βοηθός: ερώτηση με κείμενο ή φωνή · απαντήσεις offline από την εφαρμογή, online με πηγές ================= */
+// Offline: ψάχνει μύες, νεύρα, ρίζες, κλινικά τεστ και πρωτόκολλα της εφαρμογής. Online (ASK_CFG.url): ο server του βοηθού (assistant-server/)
+// ρωτά το AI μόνο σε έγκυρες πηγές και απαντά με παραπομπές. Νέες online απαντήσεις μπαίνουν σε λίστα έγκρισης· οι εγκεκριμένες (GET /approved)
+// αποθηκεύονται στη συσκευή και απαντώνται μετά και χωρίς ίντερνετ. Το κλειδί του AI δεν υπάρχει ποτέ μέσα στην εφαρμογή.
+const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
+{ const f=id=>document.getElementById(id), dlg=f('askDlg'), log=f('askLog'), inp=f('askIn'), micB=f('askMic'), readC=f('askRead');
+  const AI=tx('askInt'), STOPA=new Set(norm(tx('askStop')+' '+tx('stopw')).split(/\s+/).filter(Boolean));
+  const tok=s=>{ const n=norm(s); if(LANG==='zh'){ const out=(n.match(/[a-z]{3,}/g)||[]).filter(w=>!STOPA.has(w)); (n.match(/[^\sa-z\p{N}]+/gu)||[]).forEach(r=>{ const c=[...r]; if(c.length<2) out.push(r); else for(let i=0;i<c.length-1;i++) out.push(c[i]+c[i+1]); }); return out; }
+    return n.split(/\s+/).map(w=>LANG==='ar'?w.replace(/^(وال|بال|فال|لل|ال)/,''):LANG==='tr'?w.replace(/ı/g,'i'):w).filter(w=>w.length>2&&!STOPA.has(w)); };
+  // Ίδια ρίζα λέξης: κοινή αρχή (5 έως 7 γράμματα, ανάλογα με το μήκος, ώστε thoracic ≠ thoracodorsal)· μια σύντομη λέξη ταιριάζει μόνο με λέξη λίγο μεγαλύτερη (ώμου ≠ ωμοϋοειδής)
+  const hit=(a,b)=>{ if(a===b) return true; if(LANG==='zh'&&/[^a-z]/.test(a+b)) return false; if(a.length>=5&&b.length>=5){ const n=Math.min(7,Math.max(5,Math.min(a.length,b.length)-2)); return a.slice(0,n)===b.slice(0,n); } const [s,l]=a.length<b.length?[a,b]:[b,a]; return s.length>=3&&l.startsWith(s)&&l.length<=s.length+2; };
+  const overlap=(N,Q)=>{ if(!N.length) return 0; let m=0; N.forEach(x=>{ if(Q.some(y=>hit(x,y))) m++; }); return m; };
+  const plain=s=>String(s||'').replace(/<[^>]+>/g,'');
+  // Ευρετήριο ονομάτων (φτιάχνεται την πρώτη φορά)
+  let IDX=null;
+  function index(){ const E=[]; const add=(type,id,names,ref)=>{ names.filter(Boolean).forEach(n=>{ const N=[...new Set(tok(String(n).split(/ \(|（/)[0]))]; if(N.length) E.push({type,id,N,ref}); }); };
+    MUSC.forEach(i=>add('m',i.name,[i.nm,shortNm(i),i.en,LANG!=='el'?i.name:''],i));
+    Object.values(NBY).forEach(n=>add('n',n.id,[n.nm],n));
+    if(window.STX) Object.keys(STX.t).forEach(id=>add('t',id,[STX.t[id][0]],id));
+    if(window.RHB_TX) Object.keys(RHB_TX.p).forEach(id=>add('r',id,[RHB_TX.p[id].t],id));
+    return E; }
+  const isInt=w=>Object.values(AI).some(r=>{ try{ return (r instanceof RegExp?r:new RegExp(r)).test(w); }catch(e){ return false; } });
+  const intents=q=>{ const n=norm(q), o={}; for(const k in AI){ try{ o[k]=(AI[k] instanceof RegExp?AI[k]:new RegExp(AI[k])).test(n); }catch(e){} } return o; };
+  const RL={C:'C',T:'T',L:'L',S:'S','Α':'C','Θ':'T','Ο':'L','Ι':'S','А':'C'};
+  function rootIn(q){ const m=String(q).match(/(?:^|[^\p{L}])([CTLSΑΘΟΙ])\s?-?(\d{1,2})(?!\d)/iu); if(!m) return null; const id=(RL[m[1].toUpperCase()]||m[1].toUpperCase())+m[2]; return byId[id]?id:null; }
+  // Η καλύτερη οντότητα για την ερώτηση
+  function best(q,I){ if(!IDX||IDX.tz!==!!(window.STX&&window.RHB_TX)){ IDX=index(); IDX.tz=!!(window.STX&&window.RHB_TX); }
+    const Q=tok(q), Qc=Q.filter(w=>!isInt(w)); let b=null;
+    IDX.forEach(e=>{ const m=overlap(e.N,Q); if(!m) return;
+      if(LANG!=='zh'&&Qc.length>1&&overlap(Qc,e.N)/Qc.length<0.5) return; /* η ερώτηση μιλά κυρίως για κάτι άλλο (π.χ. thoracic outlet ≠ θωρακοραχιαίο νεύρο) */ let s=m/e.N.length+m*0.04; if(e.type==='t'&&I.test) s+=0.15; if(e.type==='r'&&I.rehab) s+=0.15; if(e.type==='n'&&I.nerve&&!I.which) s+=0.05;
+      if(!b||s>b.s) b={...e,s,m}; });
+    return b&&(b.s>=0.62||(b.m>=2&&b.s>=0.55))?b:null; }
+  const line=(lbl,val)=>val?`<p><b>${esc(lbl)}:</b> ${esc(val)}</p>`:'';
+  const mList=ms=>{ const u=[...new Set(ms.map(shortNm))]; return u.slice(0,14).join(tx('sep'))+(u.length>14?' '+tx('andMore'):''); };
+  const rootsTxt=ids=>ids.map(GR).join(tx('sep'));
+  const mAct=i=>({l:tx('askShow')+' · '+shortNm(i),f:()=>applyHash('m='+mslug(i))});
+  // Απάντηση από το περιεχόμενο της εφαρμογής
+  function local(q){ const I=intents(q), rid=rootIn(q), e0=rid?{type:'root',id:rid,s:1}:best(q,I), e=e0&&(e0.type==='t'||e0.type==='r')&&I.which&&I.muscles&&!I.test&&!I.rehab?null:e0;
+    if(e&&e.type==='m'){ const i=e.ref, any=I.nerve||I.roots||I.origin||I.insertion||I.action, sib=MUSC.filter(m=>shortNm(m)===shortNm(i)), grp=sib.length>1&&sib.length<=5&&tok(shortNm(i)).length===e.N.length?sib:[i]; let h='';
+      grp.forEach(i=>{ const oi=oiT(i); h+=`<p class="ask-e">${esc(i.nm)}</p>`;
+      if(!any||I.action) h+=line(tx('spAct'),i.act!=='—'?i.actT:'');
+      if(oi&&(!any||I.origin)) h+=line(tx('origin'),oi[0]); if(oi&&(!any||I.insertion)) h+=line(tx('insertion'),oi[1]);
+      if(!any||I.nerve) h+=line(tx('spNerve'),i.nerve!=='—'?i.nerveT:''); if(!any||I.nerve||I.roots) h+=line(tx('rootsLbl'),rootsTxt(i.roots)); });
+      const acts=[mAct(i)]; if(window.rhbFor){ const rh=(RHB_META||[]).filter(m=>m[3].includes(i.name)).slice(0,2); if(I.rehab&&window.RHB_TX) rh.forEach(m=>acts.push({l:'🏋️ '+RHB_TX.p[m[0]].t,f:()=>applyHash('rhb='+m[0])})); }
+      return {h,acts,say:[plain(h.replace(/<\/p>/g,'. '))]}; }
+    if(e&&e.type==='n'){ const n=e.ref, ms=musclesOf(n.id), les=LES_UL.includes(n.id)||LES_LL.includes(n.id);
+      const h=`<p class="ask-e">${esc(n.nm)}</p>`+line(tx('rootsLbl'),rootsTxt(parseRoots(n.roots)))+(ms.length?line(tx('askMus')+' ('+new Set(ms.map(shortNm)).size+')',mList(ms)):'');
+      const acts=[{l:tx('askShow')+' · '+shortNm({nm:n.nm}),f:()=>applyHash('n='+n.id)}]; if(les) acts.push({l:'🩺 '+tx('askLes'),f:()=>applyHash('les=n:'+n.id)});
+      return {h,acts,say:[n.nm+'.',spokenRoots(parseRoots(n.roots)),ms.length?tx('innervates',ms.length)+': '+mList(ms)+'.':'']}; }
+    if(e&&e.type==='root'){ const d=byId[e.id], ms=MUSC.filter(i=>i.roots.includes(e.id)), any=I.derm||I.reflex||(I.muscles&&!I.action);
+      const h=`<p class="ask-e">${esc(tx('spinalRoot'))} ${esc(GR(e.id))}</p>`+((!any)?line(tx('spMove'),tr(d.move)):'')+((!any||I.derm)?line(tx('spDerm'),tr(d.derm)):'')+((!any||I.reflex)?line(tx('spReflex'),d.reflex&&d.reflex!=='—'?tr(d.reflex):''):'')+((!any||I.muscles)&&ms.length?line(tx('askMus'),mList(ms)):'');
+      return {h,acts:[{l:tx('askShow')+' · '+GR(e.id),f:()=>{ window.selectRoot(e.id); const b=document.querySelector('[data-view="focus"]'); if(b) b.click(); }}],say:[plain(h).replace(/:/g,'.')]}; }
+    if(e&&e.type==='t'){ const t=stT(e.id); const h=`<p class="ask-e">${esc(t[0])}</p>`+line(tx('askTcond'),t[1])+line(tx('askThow'),t[2])+line(tx('askTpos'),t[3])+(t[4]?`<p class="ask-n">${esc(t[4])}</p>`:'');
+      return {h,acts:[{l:'🩺 '+tx('askOpen')+' · '+t[0],f:()=>applyHash('test='+e.id)}],say:[t[0]+'.',t[2],t[3]]}; }
+    if(e&&e.type==='r'){ const P=RHB_TX.p[e.id]; const h=`<p class="ask-e">${esc(P.t)}</p><p>${esc(P.s||'')}</p><ol class="ask-ph">${P.ph.map(p=>`<li><b>${esc(p[0])}</b> · ${esc(p[1])}</li>`).join('')}</ol>`;
+      return {h,acts:[{l:'🏋️ '+tx('askOpen')+' · '+P.t.split(' (')[0],f:()=>applyHash('rhb='+e.id)}],say:[P.t+'.',P.s||'']}; }
+    // «Ποιοι μύες κάνουν …»: αναζήτηση στις κινήσεις των μυών
+    if(I.which||I.action){ const Q=tok(q).filter(w=>!isInt(w)); if(Q.length){
+      let sc=MUSC.filter(i=>i.act&&i.act!=='—').map(i=>{ const A=tok(i.actT); return [i,Math.max(overlap(Q,A)/Q.length,LANG==='zh'&&A.length?overlap(A,Q)/A.length:0),Q.filter(w=>A.includes(w)).length]; }).filter(x=>x[1]>=0.99||(Q.length>2&&x[1]>=0.66)).sort((a,b)=>b[1]-a[1]||b[2]-a[2]);
+      if(sc.some(x=>x[2])) sc=sc.filter(x=>x[2]); /* ακριβής λέξη πρώτα (Schulterabduktion ≠ Schulter…) */
+      if(sc.length){ const ms=sc.slice(0,12).map(x=>x[0]); return {h:`<p class="ask-e">${esc(tx('askMus'))} (${sc.length})</p><ul class="ask-ml">${ms.map(i=>`<li><b>${esc(shortNm(i))}</b> · ${esc(i.actT)}</li>`).join('')}</ul>`,acts:ms.slice(0,6).map(mAct),say:[tx('askMus')+': '+mList(ms)+'.']}; } } }
+    return null; }
+  // Αποθηκευμένες απαντήσεις: εγκεκριμένες (για όλους) και όσες ρώτησε αυτή η συσκευή
+  const J=k=>{ try{ return JSON.parse(LS.get(k)||'null'); }catch(e){ return null; } };
+  let APR=J('v3dAskA')||{t:0,a:[]}, MINE=J('v3dAskC')||{};
+  const qkey=q=>LANG+'|'+norm(q).replace(/\s+/g,' ').trim();
+  function similar(q,list){ const Q=tok(q); let b=null; list.forEach(x=>{ if(x.lang&&x.lang!==LANG) return; const A=tok(x.q); if(!A.length) return; const s=Math.min(overlap(A,Q)/A.length,overlap(Q,A)/Math.max(1,Q.length)); if(s>=0.75&&(!b||s>b.s)) b={x,s}; }); return b&&b.x; }
+  async function syncApproved(){ if(!ASK_CFG.url||!navigator.onLine||Date.now()-APR.t<6*3600e3) return; try{ const r=await fetch(ASK_CFG.url+'/approved?lang='+LANG); if(r.ok){ APR={t:Date.now(),a:await r.json()}; LS.set('v3dAskA',JSON.stringify(APR)); } }catch(e){} }
+  const dev=()=>{ let d=LS.get('v3dDev'); if(!d){ d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now()); LS.set('v3dDev',d); } return d; };
+  // Δομές που αναφέρει μια online απάντηση → κουμπιά για το 3D
+  function structActs(st){ return (st||[]).map(s=>{ if(s.type==='root'&&byId[s.name]) return {l:tx('askShow')+' · '+GR(s.name),f:()=>window.selectRoot(s.name)};
+      if(s.type==='nerve'&&NBY[s.name]) return {l:tx('askShow')+' · '+shortNm({nm:NBY[s.name].nm}),f:()=>applyHash('n='+s.name)};
+      if(s.type==='muscle'){ const n=String(s.name).toLowerCase().replace(/\s+muscles?$/,''), i=MUSC.find(i=>(i.en||'').toLowerCase()===n)||MUSC.find(i=>(i.en||'').toLowerCase().startsWith(n))||MUSC.find(i=>i.nm.toLowerCase()===n); if(i) return mAct(i); }
+      return null; }).filter(Boolean); }
+  // Εμφάνιση
+  const scroll=()=>{ log.scrollTop=log.scrollHeight; };
+  function bubble(cls,html){ const d=document.createElement('div'); d.className='ask-m '+cls; d.innerHTML=html; log.appendChild(d); f('askEx').hidden=true; scroll(); return d; }
+  function speak(t){ hush(); say([].concat(t).filter(Boolean).map(x=>clean(plain(x)))); }
+  function answer(o){ const src=(o.sources||[]).filter(s=>/^https:\/\//.test(s.url));
+    const d=bubble('bot',`<div class="ask-b ${o.kind}">${esc(o.badge)}</div>${o.h}${o.note?`<p class="ask-n">${esc(o.note)}</p>`:''}${src.length?`<div class="ask-s"><b>${esc(tx('askSrc'))}</b><ol>${src.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title||s.url)}</a></li>`).join('')}</ol></div>`:''}<div class="ask-a"></div>`);
+    const A=d.querySelector('.ask-a'), btn=(l,fn,c)=>{ const b=document.createElement('button'); b.type='button'; b.className='vb'+(c?' '+c:''); b.textContent=l; b.onclick=fn; A.appendChild(b); return b; };
+    (o.acts||[]).forEach(a=>btn(a.l,()=>{ dlg.close(); setTimeout(a.f,60); }));
+    if(SS&&o.say) btn('🔊 '+tx('askSay'),()=>speak(o.say));
+    if(o.more) btn(tx('askMore'),()=>{ d.querySelector('.ask-a').querySelectorAll('button').forEach(b=>{ if(b.textContent===tx('askMore')) b.remove(); }); online(o.more,true); },'go');
+    if(o.pro) btn('PRO',()=>{ dlg.close(); paywall('ask'); },'go');
+    if(readC.checked&&o.say) speak(o.say); scroll(); }
+  const fromItem=(x,kind)=>({kind, badge:tx(kind==='ok'?'askOk':'askAi'), h:esc(x.answer).replace(/\n+/g,'<br>').replace(/^/,'<p>')+'</p>', note:kind==='ai'?tx('askAiNote'):'', sources:x.sources, acts:structActs(x.structures), say:[x.answer]});
+  async function online(q,manual){ if(!ASK_CFG.url){ answer({kind:'err',badge:'ℹ️',h:`<p>${esc(manual?tx('askNoSrv'):tx('askNone')+' '+tx('askNoSrv'))}</p>`}); return; }
+    if(!navigator.onLine){ answer({kind:'err',badge:'📴',h:`<p>${esc((manual?'':tx('askNone')+' ')+tx('askNoNet'))}</p>`}); return; }
+    const k=qkey(q); if(MINE[k]){ answer(fromItem(MINE[k],'ai')); return; }
+    const w=bubble('bot wait',`<span class="ask-dots" aria-hidden="true"><i></i><i></i><i></i></span> ${esc(tx('askWait'))}`);
+    let r, j={}; try{ r=await fetch(ASK_CFG.url+'/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({q,lang:LANG,device:dev(),pro:isPro()})}); j=await r.json().catch(()=>({})); }catch(e){ r=null; }
+    w.remove();
+    if(!r){ answer({kind:'err',badge:'📡',h:`<p>${esc(tx('askNoReach'))}</p>`}); return; }
+    if(j.error==='limit'){ answer({kind:'err',badge:'🔒',h:`<p>${esc(tx('askLimit',j.limit))}</p>`,pro:!isPro()}); return; }
+    if(j.error==='busy'){ answer({kind:'err',badge:'⏳',h:`<p>${esc(tx('askBusy'))}</p>`}); return; }
+    if(j.error==='refused'){ answer({kind:'err',badge:'ℹ️',h:`<p>${esc(tx('askRef'))}</p>`}); return; }
+    if(!r.ok||!j.answer){ answer({kind:'err',badge:'⚠️',h:`<p>${esc(tx('askErr'))}</p>`}); return; }
+    MINE[k]=j; const ks=Object.keys(MINE); if(ks.length>200) delete MINE[ks[0]]; LS.set('v3dAskC',JSON.stringify(MINE));
+    if(j.limit!=null&&j.left!=null){ f('askQuota').textContent=tx('askLeft',j.left,j.limit); }
+    answer(fromItem(j,'ai')); }
+  let chain=Promise.resolve();
+  function ask(q){ q=String(q||'').trim(); if(!q) return; inp.value=''; chain=chain.then(()=>askNow(q)).catch(e=>{ console.error('ask',e); answer({kind:'err',badge:'⚠️',h:'<p>'+esc(tx('askErr'))+'</p>'}); }); }
+  async function askNow(q){ bubble('me',esc(q));
+    if(!window.STX||!window.RHB_TX) await new Promise(res=>{ let n=0; const done=()=>{ if(++n===2) res(); }; stLoad(done); rhbLoad(done); setTimeout(res,2500); });
+    const ap=similar(q,APR.a); if(ap){ answer(fromItem(ap,'ok')); return; }
+    const o=local(q); if(o){ answer({kind:'off',badge:tx('askOff'),...o,more:q}); return; }
+    const mine=MINE[qkey(q)]; if(mine){ answer(fromItem(mine,'ai')); return; }
+    online(q,false); }
+  // Μικρόφωνο: μιλάς, το κείμενο γράφεται στο πεδίο και η ερώτηση στέλνεται μόλις σταματήσεις
+  let rec=null;
+  function micStop(){ if(rec){ try{ rec.stop(); }catch(e){} } }
+  micB.addEventListener('click',()=>{ if(rec){ micStop(); return; } if(!SR){ f('askStat').textContent=tx('askMicNo'); return; } hush();
+    try{ rec=new SR(); }catch(e){ f('askStat').textContent=tx('askMicNo'); return; } rec.lang=SPEECH_LANG; rec.interimResults=true; rec.maxAlternatives=1; let fin='';
+    micB.classList.add('on'); micB.setAttribute('aria-pressed','true'); f('askStat').textContent=tx('askMicOn'); inp.placeholder=tx('askMicOn');
+    rec.onresult=e=>{ let t=''; fin=''; for(const x of e.results){ if(x.isFinal) fin+=x[0].transcript; else t+=x[0].transcript; } inp.value=(fin+' '+t).trim(); };
+    rec.onerror=e=>{ if(e.error==='not-allowed'||e.error==='service-not-allowed') f('askStat').textContent=tx('askMicDen'); };
+    rec.onend=()=>{ rec=null; micB.classList.remove('on'); micB.setAttribute('aria-pressed','false'); inp.placeholder=tx('askPh'); if(f('askStat').textContent===tx('askMicOn')) f('askStat').textContent=''; const v=inp.value.trim(); if(v&&fin) ask(v); };
+    try{ rec.start(); }catch(e){ rec=null; micB.classList.remove('on'); } });
+  // Κείμενα και άνοιγμα
+  const btn=f('askBtn'); btn.innerHTML='🤖<span class="fbl"> '+esc(tx('askBtn'))+'</span>'; btn.title=tx('askT'); btn.setAttribute('aria-label',tx('askT'));
+  f('askT').textContent=tx('askT'); f('askSub').textContent=tx('askSub'); inp.placeholder=tx('askPh'); inp.setAttribute('aria-label',tx('askPh'));
+  f('askGo').setAttribute('aria-label',tx('askSend')); f('askGo').title=tx('askSend'); micB.setAttribute('aria-label',tx('askMic')); micB.title=SR?tx('askMic'):tx('askMicNo');
+  f('askReadL').textContent=tx('askRead'); f('askX').setAttribute('aria-label',tx('obClose')); f('askClr').textContent=tx('askClear');
+  const ex=f('askEx'); ex.innerHTML=`<p>${esc(tx('askTry'))}</p>`+tx('askEx').map(q=>`<button type="button" class="vb">${esc(q)}</button>`).join('')+`<button type="button" class="vb" data-ln="1">${esc(tx('askVoiceQ'))}</button>`;
+  ex.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.ln){ dlg.close(); const l=f('listen'); l.open=true; const m=f('lnMode'); m.value='quiz'; l.scrollIntoView({block:'nearest',behavior:'smooth'}); return; } ask(b.textContent); });
+  readC.checked=LS.get('v3dAskRead')!=null?LS.get('v3dAskRead')==='1':voiceOn; readC.addEventListener('change',()=>{ LS.set('v3dAskRead',readC.checked?'1':'0'); if(!readC.checked) hush(); });
+  if(!SS) f('askReadW').hidden=true;
+  f('askForm').addEventListener('submit',e=>{ e.preventDefault(); micStop(); ask(inp.value); });
+  f('askX').addEventListener('click',()=>dlg.close()); dlg.addEventListener('close',()=>{ micStop(); hush(); });
+  f('askClr').addEventListener('click',()=>{ log.innerHTML=''; ex.hidden=false; inp.focus(); });
+  btn.addEventListener('click',()=>{ if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open',''); stLoad(()=>{}); rhbLoad(()=>{}); syncApproved(); if(!matchMedia('(max-width:700px)').matches) setTimeout(()=>inp.focus(),50); });
+  window.askOpen=q=>{ btn.click(); if(q) ask(q); };
+  setTimeout(syncApproved,8000); }
+
+/* ================= 13κ. Οδηγός δυνατοτήτων (❓) και ξενάγηση πρώτης χρήσης ================= */
+// Ο οδηγός δείχνει κάρτες που ανοίγουν κατευθείαν κάθε εργαλείο. Η ξενάγηση φωτίζει ένα ένα τα βασικά κουμπιά· εμφανίζεται μόνο την πρώτη φορά (v3dOb) και ξανά από τον οδηγό.
+{ const f=id=>document.getElementById(id), dlg=f('obDlg'), btn=f('obBtn');
+  btn.innerHTML='❓<span class="fbl"> '+esc(tx('obBtn'))+'</span>'; btn.title=tx('obBtnT'); btn.setAttribute('aria-label',tx('obBtnT'));
+  f('obT').textContent=tx('obT'); f('obSub').textContent=tx('obSub'); f('obFoot').textContent=tx('obFoot'); f('obClose').textContent=tx('obClose'); f('obTourBtn').textContent='▶ '+tx('obTour');
+  const openD=id=>{ const d=f(id); if(d){ d.open=true; d.scrollIntoView({block:'nearest'}); } };
+  const ACT={ root:()=>{ const c=document.querySelector('#chips [data-id="L5"]'); if(c) c.click(); }, mus:()=>{ const i=MUSC.find(i=>/^biceps brachii/i.test(i.en||''))||MUSC.find(i=>/deltoid/i.test(i.en||'')); if(i) applyHash('m='+mslug(i)); }, nerve:()=>applyHash('n=rad'), rom:()=>applyHash('rom=sh_abd'), les:()=>applyHash('les=n:rad'),
+    loc:()=>locShow(), case:()=>caseShow(), quiz:()=>qzShow(true), test:()=>stShow('slr'), rhb:()=>rhbShow(null), prn:()=>prnShow(), lay:()=>openD('layers'), listen:()=>openD('listen') };
+  const F=tx('obF');
+  f('obGrid').innerHTML=Object.keys(ACT).filter(k=>F[k]).map(k=>`<button type="button" class="obc" data-k="${k}"><span class="oi" aria-hidden="true">${F[k][0]}</span><b>${esc(F[k][1])}</b><span>${esc(F[k][2])}</span></button>`).join('');
+  f('obGrid').addEventListener('click',e=>{ const b=e.target.closest('.obc'); if(!b) return; dlg.close(); if(innerWidth<=700) f('viewer').scrollIntoView({block:'start'}); try{ ACT[b.dataset.k](); }catch(err){} });
+  btn.addEventListener('click',()=>{ tourEnd(); if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open',''); });
+  f('obClose').addEventListener('click',()=>dlg.close());
+  f('obTourBtn').addEventListener('click',()=>{ dlg.close(); tourStart(); });
+
+  const STEPS=[['view','#viewer'],['chips','#rootBtn'],['search','#musSearch'],['rom','#romBtn|#tbMore'],['prac','#lesBtn|#tbPrac'],['rhb','#rhbBtn|#tbRhb'],['prn','#prnBtn|#tbMaps'],['layers','#layers > summary'],['help','#obBtn']];
+  const qv=s=>{ for(const x of s.split('|')){ const e=document.querySelector(x); if(vis(e)) return e; } return null; };
+  let T=null;
+  const vis=el=>{ if(!el) return false; const r=el.getBoundingClientRect(); return r.width>0&&r.height>0&&getComputedStyle(el).visibility!=='hidden'; };
+  function ui(){ if(T) return T; const o=document.createElement('div'); o.id='obTour'; o.innerHTML='<div class="obcatch"></div><div class="obs"></div><div class="obx" role="dialog" aria-modal="true" aria-live="polite"></div>'; document.body.appendChild(o);
+    T={o,s:o.querySelector('.obs'),x:o.querySelector('.obx'),i:0,list:[]}; o.querySelector('.obcatch').addEventListener('click',()=>{ if(T&&T.list.length) go(T.i+1); });
+    addEventListener('resize',place); addEventListener('scroll',place,true); addEventListener('keydown',e=>{ if(!T||!T.o.isConnected) return; if(e.key==='Escape') tourEnd(); else if(e.key==='ArrowRight'&&T.list.length) go(T.i+1); else if(e.key==='ArrowLeft'&&T.list.length) go(T.i-1); });
+    return T; }
+  function place(){ if(!T||!T.o.isConnected) return; const x=T.x, W=innerWidth, H=innerHeight, m=12, el=T.el; const xw=x.offsetWidth, xh=x.offsetHeight;
+    if(!el){ T.s.className='obs none'; Object.assign(T.s.style,{left:W/2+'px',top:H/2+'px',width:'0',height:'0'}); x.style.left=Math.max(m,(W-xw)/2)+'px'; const tb=document.getElementById('tabBar'), tbh=tb&&tb.offsetHeight||0; x.style.top=Math.max(m,W<=700?H-xh-tbh-16:(H-xh)/2)+'px'; return; }
+    const r=el.getBoundingClientRect(), p=6, L=Math.max(4,r.left-p), Tp=Math.max(4,r.top-p), R=Math.min(W-4,r.right+p), B=Math.min(H-4,r.bottom+p);
+    T.s.className='obs'; Object.assign(T.s.style,{left:L+'px',top:Tp+'px',width:Math.max(0,R-L)+'px',height:Math.max(0,B-Tp)+'px'});
+    let top; if(B-Tp>H*.5) top=Math.min(H-xh-m,B-xh-m); else if(B+m+xh<=H) top=B+m; else if(Tp-m-xh>=0) top=Tp-m-xh; else top=H-xh-m;
+    let left=Math.min(W-xw-m,Math.max(m,(L+R)/2-xw/2)); x.style.left=left+'px'; x.style.top=Math.max(m,top)+'px'; }
+  function hscroll(el){ scrollTo(0,0); for(let p=el.parentElement;p&&p!==document.body;p=p.parentElement){ const o=getComputedStyle(p).overflowX; if((o==='auto'||o==='scroll')&&p.scrollWidth>p.clientWidth+2){ const pr=p.getBoundingClientRect(), r=el.getBoundingClientRect(); p.scrollLeft+=(r.left+r.width/2)-(pr.left+pr.width/2); } } }
+  function show1(title,text,btns){ const t=ui(); t.x.innerHTML=`<h3>${esc(title)}</h3><p>${esc(text)}</p><div class="obn">${btns}</div>`; requestAnimationFrame(place); }
+  function go(i){ const t=T; if(i<0) i=0; if(i>=t.list.length){ tourEnd(); return; } t.i=i; const [k,sel]=t.list[i], el=qv(sel);
+    if(k==='layers'&&el&&el.parentElement.open&&innerWidth<=700) el.parentElement.open=false;
+    t.el=el; hscroll(el); const r=el.getBoundingClientRect(); if(r.bottom>innerHeight||r.top<0) scrollTo(0,0); const S=tx('obS')[k]||['',''];
+    show1(S[0],S[1],`<span class="k">${esc(tx('obStep',i+1,t.list.length))}</span>${i?`<button type="button" class="vb" data-a="p">${esc(tx('obPrev'))}</button>`:`<button type="button" class="vb" data-a="x">${esc(tx('obSkip'))}</button>`}<button type="button" class="vb fbgo" data-a="n">${esc(tx(i===t.list.length-1?'obDone':'obNext'))}</button>`);
+    t.x.querySelectorAll('button').forEach(b=>b.onclick=()=>{ const a=b.dataset.a; if(a==='n') go(t.i+1); else if(a==='p') go(t.i-1); else tourEnd(); });
+    setTimeout(()=>{ const n=t.x.querySelector('[data-a="n"]'); if(n) n.focus({preventScroll:true}); },60); setTimeout(place,350); }
+  function tourStart(){ LS.set('v3dOb','1'); const t=ui(); if(!t.o.isConnected) document.body.appendChild(t.o); if(PLAY) endPlay();
+    t.list=STEPS.filter(([k,s])=>qv(s)); go(0); }
+  function tourEnd(){ LS.set('v3dOb','1'); if(T&&T.o.isConnected) T.o.remove(); }
+  function welcome(){ const t=ui(); t.list=[]; t.el=null; show1(tx('obWT'),tx('obW'),`<span class="k"></span><button type="button" class="vb" data-a="x">${esc(tx('obLater'))}</button><button type="button" class="vb fbgo" data-a="g">${esc(tx('obGo'))}</button>`);
+    t.x.querySelectorAll('button').forEach(b=>b.onclick=()=>{ if(b.dataset.a==='g') tourStart(); else { tourEnd(); setTimeout(()=>{ if(window.homeOpen&&!document.querySelector('dialog[open]')) window.homeOpen(); },250); } }); }
+  window.obTour=tourStart; window.obGuide=()=>btn.click();
+  if(!LS.get('v3dOb')&&!window.__deep&&!/[?&](notour|shot)=/.test(location.search)) setTimeout(()=>{ if(!LS.get('v3dOb')&&!document.querySelector('dialog[open]')) welcome(); },1200);
+}
+
+/* ================= 13μ. Κινητό και ευκολία: μπάρα κάτω, πάνελ από κάτω, Περισσότερα, αναζήτηση για όλα, Βιβλιοθήκη, αρχική, αγαπημένα, θέμα και γράμματα ================= */
+{ const $=id=>document.getElementById(id), body=document.body, mq=matchMedia('(max-width:700px)'), H=document.documentElement;
+  const fold=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ς/g,'σ');
+  const toastEl=$('toast'); let toT=0;
+  window.toast=(t,ms=2800)=>{ toastEl.textContent=t; toastEl.hidden=false; toastEl.style.opacity=1; clearTimeout(toT); toT=setTimeout(()=>{ toastEl.style.opacity=0; setTimeout(()=>{ toastEl.hidden=true; },300); },ms); };
+  const dlgOpen=d=>{ document.querySelectorAll('dialog[open]').forEach(x=>{ if(x!==d) x.close(); }); if(!d.open){ if(d.showModal) d.showModal(); else d.setAttribute('open',''); } };
+  ['moreDlg','homeDlg','favDlg','libDlg'].forEach(id=>$(id).addEventListener('click',e=>{ if(e.target===e.currentTarget) e.currentTarget.close(); }));
+  const mob=()=>body.classList.contains('mob');
+  const sheetUp=()=>{ if(mob()&&!detOn()) detSet(true); };
+
+  // ---- θέμα και μέγεθος γραμμάτων ----
+  function themeSet(t){ LS.set('v3dTheme',t); if(t==='light'||t==='dark') H.dataset.theme=t; else delete H.dataset.theme; }
+  function fsSet(f){ LS.set('v3dFs',f); if(f&&f!=='m') H.dataset.fs=f; else delete H.dataset.fs; }
+
+  // ---- κάτω πάνελ (στο κινητό): μισό / όλη η οθόνη, σύρσιμο για κλείσιμο ----
+  const dG=$('dGrab'), dX=$('dX'), dM=$('dMore'); let dFull=false;
+  const dh=full=>{ dFull=full; H.style.setProperty('--dh',full?'calc(100dvh - var(--tbh) - 4px)':'46dvh'); dM.setAttribute('aria-label',tx(full?'shLess':'shMore')); setTimeout(resize,40); };
+  dh(false); dX.setAttribute('aria-label',tx('mrClose')); dX.onclick=()=>detSet(false); dM.onclick=()=>dh(!dFull);
+  { let y0=null; dG.addEventListener('pointerdown',e=>{ if(e.target===dX) return; y0=e.clientY; try{ dG.setPointerCapture(e.pointerId); }catch(_){} });
+    const up=e=>{ if(y0==null) return; const dy=e.clientY-y0; y0=null; if(Math.abs(dy)<12) return; if(dy>60) { if(dFull) dh(false); else detSet(false); } else if(dy<-40) dh(true); };
+    dG.addEventListener('pointerup',up); dG.addEventListener('pointercancel',()=>{ y0=null; }); }
+  // κάθε νέο εργαλείο στο πάνελ ξεκινά από πάνω
+  new MutationObserver(()=>{ $('detail').scrollTop=0; }).observe($('detail'),{childList:true});
+
+  // ---- μπάρα κάτω ----
+  const exitAll=keep=>{ if(PRN&&keep!=='maps') prnExit(); if(LES&&keep!=='prac') lesExit(); if(RHB&&keep!=='rhb') rhbExit(); if(ROM&&keep!=='rom') romExit(); };
+  const TABS=[['view','🧍'],['maps','🗺️'],['prac','🩺'],['rhb','🏋️'],['more','☰']];
+  const tabBar=$('tabBar');
+  tabBar.innerHTML=TABS.map(([k,i])=>`<button type="button" id="tb${k[0].toUpperCase()+k.slice(1)}" data-k="${k}"><span class="ti" aria-hidden="true">${i}</span><span class="tl">${esc(tx('tb_'+k))}</span></button>`).join('');
+  function tabGo(k){ document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+    if(k==='more'){ moreOpen(); return; }
+    if(k==='view'){ if(detOn()) detSet(false); else { exitAll(); detSet(false); } tabSync(); return; }
+    const on=k==='maps'?PRN:k==='prac'?LES:RHB;
+    if(on){ detSet(!detOn()); tabSync(); return; }
+    exitAll(k); (k==='maps'?prnBtn:k==='prac'?lesBtn:rhbBtn).click(); detSet(true); tabSync(); }
+  tabBar.addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) tabGo(b.dataset.k); });
+  function tabSync(){ const k=$('moreDlg').open?'more':PRN?'maps':LES?'prac':RHB?'rhb':'view'; tabBar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.k===k)); }
+  [lesBtn,prnBtn,rhbBtn].forEach(b=>new MutationObserver(tabSync).observe(b,{attributes:true,attributeFilter:['aria-pressed']}));
+  window.tabSync=tabSync;
+
+  function mobSet(){ const on=mq.matches; if(on===mob()) return;
+    if(on){ if(body.classList.contains('f3d')) f3d(false); body.classList.add('mob'); body.classList.remove('detc'); body.classList.toggle('mdet',!!(ROM||LES||PRN||RHB)); }
+    else { body.classList.remove('mob','mdet'); detSet(LS.get('v3dDet')!=='0'); }
+    tabSync(); setTimeout(resize,60); }
+  mq.addEventListener?mq.addEventListener('change',mobSet):mq.addListener(mobSet); mobSet();
+
+  // ---- Περισσότερα ----
+  const moreDlg=$('moreDlg'), moreW=$('moreW');
+  $('moreBtn').textContent='☰ '+tx('tb_more');
+  const tile=(k,i,t,pr)=>`<button type="button" class="mrt" data-m="${k}"${pr!=null?` aria-pressed="${!!pr}"`:''}><span class="oi" aria-hidden="true">${i}</span><span>${esc(t)}</span></button>`;
+  function moreOpen(){ const v=[...document.querySelectorAll('.vbs [data-view]')], th=LS.get('v3dTheme')||'auto', fs=LS.get('v3dFs')||'m';
+    moreW.innerHTML=`<h2 id="moreT">${esc(tx('tb_more'))}</h2>
+    <h3>${esc(tx('mrTools'))}</h3><div class="mrg">${tile('rom','📐',tx('mrRom'),!!ROM)}${tile('bones','🦴',tx('mrBones'))}${tile('ask','🤖',tx('askT'))}${tile('lib','📚',tx('mrLib'))}${tile('fav','⭐',tx('mrFav'))}${tile('lay','🧱',tx('mrLay'))}${tile('listen','🎧',tx('mrListen'))}${tile('home','🏠',tx('mrHome'))}</div>
+    <h3>${esc(tx('mrView'))}</h3><div class="mrc">${v.map((b,i)=>`<button type="button" data-v="${i}">${esc(b.textContent)}</button>`).join('')}</div>
+    <div class="mrg">${tile('spin','🔄',$('spinBtn').textContent,$('spinBtn').getAttribute('aria-pressed')==='true')}${tile('sex','🚻',$('sexBtn').textContent)}${tile('voice','🔊',$('voiceBtn').textContent.replace(/^\S+\s/,''),$('voiceBtn').getAttribute('aria-pressed')==='true')}${tile('ui','👁',tx('uiHide'))}${mob()?'':tile('fs','⛶',tx('fsOn'))}</div>
+    <h3>${esc(tx('mrSet'))}</h3>
+    <div class="seg mrl"><span>🌐 ${esc(tx('mrLang'))}</span><select id="mrLang">${$('langSel').innerHTML}</select></div>
+    <div class="seg" id="mrTh"><span>🌓 ${esc(tx('mrTheme'))}</span>${['auto','light','dark'].map(k=>`<button type="button" data-th="${k}" aria-pressed="${th===k}">${esc(tx('th_'+k))}</button>`).join('')}</div>
+    <div class="seg" id="mrFs"><span>🔠 ${esc(tx('mrSize'))}</span>${[['s','A−'],['m','A'],['l','A+'],['xl','A++']].map(([k,t])=>`<button type="button" data-fs="${k}" aria-pressed="${fs===k}">${t}</button>`).join('')}</div>
+    <div class="mrg">${tile('guide','❓',tx('obT'))}${tile('tour','▶',tx('obTour'))}${tile('fb','💬',tx('mrFb'))}</div>
+    <div class="fbbtns"><button type="button" class="vb" data-m="close">${esc(tx('mrClose'))}</button></div>`;
+    moreW.querySelector('#mrLang').value=$('langSel').value;
+    dlgOpen(moreDlg); tabSync(); }
+  moreDlg.addEventListener('close',tabSync);
+  $('moreBtn').addEventListener('click',moreOpen);
+  moreW.addEventListener('change',e=>{ if(e.target.id==='mrLang'){ const ls=$('langSel'); ls.value=e.target.value; ls.dispatchEvent(new Event('change',{bubbles:true})); } });
+  moreW.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.v!=null){ const v=[...document.querySelectorAll('.vbs [data-view]')][+b.dataset.v]; moreDlg.close(); if(v) v.click(); return; }
+    if(b.dataset.th){ themeSet(b.dataset.th); moreW.querySelectorAll('[data-th]').forEach(x=>x.setAttribute('aria-pressed',x===b)); return; }
+    if(b.dataset.fs){ fsSet(b.dataset.fs); moreW.querySelectorAll('[data-fs]').forEach(x=>x.setAttribute('aria-pressed',x===b)); return; }
+    const m=b.dataset.m; if(!m) return; moreDlg.close();
+    ({ rom:()=>{ exitAll('rom'); if(ROM) romExit(); else { romShow(romLast); detSet(true); } }, bones:()=>{ exitAll(); bonesMode(); }, ask:()=>$('askBtn').click(), lib:libOpen, fav:favOpen,
+       lay:()=>{ detSet(false); $('layers').open=true; }, listen:()=>{ detSet(false); $('listen').open=true; }, home:homeOpen,
+       spin:()=>$('spinBtn').click(), sex:()=>$('sexBtn').click(), voice:()=>$('voiceBtn').click(), ui:()=>{ detSet(false); f3dUi(false); }, fs:()=>fsBtn.click(),
+       guide:()=>$('obBtn').click(), tour:()=>window.obTour&&window.obTour(), fb:()=>$('fbBtn').click(), close:()=>{} })[m](); });
+
+  // ---- Βιβλιοθήκη: οι κανόνες και οι πίνακες που ζούσαν κάτω από το 3D ----
+  const libDlg=$('libDlg'), libB=$('libB'), libToc=$('libToc');
+  const LIBN=[...document.querySelectorAll('.wrap>.sec, .wrap>.foot')].map(n=>{ const ph=document.createComment('lib'); n.before(ph); return [n,ph]; });
+  function tblLabels(){ document.querySelectorAll('.tbl-wrap table').forEach(t=>{ const hd=[...t.querySelectorAll('thead th')].map(th=>th.textContent.trim());
+    t.querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((td,i)=>{ if(td.tagName==='TD'&&!td.colSpan||td.colSpan===1){ if(hd[i]) td.dataset.l=hd[i]; } })); }); }
+  function libOpen(){ $('libT').textContent=tx('mrLib'); $('libX').setAttribute('aria-label',tx('mrClose'));
+    LIBN.forEach(([n])=>libB.appendChild(n)); tblLabels();
+    libToc.innerHTML=LIBN.filter(([n])=>n.querySelector('h2')).map(([n],i)=>`<button type="button" data-i="${i}">${esc(n.querySelector('h2').textContent)}</button>`).join('');
+    dlgOpen(libDlg); libB.scrollTop=0; }
+  libToc.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const n=LIBN[+b.dataset.i][0]; libB.scrollTo({top:n.offsetTop-libB.offsetTop-8,behavior:'smooth'}); });
+  libDlg.addEventListener('close',()=>LIBN.forEach(([n,ph])=>ph.after(n)));
+  $('libX').onclick=()=>libDlg.close();
+  libB.addEventListener('click',e=>{ const r=e.target.closest('tr[onclick],tr[tabindex],.k[data-id],[data-root]'); if(r) setTimeout(()=>{ libDlg.close(); sheetUp(); },0); });
+  window.libOpen=libOpen;
+
+  // ---- Αγαπημένα και πρόσφατα ----
+  const jget=k=>{ try{ return JSON.parse(LS.get(k)||'[]'); }catch(e){ return []; } };
+  let FAV=jget('v3dFav'), REC=jget('v3dRec');
+  const save=()=>{ LS.set('v3dFav',JSON.stringify(FAV)); LS.set('v3dRec',JSON.stringify(REC)); };
+  const KI={root:'🧬',m:'💪',n:'⚡',rom:'📐',rhb:'🏋️',test:'🧪',maps:'🗺️',print:'🗺️',les:'🩺',case:'🩺',quiz:'🎯',loc:'🧭'};
+  function hashLabel(h){ let v; try{ v=decodeURIComponent(h); }catch(e){ v=h; } if(!v) return null;
+    if(byId[v]) return {k:'root',l:byId[v].gr+(byId[v].gr!==v?' ('+v+')':'')+' · '+ordName(v).trim()};
+    const [k,...r]=v.split('='), a=r.join('=');
+    try{
+      if(k==='m'){ const i=MUSC.find(i=>mslug(i)===a); return i&&{k,l:i.nm}; }
+      if(k==='n'&&NBY[a]) return {k,l:NBY[a].nm};
+      if(k==='lig'&&LIGBY[a]) return {k,l:ligT(a)[0]||a};
+      if(k==='rom'&&ROMBY[a]){ const R=ROMBY[a]; return {k,l:tx('romJ')[R.j]+': '+tx('romM')[R.m]}; }
+      if(k==='rhb') return {k,l:a&&window.RHB_TX&&RHB_TX.p[a]?RHB_TX.p[a].t:tx('tb_rhb')};
+      if(k==='test') return {k,l:stT(a)[0]||a};
+      if(k==='maps'||k==='print') return {k,l:tx('tb_maps')+(a&&tx('mapT')[a]?': '+tx('mapT')[a]:'')};
+      const F=tx('obF')||{}; if(k==='case'||k==='quiz'||k==='loc') return {k,l:(F[k]||[0,k])[1]};
+      if(k==='les'){ const nm=nowEl.hidden?'':(nowTxt.querySelector('b')||{}).textContent; return {k,l:(F.les||[0,''])[1]+(nm?': '+nm:'')}; }
+    }catch(e){}
+    return null; }
+  let recT=0;
+  window.__recNote=h=>{ clearTimeout(recT); recT=setTimeout(()=>{ favSync(); const L=hashLabel(h); if(!L) return; REC=REC.filter(x=>x.h!==h); REC.unshift({h,l:L.l,k:L.k}); REC=REC.slice(0,15); save(); },700); };
+  const favBtn=$('favBtn');
+  function favSync(){ const h=location.hash.slice(1), on=!!h&&FAV.some(x=>x.h===h); favBtn.setAttribute('aria-pressed',on); favBtn.textContent=on?'★':'☆'; const t=tx(on?'favDel':'favAdd'); favBtn.title=t; favBtn.setAttribute('aria-label',t); }
+  favBtn.addEventListener('click',()=>{ const h=location.hash.slice(1); const L=h&&hashLabel(h); if(!L){ toast(tx('favNone')); return; }
+    if(FAV.some(x=>x.h===h)){ FAV=FAV.filter(x=>x.h!==h); toast(tx('favRm')); } else { FAV.unshift({h,l:L.l,k:L.k}); toast(tx('favSaved')+': '+L.l); } save(); favSync(); });
+  addEventListener('hashchange',favSync); favSync();
+  function go(h){ document.querySelectorAll('dialog[open]').forEach(d=>d.close()); let v; try{ v=decodeURIComponent(h); }catch(e){ v=h; }
+    if(byId[v]){ exitAll(); window.selectRoot(v); setHash(v); sheetUp(); return; }
+    const k=v.split('=')[0]; if(['m','n'].includes(k)) exitAll(); applyHash(h); if(['rom','rhb','test','maps','print','les','case','quiz','loc'].includes(k)) sheetUp(); tabSync(); }
+  const favDlg=$('favDlg'), favW=$('favW');
+  const row=(x,rm)=>`<div class="fvi"><button type="button" class="go" data-h="${esc(x.h)}">${KI[x.k]||'•'} ${esc(x.l)}</button>${rm?`<button type="button" class="rm" data-rm="${esc(x.h)}" aria-label="${esc(tx('favDel'))}">✕</button>`:''}</div>`;
+  function favOpen(){ favW.innerHTML=`<h2 id="favT">${esc(tx('mrFav'))}</h2><h3>${esc(tx('favH'))}</h3><div class="fvl">${FAV.length?FAV.map(x=>row(x,1)).join(''):`<p class="fvn">${esc(tx('favNone'))}</p>`}</div>
+    <h3>${esc(tx('recH'))}</h3><div class="fvl">${REC.length?REC.map(x=>row(x,0)).join(''):`<p class="fvn">${esc(tx('recNone'))}</p>`}</div><div class="fbbtns"><button type="button" class="vb" data-x="1">${esc(tx('mrClose'))}</button></div>`; dlgOpen(favDlg); }
+  favW.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.x){ favDlg.close(); return; }
+    if(b.dataset.rm){ FAV=FAV.filter(x=>x.h!==b.dataset.rm); save(); favSync(); favOpen(); return; } if(b.dataset.h) go(b.dataset.h); });
+  window.favOpen=favOpen;
+
+  // ---- Αρχική: «Τι θέλεις να κάνεις;» ----
+  const homeDlg=$('homeDlg'), homeW=$('homeW');
+  const HMG=[['learn',['root','mus','bones','rom','maps']],['prac',['prac']],['clin',['loc','rhb','ask']]];
+  function homeOpen(){ const HM=tx('hm')||{}, last=REC.find(x=>x.h!==location.hash.slice(1))||REC[0];
+    homeW.innerHTML=`<h2 id="homeT">${esc(tx('hmT'))}</h2><p class="fbi">${esc(tx('hmSub'))}</p>
+    ${last?`<button type="button" class="hmc" data-h="${esc(last.h)}">↩ ${esc(tx('hmCont',last.l))}</button>`:''}
+    ${HMG.map(([g,ks])=>`<h3 class="hmh">${esc((tx('hmG')||{})[g]||g)}</h3><div class="hmg">${ks.filter(k=>HM[k]).map(k=>`<button type="button" class="hmt" data-a="${k}"><span class="oi" aria-hidden="true">${HM[k][0]}</span><b>${esc(HM[k][1])}</b><span>${esc(HM[k][2])}</span></button>`).join('')}</div>`).join('')}
+    <label class="hmf"><input type="checkbox" id="hmShow"${LS.get('v3dHome')==='0'?'':' checked'}> ${esc(tx('hmShow'))}</label>
+    <div class="fbbtns"><button type="button" class="vb" data-x="1">${esc(tx('mrClose'))}</button></div>`; dlgOpen(homeDlg); }
+  homeW.addEventListener('change',e=>{ if(e.target.id==='hmShow') LS.set('v3dHome',e.target.checked?'1':'0'); });
+  homeW.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.x){ homeDlg.close(); return; } if(b.dataset.h){ go(b.dataset.h); return; }
+    const a=b.dataset.a; if(!a) return; homeDlg.close();
+    ({ root:()=>$('rootBtn').click(), mus:()=>setTimeout(()=>{ srIn.focus(); },80), bones:()=>{ exitAll(); bonesMode(); }, rom:()=>{ exitAll('rom'); romShow(romLast); detSet(true); },
+       prac:()=>tabGo('prac'), loc:()=>{ exitAll('prac'); locShow(); detSet(true); }, maps:()=>tabGo('maps'), rhb:()=>tabGo('rhb'), ask:()=>$('askBtn').click() })[a](); });
+  window.homeOpen=homeOpen;
+  if(LS.get('v3dOb')&&LS.get('v3dHome')!=='0'&&!window.__deep&&!/[?&](notour|shot|nohome)=/.test(location.search)) setTimeout(()=>{ if(!document.querySelector('dialog[open]')&&!document.getElementById('obTour')) homeOpen(); },1400);
+
+  // ---- Αναζήτηση για όλα: ρίζες, μύες, νεύρα, τένοντες, διαμερίσματα, οστά, αρθρώσεις, κινήσεις, τεστ, αποκατάσταση, χάρτες, εργαλεία ----
+  const srIn=$('musSearch'), srRes=$('srRes'); srIn.placeholder=tx('srPh'); srIn.setAttribute('aria-label',tx('srPh')); srIn.removeAttribute('list');
+  let IDX=null, idxT=0, srSel=-1, srList=[];
+  const K=k=>k==='lig'?tx('srKlig'):k==='les'?tx('srKles'):(tx('srK')||{})[k]||k;
+  /* Έξυπνη αναζήτηση: αγγλικά ονόματα νεύρων, παθήσεις και συνώνυμα σε όλες τις γλώσσες, greeklish,
+     και πάντα μια διέξοδος προς τον βοηθό ή τον εντοπισμό βλάβης όταν η ερώτηση μοιάζει με σύμπτωμα. */
+  const NEN={bpl:'brachial plexus',phr:'phrenic nerve',dsc:'dorsal scapular nerve',lth:'long thoracic nerve',ssc:'suprascapular nerve',pec:'pectoral nerves',tdo:'thoracodorsal nerve',sub:'subscapular nerves',ax:'axillary nerve',mc:'musculocutaneous nerve',med:'median nerve',uln:'ulnar nerve',rad:'radial nerve',pin:'posterior interosseous nerve',srad:'superficial radial nerve',lspl:'lumbosacral plexus',ilh:'iliohypogastric ilioinguinal nerve',fem:'femoral nerve',saph:'saphenous nerve',obt:'obturator nerve',sgl:'superior gluteal nerve',igl:'inferior gluteal nerve',sci:'sciatic nerve',tib:'tibial nerve',mpl:'medial plantar nerve',lpl:'lateral plantar nerve',cpn:'common peroneal fibular nerve',dpn:'deep peroneal fibular nerve',spn:'superficial peroneal fibular nerve',pud:'pudendal nerve'};
+  const LEN={'p:erb':'erb duchenne palsy upper trunk','p:klu':'klumpke palsy lower trunk','p:bpl':'brachial plexus injury'};
+  const SALI=[ // [μοτίβο (μετά το fold), στόχοι]
+    [/^(sciatica|sciatique|ciatica|ischias|sciatalgia|ишиас|siyatik|عرق النسا|坐骨神经痛|ισχιαλγ|ischialg)/,['les:r:L5','les:r:S1','nerve:sci','test:slr','test:slump']],
+    [/(herni|κηλη|δισκοκηλ|bandscheib|ernia|грыж|fitik|fıtık|انزلاق|椎间盘|disc prol|slipped disc|disk)/,['les:r:L5','les:r:S1','les:r:C6','les:r:C7','test:slr','test:spur']],
+    [/(rotator|στροφικ|manguito|coiffe|rotatorenmansch|cuffia|вращательн|rotator manset|الكفة|肩袖)/,['comp:rot','rhb:rcr','rhb:rct','test:drop','test:belly']],
+    [/(wrist ?drop|πτωση καρπ|mano caida|main tombante|fallhand|mano cadente|punho caido|свисающая кисть|dusuk el|腕下垂)/,['les:n:rad','nerve:rad']],
+    [/(foot ?drop|πτωση (ποδ|ακρου)|pie caido|pied tombant|fallfu|piede cadente|pe caido|свисающая стопа|dusuk ayak|足下垂)/,['les:n:cpn','les:r:L5','nerve:cpn']],
+    [/(winging|πτερυγοειδ|escapula alada|scapula alata|omoplate ailee|scapula alata|крыловидн)/,['les:n:lth','nerve:lth']],
+    [/(carpal|καρπιαι|carpiano|carpien|karpaltunnel|carpale|carpo|запястн|karpal)/,['les:n:med','test:phal','test:durk']],
+    [/^(acl|προσθιος χιαστ|πχσ|lca|vkb|ligamento cruzado anterior|передн.. крестообр|on capraz)/,['lig:acl','test:lach','test:pdk','rhb:acl']],
+  ];
+  const SYMP=/(πον|αλγ|μουδι|αδυνα|μυρμηγκ|pain|ache|numb|tingl|weak|dolor|entumec|debil|douleur|engourd|faibless|schmerz|taub|schwach|dolore|intorpid|debolez|dor|dorm|fraquez|боль|онем|слабост|agri|uyusm|guçsuz|güçsüz|ألم|خدر|ضعف|痛|麻|无力)/;
+  const GLK=[['th','θ'],['ch','χ'],['ps','ψ'],['ks','ξ'],['ou','ου'],['mp','μπ'],['nt','ντ'],['a','α'],['b','μπ'],['c','κ'],['d','δ'],['e','ε'],['f','φ'],['g','γ'],['h','η'],['i','ι'],['j','τζ'],['k','κ'],['l','λ'],['m','μ'],['n','ν'],['o','ο'],['p','π'],['q','κ'],['r','ρ'],['s','σ'],['t','τ'],['u','υ'],['v','β'],['w','ω'],['x','χ'],['y','υ'],['z','ζ']];
+  const glk=t=>{ let o=''; for(let i=0;i<t.length;){ const m=GLK.find(([a])=>t.startsWith(a,i)); if(m){ o+=m[1]; i+=m[0].length; } else { o+=t[i]; i++; } } return o; };
+  const pf=t=>t.replace(/ει|οι|η|υ/g,'ι').replace(/ω/g,'ο').replace(/αι/g,'ε').replace(/ου/g,'υ');
+  function build(){ const out=[], add=(k,ic,t,sub,go,alt,id)=>out.push({k,ic,t,sub,go,id,f:fold(t+' '+(alt||''))});
+    IDS.forEach(id=>{ const d=byId[id]; add('root','🧬',d.gr+(d.gr!==id?' ('+id+')':''),ordName(id).trim(),()=>{ exitAll(); window.selectRoot(id); setHash(id); sheetUp(); },id); });
+    MUSC.forEach(i=>add('mus','💪',i.nm,K('mus'),()=>{ exitAll(); window.__srchGo(i.nm); },(i.en||'')+' '+enOf(i)));
+    Object.values(NBY).forEach(n=>add('nerve','⚡',n.nm,K('nerve'),()=>{ exitAll(); window.__srchGo(n.nm); },NEN[n.id]||'','nerve:'+n.id));
+    [...LES_UL.map(i=>'n:'+i),'p:erb','p:klu','p:bpl',...LES_LL.map(i=>'n:'+i),...LES_R.map(i=>'r:'+i),...LES_SC.map(i=>'c:'+i)].forEach(key=>{ const t=lesTitle(key); if(t) add('les','🩺',t,tx('srKles'),()=>{ exitAll('prac'); lesApply(key); detSet(true); },(LEN[key]||(key[0]==='n'?NEN[key.slice(2)]:key[0]==='r'?key.slice(2)+' radiculopathy':key[0]==='c'?'spinal cord injury '+key.slice(2):'')),'les:'+key); });
+    (window.__TSRCH||[]).forEach(t=>add('tend','🦵',t[3],K('tend'),()=>{ exitAll(); window.__srchGo(t[3]); }));
+    COMP.forEach(([k])=>add('comp','🧩',tx('comp')[k][0],K('comp'),()=>{ exitAll(); compShow(k); },'','comp:'+k));
+    const seen=new Set(); BN.info.forEach((bi,ix)=>{ const nm=boneName(bi.name); if(!nm||seen.has(nm)) return; seen.add(nm); add('bone','🦴',nm,K('bone'),()=>boneGo(ix),bi.name.replace(/\b(right|left) ?/gi,'')); });
+    Object.entries(tx('joints')||{}).forEach(([k,t])=>add('joint','🦴',t,K('joint'),()=>{ exitAll(); jointShow(k); }));
+    LIGD.forEach(d=>{ const L=ligT(d[0]); if(L[0]) add('lig','🔗',L[0],K('lig')+(ligJ(d[1])?' · '+ligJ(d[1]):''),()=>{ exitAll(); ligGo(d[0]); },L[1],'lig:'+d[0]); });
+    ROMS.forEach(r=>add('rom','📐',tx('romJ')[r[1]]+': '+tx('romM')[r[2]],K('rom'),()=>{ exitAll('rom'); romShow(r[0]); detSet(true); }));
+    if(window.STX) STESTS.forEach(t=>{ const x=stT(t[0]); add('test','🧪',x[0],K('test')+(x[1]?' · '+x[1]:''),()=>{ exitAll('prac'); stShow(t[0]); detSet(true); },x[1],'test:'+t[0]); });
+    if(window.RHB_TX) RHB_META.forEach(m=>add('rhb','🏋️',RHB_TX.p[m[0]].t,K('rhb'),()=>{ exitAll('rhb'); rhbShow(m[0]); detSet(true); },'','rhb:'+m[0]));
+    Object.entries(tx('mapT')||{}).forEach(([k,t])=>add('map','🗺️',t,K('map'),()=>{ exitAll('maps'); prnShow(k); detSet(true); }));
+    const F=tx('obF')||{}, TA={loc:()=>{ exitAll('prac'); locShow(); }, case:()=>{ exitAll('prac'); caseShow(); }, quiz:()=>{ exitAll('prac'); qzShow(true); }, les:()=>{ exitAll('prac'); lesBtn.click(); }, listen:()=>{ $('listen').open=true; }, lay:()=>{ $('layers').open=true; }};
+    Object.keys(TA).forEach(k=>{ if(F[k]) add('tool',F[k][0],F[k][1],F[k][2],()=>{ TA[k](); if(['loc','case','quiz','les'].includes(k)) detSet(true); }); });
+    add('tool','📚',tx('mrLib'),K('tool'),libOpen); add('tool','⭐',tx('mrFav'),K('tool'),favOpen);
+    if(LANG==='el') out.forEach(it=>it.p=pf(it.f));
+    return out; }
+  const ORDK=['root','mus','nerve','bone','joint','lig','rom','test','les','rhb','map','tend','comp','tool'];
+  function score(f,ws,txt){ if(txt.startsWith(f)) return 0; if(txt.includes(' '+f)||txt.includes('('+f)) return 1; if(txt.includes(f)) return 2; if(ws.length>1&&ws.every(w=>txt.includes(w))) return 3; return -1; }
+  function find(q){ const f=fold(q).trim(); if(!f) return []; const ws=f.split(/\s+/);
+    const gr=LANG==='el'&&/[a-z]/.test(f)&&!/[α-ω]/.test(f)?pf(glk(f)):null, grs=gr&&gr.split(/\s+/), gp=LANG==='el'&&/[α-ω]/.test(f)?pf(f):null, gps=gp&&gp.split(/\s+/);
+    const al=new Map(); SALI.forEach(([re,ids])=>{ if(re.test(f)) ids.forEach((id,j)=>{ if(!al.has(id)) al.set(id,j); }); });
+    const sc=[]; for(const it of IDX){ let s=score(f,ws,it.f); if(s<0&&gr&&it.p&&f.length>=3){ const g=score(gr,grs,it.p); if(g>=0) s=g+1; } if(s<0&&gp&&it.p&&f.length>=4){ const g=score(gp,gps,it.p); if(g>=0) s=g+1; }
+      if(it.id&&al.has(it.id)) s=-2+al.get(it.id)/100; if(s!==-1) sc.push([s,ORDK.indexOf(it.k),it.t.length,it]); }
+    sc.sort((a,b)=>a[0]-b[0]||(a[0]<0?0:a[1]-b[1])||a[2]-b[2]); const res=sc.slice(0,40).map(x=>x[3]);
+    if(!res.some(it=>it.ic!=='🤖')&&ws.length>1){ const seen=new Set(); ws.filter(w=>w.length>=4).sort((a,b)=>b.length-a.length).forEach(w=>find(w).filter(it=>it.id!==undefined||it.k!=='tool').slice(0,4).forEach(it=>{ if(!seen.has(it)){ seen.add(it); res.push(it); } })); }
+    if(SYMP.test(f)) res.unshift({k:'tool',ic:'🧭',t:tx('srLoc'),go:()=>{ exitAll('prac'); locShow(); detSet(true); }});
+    if(f.length>=3) res.push({k:'tool',ic:'🤖',t:tx('srAsk',q.trim()),go:()=>askWith(q.trim())});
+    return res; }
+  function askWith(q){ $('askBtn').click(); setTimeout(()=>{ const i=$('askIn'); if(i){ i.value=q; const g=$('askGo'); if(g) g.click(); } },120); }
+  function render(){ const q=srIn.value; if(!q.trim()){ srRes.hidden=true; srIn.setAttribute('aria-expanded','false'); return; } if(!IDX) IDX=build();
+    srList=find(q); srSel=srList.length?0:-1;
+    const real=srList.some(it=>it.ic!=='🤖'&&it.ic!=='🧭'), btns=srList.map((it,i)=>`<button type="button" class="sri${i===srSel?' on':''}" role="option" data-i="${i}"><span class="si" aria-hidden="true">${it.ic}</span><span>${esc(it.t)}</span><small>${esc(K(it.k))}</small></button>`).join('');
+    srRes.innerHTML=(real?'':`<div class="srno">${esc(tx('srNone'))}</div>`)+btns;
+    srRes.hidden=false; srIn.setAttribute('aria-expanded','true'); }
+  function pickIt(i){ const it=srList[i]; if(!it) return; srRes.hidden=true; srIn.value=''; srIn.blur(); document.querySelectorAll('dialog[open]').forEach(d=>d.close()); try{ it.go(); }catch(e){ console.warn(e); } tabSync(); }
+  srIn.addEventListener('focus',()=>{ stLoad(()=>{ IDX=null; if(srIn.value) render(); }); rhbLoad(()=>{ IDX=null; if(srIn.value) render(); }); if(srIn.value) render(); });
+  srIn.addEventListener('input',()=>{ clearTimeout(idxT); idxT=setTimeout(render,60); });
+  srIn.addEventListener('keydown',e=>{ if(e.key==='ArrowDown'||e.key==='ArrowUp'){ if(!srList.length) return; e.preventDefault(); srSel=(srSel+(e.key==='ArrowDown'?1:-1)+srList.length)%srList.length; srRes.querySelectorAll('.sri').forEach((b,i)=>b.classList.toggle('on',i===srSel)); const on=srRes.querySelector('.sri.on'); if(on) on.scrollIntoView({block:'nearest'}); }
+    else if(e.key==='Enter'){ e.preventDefault(); if(!srList.length&&srIn.value) render(); if(srList.length) pickIt(Math.max(0,srSel)); else if(srIn.value) window.__srchGo(srIn.value); }
+    else if(e.key==='Escape'){ srRes.hidden=true; srIn.blur(); } });
+  srRes.addEventListener('pointerdown',e=>e.preventDefault());
+  srRes.addEventListener('click',e=>{ const b=e.target.closest('.sri'); if(b) pickIt(+b.dataset.i); });
+  srIn.addEventListener('blur',()=>setTimeout(()=>{ srRes.hidden=true; srIn.setAttribute('aria-expanded','false'); },150));
+  document.addEventListener('langchange',()=>{ IDX=null; });
+  function boneGo(ix){ exitAll(); const bi=BN.info[ix]; ['lyMus','lySkin'].forEach(i=>{ const el=$(i); if(el.checked) el.click(); }); const lb=$('lyBone'); if(!lb.checked) lb.click();
+    const a=BN.geo.attributes.position, b=new THREE.Box3(), q=new THREE.Vector3(); for(let v=bi.v0;v<bi.v0+bi.vn;v+=3) b.expandByPoint(q.fromBufferAttribute(a,v));
+    focusBox(b.expandByScalar(0.03)); bonePick({b:ix,pt:b.getCenter(new THREE.Vector3())}); }
+
+  // ---- κινήσεις αφής: διπλό πάτημα για ζουμ εκεί, μικρή δόνηση στην επιλογή ----
+  { let last=null; renderer.domElement.addEventListener('pointerup',ev=>{ if(ev.pointerType==='mouse') return; const t=performance.now();
+      if(last&&t-last.t<320&&Math.hypot(ev.clientX-last.x,ev.clientY-last.y)<30){ last=null; const r=renderer.domElement.getBoundingClientRect();
+        ptr.set(((ev.clientX-r.left)/r.width)*2-1,-((ev.clientY-r.top)/r.height)*2+1); ray.setFromCamera(ptr,camera);
+        const tg=[G.mus.visible&&musMesh,G.bone.visible&&boneMesh,G.skin.visible&&skin].filter(Boolean), h=ray.intersectObjects(tg,false)[0];
+        if(h){ const d=camera.position.clone().sub(controls.target); const dist=Math.max(0.35,d.length()*0.5); flyTo(h.point.clone(),h.point.clone().addScaledVector(d.normalize(),dist),500); } return; }
+      last={t,x:ev.clientX,y:ev.clientY}; }); }
+  if(navigator.vibrate&&COARSE){ let was=true; new MutationObserver(()=>{ if(was&&!nowEl.hidden){ try{ navigator.vibrate(8); }catch(e){} } was=nowEl.hidden; }).observe(nowEl,{attributes:true,attributeFilter:['hidden']}); }
+}
+
+window.V3D={show};
+show(window.currentRoot()||'C5'); ready=true; if(lastBox) focusBox(lastBox);
+applyHash(window.__deep); addEventListener('hashchange',()=>applyHash(location.hash));
+{ const b=document.getElementById('nowLink'); b.title=tx('linkTip'); b.setAttribute('aria-label',tx('linkTip'));
+  b.addEventListener('click',async()=>{ const u=shareUrl(), done=()=>{ const t=document.createElement('span'); t.className='copied'; t.textContent=' · '+tx('linkCopied'); nowTxt.appendChild(t); setTimeout(()=>t.remove(),2500); };
+    if(navigator.share&&COARSE){ try{ await navigator.share({url:u,title:document.title}); return; }catch(e){ if(e&&e.name==='AbortError') return; } }
+    try{ await navigator.clipboard.writeText(u); done(); }catch(e){ const t=document.createElement('input'); t.value=u; t.readOnly=true; t.className='linkbox'; nowTxt.appendChild(t); t.select(); setTimeout(()=>t.remove(),8000); } }); }
+
