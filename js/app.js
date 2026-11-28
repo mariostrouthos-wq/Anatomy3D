@@ -2505,14 +2505,14 @@ float n3(vec3 x){ vec3 i=floor(x), f=fract(x); f=f*f*(3.0-2.0*f);
 float cell(vec3 p){ float v=n3(p); return abs(v-0.5)*2.0; } // φτηνό «κελί»: απόσταση από το μέσο του θορύβου (χωρίς βρόχους)
 vec3 capCol(vec3 c, vec3 p, float k, float mode){ // k: 0 λίπος, 1 μυς, 2 όργανο, 3 σπογγώδες οστό, 4 περιτονία, 5 φλοιός, 6 δέρμα
   float a=n3(p*90.0), b=n3(p*420.0);
-  if(k<0.5){ float l=cell(p*330.0); c*=0.93+0.1*smoothstep(0.1,0.6,l)+0.05*(a-0.5); c=mix(c*0.86,c,smoothstep(0.02,0.06,l)); }          // λόβια λίπους με λεπτά διαφράγματα
-  else if(k<1.5){ float f=cell(p*vec3(520.0,520.0,520.0)); c*=0.8+0.26*smoothstep(0.05,0.7,f)+0.1*(a-0.5)+0.05*(b-0.5); c=mix(mix(c,vec3(0.85,0.72,0.66),0.45),c,smoothstep(0.002,0.008,abs(n3(p*240.0)-0.5))); } // δεσμίδες και λεπτό περιμύιο
+  if(k<0.5){ float l=cell(p*330.0); c*=0.97+0.04*smoothstep(0.1,0.6,l)+0.03*(a-0.5); c=mix(c*0.95,c,smoothstep(0.02,0.06,l)); }          // λόβια λίπους με λεπτά διαφράγματα
+  else if(k<1.5){ float f=cell(p*vec3(520.0,520.0,520.0)); c*=0.92+0.1*smoothstep(0.05,0.7,f)+0.06*(a-0.5)+0.02*(b-0.5); c=mix(mix(c,vec3(0.85,0.72,0.66),0.18),c,smoothstep(0.002,0.008,abs(n3(p*240.0)-0.5))); } // δεσμίδες και λεπτό περιμύιο
   else if(k<2.5){ c*=0.85+0.25*a; }
-  else if(k<3.5){ float t=cell(p*300.0); c*=0.7+0.4*smoothstep(0.25,0.55,t)+0.08*(b-0.5); }                                             // σπογγώδες: δοκίδες
+  else if(k<3.5){ float t=cell(p*300.0); c*=0.88+0.16*smoothstep(0.25,0.55,t)+0.03*(b-0.5); }                                             // σπογγώδες: δοκίδες
   else if(k<4.5){ c*=0.95+0.08*(a-0.5); }
   else if(k<5.5){ c*=0.97+0.05*(b-0.5); }
   else if(k<6.5){ c*=0.92+0.12*(a-0.5); }
-  else { float t=cell(p*380.0); c*=0.75+0.35*smoothstep(0.15,0.6,t); }                                                                  // πνεύμονας: κυψελίδες
+  else { float t=cell(p*380.0); c*=0.9+0.14*smoothstep(0.15,0.6,t); }                                                                  // πνεύμονας: κυψελίδες
   if(mode>0.5){ float g;
     if(mode<1.5) g=k<0.5?0.9:k<1.5?0.32:k<2.5?0.45:k<3.5?0.8:k<4.5?0.6:k<5.5?0.06:k<6.5?0.5:0.05;   // MRI T1: λίπος και μυελός φωτεινά, μυς σκούρος, φλοιός μαύρος
     else g=k<0.5?0.2:k<1.5?0.46:k<2.5?0.5:k<3.5?0.78:k<4.5?0.4:k<5.5?0.98:k<6.5?0.48:0.04;          // CT: φλοιός λευκός, λίπος σκούρο
@@ -2616,17 +2616,17 @@ const ORGC=[[150,40,36],[92,52,78],[140,44,48],[214,196,184],[214,184,176],[178,
 const orgCol=i=>{ const p=ORG[i]; if(p.mi===10) return [222,168,170]; if(/Ήπαρ/.test(p.name)) return [128,58,44]; if(/Σπλήνας/.test(p.name)) return [120,40,60]; if(/Νεφρ/.test(p.name)) return [150,70,60]; return ORGC[p.sys]||[200,150,140]; };
 // Ιστοί της εικόνας: 0 τίποτα, 1 λίπος, 2 μυς, 3 σπογγώδες οστό, 4 περιτονία, 5 φλοιός οστού, 6 δέρμα (ίδιοι κωδικοί με το capCol)
 const TISK={fat:0,mus:1,bone:3,fas:4,cor:5,skn:6};
-function secImage(SG,n,c,O,U,V){ const t0=performance.now();
+function secImage(SG,n,c,O,U,V,fine){ const t0=performance.now();
   const SKS=G.skin.visible?cutUV(SK.geo,n,c,O,U,V,[]):[], BS=G.bone.visible?cutUV(BN.geo,n,c,O,U,V,[]):[], OG=[];
   if(orgMesh){ const g=orgMesh.geometry, ord=ORG.map((p,i)=>i).sort((a,b)=>(ORG[a].mi===10?-1:ORG[a].sys<2?1:0)-(ORG[b].mi===10?-1:ORG[b].sys<2?1:0)); // πρώτα πνεύμονες, στο τέλος τα αγγεία
     ord.forEach(i=>{ const gr=g.groups[i]; if(ORG[i].mi===11&&SEX!=='F'||ORG[i].mi===12&&SEX!=='M') return; const sg=cutUV(g,n,c,O,U,V,[],gr.start,gr.start+gr.count); if(sg.length) OG.push([i,sg]); }); }
   let u0=1e9,v0=1e9,u1=-1e9,v1=-1e9; const ext=s=>{ for(let i=0;i<s.length;i+=2){ const u=s[i],v=s[i+1]; if(u<u0)u0=u; if(u>u1)u1=u; if(v<v0)v0=v; if(v>v1)v1=v; } };
   SG.forEach(s=>ext(s)); ext(SKS); ext(BS); if(u1<=u0) return null;
-  const MAXP=COARSE?640:1024, cs=Math.max(COARSE?0.0008:0.00055,Math.max(u1-u0,v1-v0)/MAXP); u0-=cs*6; v0-=cs*6;
+  const MAXP=fine?(COARSE?1700:2600):(COARSE?640:1024), cs=Math.max(fine?(COARSE?0.0005:0.00035):(COARSE?0.0008:0.00055),Math.max(u1-u0,v1-v0)/MAXP); u0-=cs*6; v0-=cs*6;
   const W=Math.ceil((u1-u0)/cs)+12, H=Math.ceil((v1-v0)/cs)+12, N=W*H;
   const bone=new Uint8Array(N), org=new Uint8Array(N), lab=new Int32Array(N); let body; if(SKS.length) body=bodyMask(SKS,W,H,u0,v0,cs); else { body=new Uint8Array(N); body.fill(1); }
   if(BS.length) rasSegs(BS,bone,W,H,u0,v0,cs); const orgL=new Int16Array(N); OG.forEach(([i,sg])=>rasSegs(sg,orgL,W,H,u0,v0,cs,i+1)); for(let i=0;i<N;i++) if(orgL[i]&&!bone[i]) org[i]=1;
-  const keys=[...SG.keys()]; keys.forEach((gi,j)=>secLoops(SG.get(gi)).forEach(L=>rasLoop(L,lab,W,H,u0,v0,cs,j+1)));
+  const names=[], nIx=new Map(); [...SG.keys()].forEach(gi=>{ const nm=GROUP2PART[gi].info.name; let j=nIx.get(nm); if(j==null){ j=names.length; names.push(nm); nIx.set(nm,j); } secLoops(SG.get(gi)).forEach(L=>rasLoop(L,lab,W,H,u0,v0,cs,j+1)); }); // ένας μυς = μία περιοχή, ακόμη κι αν έχει πολλά κομμάτια
   for(let i=0;i<N;i++){ if(bone[i]||org[i]) lab[i]=0; if(!SKS.length&&!lab[i]&&!bone[i]) body[i]=0; }
   // απόσταση από το δέρμα: δέρμα ~1,5 mm, υποδόριο λίπος ~7 mm όπου οι μύες δεν «φουσκώνουν»
   const outM=new Uint8Array(N); for(let i=0;i<N;i++) outM[i]=body[i]?0:1;
@@ -2640,7 +2640,7 @@ function secImage(SG,n,c,O,U,V){ const t0=performance.now();
       if(y<yT&&y>yB&&Math.abs(x)<0.165) lung[i]=1; } } }
   // φλοιός οστού: τα πρώτα ~1,5 mm από την άκρη του οστού
   const nonB=new Uint8Array(N); for(let i=0;i<N;i++) nonB[i]=bone[i]?0:1; const CT=Math.max(1.5,0.002/cs), dB=distIn(nonB,bone,W,H,CT+1);
-  const col=keys.map(gi=>{ const nm=GROUP2PART[gi].info.name; _hc.copy(SECMC).offsetHSL((nameHue(nm)-0.5)*0.05,(nameHue(nm+'s')-0.5)*0.25,(nameHue(nm+'l')-0.5)*0.12); const h=_hc.getHex(); return [h>>16&255,h>>8&255,h&255]; });
+  const col=names.map(nm=>{ _hc.copy(SECMC).offsetHSL((nameHue(nm)-0.5)*0.05,(nameHue(nm+'s')-0.5)*0.25,(nameHue(nm+'l')-0.5)*0.12); const h=_hc.getHex(); return [h>>16&255,h>>8&255,h&255]; });
   const C={fat:[232,203,128],fas:[236,222,208],cor:[250,248,240],bone:[204,138,102],skn:[206,150,122]};
   const img=new Uint8Array(N*4), tis=new Uint8Array(N), SK1=Math.max(1,0.0015/cs);
   for(let i=0;i<N;i++){ const o=i*4; let cc, t;
@@ -2652,10 +2652,12 @@ function secImage(SG,n,c,O,U,V){ const t0=performance.now();
     else if(lung[i]){ cc=[222,168,170]; t=7; }
     else if(dO[i]<=SK1){ cc=C.skn; t=TISK.skn; } else { cc=C.fat; t=TISK.fat; }
     img[o]=cc[0]; img[o+1]=cc[1]; img[o+2]=cc[2]; img[o+3]=255; tis[i]=t; }
+  { const b=new Uint8Array(img); for(let y=1;y<H-1;y++) for(let x=1;x<W-1;x++){ const i=y*W+x; if(!img[i*4+3]) continue; for(let ch=0;ch<3;ch++){ let sm=0,w=0; for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++){ const j=(i+dy*W+dx)*4; if(!img[j+3]) continue; const k=(dx||dy)?1:4; sm+=img[j+ch]*k; w+=k; } b[i*4+ch]=sm/w; } } img.set(b); }
+  { const A=new Uint8Array(N); for(let i=0;i<N;i++) A[i]=img[i*4+3]; for(let y=1;y<H-1;y++) for(let x=1;x<W-1;x++){ const i=y*W+x; img[i*4+3]=(A[i]*4+A[i-1]*2+A[i+1]*2+A[i-W]*2+A[i+W]*2+A[i-W-1]+A[i-W+1]+A[i+W-1]+A[i+W+1])/16; } } // απαλές (anti-aliased) άκρες και περίγραμμα σώματος
   return {img,tis,W,H,u0,v0,cs,ms:Math.round(performance.now()-t0)}; }
 
-function secOutline(){ clearTimeout(secOT); secOT=setTimeout(secOutlineNow,COARSE?140:60); }
-function secOutlineNow(){ secLabs.clear(); secLine.visible=false; secFill.visible=false; if(!clipOn||!G.mus.visible||PLAY||ROM) return;
+let secFT=0; function secOutline(){ clearTimeout(secOT); clearTimeout(secFT); secOT=setTimeout(()=>{ secOutlineNow(false); secFT=setTimeout(()=>secOutlineNow(true),COARSE?450:300); },COARSE?140:60); } // πρόχειρη όσο σύρετε, υψηλή ανάλυση μόλις σταματήσετε
+function secOutlineNow(fine){ secLabs.clear(); secLine.visible=false; secFill.visible=false; if(!clipOn||!G.mus.visible||PLAY||ROM) return;
   const pos=MU.geo.attributes.position, ix=MU.geo.index.array, n=clipPlane.normal, c=clipPlane.constant, P=[], acc=new Map(), A=new THREE.Vector3(), B=new THREE.Vector3(), C=new THREE.Vector3(), off=n.clone().multiplyScalar(-0.0012);
   const d=v=>n.dot(v)+c, cut=(p,q,dp,dq)=>p.clone().lerp(q,dp/(dp-dq));
   const hid=new Set([...MHID].map(p=>p.gi)), U=new THREE.Vector3(), V=new THREE.Vector3(); U.set(Math.abs(n.y)<0.9?0:1,Math.abs(n.y)<0.9?1:0,0).cross(n).normalize(); V.crossVectors(n,U); const O=n.clone().multiplyScalar(-c), SG=new Map();
@@ -2667,7 +2669,7 @@ function secOutlineNow(){ secLabs.clear(); secLine.visible=false; secFill.visibl
       pts[0].add(off); pts[1].add(off); P.push(pts[0].x,pts[0].y,pts[0].z,pts[1].x,pts[1].y,pts[1].z);
       const L=pts[0].distanceTo(pts[1]), info=part.info, sg=part.sg, key=info.name+'|'+sg; let o=acc.get(key); if(!o) acc.set(key,o={info,sg,l:0,x:0,y:0,z:0}); o.l+=L; o.x+=(pts[0].x+pts[1].x)/2*L; o.y+=(pts[0].y+pts[1].y)/2*L; o.z+=(pts[0].z+pts[1].z)/2*L; } });
   const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(P,3)); secLine.geometry.dispose(); secLine.geometry=g; secLine.visible=P.length>0;
-  { const R=secImage(SG,n,c,O,U,V); if(R){ const {img,W,H,u0,v0,cs}=R, o2=n.clone().multiplyScalar(-0.0006), u1=u0+W*cs, v1=v0+H*cs;
+  { const R=secImage(SG,n,c,O,U,V,fine); if(R){ const {img,W,H,u0,v0,cs}=R, o2=n.clone().multiplyScalar(-0.0006), u1=u0+W*cs, v1=v0+H*cs;
       const pt=(u,v)=>[O.x+U.x*u+V.x*v+o2.x,O.y+U.y*u+V.y*v+o2.y,O.z+U.z*u+V.z*v+o2.z];
       const fg=new THREE.BufferGeometry(); fg.setAttribute('position',new THREE.Float32BufferAttribute([...pt(u0,v0),...pt(u1,v0),...pt(u1,v1),...pt(u0,v1)],3));
       fg.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,1,0,1,1,0,1],2)); fg.setAttribute('normal',new THREE.Float32BufferAttribute(Array(4).fill([-n.x,-n.y,-n.z]).flat(),3)); fg.setIndex([0,1,2,0,2,3]);
