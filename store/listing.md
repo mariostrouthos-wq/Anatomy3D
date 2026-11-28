@@ -92,6 +92,6 @@ For education only. It does not replace clinical examination or diagnosis.
 
 - Κατηγορία: Education (Εκπαίδευση). Δευτερεύουσα στην Apple: Medical.
 - Ηλικιακή διαβάθμιση: 4+ (Apple) / Everyone (Play). Δεν έχει βία ή ακατάλληλο περιεχόμενο. Στο ερωτηματολόγιο: «Medical/Treatment Information: Infrequent/Mild» στην Apple.
-- Πολιτική απορρήτου: https://mariostrouthos-wq.github.io/Anatomy3D/privacy.html
+- Πολιτική απορρήτου: https://anatomy3d-ultimate.pages.dev/privacy.html
 - Data safety (Play) / App Privacy (Apple): μόνο όσα στέλνει ο χρήστης με το κουμπί 💬: «Other user content» (το μήνυμα), «Email address» (προαιρετικό) και «Device or other IDs / diagnostics» (έκδοση, οθόνη, συσκευή). Σκοπός: App functionality / Developer communications. Δεν συνδέονται με ταυτότητα, δεν χρησιμοποιούνται για διαφήμιση, ο χρήστης επιλέγει αν θα σταλούν.
 - Στιγμιότυπα: φάκελος `store/screenshots/` (ios 1290×2796 για iPhone 6.9", android 1080×1920).

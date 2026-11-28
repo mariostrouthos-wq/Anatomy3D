@@ -262,7 +262,7 @@ joints:{"sho": "Shoulder joint (glenohumeral)", "elb": "Elbow joint", "wri": "Wr
  prnTable:"areas and key points",
  prnDermNote:"Dots are the ISNCSCI (ASIA) key sensory points. Dermatomes overlap and vary between people; the map is schematic. The face is supplied by the trigeminal nerve.",
  prnNervNote:"Muscles of each nerve including its branches. Sensory areas are schematic.",
- prnFoot:"3D Anatomy Ultimate · mariostrouthos-wq.github.io/Anatomy3D · Educational material; not a substitute for clinical examination. Sources: ISNCSCI 2019, Moore, Gray’s.",
+ prnFoot:"3D Anatomy Ultimate · anatomy3d-ultimate.pages.dev · Educational material; not a substitute for clinical examination. Sources: ISNCSCI 2019, Moore, Gray’s.",
  romMusH:"Movements and range in degrees (AAOS) · tap to see it",
  own:"© 2026 Mario Strouthos. All rights reserved. The code, texts, questions, clinical cases, design and logo belong to the author; copying or republishing without written permission is prohibited. Third-party anatomical models and libraries (three.js, three-mesh-bvh: MIT) keep their own licences, as listed above. <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">Privacy policy</a>",
  fsOn:"Big 3D, full screen",

@@ -8,7 +8,7 @@
 |---|---|
 | `listing.md` | Τίτλος, σύντομη και πλήρης περιγραφή, λέξεις-κλειδιά, κατηγορία (ελληνικά και αγγλικά) |
 | `screenshots/` | Στιγμιότυπα: `ios/` 1290×2796 (iPhone 6.9"), `android/` 1080×1920, σε ελληνικά και αγγλικά |
-| `../privacy.html` | Πολιτική απορρήτου (ελληνικά και αγγλικά). Διεύθυνση: https://mariostrouthos-wq.github.io/Anatomy3D/privacy.html |
+| `../privacy.html` | Πολιτική απορρήτου (ελληνικά και αγγλικά). Διεύθυνση: https://anatomy3d-ultimate.pages.dev/privacy.html |
 | `../manifest.webmanifest` | Πλήρες manifest (id, περιγραφή, στιγμιότυπα, συντομεύσεις) που ζητά το PWABuilder |
 | `capacitor/` | Έτοιμο έργο Capacitor (appId `com.mariostrouthos.anatomy3d`). Βάζει τη βιβλιοθήκη 3D μέσα στην εφαρμογή, άρα δουλεύει εντελώς χωρίς ίντερνετ |
 | `assetlinks.template.json` | Πρότυπο για τη σύνδεση της εφαρμογής Android με τη σελίδα (βλ. Android, βήμα 4) |
@@ -31,7 +31,7 @@
 Δρόμος PWABuilder (μόνο χωρίς αγορές):
 
 1. Άνοιξε λογαριασμό στο Google Play Console (25 $).
-2. Πήγαινε στο https://www.pwabuilder.com, γράψε `https://mariostrouthos-wq.github.io/Anatomy3D/` και πάτα Start. Θα δει το manifest, τα εικονίδια και τα στιγμιότυπα.
+2. Πήγαινε στο https://www.pwabuilder.com, γράψε `https://anatomy3d-ultimate.pages.dev/` και πάτα Start. Θα δει το manifest, τα εικονίδια και τα στιγμιότυπα.
 3. Πάτα **Package for stores → Android**. Βάλε Package ID `com.mariostrouthos.anatomy3d` και κατέβασε το zip. Μέσα έχει το `.aab` (αυτό ανεβαίνει στο Play), το κλειδί υπογραφής (`signing.keystore` και `signing-key-info.txt`) και ένα `assetlinks.json`.
    **Φύλαξε το κλειδί υπογραφής σε ασφαλές μέρος.** Χωρίς αυτό δεν μπορείς να βγάλεις ενημέρωση.
 4. Για να ανοίγει χωρίς μπάρα διεύθυνσης, το Android πρέπει να βρει το `assetlinks.json` στο `https://mariostrouthos-wq.github.io/.well-known/assetlinks.json` (στη ρίζα του domain, όχι μέσα στο /Anatomy3D/). Γι' αυτό:
@@ -110,7 +110,7 @@ RevenueCat: entitlement `pro`, offering `default` με τα πακέτα **Annua
 
 Το paywall ανοίγει όταν πατάς κάτι κλειδωμένο (🔒), από το κουμπί **PRO** δίπλα στο BETA και από **☰ Περισσότερα → 💎 Έκδοση Pro**. Δείχνει τι περιέχει το Pro, τι μένει δωρεάν, τις δύο τιμές, «Επαναφορά αγορών», τους όρους της συνδρομής και συνδέσμους για Όρους χρήσης και Απόρρητο (η Apple τα ζητά). Είναι μεταφρασμένο και στις 11 γλώσσες.
 
-### Η ιστοσελίδα (GitHub Pages)
+### Η ιστοσελίδα (Cloudflare Pages: https://anatomy3d-ultimate.pages.dev)
 
 - **Ως την κυκλοφορία στα καταστήματα:** μένει ανοιχτή σε όλους (`webFree:true`), για να μη χάσουν τίποτα όσοι τη χρησιμοποιούν ήδη.
 - **Από την ημέρα που βγαίνει η εφαρμογή:** αλλάζουμε σε `webFree:false`. Η ιστοσελίδα έχει τότε την ίδια δωρεάν έκδοση με την εφαρμογή, και το paywall δείχνει κουμπιά για App Store και Google Play (`PRO_CFG.ios`, `PRO_CFG.play`: βάζω τους συνδέσμους μόλις υπάρχουν). Αλλιώς κανείς δεν θα είχε λόγο να αγοράσει Pro.

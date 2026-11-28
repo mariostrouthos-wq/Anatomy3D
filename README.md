@@ -2,7 +2,7 @@
 
 Νωτιαίες ρίζες, νεύρα, μύες, δερμοτόμια και μυοτόμια σε 3D. Εγκαθίσταται στο κινητό ως εφαρμογή (PWA) και δουλεύει χωρίς ίντερνετ μετά την πρώτη φόρτωση.
 
-Άνοιγμα: https://mariostrouthos-wq.github.io/Anatomy3D/
+Άνοιγμα: https://anatomy3d-ultimate.pages.dev/
 
 ## Γλώσσες
 
@@ -50,10 +50,10 @@
 
 Η διεύθυνση αλλάζει μαζί με αυτό που βλέπεις, και το κουμπί 🔗 στη μπάρα πάνω από το μοντέλο αντιγράφει τον σύνδεσμο (στο κινητό ανοίγει την κοινοποίηση). Παραδείγματα:
 
-- ρίζα: https://mariostrouthos-wq.github.io/Anatomy3D/#C7
-- μυς: https://mariostrouthos-wq.github.io/Anatomy3D/#m=infraspinatus
-- νεύρο: https://mariostrouthos-wq.github.io/Anatomy3D/#n=rad
-- βλάβη: https://mariostrouthos-wq.github.io/Anatomy3D/#les=n:cpn ή #les=r:L5 ή #les=c:C6
+- ρίζα: https://anatomy3d-ultimate.pages.dev/#C7
+- μυς: https://anatomy3d-ultimate.pages.dev/#m=infraspinatus
+- νεύρο: https://anatomy3d-ultimate.pages.dev/#n=rad
+- βλάβη: https://anatomy3d-ultimate.pages.dev/#les=n:cpn ή #les=r:L5 ή #les=c:C6
 - κλινικά σενάρια: #case · κουίζ στο 3D: #quiz
 
 ## Google Play και App Store

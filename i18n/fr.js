@@ -262,7 +262,7 @@ joints:{"sho": "Articulation de l’épaule (glénohumérale)", "elb": "Articula
  prnTable:"zones et points clés",
  prnDermNote:"Les points sont les points sensitifs clés ISNCSCI (ASIA). Les dermatomes se chevauchent et varient selon les personnes ; la carte est schématique. Le visage est innervé par le nerf trijumeau.",
  prnNervNote:"Muscles de chaque nerf, branches comprises. Les territoires sensitifs sont schématiques.",
- prnFoot:"3D Anatomy Ultimate · mariostrouthos-wq.github.io/Anatomy3D · Support pédagogique ; ne remplace pas l’examen clinique. Sources : ISNCSCI 2019, Moore, Gray’s.",
+ prnFoot:"3D Anatomy Ultimate · anatomy3d-ultimate.pages.dev · Support pédagogique ; ne remplace pas l’examen clinique. Sources : ISNCSCI 2019, Moore, Gray’s.",
  romMusH:"Mouvements et amplitude en degrés (AAOS) · touche pour voir",
  own:"© 2026 Mario Strouthos. Tous droits réservés. Le code, les textes, les questions, les cas cliniques, le design et le logo appartiennent à l’auteur ; toute copie ou republication sans autorisation écrite est interdite. Les modèles anatomiques et les bibliothèques tiers (three.js, three-mesh-bvh : MIT) conservent leurs propres licences, indiquées ci-dessus. <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">Politique de confidentialité</a>",
  fsOn:"3D en grand, plein écran",

@@ -262,7 +262,7 @@ joints:{"sho": "Articulación del hombro (glenohumeral)", "elb": "Articulación 
  prnTable:"áreas y puntos clave",
  prnDermNote:"Los puntos son los puntos sensitivos clave ISNCSCI (ASIA). Los dermatomas se superponen y varían entre personas; el mapa es esquemático. La cara la inerva el nervio trigémino.",
  prnNervNote:"Músculos de cada nervio, incluidas sus ramas. Las áreas sensitivas son esquemáticas.",
- prnFoot:"3D Anatomy Ultimate · mariostrouthos-wq.github.io/Anatomy3D · Material educativo; no sustituye la exploración clínica. Fuentes: ISNCSCI 2019, Moore, Gray’s.",
+ prnFoot:"3D Anatomy Ultimate · anatomy3d-ultimate.pages.dev · Material educativo; no sustituye la exploración clínica. Fuentes: ISNCSCI 2019, Moore, Gray’s.",
  romMusH:"Movimientos y rango en grados (AAOS) · toca para verlo",
  own:"© 2026 Mario Strouthos. Todos los derechos reservados. El código, los textos, las preguntas, los casos clínicos, el diseño y el logotipo pertenecen al autor; se prohíbe copiarlos o republicarlos sin permiso escrito. Los modelos anatómicos y las bibliotecas de terceros (three.js, three-mesh-bvh: MIT) conservan sus propias licencias, indicadas arriba. <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">Política de privacidad</a>",
  fsOn:"3D grande a pantalla completa",

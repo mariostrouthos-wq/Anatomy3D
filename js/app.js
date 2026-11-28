@@ -930,7 +930,7 @@ function applyHash(h){ h=(h||'').replace(/^#/,''); let v; try{ v=decodeURICompon
   if(k==='loc'){ locShow(); return true; }
   if(k==='case'){ caseShow(); return true; } if(k==='test'){ stShow(a); return true; } if(k==='quiz'){ qzShow(true); return true; }
   return false; }
-function shareUrl(){ const here=/github\.io$|^localhost$|^127\./.test(location.hostname); return (here?location.origin+location.pathname:'https://mariostrouthos-wq.github.io/Anatomy3D/')+location.hash; }
+function shareUrl(){ const here=/github\.io$|^localhost$|^127\./.test(location.hostname); return (here?location.origin+location.pathname:'https://anatomy3d-ultimate.pages.dev/')+location.hash; }
 
 /* ================= 11δ. Προσομοίωση βλάβης: νεύρο, πλέγμα, ρίζα, νωτιαίος μυελός ================= */
 // Οι μονόπλευρες βλάβες φαίνονται στην αριστερή πλευρά του ασθενούς (x>0)· η δεξιά μένει για σύγκριση.
