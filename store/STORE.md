@@ -88,7 +88,7 @@
 | Προϊόν | Τύπος | Τιμή | Product ID (ίδιο στα δύο καταστήματα) |
 |---|---|---|---|
 | Ετήσια συνδρομή | Αυτόματα ανανεούμενη συνδρομή, 7 μέρες δωρεάν δοκιμή | 19,99 € | `pro_yearly` |
-| Εφάπαξ «για πάντα» | Μη αναλώσιμη αγορά (non-consumable) | 39,99 € | `pro_lifetime` |
+| Εφάπαξ «για πάντα» | Μη αναλώσιμη αγορά (non-consumable) | 49,99 € | `pro_lifetime` |
 
 RevenueCat: entitlement `pro`, offering `default` με τα πακέτα **Annual** (`pro_yearly`) και **Lifetime** (`pro_lifetime`).
 
@@ -132,10 +132,10 @@ RevenueCat: entitlement `pro`, offering `default` με τα πακέτα **Annua
 - Τον ΦΠΑ των πωλήσεων στην ΕΕ τον εισπράττουν και τον αποδίδουν τα ίδια τα καταστήματα. Τα έσοδα όμως τα δηλώνεις εσύ στη φορολογική σου δήλωση· ρώτα λογιστή αν χρειάζεσαι εγγραφή ως αυτοαπασχολούμενος.
 
 **4. Τα προϊόντα στα καταστήματα** (θέλουν πρώτα ανεβασμένο ένα build με το πρόσθετο αγορών, έστω σε εσωτερική δοκιμή):
-- **App Store Connect → η εφαρμογή → Monetization → Subscriptions:** φτιάξε Subscription Group με όνομα `Pro`, και μέσα συνδρομή με Product ID `pro_yearly`, διάρκεια 1 year, τιμή 19,99 €, **Introductory Offer: Free, 1 week**. Μετά **In-App Purchases → +**, τύπος **Non-Consumable**, Product ID `pro_lifetime`, τιμή 39,99 €. Σε καθένα βάλε όνομα και περιγραφή (ελληνικά και αγγλικά) και ένα στιγμιότυπο του paywall για τον έλεγχο.
+- **App Store Connect → η εφαρμογή → Monetization → Subscriptions:** φτιάξε Subscription Group με όνομα `Pro`, και μέσα συνδρομή με Product ID `pro_yearly`, διάρκεια 1 year, τιμή 19,99 €, **Introductory Offer: Free, 1 week**. Μετά **In-App Purchases → +**, τύπος **Non-Consumable**, Product ID `pro_lifetime`, τιμή 49,99 €. Σε καθένα βάλε όνομα και περιγραφή (ελληνικά και αγγλικά) και ένα στιγμιότυπο του paywall για τον έλεγχο.
 - **Play Console → η εφαρμογή → Monetize with Play → Products:**
   - **Subscriptions → Create subscription:** Product ID `pro_yearly`, base plan ID `yearly`, αυτόματη ανανέωση κάθε 1 χρόνο, 19,99 €. Πρόσθεσε **offer** με ID `trial7`: free trial 7 ημερών, για νέους πελάτες.
-  - **In-app products → Create product:** Product ID `pro_lifetime`, 39,99 €.
+  - **In-app products → Create product:** Product ID `pro_lifetime`, 49,99 €.
   - Ενεργοποίησε (Activate) και τα δύο.
 
 **5. RevenueCat** (https://www.revenuecat.com, δωρεάν ως 2.500 $ έσοδα τον μήνα):

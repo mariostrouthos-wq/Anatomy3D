@@ -2928,7 +2928,7 @@ fsLbl();
 // Αγορές μόνο μέσα στην εφαρμογή (Google Play / App Store) μέσω RevenueCat (Capacitor).
 // Ιστοσελίδα: webFree:true = όλα ανοιχτά (ως την κυκλοφορία στα καταστήματα). Με false η ιστοσελίδα έχει την ίδια δωρεάν έκδοση και δείχνει τα καταστήματα.
 // ?free=1 στη διεύθυνση δείχνει τη δωρεάν έκδοση για δοκιμή.
-const PRO_CFG={ webFree:true, rcApple:'', rcGoogle:'', ent:'pro', year:'19,99 €', life:'39,99 €',
+const PRO_CFG={ webFree:true, rcApple:'', rcGoogle:'', ent:'pro', year:'19,99 €', life:'49,99 €',
   ios:'', play:'', terms:'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/', privacy:'privacy.html',
   freeLes:new Set(['n:rad','r:C5','r:L5']), freeCases:3, freeQuiz:10,
   freeTst:new Set(['spur','slr','lach','neer','phal','thomp']), freeRhb:new Set(['neckpain','lbp','ank']) };
