@@ -1,0 +1,71 @@
+# Χτίζει την εφαρμογή iOS σε Mac του Codemagic και τη στέλνει στο App Store Connect (TestFlight).
+# Builds the iOS app on a Codemagic Mac and uploads it to App Store Connect (TestFlight).
+#
+# Χρειάζεται μόνο ένα πράγμα στο Codemagic: κλειδί App Store Connect API με όνομα «anatomy3d»
+# (Team settings → Team integrations → Developer Portal → Connect).
+# Το πιστοποιητικό υπογραφής και το provisioning profile τα φτιάχνει μόνο του κάθε build.
+workflows:
+  ios-app-store:
+    name: iOS → App Store Connect
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: anatomy3d
+    environment:
+      node: 22
+      xcode: latest
+      vars:
+        BUNDLE_ID: com.mariostrouthos.anatomy3d
+        CAP_DIR: store/capacitor
+    triggering:
+      events: []          # μόνο χειροκίνητα (Start new build)
+    scripts:
+      - name: Εγκατάσταση / Install
+        script: |
+          cd "$CAP_DIR"
+          npm ci --no-audit --no-fund
+      - name: Αρχεία εφαρμογής και έργο iOS / Web files and iOS project
+        script: |
+          cd "$CAP_DIR"
+          node prepare-www.mjs
+          rm -rf ios
+          npx cap add ios
+          npx cap sync ios
+          chmod +x ios-setup.sh
+          ./ios-setup.sh "$BUILD_NUMBER"
+      - name: Υπογραφή / Code signing
+        script: |
+          set -e
+          keychain initialize
+          # Νέο κλειδί σε κάθε build. Τα παλιά πιστοποιητικά διανομής ανακαλούνται πρώτα, γιατί η Apple
+          # επιτρέπει λίγα. Αυτό δεν επηρεάζει εφαρμογές που είναι ήδη στο App Store.
+          # Fresh key per build; old distribution certificates are revoked first (Apple allows only a few).
+          ssh-keygen -t rsa -b 2048 -m PEM -f /tmp/cert_key -q -N ""
+          ids() { python3 -c 'import json,sys; [print(x["id"]) for x in json.load(sys.stdin)]'; }
+          for id in $(app-store-connect certificates list --type DISTRIBUTION IOS_DISTRIBUTION --json | ids); do
+            app-store-connect certificates delete "$id" --ignore-not-found || true
+          done
+          for id in $(app-store-connect profiles list --type IOS_APP_STORE --json | ids); do
+            app-store-connect profiles delete "$id" --ignore-not-found || true
+          done
+          app-store-connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE --create \
+            --certificate-key @file:/tmp/cert_key
+          keychain add-certificates
+          xcode-project use-profiles --project "$CAP_DIR/ios/App/App.xcodeproj"
+      - name: Build IPA
+        script: |
+          xcode-project build-ipa --project "$CAP_DIR/ios/App/App.xcodeproj" --scheme App
+      - name: Αποστολή στην Apple / Upload to App Store Connect
+        script: |
+          set -e
+          N=$(app-store-connect apps list --bundle-id-identifier "$BUNDLE_ID" --json | python3 -c 'import json,sys; print(len(json.load(sys.stdin)))')
+          if [ "$N" = "0" ]; then
+            echo "Η εφαρμογή δεν υπάρχει ακόμα στο App Store Connect. Το build πέτυχε, αλλά δεν ανέβηκε."
+            echo "Φτιάξε την εφαρμογή (My Apps → + → New App, Bundle ID $BUNDLE_ID) και ξανατρέξε το build."
+            echo "App record for $BUNDLE_ID not found in App Store Connect: create it, then run the build again."
+            exit 0
+          fi
+          app-store-connect publish --path build/ios/ipa/*.ipa
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
