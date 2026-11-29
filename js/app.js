@@ -343,10 +343,12 @@ const musPara=new THREE.MeshStandardMaterial({color:0x5b6472, roughness:0.85});
 // «Δες στο οστό»: ο μυς διάφανος πάνω από τα χρωματισμένα σημεία του οστού
 const musGhost=new THREE.MeshStandardMaterial({color:0xff7a5c, roughness:0.5, transparent:true, opacity:0.3, depthWrite:false});
 const musStr=new THREE.MeshStandardMaterial({color:0x3f8cff, roughness:0.5, emissive:0x0a2a66, emissiveIntensity:0.45}); // ανταγωνιστές που διατείνονται (εύρος κίνησης)
+// «Ακτίνες Χ» γύρω από τον μυ που κινείται (όπως η προβολή κίνησης στους επαγγελματικούς άτλαντες): οι υπόλοιποι μύες σχεδόν διάφανοι
+const musXr=new THREE.MeshStandardMaterial({color:0xd89a8c, roughness:0.55, transparent:true, opacity:0.13, depthWrite:false});
 const musWeak=new THREE.MeshStandardMaterial({color:0xf2a03d, roughness:0.5, emissive:0x7a3a00, emissiveIntensity:0.35});
 const skinM=new THREE.MeshPhysicalMaterial({vertexColors:true, roughness:0.62, clearcoat:0.15, clearcoatRoughness:0.6, transparent:true, opacity:0.45});
 MU.info.forEach(p=>MU.geo.addGroup(p.i0,p.in,0));
-const boneMesh=new THREE.SkinnedMesh(BN.geo,boneM), musMesh=new THREE.SkinnedMesh(MU.geo,[musBase,musOn,musAct,musHide,musPara,musWeak,musGhost,musStr]), skin=new THREE.SkinnedMesh(SK.geo,skinM);
+const boneMesh=new THREE.SkinnedMesh(BN.geo,boneM), musMesh=new THREE.SkinnedMesh(MU.geo,[musBase,musOn,musAct,musHide,musPara,musWeak,musGhost,musStr,musXr]), skin=new THREE.SkinnedMesh(SK.geo,skinM);
 if(SHADOWS) [boneMesh,musMesh].forEach(m=>{ m.castShadow=true; m.receiveShadow=true; });
 [boneMesh,musMesh,skin].forEach(m=>{ m.frustumCulled=false; m.bind(skeleton); if(!m.geometry.boundsTree) m.geometry.computeBoundsTree(); });
 skin.renderOrder=5; G.bone.add(boneMesh); G.mus.add(musMesh); G.skin.add(skin);
@@ -757,7 +759,7 @@ function playMyo(id,m){ const fr=ANIM[m[1]]; if(!fr) return; if(PLAY) endPlay();
   nowEl.hidden=false; document.getElementById('nowAgain').hidden=true; nowEl.dataset.idx=-1;
   nowTxt.innerHTML=`<span id="nowPhase" class="ph"></span> <b>${tx('myotome')} ${byId[id].gr}</b> · ${m[0]}${m[2]?` · <i>${tx('keyMus')}</i>`:''} · ${tx('myoLit',ms.length)}`;
   if(typeof voiceOn!=='undefined'&&voiceOn&&!LN) say([tx('myotome')+' '+spokenRoots([id],true)+'.', clean(m[0])+'.']);
-  PLAY={info:{parts:[]},sg:1,fr,t0:performance.now(),labs:G.lab.visible,path:G.path.visible}; G.path.visible=false; document.getElementById('viewer').scrollIntoView({block:'nearest',behavior:'smooth'}); }
+  PLAY={info:{parts:[]},sg:1,fr,t0:performance.now(),labs:G.lab.visible,path:G.path.visible,xr:xrOn()}; G.path.visible=false; document.getElementById('viewer').scrollIntoView({block:'nearest',behavior:'smooth'}); }
 const AXIAL=['trunk','neck','head','root','dia','pel'];
 const DM={}; BL.forEach(b=>DM[b.name]=new THREE.Matrix4());
 function applyPose(pose,sg){ BL.forEach(b=>{ b.rotation.set(0,0,0); b.position.copy(b.userData.rest); });
@@ -771,6 +773,9 @@ function poseAt(fr,t){ let i=0; while(i<fr.length-2&&t>=fr[i+1][0]) i++;
   new Set([...Object.keys(p0),...Object.keys(p1)]).forEach(k=>{ const a=p0[k]||[],b=p1[k]||[]; out[k]=[0,1,2,3,4,5].map(j=>(a[j]||0)+((b[j]||0)-(a[j]||0))*u); });
   return {pose:out, active:!!act||(fr[i][2]&&u<1)}; }
 let PLAY=null;
+// κατά την κίνηση: οι μύες που δεν συμμετέχουν γίνονται διάφανοι, ώστε να φαίνονται ο μυς που συσπάται και τα οστά που κινούνται
+const xrOn=()=>{ const sv=MU.geo.groups.map(g=>g.materialIndex); MU.geo.groups.forEach(g=>{ if(g.materialIndex===0||g.materialIndex===1) g.materialIndex=8; }); return sv; };
+const xrOff=sv=>{ if(sv) MU.geo.groups.forEach((g,i)=>{ if(g.materialIndex===8) g.materialIndex=sv[i]===2?0:sv[i]; }); };
 const nowEl=document.getElementById('now'), nowTxt=document.getElementById('nowTxt');
 const sideTxt=sg=>sg>0?' ('+tx('left')+')':sg<0?' ('+tx('right')+')':'';
 function play(info,sg){ if(typeof romOff==='function') romOff(); setHash('m='+mslug(info)); if(MHID) mhUnhide(info);
@@ -782,12 +787,12 @@ function play(info,sg){ if(typeof romOff==='function') romOff(); setHash('m='+ms
   nowTxt.innerHTML='<span id="nowPhase" class="ph"></span> '+nowTxt.innerHTML;
   const axial=Object.keys(fr[2][1]).concat(Object.keys(fr[1][1])).every(k=>AXIAL.includes(k));
   const parts=info.parts.filter(p=>axial||p.sg===sg||p.sg===0); parts.forEach(p=>setMat(p,2));
-  PLAY={info,sg,fr,t0:performance.now(),labs:G.lab.visible,path:G.path.visible};
+  PLAY={info,sg,fr,t0:performance.now(),labs:G.lab.visible,path:G.path.visible,xr:xrOn()};
   G.path.visible=false; G.lab.visible=false; document.getElementById('labels').style.display='none'; tipEl.style.display='none'; }
 function stepPlay(){ const t=window.__fixT!=null?window.__fixT:(performance.now()-PLAY.t0)/1000*(RM?0.6:1), end=PLAY.fr[PLAY.fr.length-1][0];
   if(t>=end){ endPlay(); const ph=document.getElementById('nowPhase'); if(ph) ph.textContent=''; return; } const ph=document.getElementById('nowPhase'); if(ph){ const v=phaseOf(PLAY.fr,t); if(ph.textContent!==v) ph.textContent=v; } const {pose,active}=poseAt(PLAY.fr,t); applyPose(pose,PLAY.sg); updateRig(); musAct.emissiveIntensity=active?0.42+0.14*Math.sin(t*9):0.28; contrU.value+=((active?1:0)-contrU.value)*0.18; }
 let HOLD=[]; const holdClear=()=>{ HOLD.forEach(q=>{ if(MU.geo.groups[q.gi].materialIndex===1) setMat(q,0); }); HOLD=[]; };
-function endPlay(){ if(!PLAY) return; const p=PLAY; PLAY=null; applyPose({},1); updateRig(); contrU.value=0;
+function endPlay(){ if(!PLAY) return; const p=PLAY; PLAY=null; applyPose({},1); updateRig(); contrU.value=0; xrOff(p.xr);
   G.path.visible=p.path; G.lab.visible=p.labs; document.getElementById('labels').style.display=p.labs?'':'none'; if(curId) paintMus(curId); HOLD=p.info.parts.filter(q=>(q.sg===p.sg||q.sg===0)&&MU.geo.groups[q.gi].materialIndex!==1); HOLD.forEach(q=>setMat(q,1)); if(BV) bvApply(); }
 document.getElementById('nowBone').addEventListener('click',()=>{ if(BV) bvOff(); else if(attInfo){ bvOn(attInfo); const b=new THREE.Box3(); ATTP.forEach(a=>b.expandByPoint(a.rest)); if(!b.isEmpty()){ b.expandByScalar(0.04); focusBox(b); } } });
 document.getElementById('nowAgain').addEventListener('click',()=>{ if(typeof nervCur!=='undefined'&&nervCur&&+nowEl.dataset.idx<0){ npPlay(nervCur); return; } const info=MUSC[+nowEl.dataset.idx]; if(info) play(info,+nowEl.dataset.sg||1); });
@@ -1518,7 +1523,7 @@ function romExit(){ romOff(); setHash(window.currentRoot()||''); const c=window.
 function romSet(a){ if(!ROM) return; const R=ROMBY[ROM.key]; a=Math.max(0,Math.min(R.max,Math.round(a))); ROM.a=a; applyPose(R.pose(a),1); updateRig(); contrU.value=R.max?a/R.max:0;
   const on=new Set(); R.list.forEach(x=>{ if(a>=x.from||!a&&!x.from) x.infos.forEach(i=>on.add(i)); });
   const anti=new Set(a>0?R.anti:[]);
-  musLabs.clear(); MUSC.forEach(info=>{ const act=on.has(info), st=!act&&anti.has(info); info.parts.forEach(p=>{ const sd=R.ax||p.sg>=0; let mi=sd&&act?2:sd&&st?7:0; if(ROMMV==='none') mi=3; else if(ROMMV==='act'&&mi!==2&&mi!==7) mi=3; setMat(p,mi); });
+  musLabs.clear(); MUSC.forEach(info=>{ const act=on.has(info), st=!act&&anti.has(info); info.parts.forEach(p=>{ const sd=R.ax||p.sg>=0; let mi=sd&&act?2:sd&&st?7:0; if(ROMMV==='none') mi=3; else if(ROMMV==='act'&&mi!==2&&mi!==7) mi=8; setMat(p,mi); });
     if(act||st&&ROMMV!=='none'){ const p=info.parts.find(q=>q.sg>0)||info.parts[0]; musLabs.add(mkLabel(shortNm(info),'dim mus'+(st?' str':''),p.c)); } });
   arthUpd(a); if(typeof ligTension==='function') ligTension(ROM.key,a/R.max); const el=document.getElementById('romDeg'); if(el) el.textContent=a+'°'; const sl=document.getElementById('romSl'); if(sl&&+sl.value!==a) sl.value=a;
   document.querySelectorAll('#romList li').forEach(li=>li.classList.toggle('on',a>=+li.dataset.from));
@@ -2381,7 +2386,7 @@ const ray=new THREE.Raycaster(), ptr=new THREE.Vector2(); let hoverReq=false, la
 function pick(ev){ const r=renderer.domElement.getBoundingClientRect();
   ptr.set(((ev.clientX-r.left)/r.width)*2-1, -((ev.clientY-r.top)/r.height)*2+1); ray.setFromCamera(ptr,camera);
   const targets=[]; if(G.nerve.visible) targets.push(...nervPickR.children); if(G.mus.visible) targets.push(musMesh); if(G.bone.visible) targets.push(boneMesh); if(orgMesh&&sysM.some(m=>m.visible)) targets.push(orgMesh); if(G.skin.visible) targets.push(skin); const lh=G.lig&&G.lig.visible?ray.intersectObjects(LIGM,false)[0]:null;
-  const hits=ray.intersectObjects(targets,false).filter(h=>!(h.object===musMesh&&h.face&&h.face.materialIndex===3)&&!(h.object===orgMesh&&h.face&&!orgMesh.material[h.face.materialIndex].visible)); { const h0=hits.find(x=>x.object!==skin); if(lh&&(!h0||lh.distance<=h0.distance+0.002)) return {id:null, what:'lig', lig:lh.object.userData.lig, sg:lh.object.userData.sg, pt:lh.point}; } if(!hits.length){ if(G.pn.visible){ const nh=ray.intersectObjects(nervPick.children,false)[0]; if(nh) return {id:null, what:'nerve', nid:nh.object.userData.nerve}; } return null; }
+  const hits=ray.intersectObjects(targets,false).filter(h=>!(h.object===musMesh&&h.face&&(h.face.materialIndex===3||h.face.materialIndex===8))&&!(h.object===orgMesh&&h.face&&!orgMesh.material[h.face.materialIndex].visible)); { const h0=hits.find(x=>x.object!==skin); if(lh&&(!h0||lh.distance<=h0.distance+0.002)) return {id:null, what:'lig', lig:lh.object.userData.lig, sg:lh.object.userData.sg, pt:lh.point}; } if(!hits.length){ if(G.pn.visible){ const nh=ray.intersectObjects(nervPick.children,false)[0]; if(nh) return {id:null, what:'nerve', nid:nh.object.userData.nerve}; } return null; }
   if(G.pn.visible){ const nh=ray.intersectObjects(nervPick.children,false)[0]; if(nh&&(nh.distance<=hits[0].distance+0.02||(hits[0].object===skin&&nh.distance-hits[0].distance<0.06))) return {id:null, what:'nerve', nid:nh.object.userData.nerve}; }
   const oh=hits.find(x=>x.object===orgMesh); if(oh&&(hits[0].object===orgMesh||hits[0].object===skin&&oh.distance-hits[0].distance<0.25)) return {id:null, what:'org', oi:orgOfFace(oh.faceIndex)};
   const hit=hits[0]; if(hit.object.userData.root) return {id:hit.object.userData.root, what:'root'};
