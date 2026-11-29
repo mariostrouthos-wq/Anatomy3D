@@ -206,7 +206,7 @@
   ['她从梯子上摔下。双臂活动正常，双腿完全不能动，肚脐以下没有任何感觉。','肚脐是 T10 皮节：T10 平面损伤。']
  ],
  pracBtn:'🩺 练习', pracTip:'临床练习：损伤模拟、临床病例、三维测验和特殊检查',
- stTab:'检查', stReg:'部位', stAll:'全部部位', stSearch:'搜索检查或病症', stNone:'没有匹配的检查。', stFor:'用于：', stHow:'操作方法', stPos:'阳性表现', stEvH:'诊断价值', stNoEv:'没有可靠的敏感度和特异度数据。请结合其他检查结果使用。', stSnSp:'Sn：敏感度，Sp：特异度（来自所引研究，随人群不同而变化）。Sn 高：阴性结果有助于排除（SnNout）。Sp 高：阳性结果有助于确诊（SpPin）。LR+ 大于 5、LR− 小于 0.2 会显著改变概率。', st3D:'在三维模型中（点击查看）：', stDisc:'任何单项检查都不能独立确诊。请结合病史和其他检查。', stRel:'临床检查', stRhb:'康复方案', pracH:'临床练习',
+ stVid:'视频', stVidT:'在 YouTube 上观看此检查的视频', stTab:'检查', stReg:'部位', stAll:'全部部位', stSearch:'搜索检查或病症', stNone:'没有匹配的检查。', stFor:'用于：', stHow:'操作方法', stPos:'阳性表现', stEvH:'诊断价值', stNoEv:'没有可靠的敏感度和特异度数据。请结合其他检查结果使用。', stSnSp:'Sn：敏感度，Sp：特异度（来自所引研究，随人群不同而变化）。Sn 高：阴性结果有助于排除（SnNout）。Sp 高：阳性结果有助于确诊（SpPin）。LR+ 大于 5、LR− 小于 0.2 会显著改变概率。', st3D:'在三维模型中（点击查看）：', stDisc:'任何单项检查都不能独立确诊。请结合病史和其他检查。', stRel:'临床检查', stRhb:'康复方案', pracH:'临床练习',
  qzTab:'在 3D 中找', qzAsk:'指出这块肌肉：{0}', qzHint:'在模型上点击它；需要时旋转身体。', qzReg:'区域', qzN:'第 {0} 题',
  qzRight:'正确！这是{0}。', qzNo:'不对，这是{0}。', qzShowMe:'告诉我', qzShown:'高亮的就是{0}。', qzNext:'下一块肌肉 ▶', qzNone:'该区域没有肌肉。',
  prgH:'📈 我的进度', prgOk:'答对', prgLearnt:'已掌握', prgSolved:'已解决', prgDue:'现在需要复习：{0}', prgWrongOnly:'只练我答错的',

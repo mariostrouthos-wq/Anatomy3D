@@ -535,3 +535,5 @@ body.pat .lab.seclab{font-size:13px}
 .realc .realax{margin:4px;color:#b9c4d0}
 body.mob .realc{top:62px;width:min(62%,360px)}
 body.mob .realc.big{width:calc(100% - 24px)}
+
+.st-hh{display:flex;align-items:center;justify-content:space-between;gap:8px}.st-vid{display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border-radius:999px;background:#d93025;color:#fff!important;font-size:13px;font-weight:700;text-decoration:none;text-transform:none;letter-spacing:0;white-space:nowrap;min-height:32px}.st-vid:active{transform:scale(.96)}
