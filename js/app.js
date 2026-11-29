@@ -1179,7 +1179,7 @@ const STESTS=[
  ['slump','lb',['n:sci','n:tib','r:L5','r:S1'],'back',.84,.83,'Majlesi 2008'],['pkb','lb',['n:fem','r:L2','r:L3','r:L4'],'front'],
  ['sij','lb',['j:si'],'back',.91,.78,'Laslett 2005'],['faber','hip',['j:hip','j:si','m:Λαγόνιος'],'front'],
  ['fadir','hip',['j:hip','m:Λαγόνιος','m:Μείζων ψοΐτης'],'front'],['thom','hip',['m:Λαγόνιος','m:Μείζων ψοΐτης','m:Ορθός μηριαίος'],'front'],
- ['ober','hip',['m:Τείνων την πλατεία περιτονία','m:Μέσος γλουτιαίος'],'side'],['tren','hip',['m:Μέσος γλουτιαίος','m:Ελάχιστος γλουτιαίος','n:sgl'],'back',.73,.77,'Bird 2001'],
+ ['ober','hip',['m:Τείνων την πλατεία περιτονία','m:Μέσος γλουτιαίος'],'side'],['tren','hip',['m:Μέσος γλουτιαίος','m:Μικρός γλουτιαίος','n:sgl'],'back',.73,.77,'Bird 2001'],
  ['fair','hip',['m:Απιοειδής','n:sci'],'back',.88,.83,'Fishman 2002'],
  ['lach','kn',['j:kne'],'side',.85,.94,'Benjaminse 2006'],['adk','kn',['j:kne'],'side',.55,.92,'Benjaminse 2006'],['pivot','kn',['j:kne'],'side',.24,.98,'Benjaminse 2006'],
  ['pdk','kn',['j:kne','m:Ιγνυακός'],'side',.90,.99,'Rubinstein 1994'],['mcm','kn',['j:kne'],'front',.70,.71,'Hegedus 2007'],['thes','kn',['j:kne'],'front',.89,.97,'Karachalios 2005'],
@@ -1447,10 +1447,10 @@ const ROMS=[
  ['wr_ud','wr','ud',30,a=>({wr:[0,0,-a]}),'front',ARM.W,RX([[/^Ωλένιος καμπτήρας καρπού/],[/^Ωλένιος εκτείνων τον καρπό/]]),0,''],
  ['hip_flex','hip','flex',120,a=>({hip:[-a],kn:[a*0.9]}),'side',LEG.H,RX([[/^Μείζων ψοΐτης/],[/^Λαγόνιος$/],[/^Ορθός μηριαίος/],[/^Ραπτικός/],[/^Τείνων την πλατεία/],[/^Κτενίτης/]]),0,'hipFlex'],
  ['hip_ext','hip','ext',30,a=>({hip:[a]}),'side',LEG.H,RX([[/^Μέγας γλουτιαίος/],[/^Δικέφαλος μηριαίος – μακρά/],[/^Ημιτενοντώδης/],[/^Ημιυμενώδης/],[/^Μέγας προσαγωγός/]]),0,''],
- ['hip_abd','hip','abd',45,a=>({hip:[0,0,a]}),'front',LEG.H,RX([[/^Μέσος γλουτιαίος/],[/^Ελάχιστος γλουτιαίος/],[/^Τείνων την πλατεία/]]),0,''],
+ ['hip_abd','hip','abd',45,a=>({hip:[0,0,a]}),'front',LEG.H,RX([[/^Μέσος γλουτιαίος/],[/^Μικρός γλουτιαίος/],[/^Τείνων την πλατεία/]]),0,''],
  ['hip_add','hip','add',30,a=>({hip:[0,0,-a]}),'front',LEG.H,RX([[/^(Μακρός|Βραχύς|Μέγας|Ελάχιστος) προσαγωγός$/],[/^Ισχνός/],[/^Κτενίτης/]]),0,'hipAdd'],
  ['hip_er','hip','er',45,a=>({hip:[0,a]}),'front',LEG.H,RX([[/^Απιοειδής/],[/^(Έσω|Έξω) θυροειδής/],[/^(Άνω|Κάτω) δίδυμος/],[/^Τετράγωνος μηριαίος/],[/^Μέγας γλουτιαίος/],[/^Ραπτικός/]]),0,''],
- ['hip_ir','hip','ir',45,a=>({hip:[0,-a]}),'front',LEG.H,RX([[/^Ελάχιστος γλουτιαίος/],[/^Μέσος γλουτιαίος/],[/^Τείνων την πλατεία/]]),0,''],
+ ['hip_ir','hip','ir',45,a=>({hip:[0,-a]}),'front',LEG.H,RX([[/^Μικρός γλουτιαίος/],[/^Μέσος γλουτιαίος/],[/^Τείνων την πλατεία/]]),0,''],
  ['kn_flex','kn','flex',135,a=>({kn:[a]}),'side',LEG.K,RX([[/^Ιγνυακός/],[/^Δικέφαλος μηριαίος/],[/^Ημιτενοντώδης/],[/^Ημιυμενώδης/],[/^Γαστροκνήμιος/],[/^Ισχνός/],[/^Ραπτικός/]]),0,'knFlex'],
  ['kn_ext','kn','extf',135,a=>({kn:[135-a]}),'side',LEG.K,RX([[/^Ορθός μηριαίος/],[/^(Έξω|Έσω|Μέσος) πλατύς/],[/^Αρθρικός του γόνατος/]]),0,'fromFlex'],
  ['an_df','an','df',20,a=>({an:[-a]}),'side',LEG.A,RX([[/^Πρόσθιος κνημιαίος/],[/^Μακρός εκτείνων τον μεγάλο/],[/^Μακρός εκτείνων τους δακτύλους \(ποδιού\)/],[/^Τρίτος περονιαίος/]]),0,''],
@@ -1910,9 +1910,9 @@ const RHB_META=[
  ['lfus','lb',1,['Εγκάρσιος κοιλιακός','Πολυσχιδής','Μέγας γλουτιαίος','Μέσος γλουτιαίος'],['lahLf','bwhSpine'],[]],
  ['tha','hip',1,['Μέσος γλουτιαίος','Μέγας γλουτιαίος','Ορθός μηριαίος','Μείζων ψοΐτης','Τείνων την πλατεία περιτονία'],['bwhTha'],['tren']],
  ['hipoa','hip',0,['Μέσος γλουτιαίος','Μέγας γλουτιαίος','Λαγόνιος','Έξω πλατύς'],['cpgHipOA','oarsi','glad'],['faber','fadir','thom']],
- ['hipa','hip',1,['Μέσος γλουτιαίος','Ελάχιστος γλουτιαίος','Μέγας γλουτιαίος','Λαγόνιος','Μείζων ψοΐτης'],['uwHip'],['fadir','faber']],
+ ['hipa','hip',1,['Μέσος γλουτιαίος','Μικρός γλουτιαίος','Μέγας γλουτιαίος','Λαγόνιος','Μείζων ψοΐτης'],['uwHip'],['fadir','faber']],
  ['ham','hip',0,['Δικέφαλος μηριαίος','Ημιτενοντώδης','Ημιυμενώδης','Μέγας γλουτιαίος'],['cpgHam'],[]],
- ['gtps','hip',0,['Μέσος γλουτιαίος','Ελάχιστος γλουτιαίος','Τείνων την πλατεία περιτονία','Μέγας γλουτιαίος'],['leap'],['tren','ober']],
+ ['gtps','hip',0,['Μέσος γλουτιαίος','Μικρός γλουτιαίος','Τείνων την πλατεία περιτονία','Μέγας γλουτιαίος'],['leap'],['tren','ober']],
  ['fai','hip',0,['Μέσος γλουτιαίος','Μέγας γλουτιαίος','Λαγόνιος','Μείζων ψοΐτης','Εγκάρσιος κοιλιακός'],['warwick'],['fadir','faber']],
  ['groin','hip',0,['Μακρός προσαγωγός','Βραχύς προσαγωγός','Ισχνός','Έσω λοξός κοιλιακός','Εγκάρσιος κοιλιακός'],['holmich'],[]],
  ['hipfx','hip',1,['Μέσος γλουτιαίος','Μέγας γλουτιαίος','Ορθός μηριαίος','Έσω πλατύς'],['cpgHipFx'],[]],
@@ -2407,7 +2407,7 @@ const lyP=document.getElementById('layers'), lnP=document.getElementById('listen
 /* ================= 13δ. Στρώσεις (ξεφλούδισμα) και τομές ================= */
 // Στρώσεις ανάτομης (όπως σε άτλαντα ανατομής): 1 επιφανειακοί, 2 μέσοι, 3 εν τω βάθει
 const LAYR=[
- [3,/πτερυγοειδής|Βελονογλωσσικός|Υπερωογλωσσικός|Αναβολέως|Τείνων το τύμπανο|Υποπλεύριοι|Εν τω βάθει εγκάρσιος|Σφιγκτήρας της ουρήθρας|Αρθρικός|φάρυγγα|φαρυγγικός|μεσόστεο|Προσαγωγός του αντίχειρα|Προσαγωγός του μεγάλου|Βραχύς καμπτήρας του μεγάλου|Βραχύς καμπτήρας του μικρού δακτύλου \(ποδιού\)|Αντιθετικός του μικρού δακτύλου \(ποδιού\)|Οπίσθιος κνημιαίος|Μακρός καμπτήρας των δακτύλων|Μακρός καμπτήρας του μεγάλου|Ιγνυακός|Ελάχιστος γλουτιαίος|Έξω θυροειδής|Εν τω βάθει καμπτήρας|Μακρός καμπτήρας του αντίχειρα|Τετράγωνος πρηνιστής|Υπτιαστής|Εκτείνων τον δείκτη|Υποπλάτιος|Λαγονοπλευρικός|Λογγίσσιμος|Ακανθώδης|Ημιακανθώδης (θώρακα|τραχήλου)|Πολυσχιδής|Στροφείς|Μεσακάνθιοι|μεσεγκάρσιοι|ανελκτήρες των πλευρών|οπίσθιος ορθός κεφαλής|λοξός κεφαλής|Τετράγωνος οσφυϊκός|Εγκάρσιος κοιλιακός|Έσω μεσοπλεύριοι|Εσώτατοι|Εγκάρσιος θωρακικός|Διάφραγμα|ψοΐτης|Λαγόνιος|Ηβοκοκκυγικός|Ηβοορθικός|Λαγονοκοκκυγικός|Κοκκυγικός|Στερνοθυρεοειδής|Θυρεοϋοειδής|Γενειοϋοειδής|Γενειογλωσσικός|Υογλωσσικός|Μακρός κεφαλής|Μακρός τραχήλου|ορθός κεφαλής|κρικο|Κρικο|αρυταινοειδής|Θυρεοαρυταινοειδής|Αρυεπιγλωττιδικός|Φωνητικός|υπερώιο|σταφυλής|οφθαλμού|άνω βλεφάρου/],
+ [3,/πτερυγοειδής|Βελονογλωσσικός|Υπερωογλωσσικός|Αναβολέως|Τείνων το τύμπανο|Υποπλεύριοι|Εν τω βάθει εγκάρσιος|Σφιγκτήρας της ουρήθρας|Αρθρικός|φάρυγγα|φαρυγγικός|μεσόστεο|Προσαγωγός του αντίχειρα|Προσαγωγός του μεγάλου|Βραχύς καμπτήρας του μεγάλου|Βραχύς καμπτήρας του μικρού δακτύλου \(ποδιού\)|Αντιθετικός του μικρού δακτύλου \(ποδιού\)|Οπίσθιος κνημιαίος|Μακρός καμπτήρας των δακτύλων|Μακρός καμπτήρας του μεγάλου|Ιγνυακός|Μικρός γλουτιαίος|Έξω θυροειδής|Εν τω βάθει καμπτήρας|Μακρός καμπτήρας του αντίχειρα|Τετράγωνος πρηνιστής|Υπτιαστής|Εκτείνων τον δείκτη|Υποπλάτιος|Λαγονοπλευρικός|Λογγίσσιμος|Ακανθώδης|Ημιακανθώδης (θώρακα|τραχήλου)|Πολυσχιδής|Στροφείς|Μεσακάνθιοι|μεσεγκάρσιοι|ανελκτήρες των πλευρών|οπίσθιος ορθός κεφαλής|λοξός κεφαλής|Τετράγωνος οσφυϊκός|Εγκάρσιος κοιλιακός|Έσω μεσοπλεύριοι|Εσώτατοι|Εγκάρσιος θωρακικός|Διάφραγμα|ψοΐτης|Λαγόνιος|Ηβοκοκκυγικός|Ηβοορθικός|Λαγονοκοκκυγικός|Κοκκυγικός|Στερνοθυρεοειδής|Θυρεοϋοειδής|Γενειοϋοειδής|Γενειογλωσσικός|Υογλωσσικός|Μακρός κεφαλής|Μακρός τραχήλου|ορθός κεφαλής|κρικο|Κρικο|αρυταινοειδής|Θυρεοαρυταινοειδής|Αρυεπιγλωττιδικός|Φωνητικός|υπερώιο|σταφυλής|οφθαλμού|άνω βλεφάρου/],
  [2,/Ημιυμενώδης|Δικέφαλος μηριαίος – βραχεία|Μέσος πλατύς|Βραχύς προσαγωγός|Μέγας προσαγωγός|Ελάχιστος προσαγωγός|Κτενίτης|Μέσος γλουτιαίος|Απιοειδής|δίδυμος|Έσω θυροειδής|Τετράγωνος μηριαίος|Υποκνημίδιος|Πελματικός|Τρίτος περονιαίος|Μακρός εκτείνων τον μεγάλο|Τετράγωνος πελματικός|σκωληκοειδής \(ποδιού\)|Επιπολής καμπτήρας των δακτύλων|Βραχιόνιος$|Κορακοβραχιόνιος|Τρικέφαλος βραχιόνιος – έσω|Μακρός απαγωγός του αντίχειρα|εκτείνων τον αντίχειρα|Αντιθετικός του αντίχειρα|Αντιθετικός του μικρού δακτύλου \(χεριού\)|Σκωληκοειδείς \(χεριού\)|Υπερακάνθιος|Υπακάνθιος|Ελάσσων στρογγύλος|Ελάσσων θωρακικός|Υποκλείδιος|ρομβοειδής|Ανελκτήρας της ωμοπλάτης|οπίσθιος οδοντωτός|Σπληνοειδής|Ημιακανθώδης κεφαλής|Έσω λοξός κοιλιακός|Έξω μεσοπλεύριοι|Στερνοϋοειδής|Ωμοϋοειδής|Διγάστορας|Βελονοϋοειδής|Μυλοϋοειδής|σκαληνός|Βυκανητής/],
  [1,/./]];
 const layerByName=n=>{ for(const [l,re] of LAYR) if(re.test(n)) return l; return 1; };
@@ -2466,7 +2466,7 @@ const COMP=[['armA',/^(Δικέφαλος βραχιόνιος|Βραχιόνι�
  ['faP',/^(Βραχιονοκερκιδικός|Μακρός κερκιδικός εκτείνων|Βραχύς κερκιδικός εκτείνων|Ωλένιος εκτείνων|Εκτείνων τους δακτύλους|Εκτείνων τον μικρό|Εκτείνων τον δείκτη|Υπτιαστής|Μακρός απαγωγός του αντίχειρα|Βραχύς εκτείνων τον αντίχειρα|Μακρός εκτείνων τον αντίχειρα)/],
  ['then',/^(Βραχύς απαγωγός του αντίχειρα|Βραχύς καμπτήρας του αντίχειρα|Αντιθετικός του αντίχειρα)/],['hyp',/μικρού δακτύλου \(χεριού\)$/],
  ['rot',/^(Υπερακάνθιος|Υπακάνθιος|Ελάσσων στρογγύλος|Υποπλάτιος)$/],
- ['glu',/^(Μέγας γλουτιαίος|Μέσος γλουτιαίος|Ελάχιστος γλουτιαίος|Τείνων την πλατεία|Απιοειδής|Έσω θυροειδής|Άνω δίδυμος|Κάτω δίδυμος|Τετράγωνος μηριαίος)/],
+ ['glu',/^(Μέγας γλουτιαίος|Μέσος γλουτιαίος|Μικρός γλουτιαίος|Τείνων την πλατεία|Απιοειδής|Έσω θυροειδής|Άνω δίδυμος|Κάτω δίδυμος|Τετράγωνος μηριαίος)/],
  ['thA',/^(Ορθός μηριαίος|Έξω πλατύς|Έσω πλατύς|Μέσος πλατύς|Ραπτικός|Λαγόνιος|Μείζων ψοΐτης)/],['thM',/^(Κτενίτης|Μακρός προσαγωγός|Βραχύς προσαγωγός|Μέγας προσαγωγός|Ελάχιστος προσαγωγός|Ισχνός|Έξω θυροειδής)/],
  ['thP',/^(Δικέφαλος μηριαίος|Ημιτενοντώδης|Ημιυμενώδης)/],['lgA',/^(Πρόσθιος κνημιαίος|Μακρός εκτείνων τους δακτύλους|Μακρός εκτείνων τον μεγάλο|Τρίτος περονιαίος)/],
  ['lgL',/^(Μακρός περονιαίος|Βραχύς περονιαίος)/],['lgS',/^(Γαστροκνήμιος|Υποκνημίδιος|Πελματικός)/],['lgD',/^(Ιγνυακός|Οπίσθιος κνημιαίος|Μακρός καμπτήρας των δακτύλων|Μακρός καμπτήρας του μεγάλου)/],
@@ -2626,7 +2626,7 @@ function secImage(SG,n,c,O,U,V,fine){ const t0=performance.now();
   const W=Math.ceil((u1-u0)/cs)+12, H=Math.ceil((v1-v0)/cs)+12, N=W*H;
   const bone=new Uint8Array(N), org=new Uint8Array(N), lab=new Int32Array(N); let body; if(SKS.length) body=bodyMask(SKS,W,H,u0,v0,cs); else { body=new Uint8Array(N); body.fill(1); }
   if(BS.length) rasSegs(BS,bone,W,H,u0,v0,cs); const orgL=new Int16Array(N); OG.forEach(([i,sg])=>rasSegs(sg,orgL,W,H,u0,v0,cs,i+1)); for(let i=0;i<N;i++) if(orgL[i]&&!bone[i]) org[i]=1;
-  const names=[], nIx=new Map(); [...SG.keys()].forEach(gi=>{ const nm=GROUP2PART[gi].info.name; let j=nIx.get(nm); if(j==null){ j=names.length; names.push(nm); nIx.set(nm,j); } secLoops(SG.get(gi)).forEach(L=>rasLoop(L,lab,W,H,u0,v0,cs,j+1)); }); // ένας μυς = μία περιοχή, ακόμη κι αν έχει πολλά κομμάτια
+  const names=[], nIx=new Map(); const keyN=[]; [...SG.keys()].forEach(gi=>{ const pt=GROUP2PART[gi], nm=pt.info.name, ky=nm+'|'+pt.sg; let j=nIx.get(ky); if(j==null){ j=names.length; names.push(nm); keyN.push(ky); nIx.set(ky,j); } secLoops(SG.get(gi)).forEach(L=>rasLoop(L,lab,W,H,u0,v0,cs,j+1)); }); // ένας μυς = μία περιοχή, ακόμη κι αν έχει πολλά κομμάτια
   for(let i=0;i<N;i++){ if(bone[i]||org[i]) lab[i]=0; if(!SKS.length&&!lab[i]&&!bone[i]) body[i]=0; }
   // απόσταση από το δέρμα: δέρμα ~1,5 mm, υποδόριο λίπος ~7 mm όπου οι μύες δεν «φουσκώνουν»
   const outM=new Uint8Array(N); for(let i=0;i<N;i++) outM[i]=body[i]?0:1;
@@ -2654,7 +2654,13 @@ function secImage(SG,n,c,O,U,V,fine){ const t0=performance.now();
     img[o]=cc[0]; img[o+1]=cc[1]; img[o+2]=cc[2]; img[o+3]=255; tis[i]=t; }
   { const b=new Uint8Array(img); for(let y=1;y<H-1;y++) for(let x=1;x<W-1;x++){ const i=y*W+x; if(!img[i*4+3]) continue; for(let ch=0;ch<3;ch++){ let sm=0,w=0; for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++){ const j=(i+dy*W+dx)*4; if(!img[j+3]) continue; const k=(dx||dy)?1:4; sm+=img[j+ch]*k; w+=k; } b[i*4+ch]=sm/w; } } img.set(b); }
   { const A=new Uint8Array(N); for(let i=0;i<N;i++) A[i]=img[i*4+3]; for(let y=1;y<H-1;y++) for(let x=1;x<W-1;x++){ const i=y*W+x; img[i*4+3]=(A[i]*4+A[i-1]*2+A[i+1]*2+A[i-W]*2+A[i+W]*2+A[i-W-1]+A[i-W+1]+A[i+W-1]+A[i+W+1])/16; } } // απαλές (anti-aliased) άκρες και περίγραμμα σώματος
-  return {img,tis,W,H,u0,v0,cs,ms:Math.round(performance.now()-t0)}; }
+  // θέση ονόματος: το «πιο εσωτερικό» σημείο κάθε μυός (μέγιστη απόσταση από το όριό του), όχι το κέντρο του περιγράμματος που μπορεί να πέσει έξω από τον μυ (π.χ. ημισεληνοειδής μικρός γλουτιαίος πάνω στο λαγόνιο)
+  const lp={}; { const D=new Float32Array(N), INF=1e9; for(let i=0;i<N;i++){ const L=lab[i], x=i%W; D[i]=(!L||x===0||x===W-1||i<W||i>=N-W||lab[i-1]!==L||lab[i+1]!==L||lab[i-W]!==L||lab[i+W]!==L)?0:INF; }
+    for(let i=W+1;i<N;i++){ if(D[i]) D[i]=Math.min(D[i],D[i-1]+1,D[i-W]+1,D[i-W-1]+1.414,D[i-W+1]+1.414); }
+    for(let i=N-W-2;i>=0;i--){ if(D[i]) D[i]=Math.min(D[i],D[i+1]+1,D[i+W]+1,D[i+W+1]+1.414,D[i+W-1]+1.414); }
+    const best=new Float32Array(names.length), bi=new Int32Array(names.length).fill(-1); for(let i=0;i<N;i++){ const L=lab[i]; if(L&&D[i]>best[L-1]){ best[L-1]=D[i]; bi[L-1]=i; } }
+    keyN.forEach((k,j)=>{ if(bi[j]>=0) lp[k]=[u0+(bi[j]%W+0.5)*cs, v0+(((bi[j]/W)|0)+0.5)*cs, best[j]*cs]; }); }
+  return {img,tis,W,H,u0,v0,cs,lp,ms:Math.round(performance.now()-t0)}; }
 
 let secFT=0; function secOutline(){ clearTimeout(secOT); clearTimeout(secFT); secOT=setTimeout(()=>{ secOutlineNow(false); secFT=setTimeout(()=>secOutlineNow(true),COARSE?450:300); },COARSE?140:60); } // πρόχειρη όσο σύρετε, υψηλή ανάλυση μόλις σταματήσετε
 function secOutlineNow(fine){ secLabs.clear(); secLine.visible=false; secFill.visible=false; if(!clipOn||!G.mus.visible||PLAY||ROM) return;
@@ -2669,14 +2675,14 @@ function secOutlineNow(fine){ secLabs.clear(); secLine.visible=false; secFill.vi
       pts[0].add(off); pts[1].add(off); P.push(pts[0].x,pts[0].y,pts[0].z,pts[1].x,pts[1].y,pts[1].z);
       const L=pts[0].distanceTo(pts[1]), info=part.info, sg=part.sg, key=info.name+'|'+sg; let o=acc.get(key); if(!o) acc.set(key,o={info,sg,l:0,x:0,y:0,z:0}); o.l+=L; o.x+=(pts[0].x+pts[1].x)/2*L; o.y+=(pts[0].y+pts[1].y)/2*L; o.z+=(pts[0].z+pts[1].z)/2*L; } });
   const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(P,3)); secLine.geometry.dispose(); secLine.geometry=g; secLine.visible=P.length>0;
-  { const R=secImage(SG,n,c,O,U,V,fine); if(R){ const {img,W,H,u0,v0,cs}=R, o2=n.clone().multiplyScalar(-0.0006), u1=u0+W*cs, v1=v0+H*cs;
+  let secLP=null; { const R=secImage(SG,n,c,O,U,V,fine); if(R){ secLP=R.lp; const {img,W,H,u0,v0,cs}=R, o2=n.clone().multiplyScalar(-0.0006), u1=u0+W*cs, v1=v0+H*cs;
       const pt=(u,v)=>[O.x+U.x*u+V.x*v+o2.x,O.y+U.y*u+V.y*v+o2.y,O.z+U.z*u+V.z*v+o2.z];
       const fg=new THREE.BufferGeometry(); fg.setAttribute('position',new THREE.Float32BufferAttribute([...pt(u0,v0),...pt(u1,v0),...pt(u1,v1),...pt(u0,v1)],3));
       fg.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,1,0,1,1,0,1],2)); fg.setAttribute('normal',new THREE.Float32BufferAttribute(Array(4).fill([-n.x,-n.y,-n.z]).flat(),3)); fg.setIndex([0,1,2,0,2,3]);
       const tx2=new THREE.DataTexture(img,W,H); tx2.colorSpace=THREE.SRGBColorSpace; tx2.magFilter=tx2.minFilter=THREE.LinearFilter; tx2.needsUpdate=true;
       if(secFillM.map&&secFillM.map!==secTex) secFillM.map.dispose(); secFillM.map=tx2; const tt=new THREE.DataTexture(R.tis,W,H,THREE.RedFormat); tt.magFilter=tt.minFilter=THREE.NearestFilter; tt.needsUpdate=true; if(secTis.value) secTis.value.dispose(); secTis.value=tt; secFill.geometry.dispose(); secFill.geometry=fg; secFill.visible=true; secLine.visible=false; } }
   const L=[...acc.values()].filter(o=>o.l>0.012).sort((a,b)=>b.l-a.l).slice(0,COARSE?10:18);
-  L.forEach(o=>{ const q=new THREE.Vector3(o.x/o.l,o.y/o.l,o.z/o.l).add(off); secLabs.add(mkLabel(shortNm(o.info),'mus seclab',q)); });
+  L.forEach(o=>{ const P2=secLP&&secLP[o.info.name+'|'+o.sg]; const q=P2?O.clone().addScaledVector(U,P2[0]).addScaledVector(V,P2[1]).add(off):new THREE.Vector3(o.x/o.l,o.y/o.l,o.z/o.l).add(off); secLabs.add(mkLabel(shortNm(o.info),'mus seclab',q)); });
   if(window.v3dWake) v3dWake(); }
 const mbox=MU.info.map(p=>{ const b=new THREE.Box3(), q=new THREE.Vector3(), a=MU.geo.attributes.position; for(let v=p.v0;v<p.v0+p.vn;v+=3) b.expandByPoint(q.fromBufferAttribute(a,v)); return b; });
 function cutMuscles(m,v){ const ax=m==='ax'?'y':m==='sag'?'x':'z', out=new Set(); MUSC.forEach(info=>{ if(info.parts.some(p=>{ const b=mbox[p.gi]; return b.min[ax]<v&&b.max[ax]>v&&MU.geo.index.array[MU.info[p.gi].i0]!==MU.geo.index.array[MU.info[p.gi].i0+1]; })) out.add(info.nm.split(' (')[0]); }); return [...out]; }
