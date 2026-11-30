@@ -2114,3 +2114,139 @@
 2114	Nervos clúnios médios
 2115	Nervo sural
 2116	Nervo acessório (XI)
+2117	1º lumbrical (mão)
+2118	2º lumbrical (mão)
+2119	3º lumbrical (mão)
+2120	4º lumbrical (mão)
+2121	1º interósseo palmar (mão)
+2122	2º interósseo palmar (mão)
+2123	3º interósseo palmar (mão)
+2124	1º interósseo dorsal (mão)
+2125	2º interósseo dorsal (mão)
+2126	3º interósseo dorsal (mão)
+2127	4º interósseo dorsal (mão)
+2128	Ulnar (ramo profundo)
+2129	Flexão da MCF e extensão das IF do indicador
+2130	Flexão da MCF e extensão das IF do dedo médio
+2131	Flexão da MCF e extensão das IF do anelar
+2132	Flexão da MCF e extensão das IF do dedo mínimo
+2133	Adução do indicador em direção ao dedo médio; auxilia a flexão MCF e a extensão IF
+2134	Adução do anelar em direção ao dedo médio; auxilia a flexão MCF e a extensão IF
+2135	Adução do dedo mínimo em direção ao dedo médio; auxilia a flexão MCF e a extensão IF
+2136	Abdução do indicador (radial); estabiliza o indicador na pinça com o polegar
+2137	Desvio radial do dedo médio; auxilia a flexão MCF e a extensão IF
+2138	Desvio ulnar do dedo médio; auxilia a flexão MCF e a extensão IF
+2139	Abdução do anelar (ulnar); auxilia a flexão MCF e a extensão IF
+2140	Lado radial do tendão do flexor profundo para o indicador
+2141	Lado radial da expansão extensora do indicador
+2142	Lado radial do tendão do flexor profundo para o dedo médio
+2143	Lado radial da expansão extensora do dedo médio
+2144	Lados adjacentes dos tendões do flexor profundo para o médio e o anelar (duas cabeças)
+2145	Lado radial da expansão extensora do anelar
+2146	Lados adjacentes dos tendões do flexor profundo para o anelar e o mínimo (duas cabeças)
+2147	Lado radial da expansão extensora do dedo mínimo
+2148	Lado ulnar do 2º metacarpo
+2149	Lado ulnar da falange proximal e da expansão extensora do indicador
+2150	Lado radial do 4º metacarpo
+2151	Lado radial da falange proximal e da expansão extensora do anelar
+2152	Lado radial do 5º metacarpo
+2153	Lado radial da falange proximal e da expansão extensora do dedo mínimo
+2154	Faces adjacentes do 1º e do 2º metacarpos (duas cabeças)
+2155	Lado radial da falange proximal e da expansão extensora do indicador
+2156	Faces adjacentes do 2º e do 3º metacarpos (duas cabeças)
+2157	Lado radial da falange proximal e da expansão extensora do dedo médio
+2158	Faces adjacentes do 3º e do 4º metacarpos (duas cabeças)
+2159	Lado ulnar da falange proximal e da expansão extensora do dedo médio
+2160	Faces adjacentes do 4º e do 5º metacarpos (duas cabeças)
+2161	Lado ulnar da falange proximal e da expansão extensora do anelar
+2162	Depressor do supercílio
+2163	Abaixa a extremidade medial do supercílio (franzir, expressão de raiva)
+2164	Parte nasal do frontal, perto do ligamento palpebral medial
+2165	Pele da extremidade medial do supercílio
+2166	Temporoparietal
+2167	Tensiona a aponeurose epicraniana e eleva ligeiramente o pavilhão auricular
+2168	Fáscia temporal acima e à frente da orelha
+2169	Borda lateral da aponeurose epicraniana
+2170	Longitudinal superior da língua
+2171	Encurta a língua e curva a ponta e as margens laterais para cima
+2172	Camada fibrosa submucosa perto da epiglote e septo lingual
+2173	Margens e ponta da língua
+2174	Longitudinal inferior da língua
+2175	Encurta a língua e abaixa a ponta
+2176	Raiz da língua e corpo do hioide
+2177	Ponta da língua
+2178	Transverso da língua
+2179	Estreita e alonga a língua (protrusão)
+2180	Septo lingual (septo fibroso mediano)
+2181	Tecido submucoso das margens laterais da língua
+2182	Vertical da língua
+2183	Achata e alarga a língua
+2184	Tecido submucoso do dorso da língua
+2185	Face inferior da língua
+2186	Maior da hélice
+2187	Tensiona a borda anterior da hélice (músculo vestigial)
+2188	Espinha da hélice
+2189	Borda anterior da hélice
+2190	Menor da hélice
+2191	Músculo vestigial sobre a raiz da hélice
+2192	Raiz da hélice
+2193	Raiz da hélice (parte anterior, onde cruza a concha)
+2194	Músculo do trago
+2195	Músculo vestigial do trago; pode estreitar ligeiramente o meato acústico externo
+2196	Face lateral do trago
+2197	Face lateral do trago (fibras verticais)
+2198	Músculo do antítrago
+2199	Músculo vestigial do antítrago
+2200	Face lateral do antítrago
+2201	Cauda da hélice e anti-hélice
+2202	Transverso da orelha
+2203	Músculo vestigial na face posterior (craniana) da orelha
+2204	Face craniana: eminência da concha
+2205	Face craniana: eminência da fossa escafoide
+2206	Oblíquo da orelha
+2207	Face craniana da concha
+2208	Face craniana: eminência da fossa triangular
+2209	Compressor da uretra
+2210	Comprime a uretra pela frente (continência urinária, sobretudo na mulher)
+2211	Ramo isquiopúbico
+2212	Face anterior da uretra (arco com o músculo do outro lado)
+2213	Esfíncter uretrovaginal (mulher)
+2214	Comprime a uretra e a vagina (continência urinária)
+2215	Faixa em torno da uretra e da vagina, com o músculo do outro lado
+2216	1º interósseo dorsal (pé)
+2217	Plantar lateral (ramo profundo)
+2218	Abdução medial do 2º dedo (em relação ao eixo do 2º dedo); flexão da MTF
+2219	Faces adjacentes do 1º e do 2º metatarsos (duas cabeças)
+2220	Lado medial da base da falange proximal do 2º dedo
+2221	2º interósseo dorsal (pé)
+2222	Abdução lateral do 2º dedo; flexão da MTF
+2223	Faces adjacentes do 2º e do 3º metatarsos (duas cabeças)
+2224	Lado lateral da base da falange proximal do 2º dedo
+2225	3º interósseo dorsal (pé)
+2226	Abdução lateral do 3º dedo; flexão da MTF
+2227	Faces adjacentes do 3º e do 4º metatarsos (duas cabeças)
+2228	Lado lateral da base da falange proximal do 3º dedo
+2229	4º interósseo dorsal (pé)
+2230	Plantar lateral (ramo superficial)
+2231	Abdução lateral do 4º dedo; flexão da MTF
+2232	Faces adjacentes do 4º e do 5º metatarsos (duas cabeças)
+2233	Lado lateral da base da falange proximal do 4º dedo
+2234	Esternal (variante)
+2235	Nervo peitoral medial ou lateral, ou nervos intercostais
+2236	Variante anatômica (cerca de 5–8%) sem função clara; pode simular uma massa na mamografia
+2237	Esterno ou fáscia do peitoral maior / tendão do esternocleidomastóideo
+2238	Cartilagens costais 3–7 ou bainha do reto
+2239	Levantador da glândula tireoide (variante)
+2240	Ramo do nervo laríngeo externo (X) ou da alça cervical
+2241	Variante anatômica (cerca de 10–30%): faixa fibromuscular da tireoide ao hioide; relevante na cirurgia da tireoide
+2242	Istmo ou lobo piramidal da tireoide
+2243	Quarto fibular (variante)
+2244	Variante anatômica (cerca de 10–20%): auxilia a eversão e estabiliza o tornozelo lateral; pode causar dor ou simular ruptura do fibular curto na RM
+2245	Face posterior da fíbula (terço inferior) ou o fibular curto
+2246	Tróclea fibular do calcâneo
+2247	Sóleo acessório (variante)
+2248	Variante anatômica (cerca de 1–6%): auxilia a flexão plantar; aparece como massa na face medial do tornozelo e pode causar dor ao esforço
+2249	Face anterior do sóleo, ou fíbula / tíbia
+2250	Calcâneo, medial ao tendão de Aquiles
+2251	Epitrocleoancôneo (variante)
+2252	Variante anatômica (cerca de 10–30%) sobre o sulco do nervo ulnar; causa de compressão do nervo ulnar no cotovelo (síndrome do túnel cubital)

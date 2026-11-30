@@ -2114,3 +2114,139 @@
 2114	Nervi clunei medi
 2115	Nervo surale
 2116	Nervo accessorio (XI)
+2117	1° lombricale (mano)
+2118	2° lombricale (mano)
+2119	3° lombricale (mano)
+2120	4° lombricale (mano)
+2121	1° interosseo palmare (mano)
+2122	2° interosseo palmare (mano)
+2123	3° interosseo palmare (mano)
+2124	1° interosseo dorsale (mano)
+2125	2° interosseo dorsale (mano)
+2126	3° interosseo dorsale (mano)
+2127	4° interosseo dorsale (mano)
+2128	Ulnare (ramo profondo)
+2129	Flessione della MCF ed estensione delle IF dell'indice
+2130	Flessione della MCF ed estensione delle IF del medio
+2131	Flessione della MCF ed estensione delle IF dell'anulare
+2132	Flessione della MCF ed estensione delle IF del mignolo
+2133	Adduzione dell'indice verso il medio; aiuta la flessione MCF e l'estensione IF
+2134	Adduzione dell'anulare verso il medio; aiuta la flessione MCF e l'estensione IF
+2135	Adduzione del mignolo verso il medio; aiuta la flessione MCF e l'estensione IF
+2136	Abduzione dell'indice (radiale); stabilizza l'indice nella presa a pinza con il pollice
+2137	Deviazione radiale del medio; aiuta la flessione MCF e l'estensione IF
+2138	Deviazione ulnare del medio; aiuta la flessione MCF e l'estensione IF
+2139	Abduzione dell'anulare (ulnare); aiuta la flessione MCF e l'estensione IF
+2140	Lato radiale del tendine del flessore profondo per l'indice
+2141	Lato radiale dell'espansione estensoria dell'indice
+2142	Lato radiale del tendine del flessore profondo per il medio
+2143	Lato radiale dell'espansione estensoria del medio
+2144	Lati adiacenti dei tendini del flessore profondo per medio e anulare (due capi)
+2145	Lato radiale dell'espansione estensoria dell'anulare
+2146	Lati adiacenti dei tendini del flessore profondo per anulare e mignolo (due capi)
+2147	Lato radiale dell'espansione estensoria del mignolo
+2148	Lato ulnare del 2° metacarpo
+2149	Lato ulnare della falange prossimale e dell'espansione estensoria dell'indice
+2150	Lato radiale del 4° metacarpo
+2151	Lato radiale della falange prossimale e dell'espansione estensoria dell'anulare
+2152	Lato radiale del 5° metacarpo
+2153	Lato radiale della falange prossimale e dell'espansione estensoria del mignolo
+2154	Superfici adiacenti del 1° e del 2° metacarpo (due capi)
+2155	Lato radiale della falange prossimale e dell'espansione estensoria dell'indice
+2156	Superfici adiacenti del 2° e del 3° metacarpo (due capi)
+2157	Lato radiale della falange prossimale e dell'espansione estensoria del medio
+2158	Superfici adiacenti del 3° e del 4° metacarpo (due capi)
+2159	Lato ulnare della falange prossimale e dell'espansione estensoria del medio
+2160	Superfici adiacenti del 4° e del 5° metacarpo (due capi)
+2161	Lato ulnare della falange prossimale e dell'espansione estensoria dell'anulare
+2162	Depressore del sopracciglio
+2163	Abbassa l'estremità mediale del sopracciglio (aggrottare, espressione di rabbia)
+2164	Parte nasale del frontale, vicino al legamento palpebrale mediale
+2165	Cute dell'estremità mediale del sopracciglio
+2166	Temporoparietale
+2167	Tende l'aponeurosi epicranica e solleva leggermente il padiglione auricolare
+2168	Fascia temporale sopra e davanti all'orecchio
+2169	Margine laterale dell'aponeurosi epicranica
+2170	Longitudinale superiore della lingua
+2171	Accorcia la lingua e solleva la punta e i margini laterali
+2172	Strato fibroso sottomucoso vicino all'epiglottide e setto linguale
+2173	Margini e punta della lingua
+2174	Longitudinale inferiore della lingua
+2175	Accorcia la lingua e abbassa la punta
+2176	Radice della lingua e corpo dell'osso ioide
+2177	Punta della lingua
+2178	Trasverso della lingua
+2179	Restringe e allunga la lingua (protrusione)
+2180	Setto linguale (setto fibroso mediano)
+2181	Tessuto sottomucoso dei margini laterali della lingua
+2182	Verticale della lingua
+2183	Appiattisce e allarga la lingua
+2184	Tessuto sottomucoso del dorso della lingua
+2185	Faccia inferiore della lingua
+2186	Grande muscolo dell'elice
+2187	Tende il margine anteriore dell'elice (muscolo vestigiale)
+2188	Spina dell'elice
+2189	Margine anteriore dell'elice
+2190	Piccolo muscolo dell'elice
+2191	Muscolo vestigiale sulla radice dell'elice
+2192	Radice dell'elice
+2193	Radice dell'elice (parte anteriore, dove incrocia la conca)
+2194	Muscolo del trago
+2195	Muscolo vestigiale del trago; può restringere lievemente il meato acustico esterno
+2196	Faccia laterale del trago
+2197	Faccia laterale del trago (fibre verticali)
+2198	Muscolo dell'antitrago
+2199	Muscolo vestigiale dell'antitrago
+2200	Faccia laterale dell'antitrago
+2201	Coda dell'elice e antelice
+2202	Trasverso del padiglione auricolare
+2203	Muscolo vestigiale sulla faccia posteriore (craniale) del padiglione
+2204	Faccia craniale: eminenza della conca
+2205	Faccia craniale: eminenza della fossa scafoidea
+2206	Obliquo del padiglione auricolare
+2207	Faccia craniale della conca
+2208	Faccia craniale: eminenza della fossa triangolare
+2209	Compressore dell'uretra
+2210	Comprime l'uretra anteriormente (continenza urinaria, soprattutto nella donna)
+2211	Ramo ischio-pubico
+2212	Faccia anteriore dell'uretra (arco con il muscolo controlaterale)
+2213	Sfintere uretrovaginale (donna)
+2214	Comprime l'uretra e la vagina (continenza urinaria)
+2215	Fascia attorno a uretra e vagina, con il muscolo controlaterale
+2216	1° interosseo dorsale (piede)
+2217	Plantare laterale (ramo profondo)
+2218	Abduzione mediale del 2° dito (rispetto all'asse del 2° dito); flessione della MTF
+2219	Superfici adiacenti del 1° e del 2° metatarso (due capi)
+2220	Lato mediale della base della falange prossimale del 2° dito
+2221	2° interosseo dorsale (piede)
+2222	Abduzione laterale del 2° dito; flessione della MTF
+2223	Superfici adiacenti del 2° e del 3° metatarso (due capi)
+2224	Lato laterale della base della falange prossimale del 2° dito
+2225	3° interosseo dorsale (piede)
+2226	Abduzione laterale del 3° dito; flessione della MTF
+2227	Superfici adiacenti del 3° e del 4° metatarso (due capi)
+2228	Lato laterale della base della falange prossimale del 3° dito
+2229	4° interosseo dorsale (piede)
+2230	Plantare laterale (ramo superficiale)
+2231	Abduzione laterale del 4° dito; flessione della MTF
+2232	Superfici adiacenti del 4° e del 5° metatarso (due capi)
+2233	Lato laterale della base della falange prossimale del 4° dito
+2234	Sternale (variante)
+2235	Nervo pettorale mediale o laterale, o nervi intercostali
+2236	Variante anatomica (circa 5–8%) senza funzione chiara; può simulare una massa alla mammografia
+2237	Sterno o fascia del grande pettorale / tendine dello sternocleidomastoideo
+2238	Cartilagini costali 3–7 o guaina del retto
+2239	Elevatore della ghiandola tiroide (variante)
+2240	Ramo del nervo laringeo esterno (X) o dell'ansa cervicale
+2241	Variante anatomica (circa 10–30%): banda fibromuscolare dalla tiroide all'ioide; rilevante nella chirurgia tiroidea
+2242	Istmo o lobo piramidale della tiroide
+2243	Quarto peroneo (variante)
+2244	Variante anatomica (circa 10–20%): aiuta l'eversione e stabilizza la caviglia laterale; può causare dolore o simulare una rottura del peroneo breve alla RM
+2245	Faccia posteriore del perone (terzo inferiore) o il peroneo breve
+2246	Troclea peroneale del calcagno
+2247	Soleo accessorio (variante)
+2248	Variante anatomica (circa 1–6%): aiuta la flessione plantare; appare come una massa sul lato mediale della caviglia e può causare dolore da sforzo
+2249	Faccia anteriore del soleo, o perone / tibia
+2250	Calcagno, medialmente al tendine di Achille
+2251	Epitrocleo-anconeo (variante)
+2252	Variante anatomica (circa 10–30%) sopra il solco del nervo ulnare; causa di intrappolamento del nervo ulnare al gomito (sindrome del tunnel cubitale)

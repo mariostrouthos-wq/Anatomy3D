@@ -2114,3 +2114,139 @@
 2114	Middle cluneal nerves
 2115	Sural nerve
 2116	Accessory nerve (XI)
+2117	1st lumbrical (hand)
+2118	2nd lumbrical (hand)
+2119	3rd lumbrical (hand)
+2120	4th lumbrical (hand)
+2121	1st palmar interosseous (hand)
+2122	2nd palmar interosseous (hand)
+2123	3rd palmar interosseous (hand)
+2124	1st dorsal interosseous (hand)
+2125	2nd dorsal interosseous (hand)
+2126	3rd dorsal interosseous (hand)
+2127	4th dorsal interosseous (hand)
+2128	Ulnar (deep branch)
+2129	Flexion at the MCP joint and extension of the IP joints of the index finger
+2130	Flexion at the MCP joint and extension of the IP joints of the middle finger
+2131	Flexion at the MCP joint and extension of the IP joints of the ring finger
+2132	Flexion at the MCP joint and extension of the IP joints of the little finger
+2133	Adducts the index finger toward the middle finger; assists MCP flexion and IP extension
+2134	Adducts the ring finger toward the middle finger; assists MCP flexion and IP extension
+2135	Adducts the little finger toward the middle finger; assists MCP flexion and IP extension
+2136	Abducts the index finger (radially); stabilises the index finger in pinch grip with the thumb
+2137	Radial deviation of the middle finger; assists MCP flexion and IP extension
+2138	Ulnar deviation of the middle finger; assists MCP flexion and IP extension
+2139	Abducts the ring finger (ulnarly); assists MCP flexion and IP extension
+2140	Radial side of the flexor digitorum profundus tendon to the index finger
+2141	Radial side of the extensor expansion of the index finger
+2142	Radial side of the flexor digitorum profundus tendon to the middle finger
+2143	Radial side of the extensor expansion of the middle finger
+2144	Adjacent sides of the flexor digitorum profundus tendons to the middle and ring fingers (two heads)
+2145	Radial side of the extensor expansion of the ring finger
+2146	Adjacent sides of the flexor digitorum profundus tendons to the ring and little fingers (two heads)
+2147	Radial side of the extensor expansion of the little finger
+2148	Ulnar side of the 2nd metacarpal
+2149	Ulnar side of the proximal phalanx and extensor expansion of the index finger
+2150	Radial side of the 4th metacarpal
+2151	Radial side of the proximal phalanx and extensor expansion of the ring finger
+2152	Radial side of the 5th metacarpal
+2153	Radial side of the proximal phalanx and extensor expansion of the little finger
+2154	Adjacent surfaces of the 1st and 2nd metacarpals (two heads)
+2155	Radial side of the proximal phalanx and extensor expansion of the index finger
+2156	Adjacent surfaces of the 2nd and 3rd metacarpals (two heads)
+2157	Radial side of the proximal phalanx and extensor expansion of the middle finger
+2158	Adjacent surfaces of the 3rd and 4th metacarpals (two heads)
+2159	Ulnar side of the proximal phalanx and extensor expansion of the middle finger
+2160	Adjacent surfaces of the 4th and 5th metacarpals (two heads)
+2161	Ulnar side of the proximal phalanx and extensor expansion of the ring finger
+2162	Depressor supercilii
+2163	Pulls the medial end of the eyebrow down (frowning, angry expression)
+2164	Nasal part of the frontal bone, near the medial palpebral ligament
+2165	Skin of the medial end of the eyebrow
+2166	Temporoparietalis
+2167	Tenses the epicranial aponeurosis and slightly elevates the auricle
+2168	Temporal fascia above and in front of the ear
+2169	Lateral border of the epicranial aponeurosis
+2170	Superior longitudinal muscle of tongue
+2171	Shortens the tongue and curls the tip and lateral margins upward
+2172	Submucous fibrous layer near the epiglottis and the lingual septum
+2173	Margins and tip of the tongue
+2174	Inferior longitudinal muscle of tongue
+2175	Shortens the tongue and pulls its tip down
+2176	Root of the tongue and body of the hyoid
+2177	Tip of the tongue
+2178	Transverse muscle of tongue
+2179	Narrows and elongates the tongue (protrusion)
+2180	Lingual septum (median fibrous partition of the tongue)
+2181	Submucous tissue of the lateral margins of the tongue
+2182	Vertical muscle of tongue
+2183	Flattens and broadens the tongue
+2184	Submucous tissue of the dorsum of the tongue
+2185	Inferior surface of the tongue
+2186	Helicis major
+2187	Tenses the anterior border of the helix (vestigial muscle)
+2188	Spine of the helix
+2189	Anterior border of the helix
+2190	Helicis minor
+2191	Vestigial muscle on the crus of the helix
+2192	Crus of the helix
+2193	Crus of the helix (anterior part, where it crosses the concha)
+2194	Tragicus
+2195	Vestigial muscle of the tragus; may slightly narrow the external acoustic meatus
+2196	Lateral surface of the tragus
+2197	Lateral surface of the tragus (vertical fibres)
+2198	Antitragicus
+2199	Vestigial muscle of the antitragus
+2200	Lateral surface of the antitragus
+2201	Tail of the helix and antihelix
+2202	Transversus auriculae
+2203	Vestigial muscle on the back (cranial) surface of the auricle
+2204	Cranial surface: eminence of the concha
+2205	Cranial surface: eminence of the scaphoid fossa
+2206	Obliquus auriculae
+2207	Cranial surface of the concha
+2208	Cranial surface: eminence of the triangular fossa
+2209	Compressor urethrae
+2210	Compresses the urethra from the front (urinary continence, mainly in women)
+2211	Ischiopubic ramus
+2212	Anterior surface of the urethra (an arch with the muscle of the other side)
+2213	Sphincter urethrovaginalis (female)
+2214	Compresses the urethra and vagina (urinary continence)
+2215	A band around the urethra and vagina, with the muscle of the other side
+2216	1st dorsal interosseous (foot)
+2217	Lateral plantar (deep branch)
+2218	Abducts the 2nd toe medially (from the axis of the 2nd toe); flexes the MTP joint
+2219	Adjacent surfaces of the 1st and 2nd metatarsals (two heads)
+2220	Medial side of the base of the proximal phalanx of the 2nd toe
+2221	2nd dorsal interosseous (foot)
+2222	Abducts the 2nd toe laterally; flexes the MTP joint
+2223	Adjacent surfaces of the 2nd and 3rd metatarsals (two heads)
+2224	Lateral side of the base of the proximal phalanx of the 2nd toe
+2225	3rd dorsal interosseous (foot)
+2226	Abducts the 3rd toe laterally; flexes the MTP joint
+2227	Adjacent surfaces of the 3rd and 4th metatarsals (two heads)
+2228	Lateral side of the base of the proximal phalanx of the 3rd toe
+2229	4th dorsal interosseous (foot)
+2230	Lateral plantar (superficial branch)
+2231	Abducts the 4th toe laterally; flexes the MTP joint
+2232	Adjacent surfaces of the 4th and 5th metatarsals (two heads)
+2233	Lateral side of the base of the proximal phalanx of the 4th toe
+2234	Sternalis (variant)
+2235	Medial or lateral pectoral nerve, or intercostal nerves
+2236	Anatomical variant (about 5–8% of people) with no clear function; can mimic a mass on mammography
+2237	Sternum or fascia of pectoralis major / sternocleidomastoid tendon
+2238	Costal cartilages of ribs 3–7 or rectus sheath
+2239	Levator glandulae thyroideae (variant)
+2240	Branch of the external laryngeal nerve (X) or the ansa cervicalis
+2241	Anatomical variant (about 10–30%): a fibromuscular band from the thyroid to the hyoid; relevant in thyroid surgery
+2242	Isthmus or pyramidal lobe of the thyroid
+2243	Fibularis quartus (variant)
+2244	Anatomical variant (about 10–20%): assists eversion and stabilises the lateral ankle; can cause pain or mimic a peroneus brevis tear on MRI
+2245	Posterior surface of the fibula (lower third) or the fibularis brevis
+2246	Peroneal (fibular) trochlea of the calcaneus
+2247	Accessory soleus (variant)
+2248	Anatomical variant (about 1–6%): assists plantar flexion; appears as a mass on the medial side of the ankle and can cause exertional pain
+2249	Anterior surface of the soleus, or fibula / tibia
+2250	Calcaneus, medial to the Achilles tendon
+2251	Epitrochleoanconeus (variant)
+2252	Anatomical variant (about 10–30%) over the ulnar nerve groove; a cause of ulnar nerve entrapment at the elbow (cubital tunnel syndrome)

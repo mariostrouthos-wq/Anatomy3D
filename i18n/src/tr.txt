@@ -2114,3 +2114,139 @@
 2114	Orta kluneal sinirler
 2115	Sural sinir
 2116	Aksesuar sinir (XI)
+2117	1. lumbrikal (el)
+2118	2. lumbrikal (el)
+2119	3. lumbrikal (el)
+2120	4. lumbrikal (el)
+2121	1. palmar interosseöz (el)
+2122	2. palmar interosseöz (el)
+2123	3. palmar interosseöz (el)
+2124	1. dorsal interosseöz (el)
+2125	2. dorsal interosseöz (el)
+2126	3. dorsal interosseöz (el)
+2127	4. dorsal interosseöz (el)
+2128	Ulnar (derin dal)
+2129	işaret parmağının MKF ekleminde fleksiyon ve İF eklemlerinde ekstansiyon
+2130	orta parmağın MKF ekleminde fleksiyon ve İF eklemlerinde ekstansiyon
+2131	yüzük parmağının MKF ekleminde fleksiyon ve İF eklemlerinde ekstansiyon
+2132	serçe parmağın MKF ekleminde fleksiyon ve İF eklemlerinde ekstansiyon
+2133	İşaret parmağını orta parmağa doğru addüksiyon; MKF fleksiyonuna ve İF ekstansiyonuna yardım eder
+2134	Yüzük parmağını orta parmağa doğru addüksiyon; MKF fleksiyonuna ve İF ekstansiyonuna yardım eder
+2135	Serçe parmağı orta parmağa doğru addüksiyon; MKF fleksiyonuna ve İF ekstansiyonuna yardım eder
+2136	İşaret parmağının abdüksiyonu (radyal); başparmakla kıstırma kavrayışında işaret parmağını stabilize eder
+2137	Orta parmağın radyal deviasyonu; MKF fleksiyonuna ve İF ekstansiyonuna yardım eder
+2138	Orta parmağın ulnar deviasyonu; MKF fleksiyonuna ve İF ekstansiyonuna yardım eder
+2139	Yüzük parmağının abdüksiyonu (ulnar); MKF fleksiyonuna ve İF ekstansiyonuna yardım eder
+2140	Derin fleksörün işaret parmağına giden tendonunun radyal kenarı
+2141	İşaret parmağı ekstansör yayılımının radyal kenarı
+2142	Derin fleksörün orta parmağa giden tendonunun radyal kenarı
+2143	Orta parmak ekstansör yayılımının radyal kenarı
+2144	Derin fleksörün orta ve yüzük parmağa giden tendonlarının komşu kenarları (iki baş)
+2145	Yüzük parmağı ekstansör yayılımının radyal kenarı
+2146	Derin fleksörün yüzük ve serçe parmağa giden tendonlarının komşu kenarları (iki baş)
+2147	Serçe parmak ekstansör yayılımının radyal kenarı
+2148	2. metakarp kemiğinin ulnar kenarı
+2149	işaret parmağının proksimal falanksı ve ekstansör yayılımının ulnar kenarı
+2150	4. metakarp kemiğinin radyal kenarı
+2151	yüzük parmağının proksimal falanksı ve ekstansör yayılımının radyal kenarı
+2152	5. metakarp kemiğinin radyal kenarı
+2153	serçe parmağın proksimal falanksı ve ekstansör yayılımının radyal kenarı
+2154	1. ve 2. metakarpların komşu yüzleri (iki baş)
+2155	işaret parmağının proksimal falanksı ve ekstansör yayılımının radyal kenarı
+2156	2. ve 3. metakarpların komşu yüzleri (iki baş)
+2157	orta parmağın proksimal falanksı ve ekstansör yayılımının radyal kenarı
+2158	3. ve 4. metakarpların komşu yüzleri (iki baş)
+2159	orta parmağın proksimal falanksı ve ekstansör yayılımının ulnar kenarı
+2160	4. ve 5. metakarpların komşu yüzleri (iki baş)
+2161	yüzük parmağının proksimal falanksı ve ekstansör yayılımının ulnar kenarı
+2162	Depressor supercilii
+2163	Kaşın medial ucunu aşağı çeker (kaş çatma, öfke ifadesi)
+2164	Frontal kemiğin nazal kısmı, medial palpebral ligamana yakın
+2165	Kaşın medial ucunun derisi
+2166	Temporoparietalis
+2167	Epikranial aponörozu gerer ve kulak kepçesini hafifçe kaldırır
+2168	Kulağın üstü ve önündeki temporal fasya
+2169	Epikranial aponörozun lateral kenarı
+2170	Dilin üst longitudinal kası
+2171	Dili kısaltır, ucu ve yan kenarları yukarı kıvırır
+2172	Epiglota yakınındaki submukozal fibröz tabaka ve dil septumu
+2173	Dilin kenarları ve ucu
+2174	Dilin alt longitudinal kası
+2175	Dili kısaltır ve ucunu aşağı çeker
+2176	Dil kökü ve hiyoid kemik gövdesi
+2177	Dil ucu
+2178	Dilin transvers kası
+2179	Dili daraltır ve uzatır (protrüzyon)
+2180	Dil septumu (orta hat fibröz bölme)
+2181	Dil yan kenarlarının submukozal dokusu
+2182	Dilin vertikal kası
+2183	Dili yassılaştırır ve genişletir
+2184	Dil sırtının submukozal dokusu
+2185	Dilin alt yüzü
+2186	Helicis major
+2187	Heliksin ön kenarını gerer (körelmiş kas)
+2188	Heliks dikeni
+2189	Heliksin ön kenarı
+2190	Helicis minor
+2191	Heliks kökü üzerindeki körelmiş kas
+2192	Heliks kökü
+2193	Heliks kökü (konkayı çaprazladığı ön kısım)
+2194	Tragicus
+2195	Tragusun körelmiş kası; dış kulak yolunu hafifçe daraltabilir
+2196	Tragusun lateral yüzü
+2197	Tragusun lateral yüzü (dikey lifler)
+2198	Antitragicus
+2199	Antitragusun körelmiş kası
+2200	Antitragusun lateral yüzü
+2201	Heliks kuyruğu ve antiheliks
+2202	Transversus auriculae
+2203	Kulak kepçesinin arka (kraniyal) yüzündeki körelmiş kas
+2204	Kraniyal yüz: konka kabarıklığı
+2205	Kraniyal yüz: skafoid çukur kabarıklığı
+2206	Obliquus auriculae
+2207	Konkanın kraniyal yüzü
+2208	Kraniyal yüz: üçgen çukur kabarıklığı
+2209	Kompressör üretra
+2210	Üretrayı önden sıkıştırır (idrar kontinansı, özellikle kadında)
+2211	İskiopubik ramus
+2212	Üretranın ön yüzü (karşı taraf kasıyla bir kemer)
+2213	Üretrovajinal sfinkter (kadın)
+2214	Üretrayı ve vajinayı sıkıştırır (idrar kontinansı)
+2215	Karşı taraf kasıyla birlikte üretra ve vajina çevresinde bir bant
+2216	1. dorsal interosseöz (ayak)
+2217	Lateral plantar (derin dal)
+2218	2. parmağın mediale abdüksiyonu (eksen 2. parmak); MTF fleksiyonu
+2219	1. ve 2. metatarsların komşu yüzleri (iki baş)
+2220	2. parmak proksimal falanks tabanının medial kenarı
+2221	2. dorsal interosseöz (ayak)
+2222	2. parmağın laterale abdüksiyonu; MTF fleksiyonu
+2223	2. ve 3. metatarsların komşu yüzleri (iki baş)
+2224	2. parmak proksimal falanks tabanının lateral kenarı
+2225	3. dorsal interosseöz (ayak)
+2226	3. parmağın laterale abdüksiyonu; MTF fleksiyonu
+2227	3. ve 4. metatarsların komşu yüzleri (iki baş)
+2228	3. parmak proksimal falanks tabanının lateral kenarı
+2229	4. dorsal interosseöz (ayak)
+2230	Lateral plantar (yüzeyel dal)
+2231	4. parmağın laterale abdüksiyonu; MTF fleksiyonu
+2232	4. ve 5. metatarsların komşu yüzleri (iki baş)
+2233	4. parmak proksimal falanks tabanının lateral kenarı
+2234	Sternalis (varyasyon)
+2235	Medial veya lateral pektoral sinir ya da interkostal sinirler
+2236	Belirgin işlevi olmayan anatomik varyasyon (yaklaşık %5–8); mamografide kitle gibi görünebilir
+2237	Sternum veya pektoralis majör fasyası / sternokleidomastoid tendonu
+2238	3.–7. kostal kıkırdaklar veya rektus kını
+2239	Levator glandulae thyroideae (varyasyon)
+2240	Eksternal larengeal sinir (X) veya ansa servikalis dalı
+2241	Anatomik varyasyon (yaklaşık %10–30): tiroidden hiyoide uzanan fibromüsküler bant; tiroid cerrahisinde önemlidir
+2242	Tiroidin istmusu veya piramidal lobu
+2243	Peroneus kuartus (varyasyon)
+2244	Anatomik varyasyon (yaklaşık %10–20): eversiyona yardım eder ve lateral ayak bileğini stabilize eder; ağrıya yol açabilir veya MR'da peroneus brevis yırtığını taklit edebilir
+2245	Fibulanın arka yüzü (alt üçte bir) veya peroneus brevis
+2246	Kalkaneusun peroneal troklesı
+2247	Aksesuar soleus (varyasyon)
+2248	Anatomik varyasyon (yaklaşık %1–6): plantar fleksiyona yardım eder; ayak bileğinin medialinde kitle gibi görünür ve eforla ağrıya yol açabilir
+2249	Soleusun ön yüzü veya fibula / tibia
+2250	Kalkaneus, Aşil tendonunun medialinde
+2251	Epitroklear ankoneus (varyasyon)
+2252	Ulnar sinir oluğu üzerinde anatomik varyasyon (yaklaşık %10–30); dirsekte ulnar sinir sıkışmasının nedeni (kubital tünel sendromu)

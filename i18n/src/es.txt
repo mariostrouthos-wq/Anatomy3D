@@ -2114,3 +2114,139 @@
 2114	Nervios clúneos medios
 2115	Nervio sural
 2116	Nervio accesorio (XI)
+2117	1.er lumbrical (mano)
+2118	2.º lumbrical (mano)
+2119	3.er lumbrical (mano)
+2120	4.º lumbrical (mano)
+2121	1.er interóseo palmar (mano)
+2122	2.º interóseo palmar (mano)
+2123	3.er interóseo palmar (mano)
+2124	1.er interóseo dorsal (mano)
+2125	2.º interóseo dorsal (mano)
+2126	3.er interóseo dorsal (mano)
+2127	4.º interóseo dorsal (mano)
+2128	Cubital (rama profunda)
+2129	Flexión de la articulación MCF y extensión de las IF del índice
+2130	Flexión de la articulación MCF y extensión de las IF del dedo medio
+2131	Flexión de la articulación MCF y extensión de las IF del anular
+2132	Flexión de la articulación MCF y extensión de las IF del meñique
+2133	Aducción del índice hacia el dedo medio; ayuda a la flexión MCF y la extensión IF
+2134	Aducción del anular hacia el dedo medio; ayuda a la flexión MCF y la extensión IF
+2135	Aducción del meñique hacia el dedo medio; ayuda a la flexión MCF y la extensión IF
+2136	Abducción del índice (radial); estabiliza el índice en la pinza con el pulgar
+2137	Desviación radial del dedo medio; ayuda a la flexión MCF y la extensión IF
+2138	Desviación cubital del dedo medio; ayuda a la flexión MCF y la extensión IF
+2139	Abducción del anular (cubital); ayuda a la flexión MCF y la extensión IF
+2140	Lado radial del tendón del flexor profundo para el índice
+2141	Lado radial de la expansión extensora del índice
+2142	Lado radial del tendón del flexor profundo para el dedo medio
+2143	Lado radial de la expansión extensora del dedo medio
+2144	Lados adyacentes de los tendones del flexor profundo para el medio y el anular (dos cabezas)
+2145	Lado radial de la expansión extensora del anular
+2146	Lados adyacentes de los tendones del flexor profundo para el anular y el meñique (dos cabezas)
+2147	Lado radial de la expansión extensora del meñique
+2148	Lado cubital del 2.º metacarpiano
+2149	Lado cubital de la falange proximal y de la expansión extensora del índice
+2150	Lado radial del 4.º metacarpiano
+2151	Lado radial de la falange proximal y de la expansión extensora del anular
+2152	Lado radial del 5.º metacarpiano
+2153	Lado radial de la falange proximal y de la expansión extensora del meñique
+2154	Caras adyacentes de los metacarpianos 1.er y 2.º (dos cabezas)
+2155	Lado radial de la falange proximal y de la expansión extensora del índice
+2156	Caras adyacentes de los metacarpianos 2.º y 3.er (dos cabezas)
+2157	Lado radial de la falange proximal y de la expansión extensora del dedo medio
+2158	Caras adyacentes de los metacarpianos 3.er y 4.º (dos cabezas)
+2159	Lado cubital de la falange proximal y de la expansión extensora del dedo medio
+2160	Caras adyacentes de los metacarpianos 4.º y 5.º (dos cabezas)
+2161	Lado cubital de la falange proximal y de la expansión extensora del anular
+2162	Depresor de la ceja
+2163	Desciende el extremo medial de la ceja (fruncir el ceño, expresión de enfado)
+2164	Porción nasal del frontal, cerca del ligamento palpebral medial
+2165	Piel del extremo medial de la ceja
+2166	Temporoparietal
+2167	Tensa la aponeurosis epicraneal y eleva ligeramente el pabellón auricular
+2168	Fascia temporal por encima y delante de la oreja
+2169	Borde lateral de la aponeurosis epicraneal
+2170	Longitudinal superior de la lengua
+2171	Acorta la lengua y curva la punta y los bordes laterales hacia arriba
+2172	Capa fibrosa submucosa cerca de la epiglotis y el tabique lingual
+2173	Bordes y punta de la lengua
+2174	Longitudinal inferior de la lengua
+2175	Acorta la lengua y desciende la punta
+2176	Raíz de la lengua y cuerpo del hioides
+2177	Punta de la lengua
+2178	Transverso de la lengua
+2179	Estrecha y alarga la lengua (protrusión)
+2180	Tabique lingual (tabique fibroso medio)
+2181	Tejido submucoso de los bordes laterales de la lengua
+2182	Vertical de la lengua
+2183	Aplana y ensancha la lengua
+2184	Tejido submucoso del dorso de la lengua
+2185	Cara inferior de la lengua
+2186	Mayor del hélix
+2187	Tensa el borde anterior del hélix (músculo vestigial)
+2188	Espina del hélix
+2189	Borde anterior del hélix
+2190	Menor del hélix
+2191	Músculo vestigial sobre la raíz del hélix
+2192	Raíz del hélix
+2193	Raíz del hélix (parte anterior, donde cruza la concha)
+2194	Músculo del trago
+2195	Músculo vestigial del trago; puede estrechar ligeramente el conducto auditivo externo
+2196	Cara lateral del trago
+2197	Cara lateral del trago (fibras verticales)
+2198	Músculo del antitrago
+2199	Músculo vestigial del antitrago
+2200	Cara lateral del antitrago
+2201	Cola del hélix y antihélix
+2202	Transverso del pabellón auricular
+2203	Músculo vestigial en la cara posterior (craneal) del pabellón
+2204	Cara craneal: eminencia de la concha
+2205	Cara craneal: eminencia de la fosa escafoidea
+2206	Oblicuo del pabellón auricular
+2207	Cara craneal de la concha
+2208	Cara craneal: eminencia de la fosa triangular
+2209	Compresor de la uretra
+2210	Comprime la uretra desde delante (continencia urinaria, sobre todo en la mujer)
+2211	Rama isquiopubiana
+2212	Cara anterior de la uretra (arco con el músculo del otro lado)
+2213	Esfínter uretrovaginal (mujer)
+2214	Comprime la uretra y la vagina (continencia urinaria)
+2215	Banda alrededor de la uretra y la vagina, con el músculo del otro lado
+2216	1.er interóseo dorsal (pie)
+2217	Plantar lateral (rama profunda)
+2218	Abducción medial del 2.º dedo (respecto al eje del 2.º dedo); flexión de la MTF
+2219	Caras adyacentes de los metatarsianos 1.er y 2.º (dos cabezas)
+2220	Lado medial de la base de la falange proximal del 2.º dedo
+2221	2.º interóseo dorsal (pie)
+2222	Abducción lateral del 2.º dedo; flexión de la MTF
+2223	Caras adyacentes de los metatarsianos 2.º y 3.er (dos cabezas)
+2224	Lado lateral de la base de la falange proximal del 2.º dedo
+2225	3.er interóseo dorsal (pie)
+2226	Abducción lateral del 3.er dedo; flexión de la MTF
+2227	Caras adyacentes de los metatarsianos 3.er y 4.º (dos cabezas)
+2228	Lado lateral de la base de la falange proximal del 3.er dedo
+2229	4.º interóseo dorsal (pie)
+2230	Plantar lateral (rama superficial)
+2231	Abducción lateral del 4.º dedo; flexión de la MTF
+2232	Caras adyacentes de los metatarsianos 4.º y 5.º (dos cabezas)
+2233	Lado lateral de la base de la falange proximal del 4.º dedo
+2234	Esternal (variante)
+2235	Nervio pectoral medial o lateral, o nervios intercostales
+2236	Variante anatómica (alrededor del 5–8%) sin función clara; puede simular una masa en la mamografía
+2237	Esternón o fascia del pectoral mayor / tendón del esternocleidomastoideo
+2238	Cartílagos costales 3–7 o vaina del recto
+2239	Elevador de la glándula tiroides (variante)
+2240	Rama del nervio laríngeo externo (X) o del asa cervical
+2241	Variante anatómica (alrededor del 10–30%): banda fibromuscular del tiroides al hioides; importante en la cirugía tiroidea
+2242	Istmo o lóbulo piramidal del tiroides
+2243	Cuarto peroneo (variante)
+2244	Variante anatómica (alrededor del 10–20%): ayuda a la eversión y estabiliza el tobillo lateral; puede causar dolor o simular una rotura del peroneo corto en la RM
+2245	Cara posterior del peroné (tercio inferior) o el peroneo corto
+2246	Tróclea peronea del calcáneo
+2247	Sóleo accesorio (variante)
+2248	Variante anatómica (alrededor del 1–6%): ayuda a la flexión plantar; aparece como una masa en la cara medial del tobillo y puede causar dolor con el esfuerzo
+2249	Cara anterior del sóleo, o peroné / tibia
+2250	Calcáneo, medial al tendón de Aquiles
+2251	Epitrocleoancóneo (variante)
+2252	Variante anatómica (alrededor del 10–30%) sobre el surco del nervio cubital; causa de atrapamiento del nervio cubital en el codo (síndrome del túnel cubital)

@@ -2114,3 +2114,139 @@
 2114	Nn. clunium medii
 2115	N. suralis
 2116	N. accessorius (XI)
+2117	1. Lumbricalis (Hand)
+2118	2. Lumbricalis (Hand)
+2119	3. Lumbricalis (Hand)
+2120	4. Lumbricalis (Hand)
+2121	1. Interosseus palmaris (Hand)
+2122	2. Interosseus palmaris (Hand)
+2123	3. Interosseus palmaris (Hand)
+2124	1. Interosseus dorsalis (Hand)
+2125	2. Interosseus dorsalis (Hand)
+2126	3. Interosseus dorsalis (Hand)
+2127	4. Interosseus dorsalis (Hand)
+2128	Ulnaris (R. profundus)
+2129	Beugung im Grundgelenk und Streckung der Interphalangealgelenke des Zeigefingers
+2130	Beugung im Grundgelenk und Streckung der Interphalangealgelenke des Mittelfingers
+2131	Beugung im Grundgelenk und Streckung der Interphalangealgelenke des Ringfingers
+2132	Beugung im Grundgelenk und Streckung der Interphalangealgelenke des Kleinfingers
+2133	Adduktion des Zeigefingers zum Mittelfinger; unterstützt Beugung im Grundgelenk und Streckung der IP-Gelenke
+2134	Adduktion des Ringfingers zum Mittelfinger; unterstützt Beugung im Grundgelenk und Streckung der IP-Gelenke
+2135	Adduktion des Kleinfingers zum Mittelfinger; unterstützt Beugung im Grundgelenk und Streckung der IP-Gelenke
+2136	Abduktion des Zeigefingers (radial); stabilisiert den Zeigefinger beim Spitzgriff mit dem Daumen
+2137	Radialabduktion des Mittelfingers; unterstützt Beugung im Grundgelenk und Streckung der IP-Gelenke
+2138	Ulnarabduktion des Mittelfingers; unterstützt Beugung im Grundgelenk und Streckung der IP-Gelenke
+2139	Abduktion des Ringfingers (ulnar); unterstützt Beugung im Grundgelenk und Streckung der IP-Gelenke
+2140	Radialseite der Profundussehne zum Zeigefinger
+2141	Radialseite der Dorsalaponeurose des Zeigefingers
+2142	Radialseite der Profundussehne zum Mittelfinger
+2143	Radialseite der Dorsalaponeurose des Mittelfingers
+2144	Einander zugewandte Seiten der Profundussehnen zum Mittel- und Ringfinger (zweiköpfig)
+2145	Radialseite der Dorsalaponeurose des Ringfingers
+2146	Einander zugewandte Seiten der Profundussehnen zum Ring- und Kleinfinger (zweiköpfig)
+2147	Radialseite der Dorsalaponeurose des Kleinfingers
+2148	Ulnarseite des Os metacarpi II
+2149	Ulnarseite der Grundphalanx und der Dorsalaponeurose des Zeigefingers
+2150	Radialseite des Os metacarpi IV
+2151	Radialseite der Grundphalanx und der Dorsalaponeurose des Ringfingers
+2152	Radialseite des Os metacarpi V
+2153	Radialseite der Grundphalanx und der Dorsalaponeurose des Kleinfingers
+2154	Einander zugewandte Flächen der Ossa metacarpi I und II (zweiköpfig)
+2155	Radialseite der Grundphalanx und der Dorsalaponeurose des Zeigefingers
+2156	Einander zugewandte Flächen der Ossa metacarpi II und III (zweiköpfig)
+2157	Radialseite der Grundphalanx und der Dorsalaponeurose des Mittelfingers
+2158	Einander zugewandte Flächen der Ossa metacarpi III und IV (zweiköpfig)
+2159	Ulnarseite der Grundphalanx und der Dorsalaponeurose des Mittelfingers
+2160	Einander zugewandte Flächen der Ossa metacarpi IV und V (zweiköpfig)
+2161	Ulnarseite der Grundphalanx und der Dorsalaponeurose des Ringfingers
+2162	Depressor supercilii
+2163	Zieht das mediale Augenbrauenende nach unten (Stirnrunzeln, Zornesausdruck)
+2164	Pars nasalis des Os frontale, nahe dem Lig. palpebrale mediale
+2165	Haut des medialen Augenbrauenendes
+2166	Temporoparietalis
+2167	Spannt die Galea aponeurotica und hebt die Ohrmuschel leicht an
+2168	Fascia temporalis oberhalb und vor dem Ohr
+2169	Seitenrand der Galea aponeurotica
+2170	M. longitudinalis superior linguae
+2171	Verkürzt die Zunge und biegt Spitze und Seitenränder nach oben
+2172	Submuköse Bindegewebsschicht nahe der Epiglottis und Septum linguae
+2173	Ränder und Spitze der Zunge
+2174	M. longitudinalis inferior linguae
+2175	Verkürzt die Zunge und zieht die Spitze nach unten
+2176	Zungenwurzel und Körper des Zungenbeins
+2177	Zungenspitze
+2178	M. transversus linguae
+2179	Verschmälert und verlängert die Zunge (Herausstrecken)
+2180	Septum linguae (mediane Bindegewebsscheidewand)
+2181	Submuköses Gewebe der Zungenränder
+2182	M. verticalis linguae
+2183	Flacht die Zunge ab und verbreitert sie
+2184	Submuköses Gewebe des Zungenrückens
+2185	Zungenunterseite
+2186	M. helicis major
+2187	Spannt den Vorderrand der Helix (rudimentärer Muskel)
+2188	Spina helicis
+2189	Vorderrand der Helix
+2190	M. helicis minor
+2191	Rudimentärer Muskel auf dem Crus helicis
+2192	Crus helicis
+2193	Crus helicis (vorderer Teil, wo es die Concha kreuzt)
+2194	M. tragicus
+2195	Rudimentärer Muskel des Tragus; kann den äußeren Gehörgang leicht verengen
+2196	Außenfläche des Tragus
+2197	Außenfläche des Tragus (senkrechte Fasern)
+2198	M. antitragicus
+2199	Rudimentärer Muskel des Antitragus
+2200	Außenfläche des Antitragus
+2201	Cauda helicis und Anthelix
+2202	M. transversus auriculae
+2203	Rudimentärer Muskel auf der Rückseite (kraniale Fläche) der Ohrmuschel
+2204	Kraniale Fläche: Eminentia conchae
+2205	Kraniale Fläche: Eminentia scaphae
+2206	M. obliquus auriculae
+2207	Kraniale Fläche der Concha
+2208	Kraniale Fläche: Eminentia fossae triangularis
+2209	M. compressor urethrae
+2210	Komprimiert die Harnröhre von vorn (Harnkontinenz, v. a. bei Frauen)
+2211	Ramus ischiopubicus
+2212	Vorderfläche der Harnröhre (Bogen mit dem Muskel der Gegenseite)
+2213	M. sphincter urethrovaginalis (Frau)
+2214	Komprimiert Harnröhre und Vagina (Harnkontinenz)
+2215	Band um Harnröhre und Vagina, mit dem Muskel der Gegenseite
+2216	1. Interosseus dorsalis (Fuß)
+2217	Plantaris lateralis (R. profundus)
+2218	Abduktion der 2. Zehe nach medial (Achse = 2. Zehe); Beugung im Grundgelenk
+2219	Einander zugewandte Flächen der Ossa metatarsi I und II (zweiköpfig)
+2220	Medialseite der Basis der Grundphalanx der 2. Zehe
+2221	2. Interosseus dorsalis (Fuß)
+2222	Abduktion der 2. Zehe nach lateral; Beugung im Grundgelenk
+2223	Einander zugewandte Flächen der Ossa metatarsi II und III (zweiköpfig)
+2224	Lateralseite der Basis der Grundphalanx der 2. Zehe
+2225	3. Interosseus dorsalis (Fuß)
+2226	Abduktion der 3. Zehe nach lateral; Beugung im Grundgelenk
+2227	Einander zugewandte Flächen der Ossa metatarsi III und IV (zweiköpfig)
+2228	Lateralseite der Basis der Grundphalanx der 3. Zehe
+2229	4. Interosseus dorsalis (Fuß)
+2230	Plantaris lateralis (R. superficialis)
+2231	Abduktion der 4. Zehe nach lateral; Beugung im Grundgelenk
+2232	Einander zugewandte Flächen der Ossa metatarsi IV und V (zweiköpfig)
+2233	Lateralseite der Basis der Grundphalanx der 4. Zehe
+2234	M. sternalis (Variante)
+2235	N. pectoralis medialis oder lateralis, oder Interkostalnerven
+2236	Anatomische Variante (etwa 5–8 %) ohne klare Funktion; kann in der Mammographie einen Tumor vortäuschen
+2237	Sternum oder Faszie des M. pectoralis major / Sehne des M. sternocleidomastoideus
+2238	Rippenknorpel 3–7 oder Rektusscheide
+2239	M. levator glandulae thyroideae (Variante)
+2240	Ast des R. externus n. laryngei superioris (X) oder der Ansa cervicalis
+2241	Anatomische Variante (etwa 10–30 %): fibromuskulärer Strang von der Schilddrüse zum Zungenbein; bedeutsam in der Schilddrüsenchirurgie
+2242	Isthmus oder Lobus pyramidalis der Schilddrüse
+2243	M. fibularis quartus (Variante)
+2244	Anatomische Variante (etwa 10–20 %): unterstützt die Eversion und stabilisiert das laterale Sprunggelenk; kann Schmerzen verursachen oder im MRT eine Peroneus-brevis-Ruptur vortäuschen
+2245	Hinterfläche der Fibula (unteres Drittel) oder M. fibularis brevis
+2246	Trochlea fibularis des Calcaneus
+2247	M. soleus accessorius (Variante)
+2248	Anatomische Variante (etwa 1–6 %): unterstützt die Plantarflexion; erscheint als Schwellung medial am Sprunggelenk und kann Belastungsschmerzen verursachen
+2249	Vorderfläche des M. soleus, oder Fibula / Tibia
+2250	Calcaneus, medial der Achillessehne
+2251	M. epitrochleoanconeus (Variante)
+2252	Anatomische Variante (etwa 10–30 %) über dem Sulcus n. ulnaris; Ursache einer Ulnariskompression am Ellenbogen (Kubitaltunnelsyndrom)

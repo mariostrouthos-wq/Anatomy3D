@@ -128,18 +128,37 @@ const tube=(pts,r,mat,seg=48)=>new THREE.Mesh(new THREE.TubeGeometry(new THREE.C
 function blob(c,r,mat){ const m=new THREE.Mesh(new THREE.SphereGeometry(1,20,14),mat); m.position.set(c[0],c[1],c[2]); m.scale.set(r[0],r[1],r[2]); return m; }
 
 /* ================= 3. Γεωμετρίες BodyParts3D ================= */
+const SPLIT=[[/^Set of lumbricals of (right|left) hand$/,['First lumbrical of # hand','Second lumbrical of # hand','Third lumbrical of # hand','Fourth lumbrical of # hand']],
+ [/^Set of palmar interossei of (right|left) hand$/,['First palmar interosseous of # hand','Second palmar interosseous of # hand','Third palmar interosseous of # hand']],
+ [/^Set of dorsal interossei of (right|left) hand$/,['First dorsal interosseous of # hand','Second dorsal interosseous of # hand','Third dorsal interosseous of # hand','Fourth dorsal interosseous of # hand']]];
 const baseName=n=>{ n=n.replace(/\b(right|left)\b ?/gi,'').trim(); return n.charAt(0).toUpperCase()+n.slice(1); };
 function buildGroup(g, extra){
   const parts=META.parts.filter(p=>p[2]===g);
   // Το BodyParts3D έχει μόνο τον αριστερό μακρύ τραχήλου: ο δεξιός φτιάχνεται κατοπτρικά (x → −x), στο τέλος της λίστας για να μένει σωστή η αντιστοίχιση του ao.bin
   if(g==='mus') parts.filter(p=>/ of left longus colli$/i.test(p[1])).forEach(p=>parts.push([p[0]+'m',p[1].replace(/\bleft\b/i,'right'),p[2],p[3],p[4],p[5],p[6],META.parts.indexOf(p)]));
+  // Οι «ομάδες» του BodyParts3D (σκωληκοειδείς, μεσόστεοι χεριού) χωρίζονται σε ξεχωριστούς μύες: συνεκτικά κομμάτια του πλέγματος,
+  // τα N μεγαλύτερα γίνονται οι μύες (ταξινόμηση από την κερκιδική προς την ωλένια πλευρά = |x| από μεγάλο σε μικρό), τα μικρά πάνε στο πλησιέστερο.
+  // Οι κορυφές μένουν στο ίδιο μπλοκ (με νέα σειρά, perm), ώστε να ταιριάζει το ao.bin.
+  if(g==='mus') for(let q=parts.length-1;q>=0;q--){ const p=parts[q], sp=SPLIT.find(s=>s[0].test(p[1])); if(!sp) continue; const [,names]=sp, [id,name,,pv,pn,pi,pc]=p, N=names.length;
+    const par=new Int32Array(pn).map((_,i)=>i), f=x=>{ while(par[x]!==x){ par[x]=par[par[x]]; x=par[x]; } return x; }, un=(a,b)=>{ a=f(a); b=f(b); if(a!==b) par[b]=a; };
+    for(let k=0;k<pc;k+=3){ un(QI[pi+k],QI[pi+k+1]); un(QI[pi+k],QI[pi+k+2]); }
+    const key=new Map(); for(let k=0;k<pn;k++){ const s=[0,1,2].map(a=>QP[(pv+k)*3+a]).join(); if(key.has(s)) un(key.get(s),k); else key.set(s,k); }
+    const cm=new Map(); for(let k=0;k<pn;k++){ const r=f(k); if(!cm.has(r)) cm.set(r,{v:[],c:[0,0,0]}); const o=cm.get(r); o.v.push(k); for(let a=0;a<3;a++) o.c[a]+=deq((pv+k)*3+a,a); }
+    const cs=[...cm.values()]; cs.forEach(o=>o.c=o.c.map(x=>x/o.v.length)); cs.sort((a,b)=>b.v.length-a.v.length);
+    const seeds=cs.slice(0,N).sort((a,b)=>Math.abs(b.c[0])-Math.abs(a.c[0])), grp=seeds.map(s=>[s]);
+    cs.slice(N).forEach(o=>{ let bi=0, bd=1e9; seeds.forEach((s,i)=>{ const d=Math.hypot(...s.c.map((x,a)=>x-o.c[a])); if(d<bd){ bd=d; bi=i; } }); grp[bi].push(o); });
+    const side=/\bright\b/i.test(name)?'right':'left', ents=grp.map((gs,i)=>{ const perm=gs.flatMap(o=>o.v), loc=new Map(perm.map((v,j)=>[v,j])), tris=[];
+      for(let k=0;k<pc;k+=3){ const a=QI[pi+k]; if(loc.has(a)) tris.push(loc.get(a),loc.get(QI[pi+k+1]),loc.get(QI[pi+k+2])); }
+      return [id+'_'+(i+1),names[i].replace('#',side),'mus',pv,perm.length,pi,tris.length,undefined,{perm,tris,src:META.parts.indexOf(p)}]; });
+    parts.splice(q,1,...ents); }
   let nv=0, ni=0; parts.forEach(p=>{nv+=p[4]; ni+=p[6];});
   if(extra) extra.forEach(e=>{ nv+=e.pos.length/3; ni+=e.idx.length; });
   const pos=new Float32Array(nv*3), idx=new Uint32Array(ni), info=[]; let vo=0, io=0;
-  for(const p of parts){ const [id,name,,pv,pn,pi,pc,mir]=p, M=mir!=null; let cx=0,cy=0,cz=0;
-    for(let k=0;k<pn;k++) for(let a=0;a<3;a++){ let v=deq((pv+k)*3+a,a); if(M&&a===0) v=-v; pos[(vo+k)*3+a]=v; if(a===0)cx+=v; else if(a===1)cy+=v; else cz+=v; }
-    for(let k=0;k<pc;k++) idx[io+k]=QI[pi+(M?k+[0,1,-1][k%3]:k)]+vo; // κατοπτρισμός: αντίστροφη φορά τριγώνων
-    info.push({id,name,v0:vo,vn:pn,i0:io,in:pc,c:new THREE.Vector3(cx/pn,cy/pn,cz/pn),mir:M?mir:undefined}); vo+=pn; io+=pc; }
+  for(const p of parts){ const [id,name,,pv,pn,pi,pc,mir,S]=p, M=mir!=null; let cx=0,cy=0,cz=0;
+    for(let k=0;k<pn;k++) for(let a=0;a<3;a++){ let v=deq((pv+(S?S.perm[k]:k))*3+a,a); if(M&&a===0) v=-v; pos[(vo+k)*3+a]=v; if(a===0)cx+=v; else if(a===1)cy+=v; else cz+=v; }
+    if(S) for(let k=0;k<pc;k++) idx[io+k]=S.tris[k]+vo;
+    else for(let k=0;k<pc;k++) idx[io+k]=QI[pi+(M?k+[0,1,-1][k%3]:k)]+vo; // κατοπτρισμός: αντίστροφη φορά τριγώνων
+    info.push({id,name,v0:vo,vn:pn,i0:io,in:pc,c:new THREE.Vector3(cx/pn,cy/pn,cz/pn),mir:M?mir:undefined,src:S?S.src:(M?undefined:META.parts.indexOf(p)),perm:S&&S.perm}); vo+=pn; io+=pc; }
   if(extra) for(const e of extra){ const n=e.pos.length/3; pos.set(e.pos,vo*3); for(let k=0;k<e.idx.length;k++) idx[io+k]=e.idx[k]+vo;
     let cx=0,cy=0,cz=0; for(let k=0;k<n;k++){cx+=e.pos[3*k];cy+=e.pos[3*k+1];cz+=e.pos[3*k+2];}
     info.push({id:'sch',name:e.name,sch:e,v0:vo,vn:n,i0:io,in:e.idx.length,c:new THREE.Vector3(cx/n,cy/n,cz/n)}); vo+=n; io+=e.idx.length; }
@@ -182,6 +201,7 @@ const PATCH={
  'Μετωπιαίος':['front',[[0.004,1.645],[0.05,1.64],[0.06,1.67],[0.055,1.715],[0.03,1.735],[0.004,1.74]],-0.0004,0.0022,0.008,0.003,(u,v)=>v>1.715?Math.min(1,(v-1.715)/0.012):0],
  'Σφιγκτήρας των βλεφάρων':['front',{c:[0.033,1.627],o:[0.027,0.022],i:[0.014,0.005]},0.0015,0.0028,0.006,0.002,null],
  'Σφιγκτήρας του στόματος':['front',{c:[0,1.556],o:[0.03,0.018],i:[0.021,0.003],half:1},0.002,0.005,0.006,0.002,null],
+ 'Στερνικός (παραλλαγή)':['front',[[0.02,1.345],[0.034,1.345],[0.046,1.24],[0.04,1.225],[0.028,1.23]],0.0015,0.0035,0.006,0.003,null],
  'Βραχύς εκτείνων τους δακτύλους (ποδιού)':['top',[[0.105,0.035],[0.126,0.04],[0.122,0.065],[0.112,0.1],[0.076,0.1],[0.082,0.075],[0.095,0.045]],0.003,0.005,0.008,0.003,(u,v)=>v>0.07?Math.min(1,(v-0.07)/0.012):0]};
 function polySD(P,u,v){ let d=1e9, ins=false; for(let i=0,j=P.length-1;i<P.length;j=i++){ const [ax,ay]=P[j],[bx,by]=P[i];
     if(((ay>v)!==(by>v))&&(u<(bx-ax)*(v-ay)/(by-ay)+ax)) ins=!ins;
@@ -240,7 +260,9 @@ const MU=buildGroup('mus',schem);
 { if(!SK.geo.boundsTree) SK.geo.computeBoundsTree(); const bvh=SK.geo.boundsTree, mp=MU.geo.attributes.position;
   const q=new THREE.Vector3(), c=new THREE.Vector3(), ab=new THREE.Vector3(), ray=new THREE.Ray();
   const px=new THREE.Ray(), inside=pt=>{ px.set(pt,new THREE.Vector3(1,0.013,0.007).normalize()); return bvh.raycast(px,THREE.DoubleSide).length%2===1; };
-  for(const p of MU.info){ if(!p.sch||p.sch.patch) continue; const {A,B}=p.sch; ab.subVectors(B,A); const L2=ab.lengthSq();
+  // οι νέοι βαθιοί σχηματικοί μύες (γλώσσα, πύελος, πόδι, παραλλαγές) έχουν τοποθετηθεί με το χέρι πάνω στα οστά: δεν μετακινούνται
+  const NOPUSH=/^\dος ραχιαίος μεσόστεος \(ποδιού\)|\(παραλλαγή\)$|μυς της γλώσσας$|^Συμπιεστής της ουρήθρας|^Ουρηθροκολπικός/;
+  for(const p of MU.info){ if(!p.sch||p.sch.patch||NOPUSH.test(p.sch.name)) continue; const {A,B}=p.sch; ab.subVectors(B,A); const L2=ab.lengthSq();
     for(let v=p.v0;v<p.v0+p.vn;v++){ q.fromBufferAttribute(mp,v); const t=Math.min(0.97,Math.max(0.03,q.clone().sub(A).dot(ab)/L2)); c.copy(A).addScaledVector(ab,t); if(!inside(c)){ if(Math.abs(c.x)>0.2) continue; c.set(0,q.y,q.y>1.5?-0.01:0); }
       const L=q.distanceTo(c); if(L<1e-5) continue; ray.set(c,q.clone().sub(c).divideScalar(L)); const h=bvh.raycastFirst(ray,THREE.DoubleSide);
       const off=q.y>1.5?0.004:0.012; if(h&&h.distance<L+off) mp.setXYZ(v,...c.clone().addScaledVector(ray.direction,Math.max(0.0005,h.distance-off)).toArray()); } }
@@ -669,8 +691,8 @@ const AO_F='#include <aomap_fragment>\n { float aoF=clamp(vAo,0.0,1.0); aoF=pow(
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vAo;').replace('#include <aomap_fragment>',AO_F); }; m.needsUpdate=true; });
 (async()=>{ try{ const raw=new Uint8Array(await new Response(new Blob([await fetchBin('ao')]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
   if(raw.length!==META.nv*2) return;
-  const fill=(grp,G_,A)=>{ const ps=META.parts.filter(p=>p[2]===grp), arr=A.array; ps.forEach((p,i)=>{ const v0=G_.info[i].v0; arr.set(raw.subarray(p[3]*2,(p[3]+p[4])*2),v0*2); });
-    G_.info.forEach(f=>{ if(f.mir==null) return; const p=META.parts[f.mir]; arr.set(raw.subarray(p[3]*2,(p[3]+p[4])*2),f.v0*2); }); A.needsUpdate=true; };
+  const fill=(grp,G_,A)=>{ const arr=A.array; G_.info.forEach(f=>{ const i=f.src!=null?f.src:f.mir; if(i==null) return; const p=META.parts[i];
+    if(f.perm) f.perm.forEach((v,k)=>{ arr[(f.v0+k)*2]=raw[(p[3]+v)*2]; arr[(f.v0+k)*2+1]=raw[(p[3]+v)*2+1]; }); else arr.set(raw.subarray(p[3]*2,(p[3]+p[4])*2),f.v0*2); }); A.needsUpdate=true; };
   fill('mus',MU,AO_MU); fill('bone',BN,AO_BN); }catch(e){ console.warn('ao',e); } })();
 // Ονόματα τενόντων (Moore, Gray's): [κανόνας για το όνομα του μυός, άκρη (1 κατάφυση, -1 έκφυση, 0 και οι δύο), όνομα]
 const TNAME=[
@@ -1925,13 +1947,13 @@ const RHB_META=[
  ['me','el',0,['Στρογγύλος πρηνιστής','Κερκιδικός καμπτήρας καρπού','Ωλένιος καμπτήρας καρπού','Επιπολής καμπτήρας των δακτύλων','Μακρός παλαμικός'],['mghEpi','hssMe'],['golf']],
  ['dbic','el',1,['Δικέφαλος βραχιόνιος','Βραχιόνιος','Υπτιαστής','Βραχιονοκερκιδικός'],['uwBic'],[]],
  ['ucl','el',1,['Ωλένιος καμπτήρας καρπού','Επιπολής καμπτήρας των δακτύλων','Στρογγύλος πρηνιστής','Υπερακάνθιος','Υπακάνθιος'],['mghUcl','bwhUcl','uclRev'],['mvst']],
- ['cubt','el',0,['Ωλένιος καμπτήρας καρπού','Ραχιαίοι μεσόστεοι (χεριού)','Προσαγωγός του αντίχειρα','Εν τω βάθει καμπτήρας των δακτύλων'],['cubRev'],['elfl','from']],
+ ['cubt','el',0,['Ωλένιος καμπτήρας καρπού','1ος ραχιαίος μεσόστεος (χεριού)','Προσαγωγός του αντίχειρα','Εν τω βάθει καμπτήρας των δακτύλων'],['cubRev'],['elfl','from']],
  ['rhfx','el',0,['Δικέφαλος βραχιόνιος','Βραχιόνιος','Τρικέφαλος βραχιόνιος','Υπτιαστής','Στρογγύλος πρηνιστής'],['hssElb','bwhElbFx'],[]],
  ['drf','wr',1,['Κερκιδικός καμπτήρας καρπού','Βραχύς κερκιδικός εκτείνων τον καρπό','Τετράγωνος πρηνιστής','Υπτιαστής','Επιπολής καμπτήρας των δακτύλων'],['cpgDrf'],[]],
  ['cts','wr',0,['Βραχύς απαγωγός του αντίχειρα','Αντιθετικός του αντίχειρα','Επιπολής καμπτήρας των δακτύλων','Μακρός καμπτήρας του αντίχειρα'],['cpgCts'],['phal','tinw','durk']],
  ['dqv','wr',0,['Μακρός απαγωγός του αντίχειρα','Βραχύς εκτείνων τον αντίχειρα','Κερκιδικός καμπτήρας καρπού'],['dqvRev','bwhDqv'],['fink']],
  ['tf','wr',0,['Επιπολής καμπτήρας των δακτύλων','Εν τω βάθει καμπτήρας των δακτύλων','Μακρός καμπτήρας του αντίχειρα'],['tfRev'],[]],
- ['cmc','wr',0,['Ραχιαίοι μεσόστεοι (χεριού)','Βραχύς απαγωγός του αντίχειρα','Αντιθετικός του αντίχειρα','Μακρός απαγωγός του αντίχειρα'],['cmcRev','oarsi'],[]],
+ ['cmc','wr',0,['1ος ραχιαίος μεσόστεος (χεριού)','Βραχύς απαγωγός του αντίχειρα','Αντιθετικός του αντίχειρα','Μακρός απαγωγός του αντίχειρα'],['cmcRev','oarsi'],[]],
  ['scaph','wr',0,['Μακρός απαγωγός του αντίχειρα','Βραχύς εκτείνων τον αντίχειρα','Κερκιδικός καμπτήρας καρπού','Βραχύς κερκιδικός εκτείνων τον καρπό'],['mghScaph','bwhUeFx'],['wats']],
  ['ctr','wr',1,['Βραχύς απαγωγός του αντίχειρα','Αντιθετικός του αντίχειρα','Επιπολής καμπτήρας των δακτύλων','Εν τω βάθει καμπτήρας των δακτύλων'],['bwhCtr','cpgCts'],['phal','tinw','durk']],
  ['flex','wr',1,['Επιπολής καμπτήρας των δακτύλων','Εν τω βάθει καμπτήρας των δακτύλων','Μακρός καμπτήρας του αντίχειρα','Σκωληκοειδείς (χεριού)'],['bwhFlex','bwhDuran'],[]],
@@ -2033,6 +2055,9 @@ function rhbLoad(cb){ if(window.RHB_TX) return cb(); if(rhbLoading){ rhbLoading.
   cb=fill; add(l,l==='el'?null:()=>{ cb=done; add('el',null); }); }
 const rhbU=k=>(window.RHB_TX&&RHB_TX.ui[k])||k;
 const rhbMus=nm=>MUSC.find(i=>i.name===nm)||MUSC.find(i=>i.name.startsWith(nm+' – '));
+// παλιά ονόματα ομάδων (σκωληκοειδείς, μεσόστεοι χεριού) → όλοι οι επιμέρους μύες
+const RHB_GRP={'Σκωληκοειδείς (χεριού)':/^\dος σκωληκοειδής \(χεριού\)$/,'Παλαμιαίοι μεσόστεοι':/^\dος παλαμιαίος μεσόστεος \(χεριού\)$/,'Ραχιαίοι μεσόστεοι (χεριού)':/^\dος ραχιαίος μεσόστεος \(χεριού\)$/};
+const rhbMusAll=nm=>RHB_GRP[nm]?MUSC.filter(i=>RHB_GRP[nm].test(i.name)).sort((a,b)=>a.name.localeCompare(b.name)):[rhbMus(nm)];
 const rhbTestName=id=>{ try{ const t=window.STX&&STX.t&&STX.t[id]; if(t) return Array.isArray(t)?t[0]:t; }catch(e){} return null; };
 // rhbFor(περιοχή, τεστ;): με id τεστ δίνει μόνο τα πρωτόκολλα που το χρησιμοποιούν (αν υπάρχουν), αλλιώς όλη την περιοχή
 window.rhbFor=(reg,test)=>{ let L=RHB_META.filter(m=>m[1]===reg); if(test){ const T=L.filter(m=>m[5].includes(test)); if(T.length) L=T; }
@@ -2061,7 +2086,7 @@ function rhbShow(id){ if(LES) lesOff(); if(typeof romOff==='function') romOff();
     el.querySelector('#rhbQ').oninput=e=>{ RHBS.q=e.target.value; draw(); };
     draw(); el.querySelector('#rhbX').onclick=rhbExit; el.scrollIntoView({block:'nearest',behavior:'smooth'}); return; }
   const m=RHBBY[id], P=RHB_TX.p[id], n=P.ph.length; let k=Math.min(RHBS.ph[id]||0,n-1);
-  const mus=m[3].map(rhbMus).filter(Boolean), tests=(typeof window.stShow==='function'?m[5]:[]);
+  const mus=m[3].flatMap(rhbMusAll).filter(Boolean), tests=(typeof window.stShow==='function'?m[5]:[]);
   el.innerHTML=`<div class="rhb">${head}<button type="button" class="rhb-back" id="rhbBack">${esc(rhbU('back'))}</button>
    <div class="rhb-t"><h4>${esc(P.t)}</h4>${badge(m)}</div><p class="rhb-s">${esc(P.s)}</p>
    <div class="rhb-ph" role="tablist" aria-label="${esc(rhbU('phase'))}">${P.ph.map((f,i)=>`<button type="button" role="tab" data-i="${i}" aria-selected="${i===k}" title="${esc(f[0])}">${i+1}<small>${esc(f[1])}</small></button>`).join('')}</div>
@@ -3550,7 +3575,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   let patRid=null, patHiId=null;
   function patDraw(){ if(!PAT) return; const P=tx('pat'), h=location.hash.slice(1); let v=h; try{ v=decodeURIComponent(h); }catch(e){}
     const rid=/^rhb=/.test(v)?v.slice(4):/^(m|n|lig)=/.test(v)?null:(RHB&&RHB.id)||patRid; const s=rid?null:patSel();
-    if(rid&&RHBBY[rid]&&rid!==patHiId){ patRid=patHiId=rid; rhbLoad(()=>{ const b=patHi(RHBBY[rid][3].map(rhbMus).filter(Boolean)); if(b&&!b.isEmpty()) focusBox(b.expandByScalar(0.05)); }); }
+    if(rid&&RHBBY[rid]&&rid!==patHiId){ patRid=patHiId=rid; rhbLoad(()=>{ const b=patHi(RHBBY[rid][3].flatMap(rhbMusAll).filter(Boolean)); if(b&&!b.isEmpty()) focusBox(b.expandByScalar(0.05)); }); }
     patEl.innerHTML=`<div class="pat-h"><span class="lbl">👤 ${esc(P.h)}</span><button type="button" class="vb ico" data-px="1" aria-label="${esc(P.exit)}" title="${esc(P.exit)}">✕</button></div>
       ${rid&&RHBBY[rid]?patRhb(rid):s?`<h2 class="pat-t">${esc(s.t)}</h2>${s.d.filter(x=>x[1]).map(([l,t])=>`<p class="pat-d"><b>${esc(l)}:</b> ${esc(t)}</p>`).join('')}`:`<p class="pat-d">${esc(P.none)}</p>`}
       <div class="pat-b"><button type="button" class="vb" data-pv="front">${esc(P.front)}</button><button type="button" class="vb" data-pv="back">${esc(P.back)}</button><button type="button" class="vb" data-pspin="1" aria-pressed="${controls.autoRotate}">🔄</button>${PATLINK?'':`<button type="button" class="vb fbgo" data-psh="1">🔗 ${esc(P.send)}</button>`}<button type="button" class="vb" data-px="1">${esc(PATLINK?P.full:P.exit)}</button></div>

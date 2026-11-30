@@ -2114,3 +2114,139 @@
 2114	Nerfs cluniaux moyens
 2115	Nerf sural
 2116	Nerf accessoire (XI)
+2117	1er lombrical (main)
+2118	2e lombrical (main)
+2119	3e lombrical (main)
+2120	4e lombrical (main)
+2121	1er interosseux palmaire (main)
+2122	2e interosseux palmaire (main)
+2123	3e interosseux palmaire (main)
+2124	1er interosseux dorsal (main)
+2125	2e interosseux dorsal (main)
+2126	3e interosseux dorsal (main)
+2127	4e interosseux dorsal (main)
+2128	Ulnaire (branche profonde)
+2129	Flexion de la MCP et extension des IP de l'index
+2130	Flexion de la MCP et extension des IP de le majeur
+2131	Flexion de la MCP et extension des IP de l'annulaire
+2132	Flexion de la MCP et extension des IP de le petit doigt
+2133	Adduction de l'index vers le majeur ; aide à la flexion MCP et à l'extension IP
+2134	Adduction de l'annulaire vers le majeur ; aide à la flexion MCP et à l'extension IP
+2135	Adduction du petit doigt vers le majeur ; aide à la flexion MCP et à l'extension IP
+2136	Abduction de l'index (radiale) ; stabilise l'index dans la pince avec le pouce
+2137	Inclinaison radiale du majeur ; aide à la flexion MCP et à l'extension IP
+2138	Inclinaison ulnaire du majeur ; aide à la flexion MCP et à l'extension IP
+2139	Abduction de l'annulaire (ulnaire) ; aide à la flexion MCP et à l'extension IP
+2140	Bord radial du tendon du fléchisseur profond destiné à l'index
+2141	Bord radial de l'expansion extensive de l'index
+2142	Bord radial du tendon du fléchisseur profond destiné au majeur
+2143	Bord radial de l'expansion extensive du majeur
+2144	Bords adjacents des tendons du fléchisseur profond du majeur et de l'annulaire (deux chefs)
+2145	Bord radial de l'expansion extensive de l'annulaire
+2146	Bords adjacents des tendons du fléchisseur profond de l'annulaire et du petit doigt (deux chefs)
+2147	Bord radial de l'expansion extensive du petit doigt
+2148	Bord ulnaire du 2e métacarpien
+2149	Bord ulnaire de la phalange proximale et de l'expansion extensive de l'index
+2150	Bord radial du 4e métacarpien
+2151	Bord radial de la phalange proximale et de l'expansion extensive de l'annulaire
+2152	Bord radial du 5e métacarpien
+2153	Bord radial de la phalange proximale et de l'expansion extensive du petit doigt
+2154	Faces adjacentes des 1er et 2e métacarpiens (deux chefs)
+2155	Bord radial de la phalange proximale et de l'expansion extensive de l'index
+2156	Faces adjacentes des 2e et 3e métacarpiens (deux chefs)
+2157	Bord radial de la phalange proximale et de l'expansion extensive du majeur
+2158	Faces adjacentes des 3e et 4e métacarpiens (deux chefs)
+2159	Bord ulnaire de la phalange proximale et de l'expansion extensive du majeur
+2160	Faces adjacentes des 4e et 5e métacarpiens (deux chefs)
+2161	Bord ulnaire de la phalange proximale et de l'expansion extensive de l'annulaire
+2162	Abaisseur du sourcil
+2163	Abaisse l'extrémité médiale du sourcil (froncement, expression de colère)
+2164	Partie nasale de l'os frontal, près du ligament palpébral médial
+2165	Peau de l'extrémité médiale du sourcil
+2166	Temporo-pariétal
+2167	Tend l'aponévrose épicrânienne et élève légèrement le pavillon de l'oreille
+2168	Fascia temporal au-dessus et en avant de l'oreille
+2169	Bord latéral de l'aponévrose épicrânienne
+2170	Longitudinal supérieur de la langue
+2171	Raccourcit la langue et relève la pointe et les bords latéraux
+2172	Couche fibreuse sous-muqueuse près de l'épiglotte et septum lingual
+2173	Bords et pointe de la langue
+2174	Longitudinal inférieur de la langue
+2175	Raccourcit la langue et abaisse sa pointe
+2176	Racine de la langue et corps de l'os hyoïde
+2177	Pointe de la langue
+2178	Transverse de la langue
+2179	Rétrécit et allonge la langue (protrusion)
+2180	Septum lingual (cloison fibreuse médiane)
+2181	Tissu sous-muqueux des bords latéraux de la langue
+2182	Vertical de la langue
+2183	Aplatit et élargit la langue
+2184	Tissu sous-muqueux du dos de la langue
+2185	Face inférieure de la langue
+2186	Grand muscle de l'hélix
+2187	Tend le bord antérieur de l'hélix (muscle vestigial)
+2188	Épine de l'hélix
+2189	Bord antérieur de l'hélix
+2190	Petit muscle de l'hélix
+2191	Muscle vestigial sur la racine de l'hélix
+2192	Racine de l'hélix
+2193	Racine de l'hélix (partie antérieure, où elle croise la conque)
+2194	Muscle du tragus
+2195	Muscle vestigial du tragus ; peut rétrécir légèrement le méat acoustique externe
+2196	Face latérale du tragus
+2197	Face latérale du tragus (fibres verticales)
+2198	Muscle de l'antitragus
+2199	Muscle vestigial de l'antitragus
+2200	Face latérale de l'antitragus
+2201	Queue de l'hélix et anthélix
+2202	Transverse du pavillon de l'oreille
+2203	Muscle vestigial sur la face postérieure (crânienne) du pavillon
+2204	Face crânienne : éminence de la conque
+2205	Face crânienne : éminence de la fosse scaphoïde
+2206	Oblique du pavillon de l'oreille
+2207	Face crânienne de la conque
+2208	Face crânienne : éminence de la fosse triangulaire
+2209	Compresseur de l'urètre
+2210	Comprime l'urètre par l'avant (continence urinaire, surtout chez la femme)
+2211	Branche ischio-pubienne
+2212	Face antérieure de l'urètre (arc avec le muscle controlatéral)
+2213	Sphincter urétro-vaginal (femme)
+2214	Comprime l'urètre et le vagin (continence urinaire)
+2215	Bande autour de l'urètre et du vagin, avec le muscle controlatéral
+2216	1er interosseux dorsal (pied)
+2217	Plantaire latéral (branche profonde)
+2218	Abduction médiale du 2e orteil (par rapport à l'axe du 2e orteil) ; flexion de la MTP
+2219	Faces adjacentes des 1er et 2e métatarsiens (deux chefs)
+2220	Bord médial de la base de la phalange proximale du 2e orteil
+2221	2e interosseux dorsal (pied)
+2222	Abduction latérale du 2e orteil ; flexion de la MTP
+2223	Faces adjacentes des 2e et 3e métatarsiens (deux chefs)
+2224	Bord latéral de la base de la phalange proximale du 2e orteil
+2225	3e interosseux dorsal (pied)
+2226	Abduction latérale du 3e orteil ; flexion de la MTP
+2227	Faces adjacentes des 3e et 4e métatarsiens (deux chefs)
+2228	Bord latéral de la base de la phalange proximale du 3e orteil
+2229	4e interosseux dorsal (pied)
+2230	Plantaire latéral (branche superficielle)
+2231	Abduction latérale du 4e orteil ; flexion de la MTP
+2232	Faces adjacentes des 4e et 5e métatarsiens (deux chefs)
+2233	Bord latéral de la base de la phalange proximale du 4e orteil
+2234	Sternal (variante)
+2235	Nerf pectoral médial ou latéral, ou nerfs intercostaux
+2236	Variante anatomique (environ 5–8 %) sans fonction claire ; peut simuler une masse en mammographie
+2237	Sternum ou fascia du grand pectoral / tendon du sterno-cléido-mastoïdien
+2238	Cartilages costaux 3–7 ou gaine des droits
+2239	Élévateur de la glande thyroïde (variante)
+2240	Branche du nerf laryngé externe (X) ou de l'anse cervicale
+2241	Variante anatomique (environ 10–30 %) : bande fibromusculaire de la thyroïde à l'os hyoïde ; importante en chirurgie thyroïdienne
+2242	Isthme ou lobe pyramidal de la thyroïde
+2243	Quatrième fibulaire (variante)
+2244	Variante anatomique (environ 10–20 %) : aide à l'éversion et stabilise la cheville latérale ; peut être douloureuse ou simuler une rupture du court fibulaire en IRM
+2245	Face postérieure de la fibula (tiers inférieur) ou le court fibulaire
+2246	Trochlée fibulaire du calcanéus
+2247	Soléaire accessoire (variante)
+2248	Variante anatomique (environ 1–6 %) : aide à la flexion plantaire ; apparaît comme une masse à la face médiale de la cheville et peut être douloureuse à l'effort
+2249	Face antérieure du soléaire, ou fibula / tibia
+2250	Calcanéus, en dedans du tendon calcanéen
+2251	Épitrochléo-anconé (variante)
+2252	Variante anatomique (environ 10–30 %) au-dessus de la gouttière du nerf ulnaire ; cause de compression du nerf ulnaire au coude (syndrome du tunnel cubital)
