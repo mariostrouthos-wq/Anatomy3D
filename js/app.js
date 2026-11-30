@@ -1585,7 +1585,7 @@ function romChips(info){ const J=tx('romJ'), M=tx('romM'), out=[];
   ROMS.forEach(r=>{ const R=ROMBY[r[0]]; let from=null; R.list.forEach(x=>{ if(x.infos.includes(info)&&(from==null||x.from<from)) from=x.from; }); if(from==null) return;
     const rngTxt=R.m==='extf'?R.max+'° → 0°':from+'–'+R.max+'°'; out.push(`<button type="button" class="romc" data-k="${R.key}">${esc(J[R.j]+': '+M[R.m])} <b>${rngTxt}</b></button>`); });
   return out.length?`<div class="romm"><span class="lbl">📐 ${esc(tx('romMusH'))}</span>${out.join('')}</div>`:''; }
-/* ================= 11ζ2. Αρθροκινηματική: κύλιση και ολίσθηση των αρθρικών επιφανειών, θέσεις χαλάρωσης και σφήνωσης, κάψικο πρότυπο ================= */
+/* ================= 11ζ2. Αρθροκινηματική: κύλιση και ολίσθηση των αρθρικών επιφανειών, θέσεις ανάπαυσης και κλειδώματος, θυλακικό πρότυπο ================= */
 // Πηγές: Neumann (Kinesiology of the Musculoskeletal System), Kaltenborn (κανόνας κυρτού–κοίλου), Magee (θέσεις, κάψικα πρότυπα).
 // [κινούμενη επιφάνεια, σταθερή, 1 = κινείται η κυρτή (αντίθετες κατευθύνσεις) / 0 = κινείται η κοίλη (ίδια κατεύθυνση), κύλιση, ολίσθηση]
 const ARTH={
