@@ -13,8 +13,28 @@ BUNDLE = os.environ.get("BUNDLE_ID", "com.mariostrouthos.anatomy3d")
 WANT_BUILD = os.environ.get("BUILD", "").strip()
 WANT_VERSION = os.environ.get("VERSION", "1.0.0").strip()
 
+def load_key():
+    import base64, re, textwrap
+    raw = os.environ["APP_STORE_CONNECT_PRIVATE_KEY"].strip().strip('"').strip("'")
+    if raw.startswith("@file:"):
+        raw = open(os.path.expanduser(raw[6:])).read()
+    elif raw.startswith("@env:"):
+        raw = os.environ[raw[5:]]
+    raw = raw.replace("\\n", "\n").replace("\r", "")
+    if "BEGIN" not in raw:
+        try:
+            dec = base64.b64decode(raw).decode()
+            if "BEGIN" in dec:
+                raw = dec
+        except Exception:
+            pass
+    body = re.sub(r"-----[^-]+-----", "", raw)
+    body = re.sub(r"\s+", "", body)
+    print("key info: len", len(raw), "has BEGIN", "BEGIN" in raw, "body len", len(body))
+    return "-----BEGIN PRIVATE KEY-----\n" + "\n".join(textwrap.wrap(body, 64)) + "\n-----END PRIVATE KEY-----\n"
+
 def token():
-    key = os.environ["APP_STORE_CONNECT_PRIVATE_KEY"]
+    key = load_key()
     now = int(time.time())
     return jwt.encode({"iss": os.environ["APP_STORE_CONNECT_ISSUER_ID"], "iat": now, "exp": now + 1100,
                        "aud": "appstoreconnect-v1"}, key, algorithm="ES256",
