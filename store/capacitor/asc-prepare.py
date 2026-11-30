@@ -142,4 +142,42 @@ for p in safe(f"/v1/apps/{app_id}/inAppPurchasesV2?limit=50").get("data", []):
 subs = call("GET", f"/v1/apps/{app_id}/reviewSubmissions?filter[platform]=IOS&limit=10")
 for s in subs.get("data", []):
     print("REVIEW_SUBMISSION", s["id"], s["attributes"].get("state"))
-print("DONE (nothing was submitted for review)")
+if os.environ.get("SUBMIT") != "1":
+    print("DONE (nothing was submitted for review)")
+    sys.exit(0)
+
+# ---- SUBMIT=1: app version + first in-app purchases go to App Review together ----
+open_states = {"READY_FOR_REVIEW"}
+draft = next((x for x in subs.get("data", []) if x["attributes"].get("state") in open_states), None)
+if draft:
+    rs_id = draft["id"]; print("Using draft review submission", rs_id)
+else:
+    rs_id = call("POST", "/v1/reviewSubmissions", {"data": {"type": "reviewSubmissions", "attributes": {"platform": "IOS"},
+                 "relationships": {"app": {"data": {"type": "apps", "id": app_id}}}}})["data"]["id"]
+    print("Created review submission", rs_id)
+items = safe(f"/v1/reviewSubmissions/{rs_id}/items?include=appStoreVersion").get("data", [])
+has_ver = any(((i.get("relationships") or {}).get("appStoreVersion") or {}).get("data") for i in items)
+if not has_ver:
+    call("POST", "/v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {
+        "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": rs_id}},
+        "appStoreVersion": {"data": {"type": "appStoreVersions", "id": ver["id"]}}}}})
+    print("Added version", WANT_VERSION, "to submission")
+for p in safe(f"/v1/apps/{app_id}/inAppPurchasesV2?limit=50").get("data", []):
+    if p["attributes"].get("state") == "READY_TO_SUBMIT":
+        call("POST", "/v1/inAppPurchaseSubmissions", {"data": {"type": "inAppPurchaseSubmissions", "relationships": {
+            "inAppPurchaseV2": {"data": {"type": "inAppPurchases", "id": p["id"]}}}}})
+        print("IAP submitted with version:", p["attributes"].get("productId"))
+for g in safe(f"/v1/apps/{app_id}/subscriptionGroups?limit=20").get("data", []):
+    for sub in safe(f"/v1/subscriptionGroups/{g['id']}/subscriptions").get("data", []):
+        if sub["attributes"].get("state") == "READY_TO_SUBMIT":
+            call("POST", "/v1/subscriptionSubmissions", {"data": {"type": "subscriptionSubmissions", "relationships": {
+                "subscription": {"data": {"type": "subscriptions", "id": sub["id"]}}}}})
+            print("Subscription submitted with version:", sub["attributes"].get("productId"))
+res = call("PATCH", f"/v1/reviewSubmissions/{rs_id}", {"data": {"type": "reviewSubmissions", "id": rs_id, "attributes": {"submitted": True}}})
+print("SUBMITTED FOR REVIEW:", res["data"]["attributes"].get("state"))
+ver2 = call("GET", f"/v1/appStoreVersions/{ver['id']}")["data"]["attributes"]["appStoreState"]
+print("Version state now:", ver2)
+for p in safe(f"/v1/apps/{app_id}/inAppPurchasesV2?limit=50").get("data", []):
+    print("IAP", p["attributes"].get("productId"), p["attributes"].get("state"))
+for g in safe(f"/v1/apps/{app_id}/subscriptionGroups?include=subscriptions&limit=20").get("included", []):
+    print("SUB", g["attributes"].get("productId"), g["attributes"].get("state"))
