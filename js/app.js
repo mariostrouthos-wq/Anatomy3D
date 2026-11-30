@@ -1326,11 +1326,11 @@ let clxOpen=false;
 function clxLoad(cb){ const C=window.CLX||{}; if(C[LANG]||clxLoad.fail) return cb&&cb(); (clxLoad.q=clxLoad.q||[]).push(cb); if(clxLoad.q.length>1) return;
   const s=document.createElement('script'); s.src='js/clinical/'+LANG+'.js?v=1'; const fin=()=>{ const q=clxLoad.q; clxLoad.q=null; q.forEach(f=>f&&f()); };
   s.onload=fin; s.onerror=()=>{ clxLoad.fail=1; fin(); }; document.head.appendChild(s); }
-const clxOf=info=>{ const C=window.CLX&&window.CLX[LANG]; return (C&&C[info.name])||null; };
+const clxOf=info=>{ const C=window.CLX&&window.CLX[LANG]; let d=C&&C[info.name]; if(typeof d==='string') d=C[d]; return d||null; }; // τιμή-κείμενο = «ίδια με» άλλον μυ
 const clxLock=info=>{ try{ return !isPro()&&!PRO_CFG.freeClx.has(info.name); }catch(e){ return false; } };
 function clxHtml(info){ const d=clxOf(info); if(!d) return ''; const F=tx('clxF')||[];
   if(clxLock(info)) return `<div class="clx"><button type="button" class="clxk">🔒 ${esc(tx('clxT'))}</button></div>`;
-  return `<details class="clx"${clxOpen?' open':''}><summary>${esc(tx('clxT'))}</summary><dl>${d.map((v,i)=>v?`<dt>${esc(F[i]||'')}</dt><dd>${esc(v)}</dd>`:'').join('')}</dl><p class="clxs">${esc(tx('clxSrc'))}</p></details>`; }
+  return `<details class="clx"${clxOpen?' open':''}><summary>${esc(tx('clxT'))}</summary><dl>${d.map((v,i)=>v&&v!=='—'?`<dt>${esc(F[i]||'')}</dt><dd>${esc(v)}</dd>`:'').join('')}</dl><p class="clxs">${esc(tx('clxSrc'))}</p></details>`; }
 function clxLate(info){ if(window.CLX&&window.CLX[LANG]) return; clxLoad(()=>{ if(!nowEl.hidden&&+nowEl.dataset.idx===MUSC.indexOf(info)&&!nowTxt.querySelector('.clx')) nowTxt.insertAdjacentHTML('beforeend',clxHtml(info)); }); }
 nowTxt.addEventListener('click',e=>{ if(e.target.closest('.clxk')){ e.stopPropagation(); paywall('clx'); } else if(e.target.closest('.clx')) e.stopPropagation(); });
 nowTxt.addEventListener('toggle',e=>{ if(e.target.classList&&e.target.classList.contains('clx')) clxOpen=e.target.open; },true);
