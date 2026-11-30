@@ -82,6 +82,7 @@ workflows:
       vars:
         BUNDLE_ID: com.mariostrouthos.anatomy3d
         VERSION: "1.0.0"
+        FIX: "1"
     triggering:
       events: []
     scripts:

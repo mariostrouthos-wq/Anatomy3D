@@ -97,6 +97,48 @@ try:
 except Exception as e:
     print("Subscription list failed", e)
 
+def safe(path):
+    try:
+        return call("GET", path)
+    except Exception:
+        return {}
+
+try:
+    for g in call("GET", f"/v1/apps/{app_id}/subscriptionGroups?limit=20")["data"]:
+        print("GROUP", g["id"], g["attributes"].get("referenceName"))
+        gl = safe(f"/v1/subscriptionGroups/{g['id']}/subscriptionGroupLocalizations").get("data", [])
+        print("  group localizations:", [(x["attributes"].get("locale"), x["attributes"].get("name"), x["attributes"].get("state")) for x in gl])
+        if not gl and os.environ.get("FIX") == "1":
+            call("POST", "/v1/subscriptionGroupLocalizations", {"data": {"type": "subscriptionGroupLocalizations",
+                 "attributes": {"locale": "en-US", "name": "3D Anatomy Pro"},
+                 "relationships": {"subscriptionGroup": {"data": {"type": "subscriptionGroups", "id": g["id"]}}}}})
+            print("  FIXED: added en-US group localization '3D Anatomy Pro'")
+        for sub in safe(f"/v1/subscriptionGroups/{g['id']}/subscriptions").get("data", []):
+            sid = sub["id"]; a = sub["attributes"]
+            print("  SUB", a.get("productId"), a.get("state"), "familySharable", a.get("familySharable"), "reviewNote", bool(a.get("reviewNote")))
+            loc = safe(f"/v1/subscriptions/{sid}/subscriptionLocalizations").get("data", [])
+            print("    localizations:", [(x["attributes"].get("locale"), x["attributes"].get("name"), x["attributes"].get("state")) for x in loc])
+            pr = safe(f"/v1/subscriptions/{sid}/prices?limit=200&include=territory")
+            print("    price territories:", len(pr.get("data", [])))
+            av = safe(f"/v1/subscriptions/{sid}/subscriptionAvailability")
+            ad = av.get("data") or {}
+            print("    availability:", (ad.get("attributes") or {}) if ad else "NONE")
+            if ad:
+                terr = safe(f"/v1/subscriptionAvailabilities/{ad['id']}/availableTerritories?limit=200")
+                print("    available territories:", len(terr.get("data", [])))
+            shot = safe(f"/v1/subscriptions/{sid}/appStoreReviewScreenshot")
+            sd = shot.get("data") or {}
+            print("    review screenshot:", (sd.get("attributes") or {}).get("assetDeliveryState") if sd else "NONE")
+            io = safe(f"/v1/subscriptions/{sid}/introductoryOffers?limit=50").get("data", [])
+            print("    intro offers:", [(x["attributes"].get("offerMode"), x["attributes"].get("duration")) for x in io][:5], len(io))
+except Exception as e:
+    print("Subscription diagnose failed", e)
+
+for p in safe(f"/v1/apps/{app_id}/inAppPurchasesV2?limit=50").get("data", []):
+    lid = p["id"]
+    loc = safe(f"/v2/inAppPurchases/{lid}/inAppPurchaseLocalizations").get("data", [])
+    print("IAP", p["attributes"].get("productId"), "localizations:", [(x["attributes"].get("locale"), x["attributes"].get("state")) for x in loc])
+
 subs = call("GET", f"/v1/apps/{app_id}/reviewSubmissions?filter[platform]=IOS&limit=10")
 for s in subs.get("data", []):
     print("REVIEW_SUBMISSION", s["id"], s["attributes"].get("state"))
