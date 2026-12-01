@@ -2979,11 +2979,11 @@ function paywall(why){ if(ROM) romExit(); if(LES) lesExit(); if(typeof rhbOff===
   nowEl.hidden=true; if(typeof detOn==='function'&&!detOn()) detSet(true);
   const close=()=>{ const c=window.currentRoot(); if(c) select(c); };
   el.querySelector('#pwX').onclick=close; el.querySelector('#pwL').onclick=close;
-  const msg=t=>{ el.querySelector('#pwMsg').textContent=t; };
+  const msg=t=>{ const m=el.querySelector('#pwMsg'); m.textContent=t; if(t) m.scrollIntoView({block:'center',behavior:'smooth'}); };
   el.querySelectorAll('.pw-buy').forEach(b=>b.onclick=async()=>{ const k=PKG[b.dataset.p]; if(!k) return; b.disabled=true;
     try{ const r=await RC.purchasePackage({aPackage:k}); proSet(proActive(r.customerInfo||r)); msg(tx(isPro()?'proOk':'proErr')); if(isPro()) setTimeout(close,1500); }
     catch(e){ msg(e&&(e.userCancelled||e.code==='1')?'':tx('proErr')); } b.disabled=false; });
-  const rb=el.querySelector('#pwR'); if(rb) rb.onclick=async()=>{ try{ const r=await RC.restorePurchases(); proSet(proActive(r.customerInfo||r)); msg(tx(isPro()?'proOk':'proNone')); }catch(e){ msg(tx('proErr')); } };
+  const rb=el.querySelector('#pwR'); if(rb) rb.onclick=async()=>{ rb.disabled=true; msg('…'); try{ const r=await RC.restorePurchases(); proSet(proActive(r.customerInfo||r)); msg(tx(isPro()?'proOk':'proNone')); if(isPro()) setTimeout(close,1500); }catch(e){ msg(tx('proErr')); } rb.disabled=false; };
   el.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'}); }
 window.paywall=paywall;
 // Κλειδώματα
