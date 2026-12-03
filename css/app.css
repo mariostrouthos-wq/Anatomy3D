@@ -578,3 +578,5 @@ body.mob .realc.big{width:calc(100% - 24px)}
 :root[data-theme="dark"] .ref .ref-3dl{background:#2a1708;border-color:#f97316}:root[data-theme="dark"] .ref .ref-3dl .lbl{color:#fdba74}
 body.refiso .lab:not(.ref3d){display:none!important}
 .ref .ref-v3d{width:100%;margin:2px 0 8px}
+/* Ρίζες μόνο από τις ενότητες (Mario 2026-12-03): κρύβεται το «Ρίζα ▾» από την πάνω γραμμή */
+#rootBtn{display:none!important}

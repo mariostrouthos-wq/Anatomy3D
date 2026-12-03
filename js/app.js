@@ -3365,7 +3365,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   f('obClose').addEventListener('click',()=>dlg.close());
   f('obTourBtn').addEventListener('click',()=>{ dlg.close(); tourStart(); });
 
-  const STEPS=[['view','#viewer'],['chips','#rootBtn'],['search','#musSearch'],['rom','#romBtn|#tbMore'],['prac','#lesBtn|#tbPrac'],['rhb','#rhbBtn|#tbRhb'],['prn','#prnBtn|#tbMaps'],['layers','#layers > summary'],['help','#obBtn']];
+  const STEPS=[['view','#viewer'],['chips','#rootBtn|#tbMore'],['search','#musSearch'],['rom','#romBtn|#tbMore'],['prac','#lesBtn|#tbPrac'],['rhb','#rhbBtn|#tbRhb'],['prn','#prnBtn|#tbMaps'],['layers','#layers > summary'],['help','#obBtn']];
   const qv=s=>{ for(const x of s.split('|')){ const e=document.querySelector(x); if(vis(e)) return e; } return null; };
   let T=null;
   const vis=el=>{ if(!el) return false; const r=el.getBoundingClientRect(); return r.width>0&&r.height>0&&getComputedStyle(el).visibility!=='hidden'; };
