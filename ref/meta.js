@@ -11,7 +11,9 @@ R:{
  arm:{mus:['Δικέφαλος βραχιόνιος – μακρά κεφαλή','Δικέφαλος βραχιόνιος – βραχεία κεφαλή','Βραχιόνιος','Κορακοβραχιόνιος','Τρικέφαλος βραχιόνιος – μακρά κεφαλή','Τρικέφαλος βραχιόνιος – έξω κεφαλή','Τρικέφαλος βραχιόνιος – έσω κεφαλή','Αγκωνιαίος','Βραχιονοκερκιδικός','Στρογγύλος πρηνιστής – βραχιόνια κεφαλή','Στρογγύλος πρηνιστής – ωλένια κεφαλή','Τετράγωνος πρηνιστής','Υπτιαστής','Κερκιδικός καμπτήρας καρπού','Μακρός παλαμικός','Ωλένιος καμπτήρας καρπού – βραχιόνια κεφαλή','Ωλένιος καμπτήρας καρπού – ωλένια κεφαλή','Επιπολής καμπτήρας των δακτύλων','Εν τω βάθει καμπτήρας των δακτύλων','Μακρός καμπτήρας του αντίχειρα','Μακρός κερκιδικός εκτείνων τον καρπό','Βραχύς κερκιδικός εκτείνων τον καρπό','Εκτείνων τους δακτύλους','Εκτείνων τον μικρό δάκτυλο','Ωλένιος εκτείνων τον καρπό','Μακρός απαγωγός του αντίχειρα','Βραχύς εκτείνων τον αντίχειρα','Μακρός εκτείνων τον αντίχειρα','Εκτείνων τον δείκτη'],
   src:['gray','moore','neumann','magee']},
  wh:{mus:['Κερκιδικός καμπτήρας καρπού', 'Μακρός παλαμικός', 'Ωλένιος καμπτήρας καρπού – βραχιόνια κεφαλή', 'Επιπολής καμπτήρας των δακτύλων', 'Εν τω βάθει καμπτήρας των δακτύλων', 'Μακρός καμπτήρας του αντίχειρα', 'Μακρός κερκιδικός εκτείνων τον καρπό', 'Βραχύς κερκιδικός εκτείνων τον καρπό', 'Ωλένιος εκτείνων τον καρπό', 'Εκτείνων τους δακτύλους', 'Εκτείνων τον μικρό δάκτυλο', 'Εκτείνων τον δείκτη', 'Μακρός απαγωγός του αντίχειρα', 'Βραχύς εκτείνων τον αντίχειρα', 'Μακρός εκτείνων τον αντίχειρα', 'Βραχύς απαγωγός του αντίχειρα', 'Βραχύς καμπτήρας του αντίχειρα', 'Αντιθετικός του αντίχειρα', 'Προσαγωγός του αντίχειρα – λοξή κεφαλή', 'Προσαγωγός του αντίχειρα – εγκάρσια κεφαλή', 'Απαγωγός του μικρού δακτύλου (χεριού)', 'Βραχύς καμπτήρας του μικρού δακτύλου (χεριού)', 'Αντιθετικός του μικρού δακτύλου (χεριού)', '1ος σκωληκοειδής (χεριού)', '2ος σκωληκοειδής (χεριού)', '3ος σκωληκοειδής (χεριού)', '4ος σκωληκοειδής (χεριού)', '1ος παλαμιαίος μεσόστεος (χεριού)', '2ος παλαμιαίος μεσόστεος (χεριού)', '3ος παλαμιαίος μεσόστεος (χεριού)', '1ος ραχιαίος μεσόστεος (χεριού)', '2ος ραχιαίος μεσόστεος (χεριού)', '3ος ραχιαίος μεσόστεος (χεριού)', '4ος ραχιαίος μεσόστεος (χεριού)'],
-  src:['gray','moore','neumann','magee','berger01']}
+  src:['gray','moore','neumann','magee','berger01']},
+ cs:{mus:['Στερνοκλειδομαστοειδής', 'Πρόσθιος σκαληνός', 'Μέσος σκαληνός', 'Οπίσθιος σκαληνός', 'Μακρός τραχήλου – άνω λοξή μοίρα', 'Μακρός κεφαλής', 'Πρόσθιος ορθός κεφαλής', 'Πλάγιος ορθός κεφαλής', 'Μείζων οπίσθιος ορθός κεφαλής', 'Ελάσσων οπίσθιος ορθός κεφαλής', 'Άνω λοξός κεφαλής', 'Κάτω λοξός κεφαλής', 'Σπληνοειδής κεφαλής', 'Σπληνοειδής τραχήλου', 'Ημιακανθώδης κεφαλής', 'Ημιακανθώδης τραχήλου', 'Μακρότατος κεφαλής', 'Μακρότατος τραχήλου', 'Λαγονοπλευρικός τραχήλου', 'Ακανθώδης τραχήλου', 'Στροφείς τραχήλου', 'Μεσακάνθιοι τραχήλου', 'Πρόσθιοι μεσεγκάρσιοι τραχήλου', 'Ανελκτήρας της ωμοπλάτης', 'Τραπεζοειδής – κατιούσα (άνω) μοίρα'],
+  src:['gray','moore','neumann','magee','bogduk00','blanpied17']}
 },
 E:[
  // Οστά
@@ -165,7 +167,39 @@ E:[
  ['hcomp','wh','comp','Διαμερίσματα και εν τω βάθει χώροι του χεριού','Compartments and deep spaces of the hand',['m:Βραχύς απαγωγός του αντίχειρα','m:1ος ραχιαίος μεσόστεος (χεριού)','e:sheath'],['moore','vonk15']],
  ['cts','wh','misc','Καρπιαίος σωλήνας','Carpal tunnel',['n:med','t:phal','t:durk','h:cts','e:mednh'],['padua16','page12']],
  ['guy','wh','misc','Σωλήνας του Guyon','Guyon\'s canal',['n:uln','b:pisiform','b:hamate','o:Ωλένια αρτηρία'],['moore','gray']],
- ['snuff','wh','misc','Ανατομική ταμπακιέρα','Anatomical snuffbox',['b:scaphoid','o:Κερκιδική αρτηρία','m:Μακρός εκτείνων τον αντίχειρα','e:scaph'],['duckworth12','moore']]
+ ['snuff','wh','misc','Ανατομική ταμπακιέρα','Anatomical snuffbox',['b:scaphoid','o:Κερκιδική αρτηρία','m:Μακρός εκτείνων τον αντίχειρα','e:scaph'],['duckworth12','moore']],
+ ['c12','cs','bone','Άτλαντας και άξονας (Α1–Α2)','Atlas and axis (C1–C2)',['b:atlas','b:axis','e:aaj','e:ccj'],['gray','bogduk00']],
+ ['csub','cs','bone','Τυπικοί αυχενικοί σπόνδυλοι (Α3–Α7)','Typical cervical vertebrae (C3–C7)',['b:fifth cervical vertebra','b:seventh cervical vertebra','e:facet','e:unc'],['gray','moore']],
+ ['aoj','cs','joint','Ατλαντοϊνιακή άρθρωση (Ο–Α1)','Atlanto-occipital joint (C0–C1)',['b:atlas','j:neck_flex','e:ccj'],['bogduk00','neumann']],
+ ['aaj','cs','joint','Ατλαντοαξονική άρθρωση (Α1–Α2)','Atlantoaxial joint (C1–C2)',['b:axis','l:tla','l:alar','j:neck_rot'],['bogduk00','hall04']],
+ ['facet','cs','joint','Ζυγοαποφυσιακές αρθρώσεις Α2–Α7','Zygapophyseal (facet) joints C2–C7',['b:fifth cervical vertebra','j:neck_ext','j:neck_rot','h:neckpain'],['bogduk00','blanpied17']],
+ ['unc','cs','joint','Αγκιστροσπονδυλικές αρθρώσεις (Luschka)','Uncovertebral joints (Luschka)',['b:sixth cervical vertebra','e:ivf','e:croot'],['bogduk00','gray']],
+ ['ccj','cs','lig','Σύνδεσμοι κρανιοαυχενικής μετάβασης','Craniocervical ligaments',['l:tla','l:alar','b:axis'],['hutting13','gray']],
+ ['cll','cs','lig','Πρόσθιος και οπίσθιος επιμήκης σύνδεσμος (αυχένας)','Anterior and posterior longitudinal ligaments (neck)',['l:all','l:pll','e:cdisc'],['gray','bogduk00']],
+ ['cflav','cs','lig','Ωχρός, μεσακάνθιος σύνδεσμος και αυχενικός σύνδεσμος','Ligamentum flavum, interspinous ligament and ligamentum nuchae',['l:flav','l:nuch','e:canal'],['gray','moore']],
+ ['cdisc','cs','disc','Αυχενικοί μεσοσπονδύλιοι δίσκοι','Cervical intervertebral discs',['b:intervertebral disk of fifth cervical vertebra','h:cervrad','h:acdf','e:croot'],['bogduk00','wainner03']],
+ ['dnf','cs','mus','Εν τω βάθει καμπτήρες του αυχένα','Deep cervical flexors',['m:Μακρός τραχήλου – άνω λοξή μοίρα','m:Μακρός κεφαλής','h:neckpain','h:wad'],['jull08','blanpied17']],
+ ['subocc','cs','mus','Υποϊνιακοί μύες','Suboccipital muscles',['m:Μείζων οπίσθιος ορθός κεφαλής','m:Ελάσσων οπίσθιος ορθός κεφαλής','m:Κάτω λοξός κεφαλής','h:cgh'],['gray','treleaven08']],
+ ['cext','cs','mus','Εκτείνοντες του αυχένα','Cervical extensors',['m:Ημιακανθώδης κεφαλής','m:Σπληνοειδής κεφαλής','m:Ημιακανθώδης τραχήλου','h:neckpain'],['blanpied17','moore']],
+ ['scal','cs','mus','Σκαληνοί και στερνοκλειδομαστοειδής','Scalenes and sternocleidomastoid',['m:Πρόσθιος σκαληνός','m:Μέσος σκαληνός','m:Στερνοκλειδομαστοειδής','e:sca'],['gray','moore']],
+ ['vert','cs','art','Σπονδυλική αρτηρία','Vertebral artery',['o:Σπονδυλική αρτηρία','o:Βασική αρτηρία','e:cad'],['rushton14','gray']],
+ ['carot','cs','art','Καρωτίδες','Carotid arteries',['o:Κοινή καρωτίδα','o:Έσω καρωτίδα','e:cad'],['rushton14','gray']],
+ ['cveins','cs','vein','Φλέβες του αυχένα','Veins of the neck',['o:Έσω σφαγίτιδα φλέβα','o:Υποκλείδια φλέβα'],['gray','moore']],
+ ['croot','cs','nerv','Αυχενικές ρίζες και νωτιαία νεύρα','Cervical nerve roots and spinal nerves',['r:C5','r:C6','r:C7','r:C8','t:spur','t:dist','t:abdr','t:ultta','h:cervrad'],['wainner03','kuijper09']],
+ ['ccord','cs','nerv','Αυχενικός νωτιαίος μυελός (μυελοπάθεια)','Cervical spinal cord (myelopathy)',['t:hoff','e:canal','e:cdisc'],['cook10','gray']],
+ ['cplex','cs','plex','Αυχενικό πλέγμα και φρενικό νεύρο','Cervical plexus and phrenic nerve',['n:phr','r:C3','r:C4','r:C5'],['gray','moore']],
+ ['bplc','cs','plex','Βραχιόνιο πλέγμα στον αυχένα','Brachial plexus in the neck',['n:bpl','e:sca','t:roos','h:tos'],['moore','illig16']],
+ ['accn','cs','nerv','Παραπληρωματικό νεύρο (XI) στον αυχένα','Accessory nerve (XI) in the neck',['n:acc','m:Τραπεζοειδής – κατιούσα (άνω) μοίρα','m:Στερνοκλειδομαστοειδής'],['gray','moore']],
+ ['gon','cs','nerv','Μείζον ινιακό νεύρο και άνω αυχενικά νεύρα','Greater occipital nerve and upper cervical nerves',['r:C2','r:C3','h:cgh','e:subocc'],['bogduk00','hall04']],
+ ['cfasc','cs','fasc','Εν τω βάθει τραχηλική περιτονία','Deep cervical fascia',['m:Στερνοκλειδομαστοειδής','m:Πρόσθιος σκαληνός'],['gray','moore']],
+ ['cprop','cs','prop','Ιδιοδεκτικότητα αυχένα','Cervical proprioception',['e:subocc','e:dnf','h:wad'],['treleaven08']],
+ ['cln','cs','lymph','Τραχηλικοί λεμφαδένες','Cervical lymph nodes',['o:Έσω σφαγίτιδα φλέβα'],['gray']],
+ ['ivf','cs','misc','Μεσοσπονδύλιο τρήμα','Intervertebral foramen',['e:croot','e:unc','e:facet','t:spur'],['bogduk00','wainner03']],
+ ['canal','cs','misc','Αυχενικός σπονδυλικός σωλήνας','Cervical spinal canal',['e:ccord','e:cflav','e:cdisc'],['gray','cook10']],
+ ['sca','cs','misc','Μεσοσκαληνικό τρίγωνο (θωρακική έξοδος)','Scalene triangle (thoracic outlet)',['m:Πρόσθιος σκαληνός','m:Μέσος σκαληνός','n:bpl','o:Υποκλείδια αρτηρία','t:adson','t:roos','h:tos'],['illig16','hangge18']],
+ ['cad','cs','misc','Δυσλειτουργία αυχενικών αρτηριών (έλεγχος πριν από θεραπεία)','Cervical arterial dysfunction (screening before treatment)',['o:Σπονδυλική αρτηρία','o:Έσω καρωτίδα'],['rushton14']],
+ ['cgh','cs','misc','Αυχενογενής κεφαλαλγία','Cervicogenic headache',['h:cgh','e:gon','e:aaj','j:neck_rot'],['hall04','bogduk00','jull02']],
+ ['whip','cs','misc','Τραυματισμός «whiplash» (μηχανισμός και ταξινόμηση)','Whiplash injury (mechanism and classification)',['h:wad','e:facet','e:cprop'],['sterling14','stiell01']]
 ],
 S:{
  gray:["Standring S (ed). Gray's Anatomy: The Anatomical Basis of Clinical Practice, 42nd ed. Elsevier, 2020",''],
@@ -228,6 +262,19 @@ S:{
  heyman97:['Heyman P. Injuries to the ulnar collateral ligament of the thumb metacarpophalangeal joint. J Am Acad Orthop Surg 1997;5:224-229','p'],
  lichtman10:['Lichtman DM, Lesley NE, Simmons SP. The classification and treatment of Kienböck\'s disease: the state of the art and a look at the future. J Hand Surg Eur 2010;35:549-554','p'],
  makkouk08:['Makkouk AH et al. Trigger finger: etiology, evaluation, and treatment. Curr Rev Musculoskelet Med 2008;1:92-96','p'],
- hagert10:['Hagert E. Proprioception of the wrist joint: a review of current concepts and possible implications on the rehabilitation of the wrist. J Hand Ther 2010;23:2-17','p']
+ hagert10:['Hagert E. Proprioception of the wrist joint: a review of current concepts and possible implications on the rehabilitation of the wrist. J Hand Ther 2010;23:2-17','p'],
+ bogduk00:['Bogduk N, Mercer S. Biomechanics of the cervical spine. I: Normal kinematics. Clin Biomech 2000;15:633-648','p'],
+ blanpied17:['Blanpied PR et al. Neck pain: revision 2017. Clinical practice guidelines. J Orthop Sports Phys Ther 2017;47:A1-A83','p'],
+ jull02:['Jull G, Trott P, Potter H, et al. A randomized controlled trial of exercise and manipulative therapy for cervicogenic headache. Spine 2002;27:1835-1843','p'],
+ jull08:['Jull GA, O\'Leary SP, Falla DL. Clinical assessment of the deep cervical flexor muscles: the craniocervical flexion test. J Manipulative Physiol Ther 2008;31:525-533','p'],
+ wainner03:['Wainner RS et al. Reliability and diagnostic accuracy of the clinical examination and patient self-report measures for cervical radiculopathy. Spine 2003;28:52-62','p'],
+ cook10:['Cook C et al. Clustered clinical findings for diagnosis of cervical spine myelopathy. J Man Manip Ther 2010;18:175-180','p'],
+ rushton14:['Rushton A et al. International framework for examination of the cervical region for potential of cervical arterial dysfunction prior to orthopaedic manual therapy intervention. Man Ther 2014;19:222-228','p'],
+ stiell01:['Stiell IG et al. The Canadian C-spine rule for radiography in alert and stable trauma patients. JAMA 2001;286:1841-1848','p'],
+ sterling14:['Sterling M. Physiotherapy management of whiplash-associated disorders (WAD). J Physiother 2014;60:5-12','p'],
+ hutting13:['Hutting N et al. Diagnostic accuracy of upper cervical spine instability tests: a systematic review. Phys Ther 2013;93:1686-1695','p'],
+ treleaven08:['Treleaven J. Sensorimotor disturbances in neck disorders affecting postural stability, head and eye movement control. Man Ther 2008;13:2-11','p'],
+ hall04:['Hall T, Robinson K. The flexion-rotation test and active cervical mobility: a comparative measurement study in cervicogenic headache. Man Ther 2004;9:197-202','p'],
+ kuijper09:['Kuijper B et al. Cervical collar or physiotherapy versus wait and see policy for recent onset cervical radiculopathy: randomised trial. BMJ 2009;339:b3883','p']
 }
 };
