@@ -2250,3 +2250,5 @@
 2250	Kalkaneus, Aşil tendonunun medialinde
 2251	Epitroklear ankoneus (varyasyon)
 2252	Ulnar sinir oluğu üzerinde anatomik varyasyon (yaklaşık %10–30); dirsekte ulnar sinir sıkışmasının nedeni (kubital tünel sendromu)
+2253	Boynun karşı tarafa rotasyonu
+2254	Gövdenin karşı tarafa rotasyonu

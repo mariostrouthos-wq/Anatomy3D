@@ -2250,3 +2250,5 @@
 2250	Calcâneo, medial ao tendão de Aquiles
 2251	Epitrocleoancôneo (variante)
 2252	Variante anatômica (cerca de 10–30%) sobre o sulco do nervo ulnar; causa de compressão do nervo ulnar no cotovelo (síndrome do túnel cubital)
+2253	Rotação do pescoço para o lado oposto
+2254	Rotação do tronco para o lado oposto

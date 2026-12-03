@@ -2250,3 +2250,5 @@
 2250	Calcáneo, medial al tendón de Aquiles
 2251	Epitrocleoancóneo (variante)
 2252	Variante anatómica (alrededor del 10–30%) sobre el surco del nervio cubital; causa de atrapamiento del nervio cubital en el codo (síndrome del túnel cubital)
+2253	Rotación del cuello hacia el lado opuesto
+2254	Rotación del tronco hacia el lado opuesto

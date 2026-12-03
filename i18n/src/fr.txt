@@ -2250,3 +2250,5 @@
 2250	Calcanéus, en dedans du tendon calcanéen
 2251	Épitrochléo-anconé (variante)
 2252	Variante anatomique (environ 10–30 %) au-dessus de la gouttière du nerf ulnaire ; cause de compression du nerf ulnaire au coude (syndrome du tunnel cubital)
+2253	Rotation du cou du côté opposé
+2254	Rotation du tronc du côté opposé

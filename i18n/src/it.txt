@@ -2250,3 +2250,5 @@
 2250	Calcagno, medialmente al tendine di Achille
 2251	Epitrocleo-anconeo (variante)
 2252	Variante anatomica (circa 10–30%) sopra il solco del nervo ulnare; causa di intrappolamento del nervo ulnare al gomito (sindrome del tunnel cubitale)
+2253	Rotazione del collo verso il lato opposto
+2254	Rotazione del tronco verso il lato opposto
