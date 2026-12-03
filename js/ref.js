@@ -4,7 +4,7 @@
    Σε κάθε πεδίο οι γραμμές χωρίζονται με « | ». Γραμμή που αρχίζει με 💡 = κλινική υπόθεση / περιορισμένα δεδομένα· οι άλλες = τεκμηριωμένη γνώση.
    Σύνδεσμοι δομής: m:<ελληνικό όνομα μυός> b:<αγγλικό όνομα οστού> l:<σύνδεσμος> n:<νεύρο> o:<όργανο/αγγείο> r:<ρίζα> t:<τεστ> h:<πρωτόκολλο> j:<εύρος κίνησης> e:<άλλη κάρτα> */
 (function(){
-const REF_V=15, LANGS=['el','en','es','fr','de','it','pt','ru','tr','ar','zh'];
+const REF_V=16, LANGS=['el','en','es','fr','de','it','pt','ru','tr','ar','zh'];
 const BTN={el:'📖 Οδηγός',en:'📖 Guide',es:'📖 Guía',fr:'📖 Guide',de:'📖 Leitfaden',it:'📖 Guida',pt:'📖 Guia',ru:'📖 Справочник',tr:'📖 Rehber',ar:'📖 الدليل',zh:'📖 指南'};
 const LANG=String((typeof window.LANG==='string'&&window.LANG)||(typeof LANG_G!=='undefined'&&LANG_G)||document.documentElement.lang||'el').slice(0,2);
 window.refLabel=()=>(BTN[LANG]||BTN.en).replace(/^\S+\s/,'');
@@ -93,7 +93,7 @@ function list(el){ const m=M(), T=REF_TX;
   el.querySelectorAll('.rhb-f [aria-pressed=true]').forEach(b=>{ const p=b.parentElement; p.scrollLeft=Math.max(0,b.offsetLeft-p.offsetLeft-12); }); }
 function card(el,id){ const m=M(), e=BY()[id], t=REF_TX.E[id]||[], F=U('f'), r=R();
   const links=e[5]||[], src=[...(e[6]||[]),...((m.R[e[1]]&&m.R[e[1]].src)||[])].filter((k,i,a)=>a.indexOf(k)===i).map(k=>m.S[k]).filter(Boolean).map(([s,u])=>[s,u==='p'?'https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(s.replace(/\.\s.*$/,'').slice(0,200)):u]), three=links.filter(is3d);
-  const names=[nameOf(id),LANG==='el'?e[4]:LANG==='en'?e[3]:e[3]+' · '+e[4]];
+  const names=[nameOf(id),LANG==='el'?e[4]:LANG==='en'?e[3]:e[4]];
   const grp=(lbl,arr)=>arr.length?`<span class="lbl" style="display:block;margin-top:12px">${esc(U(lbl))}</span><div class="rhb-m">${arr.map(l=>`<button type="button" data-l="${esc(l)}">${esc(linkLabel(l))}</button>`).join('')}</div>`:'';
   const op=S.open[id]||{1:1};
   const fields=F.map((lab,i)=>{ const v=t[i+1]; if(!v||v==='—') return ''; return `<details class="ref-f" data-i="${i+1}"${op[i+1]?' open':''}><summary>${i+2}. ${esc(lab)}</summary>${fieldHtml(v)}</details>`; }).join('');
