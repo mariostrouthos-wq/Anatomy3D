@@ -252,9 +252,24 @@ function halfTube(sg,P0,P1,ri,ro,seg=10,ns=8){ const A=v3(P0),B=v3(P1),ax=B.clon
   for(const i of [0,seg]) for(let j=0;j<ns;j++) (i?q:(a,b,c,d)=>q(d,c,b,a))(vi(i,j,0),vi(i,j,1),vi(i,j+1,1),vi(i,j+1,0));
   if(sg<0) for(let k=0;k<idx.length;k+=3){ const t=idx[k+1]; idx[k+1]=idx[k+2]; idx[k+2]=t; }
   return {pos:new Float32Array(pos), idx, A, B, patch:true}; }
+// Τένοντας κατάφυσης για τα φύλλα (π.χ. πλατύς ραχιαίος): πεπλατυσμένη ταινία κατά μήκος καμπύλης (δεξιά πλευρά, x→sg·x).
+// Πλάτος κατά τον άξονα y (κατακόρυφο), πάχος κάθετα. Επιστρέφει {pos,idx,tend} για να ενωθεί με το φύλλο.
+function ribbonGeo(sg,P,w,t,seg=24,ns=10){ const C=new THREE.CatmullRomCurve3(P.map(q=>new THREE.Vector3(sg*q[0],q[1],q[2]))), pos=[], idx=[];
+  for(let i=0;i<=seg;i++){ const u=i/seg, c=C.getPointAt(u), T=C.getTangentAt(u), W=new THREE.Vector3(0,1,0).addScaledVector(T,-T.y).normalize(), N=new THREE.Vector3().crossVectors(T,W).normalize(), ww=w*(1-0.35*Math.sin(Math.PI*u));
+    for(let j=0;j<ns;j++){ const a=2*Math.PI*j/ns; pos.push(...c.clone().addScaledVector(W,ww/2*Math.cos(a)).addScaledVector(N,t/2*Math.sin(a)).toArray()); } }
+  for(let i=0;i<seg;i++) for(let j=0;j<ns;j++){ const a=i*ns+j, b=i*ns+(j+1)%ns, c=a+ns, d=b+ns; idx.push(a,c,d,a,d,b); }
+  const n=pos.length/3, cap=(i,f)=>{ const ci=pos.length/3, c=C.getPointAt(i/seg); pos.push(...c.toArray()); for(let j=0;j<ns;j++){ const a=i*ns+j, b=i*ns+(j+1)%ns; f?idx.push(ci,a,b):idx.push(ci,b,a); } };
+  cap(0,true); cap(seg,false);
+  if(sg<0) for(let k=0;k<idx.length;k+=3){ const q=idx[k+1]; idx[k+1]=idx[k+2]; idx[k+2]=q; }
+  return {pos:new Float32Array(pos), idx, tend:new Float32Array(pos.length/3).fill(1)}; }
+// Ο πλατύς ραχιαίος περνά κάτω και μπροστά από τον μείζονα στρογγύλο και καταφύεται στο έδαφος της αύλακας του δικεφάλου (βραχιόνιο).
+const PATCH_TEND={'Πλατύς ραχιαίος':[[[0.152,1.302,-0.096],[0.149,1.293,-0.064],[0.165,1.306,-0.020],[0.172,1.318,-0.004],[0.185,1.333,-0.006]],0.018,0.0035]};
+function addTend(s,name,sg){ const T=PATCH_TEND[name]; if(!s||!T) return s; const r=ribbonGeo(sg,...T), n=s.pos.length/3, m=r.pos.length/3;
+  const pos=new Float32Array((n+m)*3); pos.set(s.pos); pos.set(r.pos,n*3); const tend=new Float32Array(n+m); tend.set(s.tend); tend.set(r.tend,n);
+  return Object.assign(s,{pos, idx:s.idx.concat(r.idx.map(i=>i+n)), tend}); }
 const TUBE={'Έσω σφιγκτήρας του πρωκτού':[[0,0.838,-0.0745],[0,0.868,-0.0665],0.0045,0.0085]};
 const schem=[]; SCHEM.forEach(([name,rs,nerve,act,anim,a,b,r,flat,out])=>[1,-1].forEach(sg=>{
-  const s=(TUBE[name]&&halfTube(sg,...TUBE[name]))||(PATCH[name]&&patchGeo(PATCH[name],sg))||spindleGeo([sg*a[0],a[1],a[2]],[sg*b[0],b[1],b[2]],r,flat,[sg*out[0],out[1],out[2]]); s.name=name; s.meta=[name,rs,nerve,act,anim]; s.sg=sg; schem.push(s); }));
+  const s=(TUBE[name]&&halfTube(sg,...TUBE[name]))||(PATCH[name]&&addTend(patchGeo(PATCH[name],sg),name,sg))||spindleGeo([sg*a[0],a[1],a[2]],[sg*b[0],b[1],b[2]],r,flat,[sg*out[0],out[1],out[2]]); s.name=name; s.meta=[name,rs,nerve,act,anim]; s.sg=sg; schem.push(s); }));
 const MU=buildGroup('mus',schem);
 // οι σχηματικοί μύες μένουν κάτω από το δέρμα (ακτίνα από τον άξονα του μυός προς κάθε κορυφή)
 { if(!SK.geo.boundsTree) SK.geo.computeBoundsTree(); const bvh=SK.geo.boundsTree, mp=MU.geo.attributes.position;
