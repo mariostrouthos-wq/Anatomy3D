@@ -2250,3 +2250,15 @@
 2250	Calcanéus, en dedans du tendon calcanéen
 2251	Épitrochléo-anconé (variante)
 2252	Variante anatomique (environ 10–30 %) au-dessus de la gouttière du nerf ulnaire ; cause de compression du nerf ulnaire au coude (syndrome du tunnel cubital)
+2253	Nerf intercostal T1
+2254	Nerf intercostal T2
+2255	Nerf intercostal T3
+2256	Nerf intercostal T4
+2257	Nerf intercostal T5
+2258	Nerf intercostal T6
+2259	Nerf intercostal T7
+2260	Nerf intercostal T8
+2261	Nerf intercostal T9
+2262	Nerf intercostal T10
+2263	Nerf intercostal T11
+2264	Nerf subcostal T12

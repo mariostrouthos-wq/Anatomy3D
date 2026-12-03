@@ -2250,3 +2250,15 @@
 2250	Calcaneus, medial to the Achilles tendon
 2251	Epitrochleoanconeus (variant)
 2252	Anatomical variant (about 10–30%) over the ulnar nerve groove; a cause of ulnar nerve entrapment at the elbow (cubital tunnel syndrome)
+2253	Intercostal nerve T1
+2254	Intercostal nerve T2
+2255	Intercostal nerve T3
+2256	Intercostal nerve T4
+2257	Intercostal nerve T5
+2258	Intercostal nerve T6
+2259	Intercostal nerve T7
+2260	Intercostal nerve T8
+2261	Intercostal nerve T9
+2262	Intercostal nerve T10
+2263	Intercostal nerve T11
+2264	Subcostal nerve T12

@@ -2250,3 +2250,15 @@
 2250	Calcaneus, medial der Achillessehne
 2251	M. epitrochleoanconeus (Variante)
 2252	Anatomische Variante (etwa 10–30 %) über dem Sulcus n. ulnaris; Ursache einer Ulnariskompression am Ellenbogen (Kubitaltunnelsyndrom)
+2253	Nervus intercostalis T1
+2254	Nervus intercostalis T2
+2255	Nervus intercostalis T3
+2256	Nervus intercostalis T4
+2257	Nervus intercostalis T5
+2258	Nervus intercostalis T6
+2259	Nervus intercostalis T7
+2260	Nervus intercostalis T8
+2261	Nervus intercostalis T9
+2262	Nervus intercostalis T10
+2263	Nervus intercostalis T11
+2264	Nervus subcostalis T12

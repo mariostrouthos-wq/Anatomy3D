@@ -2250,3 +2250,15 @@
 2250	Kalkaneus, Aşil tendonunun medialinde
 2251	Epitroklear ankoneus (varyasyon)
 2252	Ulnar sinir oluğu üzerinde anatomik varyasyon (yaklaşık %10–30); dirsekte ulnar sinir sıkışmasının nedeni (kubital tünel sendromu)
+2253	İnterkostal sinir T1
+2254	İnterkostal sinir T2
+2255	İnterkostal sinir T3
+2256	İnterkostal sinir T4
+2257	İnterkostal sinir T5
+2258	İnterkostal sinir T6
+2259	İnterkostal sinir T7
+2260	İnterkostal sinir T8
+2261	İnterkostal sinir T9
+2262	İnterkostal sinir T10
+2263	İnterkostal sinir T11
+2264	Subkostal sinir T12

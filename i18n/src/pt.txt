@@ -2250,3 +2250,15 @@
 2250	Calcâneo, medial ao tendão de Aquiles
 2251	Epitrocleoancôneo (variante)
 2252	Variante anatômica (cerca de 10–30%) sobre o sulco do nervo ulnar; causa de compressão do nervo ulnar no cotovelo (síndrome do túnel cubital)
+2253	Nervo intercostal T1
+2254	Nervo intercostal T2
+2255	Nervo intercostal T3
+2256	Nervo intercostal T4
+2257	Nervo intercostal T5
+2258	Nervo intercostal T6
+2259	Nervo intercostal T7
+2260	Nervo intercostal T8
+2261	Nervo intercostal T9
+2262	Nervo intercostal T10
+2263	Nervo intercostal T11
+2264	Nervo subcostal T12

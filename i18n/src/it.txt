@@ -2250,3 +2250,15 @@
 2250	Calcagno, medialmente al tendine di Achille
 2251	Epitrocleo-anconeo (variante)
 2252	Variante anatomica (circa 10–30%) sopra il solco del nervo ulnare; causa di intrappolamento del nervo ulnare al gomito (sindrome del tunnel cubitale)
+2253	Nervo intercostale T1
+2254	Nervo intercostale T2
+2255	Nervo intercostale T3
+2256	Nervo intercostale T4
+2257	Nervo intercostale T5
+2258	Nervo intercostale T6
+2259	Nervo intercostale T7
+2260	Nervo intercostale T8
+2261	Nervo intercostale T9
+2262	Nervo intercostale T10
+2263	Nervo intercostale T11
+2264	Nervo sottocostale T12
