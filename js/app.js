@@ -2495,6 +2495,7 @@ document.getElementById('detail').addEventListener('click',e=>{ const b=e.target
 const ray=new THREE.Raycaster(), ptr=new THREE.Vector2(); let hoverReq=false, lastEv=null, downAt=null;
 function pick(ev){ const r=renderer.domElement.getBoundingClientRect();
   ptr.set(((ev.clientX-r.left)/r.width)*2-1, -((ev.clientY-r.top)/r.height)*2+1); ray.setFromCamera(ptr,camera);
+  if(PKF!=='all'){ const it=pkList(ev,ev.type!=='pointermove')[0]; return it?pkToH(it):null; }
   const targets=[]; if(G.nerve.visible) targets.push(...nervPickR.children); if(G.mus.visible) targets.push(musMesh); if(G.bone.visible) targets.push(boneMesh); if(orgMesh&&sysM.some(m=>m.visible)) targets.push(orgMesh); if(G.skin.visible) targets.push(skin); const lh=G.lig&&G.lig.visible?ray.intersectObjects(LIGM,false)[0]:null;
   const hits=ray.intersectObjects(targets,false).filter(h=>!(h.object===musMesh&&h.face&&(h.face.materialIndex===3||h.face.materialIndex===8))&&!(h.object===orgMesh&&h.face&&!orgMesh.material[h.face.materialIndex].visible)); { const h0=hits.find(x=>x.object!==skin); if(lh&&(!h0||lh.distance<=h0.distance+0.002)) return {id:null, what:'lig', lig:lh.object.userData.lig, sg:lh.object.userData.sg, pt:lh.point}; } if(!hits.length){ if(G.pn.visible){ const nh=ray.intersectObjects(nervPick.children,false)[0]; if(nh) return {id:null, what:'nerve', nid:nh.object.userData.nerve}; } return null; }
   if(G.pn.visible){ const nh=ray.intersectObjects(nervPick.children,false)[0]; if(nh&&(nh.distance<=hits[0].distance+0.02||(hits[0].object===skin&&nh.distance-hits[0].distance<0.06))) return {id:null, what:'nerve', nid:nh.object.userData.nerve}; }
@@ -2521,7 +2522,7 @@ function skinNow(h){ orgUnpick(); clearAttach(); if(typeof nervCur!=='undefined'
 renderer.domElement.addEventListener('pointerup',ev=>{ if(!downAt) return; const moved=Math.hypot(ev.clientX-downAt[0],ev.clientY-downAt[1]); downAt=null; if(moved>(ev.pointerType==='touch'?12:5)) return; if(document.body.classList.contains('uioff')){ f3dUi(true); return; } if(innerWidth<700){ const L=document.getElementById('layers'); if(L&&L.open) L.open=false; }
   if(LES&&LES[0]==='z'){ const h=pick(ev); if(h&&h.mp) qzTap(h.mp); return; }
   if(LES&&LES[0]==='l'&&LOC.tap!=='off'){ locTap(ev); return; }
-  if(PLAY) endPlay(); const h=pick(ev);
+  if(PLAY) endPlay(); if(pkTap(ev)) return; const h=pick(ev);
   if(!h||h.what!=='lig') ligUnsel();
   if(h&&h.what==='lig'){ ligPick(h.lig,h.sg,h.pt); return; }
   if(h&&h.what==='nerve'){ nervSelect(h.nid); return; }
@@ -2529,6 +2530,88 @@ renderer.domElement.addEventListener('pointerup',ev=>{ if(!downAt) return; const
   if(h&&h.what==='bone'){ bonePick(h); return; }
   if(h&&h.mp){ playTend=PICKT; play(h.mp.info,h.mp.sg||1); playTend=null; return; }
   if(h&&h.id&&h.id!==window.currentRoot()) window.selectRoot(h.id); else if(h){ if(matchMedia('(max-width:700px)').matches) skinNow(h); else { lastEv=ev; hover(); } } else if(document.body.classList.contains('mob')){ if(!nowEl.hidden) document.getElementById('nowClose').click(); else if(detOn()) detSet(false); } else if(document.body.classList.contains('f3d')) f3dUi(); });
+
+/* ================= 13δ3. Εύκολη επιλογή στο 3D ================= */
+// «Πάτα σε»: το πάτημα πιάνει μόνο ένα σύστημα (οι μύες γίνονται διάφανοι για οστά, νεύρα, συνδέσμους).
+// «Εδώ»: η κάρτα δείχνει ό,τι βρίσκεται κάτω από το δάχτυλο, από έξω προς τα μέσα. Ξανά πάτημα στο ίδιο σημείο = πιο βαθιά.
+// Μαγνήτης: αν το δάχτυλο πέσει λίγο δίπλα από νεύρο ή σύνδεσμο, το πιάνει.
+let PKF='all', PKGH=null; const PK={last:null};
+const PKK={all:['mus','bone','nerve','root','lig','org'],mus:['mus'],bone:['bone'],nerve:['nerve','root'],lig:['lig']};
+const PKI={mus:'💪',bone:'🦴',nerve:'⚡',root:'⚡',lig:'🔗',org:'🫀',tend:'〰️'};
+const pkT=k=>(tx('pk')||{})[k]||k;
+function pkRayAt(x,y){ const r=renderer.domElement.getBoundingClientRect(); ptr.set(((x-r.left)/r.width)*2-1,-((y-r.top)/r.height)*2+1); ray.setFromCamera(ptr,camera); }
+// όλες οι δομές κάτω από ένα σημείο της οθόνης, από την πιο κοντινή
+function pkCast(kinds){ const out=[], K=new Set(kinds), ghost=PKF!=='all'&&PKF!=='mus';
+  if(K.has('mus')&&G.mus.visible&&!ghost) for(const h of ray.intersectObjects([musMesh],false)){ if(h.face&&(h.face.materialIndex===3||h.face.materialIndex===8)) continue; const mp=partOfFace(h.faceIndex); if(!mp) continue; const t=tendOfFace(h.faceIndex); out.push({k:'mus',mp,t,d:h.distance,key:'m'+MUSC.indexOf(mp.info)+'/'+(mp.sg||0)}); }
+  if(K.has('bone')&&G.bone.visible) for(const h of ray.intersectObjects([boneMesh],false)){ const b=boneOfV(BN.geo.index.getX(3*h.faceIndex)); out.push({k:'bone',b,pt:h.point,d:h.distance,key:'b'+b}); }
+  if(K.has('root')&&G.nerve.visible) for(const h of ray.intersectObjects(nervPickR.children,false)){ const id=h.object.userData.root; if(id) out.push({k:'root',id,d:h.distance,key:'r'+id}); }
+  if(K.has('nerve')&&G.pn&&G.pn.visible&&nervPick) for(const h of ray.intersectObjects(nervPick.children,false)){ const nid=h.object.userData.nerve; if(nid&&NBY[nid]) out.push({k:'nerve',nid,d:h.distance-0.004,key:'n'+nid}); }
+  if(K.has('lig')&&G.lig&&G.lig.visible) for(const h of ray.intersectObjects(LIGM,false)){ const u=h.object.userData; out.push({k:'lig',lig:u.lig,sg:u.sg,pt:h.point,d:h.distance-0.002,key:'l'+u.lig+'/'+(LIGMID.has(u.lig)?0:u.sg)}); }
+  if(K.has('org')&&orgMesh&&sysM.some(m=>m.visible)) for(const h of ray.intersectObjects([orgMesh],false)){ if(h.face&&!orgMesh.material[h.face.materialIndex].visible) continue; const oi=orgOfFace(h.faceIndex); out.push({k:'org',oi,d:h.distance,key:'o'+oi}); }
+  out.sort((a,b)=>a.d-b.d); const seen=new Set(), L=[]; let d0=null;
+  for(const it of out){ const nm=it.k+pkName(it); if(seen.has(it.key)||seen.has(nm)) continue; if(d0==null) d0=it.d; if(it.d-d0>0.11) break; seen.add(it.key); seen.add(nm); L.push(it); if(it.k==='bone'||L.length>=7) break; }
+  return L; }
+function pkList(ev,fuzzy){ const kinds=PKK[PKF]; pkRayAt(ev.clientX,ev.clientY); let L=pkCast(kinds);
+  if(!L.length&&fuzzy){ const R=ev.pointerType==='mouse'?8:16; for(const [rr,n] of [[R*0.5,4],[R,8]]) for(let i=0;i<n&&!L.length;i++){ const a=i/n*Math.PI*2+(rr<R?Math.PI/4:0); pkRayAt(ev.clientX+Math.cos(a)*rr,ev.clientY+Math.sin(a)*rr); L=pkCast(PKF==='all'?['nerve','root','lig']:kinds); } }
+  return L; }
+function pkToH(it){ PICKT=it.k==='mus'?it.t:null;
+  return it.k==='mus'?{id:null,what:'mus',mp:it.mp}:it.k==='bone'?{id:null,what:'bone',b:it.b,pt:it.pt}:it.k==='nerve'?{id:null,what:'nerve',nid:it.nid}:it.k==='root'?{id:it.id,what:'root'}:it.k==='lig'?{id:null,what:'lig',lig:it.lig,sg:it.sg,pt:it.pt}:{id:null,what:'org',oi:it.oi}; }
+function pkFromH(h){ if(!h) return null;
+  if(h.what==='lig') return {k:'lig',lig:h.lig,sg:h.sg,pt:h.pt,key:'l'+h.lig+'/'+(LIGMID.has(h.lig)?0:h.sg)};
+  if(h.what==='nerve') return {k:'nerve',nid:h.nid,key:'n'+h.nid};
+  if(h.what==='org') return {k:'org',oi:h.oi,key:'o'+h.oi};
+  if(h.what==='bone') return {k:'bone',b:h.b,pt:h.pt,key:'b'+h.b};
+  if(h.what==='root'&&h.id) return {k:'root',id:h.id,key:'r'+h.id};
+  if(h.mp) return {k:'mus',mp:h.mp,t:PICKT,key:'m'+MUSC.indexOf(h.mp.info)+'/'+(h.mp.sg||0)};
+  return null; }
+function pkName(it){ try{
+  if(it.k==='mus') return it.t?tendName(it.mp.info,it.t):shortNm(it.mp.info);
+  if(it.k==='bone') return boneName(BN.info[it.b].name);
+  if(it.k==='nerve') return NBY[it.nid].nm;
+  if(it.k==='root') return tx('spRootL')+' '+byId[it.id].gr;
+  if(it.k==='lig'){ const n=ligT(it.lig)[0]||it.lig; return String(n).split(' (')[0]; }
+  if(it.k==='org') return ORG[it.oi].nm; }catch(e){} return '?'; }
+function pkSel(it){ if(it.k!=='lig') ligUnsel();
+  if(it.k==='mus'){ playTend=it.t||null; play(it.mp.info,it.mp.sg||1); playTend=null; }
+  else if(it.k==='bone') bonePick({b:it.b,pt:it.pt});
+  else if(it.k==='nerve') nervSelect(it.nid);
+  else if(it.k==='root'){ if(it.id!==window.currentRoot()) window.selectRoot(it.id); }
+  else if(it.k==='lig') ligPick(it.lig,it.sg,it.pt);
+  else if(it.k==='org') orgPick(it.oi); }
+// η λίστα «Εδώ» στο τέλος της κάρτας
+function pkUnder(P){ nowTxt.querySelectorAll('.pku').forEach(e=>e.remove()); if(!P||P.L.length<2||nowEl.hidden) return;
+  const ch=P.L.map((it,i)=>`<button type="button" class="pkc${i===P.i?' on':''}" data-pk="${i}">${it.k==='mus'&&it.t?PKI.tend:PKI[it.k]} ${esc(pkName(it))}</button>`).join('<span class="pka">›</span>');
+  nowTxt.insertAdjacentHTML('afterbegin',`<div class="pku"><span class="pkh">${esc(pkT('here'))}</span>${ch}</div>`); }
+nowTxt.addEventListener('click',e=>{ const b=e.target.closest('[data-pk]'); if(!b) return; e.stopPropagation(); const P=PK.last; if(!P) return; const i=+b.dataset.pk, it=P.L[i]; if(!it) return;
+  P.i=i; P.t=0; if(PLAY) endPlay(); pkSel(it); pkUnder(P); });
+function pkTap(ev){ const t=performance.now(), P=PK.last;
+  // ξανά στο ίδιο σημείο: η επόμενη δομή από κάτω
+  if(P&&!nowEl.hidden&&t-P.t>360&&t-P.t<8000&&Math.hypot(ev.clientX-P.x,ev.clientY-P.y)<(ev.pointerType==='mouse'?6:18)&&P.L.length>1){
+    P.i=(P.i+1)%P.L.length; P.t=t; pkSel(P.L[P.i]); pkUnder(P); if(P.i===1&&window.toast) toast(pkT('deeper'),2200); return true; }
+  let it, L;
+  if(PKF==='all'){ const h=pick(ev); it=pkFromH(h);
+    if(!h&&ev.pointerType!=='mouse'){ L=pkList(ev,true); it=L[0]; }
+    if(!it){ PK.last=null; return false; }
+    if(!L) L=pkList(ev,false); }
+  else { L=pkList(ev,true); it=L[0]; if(!it){ PK.last=null; if(window.toast) toast(pkT('none').replace('{0}',pkT(PKF+'F')),2600); return true; } }
+  let i=L.findIndex(x=>x.key===it.key); if(i<0){ L.unshift(it); i=0; }
+  PK.last={t,x:ev.clientX,y:ev.clientY,L,i}; pkSel(it); pkUnder(PK.last); return true; }
+// «Πάτα σε»: μπάρα με τα συστήματα
+const PKGM=(()=>{ const g=new THREE.MeshStandardMaterial({color:0xd89a8c,roughness:0.55,transparent:true,opacity:0.1,depthWrite:false});
+  return [g,g,g,musHide,g,g,musGhost,g,musXr]; })();
+function pkMode(m){ if(!PKK[m]) m='all'; const was=PKF; PKF=m; PK.last=null; tipEl.style.display='none';
+  const ck=id=>{ const el=document.getElementById(id); if(el&&!el.checked) el.click(); };
+  if(m==='mus') ck('lyMus'); if(m==='bone') ck('lyBone'); if(m==='nerve'){ ck('lyPN'); ck('lyNerve'); } if(m==='lig'){ ck('lyLig'); ck('lyBone'); }
+  const ghost=m==='bone'||m==='nerve'||m==='lig';
+  if(ghost&&!PKGH){ PKGH={mat:musMesh.material,cast:musMesh.castShadow,lab:musLabs.visible,op:skinM.opacity}; musMesh.material=PKGM; musMesh.castShadow=false; musLabs.visible=false; skinM.opacity=Math.min(skinM.opacity,0.12); skinM.transparent=true; skinM.needsUpdate=true; }
+  if(!ghost&&PKGH){ musMesh.material=PKGH.mat; musMesh.castShadow=PKGH.cast; musLabs.visible=document.getElementById('lyMus').checked; if(skinM.opacity<=0.12){ skinM.opacity=PKGH.op; skinM.transparent=PKGH.op<0.99; skinM.needsUpdate=true; } PKGH=null; }
+  pkRail.querySelectorAll('[data-pkm]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pkm===m)));
+  document.body.classList.toggle('pkon',m!=='all'); if(was!==m&&m!=='all'&&window.toast) toast(pkT('only').replace('{0}',pkT(m+'F')),2400); window.v3dWake&&window.v3dWake(); }
+const pkRail=document.createElement('div'); pkRail.className='pkrail'; pkRail.id='pkRail'; pkRail.setAttribute('role','toolbar'); pkRail.setAttribute('aria-label',pkT('h'));
+pkRail.innerHTML=`<span class="pkrh">${esc(pkT('h'))}</span>`+[['all','👆'],['mus',PKI.mus],['bone',PKI.bone],['nerve',PKI.nerve],['lig',PKI.lig]].map(([k,i])=>`<button type="button" class="pkb" data-pkm="${k}" aria-pressed="${k==='all'}" title="${esc(pkT(k+'T'))}"><span class="pki">${i}</span><span class="pkl">${esc(pkT(k))}</span></button>`).join('');
+viewerEl.appendChild(pkRail);
+pkRail.addEventListener('click',e=>{ const b=e.target.closest('[data-pkm]'); if(!b) return; pkMode(PKF===b.dataset.pkm&&b.dataset.pkm!=='all'?'all':b.dataset.pkm); });
+window.pkMode=pkMode;
 
 /* ================= 13ζ. Ανδρικό ή γυναικείο σώμα ================= */
 // Γυναικείο δέρμα (MakeHuman, CC0) και γυναικεία όργανα (Human Reference Atlas, HuBMAP, CC BY 4.0), μέσω open-anatomy-3d,

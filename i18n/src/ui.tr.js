@@ -525,5 +525,6 @@ mhHide:"✂️ Gizle", mhHideT:"Altında ne olduğunu görmek için bu kası giz
  vwNone:"Henüz kayıtlı görünümün yok.",
  vwSaved:"Kaydedildi: {0}",
  vwDef:"Görünüm {0}",
- pat:{"h": "Hasta görünümü", "exit": "Çık", "full": "Tüm uygulama", "front": "Ön", "back": "Arka", "send": "Hastaya gönder", "none": "Hastana göstermek için bir kasa ya da sinire dokun veya bir rehabilitasyon protokolü aç.", "does": "Ne yapar", "nerve": "Sinir", "nerveMus": "Hareket ettirdiği kaslar", "root": "Deri duyusu"}
+ pat:{"h": "Hasta görünümü", "exit": "Çık", "full": "Tüm uygulama", "front": "Ön", "back": "Arka", "send": "Hastaya gönder", "none": "Hastana göstermek için bir kasa ya da sinire dokun veya bir rehabilitasyon protokolü aç.", "does": "Ne yapar", "nerve": "Sinir", "nerveMus": "Hareket ettirdiği kaslar", "root": "Deri duyusu"},
+ pk:{"h": "Dokun", "all": "Tümü", "mus": "Kaslar", "bone": "Kemikler", "nerve": "Sinirler", "lig": "Bağlar", "allT": "Dokunuş öndekini seçer", "musT": "Dokunuş yalnızca kas ve tendonları seçer", "boneT": "Kaslar saydamlaşır; dokunuş yalnızca kemikleri seçer", "nerveT": "Kaslar saydamlaşır; dokunuş yalnızca sinir ve kökleri seçer", "ligT": "Kaslar saydamlaşır; dokunuş yalnızca bağları seçer", "musF": "kaslar", "boneF": "kemikler", "nerveF": "sinirler", "ligF": "bağlar", "here": "Burada, dıştan içe:", "deeper": "Daha derine inmek için aynı noktaya tekrar dokun", "only": "Dokunuş artık yalnızca şunları seçer: {0}. Geri dönmek için «Tümü»ne dokun.", "none": "Burada bulunamadı: {0}. Biraz yanına dokun ya da gövdeyi çevir."}
 })
