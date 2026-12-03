@@ -57,7 +57,7 @@ function show(id){ const r=R(); if(!r){ setTimeout(()=>show(id),300); return; }
   if(!window.RHB_TX&&!S.rhl){ S.rhl=1; r.rhbLoad(()=>{ if(ON&&ON.id===id) show(id); }); }
   id?card(el,id):list(el);
   el.querySelector('#refX').onclick=exit; el.scrollIntoView({block:'nearest',behavior:'smooth'}); }
-window.refShow=show;
+window.refShow=show; window.refLoad=load;
 function list(el){ const m=M(), T=REF_TX;
   const regs=m.regs, cats=m.cats.filter(c=>m.E.some(e=>e[2]===c&&(!S.reg||e[1]===S.reg)));
   const has=r=>m.E.some(e=>e[1]===r);
@@ -109,7 +109,12 @@ function card(el,id){ const m=M(), e=BY()[id], t=REF_TX.E[id]||[], F=U('f'), r=R
   el.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{ const l=b.dataset.l; if(l[0]==='e') show(l.slice(2)); else { r.go(l); r.setHash('ref='+id); } });
   // η κάρτα δείχνει στο 3D μόνο τις δομές της
   try{ if(r.cat&&!locked(id)) r.cat(e[2],lk(m.E.filter(x=>x[1]===e[1]),'b'),Object.assign(selOf([e]),{only:false})); }catch(err){}
-  el.querySelectorAll('.ref-f').forEach(d=>d.addEventListener('toggle',()=>{ (S.open[id]=S.open[id]||{1:1})[d.dataset.i]=d.open?1:0; }));
+  // με τον ήχο ανοιχτό: όνομα και τα ανοιχτά πεδία· όταν ανοίγεις ένα πεδίο, διαβάζεται αυτό
+  const fSay=i=>r.sayLine?r.sayLine(F[i-1],t[i]):'';
+  if(r.say) r.say([r.sayLine('',names[0]), ...[...el.querySelectorAll('.ref-f[open]')].map(d=>fSay(+d.dataset.i))]);
+  // όσα πεδία ανοίγουν μαζί (π.χ. «Άνοιξε όλα») διαβάζονται με τη σειρά· τα πεδία που είναι ήδη ανοιχτά στην αρχή δεν ξαναδιαβάζονται
+  let q=[], qt=0; el.querySelectorAll('.ref-f').forEach(d=>{ d._init=d.open; d.addEventListener('toggle',()=>{ (S.open[id]=S.open[id]||{1:1})[d.dataset.i]=d.open?1:0;
+    if(d._init){ d._init=false; if(d.open) return; } if(!d.open||!r.say) return; q.push(+d.dataset.i); clearTimeout(qt); qt=setTimeout(()=>{ const L=q.sort((x,y)=>x-y).map(fSay); q=[]; r.say(L); },60); }); });
   el.querySelector('#refAll').onclick=()=>{ const all=[...el.querySelectorAll('.ref-f')], o=!all.every(d=>d.open); all.forEach(d=>d.open=o); };
   el.querySelector('#refBack').onclick=()=>show(null); }
 if(btn) btn.addEventListener('click',()=>{ if(ON) exit(); else show(null); });
