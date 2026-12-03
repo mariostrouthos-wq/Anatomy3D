@@ -2204,7 +2204,7 @@ async function refOrgGo(nm){ const i0=SYS.findIndex((_,i)=>i===0); const cbs=[..
   orgPick(i); if(!b.isEmpty()) focusBox(b); return true; }
 // Οδηγός: επιλογή περιοχής/κατηγορίας → το 3D δείχνει το σωστό στρώμα, χρωματίζει τα οστά της κατηγορίας και εστιάζει στην περιοχή
 function refBoneIdx(nm){ const re=new RegExp('^(right |left )?'+nm.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$','i'); let b=BN.info.findIndex(x=>re.test(x.name)&&/^right/i.test(x.name)); if(b<0) b=BN.info.findIndex(x=>re.test(x.name)); return b; }
-async function refCat(cat,regBones,catBones){ try{
+async function refCat(cat,regBones,catBones,catNerves){ try{
   const set=(id,on)=>{ const e=document.getElementById(id); if(e&&e.checked!==on) e.click(); };
   if(PLAY) endPlay(); orgUnpick(); if(typeof nervClear==='function') nervClear(); clearAttach(); nowEl.hidden=true;
   const C=cat||'', sk=/^(bone|joint|lig|cart|lab|caps|disc|bursa|prop)$/.test(C), nv=/^(nerv|plex)$/.test(C), vs=/^(art|vein|lymph)$/.test(C);
@@ -2213,7 +2213,8 @@ async function refCat(cat,regBones,catBones){ try{
   if(vs){ await loadOrgans(); const want=C==='vein'?1:0; cbs.forEach(c=>{ const on=+c.dataset.sys===want; if(c.checked!==on) c.click(); }); }
   else cbs.slice(0,2).forEach(c=>{ if(c.checked) c.click(); });
   if(sk||C==='bone'){ const col=BN.geo.attributes.color; (catBones.length?catBones:[]).forEach(nm=>{ const b=refBoneIdx(nm); if(b<0) return; const I=BN.info[b]; for(let v=I.v0;v<I.v0+I.vn;v++){ col.setXYZ(v,BSEL.r,BSEL.g,BSEL.b); attDirty.push(v); } }); col.needsUpdate=true; }
-  const box=new THREE.Box3(), m=new THREE.Vector3(0.07,0.07,0.07); regBones.forEach(nm=>{ const b=refBoneIdx(nm); if(b>=0){ box.expandByPoint(BN.info[b].c.clone().sub(m)); box.expandByPoint(BN.info[b].c.clone().add(m)); } });
+  const nvs=(catNerves||[]).filter(id=>NBY[id]); if(nv&&nvs.length&&typeof NG!=='undefined'){ nervCur=nvs[0]; const fam=new Set(nvs.flatMap(id=>famOf(id))); NG.forEach((g,i)=>{ if(fam.has(g.id)) nervGeo.groups[i].materialIndex=1; }); }
+  const box=new THREE.Box3(), m=new THREE.Vector3(0.05,0.05,0.05); regBones.forEach(nm=>{ const b=refBoneIdx(nm); if(b>=0){ box.expandByPoint(BN.info[b].c.clone().sub(m)); box.expandByPoint(BN.info[b].c.clone().add(m)); } });
   if(!box.isEmpty()) focusBox(box);
   }catch(e){ console.warn('refCat',e); } }
 function refPrep(){ if(LES) lesOff(); if(typeof romOff==='function') romOff(); if(PRN){ PRN=false; prnBtn.setAttribute('aria-pressed','false'); } if(typeof rhbOff==='function') rhbOff(); if(typeof detOn==='function'&&!detOn()) detSet(true); }
