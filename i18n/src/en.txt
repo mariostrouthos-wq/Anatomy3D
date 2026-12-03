@@ -2262,3 +2262,5 @@
 2262	Intercostal nerve T10
 2263	Intercostal nerve T11
 2264	Subcostal nerve T12
+2265	Rotation of the neck to the opposite side
+2266	Rotation of the trunk to the opposite side

@@ -2262,3 +2262,5 @@
 2262	İnterkostal sinir T10
 2263	İnterkostal sinir T11
 2264	Subkostal sinir T12
+2265	Boynun karşı tarafa rotasyonu
+2266	Gövdenin karşı tarafa rotasyonu

@@ -2262,3 +2262,5 @@
 2262	Nervus intercostalis T10
 2263	Nervus intercostalis T11
 2264	Nervus subcostalis T12
+2265	Drehung des Halses zur Gegenseite
+2266	Drehung des Rumpfes zur Gegenseite

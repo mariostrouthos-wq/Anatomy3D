@@ -191,7 +191,7 @@ function boneBack(u0,u1,v0,v1,st,rad,it){ const cache={}; return (u,v,sg)=>(cach
 const lerpT=T=>x=>{ if(x<=T[0][0]) return T[0][1]; for(let i=1;i<T.length;i++) if(x<=T[i][0]){ const [a,p]=T[i-1],[b,q]=T[i]; return p+(q-p)*(x-a)/(b-a); } return T[T.length-1][1]; };
 const PATCH={
  'Πλατύς ραχιαίος':['back',[[0.012,0.985],[0.03,1.1],[0.06,1.19],[0.095,1.235],[0.13,1.28],[0.148,1.325],[0.165,1.318],[0.16,1.285],[0.148,1.262],[0.145,1.2],[0.145,1.1],[0.142,1.0],[0.1,0.972],[0.05,0.968]],0.004,0.009,0.025,0.006,(u,v)=>{ const uB=v>1.2?0.018:0.018+Math.min(1,(1.2-v)/0.225)*0.085; return Math.max(0,Math.min(1,(uB-u)/0.014+0.5)); }],
- 'Ορθός κοιλιακός':['front',[[0.008,0.905],[0.03,0.905],[0.055,1.0],[0.07,1.12],[0.085,1.24],[0.075,1.27],[0.035,1.265],[0.008,1.25]],0.0025,0.012,0.015,0.005,(u,v)=>Math.max(...[1.075,1.15,1.21].map(y=>Math.exp(-(((v-y)/0.0045)**2))))*0.6],
+ 'Ορθός κοιλιακός':['front',[[0.008,0.905],[0.03,0.905],[0.055,1.0],[0.07,1.12],[0.085,1.24],[0.075,1.27],[0.035,1.265],[0.008,1.25]],(u,v)=>0.0025+Math.max(0,Math.min(1,(0.975-v)/0.07))**1.5*0.033,0.012,0.015,0.005,(u,v)=>Math.max(...[1.075,1.15,1.21].map(y=>Math.exp(-(((v-y)/0.0045)**2))))*0.6],
  'Έσω λοξός κοιλιακός':['front',[[0.06,0.93],[0.1,0.92],[0.14,0.98],[0.15,1.06],[0.13,1.16],[0.09,1.17],[0.07,1.08],[0.06,0.99]],0.014,0.006,0.02,0.006,(u,v)=>u<0.08?Math.min(1,(0.08-u)/0.015):0],
  'Εγκάρσιος κοιλιακός':['front',[[0.045,0.93],[0.1,0.92],[0.15,0.99],[0.155,1.1],[0.13,1.2],[0.08,1.22],[0.05,1.15],[0.045,1.0]],0.02,0.004,0.02,0.006,(u,v)=>u<0.07?Math.min(1,(0.07-u)/0.015):0],
  'Τετράγωνος οσφυϊκός':[(u,v,sg)=>({p:new THREE.Vector3(sg*u,v,-0.058+0.1*(u-0.034)),n:new THREE.Vector3(0,0,-1)}),[[0.034,1.035],[0.05,1.025],[0.07,1.025],[0.09,1.03],[0.094,1.045],[0.08,1.098],[0.06,1.112],[0.04,1.128],[0.032,1.13]],0,0.013,0.012,0.003,(u,v)=>Math.max(u<0.042?Math.min(1,(0.042-u)/0.008):0,v<1.035?Math.min(1,(1.035-v)/0.01):0)*0.8],
@@ -208,7 +208,7 @@ function polySD(P,u,v){ let d=1e9, ins=false; for(let i=0,j=P.length-1;i<P.lengt
     const ex=bx-ax, ey=by-ay, t=Math.max(0,Math.min(1,((u-ax)*ex+(v-ay)*ey)/(ex*ex+ey*ey))); d=Math.min(d,Math.hypot(u-ax-ex*t,v-ay-ey*t)); }
   return ins?d:-d; } // θετικό μέσα: απόσταση από το περίγραμμα
 function ringSD(R,u,v){ const e=(r)=>{ const x=(u-R.c[0])/r[0], y=(v-R.c[1])/r[1], k=Math.hypot(x,y); return (k-1)*Math.min(r[0],r[1]); }; let d=Math.min(-e(R.o),e(R.i)); if(R.half) d=Math.min(d,u+0.0005); return d; }
-function patchGeo(def,sg){ const [proj,shape,depth,thick,taper,st,tendF]=def, onBone=depth<0, G_=onBone?BNG:SK.geo, bvh=G_.boundsTree||(G_.computeBoundsTree(),G_.boundsTree);
+function patchGeo(def,sg){ const [proj,shape,depth,thick,taper,st,tendF]=def, onBone=typeof depth==='number'&&depth<0, dep=typeof depth==='function'?depth:()=>depth, G_=onBone?BNG:SK.geo, bvh=G_.boundsTree||(G_.computeBoundsTree(),G_.boundsTree);
   const sd=Array.isArray(shape)?(u,v)=>polySD(shape,u,v):(u,v)=>ringSD(shape,u,v);
   const pts=Array.isArray(shape)?shape:[[shape.c[0]-shape.o[0],shape.c[1]-shape.o[1]],[shape.c[0]+shape.o[0],shape.c[1]+shape.o[1]]];
   let u0=1e9,u1=-1e9,v0=1e9,v1=-1e9; pts.forEach(([u,v])=>{ u0=Math.min(u0,u); u1=Math.max(u1,u); v0=Math.min(v0,v); v1=Math.max(v1,v); }); if(!Array.isArray(shape)&&shape.half) u0=0;
@@ -224,7 +224,7 @@ function patchGeo(def,sg){ const [proj,shape,depth,thick,taper,st,tendF]=def, on
     [[pA,nA,f.a],[pB,nB,f.b],[pC,nC,f.c]].forEach(([p,n,k])=>{ p.fromBufferAttribute(SP,k); n.fromBufferAttribute(SN,k); });
     THREE.Triangle.getInterpolation(h.point,pA,pB,pC,nA,nB,nC,nrm); nrm.normalize(); if(nrm.dot(ray.direction)>0) nrm.negate(); }
     const w=Math.max(0,Math.min(1,d/taper)), th=(typeof thick==='function'?thick(u,v):thick)*(0.12+0.88*w*w*(3-2*w));
-    id[j*nu+i]=top.length; if(onBone){ top.push(h.point.clone().addScaledVector(nrm,-depth+th)); bot.push(h.point.clone().addScaledVector(nrm,-depth)); } else { top.push(h.point.clone().addScaledVector(nrm,-depth)); bot.push(h.point.clone().addScaledVector(nrm,-depth-th)); } tnd.push(tendF?Math.max(0,Math.min(1,tendF(u,v))):0); }
+    id[j*nu+i]=top.length; const dp=dep(u,v); if(onBone){ top.push(h.point.clone().addScaledVector(nrm,-dp+th)); bot.push(h.point.clone().addScaledVector(nrm,-dp)); } else { top.push(h.point.clone().addScaledVector(nrm,-dp)); bot.push(h.point.clone().addScaledVector(nrm,-dp-th)); } tnd.push(tendF?Math.max(0,Math.min(1,tendF(u,v))):0); }
   const cin=(i,j)=>i>=0&&j>=0&&i<nu-1&&j<nv-1&&[id[j*nu+i],id[j*nu+i+1],id[(j+1)*nu+i],id[(j+1)*nu+i+1]].every(x=>x>=0)&&sd(u0+(i+0.5)*st,v0+(j+0.5)*st)>-st*0.75;
   const n=top.length, pos=new Float32Array(n*6), idx=[], tend=new Float32Array(n*2);
   for(let k=0;k<n;k++){ pos.set(top[k].toArray(),3*k); pos.set(bot[k].toArray(),3*(n+k)); tend[k]=tend[n+k]=tnd[k]; }
@@ -276,7 +276,7 @@ const MU=buildGroup('mus',schem);
   const q=new THREE.Vector3(), c=new THREE.Vector3(), ab=new THREE.Vector3(), ray=new THREE.Ray();
   const px=new THREE.Ray(), inside=pt=>{ px.set(pt,new THREE.Vector3(1,0.013,0.007).normalize()); return bvh.raycast(px,THREE.DoubleSide).length%2===1; };
   // οι νέοι βαθιοί σχηματικοί μύες (γλώσσα, πύελος, πόδι, παραλλαγές) έχουν τοποθετηθεί με το χέρι πάνω στα οστά: δεν μετακινούνται
-  const NOPUSH=/^\dος ραχιαίος μεσόστεος \(ποδιού\)|\(παραλλαγή\)$|μυς της γλώσσας$|^Συμπιεστής της ουρήθρας|^Ουρηθροκολπικός/;
+  const NOPUSH=/^\dος ραχιαίος μεσόστεος \(ποδιού\)|\(παραλλαγή\)$|μυς της γλώσσας$|^Συμπιεστής της ουρήθρας|^Ουρηθροκολπικός|^Αρθρικός του γόνατος|^Κρεμαστήρας/;
   for(const p of MU.info){ if(!p.sch||p.sch.patch||NOPUSH.test(p.sch.name)) continue; const {A,B}=p.sch; ab.subVectors(B,A); const L2=ab.lengthSq();
     for(let v=p.v0;v<p.v0+p.vn;v++){ q.fromBufferAttribute(mp,v); const t=Math.min(0.97,Math.max(0.03,q.clone().sub(A).dot(ab)/L2)); c.copy(A).addScaledVector(ab,t); if(!inside(c)){ if(Math.abs(c.x)>0.2) continue; c.set(0,q.y,q.y>1.5?-0.01:0); }
       const L=q.distanceTo(c); if(L<1e-5) continue; ray.set(c,q.clone().sub(c).divideScalar(L)); const h=bvh.raycastFirst(ray,THREE.DoubleSide);
@@ -749,7 +749,7 @@ const ANIM={
   wr_flex:K(null,{wr:[-65]}), wr_ext:K(null,{wr:[60]}), wr_fcr:K(null,{wr:[-60,0,15]}), wr_fcu:K(null,{wr:[-60,0,-25]}), wr_ecr:K(null,{wr:[55,0,15]}), wr_ecu:K(null,{wr:[55,0,-25]}),
   fi_flex:K(null,{fi:[-80],wr:[-10]}), fi_ext:K({fi:[-60]},{fi:[25]}), fi_lumb:K(null,{fi:[-60]}),
   th_flex:K(null,{th:[0,0,-35]}), th_ext:K({th:[0,0,-25]},{th:[0,0,25]}), th_abd:K(null,{th:[-55]}), th_add:K({th:[-55]},{th:[0,0,-10]}), th_opp:K(null,{th:[-45,0,-35]}),
-  scm:K(null,{neck:[20,-45,-8]}), neck_lat:K(null,{neck:[0,0,-30]}), neck_flex:K(null,{neck:[35]}), neck_ext:K(null,{neck:[-35]}), neck_rot:K(null,{neck:[0,40]}),
+  scm:K(null,{neck:[20,-45,-8]}), neck_lat:K(null,{neck:[0,0,-30]}), neck_flex:K(null,{neck:[35]}), neck_ext:K(null,{neck:[-35]}), neck_rot:K(null,{neck:[0,40]}), neck_rot_opp:K(null,{neck:[0,-40]}),
   head_nod:K(null,{head:[22]}), head_ext:K(null,{head:[-25]}), head_rot:K(null,{head:[0,35]}),
   trunk_flex:K(null,{trunk:[35]}), trunk_ext:K(null,{trunk:[-20]}), trunk_rot:K(null,{trunk:[0,35]}), trunk_rot_opp:K(null,{trunk:[0,-35]}), trunk_lat:K(null,{trunk:[0,0,-25]}), abd_press:K(null,{trunk:[8]}),
   breathe:K(null,{dia:[0,0,0,0,-0.022,0],trunk:[-3]}), pelvic:K(null,{pel:[0,0,0,0,0.009,0]}),

@@ -2262,3 +2262,5 @@
 2262	Nerf intercostal T10
 2263	Nerf intercostal T11
 2264	Nerf subcostal T12
+2265	Rotation du cou du côté opposé
+2266	Rotation du tronc du côté opposé

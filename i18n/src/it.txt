@@ -2262,3 +2262,5 @@
 2262	Nervo intercostale T10
 2263	Nervo intercostale T11
 2264	Nervo sottocostale T12
+2265	Rotazione del collo verso il lato opposto
+2266	Rotazione del tronco verso il lato opposto
