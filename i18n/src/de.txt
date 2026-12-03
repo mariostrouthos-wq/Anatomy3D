@@ -2250,3 +2250,5 @@
 2250	Calcaneus, medial der Achillessehne
 2251	M. epitrochleoanconeus (Variante)
 2252	Anatomische Variante (etwa 10–30 %) über dem Sulcus n. ulnaris; Ursache einer Ulnariskompression am Ellenbogen (Kubitaltunnelsyndrom)
+2253	Drehung des Halses zur Gegenseite
+2254	Drehung des Rumpfes zur Gegenseite

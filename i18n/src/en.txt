@@ -2250,3 +2250,5 @@
 2250	Calcaneus, medial to the Achilles tendon
 2251	Epitrochleoanconeus (variant)
 2252	Anatomical variant (about 10–30%) over the ulnar nerve groove; a cause of ulnar nerve entrapment at the elbow (cubital tunnel syndrome)
+2253	Rotation of the neck to the opposite side
+2254	Rotation of the trunk to the opposite side
