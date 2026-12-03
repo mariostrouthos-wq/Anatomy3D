@@ -17,7 +17,7 @@ function add(src){ return new Promise((ok,no)=>{ const s=document.createElement(
 // κείμενο: η γλώσσα του χρήστη· ό,τι λείπει συμπληρώνεται από τα αγγλικά και μετά από τα ελληνικά
 function load(){ if(loading) return loading; loading=(async()=>{
   if(!window.REF_META) await add('ref/meta.js?v='+REF_V);
-  const want=LANGS.includes(LANG)?LANG:'en', chain=[...new Set([want,'en','el'])], got=[];
+  const want=LANGS.includes(LANG)?LANG:'en', chain=want==='el'?['el','en']:[...new Set([want,'en'])], got=[];
   for(const l of chain){ window.REF_TX=null; try{ await add('ref/'+l+'.js?v='+REF_V); if(window.REF_TX) got.push(window.REF_TX); }catch(e){} }
   const T={ui:{},R:{},A:{},E:{}}; got.reverse().forEach(t=>{ Object.assign(T.ui,t.ui||{}); Object.assign(T.R,t.R||{}); Object.assign(T.A,t.A||{}); Object.entries(t.E||{}).forEach(([k,v])=>{ T.E[k]=v; }); });
   window.REF_TX=T; })().catch(e=>{ loading=null; throw e; }); return loading; }
