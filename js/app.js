@@ -2202,6 +2202,20 @@ async function refOrgGo(nm){ const i0=SYS.findIndex((_,i)=>i===0); const cbs=[..
   const cb=cbs.find(c=>+c.dataset.sys===ORG[i].sys); if(cb&&!cb.checked) cb.click(); await loadOrgans();
   const g=orgMesh.geometry, pa=g.attributes.position, ix=g.index, gr=g.groups[i], b=new THREE.Box3(), v=new THREE.Vector3(); for(let k=gr.start;k<gr.start+gr.count;k+=3){ v.fromBufferAttribute(pa,ix.getX(k)); b.expandByPoint(v); }
   orgPick(i); if(!b.isEmpty()) focusBox(b); return true; }
+// Οδηγός: επιλογή περιοχής/κατηγορίας → το 3D δείχνει το σωστό στρώμα, χρωματίζει τα οστά της κατηγορίας και εστιάζει στην περιοχή
+function refBoneIdx(nm){ const re=new RegExp('^(right |left )?'+nm.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$','i'); let b=BN.info.findIndex(x=>re.test(x.name)&&/^right/i.test(x.name)); if(b<0) b=BN.info.findIndex(x=>re.test(x.name)); return b; }
+async function refCat(cat,regBones,catBones){ try{
+  const set=(id,on)=>{ const e=document.getElementById(id); if(e&&e.checked!==on) e.click(); };
+  if(PLAY) endPlay(); orgUnpick(); if(typeof nervClear==='function') nervClear(); clearAttach(); nowEl.hidden=true;
+  const C=cat||'', sk=/^(bone|joint|lig|cart|lab|caps|disc|bursa|prop)$/.test(C), nv=/^(nerv|plex)$/.test(C), vs=/^(art|vein|lymph)$/.test(C);
+  set('lySkin',false); set('lyBone',true); set('lyMus',!(sk||nv||vs)); if(sk) set('lyLig',true); if(nv) set('lyPN',true);
+  const cbs=[...sysBox.querySelectorAll('input[data-sys]')];
+  if(vs){ await loadOrgans(); const want=C==='vein'?1:0; cbs.forEach(c=>{ const on=+c.dataset.sys===want; if(c.checked!==on) c.click(); }); }
+  else cbs.slice(0,2).forEach(c=>{ if(c.checked) c.click(); });
+  if(sk||C==='bone'){ const col=BN.geo.attributes.color; (catBones.length?catBones:[]).forEach(nm=>{ const b=refBoneIdx(nm); if(b<0) return; const I=BN.info[b]; for(let v=I.v0;v<I.v0+I.vn;v++){ col.setXYZ(v,BSEL.r,BSEL.g,BSEL.b); attDirty.push(v); } }); col.needsUpdate=true; }
+  const box=new THREE.Box3(), m=new THREE.Vector3(0.07,0.07,0.07); regBones.forEach(nm=>{ const b=refBoneIdx(nm); if(b>=0){ box.expandByPoint(BN.info[b].c.clone().sub(m)); box.expandByPoint(BN.info[b].c.clone().add(m)); } });
+  if(!box.isEmpty()) focusBox(box);
+  }catch(e){ console.warn('refCat',e); } }
 function refPrep(){ if(LES) lesOff(); if(typeof romOff==='function') romOff(); if(PRN){ PRN=false; prnBtn.setAttribute('aria-pressed','false'); } if(typeof rhbOff==='function') rhbOff(); if(typeof detOn==='function'&&!detOn()) detSet(true); }
 function refGo(l){ const t=l.slice(0,1), a=l.slice(2); try{
   // στο κινητό το πάνελ του οδηγού κρύβει το 3D και την κάρτα του μυός: κατεβαίνει (το 📋 ή το ✕ της κάρτας το ξαναφέρνει)
@@ -2211,7 +2225,7 @@ function refGo(l){ const t=l.slice(0,1), a=l.slice(2); try{
   if(t==='l') return applyHash('lig='+a); if(t==='n') return applyHash('n='+a); if(t==='r'){ select(a); return true; }
   if(t==='t'){ stShow(a); return true; } if(t==='h'){ rhbShow(a); return true; } if(t==='j') return applyHash('rom='+a);
   }catch(e){ console.warn('ref',l,e); } return false; }
-window.__ref={esc,tx,LANG,setHash:h=>setHash(h),prep:refPrep,go:refGo,isPro:()=>isPro(),paywall:w=>paywall(w),musNm:nm=>{ const i=rhbMus(nm); return i?(/ – /.test(i.nm)?i.nm:shortNm(i)):nm; },musOk:nm=>!!rhbMus(nm),
+window.__ref={esc,tx,LANG,cat:refCat,setHash:h=>setHash(h),prep:refPrep,go:refGo,isPro:()=>isPro(),paywall:w=>paywall(w),musNm:nm=>{ const i=rhbMus(nm); return i?(/ – /.test(i.nm)?i.nm:shortNm(i)):nm; },musOk:nm=>!!rhbMus(nm),
   testNm:id=>rhbTestName(id)||(ST_EN[id]||id), rhbNm:id=>(window.RHB_TX&&RHB_TX.p[id]&&RHB_TX.p[id].t)||id, ligNm:id=>{ try{ return ligT(id)[0]||id; }catch(e){ return id; } }, nervNm:id=>NBY[id]?NBY[id].nm:id, orgNm:nm=>tr(nm), romNm:k=>{ const R=ROMBY[k]; return R?tx('romJ')[R.j]+': '+tx('romM')[R.m]:k; }, stLoad:cb=>{ try{ if(window.STX) return cb(); stLoad(cb); }catch(e){ cb(); } }, rhbLoad:cb=>rhbLoad(cb)};
 /* ================= 12. Κάμερα ================= */
 const camPad={top:0,bot:0};

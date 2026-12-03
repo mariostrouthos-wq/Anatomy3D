@@ -76,8 +76,11 @@ function list(el){ const m=M(), T=REF_TX;
     L.innerHTML=h;
     L.querySelectorAll('.rhb-it').forEach(b=>b.onclick=()=>show(b.dataset.id));
     L.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>R().go(b.dataset.l)); };
-  el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{ S.reg=b.dataset.r; S.cat=''; list(el); el.querySelector('#refX').onclick=exit; });
-  el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ S.cat=b.dataset.c; el.querySelectorAll('[data-c]').forEach(x=>x.setAttribute('aria-pressed',x===b)); draw(); });
+  // περιοχή/κατηγορία → το 3D δείχνει τις δομές της (στρώμα, χρώμα στα οστά, εστίαση στην περιοχή)
+  const go3d=()=>{ if(!S.reg||!R().cat) return; const E=m.E.filter(e=>e[1]===S.reg), bl=a=>[...new Set(a.flatMap(e=>e[5].filter(l=>l[0]==='b').map(l=>l.slice(2))))];
+    R().cat(S.cat,bl(E),bl(S.cat?E.filter(e=>e[2]===S.cat):[])); };
+  el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{ S.reg=b.dataset.r; S.cat=''; list(el); el.querySelector('#refX').onclick=exit; go3d(); });
+  el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ S.cat=b.dataset.c; el.querySelectorAll('[data-c]').forEach(x=>x.setAttribute('aria-pressed',x===b)); draw(); go3d(); });
   el.querySelector('#refQ').oninput=e=>{ S.q=e.target.value; draw(); };
   draw();
   // η επιλεγμένη περιοχή/κατηγορία φαίνεται στη γραμμή που κυλά οριζόντια
