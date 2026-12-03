@@ -37,7 +37,7 @@ function fieldHtml(txt){ const L=String(txt).split(/\s*\|\s*/).filter(Boolean);
   return `<ul class="ref-ul">${L.map(x=>{ const h=/^💡/.test(x); return `<li${h?' class="hyp"':''}>${h?`<b class="ref-hy">💡 ${esc(U('hyp'))}</b> `:''}${esc(x.replace(/^💡\s*/,''))}</li>`; }).join('')}</ul>`; }
 function linkLabel(l){ const t=l[0], a=l.slice(2), r=R();
   try{ if(t==='m') return '💪 '+r.musNm(a); if(t==='b') return '🦴 '+(REF_TX.ui.bones&&REF_TX.ui.bones[a]||a); if(t==='l') return '🔗 '+r.ligNm(a); if(t==='n') return '⚡ '+r.nervNm(a);
-    if(t==='o') return (/φλέβα|φλέβες/.test(a)?'🟦 ':/λεμφ/i.test(a)?'🟢 ':'🟥 ')+r.orgNm(a); if(t==='r') return '🌿 '+a; if(t==='t') return '🧪 '+r.testNm(a); if(t==='h') return '🏋️ '+r.rhbNm(a); if(t==='j') return '📐 '+a; if(t==='e') return '📖 '+nameOf(a); }catch(e){}
+    if(t==='o') return (/φλέβα|φλέβες/.test(a)?'🟦 ':/λεμφ/i.test(a)?'🟢 ':'🟥 ')+r.orgNm(a); if(t==='r') return '🌿 '+a; if(t==='t') return '🧪 '+r.testNm(a); if(t==='h') return '🏋️ '+r.rhbNm(a); if(t==='j') return '📐 '+(r.romNm?r.romNm(a):a); if(t==='e') return '📖 '+nameOf(a); }catch(e){}
   return a; }
 const is3d=l=>/^[mblnor]:/.test(l);
 function show(id){ const r=R(); if(!r){ setTimeout(()=>show(id),300); return; }

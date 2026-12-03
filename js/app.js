@@ -2204,13 +2204,15 @@ async function refOrgGo(nm){ const i0=SYS.findIndex((_,i)=>i===0); const cbs=[..
   orgPick(i); if(!b.isEmpty()) focusBox(b); return true; }
 function refPrep(){ if(LES) lesOff(); if(typeof romOff==='function') romOff(); if(PRN){ PRN=false; prnBtn.setAttribute('aria-pressed','false'); } if(typeof rhbOff==='function') rhbOff(); if(typeof detOn==='function'&&!detOn()) detSet(true); }
 function refGo(l){ const t=l.slice(0,1), a=l.slice(2); try{
+  // στο κινητό το πάνελ του οδηγού κρύβει το 3D και την κάρτα του μυός: κατεβαίνει (το 📋 ή το ✕ της κάρτας το ξαναφέρνει)
+  if('mbo'.includes(t)&&document.body.classList.contains('mob')&&detOn()) detSet(false);
   if(t==='m'){ const info=rhbMus(a); if(!info) return false; const lm=document.getElementById('lyMus'); if(!lm.checked) lm.click(); showMus(info); return true; }
   if(t==='b') return refBoneGo(a); if(t==='o'){ refOrgGo(a); return true; }
   if(t==='l') return applyHash('lig='+a); if(t==='n') return applyHash('n='+a); if(t==='r'){ select(a); return true; }
   if(t==='t'){ stShow(a); return true; } if(t==='h'){ rhbShow(a); return true; } if(t==='j') return applyHash('rom='+a);
   }catch(e){ console.warn('ref',l,e); } return false; }
-window.__ref={esc,tx,LANG,setHash:h=>setHash(h),prep:refPrep,go:refGo,isPro:()=>isPro(),paywall:w=>paywall(w),musNm:nm=>{ const i=rhbMus(nm); return i?shortNm(i):nm; },musOk:nm=>!!rhbMus(nm),
-  testNm:id=>rhbTestName(id)||(ST_EN[id]||id), rhbNm:id=>(window.RHB_TX&&RHB_TX.p[id]&&RHB_TX.p[id].t)||id, ligNm:id=>{ try{ return ligT(id)[0]||id; }catch(e){ return id; } }, nervNm:id=>NBY[id]?NBY[id].nm:id, orgNm:nm=>tr(nm), stLoad:cb=>{ try{ if(window.STX) return cb(); stLoad(cb); }catch(e){ cb(); } }, rhbLoad:cb=>rhbLoad(cb)};
+window.__ref={esc,tx,LANG,setHash:h=>setHash(h),prep:refPrep,go:refGo,isPro:()=>isPro(),paywall:w=>paywall(w),musNm:nm=>{ const i=rhbMus(nm); return i?(/ – /.test(i.nm)?i.nm:shortNm(i)):nm; },musOk:nm=>!!rhbMus(nm),
+  testNm:id=>rhbTestName(id)||(ST_EN[id]||id), rhbNm:id=>(window.RHB_TX&&RHB_TX.p[id]&&RHB_TX.p[id].t)||id, ligNm:id=>{ try{ return ligT(id)[0]||id; }catch(e){ return id; } }, nervNm:id=>NBY[id]?NBY[id].nm:id, orgNm:nm=>tr(nm), romNm:k=>{ const R=ROMBY[k]; return R?tx('romJ')[R.j]+': '+tx('romM')[R.m]:k; }, stLoad:cb=>{ try{ if(window.STX) return cb(); stLoad(cb); }catch(e){ cb(); } }, rhbLoad:cb=>rhbLoad(cb)};
 /* ================= 12. Κάμερα ================= */
 const camPad={top:0,bot:0};
 // Στενή (κάθετη) οθόνη κινητού: η κάμερα απομακρύνεται ώστε το σημείο να χωρά και σε πλάτος, όχι μόνο σε ύψος
