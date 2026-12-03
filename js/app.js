@@ -2231,7 +2231,7 @@ async function refCat(cat,regBones,sel){ try{
   if(PLAY) endPlay(); orgUnpick(); if(typeof nervClear==='function') nervClear(); refOn=true; refClear(); clearAttach(); nowEl.hidden=true; refOn=true;
   sel=Object.assign({},sel||{});
   // ανά κατηγορία δείχνονται μόνο οι δομές του τύπου της (π.χ. στα νεύρα όχι οι μύες τους)
-  const C=cat||''; if(C&&sel.only!==false){ const keep=/^(nerv|plex)$/.test(C)?'nb':/^(art|vein|lymph)$/.test(C)?'ob':/^(bone|joint|lig|cart|lab|caps|disc|bursa)$/.test(C)?'blo':null; if(keep) 'mblno'.split('').forEach(t=>{ if(!keep.includes(t)) sel[t]=[]; }); }
+  const C=cat||''; if(C&&sel.only!==false){ const keep=/^(nerv|plex)$/.test(C)?'nb':/^(art|vein|lymph)$/.test(C)?'ob':C==='lab'?'l':/^(bone|joint|lig|cart|caps|disc|bursa)$/.test(C)?'blo':null; if(keep) 'mblno'.split('').forEach(t=>{ if(!keep.includes(t)) sel[t]=[]; }); }
   const U=a=>[...new Set(a||[])], SM=U(sel.m).map(n=>rhbMus(n)).filter(Boolean), SB=U(sel.b).map(refBoneIdx).filter(b=>b>=0), SL=U(sel.l).filter(id=>LIGBY[id]), SN=U(sel.n).filter(id=>NBY[id]), SO=U(sel.o);
   musLabs.visible=false; staticLabs.visible=false; document.body.classList.add('refiso'); if(G.path) G.path.visible=false;
   { const e=document.getElementById('lyNerve'); if(e){ refNerveWas=e.checked; if(e.checked) e.click(); } }
@@ -2464,11 +2464,16 @@ const LIGD=[
  ['spring','ft',['an_ev'],[['calcaneus',[-0.0551,0.0532,-0.0246],'navicular bone of foot',[-0.0632,0.0495,0.0129],0.005,0.002,0.004]]],
  ['bif','ft',['an_inv'],[['calcaneus',[-0.0886,0.0536,-0.0071],'navicular bone of foot',[-0.0895,0.0692,0.0072],0.0025,0.0012,0.001],['calcaneus',[-0.0886,0.0536,-0.0071],'cuboid bone',[-0.09,0.052,0.004],0.0025,0.0012,0.001]]],
  ['lpl','ft',[],[['calcaneus',[-0.07,0.012,-0.045],'cuboid bone',[-0.1,0.028,0.006],0.006,0.002,0.002],['calcaneus',[-0.072,0.013,-0.04],'fourth metatarsal bone',[-0.112,0.034,0.012],0.004,0.0015,0.002]]],
- ['lisf','tmt',[],[['medial cuneiform bone',[-0.0887,0.0414,0.0324],'second metatarsal bone',[-0.0932,0.0417,0.0248],0.003,0.002,0]]]];
+ ['lisf','tmt',[],[['medial cuneiform bone',[-0.0887,0.0414,0.0324],'second metatarsal bone',[-0.0932,0.0417,0.0248],0.003,0.002,0]]],
+ // ---- μηνίσκοι και επιχείλια: τόξα (κέντρο, άξονας, ακτίνες) πάνω στο οστό· δεξιά πλευρά, η αριστερή με κατοπτρισμό του x
+ ['alab','hip',[],{arc:{bone:'hip bone',c:[-0.087,0.8894,-0.0211],ax:[-0.836,-0.501,0.223],sph:0.0248,d:-0.002,rx:0.0247,ry:0.0247,a0:0,a1:360,w:0.0032,th:0.0017}}],
+ ['glab','sho',[],{arc:{bone:'scapula',c:[-0.1657,1.3926,-0.0257],ax:[-0.908,0.044,0.416],sph:0.0245,d:0.0195,rx:0.0172,ry:0.0128,a0:0,a1:360,w:0.0026,th:0.0015}}],
+ ['mmen','kne',['kn_flex'],{arc:{bone:'tibia',c:[-0.0535,0.4478,-0.0185],ax:[0,1,0],u:[1,0,0],rx:0.0142,ry:0.0205,a0:212,a1:508,w:0.0044,th:0.0019,nax:1}}],
+ ['lmen','kne',['kn_flex'],{arc:{bone:'tibia',c:[-0.0925,0.4478,-0.0185],ax:[0,1,0],u:[1,0,0],rx:0.0132,ry:0.0172,a0:28,a1:332,w:0.0044,th:0.0019,nax:1}}]];
 const LIGBY={}; LIGD.forEach(d=>LIGBY[d[0]]=d);
 // μέση γραμμή (σπονδυλική στήλη, εγκάρσιος του άτλαντα): ένα αντίγραφο, χωρίς πλευρά
 const LIGMID=new Set(LIGD.filter(d=>d[4]).map(d=>d[0]));
-const ligBands=d=>d[3]==='ring'?[]:Array.isArray(d[3])?d[3]:d[3].chain.slice(0,-1).map((c,i)=>[c[0],c[1],d[3].chain[i+1][0],d[3].chain[i+1][1]]);
+const ligBands=d=>d[3]==='ring'||d[3].arc?[]:Array.isArray(d[3])?d[3]:d[3].chain.slice(0,-1).map((c,i)=>[c[0],c[1],d[3].chain[i+1][0],d[3].chain[i+1][1]]);
 G.lig=new THREE.Group(); scene.add(G.lig); G.lig.visible=document.getElementById('lyLig').checked; const LIGM=[]; let ligSel=null;
 const ligTex=(()=>{ const c=document.createElement('canvas'); c.width=8; c.height=128; const g=c.getContext('2d'); g.fillStyle='#ffffff'; g.fillRect(0,0,8,128);
   for(let y=0;y<128;y++){ const v=0.78+0.22*Math.random(); g.fillStyle=`rgba(${Math.round(150*v)},${Math.round(140*v)},${Math.round(120*v)},${0.25+0.4*Math.random()*(y%3?0.5:1)})`; g.fillRect(0,y,8,1); }
@@ -2501,6 +2506,13 @@ function ligBuild(){ const geos={};
     if(bands==='ring'){ const pr=ligPart('radius',sg); if(pr<0) return; const c=new THREE.Vector3(sg<0?-0.2316:0.2316,1.1035,-0.0292);
       const pts=[], nrm=[]; for(let i=0;i<=32;i++){ const a=i/32*Math.PI*2, d=new THREE.Vector3(Math.cos(a),0,Math.sin(a)); pts.push(c.clone().addScaledVector(d,0.0118)); nrm.push(d); }
       list.push(ligBand(pts,nrm,0.0045,0.0011,ligSeg(pr),ligSeg(pr),true)); }
+    else if(bands.arc){ const A=bands.arc, pi=ligPart(A.bone,sg); if(pi<0) return; const m=sg<0?1:-1, V=a=>new THREE.Vector3(a[0]*m,a[1],a[2]);
+      const c=V(A.c), ax=V(A.ax).normalize(), u=A.u?V(A.u):new THREE.Vector3(0,1,0).addScaledVector(ax,-ax.y); u.addScaledVector(ax,-u.dot(ax)).normalize(); const v=new THREE.Vector3().crossVectors(ax,u).multiplyScalar(m);
+      const closed=A.a1-A.a0>=360, K=closed?40:32, pts=[], nrm=[];
+      for(let i=0;i<=K;i++){ const a=(A.a0+(A.a1-A.a0)*i/K)*Math.PI/180, r=u.clone().multiplyScalar(Math.cos(a)*A.rx).addScaledVector(v,Math.sin(a)*A.ry);
+        if(A.sph){ const dir=r.clone().addScaledVector(ax,-A.d).normalize(); pts.push(c.clone().addScaledVector(dir,A.sph)); nrm.push(r.clone().normalize()); }
+        else { pts.push(c.clone().add(r)); nrm.push(A.nax?ax.clone():r.clone().normalize()); } }
+      list.push(ligBand(pts,nrm,A.w,A.th,ligSeg(pi),ligSeg(pi),closed)); }
     else if(bands.chain){ const m=sg<0?1:-1, C=bands.chain.map(([bn,p])=>{ const pi=ligPart(bn,sg); if(pi<0) return null; const s=ligSnap(pi,new THREE.Vector3(p[0]*m,p[1],p[2])); return {p:s.p.addScaledVector(s.n,bands.th*0.7),n:s.n,seg:ligSeg(pi)}; }).filter(Boolean);
       if(C.length>1){ const cur=new THREE.CatmullRomCurve3(C.map(c=>c.p),false,'centripetal'), K=6, N=(C.length-1)*K+1, pts=[], nrm=[], sk=[];
         for(let i=0;i<N;i++){ const sp=Math.min(C.length-2,Math.floor(i/K)), f=i/K-sp; pts.push(cur.getPoint(i/(N-1))); nrm.push(C[sp].n.clone().lerp(C[sp+1].n,f).normalize()); sk.push([C[sp].seg,C[sp+1].seg,f*f*(3-2*f)]); }
@@ -2531,7 +2543,7 @@ function ligBuild(){ const geos={};
   const xm=mk(); xm.transparent=true; xm.depthTest=false; ligX=new THREE.SkinnedMesh(xg,xm); ligX.frustumCulled=false; ligX.bind(skeleton); ligX.renderOrder=10; ligX.visible=false; G.lig.add(ligX); }
 let ligMesh=null, ligX=null; const LIGPM=new THREE.MeshBasicMaterial(); const ligPickG=new THREE.Group(); ligPickG.visible=false; G.lig.add(ligPickG);
 ligBuild();
-const LIGIN=new Set(['acl','pcl','pll','flav','tla','alar','all','ssp','nuch','sspn','asil','sl','ccl','lisf','lpl','spring']);
+const LIGIN=new Set(['alab','glab','mmen','lmen','acl','pcl','pll','flav','tla','alar','all','ssp','nuch','sspn','asil','sl','ccl','lisf','lpl','spring']);
 const _lc=new THREE.Color(), _le=new THREE.Color();
 function ligPaint(){ if(!ligMesh) return; const T=ligTen||{}, CA=ligMesh.geometry.attributes.color, EA=ligMesh.geometry.attributes.lemis; let lo=1e9, hi=-1, x0=1e9, x1=-1;
   LIGM.forEach(m=>{ const u=m.userData, id=u.lig, sel=(ligSel&&ligSel.id===id&&ligSel.sg===u.sg)||(ligMulti&&ligMulti.has(id)), k=u.sg>0?(T[id]||0):0;
@@ -2573,7 +2585,7 @@ function ligGo(id){ if(!LIGBY[id]) return; if(typeof romOff==='function') romOff
 // οι μακριοί σύνδεσμοι της σπονδυλικής στήλης: εστίαση σε ένα τμήμα (κέντρο x,y,z και μέγεθος)
 const LIGF={all:[0,1.08,0,0.09],pll:[0,1.08,-0.02,0.09],flav:[0,1.06,-0.04,0.09],ssp:[0,1.07,-0.07,0.09],nuch:[0,1.53,-0.08,0.09],tla:[0,1.55,-0.027,0.03],alar:[0,1.556,-0.023,0.03]};
 // από πού φαίνεται καλύτερα κάθε σύνδεσμος (a εμπρός, p πίσω, l έξω, m έσω)
-const LIGV={acl:'am',pcl:'p',mcl:'m',lcl:'l',patl:'a',mpfl:'m',atfl:'l',cfl:'l',ptfl:'p',aitfl:'a',delt:'m',ilf:'a',pubf:'a',iscf:'p',ca:'a',chl:'a',trapz:'a',conoid:'p',ac:'a',ucl:'a',rcl:'l',lucl:'l',ann:'l',all:'l',pll:'l',flav:'l',ssp:'l',nuch:'l',tla:'p',alar:'p',stub:'p',sspn:'p',ilio:'p',ingu:'a',asil:'a',psil:'p',ghl:'a',scl:'a',ccl:'a',rcc:'l',ucc:'m',drc:'p',rsc:'a',sl:'p',tucl:'a',spring:'m',bif:'l',lpl:'b',lisf:'a'};
+const LIGV={alab:'l',glab:'l',mmen:'a',lmen:'a',acl:'am',pcl:'p',mcl:'m',lcl:'l',patl:'a',mpfl:'m',atfl:'l',cfl:'l',ptfl:'p',aitfl:'a',delt:'m',ilf:'a',pubf:'a',iscf:'p',ca:'a',chl:'a',trapz:'a',conoid:'p',ac:'a',ucl:'a',rcl:'l',lucl:'l',ann:'l',all:'l',pll:'l',flav:'l',ssp:'l',nuch:'l',tla:'p',alar:'p',stub:'p',sspn:'p',ilio:'p',ingu:'a',asil:'a',psil:'p',ghl:'a',scl:'a',ccl:'a',rcc:'l',ucc:'m',drc:'p',rsc:'a',sl:'p',tucl:'a',spring:'m',bif:'l',lpl:'b',lisf:'a'};
 nowTxt.addEventListener('click',e=>{ const b=e.target.closest('[data-lg]'); if(!b) return; e.stopPropagation(); ligGo(b.dataset.lg); });
 document.getElementById('detail').addEventListener('click',e=>{ const b=e.target.closest('[data-lg]'); if(!b) return; e.stopPropagation(); const id=b.dataset.lg;
   if(ROM){ ligSel={id,sg:1}; ligPaint(); if(window.toast){ const L=ligT(id); toast((L[0]||id)+': '+(L[4]||''),5000); } } else ligGo(id); });

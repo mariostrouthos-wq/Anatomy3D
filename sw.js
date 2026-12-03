@@ -1,7 +1,7 @@
 /* Service worker: η εφαρμογή δουλεύει χωρίς ίντερνετ μετά την πρώτη φόρτωση. */
-const VERSION = 'anatomy3d-v78';
+const VERSION = 'anatomy3d-v79';
 // Τα αρχεία κώδικα έχουν ?v=… στο index.html· άλλαξέ το και εδώ (AV) σε κάθε έκδοση.
-const AV = '78';
+const AV = '79';
 const CORE = ['./', './index.html', './manifest.webmanifest',
   ...['js/ui-el.js', 'js/regions.js', 'js/muscles.js', 'js/blood.js', 'js/app.js', 'js/ref.js', 'css/app.css'].map(f => './' + f + '?v=' + AV),
   './anatomy.json', './anatomy.bin',

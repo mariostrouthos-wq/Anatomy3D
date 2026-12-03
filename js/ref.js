@@ -4,7 +4,7 @@
    Σε κάθε πεδίο οι γραμμές χωρίζονται με « | ». Γραμμή που αρχίζει με 💡 = κλινική υπόθεση / περιορισμένα δεδομένα· οι άλλες = τεκμηριωμένη γνώση.
    Σύνδεσμοι δομής: m:<ελληνικό όνομα μυός> b:<αγγλικό όνομα οστού> l:<σύνδεσμος> n:<νεύρο> o:<όργανο/αγγείο> r:<ρίζα> t:<τεστ> h:<πρωτόκολλο> j:<εύρος κίνησης> e:<άλλη κάρτα> */
 (function(){
-const REF_V=14, LANGS=['el','en','es','fr','de','it','pt','ru','tr','ar','zh'];
+const REF_V=15, LANGS=['el','en','es','fr','de','it','pt','ru','tr','ar','zh'];
 const BTN={el:'📖 Οδηγός',en:'📖 Guide',es:'📖 Guía',fr:'📖 Guide',de:'📖 Leitfaden',it:'📖 Guida',pt:'📖 Guia',ru:'📖 Справочник',tr:'📖 Rehber',ar:'📖 الدليل',zh:'📖 指南'};
 const LANG=String((typeof window.LANG==='string'&&window.LANG)||(typeof LANG_G!=='undefined'&&LANG_G)||document.documentElement.lang||'el').slice(0,2);
 window.refLabel=()=>(BTN[LANG]||BTN.en).replace(/^\S+\s/,'');
@@ -28,7 +28,7 @@ const nameOf=id=>{ const t=REF_TX.E[id], e=BY()[id]; return (t&&t[0])||(e?(LANG=
 const lk=(E,t)=>[...new Set(E.flatMap(e=>e[5].filter(l=>l[0]===t).map(l=>l.slice(2))))];
 const selOf=E=>({m:lk(E,'m'),b:lk(E,'b'),l:lk(E,'l'),n:lk(E,'n'),o:lk(E,'o')});
 // «Στο 3D»: τι φωτίζεται τώρα, μόνο για όσα διάλεξες
-const KEEP=c=>/^(nerv|plex)$/.test(c)?'nb':/^(art|vein|lymph)$/.test(c)?'ob':/^(bone|joint|lig|cart|lab|caps|disc|bursa)$/.test(c)?'blo':'mblno';
+const KEEP=c=>/^(nerv|plex)$/.test(c)?'nb':/^(art|vein|lymph)$/.test(c)?'ob':c==='lab'?'l':/^(bone|joint|lig|cart|caps|disc|bursa)$/.test(c)?'blo':'mblno';
 const legend=(E,c)=>{ const k=KEEP(c), L=[...new Set(E.flatMap(e=>e[5].filter(l=>/^[mblno]:/.test(l)&&k.includes(l[0]))))]; return L.length?`<div class="ref-3dl"><span class="lbl">${esc(U('in3d')||'🧍 3D')}</span><button type="button" class="vb ref-3d ref-v3d">🧍 ${esc(U('show3d'))}</button><div class="rhb-m">${L.map(l=>`<button type="button" data-l="${esc(l)}">${esc(linkLabel(l))}</button>`).join('')}</div></div>`:''; };
 const FREE=new Set(['ghj','glab','sasd','rcuff']);
 const locked=id=>{ try{ return !R().isPro()&&!FREE.has(id); }catch(e){ return false; } };
