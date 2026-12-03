@@ -580,3 +580,17 @@ body.refiso .lab:not(.ref3d){display:none!important}
 .ref .ref-v3d{width:100%;margin:2px 0 8px}
 /* Ρίζες μόνο από τις ενότητες (Mario 2026-12-03): κρύβεται το «Ρίζα ▾» από την πάνω γραμμή */
 #rootBtn{display:none!important}
+/* 13δ3 Εύκολη επιλογή: μπάρα «Πάτα σε» και λίστα «Εδώ» */
+.pkrail{position:absolute;left:12px;top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;gap:5px;align-items:center;background:rgba(14,21,29,.78);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:6px 4px}
+.pkrh{font-size:10px;font-weight:700;color:#9fb0c4;letter-spacing:.02em;text-align:center;max-width:56px;line-height:1.1}
+.pkb{all:unset;box-sizing:border-box;cursor:pointer;width:52px;min-height:46px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#dfe8f5;border:1px solid transparent;-webkit-tap-highlight-color:transparent}
+.pkb .pki{font-size:19px;line-height:1}.pkb .pkl{font-size:10.5px;font-weight:600;line-height:1.1;max-width:50px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pkb[aria-pressed=true]{background:#ffd16633;border-color:#ffd166;color:#ffd166}
+.pkb:focus-visible{outline:2px solid #ffd166}
+#layers[open]~.pkrail,body.uioff .pkrail,body.pat .pkrail{display:none}
+.pku{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:4px;align-items:center;margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid #ffffff1f;scrollbar-width:none;-webkit-overflow-scrolling:touch}.pku::-webkit-scrollbar{display:none}
+.pkh{font-size:12px;opacity:.75;flex:none}.pkc,.pka{flex:none}
+.pkc{all:unset;cursor:pointer;font-size:12.5px;line-height:1.3;padding:4px 8px;border-radius:8px;background:#ffffff12;border:1px solid #ffffff26;color:#dfe8f5}
+.pkc.on{background:#ffd16633;border-color:#ffd166;color:#ffd166;font-weight:600}.pkc:focus-visible{outline:2px solid #ffd166}
+.pka{opacity:.45;font-size:12px}
+@media (max-width:700px){.pkrail{left:6px;top:calc(62px + env(safe-area-inset-top));transform:none;padding:4px 3px;gap:3px}.pkb{width:48px;min-height:44px}.pkrh{display:none}}
