@@ -4,7 +4,7 @@
    Σε κάθε πεδίο οι γραμμές χωρίζονται με « | ». Γραμμή που αρχίζει με 💡 = κλινική υπόθεση / περιορισμένα δεδομένα· οι άλλες = τεκμηριωμένη γνώση.
    Σύνδεσμοι δομής: m:<ελληνικό όνομα μυός> b:<αγγλικό όνομα οστού> l:<σύνδεσμος> n:<νεύρο> o:<όργανο/αγγείο> r:<ρίζα> t:<τεστ> h:<πρωτόκολλο> j:<εύρος κίνησης> e:<άλλη κάρτα> */
 (function(){
-const REF_V=4, LANGS=['el','en','es','fr','de','it','pt','ru','tr','ar','zh'];
+const REF_V=5, LANGS=['el','en','es','fr','de','it','pt','ru','tr','ar','zh'];
 const BTN={el:'📖 Οδηγός',en:'📖 Guide',es:'📖 Guía',fr:'📖 Guide',de:'📖 Leitfaden',it:'📖 Guida',pt:'📖 Guia',ru:'📖 Справочник',tr:'📖 Rehber',ar:'📖 الدليل',zh:'📖 指南'};
 const LANG=String((typeof window.LANG==='string'&&window.LANG)||(typeof LANG_G!=='undefined'&&LANG_G)||document.documentElement.lang||'el').slice(0,2);
 window.refLabel=()=>(BTN[LANG]||BTN.en).replace(/^\S+\s/,'');
@@ -25,12 +25,17 @@ const U=k=>(window.REF_TX&&REF_TX.ui[k])||k;
 const M=()=>window.REF_META;
 const BY=()=>{ const m=M(); if(!m.BY) m.BY=Object.fromEntries(m.E.map(e=>[e[0],e])); return m.BY; };
 const nameOf=id=>{ const t=REF_TX.E[id], e=BY()[id]; return (t&&t[0])||(e?(LANG==='el'?e[3]:e[4]):id); };
+const lk=(E,t)=>[...new Set(E.flatMap(e=>e[5].filter(l=>l[0]===t).map(l=>l.slice(2))))];
+const selOf=E=>({m:lk(E,'m'),b:lk(E,'b'),l:lk(E,'l'),n:lk(E,'n'),o:lk(E,'o')});
+// «Στο 3D»: τι φωτίζεται τώρα, μόνο για όσα διάλεξες
+const KEEP=c=>/^(nerv|plex)$/.test(c)?'nb':/^(art|vein|lymph)$/.test(c)?'ob':/^(bone|joint|lig|cart|lab|caps|disc|bursa)$/.test(c)?'blo':'mblno';
+const legend=(E,c)=>{ const k=KEEP(c), L=[...new Set(E.flatMap(e=>e[5].filter(l=>/^[mblno]:/.test(l)&&k.includes(l[0]))))]; return L.length?`<div class="ref-3dl"><span class="lbl">${esc(U('in3d')||'🧍 3D')}</span><button type="button" class="vb ref-3d ref-v3d">🧍 ${esc(U('show3d'))}</button><div class="rhb-m">${L.map(l=>`<button type="button" data-l="${esc(l)}">${esc(linkLabel(l))}</button>`).join('')}</div></div>`:''; };
 const FREE=new Set(['ghj','glab','sasd','rcuff']);
 const locked=id=>{ try{ return !R().isPro()&&!FREE.has(id); }catch(e){ return false; } };
 const fold=t=>String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 function off(){ if(!ON) return; ON=null; if(btn) btn.setAttribute('aria-pressed','false'); }
 window.refOff=off;
-function exit(){ off(); try{ R().setHash(''); }catch(e){} const d=document.getElementById('detail'); if(d&&d.querySelector('.ref')) d.innerHTML=''; }
+function exit(){ off(); try{ R().clear(); }catch(e){} try{ R().setHash(''); }catch(e){} const d=document.getElementById('detail'); if(d&&d.querySelector('.ref')) d.innerHTML=''; }
 function head(){ return `<div class="les-h"><h3>📖 ${esc(U('h'))}</h3><button class="nb" id="refX" aria-label="✕">✕</button></div>`; }
 // γραμμές πεδίου → λίστα· 💡 = υπόθεση
 function fieldHtml(txt){ const L=String(txt).split(/\s*\|\s*/).filter(Boolean);
@@ -70,15 +75,16 @@ function list(el){ const m=M(), T=REF_TX;
       const mus=(m.R[S.reg]&&m.R[S.reg].mus)||[]; if(mus.length) h+=`<span class="lbl">${esc(U('musH'))}</span><div class="rhb-m">${mus.filter(n=>R().musOk(n)).map(n=>`<button type="button" data-l="m:${esc(n)}">${esc(R().musNm(n))}</button>`).join('')}</div><p class="sysn" style="margin:4px 0 10px">${esc(U('musN'))}</p>`;
       const A=T.A[S.reg]; if(A&&A.length) h+=`<details class="ref-a"><summary>${esc(U('archH'))}</summary><div class="tbl-wrap"><table><thead><tr>${U('archC').map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${A.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`; }
     if(S.reg&&!m.E.some(e=>e[1]===S.reg)) h+=`<p class="sysn">${esc(U('soon'))}</p>`;
+    if(S.reg&&S.cat&&!q) h+=legend(E,S.cat);
     const groups=m.cats.filter(c=>E.some(e=>e[2]===c));
     h+=groups.map(c=>`<div class="ref-g"><span class="lbl">${esc(U('cat')[c])}</span>${E.filter(e=>e[2]===c).map(e=>`<button type="button" class="rhb-it" data-id="${e[0]}"${locked(e[0])?' data-lock="1"':''}><span>${esc(nameOf(e[0]))}<small>${esc(LANG==='el'?e[4]:(LANG==='en'?e[3]:e[4]))}${S.reg?'':' · '+esc(U('reg')[e[1]])}</small></span><span class="rhb-k cons">${locked(e[0])?'🔒':'›'}</span></button>`).join('')}</div>`).join('');
     if(!E.length&&!(S.reg&&!m.E.some(e=>e[1]===S.reg))) h+=`<p class="sysn">${esc(U('none'))}</p>`;
     L.innerHTML=h;
     L.querySelectorAll('.rhb-it').forEach(b=>b.onclick=()=>show(b.dataset.id));
-    L.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>R().go(b.dataset.l)); };
+    L.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>R().go(b.dataset.l)); const v=L.querySelector('.ref-v3d'); if(v) v.onclick=()=>{ go3d(); R().view&&R().view(); }; };
   // περιοχή/κατηγορία → το 3D δείχνει τις δομές της (στρώμα, χρώμα στα οστά, εστίαση στην περιοχή)
-  const go3d=()=>{ if(!S.reg||!R().cat) return; const E=m.E.filter(e=>e[1]===S.reg), bl=a=>[...new Set(a.flatMap(e=>e[5].filter(l=>l[0]==='b').map(l=>l.slice(2))))];
-    const CE=S.cat?E.filter(e=>e[2]===S.cat):[]; R().cat(S.cat,bl(E),bl(CE),[...new Set(CE.flatMap(e=>e[5].filter(l=>l[0]==='n').map(l=>l.slice(2))))]); };
+  const go3d=()=>{ if(!S.reg) { try{ R().clear(); }catch(e){} return; } if(!R().cat) return; const E=m.E.filter(e=>e[1]===S.reg);
+    const CE=S.cat?E.filter(e=>e[2]===S.cat):[]; R().cat(S.cat,lk(E,'b'),S.cat?selOf(CE):{m:(m.R[S.reg]&&m.R[S.reg].mus)||[],b:lk(E,'b')}); };
   el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{ S.reg=b.dataset.r; S.cat=''; list(el); el.querySelector('#refX').onclick=exit; go3d(); });
   el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ S.cat=b.dataset.c; el.querySelectorAll('[data-c]').forEach(x=>x.setAttribute('aria-pressed',x===b)); draw(); go3d(); });
   el.querySelector('#refQ').oninput=e=>{ S.q=e.target.value; draw(); };
@@ -101,6 +107,8 @@ function card(el,id){ const m=M(), e=BY()[id], t=REF_TX.E[id]||[], F=U('f'), r=R
    ${src.length?`<span class="lbl" style="display:block;margin-top:14px">${esc(U('src'))}</span><ol class="rhb-src">${src.map(([s,u])=>`<li>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(s)}</a>`:esc(s)}</li>`).join('')}</ol>`:''}
    <p class="rhb-d">${esc(U('disc'))}</p></div>`;
   el.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{ const l=b.dataset.l; if(l[0]==='e') show(l.slice(2)); else { r.go(l); r.setHash('ref='+id); } });
+  // η κάρτα δείχνει στο 3D μόνο τις δομές της
+  try{ if(r.cat&&!locked(id)) r.cat(e[2],lk(m.E.filter(x=>x[1]===e[1]),'b'),Object.assign(selOf([e]),{only:false})); }catch(err){}
   el.querySelectorAll('.ref-f').forEach(d=>d.addEventListener('toggle',()=>{ (S.open[id]=S.open[id]||{1:1})[d.dataset.i]=d.open?1:0; }));
   el.querySelector('#refAll').onclick=()=>{ const all=[...el.querySelectorAll('.ref-f')], o=!all.every(d=>d.open); all.forEach(d=>d.open=o); };
   el.querySelector('#refBack').onclick=()=>show(null); }

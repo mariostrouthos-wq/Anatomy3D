@@ -2204,17 +2204,53 @@ async function refOrgGo(nm){ const i0=SYS.findIndex((_,i)=>i===0); const cbs=[..
   orgPick(i); if(!b.isEmpty()) focusBox(b); return true; }
 // Οδηγός: επιλογή περιοχής/κατηγορίας → το 3D δείχνει το σωστό στρώμα, χρωματίζει τα οστά της κατηγορίας και εστιάζει στην περιοχή
 function refBoneIdx(nm){ const re=new RegExp('^(right |left )?'+nm.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$','i'); let b=BN.info.findIndex(x=>re.test(x.name)&&/^right/i.test(x.name)); if(b<0) b=BN.info.findIndex(x=>re.test(x.name)); return b; }
-async function refCat(cat,regBones,catBones,catNerves){ try{
+// Οδηγός: επιλογή περιοχής/κατηγορίας/κάρτας → στο 3D φαίνονται έντονα ΜΟΝΟ οι δομές που διάλεξες (οι άλλοι μύες, νεύρα, αγγεία κρύβονται, τα άλλα οστά σβήνουν), με ετικέτα σε καθεμία
+const REFHIDE=new THREE.MeshBasicMaterial({visible:false}), REFDIM=new THREE.Color(0x6b6f76), refLabs=new THREE.Group(); G.lab.add(refLabs);
+let refOrgHid=[], refOn=false, ligMulti=null, refNerveWas=null;
+function refClear(){ if(!refOn) return; refOn=false; try{
+  refLabs.clear(); clearAttach(); musLabs.visible=G.mus.visible; staticLabs.visible=true; document.body.classList.remove('refiso'); if(G.path) G.path.visible=true;
+  if(refNerveWas!=null){ const e=document.getElementById('lyNerve'); if(e&&e.checked!==refNerveWas) e.click(); refNerveWas=null; }
+  if(curId) paintMus(curId); else MUSC.forEach(info=>info.parts.forEach(p=>setMat(p,0)));
+  if(nervGeo) NG.forEach((g,i)=>{ nervGeo.groups[i].materialIndex=0; }); nervCur=null;
+  if(orgMesh) refOrgHid.forEach(i=>{ orgMesh.geometry.groups[i].materialIndex=ORG[i].mi; }); refOrgHid=[];
+  if(ligMulti){ ligMulti=null; ligPaint(); } }catch(e){ console.warn('refClear',e); } }
+async function refCat(cat,regBones,sel){ try{
   const set=(id,on)=>{ const e=document.getElementById(id); if(e&&e.checked!==on) e.click(); };
-  if(PLAY) endPlay(); orgUnpick(); if(typeof nervClear==='function') nervClear(); clearAttach(); nowEl.hidden=true;
-  const C=cat||'', sk=/^(bone|joint|lig|cart|lab|caps|disc|bursa|prop)$/.test(C), nv=/^(nerv|plex)$/.test(C), vs=/^(art|vein|lymph)$/.test(C);
-  set('lySkin',false); set('lyBone',true); set('lyMus',!(sk||nv||vs)); if(sk) set('lyLig',true); if(nv) set('lyPN',true);
+  if(PLAY) endPlay(); orgUnpick(); if(typeof nervClear==='function') nervClear(); refOn=true; refClear(); clearAttach(); nowEl.hidden=true; refOn=true;
+  sel=Object.assign({},sel||{});
+  // ανά κατηγορία δείχνονται μόνο οι δομές του τύπου της (π.χ. στα νεύρα όχι οι μύες τους)
+  const C=cat||''; if(C&&sel.only!==false){ const keep=/^(nerv|plex)$/.test(C)?'nb':/^(art|vein|lymph)$/.test(C)?'ob':/^(bone|joint|lig|cart|lab|caps|disc|bursa)$/.test(C)?'blo':null; if(keep) 'mblno'.split('').forEach(t=>{ if(!keep.includes(t)) sel[t]=[]; }); }
+  const U=a=>[...new Set(a||[])], SM=U(sel.m).map(n=>rhbMus(n)).filter(Boolean), SB=U(sel.b).map(refBoneIdx).filter(b=>b>=0), SL=U(sel.l).filter(id=>LIGBY[id]), SN=U(sel.n).filter(id=>NBY[id]), SO=U(sel.o);
+  musLabs.visible=false; staticLabs.visible=false; document.body.classList.add('refiso'); if(G.path) G.path.visible=false;
+  { const e=document.getElementById('lyNerve'); if(e){ refNerveWas=e.checked; if(e.checked) e.click(); } }
+  const lab=(t,pos)=>{ if(refLabs.children.length<14) refLabs.add(mkLabel(t,'mus ref3d',pos)); };
+  set('lySkin',false); set('lyBone',true);
+  // μύες: μόνο οι επιλεγμένοι, οι υπόλοιποι κρυμμένοι
+  set('lyMus',SM.length>0);
+  if(SM.length){ const on=new Set(SM); MUSC.forEach(info=>info.parts.forEach(p=>setMat(p,on.has(info)?1:3)));
+    SM.forEach(info=>{ const p=info.parts.find(q=>q.sg>=0)||info.parts[0]; lab(/ – /.test(info.nm)?info.nm:shortNm(info),p.c); }); }
+  // οστά: τα επιλεγμένα μπλε, τα άλλα σβηστά (γκρι) για να ξεχωρίζουν
+  { const col=BN.geo.attributes.color, on=new Set(SB);
+    BN.info.forEach((I,b)=>{ const c=on.has(b)?BSEL:REFDIM; for(let v=I.v0;v<I.v0+I.vn;v++){ col.setXYZ(v,c.r,c.g,c.b); attDirty.push(v); } }); col.needsUpdate=true;
+    const bt=(window.REF_TX&&REF_TX.ui.bones)||{}; U(sel.b).forEach(nm=>{ const b=refBoneIdx(nm); if(b>=0) lab(bt[nm]||BN.info[b].name.replace(/^(right|left) /i,''),BN.info[b].c); }); }
+  // σύνδεσμοι
+  set('lyLig',SL.length>0); if(SL.length){ ligMulti=new Set(SL); ligPaint();
+    SL.forEach(id=>{ const F=LIGF[id], P=ligMesh&&ligMesh.geometry.attributes.position, b=new THREE.Box3(), v=new THREE.Vector3(); if(F) b.setFromCenterAndSize(new THREE.Vector3(F[0],F[1],F[2]),new THREE.Vector3(0.01,0.01,0.01)); else if(P) LIGM.filter(m=>m.userData.lig===id&&m.userData.sg>=0).forEach(m=>{ const u=m.userData; for(let k=u.v0;k<u.v0+u.vn;k+=7){ ligMesh.getVertexPosition(k,v); v.applyMatrix4(ligMesh.matrixWorld); b.expandByPoint(v); } }); if(!b.isEmpty()) try{ lab(ligT(id)[0]||id,b.getCenter(new THREE.Vector3())); }catch(e){} }); }
+  // νεύρα: μόνο τα επιλεγμένα (πορτοκαλί), τα υπόλοιπα κρυμμένα
+  set('lyPN',SN.length>0); if(SN.length&&nervGeo){ if(nervMesh.material.length<3) nervMesh.material.push(REFHIDE); nervCur=SN[0]; const fam=new Set(SN.flatMap(id=>famOf(id))); NG.forEach((g,i)=>{ nervGeo.groups[i].materialIndex=fam.has(g.id)?1:2; });
+    SN.forEach(id=>{ const d=NBY[id], pt=d&&d.pts&&d.pts.find(q=>Array.isArray(q)&&typeof q[0]==='number'); if(pt) lab(d.nm,new THREE.Vector3(pt[0],pt[1],pt[2])); }); }
+  // αγγεία/όργανα: μόνο τα επιλεγμένα στα συστήματά τους
   const cbs=[...sysBox.querySelectorAll('input[data-sys]')];
-  if(vs){ await loadOrgans(); const want=C==='vein'?1:0; cbs.forEach(c=>{ const on=+c.dataset.sys===want; if(c.checked!==on) c.click(); }); }
-  else cbs.slice(0,2).forEach(c=>{ if(c.checked) c.click(); });
-  if(sk||C==='bone'){ const col=BN.geo.attributes.color; (catBones.length?catBones:[]).forEach(nm=>{ const b=refBoneIdx(nm); if(b<0) return; const I=BN.info[b]; for(let v=I.v0;v<I.v0+I.vn;v++){ col.setXYZ(v,BSEL.r,BSEL.g,BSEL.b); attDirty.push(v); } }); col.needsUpdate=true; }
-  const nvs=(catNerves||[]).filter(id=>NBY[id]); if(nv&&nvs.length&&typeof NG!=='undefined'){ nervCur=nvs[0]; const fam=new Set(nvs.flatMap(id=>famOf(id))); NG.forEach((g,i)=>{ if(fam.has(g.id)) nervGeo.groups[i].materialIndex=1; }); }
-  const box=new THREE.Box3(), m=new THREE.Vector3(0.05,0.05,0.05); regBones.forEach(nm=>{ const b=refBoneIdx(nm); if(b>=0){ box.expandByPoint(BN.info[b].c.clone().sub(m)); box.expandByPoint(BN.info[b].c.clone().add(m)); } });
+  if(SO.length){ await loadOrgans(); if(ORG){ const idx=[]; SO.forEach(nm=>{ let i=ORG.findIndex(p=>p.name===nm&&p.side<0); if(i<0) i=ORG.findIndex(p=>p.name===nm); if(i<0) i=ORG.findIndex(p=>p.name.startsWith(nm)); if(i>=0) idx.push(i); });
+    const sy=new Set(idx.map(i=>ORG[i].sys)); cbs.forEach(c=>{ const on=sy.has(+c.dataset.sys); if(c.checked!==on) c.click(); }); await loadOrgans();
+    if(!orgMesh.material.includes(REFHIDE)) orgMesh.material.push(REFHIDE); const hi=orgMesh.material.indexOf(REFHIDE), keep=new Set(idx);
+    ORG.forEach((p,i)=>{ if(sy.has(p.sys)&&!keep.has(i)){ orgMesh.geometry.groups[i].materialIndex=hi; refOrgHid.push(i); } });
+    const g=orgMesh.geometry, pa=g.attributes.position, ix=g.index, v=new THREE.Vector3();
+    idx.forEach(i=>{ const gr=g.groups[i], b=new THREE.Box3(); for(let k=gr.start;k<gr.start+gr.count;k+=9){ v.fromBufferAttribute(pa,ix.getX(k)); b.expandByPoint(v); } if(!b.isEmpty()) lab(ORG[i].nm,b.getCenter(new THREE.Vector3())); }); } }
+  else cbs.forEach(c=>{ if(c.checked) c.click(); });
+  // εστίαση: πρώτα στις επιλεγμένες δομές, αλλιώς στην περιοχή
+  const box=new THREE.Box3(), m=new THREE.Vector3(0.05,0.05,0.05), add=c=>{ box.expandByPoint(c.clone().sub(m)); box.expandByPoint(c.clone().add(m)); };
+  refLabs.children.forEach(o=>add(o.position)); if(box.isEmpty()) (regBones||[]).forEach(nm=>{ const b=refBoneIdx(nm); if(b>=0) add(BN.info[b].c); });
   if(!box.isEmpty()) focusBox(box);
   }catch(e){ console.warn('refCat',e); } }
 function refPrep(){ if(LES) lesOff(); if(typeof romOff==='function') romOff(); if(PRN){ PRN=false; prnBtn.setAttribute('aria-pressed','false'); } if(typeof rhbOff==='function') rhbOff(); if(typeof detOn==='function'&&!detOn()) detSet(true); }
@@ -2226,7 +2262,7 @@ function refGo(l){ const t=l.slice(0,1), a=l.slice(2); try{
   if(t==='l') return applyHash('lig='+a); if(t==='n') return applyHash('n='+a); if(t==='r'){ select(a); return true; }
   if(t==='t'){ stShow(a); return true; } if(t==='h'){ rhbShow(a); return true; } if(t==='j') return applyHash('rom='+a);
   }catch(e){ console.warn('ref',l,e); } return false; }
-window.__ref={esc,tx,LANG,cat:refCat,setHash:h=>setHash(h),prep:refPrep,go:refGo,isPro:()=>isPro(),paywall:w=>paywall(w),musNm:nm=>{ const i=rhbMus(nm); return i?(/ – /.test(i.nm)?i.nm:shortNm(i)):nm; },musOk:nm=>!!rhbMus(nm),
+window.__ref={esc,tx,LANG,cat:refCat,clear:refClear,view:()=>{ if(document.body.classList.contains('mob')&&detOn()) detSet(false); },setHash:h=>setHash(h),prep:refPrep,go:refGo,isPro:()=>isPro(),paywall:w=>paywall(w),musNm:nm=>{ const i=rhbMus(nm); return i?(/ – /.test(i.nm)?i.nm:shortNm(i)):nm; },musOk:nm=>!!rhbMus(nm),
   testNm:id=>rhbTestName(id)||(ST_EN[id]||id), rhbNm:id=>(window.RHB_TX&&RHB_TX.p[id]&&RHB_TX.p[id].t)||id, ligNm:id=>{ try{ return ligT(id)[0]||id; }catch(e){ return id; } }, nervNm:id=>NBY[id]?NBY[id].nm:id, orgNm:nm=>tr(nm), romNm:k=>{ const R=ROMBY[k]; return R?tx('romJ')[R.j]+': '+tx('romM')[R.m]:k; }, stLoad:cb=>{ try{ if(window.STX) return cb(); stLoad(cb); }catch(e){ cb(); } }, rhbLoad:cb=>rhbLoad(cb)};
 /* ================= 12. Κάμερα ================= */
 const camPad={top:0,bot:0};
@@ -2258,7 +2294,7 @@ function cullDermLabs(){ if(!dermLabs.children.length) return; if((_cullN++%4)&&
     _ray.set(camera.position,_cv); const h=bvh&&bvh.raycastFirst(_ray,THREE.DoubleSide); L.visible=!h||h.distance>d-0.012; }); }
 bind('lyTend',v=>{ tendOn=v; tendU.value=v?1:0; });
 bind('lyAll',v=>{ allMode=v; if(curId) paint(); syncDermLabs(); const o=document.getElementById('lyOp'), sk=document.getElementById('lySkin'); if(v){ if(!sk.checked) sk.click(); if(+o.value<85){ o.dataset.prev=o.value; o.value=90; o.dispatchEvent(new Event('input')); } } else if(o.dataset.prev){ o.value=o.dataset.prev; delete o.dataset.prev; o.dispatchEvent(new Event('input')); } });
-bind('lyPN',v=>{ if(G.pn) G.pn.visible=v; }); bind('lyMus',v=>{ G.mus.visible=v; musLabs.visible=v; }); bind('lyMusOnly',v=>{ musOnly=v; if(curId) paintMus(curId); });
+bind('lyPN',v=>{ if(G.pn) G.pn.visible=v; }); bind('lyMus',v=>{ G.mus.visible=v; musLabs.visible=v&&!refOn; }); bind('lyMusOnly',v=>{ musOnly=v; if(curId) paintMus(curId); });
 
 /* ================= 13β. Συστήματα οργάνων (BodyParts3D, φορτώνονται στο παρασκήνιο) ================= */
 const SYS=[['Αρτηρίες',0xd8433b],['Φλέβες',0x4a78d6],['Καρδιά',0xb5303c],['Εγκέφαλος και κρανιακά νεύρα',0xe9b8b0],['Αναπνευστικό',0x8fc7d9],['Πεπτικό και ήπαρ',0xc98a5a],['Ουροποιητικό και γεννητικό',0xd6a64a],['Ενδοκρινείς αδένες, σπλήνας, θύμος',0x8bc06a],['Μάτι και αισθητήρια',0xe8e2d0]];
@@ -2486,8 +2522,8 @@ ligBuild();
 const LIGIN=new Set(['acl','pcl','pll','flav','tla','alar','all','ssp','nuch','sspn','asil','sl','ccl','lisf','lpl','spring']);
 const _lc=new THREE.Color(), _le=new THREE.Color();
 function ligPaint(){ if(!ligMesh) return; const T=ligTen||{}, CA=ligMesh.geometry.attributes.color, EA=ligMesh.geometry.attributes.lemis; let lo=1e9, hi=-1, x0=1e9, x1=-1;
-  LIGM.forEach(m=>{ const u=m.userData, id=u.lig, sel=ligSel&&ligSel.id===id&&ligSel.sg===u.sg, k=u.sg>0?(T[id]||0):0;
-    _lc.copy(sel?LIGS:LIGC).lerp(LIGT,k); _le.set(sel?0x0a84ff:k>0.05?0x7a3200:0x000000).multiplyScalar(sel?1:k*0.8);
+  LIGM.forEach(m=>{ const u=m.userData, id=u.lig, sel=(ligSel&&ligSel.id===id&&ligSel.sg===u.sg)||(ligMulti&&ligMulti.has(id)), k=u.sg>0?(T[id]||0):0;
+    _lc.copy(sel?LIGS:ligMulti?REFDIM:LIGC).lerp(LIGT,k); _le.set(sel?0x0a84ff:k>0.05?0x7a3200:0x000000).multiplyScalar(sel?1:k*0.8);
     if(sel&&LIGIN.has(id)){ x0=Math.min(x0,u.i0); x1=Math.max(x1,u.i0+u.in); } // οι χιαστοί σχεδιάζονται πάνω από τα διάφανα οστά
     const key=_lc.getHex()+':'+_le.r.toFixed(4)+','+_le.g.toFixed(4)+','+_le.b.toFixed(4); if(u.pk===key) return; u.pk=key;
     for(let v=u.v0;v<u.v0+u.vn;v++){ CA.setXYZ(v,_lc.r,_lc.g,_lc.b); EA.setXYZ(v,_le.r,_le.g,_le.b); } lo=Math.min(lo,u.v0); hi=Math.max(hi,u.v0+u.vn); });

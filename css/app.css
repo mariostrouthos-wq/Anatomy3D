@@ -571,3 +571,10 @@ body.mob .realc.big{width:calc(100% - 24px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ref .rhb-f:not(.ref-c) button:not([aria-pressed=true]){background:#172554;border-color:#3b5bb5;color:#dbe6ff}:root:not([data-theme=light]) .ref .rhb-f.ref-c button:not([aria-pressed=true]){background:#431407;border-color:#a8522a;color:#ffe4d0}}
 :root[data-theme=dark] .ref .rhb-f:not(.ref-c) button:not([aria-pressed=true]){background:#172554;border-color:#3b5bb5;color:#dbe6ff}
 :root[data-theme=dark] .ref .rhb-f.ref-c button:not([aria-pressed=true]){background:#431407;border-color:#a8522a;color:#ffe4d0}
+/* Οδηγός: τι φωτίζεται στο 3D */
+.ref .ref-3dl{margin:8px 0 12px;padding:8px 10px;border:2px solid #ea580c;border-radius:12px;background:#fff7ed}
+.ref .ref-3dl .lbl{display:block;margin-bottom:6px;color:#9a3412;font-weight:700}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ref .ref-3dl{background:#2a1708;border-color:#f97316}:root:not([data-theme="light"]) .ref .ref-3dl .lbl{color:#fdba74}}
+:root[data-theme="dark"] .ref .ref-3dl{background:#2a1708;border-color:#f97316}:root[data-theme="dark"] .ref .ref-3dl .lbl{color:#fdba74}
+body.refiso .lab:not(.ref3d){display:none!important}
+.ref .ref-v3d{width:100%;margin:2px 0 8px}
