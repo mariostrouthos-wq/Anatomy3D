@@ -543,3 +543,20 @@ body.mob .realc.big{width:calc(100% - 24px)}
 .clx{margin-top:6px;width:100%}.clx>summary{cursor:pointer;font-size:13px;font-weight:700;color:#7fd6ff;min-height:30px;display:flex;align-items:center;gap:6px}
 .clx dl{margin:4px 0 0;max-height:42vh;overflow:auto;font-size:13px;line-height:1.4;padding-inline-end:4px}.clx dt{color:#ffd166;font-weight:700;margin-top:6px}.clx dd{margin:2px 0 0;color:#e6ecf2}
 .clx .clxs{margin:6px 0 0;font-size:11px;color:#9fb0c0}.clxk{font:inherit;font-size:12.5px;font-weight:700;color:#7fd6ff;background:#ffffff14;border:1px solid #7fd6ff66;border-radius:8px;padding:3px 10px;cursor:pointer;min-height:30px}.now[data-s=peek] .clx{display:none}
+/* 📖 Κλινικός οδηγός */
+.ref-lg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:6px 0 2px}
+.ref-c button{font-weight:500}
+.ref-g{display:grid;gap:7px;margin:10px 0}.ref-g>.lbl{margin-top:6px}
+.rhb-f button[data-soon]{opacity:.55}
+.ref-in{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:4px 12px;margin:6px 0 12px}
+.ref-t h4{font-size:19px;margin:10px 0 2px}.ref-nm{margin:0;color:var(--muted);font-size:14px;font-style:italic}
+.ref-tag{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 0}.ref-tag span{font-size:12px;font-weight:600;padding:2px 9px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.ref-3d{margin:10px 0 0;width:100%;min-height:44px;justify-content:center}
+.ref-tools{display:flex;justify-content:flex-end;margin:8px 0 2px}.ref-tools .case-o{min-height:34px;font-size:13px}
+.ref-f{border-top:1px solid var(--line);padding:2px 0}.ref-f summary{cursor:pointer;font-weight:700;font-size:15px;padding:10px 2px;min-height:44px;box-sizing:border-box;display:flex;align-items:center}
+.ref-ul{margin:0 0 10px;padding-inline-start:20px;font-size:15px;line-height:1.5}.ref-ul li{margin:3px 0}
+.ref-ul li.hyp{list-style:none;margin-inline-start:-20px;padding:6px 10px;border-radius:8px;background:color-mix(in srgb,#e8b931 14%,transparent);border-inline-start:3px solid #e8b931}
+.ref-hy{font-size:12px;color:#a07a00;white-space:nowrap}
+@media (prefers-color-scheme:dark){ :root:not([data-theme=light]) .ref-hy{color:#f0c94a} }
+:root[data-theme=dark] .ref-hy{color:#f0c94a}
+.ref-a{margin:4px 0 12px}.ref-a summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center}.ref-a table{font-size:13px}

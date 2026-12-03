@@ -1014,6 +1014,7 @@ function applyHash(h){ h=(h||'').replace(/^#/,''); let v; try{ v=decodeURICompon
   if(k==='lig'){ try{ if(LIGBY[a]){ ligGo(a); return true; } }catch(e){} return false; }
   if(k==='print'||k==='maps'){ prnShow(a); return true; }
   if(k==='rhb'){ rhbShow(a||null); return true; }
+  if(k==='ref'){ if(window.refShow){ window.refShow(a||null); return true; } return false; }
   if(k==='loc'){ locShow(); return true; }
   if(k==='case'){ caseShow(); return true; } if(k==='test'){ stShow(a); return true; } if(k==='quiz'){ qzShow(true); return true; }
   return false; }
@@ -1335,7 +1336,7 @@ function stChips(ids){ if(!ids.length||!window.STX) return ''; return `<div clas
 nowTxt.addEventListener('click',e=>{ const b=e.target.closest('.stc'); if(b){ e.stopPropagation(); stShow(b.dataset.st); document.getElementById('detail').scrollIntoView({block:'nearest',behavior:'smooth'}); } });
 window.stRootHtml=id=>stChips(stFor('r',id));
 document.getElementById('detail').addEventListener('click',e=>{ const b=e.target.closest('.stc'); if(b){ e.stopPropagation(); stShow(b.dataset.st); } });
-setTimeout(()=>stLoad(()=>{ const c=window.currentRoot(); if(c&&!LES&&!ROM) renderDetail(byId[c]); }),4000);
+setTimeout(()=>stLoad(()=>{ const c=window.currentRoot(), d=document.getElementById('detail'); if(c&&!LES&&!ROM&&!RHB&&!PRN&&(!d.firstElementChild||d.querySelector('.d-head'))) renderDetail(byId[c]); }),4000);
 // Κλινική κάρτα μυός (11 πεδία): js/clinical/<LANG>.js, φορτώνεται όταν χρειαστεί. Στο Pro· οι μύες του PRO_CFG.freeClx είναι δωρεάν.
 let clxOpen=false;
 function clxLoad(cb){ const C=window.CLX||{}; if(C[LANG]||clxLoad.fail) return cb&&cb(); (clxLoad.q=clxLoad.q||[]).push(cb); if(clxLoad.q.length>1) return;
@@ -2191,6 +2192,25 @@ function rhbShow(id){ if(LES) lesOff(); if(typeof romOff==='function') romOff();
 rhbBtn.addEventListener('click',()=>{ if(RHB) rhbExit(); else rhbShow(null); });
 // Όταν άλλο εργαλείο γράψει στο πάνελ, το κουμπί σβήνει
 new MutationObserver(()=>{ if(RHB&&!document.querySelector('#detail .rhb')) rhbOff(); }).observe(document.getElementById('detail'),{childList:true});
+/* ================= 11ι. Κλινικός οδηγός ανατομίας (js/ref.js + ref/*.js): γέφυρα προς το 3D ================= */
+// Ο οδηγός ζει σε δικό του αρχείο· εδώ μόνο ό,τι χρειάζεται από το 3D: άνοιγμα δομής (μυς, οστό, σύνδεσμος, νεύρο, όργανο/αγγείο, ρίζα, τεστ, πρωτόκολλο).
+function refBoneGo(nm){ const re=new RegExp('^(right |left )?'+nm.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$','i'); let b=BN.info.findIndex(x=>re.test(x.name)&&/^right/i.test(x.name)); if(b<0) b=BN.info.findIndex(x=>re.test(x.name)); if(b<0) return false;
+  const lb=document.getElementById('lyBone'); if(!lb.checked) lb.click(); const sk=document.getElementById('lySkin'); if(sk.checked) sk.click(); const lm=document.getElementById('lyMus'); if(lm.checked) lm.click();
+  bonePick({b,pt:BN.info[b].c}); focusBox(new THREE.Box3().setFromCenterAndSize(BN.info[b].c,new THREE.Vector3(0.3,0.3,0.3))); return true; }
+async function refOrgGo(nm){ const i0=SYS.findIndex((_,i)=>i===0); const cbs=[...sysBox.querySelectorAll('input[data-sys]')]; await loadOrgans(); if(!ORG) return false;
+  let i=ORG.findIndex(p=>p.name===nm&&p.side<0); if(i<0) i=ORG.findIndex(p=>p.name===nm); if(i<0) i=ORG.findIndex(p=>p.name.startsWith(nm)); if(i<0) return false;
+  const cb=cbs.find(c=>+c.dataset.sys===ORG[i].sys); if(cb&&!cb.checked) cb.click(); await loadOrgans();
+  const g=orgMesh.geometry, pa=g.attributes.position, ix=g.index, gr=g.groups[i], b=new THREE.Box3(), v=new THREE.Vector3(); for(let k=gr.start;k<gr.start+gr.count;k+=3){ v.fromBufferAttribute(pa,ix.getX(k)); b.expandByPoint(v); }
+  orgPick(i); if(!b.isEmpty()) focusBox(b); return true; }
+function refPrep(){ if(LES) lesOff(); if(typeof romOff==='function') romOff(); if(PRN){ PRN=false; prnBtn.setAttribute('aria-pressed','false'); } if(typeof rhbOff==='function') rhbOff(); if(typeof detOn==='function'&&!detOn()) detSet(true); }
+function refGo(l){ const t=l.slice(0,1), a=l.slice(2); try{
+  if(t==='m'){ const info=rhbMus(a); if(!info) return false; const lm=document.getElementById('lyMus'); if(!lm.checked) lm.click(); showMus(info); return true; }
+  if(t==='b') return refBoneGo(a); if(t==='o'){ refOrgGo(a); return true; }
+  if(t==='l') return applyHash('lig='+a); if(t==='n') return applyHash('n='+a); if(t==='r'){ select(a); return true; }
+  if(t==='t'){ stShow(a); return true; } if(t==='h'){ rhbShow(a); return true; } if(t==='j') return applyHash('rom='+a);
+  }catch(e){ console.warn('ref',l,e); } return false; }
+window.__ref={esc,tx,LANG,setHash:h=>setHash(h),prep:refPrep,go:refGo,isPro:()=>isPro(),paywall:w=>paywall(w),musNm:nm=>{ const i=rhbMus(nm); return i?shortNm(i):nm; },musOk:nm=>!!rhbMus(nm),
+  testNm:id=>rhbTestName(id)||(ST_EN[id]||id), rhbNm:id=>(window.RHB_TX&&RHB_TX.p[id]&&RHB_TX.p[id].t)||id, ligNm:id=>{ try{ return ligT(id)[0]||id; }catch(e){ return id; } }, nervNm:id=>NBY[id]?NBY[id].nm:id, orgNm:nm=>tr(nm), stLoad:cb=>{ try{ if(window.STX) return cb(); stLoad(cb); }catch(e){ cb(); } }, rhbLoad:cb=>rhbLoad(cb)};
 /* ================= 12. Κάμερα ================= */
 const camPad={top:0,bot:0};
 // Στενή (κάθετη) οθόνη κινητού: η κάμερα απομακρύνεται ώστε το σημείο να χωρά και σε πλάτος, όχι μόνο σε ύψος
@@ -3336,7 +3356,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   new MutationObserver(()=>{ $('detail').scrollTop=0; }).observe($('detail'),{childList:true});
 
   // ---- μπάρα κάτω ----
-  const exitAll=keep=>{ if(PRN&&keep!=='maps') prnExit(); if(LES&&keep!=='prac') lesExit(); if(RHB&&keep!=='rhb') rhbExit(); if(ROM&&keep!=='rom') romExit(); };
+  const exitAll=keep=>{ if(window.refOff&&keep!=='ref') window.refOff(); if(PRN&&keep!=='maps') prnExit(); if(LES&&keep!=='prac') lesExit(); if(RHB&&keep!=='rhb') rhbExit(); if(ROM&&keep!=='rom') romExit(); };
   const TABS=[['view','🧍'],['maps','🗺️'],['prac','🩺'],['rhb','🏋️'],['more','☰']];
   const tabBar=$('tabBar');
   tabBar.innerHTML=TABS.map(([k,i])=>`<button type="button" id="tb${k[0].toUpperCase()+k.slice(1)}" data-k="${k}"><span class="ti" aria-hidden="true">${i}</span><span class="tl">${esc(tx('tb_'+k))}</span></button>`).join('');
@@ -3363,7 +3383,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   const tile=(k,i,t,pr)=>`<button type="button" class="mrt" data-m="${k}"${pr!=null?` aria-pressed="${!!pr}"`:''}><span class="oi" aria-hidden="true">${i}</span><span>${esc(t)}</span></button>`;
   function moreOpen(){ const v=[...document.querySelectorAll('.vbs [data-view]')], th=LS.get('v3dTheme')||'auto', fs=LS.get('v3dFs')||'m';
     moreW.innerHTML=`<h2 id="moreT">${esc(tx('tb_more'))}</h2>
-    <h3>${esc(tx('mrTools'))}</h3><div class="mrg">${tile('rom','📐',tx('mrRom'),!!ROM)}${tile('bones','🦴',tx('mrBones'))}${tile('ask','🤖',tx('askT'))}${tile('lib','📚',tx('mrLib'))}${tile('fav','⭐',tx('mrFav'))}${tile('lay','🧱',tx('mrLay'))}${tile('listen','🎧',tx('mrListen'))}${tile('home','🏠',tx('mrHome'))}${tile('vw','📸',tx('vwH'))}${tile('pat','👤',tx('pat').h)}${tile('sec','✂️',tx('secTile'),secMode.value!=='off')}${tile('pro','💎',tx('mrPro'))}</div>
+    <h3>${esc(tx('mrTools'))}</h3><div class="mrg">${tile('rom','📐',tx('mrRom'),!!ROM)}${tile('bones','🦴',tx('mrBones'))}${tile('ask','🤖',tx('askT'))}${tile('ref','📖',window.refLabel?window.refLabel():'📖')}${tile('lib','📚',tx('mrLib'))}${tile('fav','⭐',tx('mrFav'))}${tile('lay','🧱',tx('mrLay'))}${tile('listen','🎧',tx('mrListen'))}${tile('home','🏠',tx('mrHome'))}${tile('vw','📸',tx('vwH'))}${tile('pat','👤',tx('pat').h)}${tile('sec','✂️',tx('secTile'),secMode.value!=='off')}${tile('pro','💎',tx('mrPro'))}</div>
     <h3>${esc(tx('mrView'))}</h3><div class="mrc">${v.map((b,i)=>`<button type="button" data-v="${i}">${esc(b.textContent)}</button>`).join('')}</div>${posSeg('mrpos')}
     <div class="mrg">${tile('spin','🔄',$('spinBtn').textContent,$('spinBtn').getAttribute('aria-pressed')==='true')}${tile('sex','🚻',$('sexBtn').textContent)}${tile('voice','🔊',$('voiceBtn').textContent.replace(/^\S+\s/,''),$('voiceBtn').getAttribute('aria-pressed')==='true')}${tile('ui','👁',tx('uiHide'))}${mob()?'':tile('fs','⛶',tx('fsOn'))}</div>
     <h3>${esc(tx('mrSet'))}</h3>
@@ -3383,7 +3403,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
     if(b.dataset.fs){ fsSet(b.dataset.fs); moreW.querySelectorAll('[data-fs]').forEach(x=>x.setAttribute('aria-pressed',x===b)); return; }
     const m=b.dataset.m; if(!m) return; moreDlg.close();
     ({ vw:()=>{ favOpen(); setTimeout(()=>{ const i=$('vwName'); if(i&&!COARSE) i.focus(); },50); }, pat:()=>patOn(), sec:()=>{ if(secMode.value!=='off') secSet('off'); else { detSet(false); secSet('ax'); const lb=$('lyBone'); if(!lb.checked) lb.click(); } },
-      rom:()=>{ exitAll('rom'); if(ROM) romExit(); else { romShow(romLast); detSet(true); } }, bones:()=>{ exitAll(); bonesMode(); }, ask:()=>$('askBtn').click(), lib:libOpen, fav:favOpen,
+      rom:()=>{ exitAll('rom'); if(ROM) romExit(); else { romShow(romLast); detSet(true); } }, bones:()=>{ exitAll(); bonesMode(); }, ask:()=>$('askBtn').click(), ref:()=>{ exitAll(); window.refShow&&window.refShow(null); }, lib:libOpen, fav:favOpen,
        lay:()=>{ detSet(false); $('layers').open=true; }, pro:()=>paywall(''), listen:()=>{ detSet(false); $('listen').open=true; }, home:homeOpen,
        spin:()=>$('spinBtn').click(), sex:()=>$('sexBtn').click(), voice:()=>$('voiceBtn').click(), ui:()=>{ detSet(false); f3dUi(false); }, fs:()=>fsBtn.click(),
        guide:()=>$('obBtn').click(), tour:()=>window.obTour&&window.obTour(), fb:()=>$('fbBtn').click(), close:()=>{} })[m](); });
