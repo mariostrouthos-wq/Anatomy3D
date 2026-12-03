@@ -1,5 +1,5 @@
 /* Service worker: η εφαρμογή δουλεύει χωρίς ίντερνετ μετά την πρώτη φόρτωση. */
-const VERSION = 'anatomy3d-v73';
+const VERSION = 'anatomy3d-v74';
 // Τα αρχεία κώδικα έχουν ?v=… στο index.html· άλλαξέ το και εδώ (AV) σε κάθε έκδοση.
 const AV = '73';
 const CORE = ['./', './index.html', './manifest.webmanifest',
