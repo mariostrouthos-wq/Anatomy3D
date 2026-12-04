@@ -2003,6 +2003,39 @@ const RHB_SRC={
  icfsrF:['Dent et al. – Physical frailty: ICFSR international clinical practice guidelines for identification and management, 2019','https://pubmed.ncbi.nlm.nih.gov/31641726/'],
  icfsrS:['Dent et al. – International clinical practice guidelines for sarcopenia (ICFSR): screening, diagnosis and management, 2018','https://pubmed.ncbi.nlm.nih.gov/30498820/'],
  engel:['Engelbert et al. – Evidence-based rationale for physical therapy in joint hypermobility syndrome / hypermobile Ehlers-Danlos, Am J Med Genet 2017','https://doi.org/10.1002/ajmg.c.31546'],
+ aaosRc:['AAOS – Management of Rotator Cuff Injuries, clinical practice guideline (2025 update)','https://www.aaos.org/quality/quality-programs/rotator-cuff/'],
+ moonRc:['Kuhn et al. (MOON Shoulder Group) – Effectiveness of physical therapy in treating atraumatic full-thickness rotator cuff tears, J Shoulder Elbow Surg 2013','https://pubmed.ncbi.nlm.nih.gov/23540577/'],
+ kukkRc:['Kukkonen et al. – Randomised trials of physiotherapy vs surgical repair for non-traumatic supraspinatus tears (PubMed)',PM('Kukkonen nontraumatic supraspinatus tear physiotherapy repair randomized')],
+ ptRc:['Partial-thickness rotator cuff tears: non-operative management, reviews (PubMed)',PM('partial-thickness rotator cuff tear nonoperative management exercise')],
+ iowaDelt:['University of Iowa – Anterior deltoid programme for massive rotator cuff tears (Jackins / Levy)','https://orthopedics.medicine.uiowa.edu/sites/orthopedics.medicine.uiowa.edu/files/2024-08/Jackins%20Ofer%20Levy%20protocol.pdf'],
+ sluDelt:['Saint Louis University – Anterior deltoid exercises for non-operative treatment of massive rotator cuff tears','https://slu.edu/medicine/orthopaedic-surgery/sports-medicine/-pdf/anterior-deltoid-exercises-for-non-operative-treatment-of-patients-with-massive-rotator-cuff-tears.pdf'],
+ wilkThr:['Wilk et al. – Glenohumeral internal rotation deficit and rehabilitation of the throwing shoulder (PubMed)',PM('Wilk glenohumeral internal rotation deficit throwing shoulder rehabilitation')],
+ lhbRev:['Proximal (long head) biceps rupture: non-operative versus operative outcomes (PubMed)',PM('proximal biceps tendon rupture nonoperative treatment outcomes')],
+ uthOlec:['University of Utah Health – Olecranon fracture post-operative therapy prescription','https://chalmersmd.med.utah.edu/pdfs/PostOlecranonTherapyPrescription.pdf'],
+ elbStiff:['Post-traumatic elbow stiffness: splinting, rehabilitation and arthrolysis (PubMed)',PM('post-traumatic elbow stiffness rehabilitation static progressive splinting arthrolysis')],
+ uvaTri:['UVA Orthopaedics – Triceps repair protocol',UVA+'Triceps-repair.pdf'],
+ eularHand:['Kloppenburg et al. – 2018 update of the EULAR recommendations for the management of hand osteoarthritis','https://pubmed.ncbi.nlm.nih.gov/30154087/'],
+ scheuRev:['Scheuermann’s kyphosis: conservative treatment, exercise and bracing (PubMed)',PM('Scheuermann kyphosis conservative treatment exercise bracing')],
+ perthesRev:['Legg-Calvé-Perthes disease: management and physiotherapy (PubMed)',PM('Legg-Calve-Perthes disease physiotherapy management')],
+ scfeRev:['Slipped capital femoral epiphysis: fixation in situ and return to activity (PubMed)',PM('slipped capital femoral epiphysis in situ fixation return to sport')],
+ fnsfRev:['Femoral neck stress fractures in athletes: diagnosis, management, return to running (PubMed)',PM('femoral neck stress fracture athletes management return to running')],
+ hssPao:['Hospital for Special Surgery (HSS) – Periacetabular osteotomy post-operative guideline','https://www.hss.edu/files/HSSRehabilitationClinicalGuidelines-Hip-PeriacetabularOsteotomy-Post-operative.pdf'],
+ chopPao:['Children’s Hospital of Philadelphia – Periacetabular osteotomy (PAO) protocol','https://chop.edu/sites/default/files/pao-protocol.pdf'],
+ kanon:['Frobell et al. – Treatment for acute ACL tear: five-year outcome of the KANON randomised trial, BMJ 2013','https://pubmed.ncbi.nlm.nih.gov/23349407/'],
+ kanonEx:['KANON trial – rehabilitation (training) protocol, NEJM 2010 appendix','https://www.fysio.dk/globalassets/documents/fysioterapeuten/2010/13/traeningsprotokol_nejm_appendix.pdf'],
+ cpgAclP:['Arundale et al. – Exercise-based knee and ACL injury prevention CPG (2023 update), JOSPT','https://pubmed.ncbi.nlm.nih.gov/36587265/'],
+ rbUka:['Royal Berkshire NHS – Unicompartmental knee replacement: advice and exercises','https://www.royalberkshire.nhs.uk/media/kwcpdnrr/uni-compartmental-knee-replacement-advice-and-exercises_oct25.pdf'],
+ rohTto:['Royal Orthopaedic Hospital NHS – Tibial tuberosity osteotomy rehabilitation guideline','https://roh.nhs.uk/doc-men-hidden/patient-information/rehabilitation-guidelines/504-tibial-tuberosity-osteotomy-v5'],
+ kise:['Kise et al. – Exercise therapy versus arthroscopic partial meniscectomy for degenerative meniscal tear, BMJ 2016','https://pubmed.ncbi.nlm.nih.gov/27440192/'],
+ jonsson:['Jonsson et al. – New regimen for eccentric calf-muscle training in insertional Achilles tendinopathy, BJSM 2008','https://pubmed.ncbi.nlm.nih.gov/18184750/'],
+ pplRev:['Plantar plate injury of the lesser metatarsophalangeal joints: conservative management (PubMed)',PM('plantar plate tear lesser metatarsophalangeal joint conservative management')],
+ ng252:['NICE NG252 – Rehabilitation for chronic neurological disorders including acquired brain injury (2025)','https://www.nice.org.uk/guidance/ng252'],
+ cpGuide:['Jackman et al. – Interventions to improve physical function for children and young people with cerebral palsy: international clinical practice guideline, DMCN 2022','https://pubmed.ncbi.nlm.nih.gov/34549424/'],
+ pppdVr:['Vestibular physical therapy in persistent postural-perceptual dizziness: systematic review and meta-analysis, 2025','https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12347945/'],
+ escPad:['Mazzolai et al. – 2024 ESC Guidelines for the management of peripheral arterial and aortic diseases','https://pubmed.ncbi.nlm.nih.gov/39210722/'],
+ kdigo:['KDIGO 2024 – Clinical practice guideline for the evaluation and management of chronic kidney disease','https://kdigo.org/guidelines/ckd-evaluation-and-management/'],
+ macPre:['Macmillan / RCAnaes / NIHR – Prehabilitation for people with cancer: clinical and implementation guidelines','https://www.macmillan.org.uk/healthcare-professionals/cancer-pathways/prehabilitation'],
+ cg83:['NICE CG83 – Rehabilitation after critical illness in adults','https://www.nice.org.uk/guidance/cg83'],
 };
 // [id, περιοχή, 1=μετεγχειρητικό, μύες (ελληνικό όνομα του καταλόγου), πηγές, κλινικά τεστ]
 const RHB_META=[
@@ -2036,12 +2069,21 @@ const RHB_META=[
  ['sad','sh',1,['Υπερακάνθιος','Υπακάνθιος','Πρόσθιος οδοντωτός','Τραπεζοειδής – ανιούσα (κάτω) μοίρα'],['csaw','uwAll'],['neer','hawk']],
  ['scapd','sh',0,['Πρόσθιος οδοντωτός','Τραπεζοειδής – ανιούσα (κάτω) μοίρα','Τραπεζοειδής – εγκάρσια (μέση) μοίρα','Ελάσσων θωρακικός','Μείζων ρομβοειδής'],['scapS','scapR'],[]],
  ['calc','sh',0,['Υπερακάνθιος','Υπακάνθιος','Ελάσσων στρογγύλος','Υποπλάτιος','Δελτοειδής'],['simpCt','cpgRc'],['neer','hawk','ecan']],
+ ['sspp','sh',0,['Υπερακάνθιος','Υπακάνθιος','Ελάσσων στρογγύλος','Πρόσθιος οδοντωτός','Τραπεζοειδής – ανιούσα (κάτω) μοίρα'],['aaosRc','ptRc','cpgRc'],['neer','hawk','ecan','erls','arc']],
+ ['sspf','sh',0,['Υπερακάνθιος','Υπακάνθιος','Υποπλάτιος','Δελτοειδής','Πρόσθιος οδοντωτός'],['moonRc','aaosRc','kukkRc'],['drop','erls','ecan','lift','belly']],
+ ['mrcr','sh',1,['Υπερακάνθιος','Υπακάνθιος','Υποπλάτιος','Δελτοειδής','Πρόσθιος οδοντωτός'],['mghRcL','uwRcr','aaosRc'],['drop','erls']],
+ ['mirr','sh',0,['Δελτοειδής – κλειδική (πρόσθια) μοίρα','Ελάσσων στρογγύλος','Υποπλάτιος','Πρόσθιος οδοντωτός'],['iowaDelt','sluDelt','aaosRc'],['drop','erls','lift']],
+ ['gird','sh',0,['Υπακάνθιος','Ελάσσων στρογγύλος','Δελτοειδής – ακανθική (οπίσθια) μοίρα','Πρόσθιος οδοντωτός','Τραπεζοειδής – ανιούσα (κάτω) μοίρα'],['wilkThr'],['obri','speed','crossb']],
+ ['lhbr','sh',0,['Δικέφαλος βραχιόνιος','Βραχιόνιος','Βραχιονοκερκιδικός','Υπτιαστής'],['lhbRev'],['speed','yerg']],
  ['le','el',0,['Βραχύς κερκιδικός εκτείνων τον καρπό','Μακρός κερκιδικός εκτείνων τον καρπό','Εκτείνων τους δακτύλους','Υπτιαστής'],['le','cpgLe','mghEpi'],['cozen','mill']],
  ['me','el',0,['Στρογγύλος πρηνιστής','Κερκιδικός καμπτήρας καρπού','Ωλένιος καμπτήρας καρπού','Επιπολής καμπτήρας των δακτύλων','Μακρός παλαμικός'],['mghEpi','hssMe'],['golf']],
  ['dbic','el',1,['Δικέφαλος βραχιόνιος','Βραχιόνιος','Υπτιαστής','Βραχιονοκερκιδικός'],['uwBic'],[]],
  ['ucl','el',1,['Ωλένιος καμπτήρας καρπού','Επιπολής καμπτήρας των δακτύλων','Στρογγύλος πρηνιστής','Υπερακάνθιος','Υπακάνθιος'],['mghUcl','bwhUcl','uclRev'],['mvst']],
  ['cubt','el',0,['Ωλένιος καμπτήρας καρπού','1ος ραχιαίος μεσόστεος (χεριού)','Προσαγωγός του αντίχειρα','Εν τω βάθει καμπτήρας των δακτύλων'],['cubRev'],['elfl','from']],
  ['rhfx','el',0,['Δικέφαλος βραχιόνιος','Βραχιόνιος','Τρικέφαλος βραχιόνιος','Υπτιαστής','Στρογγύλος πρηνιστής'],['hssElb','bwhElbFx'],[]],
+ ['olec','el',1,['Τρικέφαλος βραχιόνιος','Δικέφαλος βραχιόνιος','Βραχιόνιος','Στρογγύλος πρηνιστής'],['uthOlec','bwhElbFx'],[]],
+ ['elbst','el',0,['Δικέφαλος βραχιόνιος','Βραχιόνιος','Τρικέφαλος βραχιόνιος','Υπτιαστής','Στρογγύλος πρηνιστής'],['elbStiff','bwhElbFx'],[]],
+ ['trir','el',1,['Τρικέφαλος βραχιόνιος','Δικέφαλος βραχιόνιος','Πρόσθιος οδοντωτός'],['uvaTri'],[]],
  ['drf','wr',1,['Κερκιδικός καμπτήρας καρπού','Βραχύς κερκιδικός εκτείνων τον καρπό','Τετράγωνος πρηνιστής','Υπτιαστής','Επιπολής καμπτήρας των δακτύλων'],['cpgDrf'],[]],
  ['cts','wr',0,['Βραχύς απαγωγός του αντίχειρα','Αντιθετικός του αντίχειρα','Επιπολής καμπτήρας των δακτύλων','Μακρός καμπτήρας του αντίχειρα'],['cpgCts'],['phal','tinw','durk']],
  ['dqv','wr',0,['Μακρός απαγωγός του αντίχειρα','Βραχύς εκτείνων τον αντίχειρα','Κερκιδικός καμπτήρας καρπού'],['dqvRev','bwhDqv'],['fink']],
@@ -2058,9 +2100,11 @@ const RHB_META=[
  ['mcfx','wr',0,['Ραχιαίοι μεσόστεοι (χεριού)','Παλαμιαίοι μεσόστεοι','Σκωληκοειδείς (χεριού)','Εκτείνων τους δακτύλους','Επιπολής καμπτήρας των δακτύλων'],['kchMc','powhMc'],[]],
  ['slil','wr',0,['Κερκιδικός καμπτήρας καρπού','Μακρός κερκιδικός εκτείνων τον καρπό','Βραχύς κερκιδικός εκτείνων τον καρπό','Ωλένιος καμπτήρας καρπού','Μακρός απαγωγός του αντίχειρα'],['slRev'],['wats']],
  ['pip','wr',0,['Επιπολής καμπτήρας των δακτύλων','Εν τω βάθει καμπτήρας των δακτύλων','Σκωληκοειδείς (χεριού)','Εκτείνων τους δακτύλους'],['bsshVp','powhVp'],[]],
+ ['handoa','wr',0,['Επιπολής καμπτήρας των δακτύλων','Εκτείνων τους δακτύλους','Βραχύς απαγωγός του αντίχειρα','Αντιθετικός του αντίχειρα','Ραχιαίοι μεσόστεοι (χεριού)'],['eularHand','oarsi'],[]],
  ['scol','th',0,['Μακρότατος θώρακα','Λαγονοπλευρικός θώρακα','Έξω λοξός κοιλιακός','Πολυσχιδής','Τετράγωνος οσφυϊκός'],['sosort'],[]],
  ['ovf','th',0,['Μακρότατος θώρακα','Λαγονοπλευρικός θώρακα','Ημιακανθώδης θώρακα','Μείζων ρομβοειδής','Μέσος γλουτιαίος'],['ttf','sss'],[]],
  ['axspa','th',0,['Μακρότατος θώρακα','Λαγονοπλευρικός οσφύος','Μέγας γλουτιαίος','Μείζων ψοΐτης','Διάφραγμα'],['asas'],['sij','faber']],
+ ['scheu','th',0,['Ημιακανθώδης θώρακα','Μακρότατος θώρακα','Τραπεζοειδής – ανιούσα (κάτω) μοίρα','Μείζων ρομβοειδής','Μείζων θωρακικός'],['scheuRev','sosort'],[]],
  ['lbp','lb',0,['Πολυσχιδής','Εγκάρσιος κοιλιακός','Μέγας γλουτιαίος','Λαγονοπλευρικός οσφύος','Τετράγωνος οσφυϊκός'],['cpgLbp'],[]],
  ['lrad','lb',0,['Πολυσχιδής','Εγκάρσιος κοιλιακός','Μέσος γλουτιαίος','Μακρός εκτείνων τον μεγάλο δάκτυλο','Γαστροκνήμιος'],['cpgLbp','lrad','mghDisc'],['slr','cslr','slump','pkb']],
  ['disc','lb',1,['Πολυσχιδής','Εγκάρσιος κοιλιακός','Μέγας γλουτιαίος','Μέσος γλουτιαίος'],['discCoch'],['slr','slump']],
@@ -2079,6 +2123,10 @@ const RHB_META=[
  ['pht','hip',0,['Δικέφαλος μηριαίος – μακρά κεφαλή','Ημιτενοντώδης','Ημιυμενώδης','Μέγας γλουτιαίος','Μέγας προσαγωγός'],['goom'],['slr']],
  ['phr','hip',1,['Δικέφαλος μηριαίος','Ημιτενοντώδης','Ημιυμενώδης','Μέγας γλουτιαίος'],['mghPham','hssPham'],[]],
  ['piri','hip',0,['Απιοειδής','Έσω θυροειδής','Άνω δίδυμος','Κάτω δίδυμος','Τετράγωνος μηριαίος','Μέσος γλουτιαίος'],['piri','piriSx'],['fair','slr','slump']],
+ ['perthes','hip',0,['Μέσος γλουτιαίος','Μικρός γλουτιαίος','Μακρός προσαγωγός','Μέγας γλουτιαίος'],['perthesRev'],['faber','thom']],
+ ['scfe','hip',1,['Μέσος γλουτιαίος','Μέγας γλουτιαίος','Λαγόνιος','Ορθός μηριαίος'],['scfeRev'],['faber']],
+ ['fnsf','hip',0,['Μέσος γλουτιαίος','Μέγας γλουτιαίος','Έσω πλατύς','Γαστροκνήμιος'],['fnsfRev','bsiWarden'],[]],
+ ['pao','hip',1,['Μέσος γλουτιαίος','Μέγας γλουτιαίος','Λαγόνιος','Ορθός μηριαίος'],['hssPao','chopPao'],['fadir','faber']],
  ['acl','kn',1,['Έσω πλατύς','Έξω πλατύς','Ορθός μηριαίος','Δικέφαλος μηριαίος','Ημιτενοντώδης','Μέσος γλουτιαίος'],['mghAcl','aspAcl','moon','uwAclH','mghAclN'],['lach','adk','pivot']],
  ['menr','kn',1,['Έσω πλατύς','Ορθός μηριαίος','Ημιυμενώδης','Ιγνυακός'],['uwMen','cpgMen'],['mcm','thes','jlt']],
  ['menx','kn',1,['Έσω πλατύς','Έξω πλατύς','Μέσος γλουτιαίος'],['uwMenX','cpgMen'],['mcm','thes','jlt']],
@@ -2098,6 +2146,11 @@ const RHB_META=[
  ['tpfx','kn',1,['Έσω πλατύς','Ορθός μηριαίος','Έξω πλατύς','Γαστροκνήμιος'],['tpfx'],[]],
  ['mlk','kn',1,['Έσω πλατύς','Έξω πλατύς','Ορθός μηριαίος','Δικέφαλος μηριαίος','Γαστροκνήμιος','Μέσος γλουτιαίος'],['hssMlk','uvaMlk'],['lach','pdk']],
  ['patfx','kn',1,['Έσω πλατύς','Έξω πλατύς','Ορθός μηριαίος','Μέσος πλατύς'],['utahPat','unmExt'],[]],
+ ['aclnon','kn',0,['Έσω πλατύς','Ορθός μηριαίος','Ημιτενοντώδης','Δικέφαλος μηριαίος','Μέσος γλουτιαίος'],['kanon','kanonEx','cpgKls'],['lach','adk','pivot']],
+ ['aclprev','kn',0,['Μέσος γλουτιαίος','Δικέφαλος μηριαίος','Ημιτενοντώδης','Μακρός προσαγωγός','Έσω πλατύς'],['cpgAclP'],[]],
+ ['uka','kn',1,['Έσω πλατύς','Έξω πλατύς','Ορθός μηριαίος','Μέσος γλουτιαίος'],['rbUka'],[]],
+ ['tto','kn',1,['Έσω πλατύς','Ορθός μηριαίος','Έξω πλατύς','Μέσος γλουτιαίος'],['rohTto','mghMpfl'],[]],
+ ['mendeg','kn',0,['Έσω πλατύς','Έξω πλατύς','Ημιυμενώδης','Μέσος γλουτιαίος'],['kise','cpgMen'],['mcm','thes','jlt']],
  ['ank','an',0,['Μακρός περονιαίος','Βραχύς περονιαίος','Πρόσθιος κνημιαίος','Υποκνημίδιος','Μέσος γλουτιαίος'],['cpgAnk'],['adan','tilt','otta']],
  ['ankfx','an',1,['Γαστροκνήμιος','Υποκνημίδιος','Πρόσθιος κνημιαίος','Μακρός περονιαίος','Οπίσθιος κνημιαίος'],['mghAnkFx'],[]],
  ['cai','an',1,['Μακρός περονιαίος','Βραχύς περονιαίος','Πρόσθιος κνημιαίος','Μέσος γλουτιαίος'],['mghBros','bwhBros','cpgAnk'],['adan','tilt']],
@@ -2118,6 +2171,8 @@ const RHB_META=[
  ['tts','an',0,['Οπίσθιος κνημιαίος','Απαγωγός του μεγάλου δακτύλου','Μακρός καμπτήρας των δακτύλων (ποδιού)','Μακρός καμπτήρας του μεγάλου δακτύλου'],['tts'],['tint']],
  ['bsi','an',0,['Γαστροκνήμιος','Υποκνημίδιος','Οπίσθιος κνημιαίος','Μέγας γλουτιαίος','Μέσος γλουτιαίος'],['bsiRtr','bsiWarden'],[]],
  ['turf','an',0,['Βραχύς καμπτήρας του μεγάλου δακτύλου','Μακρός καμπτήρας του μεγάλου δακτύλου','Απαγωγός του μεγάλου δακτύλου','Γαστροκνήμιος'],['turfRev'],[]],
+ ['achi','an',0,['Γαστροκνήμιος','Υποκνημίδιος','Πελματικός'],['jonsson','cpgAch24'],['thomp']],
+ ['ppl','an',0,['Μακρός καμπτήρας των δακτύλων (ποδιού)','Βραχύς καμπτήρας των δακτύλων (ποδιού)','Τετράγωνος πελματικός','3ος σκωληκοειδής (ποδιού)'],['pplRev'],[]],
  ['stroke','neuro',0,['Δελτοειδής','Εκτείνων τους δακτύλους','Μέσος γλουτιαίος','Ορθός μηριαίος','Πρόσθιος κνημιαίος'],['niceStr','aha','kngfStr'],[]],
  ['pd','neuro',0,['Μέγας γλουτιαίος','Ορθός μηριαίος','Μακρότατος θώρακα','Πρόσθιος κνημιαίος','Γαστροκνήμιος'],['pd'],[]],
  ['ms','neuro',0,['Μέσος γλουτιαίος','Ορθός μηριαίος','Πρόσθιος κνημιαίος','Μείζων ψοΐτης'],['ms'],[]],
@@ -2129,6 +2184,9 @@ const RHB_META=[
  ['crps','neuro',0,[],['crps'],[]],
  ['sci','neuro',0,['Τρικέφαλος βραχιόνιος','Μείζων θωρακικός','Πλατύς ραχιαίος','Δελτοειδής','Διάφραγμα'],['sciEx'],[]],
  ['dpn','neuro',0,['Πρόσθιος κνημιαίος','Γαστροκνήμιος','Υποκνημίδιος','Μέσος γλουτιαίος','Βραχύς καμπτήρας των δακτύλων (ποδιού)'],['iwgdf','acsmT2d'],[]],
+ ['tbi','neuro',0,['Μέσος γλουτιαίος','Ορθός μηριαίος','Πρόσθιος κνημιαίος','Δελτοειδής'],['ng252'],[]],
+ ['cp','neuro',0,['Γαστροκνήμιος','Μέσος γλουτιαίος','Ορθός μηριαίος','Ημιτενοντώδης','Μακρός προσαγωγός'],['cpGuide'],[]],
+ ['pppd','neuro',0,['Έξω ορθός (οφθαλμού)','Μέσος γλουτιαίος','Πρόσθιος κνημιαίος'],['pppdVr','vest'],[]],
  ['fibro','gen',0,['Τραπεζοειδής – κατιούσα (άνω) μοίρα','Μέγας γλουτιαίος','Ορθός μηριαίος'],['fibro'],[]],
  ['cpain','gen',0,['Πολυσχιδής','Μέγας γλουτιαίος','Εγκάρσιος κοιλιακός'],['niceCp','cpgLbp'],[]],
  ['osteo','gen',0,['Μακρότατος θώρακα','Μέγας γλουτιαίος','Ορθός μηριαίος','Γαστροκνήμιος'],['sss','ttf'],[]],
@@ -2144,10 +2202,14 @@ const RHB_META=[
  ['onco','gen',0,['Μέγας γλουτιαίος','Ορθός μηριαίος','Μείζων θωρακικός','Πλατύς ραχιαίος'],['acsmCa','lymph'],[]],
  ['lcovid','gen',0,['Διάφραγμα','Ορθός μηριαίος'],['niceLc','whoPcc'],[]],
  ['frail','gen',0,['Ορθός μηριαίος','Έσω πλατύς','Μέγας γλουτιαίος','Μέσος γλουτιαίος','Γαστροκνήμιος'],['icfsrF','icfsrS','falls'],[]],
- ['hsd','gen',0,['Μέσος γλουτιαίος','Εγκάρσιος κοιλιακός','Πρόσθιος οδοντωτός','Τραπεζοειδής – ανιούσα (κάτω) μοίρα','Έσω πλατύς'],['engel'],[]]];
+ ['hsd','gen',0,['Μέσος γλουτιαίος','Εγκάρσιος κοιλιακός','Πρόσθιος οδοντωτός','Τραπεζοειδής – ανιούσα (κάτω) μοίρα','Έσω πλατύς'],['engel'],[]],
+ ['pad','gen',0,['Γαστροκνήμιος','Υποκνημίδιος','Μέγας γλουτιαίος'],['escPad'],[]],
+ ['ckd','gen',0,['Ορθός μηριαίος','Μέγας γλουτιαίος','Γαστροκνήμιος'],['kdigo','acsmT2d'],[]],
+ ['prehab','gen',0,['Ορθός μηριαίος','Μέγας γλουτιαίος','Διάφραγμα'],['macPre'],[]],
+ ['icu','gen',0,['Ορθός μηριαίος','Δελτοειδής','Διάφραγμα','Μέγας γλουτιαίος'],['cg83'],[]]];
 const RHBBY=Object.fromEntries(RHB_META.map(m=>[m[0],m]));
 // Νέα (n) ή ενημερωμένα (u) πρωτόκολλα στην τελευταία ενημέρωση από έρευνα· RHB_UPD_D = μήνας/έτος της ενημέρωσης
-const RHB_UPD={calc:'n',mcfx:'n',slil:'n',pip:'n',bsi:'n',mlk:'n',patfx:'n',turf:'n',dcm:'n',sci:'n',dpn:'n',t2d:'n',onco:'n',lcovid:'n',frail:'n',hsd:'n',acht:'u',acl:'u',hipoa:'u',knoa:'u',copd:'u',fai:'u'}, RHB_UPD_D='12/2026';
+const RHB_UPD={calc:'n',mcfx:'n',slil:'n',pip:'n',bsi:'n',mlk:'n',patfx:'n',turf:'n',dcm:'n',sci:'n',dpn:'n',t2d:'n',onco:'n',lcovid:'n',frail:'n',hsd:'n',sspp:'n',sspf:'n',mrcr:'n',mirr:'n',gird:'n',lhbr:'n',olec:'n',elbst:'n',trir:'n',handoa:'n',scheu:'n',perthes:'n',scfe:'n',fnsf:'n',pao:'n',aclnon:'n',aclprev:'n',uka:'n',tto:'n',mendeg:'n',achi:'n',ppl:'n',tbi:'n',cp:'n',pppd:'n',pad:'n',ckd:'n',prehab:'n',icu:'n',acht:'u',acl:'u',hipoa:'u',knoa:'u',copd:'u',fai:'u'}, RHB_UPD_D='12/2026';
 const rhbNew=id=>RHB_UPD[id]&&window.RHB_TX&&RHB_TX.ui.newB?` <b class="rhb-n${RHB_UPD[id]==='u'?' u':''}">${esc(rhbU(RHB_UPD[id]==='u'?'updB':'newB'))}</b>`:'';
 const RHB_BTN={el:'🏋️ Αποκατάσταση',en:'🏋️ Rehab',es:'🏋️ Rehabilitación',fr:'🏋️ Rééducation',de:'🏋️ Reha',it:'🏋️ Riabilitazione',pt:'🏋️ Reabilitação',ru:'🏋️ Реабилитация',tr:'🏋️ Rehabilitasyon',ar:'🏋️ التأهيل',zh:'🏋️ 康复'};
 const rhbBtn=document.getElementById('rhbBtn'); rhbBtn.textContent=RHB_BTN[LANG]||RHB_BTN.en;
@@ -2156,8 +2218,8 @@ var RHB=null; const RHBS={reg:'',q:'',ph:{}};
 let rhbLoading=null;
 // βίντεο ασκήσεων: αναζήτηση στο YouTube με το αγγλικό όνομα της άσκησης και της πάθησης (rehab/yt.js, ίδια σειρά με rehab/<γλώσσα>.js)
 function rhbYt(id,k,j){ const Y=window.RHB_YT, q=Y&&Y[id]&&Y[id][k]&&Y[id][k][j]; if(!q) return ''; const [e,c]=q.split(' | '); return 'https://www.youtube.com/results?search_query='+encodeURIComponent(e+' exercise '+(c||'')+' physiotherapy'); }
-{ const sc=document.createElement('script'); sc.src='rehab/yt.js?v=2'; sc.async=true; sc.onload=()=>{ const b=document.getElementById('rhbP'); if(b&&!b.querySelector('.rhb-v')){ const a=document.querySelector('.rhb-ph [aria-selected=true]'); if(a) a.click(); } }; setTimeout(()=>document.head.appendChild(sc),3000); }
-function rhbLoad(cb){ if(window.RHB_TX) return cb(); if(rhbLoading){ rhbLoading.push(cb); return; } rhbLoading=[cb]; const done=()=>{ const q=rhbLoading; rhbLoading=null; q.forEach(f=>f()); }; cb=done; const add=(l,fb)=>{ const sc=document.createElement('script'); sc.src='rehab/'+l+'.js?v=6'; sc.onload=()=>cb(); sc.onerror=()=>fb?fb():cb(); document.head.appendChild(sc); };
+{ const sc=document.createElement('script'); sc.src='rehab/yt.js?v=3'; sc.async=true; sc.onload=()=>{ const b=document.getElementById('rhbP'); if(b&&!b.querySelector('.rhb-v')){ const a=document.querySelector('.rhb-ph [aria-selected=true]'); if(a) a.click(); } }; setTimeout(()=>document.head.appendChild(sc),3000); }
+function rhbLoad(cb){ if(window.RHB_TX) return cb(); if(rhbLoading){ rhbLoading.push(cb); return; } rhbLoading=[cb]; const done=()=>{ const q=rhbLoading; rhbLoading=null; q.forEach(f=>f()); }; cb=done; const add=(l,fb)=>{ const sc=document.createElement('script'); sc.src='rehab/'+l+'.js?v=7'; sc.onload=()=>cb(); sc.onerror=()=>fb?fb():cb(); document.head.appendChild(sc); };
   const l=RHB_LANGS.includes(LANG)?LANG:'en';
   // Αν η γλώσσα δεν έχει ακόμη κάποιο πρωτόκολλο, το συμπληρώνει από τα αγγλικά (ή τα ελληνικά)
   const fill=()=>{ const T=window.RHB_TX, miss=T?RHB_META.filter(m=>!T.p[m[0]]).map(m=>m[0]):[]; if(!T||!miss.length||l==='el') return done();
@@ -3732,6 +3794,8 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
     [/^(sciatica|sciatique|ciatica|ischias|sciatalgia|ишиас|siyatik|عرق النسا|坐骨神经痛|ισχιαλγ|ischialg)/,['les:r:L5','les:r:S1','nerve:sci','test:slr','test:slump']],
     [/(herni|κηλη|δισκοκηλ|bandscheib|ernia|грыж|fitik|fıtık|انزلاق|椎间盘|disc prol|slipped disc|disk)/,['les:r:L5','les:r:S1','les:r:C6','les:r:C7','test:slr','test:spur']],
     [/(rotator|στροφικ|manguito|coiffe|rotatorenmansch|cuffia|вращательн|rotator manset|الكفة|肩袖)/,['comp:rot','rhb:rcr','rhb:rct','test:drop','test:belly']],
+    [/(supraspinat|υπερακανθ|supraespinos|sus-epineu|supraspinat|sovraspinos|надостн|supraspinat|فوق الشوك|冈上)/,['rhb:sspp','rhb:sspf','rhb:mrcr','rhb:rcr','test:ecan']],
+    [/(gird|throw|ριψ|lanzad|lanceur|werfer|lanciator|arremess|метател|atici|رمي|投掷)/,['rhb:gird']],
     [/(wrist ?drop|πτωση καρπ|mano caida|main tombante|fallhand|mano cadente|punho caido|свисающая кисть|dusuk el|腕下垂)/,['les:n:rad','nerve:rad']],
     [/(foot ?drop|πτωση (ποδ|ακρου)|pie caido|pied tombant|fallfu|piede cadente|pe caido|свисающая стопа|dusuk ayak|足下垂)/,['les:n:cpn','les:r:L5','nerve:cpn']],
     [/(winging|πτερυγοειδ|escapula alada|scapula alata|omoplate ailee|scapula alata|крыловидн)/,['les:n:lth','nerve:lth']],
