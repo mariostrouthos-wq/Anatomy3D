@@ -2707,6 +2707,8 @@ function pkFromH(h){ if(!h) return null;
   if(h.what==='root'&&h.id) return {k:'root',id:h.id,key:'r'+h.id};
   if(h.mp) return {k:'mus',mp:h.mp,t:PICKT,key:'m'+MUSC.indexOf(h.mp.info)+'/'+(h.mp.sg||0)};
   return null; }
+// εικονίδιο κάθε δομής στη λίστα «Εδώ»: τένοντας, δίσκος, ή το σύστημα του οργάνου (🔴 αρτηρία, 👁️ μάτι, …)
+function pkIco(it){ if(it.k==='mus'&&it.t) return PKI.tend; if(it.k==='bone'&&BN.info[it.b]&&BN.info[it.b].disc) return PKI.disc; if(it.k==='org'&&ORG&&ORG[it.oi]) return PKSI[ORG[it.oi].sys]||PKI.org; return PKI[it.k]; }
 function pkName(it){ try{
   if(it.k==='mus') return it.t?tendName(it.mp.info,it.t):shortNm(it.mp.info);
   if(it.k==='bone') return boneName(BN.info[it.b].name);
@@ -2723,7 +2725,7 @@ function pkSel(it){ if(it.k!=='lig') ligUnsel();
   else if(it.k==='org') orgPick(it.oi); }
 // η λίστα «Εδώ» στο τέλος της κάρτας
 function pkUnder(P){ nowTxt.querySelectorAll('.pku').forEach(e=>e.remove()); if(!P||P.L.length<2||nowEl.hidden) return;
-  const ch=P.L.map((it,i)=>`<button type="button" class="pkc${i===P.i?' on':''}" data-pk="${i}">${it.k==='mus'&&it.t?PKI.tend:PKI[it.k]} ${esc(pkName(it))}</button>`).join('<span class="pka">›</span>');
+  const ch=P.L.map((it,i)=>`<button type="button" class="pkc${i===P.i?' on':''}" data-pk="${i}">${pkIco(it)} ${esc(pkName(it))}</button>`).join('<span class="pka">›</span>');
   nowTxt.insertAdjacentHTML('afterbegin',`<div class="pku"><span class="pkh">${esc(pkT('here'))}</span>${ch}</div>`); }
 nowTxt.addEventListener('click',e=>{ const b=e.target.closest('[data-pk]'); if(!b) return; e.stopPropagation(); const P=PK.last; if(!P) return; const i=+b.dataset.pk, it=P.L[i]; if(!it) return;
   P.i=i; P.t=0; if(PLAY) endPlay(); pkSel(it); pkUnder(P); });
@@ -2744,6 +2746,8 @@ const PKGM=(()=>{ const g=new THREE.MeshStandardMaterial({color:0xd89a8c,roughne
   return [g,g,g,musHide,g,g,musGhost,g,musXr]; })();
 let PKUND=[];   // ό,τι άνοιξε μόνο του το «Άλλα» (π.χ. ένα σύστημα οργάνων) κλείνει πάλι όταν φύγεις
 function pkMode(m){ if(!PKK[m]) m='all'; const was=PKF; PKF=m; PK.last=null; tipEl.style.display='none'; pkMenu(false);
+  // νέα επιλογή: η κάρτα και η λίστα «Εδώ» της προηγούμενης κατηγορίας κλείνουν, για να δείχνουν πάντα την τρέχουσα
+  if(was!==m){ if(typeof ligUnsel==='function') ligUnsel(); nowTxt.querySelectorAll('.pku').forEach(e=>e.remove()); if(!nowEl.hidden) document.getElementById('nowClose').click(); }
   PKUND.forEach(el=>{ if(el.checked) el.click(); }); PKUND=[];
   const ck=(id,und)=>{ const el=typeof id==='string'?document.getElementById(id):id; if(el&&!el.checked){ el.click(); if(und) PKUND.push(el); } };
   if(m==='mus') ck('lyMus'); if(m==='bone') ck('lyBone'); if(m==='nerve'){ ck('lyPN'); ck('lyNerve'); } if(m==='lig'){ ck('lyLig'); ck('lyBone'); }
