@@ -2194,7 +2194,7 @@ function rhbShow(id){ if(LES) lesOff(); if(typeof romOff==='function') romOff();
     el.querySelectorAll('.rhb-f button').forEach(b=>b.onclick=()=>{ RHBS.reg=b.dataset.r; el.querySelectorAll('.rhb-f button').forEach(x=>x.setAttribute('aria-pressed',x===b)); draw(); });
     el.querySelector('#rhbQ').oninput=e=>{ RHBS.q=e.target.value; draw(); };
     draw(); el.querySelector('#rhbX').onclick=rhbExit; el.scrollIntoView({block:'nearest',behavior:'smooth'}); return; }
-  const m=RHBBY[id], P=RHB_TX.p[id], n=P.ph.length; let k=Math.min(RHBS.ph[id]||0,n-1);
+  const m=RHBBY[id], P=RHB_TX.p[id], n=P.ph.length; let k=Math.min(RHBS.ph[id]||0,n-1), said=false;
   const mus=m[3].flatMap(rhbMusAll).filter(Boolean), tests=(typeof window.stShow==='function'?m[5]:[]);
   el.innerHTML=`<div class="rhb">${head}<button type="button" class="rhb-back" id="rhbBack">${esc(rhbU('back'))}</button>
    <div class="rhb-t"><h4>${esc(P.t)}</h4>${badge(m)}</div><p class="rhb-s">${esc(P.s)}</p>${RHB_UPD[id]&&RHB_TX.ui.updOn?`<p class="rhb-u">${RHB_UPD[id]==='u'?'🔄 '+esc(rhbU('updOn')):'🆕 '+esc(rhbU('newB'))} · ${RHB_UPD_D}</p>`:''}
@@ -2212,7 +2212,9 @@ function rhbShow(id){ if(LES) lesOff(); if(typeof romOff==='function') romOff();
      <div class="rhb-nav">${k>0?`<button type="button" class="case-o" id="rhbPrev">${esc(rhbU('prev'))}</button>`:''}${k<n-1?`<button type="button" class="vb case-next" id="rhbNext" style="margin-top:0">${esc(rhbU('next'))}</button>`:''}</div></div>`;
     el.querySelectorAll('.rhb-ph button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.i===k));
     const go=d=>{ k+=d; RHBS.ph[id]=k; drawP(); el.querySelector('.rhb-ph [aria-selected=true]').scrollIntoView({block:'nearest',inline:'nearest'}); };
-    const pv=box.querySelector('#rhbPrev'), nx=box.querySelector('#rhbNext'); if(pv) pv.onclick=()=>go(-1); if(nx) nx.onclick=()=>go(1); };
+    const pv=box.querySelector('#rhbPrev'), nx=box.querySelector('#rhbNext'); if(pv) pv.onclick=()=>go(-1); if(nx) nx.onclick=()=>go(1);
+    // με τον ήχο ανοιχτό: τίτλος και περίληψη την πρώτη φορά, μετά η φάση (στόχοι και ασκήσεις)
+    if(typeof sayCard==='function') sayCard([said?'':sayLine('',P.t), said?'':sayLine('',P.s), sayLine(rhbU('phase')+' '+(k+1),f[0]), sayLine(rhbU('goals'),f[2]), sayLine(rhbU('ex'),f[3].join(tx('sep')))]); said=true; };
   el.querySelectorAll('.rhb-ph button').forEach(b=>b.onclick=()=>{ k=+b.dataset.i; RHBS.ph[id]=k; drawP(); });
   el.querySelectorAll('.rhb-m button[data-m]').forEach(b=>b.onclick=()=>{ const info=rhbMus(b.dataset.m); if(!info) return; const lm=document.getElementById('lyMus'); if(!lm.checked) lm.click(); showMus(info); setHash('rhb='+id); });
   el.querySelectorAll('.rhb-m button[data-t]').forEach(b=>b.onclick=()=>{ try{ window.stShow(b.dataset.t); }catch(e){} });
@@ -2291,7 +2293,7 @@ function refGo(l){ const t=l.slice(0,1), a=l.slice(2); try{
   if(t==='l') return applyHash('lig='+a); if(t==='n') return applyHash('n='+a); if(t==='r'){ select(a); return true; }
   if(t==='t'){ stShow(a); return true; } if(t==='h'){ rhbShow(a); return true; } if(t==='j') return applyHash('rom='+a);
   }catch(e){ console.warn('ref',l,e); } return false; }
-window.__ref={esc,tx,LANG,cat:refCat,clear:refClear,view:()=>{ if(document.body.classList.contains('mob')&&detOn()) detSet(false); },setHash:h=>setHash(h),prep:refPrep,go:refGo,isPro:()=>isPro(),paywall:w=>paywall(w),musNm:nm=>{ const i=rhbMus(nm); return i?(/ – /.test(i.nm)?i.nm:shortNm(i)):nm; },musOk:nm=>!!rhbMus(nm),
+window.__ref={esc,tx,LANG,say:lines=>{ try{ sayCard(lines); }catch(e){} },sayLine:(l,v)=>{ try{ return sayLine(l,v); }catch(e){ return ''; } },cat:refCat,clear:refClear,view:()=>{ if(document.body.classList.contains('mob')&&detOn()) detSet(false); },setHash:h=>setHash(h),prep:refPrep,go:refGo,isPro:()=>isPro(),paywall:w=>paywall(w),musNm:nm=>{ const i=rhbMus(nm); return i?(/ – /.test(i.nm)?i.nm:shortNm(i)):nm; },musOk:nm=>!!rhbMus(nm),
   testNm:id=>rhbTestName(id)||(ST_EN[id]||id), rhbNm:id=>(window.RHB_TX&&RHB_TX.p[id]&&RHB_TX.p[id].t)||id, ligNm:id=>{ try{ return ligT(id)[0]||id; }catch(e){ return id; } }, nervNm:id=>NBY[id]?NBY[id].nm:id, orgNm:nm=>tr(nm), romNm:k=>{ const R=ROMBY[k]; return R?tx('romJ')[R.j]+': '+tx('romM')[R.m]:k; }, stLoad:cb=>{ try{ if(window.STX) return cb(); stLoad(cb); }catch(e){ cb(); } }, rhbLoad:cb=>rhbLoad(cb)};
 /* ================= 12. Κάμερα ================= */
 const camPad={top:0,bot:0};
@@ -2404,7 +2406,7 @@ function bonePick(h){ orgUnpick(); if(PLAY) endPlay(); nervClear(); clearAttach(
   for(let v=I.bi.v0;v<I.bi.v0+I.bi.vn;v++){ col.setXYZ(v,BSEL.r,BSEL.g,BSEL.b); attDirty.push(v); } col.needsUpdate=true;
   nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true;
   nowTxt.innerHTML=`<b>${esc(I.nm)}</b>${I.en?` <span class="en">${esc(I.en)}</span>`:''}${sideTxt(I.sg)} · ${tx('boneL')}${I.J?` · ${tx('jointL')}: <b class="jt">${esc(tx('joints')[I.J.k])}</b>`:''}<span class="bnbtns">${G.mus.visible?`<button type="button" class="vb" data-bn="clr" title="${esc(tx('bnClearT'))}">${esc(tx('bnClear'))}</button>`:''}${I.J&&JROM[I.J.k]?`<button type="button" class="vb" data-bn="mv" data-k="${JROM[I.J.k]}">${esc(tx('bnMove'))}</button>`:''}</span>${I.J&&typeof ligsOfJoint==='function'?ligJointHtml(I.J.k):''}`; BNPT=(I.J?I.J.p:h.pt).clone();
-  if(voiceOn&&!LN&&spkReady) say([clean(I.nm)+'.',I.J?tx('jointL')+': '+clean(tx('joints')[I.J.k])+'.':''].filter(Boolean)); }
+  sayCard([sayLine('',I.nm), sayLine('',tx('boneL')), I.J?sayLine(tx('jointL'),tx('joints')[I.J.k]):'', ...(I.J?jointSayLines(I.J.k):[])]); }
 // Κάρτα μεσοσπονδύλιου δίσκου: ποια ρίζα πιέζει μια κήλη, συχνότητα, τεστ, κόκκινες σημαίες (Magee, StatPearls, Gray's)
 function discInfo(lv){ const [a,b]=lv, rg=a[0]==='C'?'c':a[0]==='T'&&a!=='T12'?'t':'l';
   // αυχένας: η ρίζα βγαίνει πάνω από τον σπόνδυλο με τον ίδιο αριθμό → Α5–Α6 πιέζει Α6· Α7–Θ1 → Α8. Οσφύς: οπισθοπλάγια → η κατερχόμενη ρίζα (κάτω αριθμός), τρηματική → η εξερχόμενη (πάνω αριθμός).
@@ -2421,7 +2423,7 @@ function discCard(I){ if(!window.STX){ stLoad(()=>discCard(I)); return; } const 
     <p><b>${esc(K.lF)}:</b> ${esc(K[d.fq])}</p><p><b>${esc(K.lR)}:</b> ${esc(her)}</p>
     <p><b>${esc(K.lS)}:</b> ${esc(K.sy)}</p><p><b>${esc(K.lR2)}:</b> ${esc(K['rf'+d.rg])}</p>
     <p class="dkb">${rb} ${lb}</p><p><b>${esc(K.lT)}:</b> ${tl}</p><p class="fbi">${esc(K.src)}</p></div>`;
-  if(voiceOn&&!LN&&spkReady) say([clean(I.nm)+'.',K.sub,K[d.fq],K.lR+': '+clean(her)].filter(Boolean)); }
+  sayCard([sayLine('',I.nm), sayLine('',K.sub), sayLine(K.lF,K[d.fq]), sayLine(K.lR,her), sayLine(K.lS,K.sy), sayLine(K.lR2,K['rf'+d.rg])]); }
 nowTxt.addEventListener('click',e=>{ const b=e.target.closest('[data-dk]'); if(!b) return; e.stopPropagation(); const k=b.dataset.k;
   if(b.dataset.dk==='r'){ clearAttach(); show(k); } else if(b.dataset.dk==='l'){ lesApply('r:'+k); } else if(b.dataset.dk==='t'){ stShow(k); } });
 // Καθαρή άρθρωση: κρύβει μόνο τους μύες που περνούν κοντά στην άρθρωση (με «Αναίρεση» / «Εμφάνιση όλων»), ώστε να φαίνονται τα οστά χωρίς να σβήσεις όλους τους μύες
@@ -2436,7 +2438,8 @@ function jointClear(pt,rad){ if(!pt) return 0; rad=rad||0.1; const a=MU.geo.attr
 function jointShow(k){ const J=joints().filter(j=>j.k===k).sort((a,b)=>b.p.x-a.p.x)[0]; if(!J) return; if(typeof romOff==='function') romOff(); if(PLAY) endPlay(); orgUnpick(); clearAttach(); nervClear();
   BNPT=J.p.clone(); jointClear(BNPT);
   nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true;
-  nowTxt.innerHTML=`<b>${esc(tx('joints')[k])}</b> · ${tx('jointL')}<span class="bnbtns">${JROM[k]?`<button type="button" class="vb" data-bn="mv" data-k="${JROM[k]}">${esc(tx('bnMove'))}</button>`:''}</span>${ligJointHtml(k)}`; }
+  nowTxt.innerHTML=`<b>${esc(tx('joints')[k])}</b> · ${tx('jointL')}<span class="bnbtns">${JROM[k]?`<button type="button" class="vb" data-bn="mv" data-k="${JROM[k]}">${esc(tx('bnMove'))}</button>`:''}</span>${ligJointHtml(k)}`;
+  sayCard([sayLine('',tx('joints')[k]), sayLine('',tx('jointL')), ...jointSayLines(k)]); }
 function bonesMode(){ if(typeof romOff==='function') romOff(); ['lyMus','lySkin'].forEach(i=>{ const el=document.getElementById(i); if(el.checked) el.click(); }); const lb=document.getElementById('lyBone'); if(!lb.checked) lb.click();
   const ll=document.getElementById('lyLig'); if(ll&&!ll.checked) ll.click(); if(window.toast) toast(tx('bnT')+' '+tx('lgT'),5200); }
 nowTxt.addEventListener('click',e=>{ const b=e.target.closest('[data-bn]'); if(!b) return; e.stopPropagation();
@@ -2608,7 +2611,7 @@ function ligXray(on){ boneM.transparent=on; boneM.opacity=on?0.42:1; boneM.depth
 function ligPick(id,sg,pt){ orgUnpick(); if(PLAY) endPlay(); nervClear(); clearAttach(); ligSel={id,sg}; ligPaint(); ligXray(LIGIN.has(id));
   nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true; nowTxt.innerHTML=ligCard(id,sg); if(pt) BNPT=pt.clone();
   if(typeof setHash==='function') setHash('lig='+id);
-  if(voiceOn&&!LN&&spkReady){ const L=ligT(id); say([clean(L[0]||'')+'.',clean(L[3]||'')]); } }
+  sayCard(ligSayLines(id)); }
 function ligUnsel(){ if(ligSel){ ligSel=null; ligPaint(); ligXray(false); } }
 new MutationObserver(()=>{ if(nowEl.hidden) ligUnsel(); }).observe(nowEl,{attributes:true,attributeFilter:['hidden']});
 // από την αναζήτηση/σύνδεσμο: μόνο σκελετός και σύνδεσμοι, εστίαση στον σύνδεσμο
@@ -3079,7 +3082,15 @@ const clean=s=>{ const F=tx('frac')||{}; return (s||'').replace(/(\d+)°\s*[–-
 function musText(info){ const oi=oiT(info), out=[clean(info.nm)+'.'];
   if(info.act&&info.act!=='—') out.push(tx('spAct')+': '+clean(info.actT)+'.');
   if(oi){ out.push(tx('origin')+': '+clean(oi[0])+'.'); out.push(tx('insertion')+': '+clean(oi[1])+'.'); }
-  if(info.nerve&&info.nerve!=='—') out.push(tx('spNerve')+': '+clean(info.nerveT)+'.'); const r=spokenRoots(info.roots); if(r) out.push(r); return out; }
+  if(info.nerve&&info.nerve!=='—') out.push(tx('spNerve')+': '+clean(info.nerveT)+'.'); const r=spokenRoots(info.roots); if(r) out.push(r);
+  const bl=window.BLD&&BLD.of(info.name); if(bl&&bl.length) out.push(tx('bldL')+': '+clean(bl.join(tx('sep')))+'.'); return out; }
+// Φράση για εκφώνηση με τελεία στο τέλος (για τις κάρτες συνδέσμων, οστών, Οδηγού και αποκατάστασης)
+const sayLine=(lbl,v)=>{ v=clean(String(v||'').replace(/[.。]?\s*\|\s*/g,'. ').replace(/💡\s*/g,'')); if(!v||v==='—') return ''; return (lbl?lbl+': ':'')+v+(/[.!?;。！？]$/.test(v)?'':'.'); };
+function sayCard(lines){ if(voiceOn&&!LN&&spkReady) say(lines.filter(Boolean)); }
+function ligNames(ids){ return ids.map(i=>ligT(i)[0]).filter(Boolean); }
+function ligSayLines(id){ const L=ligT(id), d=LIGBY[id], J=d?ligJ(d[1]):'', H=tx('lgH')||[];
+  return [sayLine('',L[0]||id), J?sayLine(tx('jointL'),J):'', ...[2,3,4,5,6].map((k,i)=>sayLine(H[i],L[k]))]; }
+function jointSayLines(k){ const ls=typeof ligsOfJoint==='function'?ligNames(ligsOfJoint(k)):[]; return ls.length?[sayLine(tx('lgOf').replace(/[:：]\s*$/,''),ls.join(tx('sep')))]:[]; }
 // Εκφώνηση σε μικρές προτάσεις (ο Chrome κόβει τα μεγάλα κείμενα)
 let sayId=0;
 function say(text,{rate}={}){ return new Promise(res=>{ if(!SS){ res(); return; } const my=++sayId; SS.cancel();
@@ -3367,16 +3378,19 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
     Object.values(NBY).forEach(n=>add('n',n.id,[n.nm],n));
     if(window.STX) Object.keys(STX.t).forEach(id=>add('t',id,[STX.t[id][0]],id));
     if(window.RHB_TX) Object.keys(RHB_TX.p).forEach(id=>add('r',id,[RHB_TX.p[id].t],id));
+    if(typeof LIGD!=='undefined') LIGD.forEach(d=>{ const L=ligT(d[0]); add('l',d[0],[L[0],L[1]],d[0]); });
+    if(window.REF_TX&&REF_TX.E&&window.REF_META) REF_META.E.forEach(e=>{ const t=REF_TX.E[e[0]]; add('g',e[0],[t&&t[0],LANG==='el'?e[3]:e[4]],e[0]); });
     return E; }
+  const idxKey=()=>[!!window.STX,!!window.RHB_TX,!!(window.REF_TX&&REF_TX.E&&window.REF_META)].join();
   const isInt=w=>Object.values(AI).some(r=>{ try{ return (r instanceof RegExp?r:new RegExp(r)).test(w); }catch(e){ return false; } });
   const intents=q=>{ const n=norm(q), o={}; for(const k in AI){ try{ o[k]=(AI[k] instanceof RegExp?AI[k]:new RegExp(AI[k])).test(n); }catch(e){} } return o; };
   const RL={C:'C',T:'T',L:'L',S:'S','Α':'C','Θ':'T','Ο':'L','Ι':'S','А':'C'};
   function rootIn(q){ const m=String(q).match(/(?:^|[^\p{L}])([CTLSΑΘΟΙ])\s?-?(\d{1,2})(?!\d)/iu); if(!m) return null; const id=(RL[m[1].toUpperCase()]||m[1].toUpperCase())+m[2]; return byId[id]?id:null; }
   // Η καλύτερη οντότητα για την ερώτηση
-  function best(q,I){ if(!IDX||IDX.tz!==!!(window.STX&&window.RHB_TX)){ IDX=index(); IDX.tz=!!(window.STX&&window.RHB_TX); }
+  function best(q,I){ if(!IDX||IDX.tz!==idxKey()){ IDX=index(); IDX.tz=idxKey(); }
     const Q=tok(q), Qc=Q.filter(w=>!isInt(w)); let b=null;
     IDX.forEach(e=>{ const m=overlap(e.N,Q); if(!m) return;
-      if(LANG!=='zh'&&Qc.length>1&&overlap(Qc,e.N)/Qc.length<0.5) return; /* η ερώτηση μιλά κυρίως για κάτι άλλο (π.χ. thoracic outlet ≠ θωρακοραχιαίο νεύρο) */ let s=m/e.N.length+m*0.04; if(e.type==='t'&&I.test) s+=0.15; if(e.type==='r'&&I.rehab) s+=0.15; if(e.type==='n'&&I.nerve&&!I.which) s+=0.05;
+      if(LANG!=='zh'&&Qc.length>1&&overlap(Qc,e.N)/Qc.length<0.5) return; /* η ερώτηση μιλά κυρίως για κάτι άλλο (π.χ. thoracic outlet ≠ θωρακοραχιαίο νεύρο) */ let s=m/e.N.length+m*0.04; if(e.type==='t'&&I.test) s+=0.15; if(e.type==='r'&&I.rehab) s+=0.15; if(e.type==='n'&&I.nerve&&!I.which) s+=0.05; if(e.type==='g') s*=0.9; /* ο Οδηγός μετά από μυ, νεύρο ή σύνδεσμο με το ίδιο όνομα */
       if(!b||s>b.s) b={...e,s,m}; });
     return b&&(b.s>=0.62||(b.m>=2&&b.s>=0.55))?b:null; }
   const line=(lbl,val)=>val?`<p><b>${esc(lbl)}:</b> ${esc(val)}</p>`:'';
@@ -3403,6 +3417,12 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
       return {h,acts:[{l:'🩺 '+tx('askOpen')+' · '+t[0],f:()=>applyHash('test='+e.id)}],say:[t[0]+'.',t[2],t[3]]}; }
     if(e&&e.type==='r'){ const P=RHB_TX.p[e.id]; const h=`<p class="ask-e">${esc(P.t)}</p><p>${esc(P.s||'')}</p><ol class="ask-ph">${P.ph.map(p=>`<li><b>${esc(p[0])}</b> · ${esc(p[1])}</li>`).join('')}</ol>`;
       return {h,acts:[{l:'🏋️ '+tx('askOpen')+' · '+P.t.split(' (')[0],f:()=>applyHash('rhb='+e.id)}],say:[P.t+'.',P.s||'']}; }
+    if(e&&e.type==='l'){ const L=ligT(e.id), d=LIGBY[e.id], J=d?ligJ(d[1]):'', H=tx('lgH')||[];
+      const h=`<p class="ask-e">${esc(L[0]||e.id)}</p>`+line(tx('jointL'),J)+[2,3,4,5,6].map((k,i)=>line(H[i],L[k])).join('');
+      return {h,acts:[{l:tx('askShow')+' · '+(L[0]||e.id),f:()=>{ const ll=document.getElementById('lyLig'); if(ll&&!ll.checked) ll.click(); applyHash('lig='+e.id); }}],say:ligSayLines(e.id)}; }
+    if(e&&e.type==='g'){ const t=REF_TX.E[e.id]||[], F=REF_TX.ui.f||[], nm=t[0]||e.id, fl=i=>String(t[i]||'').replace(/\s*\|\s*/g,'; ').replace(/💡\s*/g,'');
+      const h=`<p class="ask-e">📖 ${esc(nm)}</p>`+line(F[0],fl(1))+line(F[5],fl(6));
+      return {h,acts:[{l:'📖 '+tx('askOpen')+' · '+nm,f:()=>applyHash('ref='+e.id)}],say:[sayLine('',nm),sayLine(F[0],t[1]),sayLine(F[5],t[6])]}; }
     // «Ποιοι μύες κάνουν …»: αναζήτηση στις κινήσεις των μυών
     if(I.which||I.action){ const Q=tok(q).filter(w=>!isInt(w)); if(Q.length){
       let sc=MUSC.filter(i=>i.act&&i.act!=='—').map(i=>{ const A=tok(i.actT); return [i,Math.max(overlap(Q,A)/Q.length,LANG==='zh'&&A.length?overlap(A,Q)/A.length:0),Q.filter(w=>A.includes(w)).length]; }).filter(x=>x[1]>=0.99||(Q.length>2&&x[1]>=0.66)).sort((a,b)=>b[1]-a[1]||b[2]-a[2]);
@@ -3478,7 +3498,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   f('askForm').addEventListener('submit',e=>{ e.preventDefault(); micStop(); ask(inp.value); });
   f('askX').addEventListener('click',()=>dlg.close()); dlg.addEventListener('close',()=>{ micStop(); hush(); });
   f('askClr').addEventListener('click',()=>{ log.innerHTML=''; ex.hidden=false; inp.focus(); });
-  btn.addEventListener('click',()=>{ if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open',''); stLoad(()=>{}); rhbLoad(()=>{}); syncApproved(); if(!matchMedia('(max-width:700px)').matches) setTimeout(()=>inp.focus(),50); });
+  btn.addEventListener('click',()=>{ if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open',''); stLoad(()=>{}); rhbLoad(()=>{}); if(window.refLoad) window.refLoad().catch(()=>{}); syncApproved(); if(!matchMedia('(max-width:700px)').matches) setTimeout(()=>inp.focus(),50); });
   window.askOpen=q=>{ btn.click(); if(q) ask(q); };
   setTimeout(syncApproved,8000); }
 
