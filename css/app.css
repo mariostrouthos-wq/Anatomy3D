@@ -604,3 +604,8 @@ body.refiso .lab:not(.ref3d){display:none!important}
 .pkmi[aria-pressed=true]{background:#ffd16633;border-color:#ffd166;color:#ffd166}
 .pkmi:focus-visible{outline:2px solid #ffd166}
 .pkmore[aria-expanded=true]{background:rgba(255,255,255,.1)}
+
+/* v87 test fixes: phone panels show a clear ✕ when open; listen microphone line wraps beside its box; one close button on the Pro sheet; long tab names fit */
+body.mob .layers[open]>summary::after{content:"✕";margin-left:auto;font-size:17px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#ffffff1a;color:#e8eef5}
+.listen #lnMicL{flex-wrap:nowrap;align-items:flex-start}.listen #lnMicL input{flex:none;margin-top:2px}
+body.mob #pwX{display:none}

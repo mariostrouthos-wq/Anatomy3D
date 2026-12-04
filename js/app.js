@@ -2656,7 +2656,7 @@ renderer.domElement.addEventListener('pointerdown',ev=>{ downAt=[ev.clientX,ev.c
 // Στο κινητό δεν υπάρχει αναδυόμενη ετικέτα: ό,τι πατήθηκε στο δέρμα γράφεται στην κάρτα κάτω
 function skinNow(h){ orgUnpick(); clearAttach(); if(typeof nervCur!=='undefined'&&nervCur) nervClear(); nowEl.hidden=false; nowEl.dataset.idx=-1; document.getElementById('nowAgain').hidden=true;
   const d=h.id&&byId[h.id]; nowTxt.innerHTML=d?`<b>${d.gr}</b> · ${tx('dermL')} · ${REG[d.plex].name}`:tx('face'); }
-renderer.domElement.addEventListener('pointerup',ev=>{ if(!downAt) return; const moved=Math.hypot(ev.clientX-downAt[0],ev.clientY-downAt[1]); downAt=null; if(moved>(ev.pointerType==='touch'?12:5)) return; if(document.body.classList.contains('uioff')){ f3dUi(true); return; } if(innerWidth<700){ const L=document.getElementById('layers'); if(L&&L.open) L.open=false; }
+renderer.domElement.addEventListener('pointerup',ev=>{ if(!downAt) return; const moved=Math.hypot(ev.clientX-downAt[0],ev.clientY-downAt[1]); downAt=null; if(moved>(ev.pointerType==='touch'?12:5)) return; if(document.body.classList.contains('uioff')){ f3dUi(true); return; } if(innerWidth<700){ ['layers','listen'].forEach(id=>{ const L=document.getElementById(id); if(L&&L.open) L.open=false; }); }
   if(LES&&LES[0]==='z'){ const h=pick(ev); if(h&&h.mp) qzTap(h.mp); return; }
   if(LES&&LES[0]==='l'&&LOC.tap!=='off'){ locTap(ev); return; }
   if(PLAY) endPlay(); if(pkTap(ev)) return; const h=pick(ev);
@@ -3254,7 +3254,7 @@ sheet(LS.get('v3dSheet')||'half');
   grab.addEventListener('pointerup',end); grab.addEventListener('pointercancel',end); }
 // Πάνελ πληροφοριών (δεξιά στον υπολογιστή, πάνω από το 3D στην πλήρη οθόνη)
 function detSet(on){ const f=document.body.classList.contains('f3d');
-  if(document.body.classList.contains('mob')){ document.body.classList.toggle('mdet',!!on); setTimeout(()=>{ if(typeof resize==='function') resize(); },40); } else if(f) document.body.classList.toggle('f3ddet',on); else { document.body.classList.toggle('detc',!on); LS.set('v3dDet',on?'1':'0'); }
+  if(document.body.classList.contains('mob')){ document.body.classList.toggle('mdet',!!on); if(on) ['layers','listen'].forEach(id=>{ const d=document.getElementById(id); if(d&&d.open) d.open=false; }); setTimeout(()=>{ if(typeof resize==='function') resize(); },40); } else if(f) document.body.classList.toggle('f3ddet',on); else { document.body.classList.toggle('detc',!on); LS.set('v3dDet',on?'1':'0'); }
   detBtn.setAttribute('aria-pressed',on); const t=tx(on?'detHide':'detShow'); detBtn.title=t; detBtn.setAttribute('aria-label',t); }
 function detOn(){ if(document.body.classList.contains('mob')) return document.body.classList.contains('mdet'); return document.body.classList.contains('f3d')?document.body.classList.contains('f3ddet'):!document.body.classList.contains('detc'); }
 detBtn.addEventListener('click',()=>detSet(!detOn()));
@@ -3513,7 +3513,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   f('askGo').setAttribute('aria-label',tx('askSend')); f('askGo').title=tx('askSend'); micB.setAttribute('aria-label',tx('askMic')); micB.title=SR?tx('askMic'):tx('askMicNo');
   f('askReadL').textContent=tx('askRead'); f('askX').setAttribute('aria-label',tx('obClose')); f('askClr').textContent=tx('askClear');
   const ex=f('askEx'); ex.innerHTML=`<p>${esc(tx('askTry'))}</p>`+tx('askEx').map(q=>`<button type="button" class="vb">${esc(q)}</button>`).join('')+`<button type="button" class="vb" data-ln="1">${esc(tx('askVoiceQ'))}</button>`;
-  ex.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.ln){ dlg.close(); const l=f('listen'); l.open=true; const m=f('lnMode'); m.value='quiz'; l.scrollIntoView({block:'nearest',behavior:'smooth'}); return; } ask(b.textContent); });
+  ex.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.ln){ dlg.close(); if(document.body.classList.contains('mob')) detSet(false); const l=f('listen'); l.open=true; const m=f('lnMode'); m.value='quiz'; l.scrollIntoView({block:'nearest',behavior:'smooth'}); return; } ask(b.textContent); });
   readC.checked=LS.get('v3dAskRead')!=null?LS.get('v3dAskRead')==='1':voiceOn; readC.addEventListener('change',()=>{ LS.set('v3dAskRead',readC.checked?'1':'0'); if(!readC.checked) hush(); });
   if(!SS) f('askReadW').hidden=true;
   f('askForm').addEventListener('submit',e=>{ e.preventDefault(); micStop(); ask(inp.value); });
@@ -3598,13 +3598,16 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   const TABS=[['view','🧍'],['maps','🗺️'],['prac','🩺'],['rhb','🏋️'],['more','☰']];
   const tabBar=$('tabBar');
   tabBar.innerHTML=TABS.map(([k,i])=>`<button type="button" id="tb${k[0].toUpperCase()+k.slice(1)}" data-k="${k}"><span class="ti" aria-hidden="true">${i}</span><span class="tl">${esc(tx('tb_'+k))}</span></button>`).join('');
-  function tabGo(k){ document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+  function tabGo(k){ document.querySelectorAll('dialog[open]').forEach(d=>d.close()); ['layers','listen'].forEach(id=>{ const d=$(id); if(d.open) d.open=false; });
     if(k==='more'){ moreOpen(); return; }
     if(k==='view'){ if(detOn()) detSet(false); else { exitAll(); detSet(false); } tabSync(); return; }
     const on=k==='maps'?PRN:k==='prac'?LES:RHB;
     if(on){ detSet(!detOn()); tabSync(); return; }
     exitAll(k); (k==='maps'?prnBtn:k==='prac'?lesBtn:rhbBtn).click(); detSet(true); tabSync(); }
   tabBar.addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) tabGo(b.dataset.k); });
+  // μεγάλες λέξεις (π.χ. «Αποκατάσταση») μικραίνουν όσο χρειάζεται για να χωρέσουν ολόκληρες
+  const tabFit=()=>{ if(!mob()) return; tabBar.querySelectorAll('.tl').forEach(t=>{ t.style.fontSize=''; const w=t.clientWidth, sw=t.scrollWidth; if(sw>w){ const f=parseFloat(getComputedStyle(t).fontSize); t.style.fontSize=Math.max(8,Math.floor(f*w/sw*0.96*10)/10)+'px'; } }); };
+  addEventListener('resize',()=>requestAnimationFrame(tabFit)); setTimeout(tabFit,0); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(tabFit);
   function tabSync(){ const k=$('moreDlg').open?'more':PRN?'maps':LES?'prac':RHB?'rhb':'view'; tabBar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.k===k)); }
   [lesBtn,prnBtn,rhbBtn].forEach(b=>new MutationObserver(tabSync).observe(b,{attributes:true,attributeFilter:['aria-pressed']}));
   window.tabSync=tabSync;
@@ -3731,7 +3734,14 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
     [/(wrist ?drop|πτωση καρπ|mano caida|main tombante|fallhand|mano cadente|punho caido|свисающая кисть|dusuk el|腕下垂)/,['les:n:rad','nerve:rad']],
     [/(foot ?drop|πτωση (ποδ|ακρου)|pie caido|pied tombant|fallfu|piede cadente|pe caido|свисающая стопа|dusuk ayak|足下垂)/,['les:n:cpn','les:r:L5','nerve:cpn']],
     [/(winging|πτερυγοειδ|escapula alada|scapula alata|omoplate ailee|scapula alata|крыловидн)/,['les:n:lth','nerve:lth']],
-    [/(carpal|καρπιαι|carpiano|carpien|karpaltunnel|carpale|carpo|запястн|karpal)/,['les:n:med','test:phal','test:durk']],
+    [/(carpal|καρπιαι|carpiano|carpien|karpaltunnel|carpale|carpo|запястн|karpal)/,['les:n:med','rhb:cts','test:phal','test:durk','rhb:ctr']],
+    [/(tennis|τενιστ|tenista|tennisellbogen|epicondylite lat|теннисн|tenisci)/,['rhb:le','test:cozen']],
+    [/(golfer|γκολφερ|golfista|golfellbogen|гольфист|golfcu)/,['rhb:me']],
+    [/(achill|αχιλλ|aquiles|achille|ахилл|asil)/,['rhb:acht','rhb:achn','rhb:achr','test:thomp']],
+    [/(frozen|παγωμεν|συμφυτικ|capsulite|kapsulitis|capsulitis|frozen shoulder|adhesiv|адгезивн|замороженн|donuk omuz)/,['rhb:frozen']],
+    [/(ankle sprain|διαστρεμμα (αστραγαλ|ποδοκνημ)|στραμπουληγμα|esguince de tobillo|entorse de la cheville|sprunggelenk|distorsione della caviglia|entorse de tornozelo|растяжение.*голеност|ayak bilegi burk)/,['rhb:ank','rhb:cai']],
+    [/^(τενοντιτιδ|tendinit|tendonit|tendinite)/,['rhb:acht','rhb:le','rhb:rct']],
+    [/^(trapezi|τραπεζι)/,['mus:τραπεζοειδησ']],
     [/^(acl|προσθιος χιαστ|πχσ|lca|vkb|ligamento cruzado anterior|передн.. крестообр|on capraz)/,['lig:acl','test:lach','test:pdk','rhb:acl']],
   ];
   const SYMP=/(πον|αλγ|μουδι|αδυνα|μυρμηγκ|pain|ache|numb|tingl|weak|dolor|entumec|debil|douleur|engourd|faibless|schmerz|taub|schwach|dolore|intorpid|debolez|dor|dorm|fraquez|боль|онем|слабост|agri|uyusm|guçsuz|güçsüz|ألم|خدر|ضعف|痛|麻|无力)/;
@@ -3740,7 +3750,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   const pf=t=>t.replace(/ει|οι|η|υ/g,'ι').replace(/ω/g,'ο').replace(/αι/g,'ε').replace(/ου/g,'υ');
   function build(){ const out=[], add=(k,ic,t,sub,go,alt,id)=>out.push({k,ic,t,sub,go,id,f:fold(t+' '+(alt||''))});
     IDS.forEach(id=>{ const d=byId[id]; add('root','🧬',d.gr+(d.gr!==id?' ('+id+')':''),ordName(id).trim(),()=>{ exitAll(); window.selectRoot(id); setHash(id); sheetUp(); },id); });
-    MUSC.forEach(i=>add('mus','💪',i.nm,K('mus'),()=>{ exitAll(); window.__srchGo(i.nm); },(i.en||'')+' '+enOf(i)));
+    MUSC.forEach(i=>add('mus','💪',i.nm,K('mus'),()=>{ exitAll(); window.__srchGo(i.nm); },(i.en||'')+' '+enOf(i),'mus:'+fold(i.nm).split(/[ –(]/)[0]));
     Object.values(NBY).forEach(n=>add('nerve','⚡',n.nm,K('nerve'),()=>{ exitAll(); window.__srchGo(n.nm); },NEN[n.id]||'','nerve:'+n.id));
     [...LES_UL.map(i=>'n:'+i),'p:erb','p:klu','p:bpl',...LES_LL.map(i=>'n:'+i),...LES_R.map(i=>'r:'+i),...LES_SC.map(i=>'c:'+i)].forEach(key=>{ const t=lesTitle(key); if(t) add('les','🩺',t,tx('srKles'),()=>{ exitAll('prac'); lesApply(key); detSet(true); },(LEN[key]||(key[0]==='n'?NEN[key.slice(2)]:key[0]==='r'?key.slice(2)+' radiculopathy':key[0]==='c'?'spinal cord injury '+key.slice(2):'')),'les:'+key); });
     (window.__TSRCH||[]).forEach(t=>add('tend','🦵',t[3],K('tend'),()=>{ exitAll(); window.__srchGo(t[3]); }));
@@ -3752,7 +3762,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
     if(window.STX) STESTS.forEach(t=>{ const x=stT(t[0]); add('test','🧪',x[0],K('test')+(x[1]?' · '+x[1]:''),()=>{ exitAll('prac'); stShow(t[0]); detSet(true); },x[1],'test:'+t[0]); });
     if(window.RHB_TX) RHB_META.forEach(m=>add('rhb','🏋️',RHB_TX.p[m[0]].t,K('rhb'),()=>{ exitAll('rhb'); rhbShow(m[0]); detSet(true); },'','rhb:'+m[0]));
     Object.entries(tx('mapT')||{}).forEach(([k,t])=>add('map','🗺️',t,K('map'),()=>{ exitAll('maps'); prnShow(k); detSet(true); }));
-    const F=tx('obF')||{}, TA={loc:()=>{ exitAll('prac'); locShow(); }, case:()=>{ exitAll('prac'); caseShow(); }, quiz:()=>{ exitAll('prac'); qzShow(true); }, les:()=>{ exitAll('prac'); lesBtn.click(); }, listen:()=>{ $('listen').open=true; }, lay:()=>{ $('layers').open=true; }};
+    const F=tx('obF')||{}, TA={loc:()=>{ exitAll('prac'); locShow(); }, case:()=>{ exitAll('prac'); caseShow(); }, quiz:()=>{ exitAll('prac'); qzShow(true); }, les:()=>{ exitAll('prac'); lesBtn.click(); }, listen:()=>{ detSet(false); $('listen').open=true; }, lay:()=>{ detSet(false); $('layers').open=true; }};
     Object.keys(TA).forEach(k=>{ if(F[k]) add('tool',F[k][0],F[k][1],F[k][2],()=>{ TA[k](); if(['loc','case','quiz','les'].includes(k)) detSet(true); }); });
     add('tool','📚',tx('mrLib'),K('tool'),libOpen); add('tool','⭐',tx('mrFav'),K('tool'),favOpen);
     if(LANG==='el') out.forEach(it=>it.p=pf(it.f));
