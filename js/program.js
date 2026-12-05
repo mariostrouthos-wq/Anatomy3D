@@ -5,7 +5,7 @@
    Pro: η 1η ημέρα φαίνεται σε όλους· ολόκληρο το πρόγραμμα και η «Άλλη πρόταση» θέλουν Pro.
    Κείμενα: ελληνικά, και αγγλικά για τις άλλες γλώσσες (οι μεταφράσεις θα έρθουν αργότερα). */
 (function(){
-const PV=3, LANG=String((typeof window.LANG==='string'&&window.LANG)||document.documentElement.lang||'el').slice(0,2), EL=LANG==='el';
+const PV=4, LANG=String((typeof window.LANG==='string'&&window.LANG)||document.documentElement.lang||'el').slice(0,2), EL=LANG==='el';
 const btn=document.getElementById('progBtn');
 const R=()=>window.__ref;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
