@@ -5,7 +5,7 @@
    Pro: η 1η ημέρα φαίνεται σε όλους· ολόκληρο το πρόγραμμα και η «Άλλη πρόταση» θέλουν Pro.
    Κείμενα: ελληνικά, και αγγλικά για τις άλλες γλώσσες (οι μεταφράσεις θα έρθουν αργότερα). */
 (function(){
-const PV=4, LANG=String((typeof window.LANG==='string'&&window.LANG)||document.documentElement.lang||'el').slice(0,2), EL=LANG==='el';
+const PV=5, LANG=String((typeof window.LANG==='string'&&window.LANG)||document.documentElement.lang||'el').slice(0,2), EL=LANG==='el';
 const btn=document.getElementById('progBtn');
 const R=()=>window.__ref;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -19,7 +19,7 @@ const UI_EN={'💪 Πρόγραμμα':'💪 Program','Πρόγραμμα προ
   'Καρδιά, πόνος στο στήθος, ζάλη ή φάρμακα για την πίεση; Τότε ρώτησε πρώτα τον γιατρό σου.':'Heart problems, chest pain, dizziness or blood pressure medication? Then ask your doctor first.',
   'Ναι, ισχύει κάτι από αυτά':'Yes, one of these applies','Έχω ιατρική έγκριση για άσκηση':'My doctor has cleared me for exercise',
   'Το πρόγραμμα είναι γενική καθοδήγηση και δεν αντικαθιστά γιατρό ή φυσικοθεραπευτή. Σταμάτα αν νιώσεις πόνο.':'The program is general guidance and does not replace a doctor or physiotherapist. Stop if you feel pain.',
-  'διάλειμμα':'rest','Φάσεις':'Phases','{n} εβδομάδες · {d} ημέρες/εβδομάδα · επίπεδο: {l}':'{n} weeks · {d} days/week · level: {l}'};
+  'διάλειμμα':'rest','Φάσεις':'Phases','📝 Καταγραφή':'📝 Log','Καταγραφή προπόνησης':'Log workout','Σετ':'Set','Επαν.':'Reps','Δευτ.':'Sec','Ένιωσα πόνο':'I felt pain','✓ Αποθήκευση':'✓ Save','← Πίσω':'← Back','Οι γκρι αριθμοί είναι ο στόχος για σήμερα.':'The grey numbers are today\'s target.','Ζέσταμα πριν τα σετ':'Warm-up before your sets','Αποθηκεύτηκε. Μπράβο!':'Saved. Well done!','📈 Η πρόοδός μου':'📈 My progress','Εκτιμώμενο μέγιστο (1 επανάληψη)':'Estimated one-rep max','{n} προπονήσεις καταγεγραμμένες':'{n} workouts logged','Οι καταγραφές μένουν μόνο σε αυτή τη συσκευή.':'Your logs stay on this device only.','Ευκολότερες παραλλαγές':'Easier variants','{n} εβδομάδες · {d} ημέρες/εβδομάδα · επίπεδο: {l}':'{n} weeks · {d} days/week · level: {l}'};
 const LETTER={'Α':'A','Β':'B','Γ':'C','Δ':'D','Ε':'E','ΣΤ':'F'};
 const D=()=>window.PROGRAM_DATA, E=()=>window.ProgramEngine;
 function tr(k,v){ if(k==null) return ''; let s=k;
@@ -70,7 +70,10 @@ const CSS=`.prog-h{font-size:18px;margin:12px 0 2px}.prog-g{display:grid;grid-te
 .prog-lock{opacity:.55}.prog-pro{border:1px solid var(--rc);border-radius:12px;padding:10px 12px;margin:10px 0;text-align:center}.prog-pro p{margin:0 0 8px;font-size:14px}
 .prog-warn{background:color-mix(in srgb,#e0a100 16%,var(--surface));border-radius:10px;padding:8px 12px 8px 26px;font-size:13.5px;margin:8px 0}p.prog-warn{padding-left:12px}
 .prog-u{padding-left:18px;font-size:13.5px;display:grid;gap:4px}.prog-ck{list-style:none;padding-left:2px}.prog-ck .warn{color:#b26b00}.prog-src{font-size:12px}.prog-src a{color:inherit}
-.prog-l .rhb-v{display:inline-flex;width:24px;height:18px;font-size:9px;vertical-align:1px;margin:0 2px}`;
+.prog-l .rhb-v{display:inline-flex;width:24px;height:18px;font-size:9px;vertical-align:1px;margin:0 2px}
+.prog-dh .prog-lg{white-space:nowrap}.prog-dd{font-weight:400;font-size:12px;color:var(--muted)}.prog-ok{background:color-mix(in srgb,#1f9d55 14%,var(--surface));border-radius:10px;padding:8px 12px;font-size:14px;margin:8px 0}
+.prog-lt{display:grid;grid-template-columns:34px 1fr 1fr;gap:5px 8px;align-items:center;margin:8px 0;font-size:13px;color:var(--muted)}.prog-lt input{font:inherit;font-size:16px;min-height:40px;text-align:center;border-radius:9px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
+.prog-tip{font-size:13.5px;margin:6px 0;color:#1f9d55}.prog-tip.warn{color:#b26b00}`;
 { const st=document.createElement('style'); st.textContent=CSS; document.head.appendChild(st); }
 
 let ON=false, loading=null; const S={p:null,variant:0,week:1,edit:false};
@@ -142,10 +145,12 @@ const dose=x=>{ const a=[];
   if(x.reps) a.push(`${x.sets||1} × ${tr(x.reps)}`); if(x.duration) a.push(x.sets>1&&!x.reps?`${x.sets} × ${tr(x.duration)}`:tr(x.duration));
   if(x.distance) a.push(tr(x.distance)); if(x.load) a.push(tr(x.load)); if(x.tempo) a.push('tempo '+x.tempo);
   if(x.rest) a.push(tr('διάλειμμα')+' '+x.rest+'″'); if(x.note) a.push(tr(x.note)); return a.join(' · '); };
-function result(el){ const X=E(), r=X.generate({profile:S.p,library:D().library,variant:S.variant,today:today()}), weeks=X.expandWeeks(r), full=pro();
+function result(el){ const X=E(), r=X.generate({profile:S.p,library:D().library,variant:S.variant,today:today()}), weeks=X.expandWeeks(r), full=pro(), L=logs(), id=progId();
+  S.r=r; S.weeks=weeks;
   S.week=Math.min(Math.max(S.week,1),weeks.length); const W=weeks[S.week-1];
   const day=(d,i)=>{ const lock=!full&&(S.week>1||i>0);
-    return `<section class="prog-d${lock?' prog-lock':''}"><div class="prog-dh"><b>${esc(tr(d.title))}</b>${lock?'':`<button type="button" class="vb prog-3d" data-i="${i}">${esc(tr('🧍 Στο 3D'))}</button>`}</div>
+    const done=L.done[id+':'+S.week+':'+i];
+    return `<section class="prog-d${lock?' prog-lock':''}"><div class="prog-dh"><b>${done?'✓ ':''}${esc(tr(d.title))}${done?` <small class="prog-dd">${esc(done)}</small>`:''}</b>${lock?'':`<button type="button" class="vb prog-3d" data-i="${i}">${esc(tr('🧍 Στο 3D'))}</button><button type="button" class="vb prog-lg" data-i="${i}">${esc(tr('📝 Καταγραφή'))}</button>`}</div>
      ${d.muscles.length?`<p class="prog-m">${d.muscles.map(m=>esc(tr(m))).join(' · ')}</p>`:''}
      ${lock?'':`<ol class="prog-l">${d.items.map(x=>`<li class="${x.role==='warm'||x.role==='cool'?'prog-w':''}">${x.superset?`<span class="prog-ss">${esc(x.superset)}</span>`:''}<b>${esc(exName(x.ex))}</b> <a class="rhb-v" href="${esc(vid(x.ex))}" target="_blank" rel="noopener" title="${esc(tr('Βίντεο στο YouTube'))}" aria-label="${esc(tr('Βίντεο στο YouTube'))}: ${esc(exName(x.ex))}">▶</a> <span>${esc(dose(x))}</span>${x.why?`<small>↳ ${esc(msg(x.why))}</small>`:''}</li>`).join('')}</ol>`}</section>`; };
   el.innerHTML=`<div class="prog">${head()}
@@ -156,7 +161,9 @@ function result(el){ const X=E(), r=X.generate({profile:S.p,library:D().library,
    <div class="prog-tools"><button type="button" class="case-o" id="pEdit">${esc(tr('✏️ Αλλαγή απαντήσεων'))}</button><button type="button" class="case-o" id="pAnother">${esc(tr('🔄 Άλλη πρόταση'))}${full?'':' 🔒'}</button></div>
    <div class="prog-wk" role="tablist">${weeks.map(w=>`<button type="button" role="tab" data-w="${w.week}" aria-selected="${w.week===S.week}" class="${w.phase==='deload'?'dl':''}">${w.week}${!full&&w.week>1?' 🔒':''}</button>`).join('')}</div>
    <p class="prog-ph">${esc(tr('Εβδομάδα'))} ${W.week}: <b>${esc(tr(X.PHASE_LABEL[W.phase]))}</b></p>
+   ${S.flash?`<p class="prog-ok">${S.flash}</p>`:''}
    ${W.days.map(day).join('')}
+   ${progress(L)}
    ${full?'':`<div class="prog-pro"><p>${esc(tr('🔒 Ολόκληρο το πρόγραμμα, όλες οι εβδομάδες και άλλες προτάσεις με Pro'))}</p><button type="button" class="vb" id="pPro">${esc(tr('🔓 Ξεκλείδωμα με Pro'))}</button></div>`}
    ${(r.checks||[]).length?`<details class="ref-f" open><summary>${esc(tr('Έλεγχος εβδομάδας'))}</summary><ul class="prog-u prog-ck">${r.checks.map(c=>`<li class="${c.status}">${c.status==='ok'?'✓':c.status==='fixed'?'🔧':'⚠️'} ${esc(msgS(c.msg))}</li>`).join('')}</ul></details>`:''}
    <details class="ref-f"><summary>${esc(tr('Γιατί έτσι'))}</summary><ul class="prog-u">${r.reasons.map(m=>`<li>${esc(msgS(m))}</li>`).join('')}</ul></details>
@@ -169,9 +176,56 @@ function result(el){ const X=E(), r=X.generate({profile:S.p,library:D().library,
   el.querySelector('#pAnother').onclick=()=>{ if(!full){ R().paywall('prog'); return; } S.variant++; save(); result(el); };
   const pp=el.querySelector('#pPro'); if(pp) pp.onclick=()=>R().paywall('prog');
   el.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{ if(!full&&+b.dataset.w>1){ R().paywall('prog'); return; } S.week=+b.dataset.w; result(el); });
+  S.flash='';
+  el.querySelectorAll('.prog-lg').forEach(b=>b.onclick=()=>{ logView(el,S.week,+b.dataset.i); el.scrollTop=0; });
   el.querySelectorAll('.prog-3d').forEach(b=>b.onclick=()=>{ const d=W.days[+b.dataset.i]; try{ R().cat('',[],{m:musOf(d.muscles),only:false}); R().view&&R().view(); }catch(e){} });
   // στο 3D: οι μύες της 1ης ημέρας
   try{ const m=musOf(W.days[0].muscles); if(m.length) R().cat('',[],{m,only:false}); }catch(e){} }
+
+// ---------- καταγραφή προπόνησης (μόνο σε αυτή τη συσκευή): στόχος από τη μηχανή, ζέσταμα, ρεκόρ
+const LKEY='progLogV1';
+function logs(){ try{ const v=JSON.parse(localStorage.getItem(LKEY)||'null'); if(v&&v.ex&&v.done) return v; }catch(e){} return {ex:{},done:{}}; }
+function saveLogs(L){ try{ localStorage.setItem(LKEY,JSON.stringify(L)); }catch(e){} }
+/** Ταυτότητα του τρέχοντος προγράμματος (προφίλ + πρόταση), για τα ✓ των ημερών. */
+function progId(){ const t=JSON.stringify([S.p,S.variant]); let h=0; for(let i=0;i<t.length;i++) h=(h*31+t.charCodeAt(i))|0; return (h>>>0).toString(36); }
+const TRAIN=['power','plyo','main','sec','acc','iso','core','bal','cond'];
+function logView(el,week,i){ const X=E(), d=S.weeks[week-1].days[i], L=logs();
+  const rows=d.items.map((x,j)=>({x,j})).filter(({x})=>x.sets&&TRAIN.includes(x.role)&&(x.reps||x.duration));
+  const tipOf=x=>x.reps?X.nextLoad({sets:x.sets,reps:x.reps},L.ex[x.ex]||[]):null;
+  const heavy=rows.findIndex(({x})=>{ const t=tipOf(x); return t&&t.action!=='pain'&&(t.kg||0)>=20; });
+  const box=(name,ph,label)=>`<input name="${name}" inputmode="decimal" placeholder="${esc(ph==null?'':ph)}" aria-label="${esc(label)}">`;
+  el.innerHTML=`<div class="prog">${head()}
+   <button type="button" class="case-o" id="lgBack">${esc(tr('← Πίσω'))}</button>
+   <h4 class="prog-h">${esc(tr('Καταγραφή προπόνησης'))}: ${esc(tr(d.title))}</h4>
+   <p class="rhb-d">${esc(tr('Εβδομάδα'))} ${week} · ${esc(tr('Οι γκρι αριθμοί είναι ο στόχος για σήμερα.'))}</p>
+   <form id="lgF">${rows.map(({x},k)=>{ const t=tipOf(x), last=(L.ex[x.ex]||[])[0], timed=!x.reps, n=Math.min(Math.max(x.sets,1),10);
+     const aim=t&&t.action!=='pain'?t.kg:null, warm=k===heavy?X.warmupSets(aim):[];
+     const easy=t&&t.action==='pain'?X.easierVariants(x.ex,3,D().library):[];
+     return `<section class="prog-d"><b>${esc(exName(x.ex))}</b> <span class="prog-m">${esc(dose(x))}</span>
+      ${warm.length?`<p class="prog-m">🔥 ${esc(tr('Ζέσταμα πριν τα σετ'))}: ${warm.map(w=>w.kg+' kg × '+w.reps).join(' → ')}</p>`:''}
+      <div class="prog-lt"><span>${esc(tr('Σετ'))}</span><span>kg</span><span>${esc(timed?tr('Δευτ.'):tr('Επαν.'))}</span>
+      ${Array.from({length:n},(_,s)=>{ const p=last&&last.sets[s]; return `<span>${s+1}</span>${box(`kg:${k}:${s}`,aim!=null?aim:p&&p.kg,'kg '+(s+1))}${box(`${timed?'sec':'reps'}:${k}:${s}`,timed?(p&&p.secs)||(String(x.duration).match(/\d+/)||[''])[0]:(p&&p.reps)||(String(x.reps).match(/\d+/)||[''])[0],(timed?tr('Δευτ.'):tr('Επαν.'))+' '+(s+1))}`; }).join('')}</div>
+      ${t?`<p class="prog-tip${t.action==='pain'||t.action==='down'?' warn':''}">💡 ${esc(msg(t.msg))}</p>`:''}
+      ${easy.length?`<p class="prog-m">${esc(tr('Ευκολότερες παραλλαγές'))}: ${easy.map(n=>esc(exName(n))).join(', ')}</p>`:''}
+      <label class="prog-c"><input type="checkbox" name="pain:${k}">${esc(tr('Ένιωσα πόνο'))}</label></section>`; }).join('')}
+   <button class="vb prog-go" type="submit">${esc(tr('✓ Αποθήκευση'))}</button></form>
+   <p class="rhb-d">${esc(tr('Οι καταγραφές μένουν μόνο σε αυτή τη συσκευή.'))}</p></div>`;
+  el.querySelector('#progX').onclick=exit;
+  el.querySelector('#lgBack').onclick=()=>result(el);
+  el.querySelector('#lgF').onsubmit=ev=>{ ev.preventDefault(); const f=new FormData(ev.target), num=v=>{ v=String(v||'').replace(',','.').trim(); const n=Number(v); return v&&isFinite(n)&&n>=0?n:null; };
+    const recs=[]; let any=false;
+    rows.forEach(({x},k)=>{ const n=Math.min(Math.max(x.sets,1),10), sets=[];
+      for(let s=0;s<n;s++){ const kg=num(f.get(`kg:${k}:${s}`)), reps=num(f.get(`reps:${k}:${s}`)), secs=num(f.get(`sec:${k}:${s}`)); if(kg!=null||reps!=null||secs!=null) sets.push({kg,reps:reps!=null?Math.round(reps):null,secs:secs!=null?Math.round(secs):null}); }
+      const pain=f.get(`pain:${k}`)==='on'; if(!sets.length&&!pain) return; any=true;
+      L.ex[x.ex]=[{date:today(),sets,pain},...(L.ex[x.ex]||[])].slice(0,40);
+      X.newRecords(L.ex[x.ex]).slice(0,1).forEach(rc=>recs.push('🏆 '+esc(exName(x.ex))+': '+esc(msg(X.recordMsg(rc))))); });
+    if(any) L.done[progId()+':'+week+':'+i]=today();
+    saveLogs(L); S.flash=any?['🎉 '+esc(tr('Αποθηκεύτηκε. Μπράβο!')),...recs].join('<br>'):''; result(el); el.scrollTop=0; }; }
+/** Η δύναμη ανά άσκηση (εκτιμώμενο μέγιστο), από την πρώτη ως την τελευταία καταγραφή. */
+function progress(L){ const X=E(), rows=Object.entries(L.ex).map(([n,h])=>({n,v:h.map(s=>X.sessionE1rm(s.sets)).filter(v=>v!=null).reverse()})).filter(r=>r.v.length>=2).slice(0,12);
+  const total=new Set(Object.values(L.done)).size; if(!rows.length&&!total) return '';
+  return `<details class="ref-f"><summary>${esc(tr('📈 Η πρόοδός μου'))}</summary><p class="rhb-d">${esc(tr('{n} προπονήσεις καταγεγραμμένες',{n:Object.keys(L.done).length}))}</p>
+   ${rows.length?`<p class="rhb-d">${esc(tr('Εκτιμώμενο μέγιστο (1 επανάληψη)'))}</p><ul class="prog-u">${rows.map(r=>{ const a=r.v[0], b=r.v[r.v.length-1], c=Math.round((b-a)/a*100); return `<li>${esc(exName(r.n))}: ${a} → <b>${b} kg</b> (${c>0?'+':''}${c}%)</li>`; }).join('')}</ul>`:''}</details>`; }
 
 if(btn){ btn.textContent=EL?'💪 Πρόγραμμα':UI_EN['💪 Πρόγραμμα']; btn.addEventListener('click',()=>{ if(ON) exit(); else show(); }); }
 // όταν άλλο εργαλείο γράψει στο πάνελ, το κουμπί σβήνει
