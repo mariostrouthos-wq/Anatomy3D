@@ -5,7 +5,7 @@
    Pro: η 1η ημέρα φαίνεται σε όλους· ολόκληρο το πρόγραμμα και η «Άλλη πρόταση» θέλουν Pro.
    Κείμενα: ελληνικά, και αγγλικά για τις άλλες γλώσσες (οι μεταφράσεις θα έρθουν αργότερα). */
 (function(){
-const PV=1, LANG=String((typeof window.LANG==='string'&&window.LANG)||document.documentElement.lang||'el').slice(0,2), EL=LANG==='el';
+const PV=2, LANG=String((typeof window.LANG==='string'&&window.LANG)||document.documentElement.lang||'el').slice(0,2), EL=LANG==='el';
 const btn=document.getElementById('progBtn');
 const R=()=>window.__ref;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -14,7 +14,7 @@ const KEY='progV1';
 const UI_EN={'💪 Πρόγραμμα':'💪 Program','Πρόγραμμα προπόνησης':'Training program','Φτιάξε το πρόγραμμά σου':'Create your program',
   'Απάντησε σε λίγες ερωτήσεις και η εφαρμογή φτιάχνει πρόγραμμα για τον στόχο, τον χρόνο, τον εξοπλισμό και τους τραυματισμούς σου.':'Answer a few questions and the app builds a program for your goal, time, equipment and injuries.',
   'Τα στοιχεία σου μένουν μόνο σε αυτή τη συσκευή.':'Your answers stay on this device only.','Δεν ξέρω':'Not sure','Τραυματισμοί':'Injuries',
-  '✓ Φτιάξε το πρόγραμμα':'✓ Create the program','✏️ Αλλαγή απαντήσεων':'✏️ Change answers','Εβδομάδα':'Week','🧍 Στο 3D':'🧍 In 3D',
+  '✓ Φτιάξε το πρόγραμμα':'✓ Create the program','✏️ Αλλαγή απαντήσεων':'✏️ Change answers','Εβδομάδα':'Week','🧍 Στο 3D':'🧍 In 3D','Βίντεο στο YouTube':'Video on YouTube',
   '🔒 Ολόκληρο το πρόγραμμα, όλες οι εβδομάδες και άλλες προτάσεις με Pro':'🔒 The full program, every week and other suggestions with Pro','🔓 Ξεκλείδωμα με Pro':'🔓 Unlock with Pro',
   'Καρδιά, πόνος στο στήθος, ζάλη ή φάρμακα για την πίεση; Τότε ρώτησε πρώτα τον γιατρό σου.':'Heart problems, chest pain, dizziness or blood pressure medication? Then ask your doctor first.',
   'Ναι, ισχύει κάτι από αυτά':'Yes, one of these applies','Έχω ιατρική έγκριση για άσκηση':'My doctor has cleared me for exercise',
@@ -30,6 +30,8 @@ function tr(k,v){ if(k==null) return ''; let s=k;
   return s; }
 const exName=n=>EL?(D().el[n.toLowerCase()]||n):n;
 const msg=m=>E().render(m,tr,exName);
+// Βίντεο: αναζήτηση στο YouTube με το αγγλικό όνομα (δίνει τα περισσότερα και καλύτερα βίντεο τεχνικής)
+const vid=n=>'https://www.youtube.com/results?search_query='+encodeURIComponent(String(n).replace(/\s*\(.*?\)/g,'')+' exercise technique');
 const EQUIPMENT_LABEL={barbell:'Μπάρα & rack',dumbbells:'Αλτήρες',bench:'Πάγκος',kettlebell:'Kettlebell',bands:'Λάστιχα αντίστασης',pullup:'Μονόζυγο',dip:'Δίζυγο',
   machines:'Μηχανήματα',cables:'Τροχαλίες',cardio:'Καρδιο μηχανήματα',box:'Κουτί πλειομετρικών / step',medball:'Medicine ball',ball:'Μπάλα σταθεροποίησης (Swiss ball)',trx:'TRX',rope:'Σχοινάκι',wheel:'Ροδάκι κοιλιακών'};
 // Μυϊκές ομάδες της μηχανής → μύες του μοντέλου (ελληνικά ονόματα του js/muscles.js)
@@ -66,7 +68,8 @@ const CSS=`.prog-h{font-size:18px;margin:12px 0 2px}.prog-g{display:grid;grid-te
 .prog-l small{display:block;font-size:12px;color:#1f9d55}.prog-w{opacity:.7}.prog-ss{display:inline-block;font-size:11px;font-weight:700;padding:0 5px;margin-right:5px;border-radius:5px;background:color-mix(in srgb,var(--rc) 18%,transparent)}
 .prog-lock{opacity:.55}.prog-pro{border:1px solid var(--rc);border-radius:12px;padding:10px 12px;margin:10px 0;text-align:center}.prog-pro p{margin:0 0 8px;font-size:14px}
 .prog-warn{background:color-mix(in srgb,#e0a100 16%,var(--surface));border-radius:10px;padding:8px 12px 8px 26px;font-size:13.5px;margin:8px 0}p.prog-warn{padding-left:12px}
-.prog-u{padding-left:18px;font-size:13.5px;display:grid;gap:4px}`;
+.prog-u{padding-left:18px;font-size:13.5px;display:grid;gap:4px}
+.prog-l .rhb-v{display:inline-flex;width:24px;height:18px;font-size:9px;vertical-align:1px;margin:0 2px}`;
 { const st=document.createElement('style'); st.textContent=CSS; document.head.appendChild(st); }
 
 let ON=false, loading=null; const S={p:null,variant:0,week:1,edit:false};
@@ -137,7 +140,7 @@ function result(el){ const X=E(), r=X.generate({profile:S.p,library:D().library,
   const day=(d,i)=>{ const lock=!full&&(S.week>1||i>0);
     return `<section class="prog-d${lock?' prog-lock':''}"><div class="prog-dh"><b>${esc(tr(d.title))}</b>${lock?'':`<button type="button" class="vb prog-3d" data-i="${i}">${esc(tr('🧍 Στο 3D'))}</button>`}</div>
      ${d.muscles.length?`<p class="prog-m">${d.muscles.map(m=>esc(tr(m))).join(' · ')}</p>`:''}
-     ${lock?'':`<ol class="prog-l">${d.items.map(x=>`<li class="${x.role==='warm'||x.role==='cool'?'prog-w':''}">${x.superset?`<span class="prog-ss">${esc(x.superset)}</span>`:''}<b>${esc(exName(x.ex))}</b> <span>${esc(dose(x))}</span>${x.why?`<small>↳ ${esc(msg(x.why))}</small>`:''}</li>`).join('')}</ol>`}</section>`; };
+     ${lock?'':`<ol class="prog-l">${d.items.map(x=>`<li class="${x.role==='warm'||x.role==='cool'?'prog-w':''}">${x.superset?`<span class="prog-ss">${esc(x.superset)}</span>`:''}<b>${esc(exName(x.ex))}</b> <a class="rhb-v" href="${esc(vid(x.ex))}" target="_blank" rel="noopener" title="${esc(tr('Βίντεο στο YouTube'))}" aria-label="${esc(tr('Βίντεο στο YouTube'))}: ${esc(exName(x.ex))}">▶</a> <span>${esc(dose(x))}</span>${x.why?`<small>↳ ${esc(msg(x.why))}</small>`:''}</li>`).join('')}</ol>`}</section>`; };
   el.innerHTML=`<div class="prog">${head()}
    <h4 class="prog-h">${esc(msg(r.name))}</h4>
    <p class="rhb-d">${esc(tr('{n} εβδομάδες · {d} ημέρες/εβδομάδα · επίπεδο: {l}',{n:r.weeks,d:r.days_per_week,l:tr(X.LEVEL_LABEL[r.level])}))}</p>

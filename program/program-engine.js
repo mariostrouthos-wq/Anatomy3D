@@ -1,4 +1,4 @@
-/* Program engine 1.2.0: GENERATED from biofitness-app/src/lib/engine by scripts/build-engine-bundle.mjs. Do not edit by hand. */
+/* Program engine 1.3.0: GENERATED from biofitness-app/src/lib/engine by scripts/build-engine-bundle.mjs. Do not edit by hand. */
 (function () {
   var defs = {
 "./types": function (module, exports, require) {
@@ -9,7 +9,8 @@ Object.defineProperty(exports, "__esModule", { value: true });
 "./pools": function (module, exports, require) {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.CONDITION_AVOID = exports.CONDITION_LABEL = exports.CONDITIONS = exports.stress = exports.REGION_LABEL = exports.REGIONS = exports.POOL_MUSCLES = exports.FALLBACK = exports.POOLS = exports.EQUIPMENT = exports.ALL_TOKENS = void 0;
+exports.CONDITION_AVOID = exports.CONDITION_LABEL = exports.CONDITIONS = exports.REHAB_SAFE = exports.STRESS_NAMES = exports.OTHER_STRESS = exports.stress = exports.REGION_LABEL = exports.REGIONS = exports.POOL_MUSCLES = exports.FALLBACK = exports.POOLS = exports.EQUIPMENT = exports.ALL_TOKENS = void 0;
+exports.groupStress = groupStress;
 exports.ALL_TOKENS = "BB RACK DB BN MC CB KB BD PU DP BOX MB SL HX GHD CARDIO WHEEL BALL LM CONE LAD ROPE TRX BW YOKE".split(" ");
 exports.EQUIPMENT = {
     barbell: ["BB", "RACK", "LM"],
@@ -176,6 +177,53 @@ for (const r of exports.REGIONS)
         }
 const stress = (name, r) => STRESS_MAP.get(name)?.[r] ?? 0;
 exports.stress = stress;
+exports.OTHER_STRESS = {
+    "Arm Circles": { shoulder: 2 }, "Scapular Wall Slide": { shoulder: 2 }, "Band Pull-apart": { shoulder: 2, elbow: 1, wrist: 1 },
+    Inchworm: { shoulder: 2, wrist: 2, elbow: 1, lowback: 1 }, "World's Greatest Stretch": { wrist: 1, shoulder: 1, hip: 2 },
+    "Rowing Machine": { shoulder: 2, elbow: 2, wrist: 2, lowback: 1 }, "Air Bike": { shoulder: 2, elbow: 2, wrist: 2, knee: 1 },
+    Elliptical: { shoulder: 1, elbow: 1, wrist: 1 }, "Battle Rope Waves": { shoulder: 2, elbow: 2, wrist: 2 }, "Child's Pose": { shoulder: 1, wrist: 1 },
+    "Cat-Cow": { wrist: 1 }, "Pull Through": { wrist: 2, elbow: 1 }, "Smith Machine Squat": { shoulder: 2, wrist: 1 }, "Smith Single-Leg Split Squat": { shoulder: 2, wrist: 1 }, "Leg Swings": { hip: 1 }, "Jumping Jacks": { shoulder: 1 },
+    Plank: { shoulder: 2, elbow: 1 }, "Side Plank": { shoulder: 2, elbow: 1 }, "Knee Plank": { shoulder: 1, elbow: 1 }, "Bear Crawl": { shoulder: 2 },
+    "Ab Wheel Rollout": { shoulder: 3, wrist: 2, elbow: 1 }, "Mountain Climber": { shoulder: 2 }, Burpee: { shoulder: 2, elbow: 1 },
+    "Copenhagen Plank": { shoulder: 2, elbow: 1 }, "Pallof Press": { shoulder: 1, wrist: 1 }, Superman: { shoulder: 1 }, "Bird Dog": { wrist: 1, shoulder: 1 },
+};
+for (const [n, v] of Object.entries(exports.OTHER_STRESS)) {
+    const m = STRESS_MAP.get(n) ?? {};
+    for (const [r, lv] of Object.entries(v))
+        m[r] = Math.max(m[r] ?? 0, lv);
+    STRESS_MAP.set(n, m);
+}
+const STRESS_NAMES = () => [...STRESS_MAP.keys()];
+exports.STRESS_NAMES = STRESS_NAMES;
+const UPPER = (sh, el, wr) => ({ shoulder: sh, elbow: el, wrist: wr });
+const POOL_STRESS = {
+    hpush: UPPER(2, 2, 2), hpushB: UPPER(2, 2, 2), inclinePush: UPPER(2, 2, 2), vpush: UPPER(3, 2, 2), chestIso: UPPER(2, 1, 1),
+    hpull: UPPER(2, 2, 2), vpull: UPPER(2, 2, 2), latIso: UPPER(2, 1, 1), lat: UPPER(2, 1, 1), rear: UPPER(2, 1, 1),
+    biceps: UPPER(1, 2, 2), triceps: UPPER(1, 2, 1), traps: { ...UPPER(2, 1, 2), neck: 2 }, carry: UPPER(1, 2, 2),
+    mbThrow: { ...UPPER(2, 2, 2), lowback: 1 }, olympic: { ...UPPER(2, 2, 2), lowback: 2, knee: 1 }, rotation: UPPER(1, 1, 1),
+};
+const LOWER = new Set(["squat", "squat2", "squatB", "hinge", "hingeB", "lunge", "glute", "calf"]);
+function groupStress(pools, req, r) {
+    let s = 0;
+    for (const p of pools)
+        s = Math.max(s, POOL_STRESS[p]?.[r] ?? 0);
+    if (pools.some((p) => LOWER.has(p))) {
+        const held = /\b(DB|KB|MB)\b/.test(req), bar = /\bBB\b/.test(req) && !/\b(MC|BN)\b/.test(req) || /\bHX\b/.test(req);
+        if (held || bar)
+            s = Math.max(s, { wrist: 2, elbow: 1, shoulder: bar && pools.some((p) => p.startsWith("squat") || p === "lunge") ? 2 : 1 }[r] ?? 0);
+    }
+    return s;
+}
+exports.REHAB_SAFE = {
+    shoulder: ["Pendulum Swing", "Shoulder Isometrics (flexion/extension/abduction)", "Table Slide (shoulder flexion)"],
+    elbow: ["Elbow Isometrics (flexion/extension)", "Elbow Flexion/Extension AROM", "Forearm Pronation/Supination"],
+    wrist: ["Wrist Isometrics (flexion/extension)", "Forearm Pronation/Supination"],
+    knee: ["Quad Set", "Heel Slide", "Straight Leg Raise"],
+    ankle: ["Ankle Pumps", "Ankle Alphabet"],
+    lowback: ["Pelvic Tilt", "Cat-Cow"],
+    neck: ["Chin Tuck", "Neck Isometrics"],
+    hip: ["Heel Slide", "Pelvic Tilt"],
+};
 exports.CONDITIONS = ["hypertension", "diabetes", "heart", "osteoporosis", "asthma", "pregnancy", "postpartum"];
 exports.CONDITION_LABEL = {
     hypertension: "Υπέρταση", diabetes: "Διαβήτης", heart: "Καρδιοπάθεια", osteoporosis: "Οστεοπόρωση", asthma: "Άσθμα", pregnancy: "Εγκυμοσύνη", postpartum: "Μετά τον τοκετό",
@@ -276,7 +324,7 @@ exports.ENGINE_EXERCISES = exports.GOAL_LABEL = exports.LEVEL_DB = exports.LEVEL
 exports.libraryStress = libraryStress;
 exports.generate = generate;
 const pools_1 = require("./pools");
-exports.ENGINE_VERSION = "1.2.0";
+exports.ENGINE_VERSION = "1.3.0";
 const LV = ["b", "i", "a", "e"];
 exports.LEVEL_LABEL = { b: "Αρχάριος", i: "Μέσος", a: "Προχωρημένος", e: "Ελίτ / επαγγελματίας" };
 exports.LEVEL_DB = { b: "beginner", i: "intermediate", a: "advanced", e: "elite" };
@@ -513,7 +561,18 @@ function generate({ profile: p, catalog, missing, library, variant = 0, today })
     }
     for (const list of extras.values())
         list.sort((a, b) => a.w - b.w || a.name.localeCompare(b.name));
-    const stressOf = (name, r) => { const e = lib.get(name); return e ? libraryStress(e, r) : (0, pools_1.stress)(name, r); };
+    const groupsOf = new Map();
+    for (const [pool, list] of Object.entries(pools_1.POOLS))
+        for (const x of list) {
+            const g = groupsOf.get(x.name) ?? { pools: [], req: x.req.join(" ") };
+            g.pools.push(pool);
+            groupsOf.set(x.name, g);
+        }
+    const stressOf = (name, r) => {
+        const e = lib.get(name);
+        const g = e ? { pools: e.p, req: e.r } : groupsOf.get(name);
+        return Math.max(e ? libraryStress(e, r) : (0, pools_1.stress)(name, r), g ? (0, pools_1.groupStress)(g.pools, g.req, r) : 0);
+    };
     const ruleName = (name) => lib.get(name)?.m ?? name;
     const never = new Set((p.never ?? []).map((n) => n.toLowerCase()));
     const favorites = new Set((p.favorites ?? []).map((n) => n.toLowerCase()));
@@ -526,14 +585,16 @@ function generate({ profile: p, catalog, missing, library, variant = 0, today })
         reasons.push(m(inj.status === "active" ? "{region} (ενεργός τραυματισμός): εξαιρούνται οι ασκήσεις που την καταπονούν μέτρια ή πολύ. {hint}" : "{region} (χρόνιο ή παλιό πρόβλημα): εξαιρούνται οι ασκήσεις που την καταπονούν πολύ. {hint}", undefined, { tv: { region: label, hint: REGION_HINT[inj.region] } }));
         if ((inj.pain ?? 0) >= 7)
             warnings.push(m("Πόνος {pain}/10 ({region}): πρώτα αξιολόγηση από φυσικοθεραπευτή ή γιατρό.", { pain: inj.pain }, { tv: { region: label } }));
-        for (const list of [...Object.values(pools_1.POOLS), ...extras.values()])
-            for (const x of list) {
-                if (stressOf(x.name, inj.region) >= limit && !avoid.has(x.name))
-                    avoid.set(x.name, m("{region}", undefined, { tv: { region: label } }));
-            }
+        const names = [...[...Object.values(pools_1.POOLS), ...extras.values()].flatMap((l) => l.map((x) => x.name)), ...(0, pools_1.STRESS_NAMES)()];
+        for (const n of names)
+            if (stressOf(n, inj.region) >= limit && !avoid.has(n))
+                avoid.set(n, m("{region}", undefined, { tv: { region: label } }));
     }
-    const rehab = (p.injuries ?? []).filter((i) => i.surgery && i.status !== "healed").map((i) => i.region);
-    for (const r of rehab)
+    const acute = (p.injuries ?? []).filter((i) => i.status === "active").map((i) => i.region);
+    if (acute.length)
+        reasons.push(m("Ενεργός τραυματισμός: στη θέση των ασκήσεων που εξαιρούνται μπαίνουν ήπιες ασκήσεις για την περιοχή (ισομετρικές, κινητικότητα χωρίς πόνο). Για πλήρη αποκατάσταση, δείτε το πρωτόκολλο αποκατάστασης."));
+    const rehab = (p.injuries ?? []).filter((i) => (i.surgery && i.status !== "healed") || i.status === "active").map((i) => i.region);
+    for (const r of (p.injuries ?? []).filter((i) => i.surgery && i.status !== "healed").map((i) => i.region))
         warnings.push(m("Χειρουργείο ({region}): ξεκινήστε από τη σωστή φάση του πρωτοκόλλου αποκατάστασης και περάστε σε αυτό το πρόγραμμα με έγκριση του θεράποντα.", undefined, { tv: { region: pools_1.REGION_LABEL[r] } }));
     for (const c of cond)
         for (const n of pools_1.CONDITION_AVOID[c] ?? [])
@@ -654,8 +715,8 @@ function generate({ profile: p, catalog, missing, library, variant = 0, today })
         out.push(item(pulse, "warm", { sets: 1, reps: null, rest: 0, load: null, tempo: null, duration: w, distance: null, note: "ζέσταμα, χαλαρός ρυθμός" }));
         const drills = focus === "lower" ? ["Leg Swings", "World's Greatest Stretch"] : focus === "upper" ? [tokens.has("BD") ? "Band Pull-apart" : "Arm Circles", "Scapular Wall Slide"] : ["World's Greatest Stretch", "Inchworm"];
         for (const d of drills) {
-            const n = avoid.has(d) || !exists(d) ? "Arm Circles" : d;
-            if (out.some((x) => x.ex === n))
+            const n = [d, "Arm Circles", "Cat-Cow", "Leg Swings"].find((x) => !avoid.has(x) && exists(x));
+            if (!n || out.some((x) => x.ex === n))
                 continue;
             out.push(item(n, "warm", { sets: 1, reps: n === "World's Greatest Stretch" ? "3 ανά πλευρά" : n === "Leg Swings" ? "10 ανά πόδι" : "10", rest: 0, load: null, tempo: null, duration: null, distance: null, note: "ζέσταμα" }));
         }
@@ -710,13 +771,19 @@ function generate({ profile: p, catalog, missing, library, variant = 0, today })
         const muscles = new Set();
         const warmItems = warmup(tpl.focus);
         const today = new Set(warmItems.map((x) => x.ex));
-        const filler = [["squatB", "main"], ["hpushB", "main"], ["hingeB", "sec"], ["hpull", "sec"], ["glute", "acc"], ["coreAntiExt", "core"], ["coreAntiRot", "core"]];
-        for (const [pool, role] of [...slots, ...filler]) {
+        const filler = [["squatB", "main"], ["hpushB", "main"], ["hingeB", "sec"], ["hpull", "sec"], ["glute", "acc"], ["hamCurl", "iso"], ["quadIso", "iso"],
+            ["abd", "acc"], ["calf", "iso"], ["coreAntiExt", "core"], ["coreAntiRot", "core"]];
+        const family = (pool) => pool.replace(/(B|2)$/, "");
+        const families = new Set();
+        for (const [pool, role, fill] of [...slots.map(([a, b]) => [a, b, false]), ...filler.map(([a, b]) => [a, b, true])]) {
             if (chosen.length >= n)
                 break;
+            if (fill && families.has(family(pool)))
+                continue;
             const c = choose(pool, today);
             if (!c)
                 continue;
+            families.add(family(c.pool));
             const it = item(c.name, role, dose(c.name, role), c.why);
             today.add(c.name);
             chosen.push(it);
@@ -743,6 +810,14 @@ function generate({ profile: p, catalog, missing, library, variant = 0, today })
             }
         }
         const items = [...warmItems, ...chosen];
+        for (const r of acute.slice(0, 3)) {
+            const list = pools_1.REHAB_SAFE[r].filter((n) => exists(n) && !items.some((x) => x.ex === n));
+            if (!list.length)
+                continue;
+            const n = list[di % list.length];
+            const iso = /Isometrics|Quad Set/.test(n);
+            items.push(item(n, "mob", { sets: iso ? 5 : 2, reps: iso ? null : "10-15", rest: 30, load: null, tempo: null, duration: iso ? "10″" : null, distance: null, note: "χωρίς πόνο (έως 3/10), με την έγκριση του φυσικοθεραπευτή" }, m("ήπια άσκηση για: {region}", undefined, { tv: { region: pools_1.REGION_LABEL[r] } })));
+        }
         const c = cardio(di, today);
         if (c)
             items.push(c);
@@ -1027,7 +1102,7 @@ function easierVariants(exercise, n = 3, library = []) {
     return t(t(msg.k, vars), vars);
   }
   window.ProgramEngine = {
-    version: "1.2.0",
+    version: "1.3.0",
     generate: g.generate, expandWeeks: w.expandWeeks, phaseSummary: w.phaseSummary, PHASE_LABEL: w.PHASE_LABEL,
     nextLoad: a.nextLoad, attendance: a.attendance, easierVariants: a.easierVariants,
     sanitizeProfile: pr.sanitizeProfile, GOALS: pr.GOALS, LEVELS: pr.LEVELS, DEFAULT_PROFILE: pr.DEFAULT_PROFILE,
