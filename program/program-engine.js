@@ -9,7 +9,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 "./evidence": function (module, exports, require) {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.sourceLabel = exports.SOURCES = void 0;
+exports.RULES = exports.sourceLabel = exports.SOURCES = void 0;
 exports.citedSources = citedSources;
 exports.SOURCES = {
     acsm2009: {
@@ -147,6 +147,43 @@ function citedSources(msgs) {
             seen.add(s);
     return [...seen].map((s) => exports.SOURCES[s]).filter(Boolean);
 }
+exports.RULES = [
+    { area: "Ασφάλεια και υγεία", rules: [
+            { k: "Ερωτηματολόγιο PAR-Q+: με «ναι» σε κάποια ερώτηση, πρόγραμμα μόνο με ιατρική έγκριση και χαμηλή ένταση.", src: ["parq2011"] },
+            { k: "Υπέρταση: χωρίς κράτηση αναπνοής, μέτρια ένταση, αερόβια τις περισσότερες ημέρες.", src: ["pescatello2019"] },
+            { k: "Διαβήτης τύπου 2: αερόβια και δύναμη, όχι πάνω από 2 συνεχόμενες ημέρες χωρίς άσκηση.", src: ["kanaley2022"] },
+            { k: "Οστεοπόρωση: προοδευτική δύναμη και ήπια κρούση, χωρίς κάμψη της σπονδυλικής στήλης υπό φορτίο.", src: ["beck2017"] },
+            { k: "Εγκυμοσύνη και μετά τον τοκετό: μέτρια ένταση, χωρίς ύπτια θέση μετά το 1ο τρίμηνο και χωρίς κίνδυνο πτώσης.", src: ["acog2020"] },
+            { k: "Ηλικιωμένοι: δύναμη 2-3 φορές την εβδομάδα, ισορροπία και ισχύς για πρόληψη πτώσεων.", src: ["fragala2019"] },
+            { k: "Ανήλικοι: τεχνική πρώτα, επίβλεψη, προοδευτική επιβάρυνση.", src: ["faigenbaum2009"] },
+            { k: "Τραυματισμοί: αποκλείονται οι ασκήσεις που φορτίζουν την περιοχή, ανάλογα με τον πόνο (0-10), τη διάρκεια και τις κινήσεις που πονάνε. Πόνος έως 3/10 στην άσκηση είναι αποδεκτός.", src: ["silbernagel2007", "clinical"] },
+            { k: "Κάθε άσκηση και κάθε εναλλακτική ελέγχεται ξανά για ασφάλεια σε κάθε εβδομάδα.", src: ["clinical"] },
+        ] },
+    { area: "Όγκος, συχνότητα και ένταση", rules: [
+            { k: "Εβδομαδιαία σετ ανά μεγάλη μυϊκή ομάδα ανάλογα με το επίπεδο (περίπου 6-10 αρχάριοι έως 12-20 προχωρημένοι).", src: ["schoenfeld2017", "acsm2009"] },
+            { k: "Κάθε μεγάλη μυϊκή ομάδα τουλάχιστον 2 φορές την εβδομάδα.", src: ["schoenfeld2016"] },
+            { k: "Ένταση με επαναλήψεις σε απόθεμα (RIR): 3-4 στην εκμάθηση, 1-3 στην πρόοδο. Όχι αποτυχία στις βασικές ασκήσεις.", src: ["helms2016", "refalo2023"] },
+            { k: "Διαλείμματα: 2-3 λεπτά στις βασικές ασκήσεις δύναμης, 60-90″ στις βοηθητικές.", src: ["grgic2018"] },
+            { k: "Ισορροπία ώθησης και έλξης, και μονόπλευρη άσκηση ποδιών κάθε εβδομάδα.", src: ["nsca2016"] },
+        ] },
+    { area: "Πρόοδος και περιοδισμός", rules: [
+            { k: "Γραμμική πρόοδος για αρχάριους: +1 επανάληψη ή +2,5% βάρος όταν βγαίνουν όλες οι επαναλήψεις.", src: ["acsm2009"] },
+            { k: "Κυματοειδής περιοδισμός (βαριά και ελαφριά ημέρα) για μέτριους και προχωρημένους.", src: ["rhea2002"] },
+            { k: "Αποφόρτιση κάθε 4-6 εβδομάδες. Οι βοηθητικές ασκήσεις αλλάζουν κάθε 4 εβδομάδες.", src: ["nsca2016"] },
+            { k: "Αρχικό βάρος από τεστ δύναμης (βάρος × επαναλήψεις → 1RM), με απόθεμα επαναλήψεων.", src: ["nsca2016", "helms2016"] },
+            { k: "Επανεκτίμηση κάθε 4-6 εβδομάδες και στο τέλος κάθε προγράμματος.", src: ["acsm2009", "nsca2016"] },
+        ] },
+    { area: "Αερόβια, άθλημα και πρόληψη", rules: [
+            { k: "Τουλάχιστον 150′ μέτριας ή 75′ έντονης αερόβιας άσκησης την εβδομάδα, και βήματα κάθε μέρα.", src: ["who2020", "garber2011", "paluch2022"] },
+            { k: "Ασκήσεις πρόληψης τραυματισμών για το άθλημα (π.χ. Nordic, Copenhagen, FIFA 11+).", src: ["lauersen2014", "vanderhorst2015", "haroy2019", "soligard2008"] },
+            { k: "Αγωνιστική περίοδος: −30% όγκος. Προετοιμασία: προστίθενται πλειομετρικά.", src: ["nsca2016"] },
+            { k: "Πρωτεΐνη 1,6-2,2 g/kg την ημέρα για μυϊκή μάζα και δύναμη.", src: ["jager2017"] },
+        ] },
+    { area: "Εξατομίκευση", rules: [
+            { k: "Οι ασκήσεις βαθμολογούνται από τον στόχο, το επίπεδο, τον εξοπλισμό, τους χρόνιους τραυματισμούς, τις προτιμήσεις του γυμναστηρίου και όσα μαθαίνει η μηχανή από το μέλος (αλλαγές, πόνος, στασιμότητα).", src: ["clinical"] },
+            { k: "Ο πελάτης αλλάζει άσκηση μόνο σε ίδια κίνηση και ίδια ή ευκολότερη δυσκολία. Ο προπονητής ειδοποιείται.", src: ["clinical"] },
+        ] },
+];
 
 },
 "./pools": function (module, exports, require) {
@@ -1529,6 +1566,10 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.nextLoad = nextLoad;
 exports.attendance = attendance;
 exports.easierVariants = easierVariants;
+exports.e1rm = e1rm;
+exports.loadFromTest = loadFromTest;
+exports.swapOptions = swapOptions;
+exports.learnPrefs = learnPrefs;
 const pools_1 = require("./pools");
 const range = (reps) => {
     const m = reps?.match(/^(\d+)(?:-(\d+))?/);
@@ -1597,6 +1638,78 @@ function easierVariants(exercise, n = 3, library = []) {
     const lvl = (x) => Math.min(...Object.values(pools_1.POOLS).flatMap((l) => l.filter((y) => y.name === x).map((y) => y.lvl)));
     return out.map((x, i) => ({ x, i, l: lvl(x) })).sort((a, b) => a.l - b.l || a.i - b.i).slice(0, n).map((y) => y.x);
 }
+function e1rm(kg, reps) {
+    if (!(kg > 0) || !(reps >= 1) || reps > 15)
+        return null;
+    return reps === 1 ? kg : kg * (1 + reps / 30);
+}
+function loadFromTest(test, reps, load) {
+    const max = e1rm(test.kg, test.reps);
+    const r = range(reps);
+    if (!max || !r || r.hi > 20)
+        return null;
+    const rir = load?.match(/RIR\s*(\d+)(?:-(\d+))?/);
+    const reserve = rir ? +(rir[2] ?? rir[1]) : 2;
+    const kg = max / (1 + (r.hi + reserve) / 30);
+    const step = kg > 20 ? 2.5 : 1;
+    const out = Math.round(kg / step) * step;
+    return out > 0 ? out : null;
+}
+function swapOptions(exercise, reason, library = [], n = 5) {
+    const lists = Object.values(pools_1.POOLS);
+    const inPools = (x) => lists.some((l) => l.some((y) => y.name === x));
+    const name = inPools(exercise) ? exercise : library.find((e) => e.n.toLowerCase() === exercise.toLowerCase())?.m ?? exercise;
+    const easier = reason === "hard" || reason === "pain";
+    const mine = lists.flatMap((l) => l.filter((x) => x.name === name).map((x) => x.lvl));
+    const lvl = mine.length ? Math.min(...mine) : 1;
+    const top = (x) => Math.max(...lists.flatMap((l) => l.filter((y) => y.name === x).map((y) => y.lvl)));
+    const found = new Map();
+    for (const list of lists) {
+        if (!list.some((x) => x.name === name))
+            continue;
+        list.forEach((x, i) => {
+            if (x.name === exercise || (x.name === name && name !== exercise))
+                return;
+            if ((easier ? top(x.name) : x.lvl) > lvl + (easier ? 0 : 1))
+                return;
+            const rank = (easier ? x.lvl - lvl : Math.abs(x.lvl - lvl)) * 100 + i;
+            found.set(x.name, Math.min(found.get(x.name) ?? Infinity, rank));
+        });
+    }
+    if (name !== exercise && inPools(name))
+        found.set(name, -1000);
+    return [...found.entries()].sort((a, b) => a[1] - b[1]).slice(0, n).map(([x]) => x);
+}
+function learnPrefs(x) {
+    const score = new Map();
+    const add = (name, v) => score.set(name, (score.get(name) ?? 0) + v);
+    for (const [k, v] of Object.entries(x.gym ?? {}))
+        add(k, v);
+    for (const s of x.swappedFrom ?? [])
+        add(s.name, s.reason === "pain" ? -3 : -2);
+    for (const n of x.swappedTo ?? [])
+        add(n, 1);
+    for (const n of new Set(x.pain ?? []))
+        add(n, -2);
+    for (const n of new Set(x.stalled ?? []))
+        add(n, -1);
+    for (const [k, v] of Object.entries(x.own ?? {}))
+        score.set(k, v);
+    const prefs = {};
+    for (const [k, v] of score)
+        if (v)
+            prefs[k] = Math.max(-3, Math.min(3, v));
+    const msgs = [];
+    const avoided = [...new Set([...(x.swappedFrom ?? []).map((s) => s.name), ...(x.pain ?? [])])].filter((n) => (prefs[n] ?? 0) < 0);
+    const liked = [...new Set(x.swappedTo ?? [])].filter((n) => (prefs[n] ?? 0) > 0);
+    if (avoided.length)
+        msgs.push({ k: "Από τα αποτελέσματα του μέλους: λιγότερο {list} (αλλαγή ή πόνος).", exList: { list: avoided.slice(0, 6) } });
+    if (liked.length)
+        msgs.push({ k: "Από τις επιλογές του μέλους: προτίμηση σε {list}.", exList: { list: liked.slice(0, 6) } });
+    if (x.stalled?.length)
+        msgs.push({ k: "Στασιμότητα σε {list}: προτιμάται άλλη παραλλαγή.", exList: { list: [...new Set(x.stalled)].slice(0, 6) } });
+    return { prefs, msgs };
+}
 
 }
   };
@@ -1615,12 +1728,14 @@ function easierVariants(exercise, n = 3, library = []) {
     var vars = Object.assign({}, msg.v || {});
     Object.keys(msg.tv || {}).forEach(function (k) { vars[k] = t(msg.tv[k]); });
     Object.keys(msg.ex || {}).forEach(function (k) { vars[k] = exName(msg.ex[k]); });
+    Object.keys(msg.exList || {}).forEach(function (k) { vars[k] = msg.exList[k].map(exName).join(", "); });
     return t(t(msg.k, vars), vars);
   }
   window.ProgramEngine = {
     version: "2.0.0",
     generate: g.generate, expandWeeks: w.expandWeeks, phaseSummary: w.phaseSummary, PHASE_LABEL: w.PHASE_LABEL,
     nextLoad: a.nextLoad, attendance: a.attendance, easierVariants: a.easierVariants,
+    swapOptions: a.swapOptions, e1rm: a.e1rm, loadFromTest: a.loadFromTest, learnPrefs: a.learnPrefs,
     sanitizeProfile: pr.sanitizeProfile, GOALS: pr.GOALS, LEVELS: pr.LEVELS, DEFAULT_PROFILE: pr.DEFAULT_PROFILE,
     GOAL_LABEL: g.GOAL_LABEL, LEVEL_LABEL: g.LEVEL_LABEL, EQUIPMENT: p.EQUIPMENT, REGIONS: p.REGIONS, REGION_LABEL: p.REGION_LABEL,
     CONDITIONS: p.CONDITIONS, CONDITION_LABEL: p.CONDITION_LABEL, POOL_MUSCLES: p.POOL_MUSCLES,
