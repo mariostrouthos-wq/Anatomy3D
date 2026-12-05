@@ -1,4 +1,4 @@
-/* Program engine 2.1.0: GENERATED from biofitness-app/src/lib/engine by scripts/build-engine-bundle.mjs. Do not edit by hand. */
+/* Program engine 2.2.0: GENERATED from biofitness-app/src/lib/engine by scripts/build-engine-bundle.mjs. Do not edit by hand. */
 (function () {
   var defs = {
 "./types": function (module, exports, require) {
@@ -522,7 +522,7 @@ exports.ENGINE_EXERCISES = exports.GOAL_LABEL = exports.LEVEL_DB = exports.LEVEL
 exports.libraryStress = libraryStress;
 exports.generate = generate;
 const pools_1 = require("./pools");
-exports.ENGINE_VERSION = "2.1.0";
+exports.ENGINE_VERSION = "2.2.0";
 const LV = ["b", "i", "a", "e"];
 exports.LEVEL_LABEL = { b: "Αρχάριος", i: "Μέσος", a: "Προχωρημένος", e: "Ελίτ / επαγγελματίας" };
 exports.LEVEL_DB = { b: "beginner", i: "intermediate", a: "advanced", e: "elite" };
@@ -1212,13 +1212,41 @@ function generate({ profile: p, catalog, missing, library, variant = 0, today })
     }
     if (days >= 2 && volumeGoal) {
         const { freq } = tally();
-        const once = MAJOR.filter((g) => !blocked(g) && (freq[g]?.size ?? 0) < 2 && g !== "Ώμοι");
-        checks.push({
-            status: once.length ? "warn" : "ok",
-            msg: once.length
-                ? m("Συχνότητα: {n} μεγάλες μυϊκές ομάδες δουλεύουν μόνο 1 φορά την εβδομάδα· 2 φορές δίνει περισσότερη υπερτροφία με τον ίδιο όγκο.", { n: once.length }, { src: ["schoenfeld2016"] })
-                : m("Συχνότητα: κάθε μεγάλη μυϊκή ομάδα δουλεύει τουλάχιστον 2 φορές την εβδομάδα.", undefined, { src: ["schoenfeld2016"] }),
-        });
+        const before = MAJOR.filter((g) => !blocked(g) && (freq[g]?.size ?? 0) < 2 && g !== "Ώμοι");
+        let moved = 0;
+        for (const g of before) {
+            const fp = pools_1.FOCUS_POOLS[g]?.pools ?? [], zone = pools_1.FOCUS_POOLS[g]?.zone;
+            const has = freq[g] ?? new Set();
+            const dayFor = out.map((d, i) => ({ d, i })).filter(({ i }) => !has.has(i) && (zone === "core" || T[keys[i]].focus === "full" || T[keys[i]].focus === zone))
+                .filter(({ d }) => d.items.filter((y) => strengthRoles.includes(y.role)).length < nEx + 2)
+                .sort((a, b) => a.d.items.length - b.d.items.length)[0];
+            if (!dayFor)
+                continue;
+            const today = new Set(dayFor.d.items.map((y) => y.ex));
+            const c = fp.map((pool) => choose(pool, today, 2, "iso")).find((x) => x && (pools_1.POOL_MUSCLES[x.pool] ?? [])[0] === g);
+            if (!c)
+                continue;
+            const it = item(c.name, "iso", dose(c.name, "iso"), m("2 φορές την εβδομάδα για: {group}", undefined, { tv: { group: g } }));
+            if (it.sets && it.sets > 2)
+                it.sets = 2;
+            poolOf.set(it, c.pool);
+            const at = dayFor.d.items.findIndex((y) => ROLE_ORDER[y.role] > ROLE_ORDER.iso);
+            dayFor.d.items.splice(at < 0 ? dayFor.d.items.length : at, 0, it);
+            const donor = out.flatMap((d) => d.items).filter((y) => y !== it && (pools_1.POOL_MUSCLES[poolOf.get(y)] ?? [])[0] === g && y.role !== "main" && (y.sets ?? 0) > 2).sort((a, b) => b.sets - a.sets)[0];
+            if (donor)
+                donor.sets -= 1;
+            moved++;
+        }
+        const once = moved ? MAJOR.filter((g) => !blocked(g) && (tally().freq[g]?.size ?? 0) < 2 && g !== "Ώμοι") : before;
+        if (moved && !once.length)
+            checks.push({ status: "fixed", msg: m("Συχνότητα: κάθε μεγάλη μυϊκή ομάδα δουλεύει τουλάχιστον 2 φορές την εβδομάδα (διορθώθηκε).", undefined, { src: ["schoenfeld2016"] }) });
+        else
+            checks.push({
+                status: once.length ? "warn" : "ok",
+                msg: once.length
+                    ? m("Συχνότητα: {n} μεγάλες μυϊκές ομάδες δουλεύουν μόνο 1 φορά την εβδομάδα· 2 φορές δίνει περισσότερη υπερτροφία με τον ίδιο όγκο.", { n: once.length }, { src: ["schoenfeld2016"] })
+                    : m("Συχνότητα: κάθε μεγάλη μυϊκή ομάδα δουλεύει τουλάχιστον 2 φορές την εβδομάδα.", undefined, { src: ["schoenfeld2016"] }),
+            });
     }
     {
         const PUSH = new Set(["hpush", "hpushB", "inclinePush", "vpush", "chestIso"]), PULL = new Set(["hpull", "vpull", "latIso", "rear"]);
@@ -1533,6 +1561,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.nextLoad = nextLoad;
 exports.attendance = attendance;
 exports.easierVariants = easierVariants;
+exports.readiness = readiness;
 const pools_1 = require("./pools");
 const range = (reps) => {
     const m = reps?.match(/^(\d+)(?:-(\d+))?/);
@@ -1600,6 +1629,16 @@ function easierVariants(exercise, n = 3, library = []) {
     }
     const lvl = (x) => Math.min(...Object.values(pools_1.POOLS).flatMap((l) => l.filter((y) => y.name === x).map((y) => y.lvl)));
     return out.map((x, i) => ({ x, i, l: lvl(x) })).sort((a, b) => a.l - b.l || a.i - b.i).slice(0, n).map((y) => y.x);
+}
+function readiness(r) {
+    const v = [r.sleep, r.soreness, r.energy].map((x) => Math.min(Math.max(Math.round(x) || 2, 1), 3));
+    const bad = v.filter((x) => x === 1).length, sum = v.reduce((a, b) => a + b, 0);
+    if (bad >= 2 || sum <= 4) {
+        return { level: "low", setsDelta: -1, kgFactor: 0.9, msg: { k: "Δύσκολη μέρα: ένα σετ λιγότερο σε κάθε άσκηση και περίπου 10% λιγότερο βάρος. Η προπόνηση μετράει κι έτσι.", src: ["helms2016"] } };
+    }
+    if (sum === 9)
+        return { level: "high", setsDelta: 0, kgFactor: 1, msg: { k: "Νιώθετε καλά: κάντε το πρόγραμμα όπως είναι· αν το τελευταίο σετ βγαίνει άνετα, +1 επανάληψη.", src: ["helms2016"] } };
+    return { level: "normal", setsDelta: 0, kgFactor: 1, msg: { k: "Κανονική μέρα: το πρόγραμμα όπως είναι.", src: ["helms2016"] } };
 }
 
 },
@@ -1680,9 +1719,9 @@ function warmupSets(workKg) {
     return t(t(msg.k, vars), vars);
   }
   window.ProgramEngine = {
-    version: "2.1.0",
+    version: "2.2.0",
     generate: g.generate, expandWeeks: w.expandWeeks, phaseSummary: w.phaseSummary, PHASE_LABEL: w.PHASE_LABEL,
-    nextLoad: a.nextLoad, attendance: a.attendance, easierVariants: a.easierVariants,
+    nextLoad: a.nextLoad, attendance: a.attendance, easierVariants: a.easierVariants, readiness: a.readiness,
     e1rm: rc.e1rm, sessionE1rm: rc.sessionE1rm, newRecords: rc.newRecords, recordMsg: rc.recordMsg, warmupSets: rc.warmupSets,
     sanitizeProfile: pr.sanitizeProfile, GOALS: pr.GOALS, LEVELS: pr.LEVELS, DEFAULT_PROFILE: pr.DEFAULT_PROFILE,
     GOAL_LABEL: g.GOAL_LABEL, LEVEL_LABEL: g.LEVEL_LABEL, EQUIPMENT: p.EQUIPMENT, REGIONS: p.REGIONS, REGION_LABEL: p.REGION_LABEL,

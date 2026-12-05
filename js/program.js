@@ -5,7 +5,7 @@
    Pro: η 1η ημέρα φαίνεται σε όλους· ολόκληρο το πρόγραμμα και η «Άλλη πρόταση» θέλουν Pro.
    Κείμενα: ελληνικά, και αγγλικά για τις άλλες γλώσσες (οι μεταφράσεις θα έρθουν αργότερα). */
 (function(){
-const PV=5, LANG=String((typeof window.LANG==='string'&&window.LANG)||document.documentElement.lang||'el').slice(0,2), EL=LANG==='el';
+const PV=6, LANG=String((typeof window.LANG==='string'&&window.LANG)||document.documentElement.lang||'el').slice(0,2), EL=LANG==='el';
 const btn=document.getElementById('progBtn');
 const R=()=>window.__ref;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -19,7 +19,7 @@ const UI_EN={'💪 Πρόγραμμα':'💪 Program','Πρόγραμμα προ
   'Καρδιά, πόνος στο στήθος, ζάλη ή φάρμακα για την πίεση; Τότε ρώτησε πρώτα τον γιατρό σου.':'Heart problems, chest pain, dizziness or blood pressure medication? Then ask your doctor first.',
   'Ναι, ισχύει κάτι από αυτά':'Yes, one of these applies','Έχω ιατρική έγκριση για άσκηση':'My doctor has cleared me for exercise',
   'Το πρόγραμμα είναι γενική καθοδήγηση και δεν αντικαθιστά γιατρό ή φυσικοθεραπευτή. Σταμάτα αν νιώσεις πόνο.':'The program is general guidance and does not replace a doctor or physiotherapist. Stop if you feel pain.',
-  'διάλειμμα':'rest','Φάσεις':'Phases','📝 Καταγραφή':'📝 Log','Καταγραφή προπόνησης':'Log workout','Σετ':'Set','Επαν.':'Reps','Δευτ.':'Sec','Ένιωσα πόνο':'I felt pain','✓ Αποθήκευση':'✓ Save','← Πίσω':'← Back','Οι γκρι αριθμοί είναι ο στόχος για σήμερα.':'The grey numbers are today\'s target.','Ζέσταμα πριν τα σετ':'Warm-up before your sets','Αποθηκεύτηκε. Μπράβο!':'Saved. Well done!','📈 Η πρόοδός μου':'📈 My progress','Εκτιμώμενο μέγιστο (1 επανάληψη)':'Estimated one-rep max','{n} προπονήσεις καταγεγραμμένες':'{n} workouts logged','Οι καταγραφές μένουν μόνο σε αυτή τη συσκευή.':'Your logs stay on this device only.','Ευκολότερες παραλλαγές':'Easier variants','{n} εβδομάδες · {d} ημέρες/εβδομάδα · επίπεδο: {l}':'{n} weeks · {d} days/week · level: {l}'};
+  'διάλειμμα':'rest','Φάσεις':'Phases','📝 Καταγραφή':'📝 Log','Καταγραφή προπόνησης':'Log workout','Σετ':'Set','Επαν.':'Reps','Δευτ.':'Sec','Ένιωσα πόνο':'I felt pain','✓ Αποθήκευση':'✓ Save','← Πίσω':'← Back','Οι γκρι αριθμοί είναι ο στόχος για σήμερα.':'The grey numbers are today\'s target.','Ζέσταμα πριν τα σετ':'Warm-up before your sets','Αποθηκεύτηκε. Μπράβο!':'Saved. Well done!','📈 Η πρόοδός μου':'📈 My progress','Εκτιμώμενο μέγιστο (1 επανάληψη)':'Estimated one-rep max','{n} προπονήσεις καταγεγραμμένες':'{n} workouts logged','Οι καταγραφές μένουν μόνο σε αυτή τη συσκευή.':'Your logs stay on this device only.','Ευκολότερες παραλλαγές':'Easier variants','Πιασμένο μηχάνημα; Εναλλακτικές':'Machine taken? Alternatives','{n} εβδομάδες · {d} ημέρες/εβδομάδα · επίπεδο: {l}':'{n} weeks · {d} days/week · level: {l}'};
 const LETTER={'Α':'A','Β':'B','Γ':'C','Δ':'D','Ε':'E','ΣΤ':'F'};
 const D=()=>window.PROGRAM_DATA, E=()=>window.ProgramEngine;
 function tr(k,v){ if(k==null) return ''; let s=k;
@@ -207,6 +207,7 @@ function logView(el,week,i){ const X=E(), d=S.weeks[week-1].days[i], L=logs();
       ${Array.from({length:n},(_,s)=>{ const p=last&&last.sets[s]; return `<span>${s+1}</span>${box(`kg:${k}:${s}`,aim!=null?aim:p&&p.kg,'kg '+(s+1))}${box(`${timed?'sec':'reps'}:${k}:${s}`,timed?(p&&p.secs)||(String(x.duration).match(/\d+/)||[''])[0]:(p&&p.reps)||(String(x.reps).match(/\d+/)||[''])[0],(timed?tr('Δευτ.'):tr('Επαν.'))+' '+(s+1))}`; }).join('')}</div>
       ${t?`<p class="prog-tip${t.action==='pain'||t.action==='down'?' warn':''}">💡 ${esc(msg(t.msg))}</p>`:''}
       ${easy.length?`<p class="prog-m">${esc(tr('Ευκολότερες παραλλαγές'))}: ${easy.map(n=>esc(exName(n))).join(', ')}</p>`:''}
+      ${easy.length?'':(()=>{ const sw=X.easierVariants(x.ex,3,D().library); return sw.length?`<details class="prog-m"><summary>🔁 ${esc(tr('Πιασμένο μηχάνημα; Εναλλακτικές'))}</summary>${sw.map(n=>esc(exName(n))).join(' · ')}</details>`:''; })()}
       <label class="prog-c"><input type="checkbox" name="pain:${k}">${esc(tr('Ένιωσα πόνο'))}</label></section>`; }).join('')}
    <button class="vb prog-go" type="submit">${esc(tr('✓ Αποθήκευση'))}</button></form>
    <p class="rhb-d">${esc(tr('Οι καταγραφές μένουν μόνο σε αυτή τη συσκευή.'))}</p></div>`;
