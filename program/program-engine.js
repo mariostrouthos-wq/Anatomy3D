@@ -1,4 +1,4 @@
-/* Program engine 2.0.0: GENERATED from biofitness-app/src/lib/engine by scripts/build-engine-bundle.mjs. Do not edit by hand. */
+/* Program engine 2.1.0: GENERATED from biofitness-app/src/lib/engine by scripts/build-engine-bundle.mjs. Do not edit by hand. */
 (function () {
   var defs = {
 "./types": function (module, exports, require) {
@@ -522,7 +522,7 @@ exports.ENGINE_EXERCISES = exports.GOAL_LABEL = exports.LEVEL_DB = exports.LEVEL
 exports.libraryStress = libraryStress;
 exports.generate = generate;
 const pools_1 = require("./pools");
-exports.ENGINE_VERSION = "2.0.0";
+exports.ENGINE_VERSION = "2.1.0";
 const LV = ["b", "i", "a", "e"];
 exports.LEVEL_LABEL = { b: "Αρχάριος", i: "Μέσος", a: "Προχωρημένος", e: "Ελίτ / επαγγελματίας" };
 exports.LEVEL_DB = { b: "beginner", i: "intermediate", a: "advanced", e: "elite" };
@@ -745,8 +745,11 @@ function generate({ profile: p, catalog, missing, library, variant = 0, today })
     const curated = new Set(Object.values(pools_1.POOLS).flatMap((l) => l.map((x) => x.name.toLowerCase())));
     const lib = new Map();
     const extras = new Map();
+    const TECHNIQUE = /\((?:[^)]*, )?(?:3-Second Eccentric|Paused|1½ Reps|Partial Range|Isometric Hold)\)\s*$/;
     for (const e of library ?? []) {
         if (curated.has(e.n.toLowerCase()) || lib.has(e.n))
+            continue;
+        if (li === 0 && TECHNIQUE.test(e.n))
             continue;
         lib.set(e.n, e);
         for (const pool of e.p) {
@@ -1164,7 +1167,8 @@ function generate({ profile: p, catalog, missing, library, variant = 0, today })
                 const v = sets[g] ?? 0;
                 const own = out.flatMap((d) => d.items).filter((x) => (pools_1.POOL_MUSCLES[poolOf.get(x)] ?? [])[0] === g && x.sets);
                 if (v < lo) {
-                    const x = own.filter((y) => y.sets < (y.role === "main" ? 5 : 4)).sort((a, b) => a.sets - b.sets)[0];
+                    const cap = (y) => (gentle ? 3 : (y.role === "main" ? 4 : 3) + (li > 0 ? 1 : 0));
+                    const x = own.filter((y) => y.sets < cap(y)).sort((a, b) => a.sets - b.sets)[0];
                     if (x) {
                         x.sets += 1;
                         fixedUp++;
@@ -1220,7 +1224,7 @@ function generate({ profile: p, catalog, missing, library, variant = 0, today })
         const PUSH = new Set(["hpush", "hpushB", "inclinePush", "vpush", "chestIso"]), PULL = new Set(["hpull", "vpull", "latIso", "rear"]);
         const count = (set) => out.flatMap((d) => d.items).filter((x) => set.has(poolOf.get(x) ?? "") && x.sets).reduce((a, x) => a + x.sets, 0);
         let push = count(PUSH), pull = count(PULL), added = 0;
-        for (const d of out) {
+        for (const d of [...out].sort((a, b) => a.items.length - b.items.length)) {
             if (pull >= push || added >= 2)
                 break;
             if (!d.items.some((x) => PUSH.has(poolOf.get(x) ?? "")))
@@ -1257,7 +1261,7 @@ function generate({ profile: p, catalog, missing, library, variant = 0, today })
         const isUni = (x) => UNI_LEG.has(ruleName(x.ex)) || /single-leg|one-leg|split|lunge|step-up/i.test(x.ex);
         let uni = out.some((d) => d.items.some(isUni)), added = false;
         if (!uni)
-            for (const d of out) {
+            for (const d of [...out].sort((a, b) => a.items.length - b.items.length)) {
                 if (!d.items.some((x) => ["squat", "squat2", "squatB", "hinge", "hingeB", "glute"].includes(poolOf.get(x) ?? "")))
                     continue;
                 const today = new Set(d.items.map((x) => x.ex));
@@ -1598,6 +1602,64 @@ function easierVariants(exercise, n = 3, library = []) {
     return out.map((x, i) => ({ x, i, l: lvl(x) })).sort((a, b) => a.l - b.l || a.i - b.i).slice(0, n).map((y) => y.x);
 }
 
+},
+"./records": function (module, exports, require) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.e1rm = e1rm;
+exports.sessionE1rm = sessionE1rm;
+exports.newRecords = newRecords;
+exports.recordMsg = recordMsg;
+exports.warmupSets = warmupSets;
+function e1rm(kg, reps) {
+    if (!kg || !reps || reps < 1 || reps > 12)
+        return null;
+    const v = reps === 1 ? kg : kg * (1 + reps / 30);
+    return Math.round(v * 2) / 2;
+}
+function sessionE1rm(sets) {
+    const v = sets.map((s) => e1rm(s.kg, s.reps)).filter((x) => x != null);
+    return v.length ? Math.max(...v) : null;
+}
+function newRecords(history) {
+    const [last, ...older] = history;
+    if (!last || !older.length)
+        return [];
+    const out = [];
+    const maxOf = (list, f) => {
+        const v = list.flatMap((x) => x.sets.map(f)).filter((n) => n != null && n > 0);
+        return v.length ? Math.max(...v) : null;
+    };
+    const kg = maxOf([last], (s) => s.kg), kgBefore = maxOf(older, (s) => s.kg);
+    if (kg && kgBefore && kg > kgBefore)
+        out.push({ kind: "kg", value: kg, before: kgBefore });
+    const est = sessionE1rm(last.sets), estBefore = maxOf(older, (s) => e1rm(s.kg, s.reps));
+    if (!out.length && est && estBefore && est > estBefore)
+        out.push({ kind: "e1rm", value: est, before: estBefore });
+    if (!kg) {
+        const reps = maxOf([last], (s) => (s.kg ? null : s.reps)), repsBefore = maxOf(older, (s) => (s.kg ? null : s.reps));
+        if (reps && repsBefore && reps > repsBefore)
+            out.push({ kind: "reps", value: reps, before: repsBefore });
+    }
+    return out;
+}
+function recordMsg(r) {
+    if (r.kind === "kg")
+        return { k: "Νέο ρεκόρ: {value} kg (πριν {before} kg)", v: { value: r.value, before: r.before ?? 0 } };
+    if (r.kind === "e1rm")
+        return { k: "Νέο ρεκόρ δύναμης: εκτιμώμενο μέγιστο {value} kg (πριν {before} kg)", v: { value: r.value, before: r.before ?? 0 } };
+    return { k: "Νέο ρεκόρ: {value} επαναλήψεις (πριν {before})", v: { value: r.value, before: r.before ?? 0 } };
+}
+function warmupSets(workKg) {
+    if (!workKg || workKg < 20)
+        return [];
+    const r = (x) => Math.round(x / 2.5) * 2.5;
+    const steps = workKg >= 60
+        ? [{ kg: r(workKg * 0.4), reps: 8 }, { kg: r(workKg * 0.6), reps: 5 }, { kg: r(workKg * 0.8), reps: 3 }]
+        : [{ kg: r(workKg * 0.5), reps: 8 }, { kg: r(workKg * 0.75), reps: 4 }];
+    return steps.filter((s, i) => s.kg > 0 && s.kg < workKg && (i === 0 || s.kg > steps[i - 1].kg));
+}
+
 }
   };
   var cache = {};
@@ -1608,7 +1670,7 @@ function easierVariants(exercise, n = 3, library = []) {
     defs[key](module, module.exports, req);
     return module.exports;
   }
-  var g = req("./generate"), w = req("./weeks"), a = req("./adjust"), p = req("./pools"), pr = req("./profile"), ev = req("./evidence");
+  var g = req("./generate"), w = req("./weeks"), a = req("./adjust"), rc = req("./records"), p = req("./pools"), pr = req("./profile"), ev = req("./evidence");
   /** Text of an engine message. t(greek, vars) translates a Greek sentence; exName gives an exercise's display name. */
   function render(msg, t, exName) {
     exName = exName || function (n) { return n; };
@@ -1618,9 +1680,10 @@ function easierVariants(exercise, n = 3, library = []) {
     return t(t(msg.k, vars), vars);
   }
   window.ProgramEngine = {
-    version: "2.0.0",
+    version: "2.1.0",
     generate: g.generate, expandWeeks: w.expandWeeks, phaseSummary: w.phaseSummary, PHASE_LABEL: w.PHASE_LABEL,
     nextLoad: a.nextLoad, attendance: a.attendance, easierVariants: a.easierVariants,
+    e1rm: rc.e1rm, sessionE1rm: rc.sessionE1rm, newRecords: rc.newRecords, recordMsg: rc.recordMsg, warmupSets: rc.warmupSets,
     sanitizeProfile: pr.sanitizeProfile, GOALS: pr.GOALS, LEVELS: pr.LEVELS, DEFAULT_PROFILE: pr.DEFAULT_PROFILE,
     GOAL_LABEL: g.GOAL_LABEL, LEVEL_LABEL: g.LEVEL_LABEL, EQUIPMENT: p.EQUIPMENT, REGIONS: p.REGIONS, REGION_LABEL: p.REGION_LABEL,
     CONDITIONS: p.CONDITIONS, CONDITION_LABEL: p.CONDITION_LABEL, POOL_MUSCLES: p.POOL_MUSCLES,
