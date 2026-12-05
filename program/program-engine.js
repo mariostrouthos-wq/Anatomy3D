@@ -1,4 +1,4 @@
-/* Program engine 1.3.0: GENERATED from biofitness-app/src/lib/engine by scripts/build-engine-bundle.mjs. Do not edit by hand. */
+/* Program engine 2.0.0: GENERATED from biofitness-app/src/lib/engine by scripts/build-engine-bundle.mjs. Do not edit by hand. */
 (function () {
   var defs = {
 "./types": function (module, exports, require) {
@@ -6,10 +6,153 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 
 },
+"./evidence": function (module, exports, require) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.sourceLabel = exports.SOURCES = void 0;
+exports.citedSources = citedSources;
+exports.SOURCES = {
+    acsm2009: {
+        id: "acsm2009", short: "ACSM 2009", grade: "A",
+        cite: "American College of Sports Medicine. Progression models in resistance training for healthy adults. Med Sci Sports Exerc. 2009;41(3):687-708.",
+        url: "https://doi.org/10.1249/MSS.0b013e3181915670",
+    },
+    garber2011: {
+        id: "garber2011", short: "ACSM 2011", grade: "A",
+        cite: "Garber CE, et al. Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults. Med Sci Sports Exerc. 2011;43(7):1334-59.",
+        url: "https://doi.org/10.1249/MSS.0b013e318213fefb",
+    },
+    who2020: {
+        id: "who2020", short: "WHO 2020", grade: "A",
+        cite: "Bull FC, et al. World Health Organization 2020 guidelines on physical activity and sedentary behaviour. Br J Sports Med. 2020;54(24):1451-62.",
+        url: "https://doi.org/10.1136/bjsports-2020-102955",
+    },
+    nsca2016: {
+        id: "nsca2016", short: "NSCA 2016", grade: "C",
+        cite: "Haff GG, Triplett NT, eds. Essentials of Strength Training and Conditioning. 4th ed. NSCA / Human Kinetics; 2016.",
+        url: "https://www.nsca.com/education/books/essentials-of-strength-training-and-conditioning/",
+    },
+    schoenfeld2017: {
+        id: "schoenfeld2017", short: "Schoenfeld 2017", grade: "A",
+        cite: "Schoenfeld BJ, Ogborn D, Krieger JW. Dose-response relationship between weekly resistance training volume and increases in muscle mass: a systematic review and meta-analysis. J Sports Sci. 2017;35(11):1073-82.",
+        url: "https://doi.org/10.1080/02640414.2016.1210197",
+    },
+    schoenfeld2016: {
+        id: "schoenfeld2016", short: "Schoenfeld 2016", grade: "A",
+        cite: "Schoenfeld BJ, Ogborn D, Krieger JW. Effects of resistance training frequency on measures of muscle hypertrophy: a systematic review and meta-analysis. Sports Med. 2016;46(11):1689-97.",
+        url: "https://doi.org/10.1007/s40279-016-0543-8",
+    },
+    refalo2023: {
+        id: "refalo2023", short: "Refalo 2023", grade: "A",
+        cite: "Refalo MC, et al. Influence of resistance training proximity-to-failure on skeletal muscle hypertrophy: a systematic review with meta-analysis. Sports Med. 2023;53(3):649-65.",
+        url: "https://doi.org/10.1007/s40279-022-01784-y",
+    },
+    helms2016: {
+        id: "helms2016", short: "Helms 2016", grade: "C",
+        cite: "Helms ER, et al. Application of the repetitions in reserve-based rating of perceived exertion scale for resistance training. Strength Cond J. 2016;38(4):42-9.",
+        url: "https://doi.org/10.1519/SSC.0000000000000218",
+    },
+    grgic2018: {
+        id: "grgic2018", short: "Grgic 2018", grade: "A",
+        cite: "Grgic J, et al. Effects of rest interval duration in resistance training on measures of muscular strength: a systematic review. Sports Med. 2018;48(1):137-51.",
+        url: "https://doi.org/10.1007/s40279-017-0788-x",
+    },
+    rhea2002: {
+        id: "rhea2002", short: "Rhea 2002", grade: "B",
+        cite: "Rhea MR, et al. A comparison of linear and daily undulating periodized programs with equated volume and intensity for strength. J Strength Cond Res. 2002;16(2):250-5.",
+        url: "https://pubmed.ncbi.nlm.nih.gov/11991778/",
+    },
+    parq2011: {
+        id: "parq2011", short: "PAR-Q+ 2011", grade: "A",
+        cite: "Warburton DER, et al. The Physical Activity Readiness Questionnaire for Everyone (PAR-Q+) and electronic Physical Activity Readiness Medical Examination (ePARmed-X+). Health Fit J Can. 2011;4(2):3-23.",
+        url: "https://hfjc.library.ubc.ca/index.php/HFJC/article/view/103",
+    },
+    pescatello2019: {
+        id: "pescatello2019", short: "ACSM 2019 (υπέρταση)", grade: "A",
+        cite: "Pescatello LS, et al. Physical activity to prevent and treat hypertension: a systematic review. Med Sci Sports Exerc. 2019;51(6):1314-23.",
+        url: "https://doi.org/10.1249/MSS.0000000000001943",
+    },
+    kanaley2022: {
+        id: "kanaley2022", short: "ACSM 2022 (διαβήτης)", grade: "A",
+        cite: "Kanaley JA, et al. Exercise/physical activity in individuals with type 2 diabetes: a consensus statement from the American College of Sports Medicine. Med Sci Sports Exerc. 2022;54(2):353-68.",
+        url: "https://doi.org/10.1249/MSS.0000000000002800",
+    },
+    acog2020: {
+        id: "acog2020", short: "ACOG 2020", grade: "A",
+        cite: "American College of Obstetricians and Gynecologists. Physical activity and exercise during pregnancy and the postpartum period. Committee Opinion No. 804. Obstet Gynecol. 2020;135(4):e178-88.",
+        url: "https://doi.org/10.1097/AOG.0000000000003772",
+    },
+    beck2017: {
+        id: "beck2017", short: "ESSA 2017 (οστεοπόρωση)", grade: "A",
+        cite: "Beck BR, et al. Exercise and Sports Science Australia (ESSA) position statement on exercise prescription for the prevention and management of osteoporosis. J Sci Med Sport. 2017;20(5):438-45.",
+        url: "https://doi.org/10.1016/j.jsams.2016.10.001",
+    },
+    fragala2019: {
+        id: "fragala2019", short: "NSCA 2019 (ηλικιωμένοι)", grade: "A",
+        cite: "Fragala MS, et al. Resistance training for older adults: position statement from the National Strength and Conditioning Association. J Strength Cond Res. 2019;33(8):2019-52.",
+        url: "https://doi.org/10.1519/JSC.0000000000003230",
+    },
+    faigenbaum2009: {
+        id: "faigenbaum2009", short: "NSCA 2009 (νέοι)", grade: "A",
+        cite: "Faigenbaum AD, et al. Youth resistance training: updated position statement paper from the National Strength and Conditioning Association. J Strength Cond Res. 2009;23(5 Suppl):S60-79.",
+        url: "https://doi.org/10.1519/JSC.0b013e31819df407",
+    },
+    silbernagel2007: {
+        id: "silbernagel2007", short: "Silbernagel 2007", grade: "B",
+        cite: "Silbernagel KG, et al. Continued sporting activity, using a pain-monitoring model, during rehabilitation in patients with Achilles tendinopathy: a randomized controlled study. Am J Sports Med. 2007;35(6):897-906.",
+        url: "https://doi.org/10.1177/0363546506298279",
+    },
+    lauersen2014: {
+        id: "lauersen2014", short: "Lauersen 2014", grade: "A",
+        cite: "Lauersen JB, Bertelsen DM, Andersen LB. The effectiveness of exercise interventions to prevent sports injuries: a systematic review and meta-analysis of randomised controlled trials. Br J Sports Med. 2014;48(11):871-7.",
+        url: "https://doi.org/10.1136/bjsports-2013-092538",
+    },
+    vanderhorst2015: {
+        id: "vanderhorst2015", short: "van der Horst 2015", grade: "B",
+        cite: "van der Horst N, et al. The preventive effect of the Nordic hamstring exercise on hamstring injuries in amateur soccer players: a randomized controlled trial. Am J Sports Med. 2015;43(6):1316-23.",
+        url: "https://doi.org/10.1177/0363546515574057",
+    },
+    haroy2019: {
+        id: "haroy2019", short: "Harøy 2019", grade: "B",
+        cite: "Harøy J, et al. The Adductor Strengthening Programme prevents groin problems among male football players: a cluster-randomised controlled trial. Br J Sports Med. 2019;53(3):150-7.",
+        url: "https://doi.org/10.1136/bjsports-2017-098937",
+    },
+    soligard2008: {
+        id: "soligard2008", short: "FIFA 11+ 2008", grade: "B",
+        cite: "Soligard T, et al. Comprehensive warm-up programme to prevent injuries in young female footballers: cluster randomised controlled trial. BMJ. 2008;337:a2469.",
+        url: "https://doi.org/10.1136/bmj.a2469",
+    },
+    paluch2022: {
+        id: "paluch2022", short: "Paluch 2022 (βήματα)", grade: "A",
+        cite: "Paluch AE, et al. Daily steps and all-cause mortality: a meta-analysis of 15 international cohorts. Lancet Public Health. 2022;7(3):e219-28.",
+        url: "https://doi.org/10.1016/S2468-2667(21)00302-9",
+    },
+    jager2017: {
+        id: "jager2017", short: "ISSN 2017 (πρωτεΐνη)", grade: "A",
+        cite: "Jäger R, et al. International Society of Sports Nutrition position stand: protein and exercise. J Int Soc Sports Nutr. 2017;14:20.",
+        url: "https://doi.org/10.1186/s12970-017-0177-8",
+    },
+    clinical: {
+        id: "clinical", short: "Κλινική κρίση", grade: "C",
+        cite: "Κλινική κρίση φυσικοθεραπευτή/προπονητή (εμβιομηχανική φόρτιση των αρθρώσεων), χωρίς άμεση ερευνητική μέτρηση.",
+        url: "",
+    },
+};
+const sourceLabel = (ids) => (ids ?? []).map((i) => exports.SOURCES[i]?.short).filter(Boolean).join(", ");
+exports.sourceLabel = sourceLabel;
+function citedSources(msgs) {
+    const seen = new Set();
+    for (const m of msgs)
+        for (const s of m.src ?? [])
+            seen.add(s);
+    return [...seen].map((s) => exports.SOURCES[s]).filter(Boolean);
+}
+
+},
 "./pools": function (module, exports, require) {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.CONDITION_AVOID = exports.CONDITION_LABEL = exports.CONDITIONS = exports.REHAB_SAFE = exports.STRESS_NAMES = exports.OTHER_STRESS = exports.stress = exports.REGION_LABEL = exports.REGIONS = exports.POOL_MUSCLES = exports.FALLBACK = exports.POOLS = exports.EQUIPMENT = exports.ALL_TOKENS = void 0;
+exports.sportOf = exports.SPORTS = exports.FOCUS = exports.FOCUS_POOLS = exports.MOVE_LABEL = exports.MOVES = exports.MOVE_POOLS = exports.CONDITION_AVOID = exports.CONDITION_LABEL = exports.CONDITIONS = exports.REHAB_SAFE = exports.STRESS_NAMES = exports.OTHER_STRESS = exports.stress = exports.REGION_LABEL = exports.REGIONS = exports.POOL_MUSCLES = exports.FALLBACK = exports.POOLS = exports.EQUIPMENT = exports.ALL_TOKENS = void 0;
 exports.groupStress = groupStress;
 exports.ALL_TOKENS = "BB RACK DB BN MC CB KB BD PU DP BOX MB SL HX GHD CARDIO WHEEL BALL LM CONE LAD ROPE TRX BW YOKE".split(" ");
 exports.EQUIPMENT = {
@@ -242,6 +385,56 @@ exports.CONDITION_AVOID = {
     heart: [...HIGH_IMPACT, ...OLYMPIC],
     hypertension: ["Hollow Hold", "Wall Sit"],
 };
+exports.MOVE_POOLS = {
+    overhead: ["vpush", "lat"],
+    press: ["hpush", "hpushB", "inclinePush", "vpush", "chestIso", "triceps", "mbThrow"],
+    pull: ["hpull", "vpull", "latIso", "rear", "biceps", "traps"],
+    grip: ["carry", "biceps", "traps", "olympic", "hpull", "vpull"],
+    squat: ["squat", "squat2", "squatB", "lunge", "quadIso", "jumpV", "jumpH"],
+    hinge: ["hinge", "hingeB", "olympic", "glute"],
+    impact: ["jumpV", "jumpH", "olympic"],
+    flexion: ["coreFlex"],
+    rotation: ["rotation", "coreAntiRot"],
+};
+exports.MOVES = Object.keys(exports.MOVE_POOLS);
+exports.MOVE_LABEL = {
+    overhead: "Πάνω από το κεφάλι", press: "Ώθηση / πιέσεις", pull: "Έλξη / κωπηλατικές", grip: "Κράτημα βάρους στο χέρι", squat: "Κάθισμα / λάκτισμα",
+    hinge: "Κάμψη ισχίου (άρσεις)", impact: "Άλματα / κρούση", flexion: "Κάμψη κορμού (κοιλιακοί)", rotation: "Στροφή κορμού",
+};
+exports.FOCUS_POOLS = {
+    "Γλουτοί": { pools: ["glute", "abd"], zone: "lower" },
+    "Οπίσθιοι μηριαίοι": { pools: ["hamCurl", "hinge"], zone: "lower" },
+    "Τετρακέφαλοι": { pools: ["quadIso", "lunge"], zone: "lower" },
+    "Γάμπες": { pools: ["calf"], zone: "lower" },
+    "Στήθος": { pools: ["chestIso", "inclinePush"], zone: "upper" },
+    "Πλάτη": { pools: ["latIso", "vpull", "hpull"], zone: "upper" },
+    "Ώμοι": { pools: ["lat", "rear"], zone: "upper" },
+    "Δικέφαλα": { pools: ["biceps"], zone: "upper" },
+    "Τρικέφαλα": { pools: ["triceps"], zone: "upper" },
+    "Κοιλιακοί": { pools: ["coreFlex", "coreAntiExt"], zone: "core" },
+};
+exports.FOCUS = Object.keys(exports.FOCUS_POOLS);
+exports.SPORTS = {
+    football: { label: "Ποδόσφαιρο", words: /ποδοσφ|football|soccer|futsal/i, slots: [["hamCurl", "iso"], ["coreAntiRot", "core"], ["jumpH", "plyo"]],
+        why: "Ποδόσφαιρο: Nordic για τους οπίσθιους μηριαίους, προσαγωγοί (Copenhagen) και πλάγια άλματα, που μειώνουν τους τραυματισμούς.", src: ["vanderhorst2015", "haroy2019", "soligard2008"] },
+    basketball: { label: "Μπάσκετ", words: /μπασκετ|καλαθοσφ|basket/i, slots: [["jumpV", "plyo"], ["calf", "iso"], ["lunge", "acc"]],
+        why: "Μπάσκετ: κατακόρυφα άλματα, γάμπες και μονοποδικές ασκήσεις για προσγειώσεις και αλλαγές κατεύθυνσης.", src: ["lauersen2014", "nsca2016"] },
+    volleyball: { label: "Βόλεϊ", words: /βολε|πετοσφ|volley/i, slots: [["jumpV", "plyo"], ["rear", "iso"], ["calf", "iso"]],
+        why: "Βόλεϊ: άλματα, οπίσθιοι δελτοειδείς και περιστροφικοί του ώμου για το κάρφωμα, γάμπες για τις προσγειώσεις.", src: ["lauersen2014", "nsca2016"] },
+    running: { label: "Τρέξιμο", words: /τρεξ|δρομ|μαραθ|run|jog|triath/i, slots: [["calf", "iso"], ["abd", "acc"], ["lunge", "acc"]],
+        why: "Τρέξιμο: γάμπες, απαγωγοί ισχίου και μονοποδικές ασκήσεις δύναμης, για οικονομία τρεξίματος και λιγότερους τραυματισμούς.", src: ["lauersen2014", "nsca2016"] },
+    swimming: { label: "Κολύμβηση", words: /κολυμβ|swim/i, slots: [["rear", "iso"], ["vpull", "acc"], ["coreAntiExt", "core"]],
+        why: "Κολύμβηση: έλξεις, οπίσθιος ώμος και σταθερότητα κορμού, για ισορροπία με τους έσω στροφείς του ώμου.", src: ["nsca2016"] },
+    racket: { label: "Τένις / ρακέτα", words: /τενις|tenn|padel|παντελ|squash|badminton|ρακετ/i, slots: [["rotation", "core"], ["rear", "iso"], ["jumpH", "plyo"]],
+        why: "Τένις/ρακέτα: στροφή κορμού, οπίσθιος ώμος και πλάγιες κινήσεις.", src: ["nsca2016"] },
+    combat: { label: "Πολεμικές τέχνες", words: /πολεμικ|πυγμ|μποξ|box|mma|καρατε|karate|judo|τζουντο|ταεκβο|taekwon|παλη|wrestl|kick/i, slots: [["rotation", "core"], ["carry", "core"], ["mbThrow", "power"]],
+        why: "Πολεμικές τέχνες: ισχύς από τον κορμό, ρίψεις και κράτημα.", src: ["nsca2016"] },
+    cycling: { label: "Ποδηλασία", words: /ποδηλ|cycl|bike|spinning/i, slots: [["hinge", "acc"], ["coreAntiExt", "core"], ["glute", "acc"]],
+        why: "Ποδηλασία: γλουτοί, οπίσθιοι και κορμός, για ισορροπία με τους τετρακέφαλους και τη στάση στο ποδήλατο.", src: ["nsca2016"] },
+};
+const plain = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const sportOf = (s) => (s ? Object.keys(exports.SPORTS).find((k) => exports.SPORTS[k].words.test(plain(s))) ?? null : null);
+exports.sportOf = sportOf;
 
 },
 "./profile": function (module, exports, require) {
@@ -271,7 +464,10 @@ function sanitizeProfile(raw) {
         const region = oneOf(i.region, pools_1.REGIONS);
         const status = oneOf(i.status, ["active", "chronic", "healed"]);
         if (region && status && !injuries.some((j) => j.region === region))
-            injuries.push({ region, status, surgery: i.surgery === true, pain: numOr(i.pain, 0, 10) });
+            injuries.push({
+                region, status, surgery: i.surgery === true, pain: numOr(i.pain, 0, 10), weeks: numOr(i.weeks, 0, 520),
+                moves: (Array.isArray(i.moves) ? i.moves : []).filter((v) => pools_1.MOVES.includes(v)),
+            });
     }
     return {
         sex: oneOf(r.sex, ["m", "f"]),
@@ -299,6 +495,8 @@ function sanitizeProfile(raw) {
         never: names(r.never),
         favorites: names(r.favorites),
         style: oneOf(r.style, ["normal", "supersets", "circuit"]) ?? "normal",
+        focus: (Array.isArray(r.focus) ? r.focus : []).filter((f) => pools_1.FOCUS.includes(f)).slice(0, 4),
+        prefs: Object.fromEntries(Object.entries(obj(r.prefs)).map(([k, v]) => [String(k).slice(0, 80), numOr(v, -3, 3) ?? 0]).filter(([, v]) => v !== 0).slice(0, 200)),
     };
 }
 const HEALTH_KEYS = ["injuries", "conditions", "parq_yes", "cleared"];
@@ -324,7 +522,7 @@ exports.ENGINE_EXERCISES = exports.GOAL_LABEL = exports.LEVEL_DB = exports.LEVEL
 exports.libraryStress = libraryStress;
 exports.generate = generate;
 const pools_1 = require("./pools");
-exports.ENGINE_VERSION = "1.3.0";
+exports.ENGINE_VERSION = "2.0.0";
 const LV = ["b", "i", "a", "e"];
 exports.LEVEL_LABEL = { b: "Αρχάριος", i: "Μέσος", a: "Προχωρημένος", e: "Ελίτ / επαγγελματίας" };
 exports.LEVEL_DB = { b: "beginner", i: "intermediate", a: "advanced", e: "elite" };
@@ -576,19 +774,57 @@ function generate({ profile: p, catalog, missing, library, variant = 0, today })
     const ruleName = (name) => lib.get(name)?.m ?? name;
     const never = new Set((p.never ?? []).map((n) => n.toLowerCase()));
     const favorites = new Set((p.favorites ?? []).map((n) => n.toLowerCase()));
+    const prefs = new Map(Object.entries(p.prefs ?? {}).map(([k, v]) => [k.toLowerCase(), Math.max(-3, Math.min(3, v))]));
+    const OTHER_MOVES = {
+        "Rowing Machine": ["pull", "grip"], "Air Bike": ["press", "pull", "grip"], Plank: ["press"], "Side Plank": ["press"], "Knee Plank": ["press"], "Bear Crawl": ["press"],
+        "Mountain Climber": ["press"], Burpee: ["press", "impact"], Inchworm: ["press"], "Arm Circles": ["overhead"], "Scapular Wall Slide": ["overhead"], "Battle Rope Waves": ["grip"],
+        "Jump Rope": ["impact"], "Treadmill Run": ["impact"], "High Knees": ["impact"], "Jumping Jacks": ["impact"], "Copenhagen Plank": ["press"], "Ab Wheel Rollout": ["press", "flexion"],
+        "Farmer's Walk": ["grip"], "Suitcase Carry": ["grip"],
+    };
+    const movesOf = (name) => {
+        const e = lib.get(name);
+        const g = e ? { pools: e.p, req: e.r } : groupsOf.get(name);
+        const out = new Set(OTHER_MOVES[e?.m ?? name] ?? []);
+        for (const [mv, pools] of Object.entries(pools_1.MOVE_POOLS))
+            if (g?.pools.some((x) => pools.includes(x)))
+                out.add(mv);
+        const f = e?.f ?? "";
+        if (f.includes("J"))
+            out.add("impact");
+        if (f.includes("O"))
+            out.add("overhead");
+        if (f.includes("F"))
+            out.add("flexion");
+        if (g && /\b(DB|KB|MB)\b/.test(g.req))
+            out.add("grip");
+        return out;
+    };
     const avoid = new Map();
     for (const inj of p.injuries ?? []) {
         if (inj.status === "healed" && !inj.surgery)
             continue;
-        const limit = inj.status === "active" ? ((inj.pain ?? 0) >= 7 ? 1 : 2) : 3;
+        const pain = inj.pain ?? null;
+        const moves = new Set(inj.moves ?? []);
+        const active = inj.status === "active";
+        const limit = active ? ((pain ?? 0) >= 7 ? 1 : moves.size && pain !== null && pain <= 3 ? 3 : 2) : 3;
+        const moveLimit = active ? 1 : 2;
         const label = pools_1.REGION_LABEL[inj.region];
-        reasons.push(m(inj.status === "active" ? "{region} (ενεργός τραυματισμός): εξαιρούνται οι ασκήσεις που την καταπονούν μέτρια ή πολύ. {hint}" : "{region} (χρόνιο ή παλιό πρόβλημα): εξαιρούνται οι ασκήσεις που την καταπονούν πολύ. {hint}", undefined, { tv: { region: label, hint: REGION_HINT[inj.region] } }));
-        if ((inj.pain ?? 0) >= 7)
-            warnings.push(m("Πόνος {pain}/10 ({region}): πρώτα αξιολόγηση από φυσικοθεραπευτή ή γιατρό.", { pain: inj.pain }, { tv: { region: label } }));
+        reasons.push(m(moves.size
+            ? active ? "{region} (ενεργός τραυματισμός): εξαιρούνται οι κινήσεις που πονάνε και ό,τι καταπονεί πολύ την περιοχή· οι υπόλοιπες ασκήσεις μένουν. {hint}" : "{region} (χρόνιο ή παλιό πρόβλημα): εξαιρούνται οι κινήσεις που πονάνε με μέτριο φορτίο και ό,τι καταπονεί πολύ την περιοχή. {hint}"
+            : active ? "{region} (ενεργός τραυματισμός): εξαιρούνται οι ασκήσεις που την καταπονούν μέτρια ή πολύ. {hint}" : "{region} (χρόνιο ή παλιό πρόβλημα): εξαιρούνται οι ασκήσεις που την καταπονούν πολύ. {hint}", undefined, { tv: { region: label, hint: REGION_HINT[inj.region] }, src: active ? ["silbernagel2007", "clinical"] : ["clinical"] }));
+        if ((pain ?? 0) >= 7)
+            warnings.push(m("Πόνος {pain}/10 ({region}): πρώτα αξιολόγηση από φυσικοθεραπευτή ή γιατρό.", { pain: pain }, { tv: { region: label }, src: ["clinical"] }));
+        if (active && (inj.weeks ?? 0) > 12)
+            warnings.push(m("{region}: πόνος για περισσότερο από 3 μήνες. Χρειάζεται αξιολόγηση από φυσικοθεραπευτή· η φόρτιση αυξάνεται σταδιακά, με πόνο έως 3/10 που υποχωρεί μέχρι την επόμενη μέρα.", undefined, { tv: { region: label }, src: ["silbernagel2007"] }));
         const names = [...[...Object.values(pools_1.POOLS), ...extras.values()].flatMap((l) => l.map((x) => x.name)), ...(0, pools_1.STRESS_NAMES)()];
-        for (const n of names)
-            if (stressOf(n, inj.region) >= limit && !avoid.has(n))
+        for (const n of names) {
+            if (avoid.has(n))
+                continue;
+            const st = stressOf(n, inj.region);
+            const hurts = moves.size > 0 && [...movesOf(n)].some((x) => moves.has(x));
+            if (st >= limit || (hurts && st >= moveLimit))
                 avoid.set(n, m("{region}", undefined, { tv: { region: label } }));
+        }
     }
     const acute = (p.injuries ?? []).filter((i) => i.status === "active").map((i) => i.region);
     if (acute.length)
@@ -627,37 +863,63 @@ function generate({ profile: p, catalog, missing, library, variant = 0, today })
     let variety = seed;
     const allowed = (x) => x.lvl <= exLvl && fits(x.req) && exists(x.name) && !never.has(x.name.toLowerCase());
     const candidates = (pool) => [...pools_1.POOLS[pool].filter(allowed), ...(extras.get(pool) ?? []).filter(allowed)];
-    function choose(pool, today, depth = 0) {
+    const sore = (p.injuries ?? []).filter((i) => i.status !== "healed" || i.surgery);
+    const sportPrefer = new Set((0, pools_1.sportOf)(p.sport) === "football" ? ["Nordic Hamstring Curl", "Copenhagen Plank"] : (0, pools_1.sportOf)(p.sport) === "swimming" || (0, pools_1.sportOf)(p.sport) === "racket" || (0, pools_1.sportOf)(p.sport) === "volleyball" ? ["Face Pull", "Band Pull-apart"] : []);
+    function score(x, idx, role) {
+        let s = -idx * 0.5;
+        const e = lib.get(x.name);
+        if (e)
+            s -= 3 + e.w;
+        const req = x.req.join(" ");
+        const machine = /\b(MC|CB)\b/.test(req), barbell = /\bBB\b/.test(req);
+        if (role === "main" && barbell && (p.goal === "str" || p.goal === "pow" || p.goal === "ath") && li >= 1)
+            s += 2;
+        if (p.goal === "hyp" && (role === "iso" || role === "acc") && machine)
+            s += 1.5;
+        if ((li === 0 || senior || lowIntensity) && machine)
+            s += 1.5;
+        if ((li === 0 || senior) && x.lvl > 0)
+            s -= 2;
+        for (const inj of sore)
+            s -= stressOf(x.name, inj.region) * 1.5;
+        s += (prefs.get(x.name.toLowerCase()) ?? 0) * 2;
+        if (sportPrefer.has(x.name))
+            s += 4;
+        return s;
+    }
+    const rank = (list, all, role) => {
+        const pos = new Map(all.map((x, i) => [x.name, i]));
+        return list.map((x) => ({ x, s: score(x, pos.get(x.name) ?? 99, role) })).sort((a, b) => b.s - a.s).map((y) => y.x);
+    };
+    function choose(pool, today, depth = 0, role = "acc") {
         const all = candidates(pool);
         const ok = all.filter((x) => !avoid.has(x.name) && !today.has(x.name));
         if (!ok.length) {
             for (const f of depth < 2 ? pools_1.FALLBACK[pool] ?? [] : []) {
-                const r = choose(f, today, depth + 1);
+                const r = choose(f, today, depth + 1, role);
                 if (r)
                     return { ...r, why: r.why ?? (all[0] && avoid.has(all[0].name) ? m("{new} αντί για {old} ({reason})", undefined, { ex: { new: r.name, old: all[0].name }, ...flat(avoid.get(all[0].name)) }) : null) };
             }
             return null;
         }
         const fav = ok.find((x) => favorites.has(x.name.toLowerCase()) && !used.has(x.name));
+        const fresh = ok.filter((x) => !used.has(x.name));
+        const ranked = rank(fresh.length ? fresh : ok, all, role);
         let pickIt;
         if (fav)
             pickIt = fav;
         else {
-            const fresh = ok.filter((x) => !used.has(x.name));
-            const list = fresh.length ? fresh : ok;
-            const own = list.filter((x) => !lib.has(x.name)).slice(0, 3);
-            const more = list.filter((x) => (lib.get(x.name)?.w ?? 9) <= 1).slice(0, 6);
-            const pickFrom = variant > 0 && own.length + more.length ? [...own, ...more] : list;
             variety = (Math.imul(variety, 1103515245) + 12345) >>> 0;
-            pickIt = pickFrom[variant > 0 ? variety % pickFrom.length : 0];
+            pickIt = ranked[variant > 0 ? variety % Math.min(ranked.length, 4) : 0];
         }
+        const alt = ranked.filter((x) => x.name !== pickIt.name && !today.has(x.name)).slice(0, 2).map((x) => x.name);
         const usual = all.find((x) => !used.has(x.name));
         used.add(pickIt.name);
         let why = fav ? m("αγαπημένη άσκηση") : null;
         if (!why && usual && usual.name !== pickIt.name && avoid.has(usual.name)) {
             why = m("{new} αντί για {old} ({reason})", undefined, { ex: { new: pickIt.name, old: usual.name }, ...flat(avoid.get(usual.name)) });
         }
-        return { name: pickIt.name, pool, why };
+        return { name: pickIt.name, pool, why, alt };
     }
     const gentle = lowIntensity || (senior && level === "b") || cond.has("postpartum");
     const days = Math.min(Math.max(Math.round(p.days || 3), 1), 6);
@@ -674,9 +936,19 @@ function generate({ profile: p, catalog, missing, library, variant = 0, today })
     reasons.push(cardioUse
         ? m("{min}′ ανά προπόνηση: ζέσταμα {w}′, {n} ασκήσεις (περίπου {per}′ η καθεμία) και {c}′ καρδιο.", { min: minutes, w: warm, n: nEx, per: perEx, c: cardioUse })
         : m("{min}′ ανά προπόνηση: ζέσταμα {w}′ και {n} ασκήσεις (περίπου {per}′ η καθεμία).", { min: minutes, w: warm, n: nEx, per: perEx }));
+    if (!lowIntensity)
+        reasons.push(m(p.goal === "hyp" ? "Ένταση με RIR (επαναλήψεις σε απόθεμα): τα σετ τελειώνουν 0-3 επαναλήψεις πριν από την αποτυχία· τόσο κοντά δίνει την ίδια υπερτροφία με λιγότερη κούραση."
+            : "Ένταση με RIR/RPE: κάθε σετ έχει στόχο πόσες επαναλήψεις μένουν ακόμα, ώστε το βάρος να προσαρμόζεται στη μέρα."));
+    if (p.goal === "str" || p.goal === "pow")
+        reasons.push(m("Διάλειμμα 2-4′ στις βασικές ασκήσεις: μεγαλύτερο διάλειμμα δίνει περισσότερη δύναμη."));
     const poorSleep = p.sleep_hours != null && p.sleep_hours < 6;
     const highStress = p.stress != null && p.stress >= 4;
-    const volume = poorSleep || highStress ? 0.8 : 1;
+    const inSeason = p.season === "in" && (!!p.sport || p.goal === "ath");
+    const volume = (poorSleep || highStress ? 0.8 : 1) * (inSeason ? 0.7 : 1);
+    if (inSeason)
+        reasons.push(m("Αγωνιστική περίοδος: περίπου 30% λιγότερα σετ με την ίδια ένταση, για να διατηρηθεί η δύναμη χωρίς κούραση πριν από τους αγώνες.", undefined, { src: ["nsca2016"] }));
+    if (p.season === "pre" && (!!p.sport || p.goal === "ath"))
+        reasons.push(m("Προαγωνιστική περίοδος: έμφαση σε ισχύ και ταχύτητα, με τη δύναμη να διατηρείται.", undefined, { src: ["nsca2016"] }));
     if (volume < 1)
         reasons.push(m(poorSleep && highStress ? "Λίγος ύπνος και πολύ στρες: 20% λιγότερα σετ μέχρι να βελτιωθεί η ανάκαμψη." : poorSleep ? "Λιγότερες από 6 ώρες ύπνου: 20% λιγότερα σετ μέχρι να βελτιωθεί η ανάκαμψη." : "Πολύ στρες: 20% λιγότερα σετ μέχρι να βελτιωθεί η ανάκαμψη."));
     if (p.job === "sedentary")
@@ -745,6 +1017,13 @@ function generate({ profile: p, catalog, missing, library, variant = 0, today })
         return { ex, role, ...d, ...(light ? { sets: d.reps ? d.sets : null, rest: null } : {}), superset: null, why };
     }
     const out = [];
+    const poolOf = new Map();
+    const sport = (0, pools_1.sportOf)(p.sport);
+    if (sport)
+        reasons.push(m(pools_1.SPORTS[sport].why, undefined, { src: pools_1.SPORTS[sport].src }));
+    const focus = (p.focus ?? []).filter((f) => f in pools_1.FOCUS_POOLS);
+    for (const f of focus)
+        reasons.push(m("Έμφαση ({group}): μία επιπλέον άσκηση σε κάθε ημέρα που δουλεύει την περιοχή (περισσότερος εβδομαδιαίος όγκος).", undefined, { tv: { group: f }, src: ["schoenfeld2017"] }));
     const weeklySets = {};
     const counted = new Map();
     keys.forEach((key, di) => {
@@ -755,6 +1034,8 @@ function generate({ profile: p, catalog, missing, library, variant = 0, today })
             extra.push([di % 2 ? "jumpH" : "jumpV", "plyo"], [tpl.focus === "lower" ? "olympic" : "mbThrow", "power"]);
         if ((p.goal === "pow" || p.goal === "ath") && tpl.focus === "upper")
             extra.push(["mbThrow", "power"]);
+        if (p.season === "pre" && sport && p.goal !== "pow" && p.goal !== "ath" && tpl.focus !== "upper")
+            extra.push([di % 2 ? "jumpH" : "jumpV", "plyo"]);
         if (p.goal === "ath")
             extra.push([di % 2 ? "rotation" : "carry", "core"]);
         if (senior || cond.has("osteoporosis") || p.goal === "health")
@@ -763,6 +1044,17 @@ function generate({ profile: p, catalog, missing, library, variant = 0, today })
             extra.push(["mobility", "mob"], ["mobility", "mob"], ["mobility", "mob"]);
         if (p.job === "sedentary" && tpl.focus !== "lower")
             extra.push(["rear", "iso"]);
+        if (sport)
+            for (const [k, sl] of pools_1.SPORTS[sport].slots.entries())
+                if (k % Math.min(days, 3) === di % Math.min(days, 3) || days === 1) {
+                    const zone = ["jumpV", "jumpH", "calf", "lunge", "hamCurl", "hinge", "glute", "abd"].includes(sl[0]) ? "lower" : ["rotation", "coreAntiRot", "coreAntiExt", "carry"].includes(sl[0]) ? "core" : "upper";
+                    if (zone === "core" || tpl.focus === "full" || tpl.focus === zone)
+                        extra.push(sl);
+                }
+        for (const f of focus.filter((f) => pools_1.FOCUS_POOLS[f].zone === "core" || tpl.focus === "full" || tpl.focus === pools_1.FOCUS_POOLS[f].zone).slice(0, 2)) {
+            const fp = pools_1.FOCUS_POOLS[f].pools;
+            extra.push([fp[di % fp.length], "acc"]);
+        }
         slots = [...slots.slice(0, 2), ...extra, ...slots.slice(2)];
         if (level === "b" || gentle)
             slots = slots.map(([pool, role]) => [{ squat: "squatB", squat2: "squatB", hinge: "hingeB", hpush: "hpushB" }[pool] ?? pool, role]);
@@ -780,11 +1072,14 @@ function generate({ profile: p, catalog, missing, library, variant = 0, today })
                 break;
             if (fill && families.has(family(pool)))
                 continue;
-            const c = choose(pool, today);
+            const c = choose(pool, today, 0, role);
             if (!c)
                 continue;
             families.add(family(c.pool));
             const it = item(c.name, role, dose(c.name, role), c.why);
+            if (c.alt.length && ["acc", "iso", "core"].includes(role))
+                it.alt = c.alt;
+            poolOf.set(it, c.pool);
             today.add(c.name);
             chosen.push(it);
             const mus = pools_1.POOL_MUSCLES[c.pool] ?? [];
@@ -811,7 +1106,7 @@ function generate({ profile: p, catalog, missing, library, variant = 0, today })
         }
         const items = [...warmItems, ...chosen];
         for (const r of acute.slice(0, 3)) {
-            const list = pools_1.REHAB_SAFE[r].filter((n) => exists(n) && !items.some((x) => x.ex === n));
+            const list = pools_1.REHAB_SAFE[r].filter((n) => exists(n) && !avoid.has(n) && !items.some((x) => x.ex === n));
             if (!list.length)
                 continue;
             const n = list[di % list.length];
@@ -832,12 +1127,187 @@ function generate({ profile: p, catalog, missing, library, variant = 0, today })
         const title = keys.filter((k) => k === key).length > 1 && !/[ΑΒΓ]$/.test(tpl.title) ? `${tpl.title} ${letter[keys.slice(0, di).filter((k) => k === key).length]}` : tpl.title;
         out.push({ title, items, muscles: [...muscles] });
     });
-    for (const [mu, v] of counted)
-        weeklySets[mu] = (weeklySets[mu] ?? 0) + v;
-    for (const k of Object.keys(weeklySets))
-        weeklySets[k] = Math.round(weeklySets[k]);
-    const target = by(li, ["6-10", "10-16", "14-22"]);
-    reasons.push(m("Στόχος εβδομαδιαίων σετ ανά μυϊκή ομάδα για το επίπεδο {level}: {range}.", { range: target }, { tv: { level: exports.LEVEL_LABEL[level] } }));
+    void counted;
+    const checks = [];
+    const strengthRoles = ["main", "sec", "acc", "iso", "core", "power"];
+    const tally = () => {
+        const sets = {};
+        const freq = {};
+        out.forEach((d, di) => d.items.forEach((x) => {
+            const pool = poolOf.get(x);
+            if (!pool || !x.sets || !strengthRoles.includes(x.role))
+                return;
+            const [a, b] = pools_1.POOL_MUSCLES[pool] ?? [];
+            if (a) {
+                sets[a] = (sets[a] ?? 0) + x.sets;
+                (freq[a] ?? (freq[a] = new Set())).add(di);
+            }
+            if (b) {
+                sets[b] = (sets[b] ?? 0) + x.sets / 2;
+                (freq[b] ?? (freq[b] = new Set())).add(di);
+            }
+        }));
+        return { sets, freq };
+    };
+    const [lo0, hi] = gentle || p.goal === "mob" || p.goal === "health" ? [4, 10] : by(li, [[6, 10], [10, 16], [12, 20], [14, 22]]);
+    const lo = Math.min(lo0, days * 4);
+    const MAJOR = ["Στήθος", "Πλάτη", "Τετρακέφαλοι", "Οπίσθιοι μηριαίοι", "Γλουτοί", "Ώμοι"];
+    const blocked = (g) => !out.some((d) => d.items.some((x) => (pools_1.POOL_MUSCLES[poolOf.get(x)] ?? [])[0] === g));
+    const volumeGoal = !["mob", "end"].includes(p.goal);
+    if (volumeGoal) {
+        let fixedUp = 0, fixedDown = 0;
+        for (let pass = 0; pass < 6; pass++) {
+            const { sets } = tally();
+            for (const g of MAJOR) {
+                if (blocked(g))
+                    continue;
+                const v = sets[g] ?? 0;
+                const own = out.flatMap((d) => d.items).filter((x) => (pools_1.POOL_MUSCLES[poolOf.get(x)] ?? [])[0] === g && x.sets);
+                if (v < lo) {
+                    const x = own.filter((y) => y.sets < (y.role === "main" ? 5 : 4)).sort((a, b) => a.sets - b.sets)[0];
+                    if (x) {
+                        x.sets += 1;
+                        fixedUp++;
+                        continue;
+                    }
+                    const fp = pools_1.FOCUS_POOLS[g]?.pools ?? [];
+                    const zone = pools_1.FOCUS_POOLS[g]?.zone;
+                    const dayFor = out.map((d, i) => ({ d, i })).filter(({ i }) => zone === "core" || T[keys[i]].focus === "full" || T[keys[i]].focus === zone)
+                        .sort((a, b) => a.d.items.length - b.d.items.length)[0];
+                    if (!dayFor || dayFor.d.items.filter((y) => strengthRoles.includes(y.role)).length >= nEx + 3)
+                        continue;
+                    const today = new Set(dayFor.d.items.map((y) => y.ex));
+                    const c = fp.map((pool) => choose(pool, today, 2, "iso")).find(Boolean);
+                    if (!c || (pools_1.POOL_MUSCLES[c.pool] ?? [])[0] !== g)
+                        continue;
+                    const it = item(c.name, "iso", dose(c.name, "iso"), m("περισσότερος εβδομαδιαίος όγκος για: {group}", undefined, { tv: { group: g } }));
+                    poolOf.set(it, c.pool);
+                    const at = dayFor.d.items.findIndex((y) => ROLE_ORDER[y.role] > ROLE_ORDER.iso);
+                    dayFor.d.items.splice(at < 0 ? dayFor.d.items.length : at, 0, it);
+                    fixedUp++;
+                }
+                else if (v > hi + 2) {
+                    const x = own.filter((y) => y.role !== "main" && y.sets > 2).sort((a, b) => b.sets - a.sets)[0];
+                    if (x) {
+                        x.sets -= 1;
+                        fixedDown++;
+                    }
+                }
+            }
+        }
+        const { sets } = tally();
+        const outside = MAJOR.filter((g) => !blocked(g) && ((sets[g] ?? 0) < lo - 1 || (sets[g] ?? 0) > hi + 3));
+        checks.push({
+            status: outside.length ? "warn" : fixedUp + fixedDown ? "fixed" : "ok",
+            msg: outside.length
+                ? m("Εβδομαδιαία σετ: {n} μεγάλες μυϊκές ομάδες εκτός εύρους {lo}-{hi} (λίγες ημέρες ή λίγος χρόνος). Ο προπονητής μπορεί να προσθέσει χρόνο ή ημέρα.", { lo, hi, n: outside.length }, { src: ["schoenfeld2017", "acsm2009"] })
+                : fixedUp + fixedDown
+                    ? m("Εβδομαδιαία σετ ανά μεγάλη μυϊκή ομάδα μέσα στο εύρος {lo}-{hi} για το επίπεδο ({n} διορθώσεις σετ).", { lo, hi, n: fixedUp + fixedDown }, { src: ["schoenfeld2017", "acsm2009"] })
+                    : m("Εβδομαδιαία σετ ανά μεγάλη μυϊκή ομάδα μέσα στο εύρος {lo}-{hi} για το επίπεδο.", { lo, hi }, { src: ["schoenfeld2017", "acsm2009"] }),
+        });
+    }
+    if (days >= 2 && volumeGoal) {
+        const { freq } = tally();
+        const once = MAJOR.filter((g) => !blocked(g) && (freq[g]?.size ?? 0) < 2 && g !== "Ώμοι");
+        checks.push({
+            status: once.length ? "warn" : "ok",
+            msg: once.length
+                ? m("Συχνότητα: {n} μεγάλες μυϊκές ομάδες δουλεύουν μόνο 1 φορά την εβδομάδα· 2 φορές δίνει περισσότερη υπερτροφία με τον ίδιο όγκο.", { n: once.length }, { src: ["schoenfeld2016"] })
+                : m("Συχνότητα: κάθε μεγάλη μυϊκή ομάδα δουλεύει τουλάχιστον 2 φορές την εβδομάδα.", undefined, { src: ["schoenfeld2016"] }),
+        });
+    }
+    {
+        const PUSH = new Set(["hpush", "hpushB", "inclinePush", "vpush", "chestIso"]), PULL = new Set(["hpull", "vpull", "latIso", "rear"]);
+        const count = (set) => out.flatMap((d) => d.items).filter((x) => set.has(poolOf.get(x) ?? "") && x.sets).reduce((a, x) => a + x.sets, 0);
+        let push = count(PUSH), pull = count(PULL), added = 0;
+        for (const d of out) {
+            if (pull >= push || added >= 2)
+                break;
+            if (!d.items.some((x) => PUSH.has(poolOf.get(x) ?? "")))
+                continue;
+            const today = new Set(d.items.map((x) => x.ex));
+            const c = choose("rear", today, 0, "iso") ?? choose("hpull", today, 0, "iso");
+            if (!c)
+                break;
+            const it = item(c.name, "iso", dose(c.name, "iso"), m("ισορροπία ώθησης/έλξης"));
+            poolOf.set(it, c.pool);
+            const at = d.items.findIndex((x) => ROLE_ORDER[x.role] > ROLE_ORDER.iso);
+            d.items.splice(at < 0 ? d.items.length : at, 0, it);
+            pull += it.sets ?? 0;
+            added++;
+        }
+        for (const x of out.flatMap((d) => d.items)) {
+            if (pull >= push * 0.9)
+                break;
+            if (PULL.has(poolOf.get(x) ?? "") && x.sets && x.sets < 4) {
+                x.sets += 1;
+                pull += 1;
+                added++;
+            }
+        }
+        push = count(PUSH);
+        pull = count(PULL);
+        if (push + pull > 0)
+            checks.push({
+                status: pull >= push * 0.9 ? (added ? "fixed" : "ok") : "warn",
+                msg: m(added ? "Ισορροπία ώθησης/έλξης: {push} σετ ώθησης, {pull} σετ έλξης (διορθώθηκε)." : "Ισορροπία ώθησης/έλξης: {push} σετ ώθησης, {pull} σετ έλξης.", { push, pull }, { src: ["nsca2016"] }),
+            });
+    }
+    if (out.some((d) => d.items.some((x) => ["squat", "squat2", "squatB", "hinge", "hingeB", "glute"].includes(poolOf.get(x) ?? "")))) {
+        const isUni = (x) => UNI_LEG.has(ruleName(x.ex)) || /single-leg|one-leg|split|lunge|step-up/i.test(x.ex);
+        let uni = out.some((d) => d.items.some(isUni)), added = false;
+        if (!uni)
+            for (const d of out) {
+                if (!d.items.some((x) => ["squat", "squat2", "squatB", "hinge", "hingeB", "glute"].includes(poolOf.get(x) ?? "")))
+                    continue;
+                const today = new Set(d.items.map((x) => x.ex));
+                const c = choose("lunge", today, 2, "acc");
+                if (!c || !isUni({ ex: c.name }))
+                    continue;
+                const it = item(c.name, "acc", dose(c.name, "acc"), m("μονόπλευρη άσκηση για ισορροπία δεξιού/αριστερού"));
+                poolOf.set(it, c.pool);
+                const at = d.items.findIndex((x) => ROLE_ORDER[x.role] > ROLE_ORDER.acc);
+                d.items.splice(at < 0 ? d.items.length : at, 0, it);
+                uni = added = true;
+                break;
+            }
+        checks.push({ status: uni ? (added ? "fixed" : "ok") : "warn", msg: uni ? m("Μονόπλευρη άσκηση ποδιών: ναι.", undefined, { src: ["nsca2016"] }) : m("Χωρίς μονόπλευρη άσκηση ποδιών αυτή την εβδομάδα (λόγω τραυματισμού ή εξοπλισμού).", undefined, { src: ["nsca2016"] }) });
+    }
+    const unsafe = out.flatMap((d) => d.items).filter((x) => avoid.has(x.ex) && !["warm", "cool"].includes(x.role));
+    checks.push({ status: unsafe.length ? "warn" : "ok", msg: unsafe.length ? m("Έλεγχος ασφάλειας: {n} ασκήσεις χρειάζονται έλεγχο.", { n: unsafe.length }) : m("Έλεγχος ασφάλειας: καμία άσκηση δεν αντενδείκνυται για τους τραυματισμούς και τις παθήσεις.", undefined, { src: ["parq2011"] }) });
+    for (const d of out) {
+        const taken = new Set(d.items.map((x) => x.ex));
+        for (const x of d.items)
+            if (x.alt) {
+                x.alt = x.alt.filter((a) => !taken.has(a));
+                x.alt.forEach((a) => taken.add(a));
+                if (!x.alt.length)
+                    delete x.alt;
+            }
+    }
+    {
+        const { sets } = tally();
+        for (const [k, v] of Object.entries(sets))
+            weeklySets[k] = Math.round(v);
+        for (const k of Object.keys(weeklySets))
+            if (!(k in sets))
+                delete weeklySets[k];
+    }
+    reasons.push(m("Στόχος εβδομαδιαίων σετ ανά μυϊκή ομάδα για το επίπεδο {level}: {range}.", { range: `${lo}-${hi}` }, { tv: { level: exports.LEVEL_LABEL[level] }, src: ["schoenfeld2017", "acsm2009"] }));
+    const parseMin = (d) => (d ? Number(d.match(/(\d+)′/)?.[1] ?? 0) : 0);
+    const inProgram = out.reduce((a, d) => a + d.items.filter((x) => x.role === "cond").reduce((b, x) => b + parseMin(x.duration) * (x.sets && x.sets > 1 ? Math.max(1, Math.round(x.sets / 2)) : 1), 0), 0);
+    const aerobicTarget = 150;
+    const extra = Math.max(0, aerobicTarget - inProgram);
+    const steps = senior ? 7000 : 8000;
+    const aerobic = { inProgram, target: aerobicTarget, extra, steps };
+    if (p.goal !== "pow" && p.goal !== "str" || extra > 0) {
+        checks.push({
+            status: "ok",
+            msg: extra > 0
+                ? m("Αερόβια: {a}′ την εβδομάδα στο πρόγραμμα· προτείνονται ακόμα {x}′ μέτριας έντασης εκτός (π.χ. γρήγορο περπάτημα {d}′ × {n} ημέρες) και περίπου {s} βήματα την ημέρα.", { a: inProgram, x: extra, d: Math.ceil(extra / 5 / 5) * 5, n: 5, s: steps }, { src: ["who2020", "paluch2022"] })
+                : m("Αερόβια: {a}′ την εβδομάδα στο πρόγραμμα, μέσα στη σύσταση 150-300′ του ΠΟΥ.", { a: inProgram }, { src: ["who2020"] }),
+        });
+    }
     let weeks = by(li, [8, 10, 12]);
     if (p.target_date && today) {
         const diff = Math.round((Date.parse(p.target_date) - Date.parse(today)) / (7 * 86400000));
@@ -865,6 +1335,15 @@ function generate({ profile: p, catalog, missing, library, variant = 0, today })
         progression.push(m(p.goal === "end" ? "Καρδιο: +5′ κάθε 2 εβδομάδες, 80% χαμηλή και 20% υψηλή ένταση (πολωμένη προπόνηση)." : "Καρδιο: +2′ ή +1 γύρος διαλειμμάτων κάθε εβδομάδα."));
     if (p.goal === "fat")
         progression.push(m("Διατροφή: μικρό έλλειμμα θερμίδων και πρωτεΐνη 1,6-2 g/kg. Στόχος −0,5 έως −1% σωματικού βάρους την εβδομάδα."));
+    if (weeks >= 8 && out.some((d) => d.items.some((x) => x.alt?.length)))
+        progression.push(m("Ποικιλία: οι βασικές ασκήσεις μένουν ίδιες όλο το πρόγραμμα για να φαίνεται η πρόοδος· οι βοηθητικές αλλάζουν κάθε 4 εβδομάδες.", undefined, { src: ["nsca2016"] }));
+    for (const msg of [...reasons, ...progression, ...warnings]) {
+        if (msg.src)
+            continue;
+        const hit = CITE.find(([re]) => re.test(msg.k));
+        if (hit)
+            msg.src = hit[1];
+    }
     return {
         version: exports.ENGINE_VERSION,
         seed,
@@ -881,8 +1360,39 @@ function generate({ profile: p, catalog, missing, library, variant = 0, today })
         needsClearance,
         weeklySets,
         rehab,
+        checks,
+        aerobic,
     };
 }
+const CITE = [
+    [/ημέρες →/, ["schoenfeld2016", "acsm2009"]],
+    [/^Για αρχάριους προτείνονται/, ["acsm2009"]],
+    [/^Μόνο με ιατρική έγκριση/, ["parq2011"]],
+    [/^Καρδιοπάθεια/, ["parq2011", "garber2011"]],
+    [/^Υπέρταση/, ["pescatello2019"]],
+    [/^Διαβήτης/, ["kanaley2022"]],
+    [/^Άσθμα/, ["garber2011"]],
+    [/^Οστεοπόρωση/, ["beck2017"]],
+    [/^Εγκυμοσύνη|^Μετά τον τοκετό/, ["acog2020"]],
+    [/^Ηλικία \{age\}/, ["fragala2019"]],
+    [/^Για ανηλίκους/, ["faigenbaum2009"]],
+    [/^Επίπεδο από την προπονητική ηλικία/, ["acsm2009"]],
+    [/ανά προπόνηση: ζέσταμα/, ["garber2011"]],
+    [/λιγότερα σετ μέχρι να βελτιωθεί/, ["clinical"]],
+    [/^Καθιστική εργασία/, ["clinical"]],
+    [/^Ενεργός τραυματισμός/, ["silbernagel2007", "clinical"]],
+    [/^Χειρουργείο/, ["clinical"]],
+    [/^Πόνος \{pain\}/, ["clinical"]],
+    [/^Γραμμική πρόοδος|^\+2,5% βάρος/, ["acsm2009"]],
+    [/^Κυματοειδής περιοδισμός/, ["rhea2002"]],
+    [/μπλοκ|^Αποφόρτιση|αποφόρτιση/, ["nsca2016"]],
+    [/^Εβδ\. 1-2: εκμάθηση/, ["acsm2009"]],
+    [/^Κάθε εβδομάδα \+1 επανάληψη/, ["acsm2009", "garber2011"]],
+    [/^Καρδιο:/, ["garber2011"]],
+    [/^Διατροφή/, ["jager2017"]],
+    [/^Ένταση/, ["helms2016", "refalo2023"]],
+    [/^Διάλειμμα/, ["grgic2018"]],
+];
 const REGION_HINT = {
     knee: "Χωρίς άλματα και βαθιά κάμψη του γονάτου υπό φορτίο.",
     shoulder: "Χωρίς πιέσεις πάνω από το κεφάλι και βυθίσεις.",
@@ -900,6 +1410,7 @@ exports.ENGINE_EXERCISES = [...new Set([
         ...Object.values(pools_1.POOLS).flatMap((l) => l.map((x) => x.name)),
         "Rowing Machine", "Stationary Bike", "Jump Rope", "Marching in Place", "Leg Swings", "World's Greatest Stretch", "Inchworm", "Band Pull-apart", "Arm Circles",
         "Scapular Wall Slide", "Incline Treadmill Walk", "Elliptical", "Air Bike", "Brisk Walking", "Burpee", "Mountain Climber", "Jumping Jacks", "Hip Flexor Stretch", "Child's Pose",
+        ...Object.values(pools_1.REHAB_SAFE).flat(), "Cat-Cow",
     ])];
 
 },
@@ -946,7 +1457,8 @@ function halfRange(reps, half) {
 }
 const baseTitle = (t) => t.replace(/ (Α|Β|Γ|Δ|Ε|ΣΤ)$/, "");
 const DELOAD_NOTE = "Εβδομάδα αποφόρτισης: λιγότερα σετ, ίδια τεχνική, χωρίς κούραση.";
-function weekDays(r, model, phase) {
+function weekDays(r, model, phase, week = 1) {
+    const block = r.weeks >= 8 ? Math.floor((week - 1) / 4) : 0;
     const seen = new Map();
     return r.days.map((d) => {
         const key = baseTitle(d.title);
@@ -955,6 +1467,10 @@ function weekDays(r, model, phase) {
         let noted = false;
         const items = d.items.map((x) => {
             const y = { ...x };
+            if (block > 0 && x.alt?.length) {
+                y.ex = x.alt[(block - 1) % x.alt.length];
+                y.why = null;
+            }
             const trained = TRAINED.includes(x.role);
             if (phase === "deload" && trained && y.sets) {
                 y.sets = model === "gentle" || model === "linear" ? Math.max(y.sets - 1, 1) : Math.max(Math.round(y.sets * 0.6), 1);
@@ -987,7 +1503,7 @@ function expandWeeks(r) {
     const model = r.model ?? "linear";
     return Array.from({ length: r.weeks }, (_, i) => {
         const phase = phaseOf(model, i + 1, r.weeks);
-        return { week: i + 1, phase, days: weekDays(r, model, phase) };
+        return { week: i + 1, phase, days: weekDays(r, model, phase, i + 1) };
     });
 }
 function phaseSummary(r) {
@@ -1092,7 +1608,7 @@ function easierVariants(exercise, n = 3, library = []) {
     defs[key](module, module.exports, req);
     return module.exports;
   }
-  var g = req("./generate"), w = req("./weeks"), a = req("./adjust"), p = req("./pools"), pr = req("./profile");
+  var g = req("./generate"), w = req("./weeks"), a = req("./adjust"), p = req("./pools"), pr = req("./profile"), ev = req("./evidence");
   /** Text of an engine message. t(greek, vars) translates a Greek sentence; exName gives an exercise's display name. */
   function render(msg, t, exName) {
     exName = exName || function (n) { return n; };
@@ -1102,12 +1618,14 @@ function easierVariants(exercise, n = 3, library = []) {
     return t(t(msg.k, vars), vars);
   }
   window.ProgramEngine = {
-    version: "1.3.0",
+    version: "2.0.0",
     generate: g.generate, expandWeeks: w.expandWeeks, phaseSummary: w.phaseSummary, PHASE_LABEL: w.PHASE_LABEL,
     nextLoad: a.nextLoad, attendance: a.attendance, easierVariants: a.easierVariants,
     sanitizeProfile: pr.sanitizeProfile, GOALS: pr.GOALS, LEVELS: pr.LEVELS, DEFAULT_PROFILE: pr.DEFAULT_PROFILE,
     GOAL_LABEL: g.GOAL_LABEL, LEVEL_LABEL: g.LEVEL_LABEL, EQUIPMENT: p.EQUIPMENT, REGIONS: p.REGIONS, REGION_LABEL: p.REGION_LABEL,
     CONDITIONS: p.CONDITIONS, CONDITION_LABEL: p.CONDITION_LABEL, POOL_MUSCLES: p.POOL_MUSCLES,
+    MOVES: p.MOVES, MOVE_LABEL: p.MOVE_LABEL, FOCUS: p.FOCUS, SPORTS: p.SPORTS,
+    SOURCES: ev.SOURCES, sourceLabel: ev.sourceLabel, citedSources: ev.citedSources,
     render: render,
   };
 })();
