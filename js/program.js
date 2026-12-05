@@ -5,7 +5,7 @@
    Pro: η 1η ημέρα φαίνεται σε όλους· ολόκληρο το πρόγραμμα και η «Άλλη πρόταση» θέλουν Pro.
    Κείμενα: ελληνικά, και αγγλικά για τις άλλες γλώσσες (οι μεταφράσεις θα έρθουν αργότερα). */
 (function(){
-const PV=2, LANG=String((typeof window.LANG==='string'&&window.LANG)||document.documentElement.lang||'el').slice(0,2), EL=LANG==='el';
+const PV=3, LANG=String((typeof window.LANG==='string'&&window.LANG)||document.documentElement.lang||'el').slice(0,2), EL=LANG==='el';
 const btn=document.getElementById('progBtn');
 const R=()=>window.__ref;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -14,7 +14,7 @@ const KEY='progV1';
 const UI_EN={'💪 Πρόγραμμα':'💪 Program','Πρόγραμμα προπόνησης':'Training program','Φτιάξε το πρόγραμμά σου':'Create your program',
   'Απάντησε σε λίγες ερωτήσεις και η εφαρμογή φτιάχνει πρόγραμμα για τον στόχο, τον χρόνο, τον εξοπλισμό και τους τραυματισμούς σου.':'Answer a few questions and the app builds a program for your goal, time, equipment and injuries.',
   'Τα στοιχεία σου μένουν μόνο σε αυτή τη συσκευή.':'Your answers stay on this device only.','Δεν ξέρω':'Not sure','Τραυματισμοί':'Injuries',
-  '✓ Φτιάξε το πρόγραμμα':'✓ Create the program','✏️ Αλλαγή απαντήσεων':'✏️ Change answers','Εβδομάδα':'Week','🧍 Στο 3D':'🧍 In 3D','Βίντεο στο YouTube':'Video on YouTube',
+  '✓ Φτιάξε το πρόγραμμα':'✓ Create the program','✏️ Αλλαγή απαντήσεων':'✏️ Change answers','Εβδομάδα':'Week','🧍 Στο 3D':'🧍 In 3D','Άθλημα':'Sport','Κανένα':'None','Περίοδος':'Season','Εκτός αγώνων':'Off-season','Προετοιμασία':'Pre-season','Αγωνιστική περίοδος':'In-season','Έμφαση σε':'Emphasis on','Έλεγχος εβδομάδας':'Weekly check','Πηγές':'Sources','Πόνος':'Pain','Βίντεο στο YouTube':'Video on YouTube',
   '🔒 Ολόκληρο το πρόγραμμα, όλες οι εβδομάδες και άλλες προτάσεις με Pro':'🔒 The full program, every week and other suggestions with Pro','🔓 Ξεκλείδωμα με Pro':'🔓 Unlock with Pro',
   'Καρδιά, πόνος στο στήθος, ζάλη ή φάρμακα για την πίεση; Τότε ρώτησε πρώτα τον γιατρό σου.':'Heart problems, chest pain, dizziness or blood pressure medication? Then ask your doctor first.',
   'Ναι, ισχύει κάτι από αυτά':'Yes, one of these applies','Έχω ιατρική έγκριση για άσκηση':'My doctor has cleared me for exercise',
@@ -30,6 +30,7 @@ function tr(k,v){ if(k==null) return ''; let s=k;
   return s; }
 const exName=n=>EL?(D().el[n.toLowerCase()]||n):n;
 const msg=m=>E().render(m,tr,exName);
+const msgS=m=>msg(m)+(m.src&&m.src.length?' ['+m.src.map(i=>tr((E().SOURCES[i]||{}).short||'')).filter(Boolean).join(', ')+']':'');
 // Βίντεο: αναζήτηση στο YouTube με το αγγλικό όνομα (δίνει τα περισσότερα και καλύτερα βίντεο τεχνικής)
 const vid=n=>'https://www.youtube.com/results?search_query='+encodeURIComponent(String(n).replace(/\s*\(.*?\)/g,'')+' exercise technique');
 const EQUIPMENT_LABEL={barbell:'Μπάρα & rack',dumbbells:'Αλτήρες',bench:'Πάγκος',kettlebell:'Kettlebell',bands:'Λάστιχα αντίστασης',pullup:'Μονόζυγο',dip:'Δίζυγο',
@@ -68,7 +69,7 @@ const CSS=`.prog-h{font-size:18px;margin:12px 0 2px}.prog-g{display:grid;grid-te
 .prog-l small{display:block;font-size:12px;color:#1f9d55}.prog-w{opacity:.7}.prog-ss{display:inline-block;font-size:11px;font-weight:700;padding:0 5px;margin-right:5px;border-radius:5px;background:color-mix(in srgb,var(--rc) 18%,transparent)}
 .prog-lock{opacity:.55}.prog-pro{border:1px solid var(--rc);border-radius:12px;padding:10px 12px;margin:10px 0;text-align:center}.prog-pro p{margin:0 0 8px;font-size:14px}
 .prog-warn{background:color-mix(in srgb,#e0a100 16%,var(--surface));border-radius:10px;padding:8px 12px 8px 26px;font-size:13.5px;margin:8px 0}p.prog-warn{padding-left:12px}
-.prog-u{padding-left:18px;font-size:13.5px;display:grid;gap:4px}
+.prog-u{padding-left:18px;font-size:13.5px;display:grid;gap:4px}.prog-ck{list-style:none;padding-left:2px}.prog-ck .warn{color:#b26b00}.prog-src{font-size:12px}.prog-src a{color:inherit}
 .prog-l .rhb-v{display:inline-flex;width:24px;height:18px;font-size:9px;vertical-align:1px;margin:0 2px}`;
 { const st=document.createElement('style'); st.textContent=CSS; document.head.appendChild(st); }
 
@@ -94,7 +95,7 @@ async function show(){ const el=document.getElementById('detail'); if(!el) retur
   if(!S.p||S.edit) form(el); else result(el); }
 
 // ---------- ερωτηματολόγιο
-function form(el){ const X=E(), p=S.p||Object.assign({},X.DEFAULT_PROFILE,{level:null}), inj=Object.fromEntries((p.injuries||[]).map(i=>[i.region,i.status]));
+function form(el){ const X=E(), p=S.p||Object.assign({},X.DEFAULT_PROFILE,{level:null}), inj=Object.fromEntries((p.injuries||[]).map(i=>[i.region,i.status])), pain=Object.fromEntries((p.injuries||[]).map(i=>[i.region,i.pain??'']));
   const opt=(v,l,cur)=>`<option value="${esc(v)}"${String(cur)===String(v)?' selected':''}>${esc(l)}</option>`;
   const sel=(id,label,opts)=>`<label class="prog-f"><span class="lbl">${esc(label)}</span><select id="${id}">${opts}</select></label>`;
   const chk=(name,v,label,on)=>`<label class="prog-c"><input type="checkbox" name="${name}" value="${esc(v)}"${on?' checked':''}> ${esc(label)}</label>`;
@@ -109,12 +110,17 @@ function form(el){ const X=E(), p=S.p||Object.assign({},X.DEFAULT_PROFILE,{level
     ${sel('pDays',tr('Ημέρες την εβδομάδα'),[1,2,3,4,5,6].map(d=>opt(d,d,p.days)).join(''))}
     ${sel('pMin',tr('Λεπτά ανά προπόνηση'),[20,30,45,60,75,90].map(m=>opt(m,m+'′',p.minutes)).join(''))}
     ${sel('pPlace',tr('Χώρος προπόνησης'),opt('gym',tr('Γυμναστήριο'),p.place)+opt('home',tr('Σπίτι'),p.place)+opt('outdoor',tr('Έξω'),p.place))}
+    ${sel('pSport',tr('Άθλημα'),opt('',tr('Κανένα'),p.sport||'')+Object.values(X.SPORTS).map(x=>opt(x.label,tr(x.label),p.sport)).join(''))}
+    ${sel('pSeason',tr('Περίοδος'),opt('','–',p.season||'')+opt('off',tr('Εκτός αγώνων'),p.season)+opt('pre',tr('Προετοιμασία'),p.season)+opt('in',tr('Αγωνιστική περίοδος'),p.season))}
    </div>
+   <fieldset class="prog-fs"><legend class="lbl">${esc(tr('Έμφαση σε'))}</legend>
+    ${X.FOCUS.map(f=>chk('focus',f,tr(f),(p.focus||[]).includes(f))).join('')}</fieldset>
    <fieldset class="prog-fs" id="pEqBox"${p.place==='gym'?' hidden':''}><legend class="lbl">${esc(tr('Διαθέσιμος εξοπλισμός'))}</legend>
     ${Object.keys(X.EQUIPMENT).map(k=>chk('eq',k,tr(EQUIPMENT_LABEL[k]||k),(p.equipment||[]).includes(k))).join('')}</fieldset>
    <p class="rhb-d" id="pGymAll"${p.place==='gym'?'':' hidden'}>${esc(tr('Στο γυμναστήριο θεωρούμε ότι υπάρχει όλος ο εξοπλισμός.'))}</p>
    <fieldset class="prog-fs"><legend class="lbl">${esc(tr('Τραυματισμοί'))}</legend><div class="prog-g">
-    ${X.REGIONS.map(r=>sel('pInj_'+r,tr(X.REGION_LABEL[r]),opt('',tr('Κανένα'),inj[r]||'')+opt('active',tr('Οξύς / ενεργός τραυματισμός'),inj[r])+opt('chronic',tr('Χρόνιος / παλιός τραυματισμός'),inj[r])+opt('healed',tr('Αποκαταστάθηκε'),inj[r]))).join('')}</div></fieldset>
+    ${X.REGIONS.map(r=>sel('pInj_'+r,tr(X.REGION_LABEL[r]),opt('',tr('Κανένα'),inj[r]||'')+opt('active',tr('Οξύς / ενεργός τραυματισμός'),inj[r])+opt('chronic',tr('Χρόνιος / παλιός τραυματισμός'),inj[r])+opt('healed',tr('Αποκαταστάθηκε'),inj[r]))
+      +sel('pPain_'+r,tr('Πόνος')+' 0-10',opt('','–',pain[r]??'')+[0,1,2,3,4,5,6,7,8,9,10].map(n=>opt(n,n,pain[r])).join(''))).join('')}</div></fieldset>
    <fieldset class="prog-fs"><legend class="lbl">${esc(tr('Παθήσεις'))}</legend>
     ${X.CONDITIONS.map(c=>chk('cond',c,tr(X.CONDITION_LABEL[c]),(p.conditions||[]).includes(c))).join('')}</fieldset>
    <fieldset class="prog-fs"><legend class="lbl">PAR-Q+</legend><p class="rhb-d">${esc(tr('Καρδιά, πόνος στο στήθος, ζάλη ή φάρμακα για την πίεση; Τότε ρώτησε πρώτα τον γιατρό σου.'))}</p>
@@ -126,7 +132,8 @@ function form(el){ const X=E(), p=S.p||Object.assign({},X.DEFAULT_PROFILE,{level
   el.querySelector('#pGo').onclick=()=>{ const v=id=>el.querySelector('#'+id).value, all=n=>[...el.querySelectorAll(`input[name=${n}]:checked`)].map(i=>i.value);
     const raw={goal:v('pGoal'),level:v('pLevel')||null,age:v('pAge')||null,sex:v('pSex')||null,days:+v('pDays'),minutes:+v('pMin'),place:v('pPlace'),
       equipment:all('eq'),conditions:all('cond'),parq_yes:all('parq').length>0,cleared:all('cleared').length>0,
-      injuries:X.REGIONS.map(r=>({region:r,status:v('pInj_'+r)})).filter(i=>i.status)};
+      injuries:X.REGIONS.map(r=>({region:r,status:v('pInj_'+r),pain:v('pPain_'+r)===''?null:+v('pPain_'+r)})).filter(i=>i.status),
+      sport:v('pSport')||null,season:v('pSeason')||null,focus:all('focus')};
     const same=S.p&&JSON.stringify(S.p)===JSON.stringify(X.sanitizeProfile(raw));
     S.p=X.sanitizeProfile(raw); if(!same) S.variant=0; S.week=1; S.edit=false; save(); result(el); el.scrollTop=0; }; }
 
@@ -151,9 +158,11 @@ function result(el){ const X=E(), r=X.generate({profile:S.p,library:D().library,
    <p class="prog-ph">${esc(tr('Εβδομάδα'))} ${W.week}: <b>${esc(tr(X.PHASE_LABEL[W.phase]))}</b></p>
    ${W.days.map(day).join('')}
    ${full?'':`<div class="prog-pro"><p>${esc(tr('🔒 Ολόκληρο το πρόγραμμα, όλες οι εβδομάδες και άλλες προτάσεις με Pro'))}</p><button type="button" class="vb" id="pPro">${esc(tr('🔓 Ξεκλείδωμα με Pro'))}</button></div>`}
-   <details class="ref-f"><summary>${esc(tr('Γιατί έτσι'))}</summary><ul class="prog-u">${r.reasons.map(m=>`<li>${esc(msg(m))}</li>`).join('')}</ul></details>
-   <details class="ref-f"><summary>${esc(tr('Πρόοδος ανά εβδομάδα'))}</summary><ul class="prog-u">${r.progression.map(m=>`<li>${esc(msg(m))}</li>`).join('')}</ul>
+   ${(r.checks||[]).length?`<details class="ref-f" open><summary>${esc(tr('Έλεγχος εβδομάδας'))}</summary><ul class="prog-u prog-ck">${r.checks.map(c=>`<li class="${c.status}">${c.status==='ok'?'✓':c.status==='fixed'?'🔧':'⚠️'} ${esc(msgS(c.msg))}</li>`).join('')}</ul></details>`:''}
+   <details class="ref-f"><summary>${esc(tr('Γιατί έτσι'))}</summary><ul class="prog-u">${r.reasons.map(m=>`<li>${esc(msgS(m))}</li>`).join('')}</ul></details>
+   <details class="ref-f"><summary>${esc(tr('Πρόοδος ανά εβδομάδα'))}</summary><ul class="prog-u">${r.progression.map(m=>`<li>${esc(msgS(m))}</li>`).join('')}</ul>
     <p class="rhb-d">${esc(tr('Φάσεις'))}: ${X.phaseSummary(r).map(m=>esc(msg(m))).join(' · ')}</p></details>
+   ${(()=>{ const src=X.citedSources([...r.warnings,...r.reasons,...r.progression,...(r.checks||[]).map(c=>c.msg)]); return src.length?`<details class="ref-f"><summary>${esc(tr('Πηγές'))}</summary><ol class="prog-u prog-src">${src.map(x=>`<li><b>${esc(tr(x.short))}</b> (${x.grade}): ${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(tr(x.cite))}</a>`:esc(tr(x.cite))}</li>`).join('')}</ol></details>`:''; })()}
    <p class="rhb-d">${esc(tr('Το πρόγραμμα είναι γενική καθοδήγηση και δεν αντικαθιστά γιατρό ή φυσικοθεραπευτή. Σταμάτα αν νιώσεις πόνο.'))}</p></div>`;
   el.querySelector('#progX').onclick=exit;
   el.querySelector('#pEdit').onclick=()=>{ S.edit=true; form(el); el.scrollTop=0; };
