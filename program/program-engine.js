@@ -9,7 +9,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 "./evidence": function (module, exports, require) {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.sourceLabel = exports.SOURCES = void 0;
+exports.RULES = exports.sourceLabel = exports.SOURCES = void 0;
 exports.citedSources = citedSources;
 exports.SOURCES = {
     acsm2009: {
@@ -147,6 +147,43 @@ function citedSources(msgs) {
             seen.add(s);
     return [...seen].map((s) => exports.SOURCES[s]).filter(Boolean);
 }
+exports.RULES = [
+    { area: "Ασφάλεια και υγεία", rules: [
+            { k: "Ερωτηματολόγιο PAR-Q+: με «ναι» σε κάποια ερώτηση, πρόγραμμα μόνο με ιατρική έγκριση και χαμηλή ένταση.", src: ["parq2011"] },
+            { k: "Υπέρταση: χωρίς κράτηση αναπνοής, μέτρια ένταση, αερόβια τις περισσότερες ημέρες.", src: ["pescatello2019"] },
+            { k: "Διαβήτης τύπου 2: αερόβια και δύναμη, όχι πάνω από 2 συνεχόμενες ημέρες χωρίς άσκηση.", src: ["kanaley2022"] },
+            { k: "Οστεοπόρωση: προοδευτική δύναμη και ήπια κρούση, χωρίς κάμψη της σπονδυλικής στήλης υπό φορτίο.", src: ["beck2017"] },
+            { k: "Εγκυμοσύνη και μετά τον τοκετό: μέτρια ένταση, χωρίς ύπτια θέση μετά το 1ο τρίμηνο και χωρίς κίνδυνο πτώσης.", src: ["acog2020"] },
+            { k: "Ηλικιωμένοι: δύναμη 2-3 φορές την εβδομάδα, ισορροπία και ισχύς για πρόληψη πτώσεων.", src: ["fragala2019"] },
+            { k: "Ανήλικοι: τεχνική πρώτα, επίβλεψη, προοδευτική επιβάρυνση.", src: ["faigenbaum2009"] },
+            { k: "Τραυματισμοί: αποκλείονται οι ασκήσεις που φορτίζουν την περιοχή, ανάλογα με τον πόνο (0-10), τη διάρκεια και τις κινήσεις που πονάνε. Πόνος έως 3/10 στην άσκηση είναι αποδεκτός.", src: ["silbernagel2007", "clinical"] },
+            { k: "Κάθε άσκηση και κάθε εναλλακτική ελέγχεται ξανά για ασφάλεια σε κάθε εβδομάδα.", src: ["clinical"] },
+        ] },
+    { area: "Όγκος, συχνότητα και ένταση", rules: [
+            { k: "Εβδομαδιαία σετ ανά μεγάλη μυϊκή ομάδα ανάλογα με το επίπεδο (περίπου 6-10 αρχάριοι έως 12-20 προχωρημένοι).", src: ["schoenfeld2017", "acsm2009"] },
+            { k: "Κάθε μεγάλη μυϊκή ομάδα τουλάχιστον 2 φορές την εβδομάδα.", src: ["schoenfeld2016"] },
+            { k: "Ένταση με επαναλήψεις σε απόθεμα (RIR): 3-4 στην εκμάθηση, 1-3 στην πρόοδο. Όχι αποτυχία στις βασικές ασκήσεις.", src: ["helms2016", "refalo2023"] },
+            { k: "Διαλείμματα: 2-3 λεπτά στις βασικές ασκήσεις δύναμης, 60-90″ στις βοηθητικές.", src: ["grgic2018"] },
+            { k: "Ισορροπία ώθησης και έλξης, και μονόπλευρη άσκηση ποδιών κάθε εβδομάδα.", src: ["nsca2016"] },
+        ] },
+    { area: "Πρόοδος και περιοδισμός", rules: [
+            { k: "Γραμμική πρόοδος για αρχάριους: +1 επανάληψη ή +2,5% βάρος όταν βγαίνουν όλες οι επαναλήψεις.", src: ["acsm2009"] },
+            { k: "Κυματοειδής περιοδισμός (βαριά και ελαφριά ημέρα) για μέτριους και προχωρημένους.", src: ["rhea2002"] },
+            { k: "Αποφόρτιση κάθε 4-6 εβδομάδες. Οι βοηθητικές ασκήσεις αλλάζουν κάθε 4 εβδομάδες.", src: ["nsca2016"] },
+            { k: "Αρχικό βάρος από τεστ δύναμης (βάρος × επαναλήψεις → 1RM), με απόθεμα επαναλήψεων.", src: ["nsca2016", "helms2016"] },
+            { k: "Επανεκτίμηση κάθε 4-6 εβδομάδες και στο τέλος κάθε προγράμματος.", src: ["acsm2009", "nsca2016"] },
+        ] },
+    { area: "Αερόβια, άθλημα και πρόληψη", rules: [
+            { k: "Τουλάχιστον 150′ μέτριας ή 75′ έντονης αερόβιας άσκησης την εβδομάδα, και βήματα κάθε μέρα.", src: ["who2020", "garber2011", "paluch2022"] },
+            { k: "Ασκήσεις πρόληψης τραυματισμών για το άθλημα (π.χ. Nordic, Copenhagen, FIFA 11+).", src: ["lauersen2014", "vanderhorst2015", "haroy2019", "soligard2008"] },
+            { k: "Αγωνιστική περίοδος: −30% όγκος. Προετοιμασία: προστίθενται πλειομετρικά.", src: ["nsca2016"] },
+            { k: "Πρωτεΐνη 1,6-2,2 g/kg την ημέρα για μυϊκή μάζα και δύναμη.", src: ["jager2017"] },
+        ] },
+    { area: "Εξατομίκευση", rules: [
+            { k: "Οι ασκήσεις βαθμολογούνται από τον στόχο, το επίπεδο, τον εξοπλισμό, τους χρόνιους τραυματισμούς, τις προτιμήσεις του γυμναστηρίου και όσα μαθαίνει η μηχανή από το μέλος (αλλαγές, πόνος, στασιμότητα).", src: ["clinical"] },
+            { k: "Ο πελάτης αλλάζει άσκηση μόνο σε ίδια κίνηση και ίδια ή ευκολότερη δυσκολία. Ο προπονητής ειδοποιείται.", src: ["clinical"] },
+        ] },
+];
 
 },
 "./pools": function (module, exports, require) {
@@ -496,11 +533,15 @@ function sanitizeProfile(raw) {
         favorites: names(r.favorites),
         style: oneOf(r.style, ["normal", "supersets", "circuit"]) ?? "normal",
         focus: (Array.isArray(r.focus) ? r.focus : []).filter((f) => pools_1.FOCUS.includes(f)).slice(0, 4),
+        weeks: r.weeks == null ? null : Math.round(numOr(r.weeks, 2, 16) ?? 0) || null,
+        rehab_warmup: (Array.isArray(r.rehab_warmup) ? r.rehab_warmup : []).filter((x, i, a) => pools_1.REGIONS.includes(x) && a.indexOf(x) === i).slice(0, 3),
+        block: r.block == null ? null : Math.round(numOr(r.block, 1, 20) ?? 1),
+        progress_pct: numOr(r.progress_pct, 0, 30),
         prefs: Object.fromEntries(Object.entries(obj(r.prefs)).map(([k, v]) => [String(k).slice(0, 80), numOr(v, -3, 3) ?? 0]).filter(([, v]) => v !== 0).slice(0, 200)),
     };
 }
-const HEALTH_KEYS = ["injuries", "conditions", "parq_yes", "cleared"];
-const hasHealthData = (p) => p.injuries.length > 0 || p.conditions.length > 0 || !!p.parq_yes;
+const HEALTH_KEYS = ["injuries", "conditions", "parq_yes", "cleared", "rehab_warmup"];
+const hasHealthData = (p) => p.injuries.length > 0 || p.conditions.length > 0 || !!p.parq_yes || !!p.rehab_warmup?.length;
 exports.hasHealthData = hasHealthData;
 function splitProfile(p) {
     const general = { ...p };
@@ -947,7 +988,12 @@ function generate({ profile: p, catalog, missing, library, variant = 0, today })
     const poorSleep = p.sleep_hours != null && p.sleep_hours < 6;
     const highStress = p.stress != null && p.stress >= 4;
     const inSeason = p.season === "in" && (!!p.sport || p.goal === "ath");
-    const volume = (poorSleep || highStress ? 0.8 : 1) * (inSeason ? 0.7 : 1);
+    const blockN = Math.max(1, p.block ?? 1);
+    const pct = p.progress_pct ?? 0;
+    const harder = blockN > 1 && pct > 0 ? (1 + pct / 100) ** (blockN - 1) : 1;
+    const volume = (poorSleep || highStress ? 0.8 : 1) * (inSeason ? 0.7 : 1) * Math.min(harder, 1.5);
+    if (harder > 1)
+        reasons.push(m("Μπλοκ {n}: περίπου +{pct}% δυσκολία σε σχέση με το προηγούμενο (περισσότερα σετ και βάρος), με τα ίδια όρια ασφαλείας.", { n: blockN, pct: Math.round((harder - 1) * 100) }, { src: ["acsm2009"] }));
     if (inSeason)
         reasons.push(m("Αγωνιστική περίοδος: περίπου 30% λιγότερα σετ με την ίδια ένταση, για να διατηρηθεί η δύναμη χωρίς κούραση πριν από τους αγώνες.", undefined, { src: ["nsca2016"] }));
     if (p.season === "pre" && (!!p.sport || p.goal === "ath"))
@@ -961,6 +1007,8 @@ function generate({ profile: p, catalog, missing, library, variant = 0, today })
         let sets = r.sets;
         if (volume < 1 && sets > 1)
             sets = Math.max(role === "main" ? 2 : 1, Math.round(sets * volume));
+        else if (volume > 1 && ["main", "sec", "acc", "iso"].includes(role))
+            sets = Math.min(sets + 2, Math.max(sets + (harder >= 1.1 && (role === "main" || role === "sec") ? 1 : 0), Math.round(sets * volume + 0.25)));
         let reps = r.reps ?? null;
         let load = r.load ?? null;
         if (role !== "mob" && role !== "bal" && role !== "power" && role !== "plyo") {
@@ -979,7 +1027,8 @@ function generate({ profile: p, catalog, missing, library, variant = 0, today })
         }
         if (role === "power" && (senior || youth))
             load = "ελαφρύ φορτίο, μέγιστη ταχύτητα";
-        return { sets, reps, rest: r.rest, load, tempo: null, duration: r.duration ?? null, distance: r.distance ?? null, note: null };
+        const note = harder > 1 && ["main", "sec", "acc", "iso"].includes(role) && !lowIntensity ? "λίγο περισσότερο βάρος από το προηγούμενο μπλοκ, αν η τεχνική μένει καλή" : null;
+        return { sets, reps, rest: r.rest, load, tempo: null, duration: r.duration ?? null, distance: r.distance ?? null, note };
     }
     const PULSE = ["Rowing Machine", "Stationary Bike", "Jump Rope", "Marching in Place"];
     function warmup(focus) {
@@ -1107,7 +1156,19 @@ function generate({ profile: p, catalog, missing, library, variant = 0, today })
                 pairable[i].rest = 0;
             }
         }
-        const items = [...warmItems, ...chosen];
+        const rehabWarm = [];
+        for (const r of (p.rehab_warmup ?? []).slice(0, 3)) {
+            const list = pools_1.REHAB_SAFE[r].filter((x) => exists(x) && !avoid.has(x) && !today.has(x) && !rehabWarm.some((y) => y.ex === x));
+            for (let k = 0; k < Math.min(2, list.length); k++) {
+                const x = list[(di + k) % list.length];
+                if (rehabWarm.some((y) => y.ex === x))
+                    continue;
+                const iso = /Isometrics|Quad Set/.test(x);
+                rehabWarm.push(item(x, "warm", { sets: iso ? 3 : 2, reps: iso ? null : "10-15", rest: 20, load: null, tempo: null, duration: iso ? "10″" : null, distance: null, note: "αποκατάσταση στην προθέρμανση, χωρίς πόνο (έως 3/10)" }, m("αποκατάσταση στην προθέρμανση: {region}", undefined, { tv: { region: pools_1.REGION_LABEL[r] } })));
+                today.add(x);
+            }
+        }
+        const items = [...warmItems, ...rehabWarm, ...chosen];
         for (const r of acute.slice(0, 3)) {
             const list = pools_1.REHAB_SAFE[r].filter((n) => exists(n) && !avoid.has(n) && !items.some((x) => x.ex === n));
             if (!list.length)
@@ -1346,6 +1407,8 @@ function generate({ profile: p, catalog, missing, library, variant = 0, today })
         if (diff > 0)
             weeks = Math.min(Math.max(diff, 4), 16);
     }
+    if (p.weeks)
+        weeks = p.weeks;
     const progression = [];
     const block = li >= 2 || (!!p.target_date && weeks >= 6);
     const model = lowIntensity || gentle ? "gentle" : block ? "block" : li === 1 ? "dup" : "linear";
@@ -1365,6 +1428,8 @@ function generate({ profile: p, catalog, missing, library, variant = 0, today })
     }
     if (cardioUse)
         progression.push(m(p.goal === "end" ? "Καρδιο: +5′ κάθε 2 εβδομάδες, 80% χαμηλή και 20% υψηλή ένταση (πολωμένη προπόνηση)." : "Καρδιο: +2′ ή +1 γύρος διαλειμμάτων κάθε εβδομάδα."));
+    if (p.progress_pct)
+        progression.push(m("Στο τέλος των {w} εβδομάδων: επανεκτίμηση και νέο μπλοκ με +{pct}% δυσκολία.", { w: weeks, pct: p.progress_pct }, { src: ["acsm2009", "nsca2016"] }));
     if (p.goal === "fat")
         progression.push(m("Διατροφή: μικρό έλλειμμα θερμίδων και πρωτεΐνη 1,6-2 g/kg. Στόχος −0,5 έως −1% σωματικού βάρους την εβδομάδα."));
     if (weeks >= 8 && out.some((d) => d.items.some((x) => x.alt?.length)))
@@ -1561,8 +1626,12 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.nextLoad = nextLoad;
 exports.attendance = attendance;
 exports.easierVariants = easierVariants;
+exports.loadFromTest = loadFromTest;
+exports.swapOptions = swapOptions;
+exports.learnPrefs = learnPrefs;
 exports.readiness = readiness;
 const pools_1 = require("./pools");
+const records_1 = require("./records");
 const range = (reps) => {
     const m = reps?.match(/^(\d+)(?:-(\d+))?/);
     return m ? { lo: +m[1], hi: +(m[2] ?? m[1]) } : null;
@@ -1629,6 +1698,73 @@ function easierVariants(exercise, n = 3, library = []) {
     }
     const lvl = (x) => Math.min(...Object.values(pools_1.POOLS).flatMap((l) => l.filter((y) => y.name === x).map((y) => y.lvl)));
     return out.map((x, i) => ({ x, i, l: lvl(x) })).sort((a, b) => a.l - b.l || a.i - b.i).slice(0, n).map((y) => y.x);
+}
+function loadFromTest(test, reps, load) {
+    const max = (0, records_1.e1rm)(test.kg, test.reps);
+    const r = range(reps);
+    if (!max || !r || r.hi > 20)
+        return null;
+    const rir = load?.match(/RIR\s*(\d+)(?:-(\d+))?/);
+    const reserve = rir ? +(rir[2] ?? rir[1]) : 2;
+    const kg = max / (1 + (r.hi + reserve) / 30);
+    const step = kg > 20 ? 2.5 : 1;
+    const out = Math.round(kg / step) * step;
+    return out > 0 ? out : null;
+}
+function swapOptions(exercise, reason, library = [], n = 5) {
+    const lists = Object.values(pools_1.POOLS);
+    const inPools = (x) => lists.some((l) => l.some((y) => y.name === x));
+    const name = inPools(exercise) ? exercise : library.find((e) => e.n.toLowerCase() === exercise.toLowerCase())?.m ?? exercise;
+    const easier = reason === "hard" || reason === "pain";
+    const mine = lists.flatMap((l) => l.filter((x) => x.name === name).map((x) => x.lvl));
+    const lvl = mine.length ? Math.min(...mine) : 1;
+    const top = (x) => Math.max(...lists.flatMap((l) => l.filter((y) => y.name === x).map((y) => y.lvl)));
+    const found = new Map();
+    for (const list of lists) {
+        if (!list.some((x) => x.name === name))
+            continue;
+        list.forEach((x, i) => {
+            if (x.name === exercise || (x.name === name && name !== exercise))
+                return;
+            if ((easier ? top(x.name) : x.lvl) > lvl + (easier ? 0 : 1))
+                return;
+            const rank = (easier ? x.lvl - lvl : Math.abs(x.lvl - lvl)) * 100 + i;
+            found.set(x.name, Math.min(found.get(x.name) ?? Infinity, rank));
+        });
+    }
+    if (name !== exercise && inPools(name))
+        found.set(name, -1000);
+    return [...found.entries()].sort((a, b) => a[1] - b[1]).slice(0, n).map(([x]) => x);
+}
+function learnPrefs(x) {
+    const score = new Map();
+    const add = (name, v) => score.set(name, (score.get(name) ?? 0) + v);
+    for (const [k, v] of Object.entries(x.gym ?? {}))
+        add(k, v);
+    for (const s of x.swappedFrom ?? [])
+        add(s.name, s.reason === "pain" ? -3 : -2);
+    for (const n of x.swappedTo ?? [])
+        add(n, 1);
+    for (const n of new Set(x.pain ?? []))
+        add(n, -2);
+    for (const n of new Set(x.stalled ?? []))
+        add(n, -1);
+    for (const [k, v] of Object.entries(x.own ?? {}))
+        score.set(k, v);
+    const prefs = {};
+    for (const [k, v] of score)
+        if (v)
+            prefs[k] = Math.max(-3, Math.min(3, v));
+    const msgs = [];
+    const avoided = [...new Set([...(x.swappedFrom ?? []).map((s) => s.name), ...(x.pain ?? [])])].filter((n) => (prefs[n] ?? 0) < 0);
+    const liked = [...new Set(x.swappedTo ?? [])].filter((n) => (prefs[n] ?? 0) > 0);
+    if (avoided.length)
+        msgs.push({ k: "Από τα αποτελέσματα του μέλους: λιγότερο {list} (αλλαγή ή πόνος).", exList: { list: avoided.slice(0, 6) } });
+    if (liked.length)
+        msgs.push({ k: "Από τις επιλογές του μέλους: προτίμηση σε {list}.", exList: { list: liked.slice(0, 6) } });
+    if (x.stalled?.length)
+        msgs.push({ k: "Στασιμότητα σε {list}: προτιμάται άλλη παραλλαγή.", exList: { list: [...new Set(x.stalled)].slice(0, 6) } });
+    return { prefs, msgs };
 }
 function readiness(r) {
     const v = [r.sleep, r.soreness, r.energy].map((x) => Math.min(Math.max(Math.round(x) || 2, 1), 3));
@@ -1716,12 +1852,14 @@ function warmupSets(workKg) {
     var vars = Object.assign({}, msg.v || {});
     Object.keys(msg.tv || {}).forEach(function (k) { vars[k] = t(msg.tv[k]); });
     Object.keys(msg.ex || {}).forEach(function (k) { vars[k] = exName(msg.ex[k]); });
+    Object.keys(msg.exList || {}).forEach(function (k) { vars[k] = msg.exList[k].map(exName).join(", "); });
     return t(t(msg.k, vars), vars);
   }
   window.ProgramEngine = {
     version: "2.2.0",
     generate: g.generate, expandWeeks: w.expandWeeks, phaseSummary: w.phaseSummary, PHASE_LABEL: w.PHASE_LABEL,
     nextLoad: a.nextLoad, attendance: a.attendance, easierVariants: a.easierVariants, readiness: a.readiness,
+    swapOptions: a.swapOptions, loadFromTest: a.loadFromTest, learnPrefs: a.learnPrefs,
     e1rm: rc.e1rm, sessionE1rm: rc.sessionE1rm, newRecords: rc.newRecords, recordMsg: rc.recordMsg, warmupSets: rc.warmupSets,
     sanitizeProfile: pr.sanitizeProfile, GOALS: pr.GOALS, LEVELS: pr.LEVELS, DEFAULT_PROFILE: pr.DEFAULT_PROFILE,
     GOAL_LABEL: g.GOAL_LABEL, LEVEL_LABEL: g.LEVEL_LABEL, EQUIPMENT: p.EQUIPMENT, REGIONS: p.REGIONS, REGION_LABEL: p.REGION_LABEL,
