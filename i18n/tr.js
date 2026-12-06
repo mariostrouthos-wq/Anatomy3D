@@ -294,6 +294,7 @@ joints:{"sho": "Omuz eklemi (glenohumeral)", "elb": "Dirsek eklemi", "wri": "El 
  proTermsL:"Kullanım koşulları",
  proPrivL:"Gizlilik",
  mrPro:"Pro sürümü",
+ fitApp:"Fitness ve beslenme beta uygulamamızı da deneyin",
  proSoon:"Satın alma şu anda kullanılamıyor. Bağlantını kontrol edip biraz sonra yeniden dene.",
  proBest:"En avantajlı",
  fbBtn:"Öneri",

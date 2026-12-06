@@ -3449,6 +3449,8 @@ const APP_VER='0.9.0-beta', FB_CFG={ beta:true, web3:'a32adc73-8623-44e0-9a32-4f
 // Offline: ψάχνει μύες, νεύρα, ρίζες, κλινικά τεστ και πρωτόκολλα της εφαρμογής. Online (ASK_CFG.url): ο server του βοηθού (assistant-server/)
 // ρωτά το AI μόνο σε έγκυρες πηγές και απαντά με παραπομπές. Νέες online απαντήσεις μπαίνουν σε λίστα έγκρισης· οι εγκεκριμένες (GET /approved)
 // αποθηκεύονται στη συσκευή και απαντώνται μετά και χωρίς ίντερνετ. Το κλειδί του AI δεν υπάρχει ποτέ μέσα στην εφαρμογή.
+/* Ξεχωριστή εφαρμογή γυμναστικής & διατροφής (beta). Όσο το url είναι κενό, η γραμμή «Also try…» στο ☰ δεν φαίνεται. */
+const FIT_APP={ name:'', url:'' };
 const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
 { const f=id=>document.getElementById(id), dlg=f('askDlg'), log=f('askLog'), inp=f('askIn'), micB=f('askMic'), readC=f('askRead');
   const AI=tx('askInt'), STOPA=new Set(norm(tx('askStop')+' '+tx('stopw')).split(/\s+/).filter(Boolean));
@@ -3690,7 +3692,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   const tile=(k,i,t,pr)=>`<button type="button" class="mrt" data-m="${k}"${pr!=null?` aria-pressed="${!!pr}"`:''}><span class="oi" aria-hidden="true">${i}</span><span>${esc(t)}</span></button>`;
   function moreOpen(){ const v=[...document.querySelectorAll('.vbs [data-view]')], th=LS.get('v3dTheme')||'auto', fs=LS.get('v3dFs')||'m';
     moreW.innerHTML=`<h2 id="moreT">${esc(tx('tb_more'))}</h2>
-    <h3>${esc(tx('mrTools'))}</h3><div class="mrg">${tile('rom','📐',tx('mrRom'),!!ROM)}${tile('bones','🦴',tx('mrBones'))}${tile('ask','🤖',tx('askT'))}${tile('ref','📖',window.refLabel?window.refLabel():'📖')}${tile('prog','💪',window.progLabel?window.progLabel():'💪')}${tile('lib','📚',tx('mrLib'))}${tile('fav','⭐',tx('mrFav'))}${tile('lay','🧱',tx('mrLay'))}${tile('listen','🎧',tx('mrListen'))}${tile('home','🏠',tx('mrHome'))}${tile('vw','📸',tx('vwH'))}${tile('pat','👤',tx('pat').h)}${tile('sec','✂️',tx('secTile'),secMode.value!=='off')}${tile('pro','💎',tx('mrPro'))}</div>
+    <h3>${esc(tx('mrTools'))}</h3><div class="mrg">${tile('rom','📐',tx('mrRom'),!!ROM)}${tile('bones','🦴',tx('mrBones'))}${tile('ask','🤖',tx('askT'))}${tile('ref','📖',window.refLabel?window.refLabel():'📖')}${window.progShow?tile('prog','💪',window.progLabel?window.progLabel():'💪'):''}${tile('lib','📚',tx('mrLib'))}${tile('fav','⭐',tx('mrFav'))}${tile('lay','🧱',tx('mrLay'))}${tile('listen','🎧',tx('mrListen'))}${tile('home','🏠',tx('mrHome'))}${tile('vw','📸',tx('vwH'))}${tile('pat','👤',tx('pat').h)}${tile('sec','✂️',tx('secTile'),secMode.value!=='off')}${tile('pro','💎',tx('mrPro'))}</div>
     <h3>${esc(tx('mrView'))}</h3><div class="mrc">${v.map((b,i)=>`<button type="button" data-v="${i}">${esc(b.textContent)}</button>`).join('')}</div>${posSeg('mrpos')}
     <div class="mrg">${tile('spin','🔄',$('spinBtn').textContent,$('spinBtn').getAttribute('aria-pressed')==='true')}${tile('sex','🚻',$('sexBtn').textContent)}${tile('voice','🔊',$('voiceBtn').textContent.replace(/^\S+\s/,''),$('voiceBtn').getAttribute('aria-pressed')==='true')}${tile('ui','👁',tx('uiHide'))}${mob()?'':tile('fs','⛶',tx('fsOn'))}</div>
     <h3>${esc(tx('mrSet'))}</h3>
@@ -3698,6 +3700,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
     <div class="seg" id="mrTh"><span>🌓 ${esc(tx('mrTheme'))}</span>${['auto','light','dark'].map(k=>`<button type="button" data-th="${k}" aria-pressed="${th===k}">${esc(tx('th_'+k))}</button>`).join('')}</div>
     <div class="seg" id="mrFs"><span>🔠 ${esc(tx('mrSize'))}</span>${[['s','A−'],['m','A'],['l','A+'],['xl','A++']].map(([k,t])=>`<button type="button" data-fs="${k}" aria-pressed="${fs===k}">${t}</button>`).join('')}</div>
     <div class="mrg">${tile('guide','❓',tx('obT'))}${tile('tour','▶',tx('obTour'))}${tile('fb','💬',tx('mrFb'))}</div>
+    ${FIT_APP.url?`<a class="fitapp" href="${esc(FIT_APP.url)}" target="_blank" rel="noopener">🏃 ${esc(tx('fitApp'))}${FIT_APP.name?` <b>${esc(FIT_APP.name)}</b>`:''} ↗</a>`:''}
     <div class="fbbtns"><button type="button" class="vb" data-m="close">${esc(tx('mrClose'))}</button></div>`;
     moreW.querySelector('#mrLang').value=$('langSel').value;
     dlgOpen(moreDlg); tabSync(); }

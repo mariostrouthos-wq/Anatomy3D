@@ -294,6 +294,7 @@ joints:{"sho": "Articolazione della spalla (glenomerale)", "elb": "Articolazione
  proTermsL:"Termini d'uso",
  proPrivL:"Privacy",
  mrPro:"Versione Pro",
+ fitApp:"Prova anche la nostra app beta di fitness e nutrizione",
  proSoon:"Gli acquisti non sono disponibili ora. Controlla la connessione e riprova tra poco.",
  proBest:"Miglior prezzo",
  fbBtn:"Suggerimenti",

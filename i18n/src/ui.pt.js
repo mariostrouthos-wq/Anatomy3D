@@ -293,6 +293,7 @@ joints:{"sho": "Articulação do ombro (glenoumeral)", "elb": "Articulação do 
  proTermsL:"Termos de uso",
  proPrivL:"Privacidade",
  mrPro:"Versão Pro",
+ fitApp:"Experimente também a nossa app beta de fitness e nutrição",
  proSoon:"As compras não estão disponíveis agora. Verifique a conexão e tente de novo daqui a pouco.",
  proBest:"Melhor valor",
  fbBtn:"Sugestão",

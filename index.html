@@ -18,7 +18,7 @@
 <link rel="preload" href="anatomy.bin" as="fetch" crossorigin>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js">
-<link rel="modulepreload" href="js/app.js?v=97">
+<link rel="modulepreload" href="js/app.js?v=98">
 <script>
 /* Γλώσσες. Τα ελληνικά είναι η πηγή· κάθε άλλη γλώσσα φορτώνεται από το i18n/<κωδικός>.js (δημιουργείται από το i18n/build.py).
    Σειρά επιλογής: ?lang=xx στη διεύθυνση, μετά η αποθηκευμένη επιλογή, μετά η γλώσσα της συσκευής, αλλιώς αγγλικά. */
@@ -35,14 +35,14 @@
   try{ var th=localStorage.getItem('v3dTheme'); if(th==='light'||th==='dark') h.dataset.theme=th; var fz=localStorage.getItem('v3dFs'); if(fz&&fz!=='m') h.dataset.fs=fz; }catch(e){}
   window.I18N={ui:{},data:{}};
   if(/[?&]collect=1/.test(location.search)) window.__collect=new Set();
-  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=47"><\/script>');
+  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=48"><\/script>');
 })();
 </script>
-<script src="js/ui-el.js?v=96"></script>
+<script src="js/ui-el.js?v=98"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@500;700;800&family=Noto+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@500;700;800&family=Noto+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"></noscript>
-<link rel="stylesheet" href="css/app.css?v=96">
+<link rel="stylesheet" href="css/app.css?v=98">
 </head>
 <body>
 <script>try{ if(localStorage.getItem('v3dOb')) document.body.classList.add('ret'); }catch(e){}</script>
@@ -70,7 +70,6 @@
         <button class="vb" id="prnBtn" aria-pressed="false" data-t="prnBtn">🗺️ Χάρτες</button>
         <button class="vb" id="rhbBtn" type="button" aria-pressed="false">🏋️ Αποκατάσταση</button>
         <button class="vb" id="refBtn" type="button" aria-pressed="false">📖 Οδηγός</button>
-        <button class="vb" id="progBtn" type="button" aria-pressed="false">💪 Πρόγραμμα</button>
         <button class="vb" id="moreBtn" type="button" aria-haspopup="dialog">☰ Περισσότερα</button>
         </div>
         <div class="srow"><button type="button" class="vb rootb" id="rootBtn" aria-haspopup="dialog"><span class="rbl">Ρίζα</span><b id="rootCur">–</b><span class="rbc" aria-hidden="true">▾</span></button><input class="srch" id="musSearch" placeholder="Βρες μυ ή νεύρο…" aria-label="Αναζήτηση μυός" autocomplete="off" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="srRes"><datalist id="musList"></datalist><div class="srres" id="srRes" role="listbox" hidden></div><button class="vb ico favb" id="favBtn" type="button" aria-pressed="false">☆</button><button class="vb ico" id="detBtn" type="button" aria-pressed="true">📋</button><button class="vb ico" id="uiBtn" type="button">👁</button><button class="vb ico" id="fsBtn" type="button" aria-pressed="false">⛶</button></div>
@@ -254,12 +253,12 @@
 <dialog id="libDlg" class="fbd libd" aria-labelledby="libT"><div class="libh"><div class="ttl"><h2 id="libT">Βιβλιοθήκη</h2><button type="button" class="vb ico" id="libX">✕</button></div><div class="libtoc" id="libToc"></div></div><div class="libb" id="libB"></div></dialog>
 <nav class="tabbar" id="tabBar"></nav>
 <div class="toast" id="toast" hidden role="status"></div>
-<script src="js/regions.js?v=96"></script>
-<script src="js/muscles.js?v=96"></script>
-<script src="js/blood.js?v=96"></script>
-<script type="module" src="js/app.js?v=97"></script>
-<script defer src="js/ref.js?v=96"></script>
-<script defer src="js/program.js?v=96"></script>
+<script src="js/regions.js?v=98"></script>
+<script src="js/muscles.js?v=98"></script>
+<script src="js/blood.js?v=98"></script>
+<script type="module" src="js/app.js?v=98"></script>
+<script defer src="js/ref.js?v=98"></script>
+<!-- Πρόγραμμα προπόνησης: αφαιρέθηκε στο v98 (θα είναι ξεχωριστή εφαρμογή). Για επαναφορά: κουμπί progBtn + <script defer src="js/program.js?v=AV"></script> + sw.js -->
 <script>
 /* PWA: offline λειτουργία όπου ο φιλοξενητής το επιτρέπει (σιωπηλά αγνοείται αλλού) */
 if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost') && window.top===window){

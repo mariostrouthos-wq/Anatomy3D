@@ -609,3 +609,4 @@ body.refiso .lab:not(.ref3d){display:none!important}
 body.mob .layers[open]>summary::after{content:"✕";margin-left:auto;font-size:17px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#ffffff1a;color:#e8eef5}
 .listen #lnMicL{flex-wrap:nowrap;align-items:flex-start}.listen #lnMicL input{flex:none;margin-top:2px}
 body.mob #pwX{display:none}
+.fitapp{display:block;margin:14px 0 6px;padding:8px 4px;text-align:center;font-size:13px;color:var(--mut,#7a8494);text-decoration:none;border-top:1px solid var(--line)}.fitapp:hover{text-decoration:underline}.fitapp b{color:inherit}
