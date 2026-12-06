@@ -3450,7 +3450,7 @@ const APP_VER='0.9.0-beta', FB_CFG={ beta:true, web3:'a32adc73-8623-44e0-9a32-4f
 // ρωτά το AI μόνο σε έγκυρες πηγές και απαντά με παραπομπές. Νέες online απαντήσεις μπαίνουν σε λίστα έγκρισης· οι εγκεκριμένες (GET /approved)
 // αποθηκεύονται στη συσκευή και απαντώνται μετά και χωρίς ίντερνετ. Το κλειδί του AI δεν υπάρχει ποτέ μέσα στην εφαρμογή.
 /* Ξεχωριστή εφαρμογή γυμναστικής & διατροφής (beta). Όσο το url είναι κενό, η γραμμή «Also try…» στο ☰ δεν φαίνεται. */
-const FIT_APP={ name:'', url:'' };
+const FIT_APP={ name:'Fit&NutriPlans', url:'' };
 const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
 { const f=id=>document.getElementById(id), dlg=f('askDlg'), log=f('askLog'), inp=f('askIn'), micB=f('askMic'), readC=f('askRead');
   const AI=tx('askInt'), STOPA=new Set(norm(tx('askStop')+' '+tx('stopw')).split(/\s+/).filter(Boolean));
