@@ -294,6 +294,7 @@ joints:{"sho": "Articulación del hombro (glenohumeral)", "elb": "Articulación 
  proTermsL:"Términos de uso",
  proPrivL:"Privacidad",
  mrPro:"Versión Pro",
+ fitApp:"Prueba también nuestra app beta de fitness y nutrición",
  proSoon:"Las compras no están disponibles ahora mismo. Revisa la conexión y vuelve a intentarlo en un rato.",
  proBest:"Mejor precio",
  fbBtn:"Sugerencias",

@@ -293,6 +293,7 @@ joints:{"sho": "肩关节 (盂肱关节)", "elb": "肘关节", "wri": "腕关节
  proTermsL:"使用条款",
  proPrivL:"隐私",
  mrPro:"Pro 版",
+ fitApp:"也试试我们的健身与营养测试版应用",
  proSoon:"当前无法购买。请检查网络连接，稍后再试。",
  proBest:"最划算",
  fbBtn:"反馈",

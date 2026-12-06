@@ -2735,6 +2735,8 @@ renderer.domElement.addEventListener('pointerup',ev=>{ if(!downAt) return; const
 // «Πάτα σε»: το πάτημα πιάνει μόνο ένα σύστημα (οι μύες γίνονται διάφανοι για οστά, νεύρα, συνδέσμους).
 // «Εδώ»: η κάρτα δείχνει ό,τι βρίσκεται κάτω από το δάχτυλο, από έξω προς τα μέσα. Ξανά πάτημα στο ίδιο σημείο = πιο βαθιά.
 // Μαγνήτης: αν το δάχτυλο πέσει λίγο δίπλα από νεύρο ή σύνδεσμο, το πιάνει.
+// «👆 Όλα» στη μπάρα «Πάτα σε»: κρυμμένο (Mario, 2026-12-06). Βάλε true για να ξαναφανεί.
+const PK_ALL=false, PKDEF=PK_ALL?'all':'mus';
 let PKF='all', PKGH=null; const PK={last:null};
 const PKK={all:['mus','bone','nerve','root','lig','org'],mus:['mus'],bone:['bone'],nerve:['nerve','root'],lig:['lig'],tend:['mus'],disc:['bone'],derm:['skin']};
 const PKI={mus:'💪',bone:'🦴',nerve:'⚡',root:'⚡',lig:'🔗',org:'🫀',tend:'〰️',disc:'⚪',derm:'🖐️'};
@@ -2808,7 +2810,7 @@ function pkTap(ev){ const t=performance.now(), P=PK.last;
 const PKGM=(()=>{ const g=new THREE.MeshStandardMaterial({color:0xd89a8c,roughness:0.55,transparent:true,opacity:0.1,depthWrite:false});
   return [g,g,g,musHide,g,g,musGhost,g,musXr]; })();
 let PKUND=[];   // ό,τι άνοιξε μόνο του το «Άλλα» (π.χ. ένα σύστημα οργάνων) κλείνει πάλι όταν φύγεις
-function pkMode(m){ if(!PKK[m]) m='all'; const was=PKF; PKF=m; PK.last=null; tipEl.style.display='none'; pkMenu(false);
+function pkMode(m,quiet){ if(!PKK[m]||(m==='all'&&!PK_ALL)) m=PKDEF; const was=PKF; PKF=m; PK.last=null; tipEl.style.display='none'; pkMenu(false);
   // νέα επιλογή: η κάρτα και η λίστα «Εδώ» της προηγούμενης κατηγορίας κλείνουν, για να δείχνουν πάντα την τρέχουσα
   if(was!==m){ if(typeof ligUnsel==='function') ligUnsel(); nowTxt.querySelectorAll('.pku').forEach(e=>e.remove()); if(!nowEl.hidden) document.getElementById('nowClose').click(); }
   PKUND.forEach(el=>{ if(el.checked) el.click(); }); PKUND=[];
@@ -2821,18 +2823,19 @@ function pkMode(m){ if(!PKK[m]) m='all'; const was=PKF; PKF=m; PK.last=null; tip
   if(!ghost&&PKGH){ musMesh.material=PKGH.mat; musMesh.castShadow=PKGH.cast; musLabs.visible=document.getElementById('lyMus').checked; if(skinM.opacity<=0.12){ skinM.opacity=PKGH.op; skinM.transparent=PKGH.op<0.99; skinM.needsUpdate=true; } PKGH=null; }
   pkRail.querySelectorAll('[data-pkm]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pkm===m)));
   const mo=PKMORE.includes(m); pkMoreB.setAttribute('aria-pressed',String(mo)); pkMoreB.querySelector('.pki').textContent=mo?PKI[m]:'➕'; 
-  document.body.classList.toggle('pkon',m!=='all'); if(was!==m&&m!=='all'&&window.toast) toast(pkT('only').replace('{0}',pkT(m+'F')),2400); window.v3dWake&&window.v3dWake(); }
+  document.body.classList.toggle('pkon',m!=='all'); if(!quiet&&was!==m&&m!=='all'&&window.toast) toast(pkT('only').replace('{0}',pkT(m+'F')),2400); window.v3dWake&&window.v3dWake(); }
 const pkRail=document.createElement('div'); pkRail.className='pkrail'; pkRail.id='pkRail'; pkRail.setAttribute('role','toolbar'); pkRail.setAttribute('aria-label',pkT('h'));
-pkRail.innerHTML=`<span class="pkrh">${esc(pkT('h'))}</span>`+[['all','👆'],['mus',PKI.mus],['bone',PKI.bone],['nerve',PKI.nerve],['lig',PKI.lig]].map(([k,i])=>`<button type="button" class="pkb" data-pkm="${k}" aria-pressed="${k==='all'}" title="${esc(pkT(k+'T'))}"><span class="pki">${i}</span><span class="pkl">${esc(pkT(k))}</span></button>`).join('');
+pkRail.innerHTML=`<span class="pkrh">${esc(pkT('h'))}</span>`+[...(PK_ALL?[['all','👆']]:[]),['mus',PKI.mus],['bone',PKI.bone],['nerve',PKI.nerve],['lig',PKI.lig]].map(([k,i])=>`<button type="button" class="pkb" data-pkm="${k}" aria-pressed="${k==='all'}" title="${esc(pkT(k+'T'))}"><span class="pki">${i}</span><span class="pkl">${esc(pkT(k))}</span></button>`).join('');
 pkRail.insertAdjacentHTML('beforeend',`<button type="button" class="pkb pkmore" id="pkMore" aria-pressed="false" aria-haspopup="true" aria-expanded="false" title="${esc(pkT('moreT'))}"><span class="pki">➕</span><span class="pkl">${esc(pkT('more'))}</span></button>`+
   `<div class="pkmenu" id="pkMenu" role="menu" hidden><div class="pkmh">${esc(pkT('moreH'))}</div>`+PKMORE.map(k=>`<button type="button" class="pkmi" role="menuitemradio" data-pkm="${k}" aria-pressed="false"><span class="pki">${PKI[k]}</span><span>${esc(pkT(k))}</span></button>`).join('')+`</div>`);
 viewerEl.appendChild(pkRail);
 const pkMoreB=pkRail.querySelector('#pkMore'), pkMenuEl=pkRail.querySelector('#pkMenu');
 function pkMenu(on){ pkMenuEl.hidden=!on; pkMoreB.setAttribute('aria-expanded',String(on)); }
-pkRail.addEventListener('click',e=>{ if(e.target.closest('#pkMore')){ pkMenu(pkMenuEl.hidden); return; } const b=e.target.closest('[data-pkm]'); if(!b) return; pkMode(PKF===b.dataset.pkm&&b.dataset.pkm!=='all'?'all':b.dataset.pkm); });
+pkRail.addEventListener('click',e=>{ if(e.target.closest('#pkMore')){ pkMenu(pkMenuEl.hidden); return; } const b=e.target.closest('[data-pkm]'); if(!b) return; pkMode(PKF===b.dataset.pkm&&b.dataset.pkm!==PKDEF?PKDEF:b.dataset.pkm); });
 document.addEventListener('pointerdown',e=>{ if(!pkMenuEl.hidden&&!pkRail.contains(e.target)) pkMenu(false); },true);
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!pkMenuEl.hidden){ pkMenu(false); pkMoreB.focus(); } });
 window.pkMode=pkMode;
+if(PKDEF!=='all') pkMode(PKDEF,true);
 
 /* ================= 13ζ. Ανδρικό ή γυναικείο σώμα ================= */
 // Γυναικείο δέρμα (MakeHuman, CC0) και γυναικεία όργανα (Human Reference Atlas, HuBMAP, CC BY 4.0), μέσω open-anatomy-3d,
@@ -3446,6 +3449,8 @@ const APP_VER='0.9.0-beta', FB_CFG={ beta:true, web3:'a32adc73-8623-44e0-9a32-4f
 // Offline: ψάχνει μύες, νεύρα, ρίζες, κλινικά τεστ και πρωτόκολλα της εφαρμογής. Online (ASK_CFG.url): ο server του βοηθού (assistant-server/)
 // ρωτά το AI μόνο σε έγκυρες πηγές και απαντά με παραπομπές. Νέες online απαντήσεις μπαίνουν σε λίστα έγκρισης· οι εγκεκριμένες (GET /approved)
 // αποθηκεύονται στη συσκευή και απαντώνται μετά και χωρίς ίντερνετ. Το κλειδί του AI δεν υπάρχει ποτέ μέσα στην εφαρμογή.
+/* Ξεχωριστή εφαρμογή γυμναστικής & διατροφής (beta). Όσο το url είναι κενό, η γραμμή «Also try…» στο ☰ δεν φαίνεται. */
+const FIT_APP={ name:'Fit&NutriPlans', url:'https://fitnutriplans.pages.dev' };
 const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
 { const f=id=>document.getElementById(id), dlg=f('askDlg'), log=f('askLog'), inp=f('askIn'), micB=f('askMic'), readC=f('askRead');
   const AI=tx('askInt'), STOPA=new Set(norm(tx('askStop')+' '+tx('stopw')).split(/\s+/).filter(Boolean));
@@ -3687,7 +3692,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   const tile=(k,i,t,pr)=>`<button type="button" class="mrt" data-m="${k}"${pr!=null?` aria-pressed="${!!pr}"`:''}><span class="oi" aria-hidden="true">${i}</span><span>${esc(t)}</span></button>`;
   function moreOpen(){ const v=[...document.querySelectorAll('.vbs [data-view]')], th=LS.get('v3dTheme')||'auto', fs=LS.get('v3dFs')||'m';
     moreW.innerHTML=`<h2 id="moreT">${esc(tx('tb_more'))}</h2>
-    <h3>${esc(tx('mrTools'))}</h3><div class="mrg">${tile('rom','📐',tx('mrRom'),!!ROM)}${tile('bones','🦴',tx('mrBones'))}${tile('ask','🤖',tx('askT'))}${tile('ref','📖',window.refLabel?window.refLabel():'📖')}${tile('prog','💪',window.progLabel?window.progLabel():'💪')}${tile('lib','📚',tx('mrLib'))}${tile('fav','⭐',tx('mrFav'))}${tile('lay','🧱',tx('mrLay'))}${tile('listen','🎧',tx('mrListen'))}${tile('home','🏠',tx('mrHome'))}${tile('vw','📸',tx('vwH'))}${tile('pat','👤',tx('pat').h)}${tile('sec','✂️',tx('secTile'),secMode.value!=='off')}${tile('pro','💎',tx('mrPro'))}</div>
+    <h3>${esc(tx('mrTools'))}</h3><div class="mrg">${tile('rom','📐',tx('mrRom'),!!ROM)}${tile('bones','🦴',tx('mrBones'))}${tile('ask','🤖',tx('askT'))}${tile('ref','📖',window.refLabel?window.refLabel():'📖')}${window.progShow?tile('prog','💪',window.progLabel?window.progLabel():'💪'):''}${tile('lib','📚',tx('mrLib'))}${tile('fav','⭐',tx('mrFav'))}${tile('lay','🧱',tx('mrLay'))}${tile('listen','🎧',tx('mrListen'))}${tile('home','🏠',tx('mrHome'))}${tile('vw','📸',tx('vwH'))}${tile('pat','👤',tx('pat').h)}${tile('sec','✂️',tx('secTile'),secMode.value!=='off')}${tile('pro','💎',tx('mrPro'))}</div>
     <h3>${esc(tx('mrView'))}</h3><div class="mrc">${v.map((b,i)=>`<button type="button" data-v="${i}">${esc(b.textContent)}</button>`).join('')}</div>${posSeg('mrpos')}
     <div class="mrg">${tile('spin','🔄',$('spinBtn').textContent,$('spinBtn').getAttribute('aria-pressed')==='true')}${tile('sex','🚻',$('sexBtn').textContent)}${tile('voice','🔊',$('voiceBtn').textContent.replace(/^\S+\s/,''),$('voiceBtn').getAttribute('aria-pressed')==='true')}${tile('ui','👁',tx('uiHide'))}${mob()?'':tile('fs','⛶',tx('fsOn'))}</div>
     <h3>${esc(tx('mrSet'))}</h3>
@@ -3695,6 +3700,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
     <div class="seg" id="mrTh"><span>🌓 ${esc(tx('mrTheme'))}</span>${['auto','light','dark'].map(k=>`<button type="button" data-th="${k}" aria-pressed="${th===k}">${esc(tx('th_'+k))}</button>`).join('')}</div>
     <div class="seg" id="mrFs"><span>🔠 ${esc(tx('mrSize'))}</span>${[['s','A−'],['m','A'],['l','A+'],['xl','A++']].map(([k,t])=>`<button type="button" data-fs="${k}" aria-pressed="${fs===k}">${t}</button>`).join('')}</div>
     <div class="mrg">${tile('guide','❓',tx('obT'))}${tile('tour','▶',tx('obTour'))}${tile('fb','💬',tx('mrFb'))}</div>
+    ${FIT_APP.url?`<a class="fitapp" href="${esc(FIT_APP.url)}" target="_blank" rel="noopener">🏃 ${esc(tx('fitApp'))}${FIT_APP.name?` <b>${esc(FIT_APP.name)}</b>`:''} ↗</a>`:''}
     <div class="fbbtns"><button type="button" class="vb" data-m="close">${esc(tx('mrClose'))}</button></div>`;
     moreW.querySelector('#mrLang').value=$('langSel').value;
     dlgOpen(moreDlg); tabSync(); }

@@ -294,6 +294,7 @@ joints:{"sho": "Articulation de l’épaule (glénohumérale)", "elb": "Articula
  proTermsL:"Conditions d'utilisation",
  proPrivL:"Confidentialité",
  mrPro:"Version Pro",
+ fitApp:"Essayez aussi notre appli bêta de fitness et nutrition",
  proSoon:"Les achats ne sont pas disponibles pour le moment. Vérifiez la connexion et réessayez plus tard.",
  proBest:"Meilleure offre",
  fbBtn:"Suggestion",

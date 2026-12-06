@@ -294,6 +294,7 @@ joints:{"sho": "Shoulder joint (glenohumeral)", "elb": "Elbow joint", "wri": "Wr
  proTermsL:"Terms of use",
  proPrivL:"Privacy",
  mrPro:"Pro version",
+ fitApp:"Also try our fitness & nutrition beta app",
  proSoon:"Purchases are not available right now. Check your connection and try again shortly.",
  proBest:"Best value",
  fbBtn:"Feedback",
