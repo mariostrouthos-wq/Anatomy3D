@@ -1817,7 +1817,7 @@ const RHB_SRC={
  bwhTha:['Brigham and Women’s – Total hip arthroplasty standard of care','https://brighamandwomens.org/assets/BWH/patients-and-families/rehabilitation-services/pdfs/hip-total-hip-arthroplasty-bwh-pt.pdf'],
  bwhTkr:['Brigham and Women’s – Total knee replacement protocol','https://brighamandwomens.org/assets/bwh/patients-and-families/pdfs/knee---tkr-protocol.pdf'],
  cpgNeck:['Blanpied et al. – Neck pain CPG, JOSPT 2017',CPGL], cpgFrozen:['Kelley et al. – Adhesive capsulitis CPG, JOSPT 2013',CPGL],
- cpgCts:['Erickson et al. – Carpal tunnel syndrome CPG, JOSPT 2019',CPGL], cpgHipOA:['Cibulka et al. – Hip osteoarthritis CPG, JOSPT 2017',CPGL],
+ cpgCts:['Erickson et al. – Carpal tunnel syndrome: Revision 2026 CPG, JOSPT 2026;56(4)','https://doi.org/10.2519/jospt.2026.0301'], cpgCts19:['Erickson et al. – Carpal tunnel syndrome CPG, JOSPT 2019',CPGL], cpgHipOA:['Cibulka et al. – Hip osteoarthritis CPG, JOSPT 2017',CPGL],
  cpgPfp:['Willy et al. – Patellofemoral pain CPG, JOSPT 2019',CPGL], cpgAch:['Martin et al. – Achilles tendinopathy CPG, JOSPT 2018',CPGL],
  cpgMen:['Logerstedt et al. – Meniscal and articular cartilage lesions CPG, JOSPT 2018',CPGL],
  cpgLbp:['George et al. – Low back pain CPG (revision 2021), JOSPT','https://pubmed.ncbi.nlm.nih.gov/34719942/'],
@@ -1960,7 +1960,7 @@ const RHB_SRC={
  fibro:['Macfarlane et al. – EULAR revised recommendations for the management of fibromyalgia, Ann Rheum Dis 2017','https://pubmed.ncbi.nlm.nih.gov/27377815/'],
  niceCp:['NICE NG193 – Chronic pain (primary and secondary) in over 16s (2021)','https://www.nice.org.uk/guidance/ng193'],
  falls:['Montero-Odasso et al. – World guidelines for falls prevention and management for older adults, Age Ageing 2022','https://pmc.ncbi.nlm.nih.gov/articles/PMC9523684/'],
- esc:['Pelliccia et al. – 2020 ESC Guidelines on sports cardiology and exercise in patients with cardiovascular disease','https://pubmed.ncbi.nlm.nih.gov/32860412/'],
+ cochCr:['Dibben, Taylor et al. – Exercise-based cardiac rehabilitation for coronary heart disease, Cochrane review CD001800 (2026 update)','https://www.cochrane.org/about-us/news/cardiac-rehabilitation-cuts-hospital-admissions-and-heart-attack-risk'], esc:['Pelliccia et al. – 2020 ESC Guidelines on sports cardiology and exercise in patients with cardiovascular disease','https://pubmed.ncbi.nlm.nih.gov/32860412/'],
  bacpr:['BACPR – Standards and core components for cardiovascular disease prevention and rehabilitation','https://www.bacpr.org/resources/publications'],
  bts:['Bolton et al. – British Thoracic Society guideline on pulmonary rehabilitation in adults, Thorax 2013','https://thorax.bmj.com/content/68/Suppl_2/ii1.full'],
  atsPr:['Spruit et al. – ATS/ERS statement: key concepts and advances in pulmonary rehabilitation, 2013','https://pubmed.ncbi.nlm.nih.gov/24127811/'],
@@ -2090,7 +2090,7 @@ const RHB_META=[
  ['tf','wr',0,['Επιπολής καμπτήρας των δακτύλων','Εν τω βάθει καμπτήρας των δακτύλων','Μακρός καμπτήρας του αντίχειρα'],['tfRev'],[]],
  ['cmc','wr',0,['1ος ραχιαίος μεσόστεος (χεριού)','Βραχύς απαγωγός του αντίχειρα','Αντιθετικός του αντίχειρα','Μακρός απαγωγός του αντίχειρα'],['cmcRev','oarsi'],[]],
  ['scaph','wr',0,['Μακρός απαγωγός του αντίχειρα','Βραχύς εκτείνων τον αντίχειρα','Κερκιδικός καμπτήρας καρπού','Βραχύς κερκιδικός εκτείνων τον καρπό'],['mghScaph','bwhUeFx'],['wats']],
- ['ctr','wr',1,['Βραχύς απαγωγός του αντίχειρα','Αντιθετικός του αντίχειρα','Επιπολής καμπτήρας των δακτύλων','Εν τω βάθει καμπτήρας των δακτύλων'],['bwhCtr','cpgCts'],['phal','tinw','durk']],
+ ['ctr','wr',1,['Βραχύς απαγωγός του αντίχειρα','Αντιθετικός του αντίχειρα','Επιπολής καμπτήρας των δακτύλων','Εν τω βάθει καμπτήρας των δακτύλων'],['bwhCtr','cpgCts19'],['phal','tinw','durk']],
  ['flex','wr',1,['Επιπολής καμπτήρας των δακτύλων','Εν τω βάθει καμπτήρας των δακτύλων','Μακρός καμπτήρας του αντίχειρα','Σκωληκοειδείς (χεριού)'],['bwhFlex','bwhDuran'],[]],
  ['ext','wr',1,['Εκτείνων τους δακτύλους','Εκτείνων τον δείκτη','Εκτείνων τον μικρό δάκτυλο','Μακρός εκτείνων τον αντίχειρα'],['bwhExt'],[]],
  ['mallet','wr',0,['Εκτείνων τους δακτύλους','Σκωληκοειδείς (χεριού)','Ραχιαίοι μεσόστεοι (χεριού)'],['uvaMallet','bwhExt'],[]],
@@ -2191,7 +2191,7 @@ const RHB_META=[
  ['cpain','gen',0,['Πολυσχιδής','Μέγας γλουτιαίος','Εγκάρσιος κοιλιακός'],['niceCp','cpgLbp'],[]],
  ['osteo','gen',0,['Μακρότατος θώρακα','Μέγας γλουτιαίος','Ορθός μηριαίος','Γαστροκνήμιος'],['sss','ttf'],[]],
  ['falls','gen',0,['Μέσος γλουτιαίος','Ορθός μηριαίος','Γαστροκνήμιος','Πρόσθιος κνημιαίος'],['falls'],[]],
- ['card','gen',0,['Ορθός μηριαίος','Μέγας γλουτιαίος','Γαστροκνήμιος','Διάφραγμα'],['esc','bacpr'],[]],
+ ['card','gen',0,['Ορθός μηριαίος','Μέγας γλουτιαίος','Γαστροκνήμιος','Διάφραγμα'],['cochCr','esc','bacpr'],[]],
  ['copd','gen',0,['Διάφραγμα','Έξω μεσοπλεύριοι','Στερνοκλειδομαστοειδής','Πρόσθιος σκαληνός','Ορθός μηριαίος'],['atsPr23','bts','atsPr'],[]],
  ['lymph','gen',0,['Μείζων θωρακικός','Ελάσσων θωρακικός','Πρόσθιος οδοντωτός','Δελτοειδής'],['lymph'],[]],
  ['pfloor','gen',0,['Ηβοκοκκυγικός (ανελκτήρας πρωκτού)','Ηβοορθικός','Λαγονοκοκκυγικός (ανελκτήρας πρωκτού)','Εγκάρσιος κοιλιακός'],['nicePf','pfmt'],[]],
@@ -2209,7 +2209,7 @@ const RHB_META=[
  ['icu','gen',0,['Ορθός μηριαίος','Δελτοειδής','Διάφραγμα','Μέγας γλουτιαίος'],['cg83'],[]]];
 const RHBBY=Object.fromEntries(RHB_META.map(m=>[m[0],m]));
 // Νέα (n) ή ενημερωμένα (u) πρωτόκολλα στην τελευταία ενημέρωση από έρευνα· RHB_UPD_D = μήνας/έτος της ενημέρωσης
-const RHB_UPD={calc:'n',mcfx:'n',slil:'n',pip:'n',bsi:'n',mlk:'n',patfx:'n',turf:'n',dcm:'n',sci:'n',dpn:'n',t2d:'n',onco:'n',lcovid:'n',frail:'n',hsd:'n',sspp:'n',sspf:'n',mrcr:'n',mirr:'n',gird:'n',lhbr:'n',olec:'n',elbst:'n',trir:'n',handoa:'n',scheu:'n',perthes:'n',scfe:'n',fnsf:'n',pao:'n',aclnon:'n',aclprev:'n',uka:'n',tto:'n',mendeg:'n',achi:'n',ppl:'n',tbi:'n',cp:'n',pppd:'n',pad:'n',ckd:'n',prehab:'n',icu:'n',acht:'u',acl:'u',hipoa:'u',knoa:'u',copd:'u',fai:'u'}, RHB_UPD_D='12/2026';
+const RHB_UPD={cts:'u',card:'u',calc:'n',mcfx:'n',slil:'n',pip:'n',bsi:'n',mlk:'n',patfx:'n',turf:'n',dcm:'n',sci:'n',dpn:'n',t2d:'n',onco:'n',lcovid:'n',frail:'n',hsd:'n',sspp:'n',sspf:'n',mrcr:'n',mirr:'n',gird:'n',lhbr:'n',olec:'n',elbst:'n',trir:'n',handoa:'n',scheu:'n',perthes:'n',scfe:'n',fnsf:'n',pao:'n',aclnon:'n',aclprev:'n',uka:'n',tto:'n',mendeg:'n',achi:'n',ppl:'n',tbi:'n',cp:'n',pppd:'n',pad:'n',ckd:'n',prehab:'n',icu:'n',acht:'u',acl:'u',hipoa:'u',knoa:'u',copd:'u',fai:'u'}, RHB_UPD_D='12/2026';
 const rhbNew=id=>RHB_UPD[id]&&window.RHB_TX&&RHB_TX.ui.newB?` <b class="rhb-n${RHB_UPD[id]==='u'?' u':''}">${esc(rhbU(RHB_UPD[id]==='u'?'updB':'newB'))}</b>`:'';
 const RHB_BTN={el:'🏋️ Αποκατάσταση',en:'🏋️ Rehab',es:'🏋️ Rehabilitación',fr:'🏋️ Rééducation',de:'🏋️ Reha',it:'🏋️ Riabilitazione',pt:'🏋️ Reabilitação',ru:'🏋️ Реабилитация',tr:'🏋️ Rehabilitasyon',ar:'🏋️ التأهيل',zh:'🏋️ 康复'};
 const rhbBtn=document.getElementById('rhbBtn'); rhbBtn.textContent=RHB_BTN[LANG]||RHB_BTN.en;
@@ -2219,7 +2219,7 @@ let rhbLoading=null;
 // βίντεο ασκήσεων: αναζήτηση στο YouTube με το αγγλικό όνομα της άσκησης και της πάθησης (rehab/yt.js, ίδια σειρά με rehab/<γλώσσα>.js)
 function rhbYt(id,k,j){ const Y=window.RHB_YT, q=Y&&Y[id]&&Y[id][k]&&Y[id][k][j]; if(!q) return ''; const [e,c]=q.split(' | '); return 'https://www.youtube.com/results?search_query='+encodeURIComponent(e+' exercise '+(c||'')+' physiotherapy'); }
 { const sc=document.createElement('script'); sc.src='rehab/yt.js?v=3'; sc.async=true; sc.onload=()=>{ const b=document.getElementById('rhbP'); if(b&&!b.querySelector('.rhb-v')){ const a=document.querySelector('.rhb-ph [aria-selected=true]'); if(a) a.click(); } }; setTimeout(()=>document.head.appendChild(sc),3000); }
-function rhbLoad(cb){ if(window.RHB_TX) return cb(); if(rhbLoading){ rhbLoading.push(cb); return; } rhbLoading=[cb]; const done=()=>{ const q=rhbLoading; rhbLoading=null; q.forEach(f=>f()); }; cb=done; const add=(l,fb)=>{ const sc=document.createElement('script'); sc.src='rehab/'+l+'.js?v=8'; sc.onload=()=>cb(); sc.onerror=()=>fb?fb():cb(); document.head.appendChild(sc); };
+function rhbLoad(cb){ if(window.RHB_TX) return cb(); if(rhbLoading){ rhbLoading.push(cb); return; } rhbLoading=[cb]; const done=()=>{ const q=rhbLoading; rhbLoading=null; q.forEach(f=>f()); }; cb=done; const add=(l,fb)=>{ const sc=document.createElement('script'); sc.src='rehab/'+l+'.js?v=9'; sc.onload=()=>cb(); sc.onerror=()=>fb?fb():cb(); document.head.appendChild(sc); };
   const l=RHB_LANGS.includes(LANG)?LANG:'en';
   // Αν η γλώσσα δεν έχει ακόμη κάποιο πρωτόκολλο, το συμπληρώνει από τα αγγλικά (ή τα ελληνικά)
   const fill=()=>{ const T=window.RHB_TX, miss=T?RHB_META.filter(m=>!T.p[m[0]]).map(m=>m[0]):[]; if(!T||!miss.length||l==='el') return done();
