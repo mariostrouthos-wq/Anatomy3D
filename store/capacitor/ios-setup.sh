@@ -21,7 +21,7 @@ perl -pi -e 's/TARGETED_DEVICE_FAMILY = "1,2";/TARGETED_DEVICE_FAMILY = 1;/g' "$
 perl -pi -e "s/CURRENT_PROJECT_VERSION = [^;]*;/CURRENT_PROJECT_VERSION = $BUILD;/g; s/MARKETING_VERSION = [^;]*;/MARKETING_VERSION = $VERSION;/g" "$PBX"
 
 pset() { /usr/libexec/PlistBuddy -c "Delete :$1" "$PL" >/dev/null 2>&1 || true; /usr/libexec/PlistBuddy -c "Add :$1 $2 $3" "$PL"; }
-pset CFBundleDisplayName string "3D Anatomy"
+pset CFBundleDisplayName string "Anatomy 3D"
 pset ITSAppUsesNonExemptEncryption bool false
 pset NSMicrophoneUsageDescription string "Το μικρόφωνο χρησιμοποιείται μόνο όταν πατάς 🎤 για να κάνεις ερώτηση με τη φωνή σου. / The microphone is used only when you tap 🎤 to ask a question by voice."
 pset NSSpeechRecognitionUsageDescription string "Η αναγνώριση ομιλίας μετατρέπει τη φωνητική σου ερώτηση σε κείμενο. / Speech recognition turns your spoken question into text."
