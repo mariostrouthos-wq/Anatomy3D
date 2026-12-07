@@ -10,15 +10,15 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="3D Anatomy Ultimate">
+<meta name="apple-mobile-web-app-title" content="Anatomy 3D">
 
-<title>3D Anatomy Ultimate · Νωτιαίες ρίζες σε 3D</title>
+<title>Anatomy 3D: Clinical &amp; Rehab · Μύες, νεύρα, τεστ &amp; πρωτόκολλα αποκατάστασης</title>
 <!-- Γρηγορότερο πρώτο άνοιγμα: το μοντέλο και το three.js κατεβαίνουν παράλληλα με τη σελίδα -->
 <link rel="preload" href="anatomy.json" as="fetch" crossorigin>
 <link rel="preload" href="anatomy.bin" as="fetch" crossorigin>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"}}</script>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js">
-<link rel="modulepreload" href="js/app.js?v=100">
+<link rel="modulepreload" href="js/app.js?v=101">
 <script>
 /* Γλώσσες. Τα ελληνικά είναι η πηγή· κάθε άλλη γλώσσα φορτώνεται από το i18n/<κωδικός>.js (δημιουργείται από το i18n/build.py).
    Σειρά επιλογής: ?lang=xx στη διεύθυνση, μετά η αποθηκευμένη επιλογή, μετά η γλώσσα της συσκευής, αλλιώς αγγλικά. */
@@ -35,20 +35,20 @@
   try{ var th=localStorage.getItem('v3dTheme'); if(th==='light'||th==='dark') h.dataset.theme=th; var fz=localStorage.getItem('v3dFs'); if(fz&&fz!=='m') h.dataset.fs=fz; }catch(e){}
   window.I18N={ui:{},data:{}};
   if(/[?&]collect=1/.test(location.search)) window.__collect=new Set();
-  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=50"><\/script>');
+  if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=51"><\/script>');
 })();
 </script>
-<script src="js/ui-el.js?v=100"></script>
+<script src="js/ui-el.js?v=101"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@500;700;800&family=Noto+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@500;700;800&family=Noto+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"></noscript>
-<link rel="stylesheet" href="css/app.css?v=100">
+<link rel="stylesheet" href="css/app.css?v=101">
 </head>
 <body>
 <script>try{ if(localStorage.getItem('v3dOb')) document.body.classList.add('ret'); }catch(e){}</script>
 <div class="wrap">
   <header class="top">
-    <div class="toprow"><h1 data-short="3D Anatomy">Ανατομία σε 3D: ρίζες, δερμοτόμια και μύες</h1><span class="beta" id="betaTag" title="Δοκιμαστική έκδοση">BETA</span><button type="button" class="prochip" id="proChip">PRO</button><button type="button" class="fbb askb" id="askBtn">🤖 Ρώτα</button><button type="button" class="fbb obb" id="obBtn">❓ Οδηγός</button><button type="button" class="fbb" id="fbBtn">💬 Πρόταση</button><label class="langw" title="Γλώσσα · Language"><span aria-hidden="true">🌐</span><select id="langSel" aria-label="Γλώσσα · Language"></select></label></div>
+    <div class="toprow"><h1 data-short="Anatomy 3D">Anatomy 3D: Clinical &amp; Rehab</h1><span class="beta" id="betaTag" title="Δοκιμαστική έκδοση">BETA</span><button type="button" class="prochip" id="proChip">PRO</button><button type="button" class="fbb askb" id="askBtn">🤖 Ρώτα</button><button type="button" class="fbb obb" id="obBtn">❓ Οδηγός</button><button type="button" class="fbb" id="fbBtn">💬 Πρόταση</button><label class="langw" title="Γλώσσα · Language"><span aria-hidden="true">🌐</span><select id="langSel" aria-label="Γλώσσα · Language"></select></label></div>
     <p data-t="intro">Ένας τρισδιάστατος άτλαντας για μελέτη και κλινική. Γύρισε το σώμα, κάνε ζουμ και πάτα ό,τι θέλεις: μια <b>ρίζα</b> (δερμοτόμιο, μυοτόμιο, αντανακλαστικά), έναν από τους <b id="musCount">…</b> <b>μύες</b> (νεύρο, ρίζες, έκφυση και κατάφυση, κίνηση) ή ένα <b>νεύρο</b> (η πορεία του ως τους μύες). Μετά δοκίμασε το <b>εύρος κίνησης</b>, την <b>Εξάσκηση</b> (βλάβες, περιστατικά, κουίζ, κλινικά τεστ) και τα πρωτόκολλα <b>Αποκατάστασης</b>. Πρώτη φορά εδώ; Πάτα <b>❓ Οδηγός</b>.</p>
     <div class="legend" id="legend"></div>
   </header>
@@ -253,11 +253,11 @@
 <dialog id="libDlg" class="fbd libd" aria-labelledby="libT"><div class="libh"><div class="ttl"><h2 id="libT">Βιβλιοθήκη</h2><button type="button" class="vb ico" id="libX">✕</button></div><div class="libtoc" id="libToc"></div></div><div class="libb" id="libB"></div></dialog>
 <nav class="tabbar" id="tabBar"></nav>
 <div class="toast" id="toast" hidden role="status"></div>
-<script src="js/regions.js?v=100"></script>
-<script src="js/muscles.js?v=100"></script>
-<script src="js/blood.js?v=100"></script>
-<script type="module" src="js/app.js?v=100"></script>
-<script defer src="js/ref.js?v=100"></script>
+<script src="js/regions.js?v=101"></script>
+<script src="js/muscles.js?v=101"></script>
+<script src="js/blood.js?v=101"></script>
+<script type="module" src="js/app.js?v=101"></script>
+<script defer src="js/ref.js?v=101"></script>
 <!-- Πρόγραμμα προπόνησης: αφαιρέθηκε στο v98 (θα είναι ξεχωριστή εφαρμογή). Για επαναφορά: κουμπί progBtn + <script defer src="js/program.js?v=AV"></script> + sw.js -->
 <script>
 /* PWA: offline λειτουργία όπου ο φιλοξενητής το επιτρέπει (σιωπηλά αγνοείται αλλού) */
