@@ -32,11 +32,11 @@
 32	Konum
 33	Diğer yarıyı tut
 34	Kesite önden bak
-35	Sarı: deri altı yağ ve kas ya da kemik olmayan her şey. Göğüs ve karın için aşağıdaki organları da açın.
+35	Sarı: deri altı yağ ve kas ya da kemik olmayan her şey. Göğüs ve karın için aşağıdaki organları da aç.
 36	Organ sistemleri
-37	İç organları görmek için “Kaslar”ı kapatın. Adını görmek için bir organa veya damara dokunun.
+37	İç organları görmek için “Kaslar”ı kapat. Adını görmek için bir organa veya damara dokun.
 38	🎧 Eller serbest dinleme
-39	Bir kez “Başlat”a basın ve dinleyin. Kendiliğinden, kas kas devam eder. Ekranı açık tutun; ses aracınızın Bluetooth’undan da çalar.
+39	Bir kez “Başlat”a bas ve dinle. Kendiliğinden, kas kas devam eder. Ekranı açık tut; ses aracının Bluetooth’undan da çalar.
 40	Bölge
 41	Mod
 42	Öğren: her kasın açıklaması
@@ -126,7 +126,7 @@
 126	Sinirler
 127	Refleks
 128	Dil
-129	Bir kök seçin
+129	Bir kök seç
 130	3B vücut modeli
 131	Görünümler
 132	Bir kas, sinir, kök veya organ seçildiğinde sesli oku
