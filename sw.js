@@ -1,10 +1,10 @@
 /* Service worker: η εφαρμογή δουλεύει χωρίς ίντερνετ μετά την πρώτη φόρτωση. */
-const VERSION = 'anatomy3d-v102';
+const VERSION = 'anatomy3d-v103';
 // Τα αρχεία κώδικα έχουν ?v=… στο index.html· άλλαξέ το και εδώ (AV) σε κάθε έκδοση.
-const AV = '102';
+const AV = '103';
 const CORE = ['./', './index.html', './manifest.webmanifest',
-  ...['js/ui-el.js', 'js/regions.js', 'js/muscles.js', 'js/blood.js', 'js/app.js', 'js/ref.js', 'css/app.css'].map(f => './' + f + '?v=' + AV),
-  './anatomy.json', './anatomy.bin',
+  ...['js/ui-el.js', 'js/regions.js', 'js/muscles.js', 'js/blood.js', 'js/app.js', 'js/ref.js', 'js/lodw.js', 'css/app.css'].map(f => './' + f + '?v=' + AV),
+  './anatomy.json', './anatomy.bin', './js/vendor/meshopt_simplifier.js?v=1',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 // Τα αρχεία γλώσσας (i18n/*.js) αποθηκεύονται όταν ζητηθούν (cache-first παρακάτω).
 // Τα όργανα κατεβαίνουν όταν τα ανοίξει ο χρήστης· τα κρατάμε στο παρασκήνιο για offline.
