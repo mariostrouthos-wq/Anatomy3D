@@ -1300,7 +1300,7 @@ const ST_EN={"spur": "Spurling", "dist": "Cervical distraction", "abdr": "Should
 const stVid=id=>{ const n=(ST_EN[id]||stT(id)[0]).replace(/\s*\(.*?\)/g,'').split(' / ')[0]; return 'https://www.youtube.com/results?search_query='+encodeURIComponent(n+(/test|sign|rules/i.test(n)?'':' test')+' physiotherapy'); };
 const STBY=Object.fromEntries(STESTS.map(t=>[t[0],t])), ST_REG=['neck','sh','el','wr','lb','hip','kn','an'];
 var ST={id:'spur',reg:'all',q:''}, STX_OK=false;
-function stLoad(cb){ if(window.STX) return cb&&cb(); const s=document.createElement('script'); s.src='tests/'+LANG+'.js?v=2';
+function stLoad(cb){ if(window.STX) return cb&&cb(); const s=document.createElement('script'); s.src='tests/'+LANG+'.js?v=3';
   s.onload=()=>{ STX_OK=true; cb&&cb(); }; s.onerror=()=>{ if(LANG==='el') return; const e=document.createElement('script'); e.src='tests/el.js?v=1'; e.onload=()=>cb&&cb(); document.head.appendChild(e); }; document.head.appendChild(s); }
 const stT=id=>(window.STX&&STX.t[id])||[id,'','','',''];
 const stMus=pre=>MUSC.filter(i=>i.name.startsWith(pre));
@@ -1370,7 +1370,7 @@ setTimeout(()=>stLoad(()=>{ const c=window.currentRoot(), d=document.getElementB
 // Κλινική κάρτα μυός (11 πεδία): js/clinical/<LANG>.js, φορτώνεται όταν χρειαστεί. Στο Pro· οι μύες του PRO_CFG.freeClx είναι δωρεάν.
 let clxOpen=false;
 function clxLoad(cb){ const C=window.CLX||{}; if(C[LANG]||clxLoad.fail) return cb&&cb(); (clxLoad.q=clxLoad.q||[]).push(cb); if(clxLoad.q.length>1) return;
-  const s=document.createElement('script'); s.src='js/clinical/'+LANG+'.js?v=1'; const fin=()=>{ const q=clxLoad.q; clxLoad.q=null; q.forEach(f=>f&&f()); };
+  const s=document.createElement('script'); s.src='js/clinical/'+LANG+'.js?v=2'; const fin=()=>{ const q=clxLoad.q; clxLoad.q=null; q.forEach(f=>f&&f()); };
   s.onload=fin; s.onerror=()=>{ clxLoad.fail=1; fin(); }; document.head.appendChild(s); }
 const clxOf=info=>{ const C=window.CLX&&window.CLX[LANG]; let d=C&&C[info.name]; if(typeof d==='string') d=C[d]; return d||null; }; // τιμή-κείμενο = «ίδια με» άλλον μυ
 const clxLock=info=>{ try{ return !isPro()&&!PRO_CFG.freeClx.has(info.name); }catch(e){ return false; } };
@@ -2560,7 +2560,7 @@ let rhbLoading=null;
 // βίντεο ασκήσεων: αναζήτηση στο YouTube με το αγγλικό όνομα της άσκησης και της πάθησης (rehab/yt.js, ίδια σειρά με rehab/<γλώσσα>.js)
 function rhbYt(id,k,j){ const Y=window.RHB_YT, q=Y&&Y[id]&&Y[id][k]&&Y[id][k][j]; if(!q) return ''; const [e,c]=q.split(' | '); return 'https://www.youtube.com/results?search_query='+encodeURIComponent(e+' exercise '+(c||'')+' physiotherapy'); }
 { const sc=document.createElement('script'); sc.src='rehab/yt.js?v=6'; sc.async=true; sc.onload=()=>{ const b=document.getElementById('rhbP'); if(b&&!b.querySelector('.rhb-v')){ const a=document.querySelector('.rhb-ph [aria-selected=true]'); if(a) a.click(); } }; setTimeout(()=>document.head.appendChild(sc),3000); }
-function rhbLoad(cb){ if(window.RHB_TX) return cb(); if(rhbLoading){ rhbLoading.push(cb); return; } rhbLoading=[cb]; const done=()=>{ const q=rhbLoading; rhbLoading=null; q.forEach(f=>f()); }; cb=done; const add=(l,fb)=>{ const sc=document.createElement('script'); sc.src='rehab/'+l+'.js?v=12'; sc.onload=()=>cb(); sc.onerror=()=>fb?fb():cb(); document.head.appendChild(sc); };
+function rhbLoad(cb){ if(window.RHB_TX) return cb(); if(rhbLoading){ rhbLoading.push(cb); return; } rhbLoading=[cb]; const done=()=>{ const q=rhbLoading; rhbLoading=null; q.forEach(f=>f()); }; cb=done; const add=(l,fb)=>{ const sc=document.createElement('script'); sc.src='rehab/'+l+'.js?v=13'; sc.onload=()=>cb(); sc.onerror=()=>fb?fb():cb(); document.head.appendChild(sc); };
   const l=RHB_LANGS.includes(LANG)?LANG:'en';
   // Αν η γλώσσα δεν έχει ακόμη κάποιο πρωτόκολλο, το συμπληρώνει από τα αγγλικά (ή τα ελληνικά)
   const fill=()=>{ const T=window.RHB_TX, miss=T?RHB_META.filter(m=>!T.p[m[0]]).map(m=>m[0]):[]; if(!T||!miss.length||l==='el') return done();
