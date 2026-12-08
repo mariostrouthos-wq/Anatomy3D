@@ -402,8 +402,9 @@ skin.renderOrder=5; G.bone.add(boneMesh); G.mus.add(musMesh); G.skin.add(skin);
    ενώ η κάρτα γραφικών παίρνει ένα αντίγραφο όπου συνεχόμενες ομάδες με το ίδιο υλικό ενώνονται. */
 function rgeoOf(src){ const g=new THREE.BufferGeometry(); g.index=src.index; g.attributes=src.attributes; g.morphAttributes=src.morphAttributes; g.morphTargetsRelative=src.morphTargetsRelative;
   if(src.boundsTree) g.boundsTree=src.boundsTree; g.userData.lg=src; return g; }
-function compactGroups(rg){ const src=rg.userData.lg, out=rg.groups; out.length=0; let cur=null;
-  for(const q of src.groups){ if(cur&&cur.materialIndex===q.materialIndex&&cur.start+cur.count===q.start) cur.count+=q.count; else { cur={start:q.start,count:q.count,materialIndex:q.materialIndex}; out.push(cur); } } }
+function compactGroups(rg){ const src=rg.userData.lg, out=rg.groups, L=rg.userData.lodOn?rg.userData.lodR:null, sg=src.groups; out.length=0; let cur=null;
+  for(let i=0;i<sg.length;i++){ const q=sg[i], st=L?L[2*i]:q.start, cn=L?L[2*i+1]:q.count; if(!cn) continue;
+    if(cur&&cur.materialIndex===q.materialIndex&&cur.start+cur.count===st) cur.count+=cn; else { cur={start:st,count:cn,materialIndex:q.materialIndex}; out.push(cur); } } }
 const RGEO=[]; { const rg=rgeoOf(MU.geo); musMesh.geometry=rg; RGEO.push(rg); }
 SK.geo.setAttribute('color',new THREE.BufferAttribute(new Float32Array(SK.geo.attributes.position.count*3),3));
 let posA=SK.geo.attributes.position, colA=SK.geo.attributes.color, nrmA=SK.geo.attributes.normal;
@@ -1686,7 +1687,7 @@ const prnBtn=document.getElementById('prnBtn'); let PRN=false;
 function dermSnap(view){ const W=640, H=1180, s={all:allMode,cur:curId,LESN,op:skinM.opacity,vis:Object.fromEntries(Object.entries(G).map(([k,g])=>[k,g.visible])),att:attG.visible,cam:camera.position.clone(),tgt:controls.target.clone(),asp:camera.aspect,pr:renderer.getPixelRatio(),sz:renderer.getSize(new THREE.Vector2())};
   allMode=true; curId=null; LESN=null; paint(); skinM.opacity=1; skinM.transparent=false; skinM.needsUpdate=true; const fl=scene.children.filter(o=>o.isMesh&&o.visible&&!Object.values(G).includes(o)&&o!==attG); fl.forEach(o=>o.visible=false); Object.values(G).forEach(g=>g.visible=false); G.skin.visible=true; attG.visible=false;
   const tgt=new THREE.Vector3(0,0.875,0), dir=view==='back'?-1:1; camera.position.set(0,0.9,dir*3.3); controls.target.copy(tgt); camera.lookAt(tgt);
-  renderer.setPixelRatio(1); renderer.setSize(W,H,false); camera.clearViewOffset(); camera.aspect=W/H; camera.updateProjectionMatrix(); RGEO.forEach(compactGroups); lightsFollow(); renderer.render(scene,camera);
+  renderer.setPixelRatio(1); renderer.setSize(W,H,false); camera.clearViewOffset(); camera.aspect=W/H; camera.updateProjectionMatrix(); lodSet(false); RGEO.forEach(compactGroups); lightsFollow(); renderer.render(scene,camera);
   const c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,W,H); g.drawImage(renderer.domElement,0,0);
   // σημεία ASIA (και στις δύο πλευρές), μόνο όσα κοιτάζουν προς την κάμερα
   g.font='bold 15px system-ui,sans-serif'; g.textBaseline='middle'; const v=new THREE.Vector3(), n=new THREE.Vector3();
@@ -1721,7 +1722,7 @@ function snap3d(parts,box,view,mark){ const W=480,H=360;
   const c=box.getCenter(new THREE.Vector3()), sz=box.getSize(new THREE.Vector3()), r=Math.max(sz.x,sz.y,sz.z);
   const dir=new THREE.Vector3(0.38,0.12,view==='back'?-1:1).normalize(), dist=Math.min(3,Math.max(0.42,r*1.55+0.16));
   camera.position.copy(c).addScaledVector(dir,dist); controls.target.copy(c); camera.lookAt(c);
-  renderer.setPixelRatio(1); renderer.setSize(W,H,false); camera.clearViewOffset(); camera.aspect=W/H; camera.updateProjectionMatrix(); RGEO.forEach(compactGroups); lightsFollow(); renderer.render(scene,camera);
+  renderer.setPixelRatio(1); renderer.setSize(W,H,false); camera.clearViewOffset(); camera.aspect=W/H; camera.updateProjectionMatrix(); lodSet(false); RGEO.forEach(compactGroups); lightsFollow(); renderer.render(scene,camera);
   const cv=document.createElement('canvas'); cv.width=W; cv.height=H; const g=cv.getContext('2d'); const gr=g.createLinearGradient(0,0,0,H); gr.addColorStop(0,'#1a2532'); gr.addColorStop(1,'#0c1219'); g.fillStyle=gr; g.fillRect(0,0,W,H); g.drawImage(renderer.domElement,0,0);
   if(mark){ const v=mark.clone().project(camera), x=(v.x+1)/2*W, y=(1-v.y)/2*H; g.lineWidth=3; g.strokeStyle='#ff6b3d'; [10,18].forEach((rr,i)=>{ g.globalAlpha=i?0.55:1; g.beginPath(); g.arc(x,y,rr,0,7); g.stroke(); }); g.globalAlpha=1;
     g.fillStyle='#ff6b3d'; g.beginPath(); g.arc(x,y,4.5,0,7); g.fill();
@@ -2975,7 +2976,7 @@ function ligBuild(){ const geos={};
       list.push(ligBand(pts,nrm,w,th,ligSeg(ia),ligSeg(ib),false)); });
     list.forEach(g=>{ const ms=new THREE.SkinnedMesh(g,LIGPM); ms.frustumCulled=false; ms.bind(skeleton); ms.userData={lig:id,sg}; ligPickG.add(ms); LIGM.push(ms); }); }));
   // όλοι οι σύνδεσμοι σε μία mesh· χρώμα και λάμψη ανά κορυφή, ώστε να βάφεται ο καθένας χωριστά
-  const {geo,R}=joinGeos(LIGM.map(m=>m.geometry),true); LIGM.forEach((m,k)=>Object.assign(m.userData,R[k])); geo.clearGroups();
+  const {geo,R}=joinGeos(LIGM.map(m=>m.geometry),true); LIGM.forEach((m,k)=>Object.assign(m.userData,R[k])); geo.clearGroups(); LIGM.forEach(m=>{ if(!m.geometry.boundsTree) m.geometry.computeBoundsTree(); });
   const n=geo.attributes.position.count; geo.setAttribute('color',new THREE.BufferAttribute(new Float32Array(n*3),3)); geo.setAttribute('lemis',new THREE.BufferAttribute(new Float32Array(n*3),3));
   const mk=()=>{ const m=new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,map:ligTex,roughness:0.36,metalness:0});
     m.onBeforeCompile=sh=>{ sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 lemis;\nvarying vec3 vLemis;').replace('#include <begin_vertex>','#include <begin_vertex>\nvLemis=lemis;');
@@ -3054,7 +3055,7 @@ function hover(){ hoverReq=false; const ev=lastEv; if(!ev||PLAY) return; const h
   if(h.what==='skin'&&h.mp) html+='<hr style="border:0;border-top:1px solid #cfd6de;margin:6px 0">'+tx('beneath')+' '+musTip(h.mp);
   tipEl.innerHTML=html; tipEl.style.display='block'; tipEl.style.left=Math.min(ev.clientX-r.left+14,r.width-270)+'px'; tipEl.style.top=(ev.clientY-r.top+14)+'px';
   renderer.domElement.style.cursor=(h.id||h.mp||h.what==='org'||h.what==='nerve'||h.what==='bone'||h.what==='lig')?'pointer':''; }
-renderer.domElement.addEventListener('pointermove',ev=>{ if(ev.pointerType!=='mouse') return; lastEv=ev; if(!hoverReq){hoverReq=true; requestAnimationFrame(hover);} });
+renderer.domElement.addEventListener('pointermove',ev=>{ if(ev.pointerType!=='mouse') return; if(ev.buttons){ lastEv=null; tipEl.style.display='none'; return; } lastEv=ev; if(!hoverReq){hoverReq=true; requestAnimationFrame(hover);} });
 renderer.domElement.addEventListener('pointerleave',()=>{ tipEl.style.display='none'; lastEv=null; });
 renderer.domElement.addEventListener('pointerdown',ev=>{ downAt=[ev.clientX,ev.clientY]; });
 // Στο κινητό δεν υπάρχει αναδυόμενη ετικέτα: ό,τι πατήθηκε στο δέρμα γράφεται στην κάρτα κάτω
@@ -3214,8 +3215,11 @@ const IDX0=MU.geo.index.array.slice();
 let peel=0;
 function applyPeel(){ aoMixU.value=peel>=2?0:1; const ix=MU.geo.index.array; const L=peel>=2?computeLayers():null;
   MUSC.forEach(info=>{ const l=L?L.info.get(info):9, hide=peel>=4||(peel>=2&&l<peel); for(const p of info.parts){ const g=MU.info[p.gi];
-      if(hide||(MHID&&MHID.has(p))) ix.fill(IDX0[g.i0],g.i0,g.i0+g.in); else ix.set(IDX0.subarray(g.i0,g.i0+g.in),g.i0); } });
-  MU.geo.index.needsUpdate=true; }
+      const hd=hide||(MHID&&MHID.has(p)); if(hd) ix.fill(IDX0[g.i0],g.i0,g.i0+g.in); else ix.set(IDX0.subarray(g.i0,g.i0+g.in),g.i0); if(LODM) lodPart(p.gi,hd); } });
+  MU.geo.index.needsUpdate=true; if(LODM) LODM.lod.needsUpdate=true; }
+// Απλοποιημένα τρίγωνα των μυών (μακρινή θέα): κρύβονται/φαίνονται μαζί με τα κανονικά
+let LODM=null;
+function lodPart(gi,hd){ const R=LODM.R, s=R[2*gi], c=R[2*gi+1]; if(!c) return; const a=LODM.lod.array; if(hd) a.fill(LODM.I0[s],s,s+c); else a.set(LODM.I0.subarray(s,s+c),s); }
 const PEEL=['Όλα ορατά','Χωρίς δέρμα','Χωρίς τους επιφανειακούς μύες','Χωρίς επιφανειακούς και μέσους μύες (εν τω βάθει)','Χωρίς μύες: σκελετός, νεύρα, όργανα'].map(tr);
 const peelEl=document.getElementById('peel'), peelTxt=document.getElementById('peelTxt');
 peelEl.addEventListener('input',()=>{ peel=+peelEl.value; const sk=document.getElementById('lySkin'), lm=document.getElementById('lyMus');
@@ -3597,7 +3601,8 @@ document.getElementById('lnPrev').addEventListener('click',()=>{ if(!LN) return;
 if(!SR) document.getElementById('lnMicL').title=tx('noSR');
 
 /* ================= 15. Βρόχος ================= */
-function resize(){ const w=viewerEl.clientWidth, h=viewerEl.clientHeight; renderer.setSize(w,h,false); labelR.setSize(w,h); camera.aspect=w/h; camPadSet(w,h); }
+let VW=1, VH=1;
+function resize(){ const w=viewerEl.clientWidth, h=viewerEl.clientHeight; VW=w; VH=h; renderer.setSize(w,h,false); labelR.setSize(w,h); camera.aspect=w/h; camPadSet(w,h); }
 // Στο κινητό οι γραμμές εργαλείων σκεπάζουν πάνω και κάτω μέρος του 3D: το κέντρο της εικόνας μετακινείται στο ελεύθερο κομμάτι
 function camPadSet(w,h){ camPad.top=camPad.bot=0;
   if(w<=700&&!document.body.classList.contains('uioff')){ const V=viewerEl.getBoundingClientRect(), tb=viewerEl.querySelector('.tb.views'), ly=document.getElementById('layers');
@@ -3624,20 +3629,58 @@ function declutter(){ const els=[...labHost.querySelectorAll('.lab')].filter(e=>
   R.forEach(o=>{ const hide=B.some(b=>hit(o.r,b,0))||kept.some(k=>hit(o.r,k,2)); o.e.classList.toggle('lhid',hide); if(!hide) kept.push(o.r); }); }
 /* Σχεδίαση κατ' απαίτηση: πλήρης ρυθμός μόνο όταν κάτι κινείται ή ο χρήστης αγγίζει την οθόνη·
    αλλιώς λίγα καρέ το δευτερόλεπτο (κρατούν τους παλμούς ASIA ζωντανούς), ώστε το κινητό να μη ζεσταίνεται. */
-let actT=performance.now(), drawT=0; const wake=()=>{ actT=performance.now(); }; window.v3dWake=wake;
-['pointerdown','pointermove','pointerup','wheel','keydown','touchstart','touchmove','input','change','click'].forEach(ev=>addEventListener(ev,wake,{passive:true,capture:true}));
-controls.addEventListener('change',wake); controls.addEventListener('start',wake);
+let actT=performance.now(), drawT=0, movT=0; const wake=()=>{ actT=performance.now(); }; window.v3dWake=wake;
+// Αγγίγματα στο ίδιο το 3D: πλήρης ρυθμός. Κύλιση σε κάρτες/λίστες δεν ξυπνά το 3D (έκανε την κύλιση να κολλάει)·
+// ένα πάτημα κουμπιού δίνει λίγο πλήρη ρυθμό για να φανεί η αλλαγή.
+const on3d=ev=>ev.target===renderer.domElement||ev.target===viewerEl;
+const wakeShort=()=>{ actT=Math.max(actT,performance.now()-1200); };
+['pointerdown','pointermove','pointerup','wheel','touchstart','touchmove'].forEach(ev=>addEventListener(ev,e=>{ if(on3d(e)) wake(); else if(ev==='pointerdown') wakeShort(); },{passive:true,capture:true}));
+['keydown','input','change','click'].forEach(ev=>addEventListener(ev,wakeShort,{passive:true,capture:true}));
+controls.addEventListener('change',()=>{ wake(); movT=performance.now(); }); controls.addEventListener('start',wake);
+/* Ταχύτητα 3D χωρίς να χάνεται εικόνα:
+   1. Μακρινή θέα (όλο το σώμα): οστά (σφάλμα 0,5 mm) και μύες (0,1 mm: οι λεπτοί μύες του προσώπου ακουμπούν στο κόκαλο) με απλοποιημένα τρίγωνα, μικρότερο από μισό pixel. Κοντά: τα κανονικά.
+   2. Όσο κινείται η εικόνα και η συσκευή δεν προλαβαίνει: λίγο χαμηλότερη ανάλυση· μόλις σταματήσει, ξανά πλήρης. */
+const PR0=renderer.getPixelRatio(), PRL=[1,0.8,0.66]; let prLvl=0, prLvlT=0, prNow=PR0, frT=0, ema=16;
+function prSet(p){ if(Math.abs(p-prNow)<0.01) return; prNow=p; renderer.setPixelRatio(p); }
+const LODS=[]; let lodOn=false;
+function lodSet(on){ on=!!on&&LODS.length>0; if(on===lodOn) return; lodOn=on; for(const L of LODS){ L.rg.index=on?L.lod:L.full; L.rg.userData.lodOn=on; } }
+function lodStart(){ if(LODS.length||typeof Worker==='undefined') return; let w; try{ w=new Worker('js/lodw.js?v=102'); }catch(e){ return; }
+  const f32=a=>a&&a.array instanceof Float32Array&&a.itemSize===3&&!a.isInterleavedBufferAttribute;
+  if(!f32(BN.geo.attributes.position)||!f32(MU.geo.attributes.position)) { w.terminate(); return; }
+  const U=a=>a instanceof Uint32Array?a:Uint32Array.from(a), mg=new Uint32Array(MU.info.length*2); MU.info.forEach((g,i)=>{ mg[2*i]=g.i0; mg[2*i+1]=g.in; });
+  let left=2; w.onerror=()=>w.terminate();
+  w.onmessage=e=>{ const d=e.data; if(--left<=0) w.terminate(); if(d.error){ console.warn('LOD',d.error); return; }
+    const lod=new THREE.BufferAttribute(d.idx,1);
+    // το πάτημα/η αναζήτηση στο 3D μετρά πάντα στα πλήρη τρίγωνα (ίδια αποτελέσματα με ή χωρίς LOD)
+    const exact=(m,full)=>{ const rc=m.raycast; m.raycast=function(r,i){ const g=this.geometry; this.geometry=full; try{ rc.call(this,r,i); } finally{ this.geometry=g; } }; };
+    if(d.id==='bone') exact(boneMesh,BN.geo); else exact(musMesh,MU.geo);
+    if(d.id==='bone'){ const rg=rgeoOf(BN.geo); rg.userData.lg=null; boneMesh.geometry=rg; LODS.push({rg,full:BN.geo.index,lod}); }
+    else { const rg=RGEO[0]; LODM={lod,I0:d.idx.slice(),R:d.ranges}; rg.userData.lodR=d.ranges; LODS.push({rg,full:MU.geo.index,lod}); if(peel||(MHID&&MHID.size)) applyPeel(); }
+    if(lodOn){ lodOn=false; lodSet(true); } wake(); };
+  w.postMessage({id:'bone',pos:BN.geo.attributes.position.array,idx:U(BN.geo.index.array),groups:null,err:0.0005,permissive:false});
+  w.postMessage({id:'mus',pos:MU.geo.attributes.position.array,idx:IDX0,groups:mg,err:0.0001,permissive:true}); }
+setTimeout(lodStart,1200);
+const TANF=Math.tan(camera.fov*Math.PI/360);
 renderer.setAnimationLoop(()=>{ const now=performance.now();
   const busy=anim||PLAY||(NP&&!NP.done)||ATTP.length||clipOn||controls.autoRotate||now-actT<1800;
-  if(!busy&&now-drawT<(pulse.length&&!RM?66:250)) return; drawT=now;
+  const pz=pulse.length&&!RM&&now-actT<12000; // οι παλμοί ASIA κινούνται 12 δλ. μετά το τελευταίο άγγιγμα, μετά μένουν σταθεροί (μπαταρία)
+  if(!busy&&now-drawT<(pz?66:700)) return;
+  if(VW<2||VH<2){ frT=0; return; } // το 3D δεν φαίνεται: τίποτα να σχεδιαστεί
+  // ρυθμός καρέ όσο κινείται η εικόνα → ανάλυση
+  const moving=anim||PLAY||(NP&&!NP.done)||controls.autoRotate||now-movT<180||(typeof ROM!=='undefined'&&ROM&&ROM.raf);
+  if(moving){ if(frT&&now-frT<1000) ema=ema*0.85+Math.min(now-frT,80)*0.15; frT=now;
+    if(ema>23&&prLvl<PRL.length-1&&now-prLvlT>400){ prLvl++; prLvlT=now; ema=17; } else if(ema<13&&prLvl>0&&now-prLvlT>2500){ prLvl--; prLvlT=now; }
+    prSet(Math.max(0.7,PR0*PRL[prLvl])); }
+  else { frT=0; prSet(PR0); }
+  drawT=now;
   const t=clock.getElapsedTime(); cullDermLabs();
   if(anim){ const u=anim.ms?Math.min(1,(performance.now()-anim.t0)/anim.ms):1, e=u<0.5?4*u*u*u:1-((-2*u+2)**3)/2;
     controls.target.lerpVectors(anim.fromT,anim.toT,e); camera.position.lerpVectors(anim.fromP,anim.toP,e); if(u>=1) anim=null; }
-  if(!RM) pulse.forEach(r=>{ const s=1+((t*0.9)%1)*1.6; r.scale.setScalar(s); r.material.opacity=0.85*(1-((t*0.9)%1)); });
+  if(pz) pulse.forEach(r=>{ const s=1+((t*0.9)%1)*1.6; r.scale.setScalar(s); r.material.opacity=0.85*(1-((t*0.9)%1)); });
   if(PLAY) stepPlay(); if(ATTP.length) attSync(); if(NP&&!NP.done) npStep();
   const dist=camera.position.distanceTo(controls.target); staticLabs.visible=dist<1.6&&!clipOn; musLabs.visible=G.mus.visible&&dist<1.1&&!clipOn&&!BV; dynLabs.visible=!BV;
   if(clipOn){ if(++clipTick%30===0) applyClip(); syncCaps(); }
-  controls.update(); lightsFollow(); for(const rg of RGEO) compactGroups(rg); renderer.render(scene,camera); if(G.lab.visible){ labelR.render(scene,camera); if(++declN%2===0) declutter(); } });
+  controls.update(); lodSet(!clipOn&&(dist*2*TANF/(VH*PR0))>(lodOn?0.0009:0.0011)); lightsFollow(); for(const rg of RGEO) compactGroups(rg); renderer.render(scene,camera); if(G.lab.visible){ labelR.render(scene,camera); if(++declN%(moving?4:2)===0) declutter(); } });
 loadEl.remove();
 /* ================= 13η. Μεγάλο 3D: πάνελ που μαζεύει, πλήρης οθόνη ================= */
 // Πάνελ επιλογής με 3 θέσεις (μικρό, μισό, πλήρες): σύρσιμο ή πάτημα στη λαβή. Πλήρης οθόνη 3D· πάτημα σε κενό σημείο κρύβει/δείχνει τα κουμπιά.
@@ -4363,7 +4406,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
 }
 
 window.V3D={show};
-if(/[?&]dbg=1/.test(location.search)) window.__dbg={THREE,scene,camera,controls,MU,MUSC,skin,BN,NBY,LV,ROOT,v3,rp,LP,BP,capPlanes,secFill,secLine,G,org:()=>({ORG,orgMesh})};
+if(/[?&]dbg=1/.test(location.search)) window.__dbg={THREE,renderer,labelR,lod:()=>({n:LODS.length,on:lodOn,pr:prNow,lvl:prLvl}),lodSet,LODS,busy:()=>({act:performance.now()-actT,mov:performance.now()-movT,draw:performance.now()-drawT}),scene,camera,controls,MU,MUSC,skin,BN,NBY,LV,ROOT,v3,rp,LP,BP,capPlanes,secFill,secLine,G,org:()=>({ORG,orgMesh})};
 show(window.currentRoot()||'C5'); ready=true; if(lastBox) focusBox(lastBox);
 applyHash(window.__deep); addEventListener('hashchange',()=>applyHash(location.hash));
 { const b=document.getElementById('nowLink'); b.title=tx('linkTip'); b.setAttribute('aria-label',tx('linkTip'));
