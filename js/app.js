@@ -2230,6 +2230,7 @@ const RHB_SRC={
  niceCg49:['NICE CG49 – Faecal incontinence in adults','https://www.nice.org.uk/guidance/cg49'],
  aisRr:['Rapid recovery pathway after spinal fusion for idiopathic scoliosis','https://pubmed.ncbi.nlm.nih.gov/27009035/'],
 };
+window.RHB_SRC=RHB_SRC;
 // [id, περιοχή, 1=μετεγχειρητικό, μύες (ελληνικό όνομα του καταλόγου), πηγές, κλινικά τεστ]
 const RHB_META=[
  ['neckpain','neck',0,['Μακρός τραχήλου','Τραπεζοειδής – ανιούσα (κάτω) μοίρα','Ημιακανθώδης κεφαλής','Ανελκτήρας της ωμοπλάτης','Στερνοκλειδομαστοειδής'],['cpgNeck'],['dist']],
@@ -3644,7 +3645,7 @@ const PR0=renderer.getPixelRatio(), PRL=[1,0.8,0.66]; let prLvl=0, prLvlT=0, prN
 function prSet(p){ if(Math.abs(p-prNow)<0.01) return; prNow=p; renderer.setPixelRatio(p); }
 const LODS=[]; let lodOn=false;
 function lodSet(on){ on=!!on&&LODS.length>0; if(on===lodOn) return; lodOn=on; for(const L of LODS){ L.rg.index=on?L.lod:L.full; L.rg.userData.lodOn=on; } }
-function lodStart(){ if(LODS.length||typeof Worker==='undefined') return; let w; try{ w=new Worker('js/lodw.js?v=103'); }catch(e){ return; }
+function lodStart(){ if(LODS.length||typeof Worker==='undefined') return; let w; try{ w=new Worker('js/lodw.js?v=104'); }catch(e){ return; }
   const f32=a=>a&&a.array instanceof Float32Array&&a.itemSize===3&&!a.isInterleavedBufferAttribute;
   if(!f32(BN.geo.attributes.position)||!f32(MU.geo.attributes.position)) { w.terminate(); return; }
   const U=a=>a instanceof Uint32Array?a:Uint32Array.from(a), mg=new Uint32Array(MU.info.length*2); MU.info.forEach((g,i)=>{ mg[2*i]=g.i0; mg[2*i+1]=g.in; });
@@ -3783,11 +3784,11 @@ function paywall(why){ if(ROM) romExit(); if(LES) lesExit(); if(typeof rhbOff===
   nowEl.hidden=true; if(typeof detOn==='function'&&!detOn()) detSet(true);
   const close=()=>{ const c=window.currentRoot(); if(c) select(c); };
   el.querySelector('#pwX').onclick=close; el.querySelector('#pwL').onclick=close;
-  const msg=t=>{ el.querySelector('#pwMsg').textContent=t; };
+  const msg=t=>{ const m=el.querySelector('#pwMsg'); m.textContent=t; if(t) m.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'}); };
   el.querySelectorAll('.pw-buy').forEach(b=>b.onclick=async()=>{ const k=PKG[b.dataset.p]; if(!k) return; b.disabled=true;
     try{ const r=await RC.purchasePackage({aPackage:k}); proSet(proActive(r.customerInfo||r)); msg(tx(isPro()?'proOk':'proErr')); if(isPro()) setTimeout(close,1500); }
     catch(e){ msg(e&&(e.userCancelled||e.code==='1')?'':tx('proErr')); } b.disabled=false; });
-  const rb=el.querySelector('#pwR'); if(rb) rb.onclick=async()=>{ try{ const r=await RC.restorePurchases(); proSet(proActive(r.customerInfo||r)); msg(tx(isPro()?'proOk':'proNone')); }catch(e){ msg(tx('proErr')); } };
+  const rb=el.querySelector('#pwR'); if(rb) rb.onclick=async()=>{ rb.disabled=true; msg('…'); try{ const r=await RC.restorePurchases(); proSet(proActive(r.customerInfo||r)); msg(tx(isPro()?'proOk':'proNone')); if(isPro()) setTimeout(close,1500); }catch(e){ msg(tx('proErr')); } rb.disabled=false; };
   el.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'}); }
 window.paywall=paywall;
 // Κλειδώματα
@@ -4076,7 +4077,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   const tile=(k,i,t,pr)=>`<button type="button" class="mrt" data-m="${k}"${pr!=null?` aria-pressed="${!!pr}"`:''}><span class="oi" aria-hidden="true">${i}</span><span>${esc(t)}</span></button>`;
   function moreOpen(){ const v=[...document.querySelectorAll('.vbs [data-view]')], th=LS.get('v3dTheme')||'auto', fs=LS.get('v3dFs')||'m';
     moreW.innerHTML=`<h2 id="moreT">${esc(tx('tb_more'))}</h2>
-    <h3>${esc(tx('mrTools'))}</h3><div class="mrg">${tile('rom','📐',tx('mrRom'),!!ROM)}${tile('bones','🦴',tx('mrBones'))}${tile('ask','🤖',tx('askT'))}${tile('ref','📖',window.refLabel?window.refLabel():'📖')}${window.progShow?tile('prog','💪',window.progLabel?window.progLabel():'💪'):''}${tile('lib','📚',tx('mrLib'))}${tile('fav','⭐',tx('mrFav'))}${tile('lay','🧱',tx('mrLay'))}${tile('listen','🎧',tx('mrListen'))}${tile('home','🏠',tx('mrHome'))}${tile('vw','📸',tx('vwH'))}${tile('pat','👤',tx('pat').h)}${tile('sec','✂️',tx('secTile'),secMode.value!=='off')}${tile('pro','💎',tx('mrPro'))}</div>
+    <h3>${esc(tx('mrTools'))}</h3><div class="mrg">${tile('rom','📐',tx('mrRom'),!!ROM)}${tile('bones','🦴',tx('mrBones'))}${tile('ask','🤖',tx('askT'))}${tile('ref','📖',window.refLabel?window.refLabel():'📖')}${window.progShow?tile('prog','💪',window.progLabel?window.progLabel():'💪'):''}${tile('src','📑',window.srcLabel?window.srcLabel():'Sources')}${tile('lib','📚',tx('mrLib'))}${tile('fav','⭐',tx('mrFav'))}${tile('lay','🧱',tx('mrLay'))}${tile('listen','🎧',tx('mrListen'))}${tile('home','🏠',tx('mrHome'))}${tile('vw','📸',tx('vwH'))}${tile('pat','👤',tx('pat').h)}${tile('sec','✂️',tx('secTile'),secMode.value!=='off')}${tile('pro','💎',tx('mrPro'))}</div>
     <h3>${esc(tx('mrView'))}</h3><div class="mrc">${v.map((b,i)=>`<button type="button" data-v="${i}">${esc(b.textContent)}</button>`).join('')}</div>${posSeg('mrpos')}
     <div class="mrg">${tile('spin','🔄',$('spinBtn').textContent,$('spinBtn').getAttribute('aria-pressed')==='true')}${tile('sex','🚻',$('sexBtn').textContent)}${tile('voice','🔊',$('voiceBtn').textContent.replace(/^\S+\s/,''),$('voiceBtn').getAttribute('aria-pressed')==='true')}${tile('ui','👁',tx('uiHide'))}${mob()?'':tile('fs','⛶',tx('fsOn'))}</div>
     <h3>${esc(tx('mrSet'))}</h3>
@@ -4097,7 +4098,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
     if(b.dataset.fs){ fsSet(b.dataset.fs); moreW.querySelectorAll('[data-fs]').forEach(x=>x.setAttribute('aria-pressed',x===b)); return; }
     const m=b.dataset.m; if(!m) return; moreDlg.close();
     ({ vw:()=>{ favOpen(); setTimeout(()=>{ const i=$('vwName'); if(i&&!COARSE) i.focus(); },50); }, pat:()=>patOn(), sec:()=>{ if(secMode.value!=='off') secSet('off'); else { detSet(false); secSet('ax'); const lb=$('lyBone'); if(!lb.checked) lb.click(); } },
-      rom:()=>{ exitAll('rom'); if(ROM) romExit(); else { romShow(romLast); detSet(true); } }, bones:()=>{ exitAll(); bonesMode(); }, ask:()=>$('askBtn').click(), ref:()=>{ exitAll(); window.refShow&&window.refShow(null); }, prog:()=>{ exitAll(); window.progShow&&window.progShow(); detSet(true); }, lib:libOpen, fav:favOpen,
+      rom:()=>{ exitAll('rom'); if(ROM) romExit(); else { romShow(romLast); detSet(true); } }, bones:()=>{ exitAll(); bonesMode(); }, ask:()=>$('askBtn').click(), ref:()=>{ exitAll(); window.refShow&&window.refShow(null); }, prog:()=>{ exitAll(); window.progShow&&window.progShow(); detSet(true); }, src:()=>window.srcShow&&window.srcShow(), lib:libOpen, fav:favOpen,
        lay:()=>{ detSet(false); $('layers').open=true; }, pro:()=>paywall(''), listen:()=>{ detSet(false); $('listen').open=true; }, home:homeOpen,
        spin:()=>$('spinBtn').click(), sex:()=>$('sexBtn').click(), voice:()=>$('voiceBtn').click(), ui:()=>{ detSet(false); f3dUi(false); }, fs:()=>fsBtn.click(),
        guide:()=>$('obBtn').click(), tour:()=>window.obTour&&window.obTour(), fb:()=>$('fbBtn').click(), close:()=>{} })[m](); });

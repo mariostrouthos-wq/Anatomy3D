@@ -610,3 +610,16 @@ body.mob .layers[open]>summary::after{content:"✕";margin-left:auto;font-size:1
 .listen #lnMicL{flex-wrap:nowrap;align-items:flex-start}.listen #lnMicL input{flex:none;margin-top:2px}
 body.mob #pwX{display:none}
 .fitapp{display:block;margin:14px 0 6px;padding:8px 4px;text-align:center;font-size:13px;color:var(--mut,#7a8494);text-decoration:none;border-top:1px solid var(--line)}.fitapp:hover{text-decoration:underline}.fitapp b{color:inherit}
+/* 📚 Πηγές / Sources (App Store 1.4.1) */
+.src-a{color:light-dark(#2a61c4,#8fb6ff);text-decoration:underline;text-underline-offset:2px}
+.src-all{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:16px 0 4px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.src-b{font:inherit;font-size:13px;font-weight:600;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;min-height:32px}
+.src-d{width:min(640px,calc(100vw - 16px));max-height:min(86vh,900px)}
+.src-w{padding:18px;overflow:auto;max-height:min(86vh,900px);box-sizing:border-box;font-size:14px}
+.src-w h2{margin:0 0 8px;font-size:19px}.src-w p{margin:6px 0}
+.src-disc{padding:10px 12px;border-radius:10px;background:var(--bg);border-left:3px solid #e0a030}
+.src-sec{border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:0 12px}
+.src-sec summary{cursor:pointer;font-weight:600;padding:10px 0}.src-n{font-weight:400;color:var(--muted);font-size:12px}
+.src-sec ol{margin:0 0 10px;padding-left:20px}.src-sec li{margin:4px 0;overflow-wrap:anywhere}
+.src-sec a{color:light-dark(#2a61c4,#8fb6ff)}
+.src-w .fbbtns{position:sticky;bottom:-18px;background:var(--surface);padding:10px 0 0;display:flex;justify-content:flex-end}
