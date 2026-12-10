@@ -4,7 +4,7 @@
    Σε κάθε πεδίο οι γραμμές χωρίζονται με « | ». Γραμμή που αρχίζει με 💡 = κλινική υπόθεση / περιορισμένα δεδομένα· οι άλλες = τεκμηριωμένη γνώση.
    Σύνδεσμοι δομής: m:<ελληνικό όνομα μυός> b:<αγγλικό όνομα οστού> l:<σύνδεσμος> n:<νεύρο> o:<όργανο/αγγείο> r:<ρίζα> t:<τεστ> h:<πρωτόκολλο> j:<εύρος κίνησης> e:<άλλη κάρτα> */
 (function(){
-const REF_V=17, LANGS=['el','en','es','fr','de','it','pt','ru','tr','ar','zh'];
+const REF_V=19, LANGS=['el','en','es','fr','de','it','pt','ru','tr','ar','zh'];
 const BTN={el:'📖 Οδηγός',en:'📖 Guide',es:'📖 Guía',fr:'📖 Guide',de:'📖 Leitfaden',it:'📖 Guida',pt:'📖 Guia',ru:'📖 Справочник',tr:'📖 Rehber',ar:'📖 الدليل',zh:'📖 指南'};
 const LANG=String((typeof window.LANG==='string'&&window.LANG)||(typeof LANG_G!=='undefined'&&LANG_G)||document.documentElement.lang||'el').slice(0,2);
 window.refLabel=()=>(BTN[LANG]||BTN.en).replace(/^\S+\s/,'');
