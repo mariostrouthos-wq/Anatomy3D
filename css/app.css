@@ -623,3 +623,4 @@ body.mob #pwX{display:none}
 .src-sec ol{margin:0 0 10px;padding-left:20px}.src-sec li{margin:4px 0;overflow-wrap:anywhere}
 .src-sec a{color:light-dark(#2a61c4,#8fb6ff)}
 .src-w .fbbtns{position:sticky;bottom:-18px;background:var(--surface);padding:10px 0 0;display:flex;justify-content:flex-end}
+.iosapp{display:block;margin:14px 0 0;padding:10px 12px;text-align:center;font-size:14px;font-weight:600;color:light-dark(#fff,#000);background:light-dark(#111,#f2f2f2);border-radius:12px;text-decoration:none}.iosapp:hover{opacity:.9}
