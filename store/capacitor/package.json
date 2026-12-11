@@ -1,7 +1,7 @@
 {
   "name": "anatomy3d-app",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Native wrapper (Capacitor) for the 3D Anatomy Ultimate web app",
   "type": "module",
   "scripts": {

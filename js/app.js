@@ -3688,7 +3688,7 @@ const PR0=renderer.getPixelRatio(), PRL=[1,0.8,0.66]; let prLvl=0, prLvlT=0, prN
 function prSet(p){ if(Math.abs(p-prNow)<0.01) return; prNow=p; renderer.setPixelRatio(p); }
 const LODS=[]; let lodOn=false;
 function lodSet(on){ on=!!on&&LODS.length>0; if(on===lodOn) return; lodOn=on; for(const L of LODS){ L.rg.index=on?L.lod:L.full; L.rg.userData.lodOn=on; } }
-function lodStart(){ if(LODS.length||typeof Worker==='undefined') return; let w; try{ w=new Worker('js/lodw.js?v=104'); }catch(e){ return; }
+function lodStart(){ if(LODS.length||typeof Worker==='undefined') return; let w; try{ w=new Worker('js/lodw.js?v=106'); }catch(e){ return; }
   const f32=a=>a&&a.array instanceof Float32Array&&a.itemSize===3&&!a.isInterleavedBufferAttribute;
   if(!f32(BN.geo.attributes.position)||!f32(MU.geo.attributes.position)) { w.terminate(); return; }
   const U=a=>a instanceof Uint32Array?a:Uint32Array.from(a), mg=new Uint32Array(MU.info.length*2); MU.info.forEach((g,i)=>{ mg[2*i]=g.i0; mg[2*i+1]=g.in; });
@@ -3782,7 +3782,7 @@ fsLbl();
 // Ιστοσελίδα: webFree:true = όλα ανοιχτά (ως την κυκλοφορία στα καταστήματα). Με false η ιστοσελίδα έχει την ίδια δωρεάν έκδοση και δείχνει τα καταστήματα.
 // ?free=1 στη διεύθυνση δείχνει τη δωρεάν έκδοση για δοκιμή.
 const PRO_CFG={ webFree:true, rcApple:'appl_rkmwxAdxnglVoKygjrOYpLSHbcF', rcGoogle:'', ent:'pro', year:'19,99 €', life:'49,99 €',
-  ios:'', play:'', terms:'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/', privacy:'privacy.html',
+  ios:'https://apps.apple.com/app/id6840547473', play:'', terms:'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/', privacy:'privacy.html',
   freeLes:new Set(['n:rad','r:C5','r:L5']), freeCases:3, freeQuiz:10,
   freeTst:new Set(['spur','slr','lach','neer','phal','thomp']), freeRhb:new Set(['neckpain','lbp','ank']),
   freeClx:new Set(['Υπερακάνθιος','Πρόσθιος οδοντωτός','Πλατύς ραχιαίος']) };
@@ -3878,6 +3878,9 @@ const APP_VER='0.9.0-beta', FB_CFG={ beta:true, web3:'a32adc73-8623-44e0-9a32-4f
 // ρωτά το AI μόνο σε έγκυρες πηγές και απαντά με παραπομπές. Νέες online απαντήσεις μπαίνουν σε λίστα έγκρισης· οι εγκεκριμένες (GET /approved)
 // αποθηκεύονται στη συσκευή και απαντώνται μετά και χωρίς ίντερνετ. Το κλειδί του AI δεν υπάρχει ποτέ μέσα στην εφαρμογή.
 /* Ξεχωριστή εφαρμογή γυμναστικής & διατροφής (beta). Όσο το url είναι κενό, η γραμμή «Also try…» στο ☰ δεν φαίνεται. */
+// Κουμπί «Κατέβασε στο App Store» στο μενού (μόνο στο web· στην εφαρμογή iOS δεν χρειάζεται).
+const IOS_GET={el:'Κατέβασε την εφαρμογή για iPhone',en:'Get the iPhone app',de:'iPhone-App laden',fr:'Télécharger l’app iPhone',es:'Descarga la app para iPhone',it:'Scarica l’app per iPhone',pt:'Baixe o app para iPhone',ru:'Скачать приложение для iPhone',tr:'iPhone uygulamasını indir',ar:'نزّل تطبيق iPhone',zh:'下载 iPhone 应用'};
+const iosGet=()=>IOS_GET[window.LANG]||IOS_GET.en;
 const FIT_APP={ name:'Fit&NutriPlans', url:'https://fitnutriplans.pages.dev' };
 const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
 { const f=id=>document.getElementById(id), dlg=f('askDlg'), log=f('askLog'), inp=f('askIn'), micB=f('askMic'), readC=f('askRead');
@@ -4128,6 +4131,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
     <div class="seg" id="mrTh"><span>🌓 ${esc(tx('mrTheme'))}</span>${['auto','light','dark'].map(k=>`<button type="button" data-th="${k}" aria-pressed="${th===k}">${esc(tx('th_'+k))}</button>`).join('')}</div>
     <div class="seg" id="mrFs"><span>🔠 ${esc(tx('mrSize'))}</span>${[['s','A−'],['m','A'],['l','A+'],['xl','A++']].map(([k,t])=>`<button type="button" data-fs="${k}" aria-pressed="${fs===k}">${t}</button>`).join('')}</div>
     <div class="mrg">${tile('guide','❓',tx('obT'))}${tile('tour','▶',tx('obTour'))}${tile('fb','💬',tx('mrFb'))}</div>
+    ${!NATIVE&&PRO_CFG.ios?`<a class="iosapp" href="${esc(PRO_CFG.ios)}" target="_blank" rel="noopener"><span aria-hidden="true"></span> ${esc(iosGet())} · App Store ↗</a>`:''}
     ${FIT_APP.url?`<a class="fitapp" href="${esc(FIT_APP.url)}" target="_blank" rel="noopener">🏃 ${esc(tx('fitApp'))}${FIT_APP.name?` <b>${esc(FIT_APP.name)}</b>`:''} ↗</a>`:''}
     <div class="fbbtns"><button type="button" class="vb" data-m="close">${esc(tx('mrClose'))}</button></div>`;
     moreW.querySelector('#mrLang').value=$('langSel').value;
