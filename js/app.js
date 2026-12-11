@@ -4131,7 +4131,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
     <div class="seg" id="mrTh"><span>🌓 ${esc(tx('mrTheme'))}</span>${['auto','light','dark'].map(k=>`<button type="button" data-th="${k}" aria-pressed="${th===k}">${esc(tx('th_'+k))}</button>`).join('')}</div>
     <div class="seg" id="mrFs"><span>🔠 ${esc(tx('mrSize'))}</span>${[['s','A−'],['m','A'],['l','A+'],['xl','A++']].map(([k,t])=>`<button type="button" data-fs="${k}" aria-pressed="${fs===k}">${t}</button>`).join('')}</div>
     <div class="mrg">${tile('guide','❓',tx('obT'))}${tile('tour','▶',tx('obTour'))}${tile('fb','💬',tx('mrFb'))}</div>
-    ${!NATIVE&&PRO_CFG.ios?`<a class="iosapp" href="${esc(PRO_CFG.ios)}" target="_blank" rel="noopener"><span aria-hidden="true"></span> ${esc(iosGet())} · App Store ↗</a>`:''}
+    ${!NATIVE&&PRO_CFG.ios?`<a class="iosapp" href="${esc(PRO_CFG.ios)}" target="_blank" rel="noopener">📱 ${esc(iosGet())} · App Store ↗</a>`:''}
     ${FIT_APP.url?`<a class="fitapp" href="${esc(FIT_APP.url)}" target="_blank" rel="noopener">🏃 ${esc(tx('fitApp'))}${FIT_APP.name?` <b>${esc(FIT_APP.name)}</b>`:''} ↗</a>`:''}
     <div class="fbbtns"><button type="button" class="vb" data-m="close">${esc(tx('mrClose'))}</button></div>`;
     moreW.querySelector('#mrLang').value=$('langSel').value;
