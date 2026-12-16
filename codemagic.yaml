@@ -118,7 +118,7 @@ workflows:
   # Builds the signed Android App Bundle for Google Play (upload key reference «anatomy3d_upload»).
   android-play:
     name: Android → Google Play (.aab)
-    instance_type: linux_x2
+    instance_type: mac_mini_m2   # το δωρεάν πλάνο δεν έχει Linux
     max_build_duration: 45
     environment:
       node: 22
