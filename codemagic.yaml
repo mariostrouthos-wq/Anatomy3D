@@ -111,3 +111,43 @@ workflows:
         script: |
           pip3 install --quiet pyjwt cryptography
           python3 store/capacitor/asc-prepare.py
+
+  # Χτίζει την εφαρμογή Android (.aab) για το Google Play, υπογεγραμμένη με το upload key.
+  # Χρειάζεται στο Codemagic: Team settings → Code signing identities → Android keystores →
+  # το anatomy3d-upload.jks με όνομα αναφοράς «anatomy3d_upload». Το .aab το ανεβάζεις στο Play Console.
+  # Builds the signed Android App Bundle for Google Play (upload key reference «anatomy3d_upload»).
+  android-play:
+    name: Android → Google Play (.aab)
+    instance_type: linux_x2
+    max_build_duration: 45
+    environment:
+      node: 22
+      java: 21
+      android_signing:
+        - anatomy3d_upload
+      vars:
+        CAP_DIR: store/capacitor
+    triggering:
+      events: []          # μόνο χειροκίνητα (Start new build)
+    scripts:
+      - name: Εγκατάσταση / Install
+        script: |
+          cd "$CAP_DIR"
+          npm ci --no-audit --no-fund
+      - name: Αρχεία εφαρμογής και έργο Android / Web files and Android project
+        script: |
+          cd "$CAP_DIR"
+          node prepare-www.mjs
+          rm -rf android
+          npx cap add android
+          npx cap sync android
+          chmod +x android-setup.sh
+          ./android-setup.sh "$BUILD_NUMBER"
+      - name: Build AAB
+        script: |
+          cd "$CAP_DIR/android"
+          chmod +x gradlew
+          ./gradlew bundleRelease --no-daemon
+    artifacts:
+      - store/capacitor/android/app/build/outputs/bundle/release/*.aab
+      - store/capacitor/android/app/build/outputs/mapping/release/*.txt

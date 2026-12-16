@@ -3789,6 +3789,13 @@ const PRO_CFG={ webFree:true, rcApple:'appl_rkmwxAdxnglVoKygjrOYpLSHbcF', rcGoog
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 // Χωρίς bundler: το πρόσθετο RevenueCat φτάνει από τη γέφυρα του Capacitor (registerPlugin), με το ίδιο όνομα «Purchases».
 const RC=NATIVE?((window.Capacitor.Plugins&&window.Capacitor.Plugins.Purchases)||(window.Capacitor.registerPlugin&&window.Capacitor.registerPlugin('Purchases'))||null):null;
+// Android: όροι του Google Play αντί της Apple, και κουμπί «πίσω» του κινητού: κλείνει πρώτα ό,τι είναι ανοιχτό.
+if(NATIVE&&window.Capacitor.getPlatform()==='android'){ PRO_CFG.terms='https://play.google.com/about/play-terms/';
+  const AP=(window.Capacitor.Plugins&&window.Capacitor.Plugins.App)||(window.Capacitor.registerPlugin&&window.Capacitor.registerPlugin('App'));
+  if(AP&&AP.addListener) AP.addListener('backButton',ev=>{ const d=[...document.querySelectorAll('dialog[open]')].pop();
+    if(d){ d.close(); return; }
+    if(document.body.classList.contains('f3d')||document.fullscreenElement){ document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true})); window.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'})); return; }
+    if(ev&&ev.canGoBack) history.back(); else if(AP.minimizeApp) AP.minimizeApp(); }); }
 let PROON=LS.get('v3dPro')==='1', PKG={year:null,life:null};
 const FREEDEMO=/[?&]free=1\b/.test(location.search);
 const isPro=()=>PROON||(!NATIVE&&PRO_CFG.webFree&&!FREEDEMO);
