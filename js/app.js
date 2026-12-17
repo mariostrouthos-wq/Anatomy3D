@@ -3802,6 +3802,19 @@ async function proInit(){ if(!RC) return; const key=window.Capacitor.getPlatform
     const o=await RC.getOfferings(); const cur=o&&(o.current||(o.all&&Object.values(o.all)[0]));
     (cur&&cur.availablePackages||[]).forEach(k=>{ if(k.packageType==='ANNUAL') PKG.year=k; else if(k.packageType==='LIFETIME') PKG.life=k; }); }catch(e){ console.warn('pro',e); } }
 proInit();
+// Βαθμολογία στο App Store: μόνο στην εφαρμογή iOS/Android, μετά από ≥3 διαφορετικές μέρες χρήσης και ≥4 ανοίγματα,
+// αφού ο χρήστης δουλέψει ≥90 δ. σε αυτό το άνοιγμα, το πολύ μία φορά ανά 120 μέρες. Το πότε θα φανεί το αποφασίζει η Apple (έως 3 φορές τον χρόνο).
+// Store rating prompt (native only): ≥3 distinct days, ≥4 launches, ≥90 s into this session, at most once per 120 days.
+if(NATIVE){ try{
+  const d=new Date().toISOString().slice(0,10), days=new Set((LS.get('v3dRvD')||'').split(',').filter(Boolean)); days.add(d);
+  LS.set('v3dRvD',[...days].slice(-10).join(',')); const n=(+LS.get('v3dRvN')||0)+1; LS.set('v3dRvN',String(n));
+  const last=+LS.get('v3dRvT')||0;
+  if(days.size>=3&&n>=4&&Date.now()-last>120*864e5) setTimeout(()=>{
+    if(document.hidden||document.querySelector('dialog[open]')) return;
+    const R=(window.Capacitor.Plugins&&window.Capacitor.Plugins.InAppReview)||(window.Capacitor.registerPlugin&&window.Capacitor.registerPlugin('InAppReview'));
+    if(R&&R.requestReview){ LS.set('v3dRvT',String(Date.now())); R.requestReview().catch(()=>{}); }
+  },90000);
+}catch(e){} }
 // Μετρητές δωρεάν χρήσης ανά ημέρα
 function freeUse(k,add){ let u={}; try{ u=JSON.parse(LS.get('v3dFree')||'{}'); }catch(e){} const d=new Date().toISOString().slice(0,10); if(u.d!==d) u={d};
   if(add){ u[k]=(u[k]||0)+1; LS.set('v3dFree',JSON.stringify(u)); } return u[k]||0; }
