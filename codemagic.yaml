@@ -70,8 +70,8 @@ workflows:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
 
-  # Χτίζει το .aab για το Google Play, υπογεγραμμένο με το upload key «fitnutriplans_upload»
-  # (Team settings → Code signing identities → Android keystores· το ίδιο upload key κάνει και για τις δύο εφαρμογές).
+  # Χτίζει το .aab για το Google Play, υπογεγραμμένο με το upload key «anatomy3d_upload»
+  # (Team settings → Code signing identities → Android keystores· αυτό περιμένει το Play για το Anatomy 3D).
   # Builds the signed .aab for Google Play. Upload it in Play Console → Test and release.
   android-aab:
     name: Android → .aab (Google Play)
@@ -81,7 +81,7 @@ workflows:
       node: 22
       java: 21
       android_signing:
-        - fitnutriplans_upload
+        - anatomy3d_upload
     triggering:
       events: []
     scripts:
