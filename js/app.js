@@ -1858,7 +1858,7 @@ const RHB_SRC={
  cpgRc:['Rotator cuff tendinopathy CPG (diagnosis, non-surgical care, rehabilitation), JOSPT 2025','https://www.orthopt.org/uploads/content_files/files/Rotator_Cuff_CPG.pdf'],
  cpgHam:['Martin et al. – Hamstring strain injury in athletes CPG, JOSPT 2022','https://www.orthopt.org/uploads/content_files/files/Hamstring_Strain_Injury_in_Athletes.pdf'],
  cpgDrf:['Distal radius fracture rehabilitation CPG (AOPT / Academy of Hand & Upper Extremity PT), 2024','https://www.orthopt.org/uploads/content_files/files/mehta_et_al_2024_distal_radius_fracture_rehabilitation.pdf'],
- le:['Coombes, Bisset, Vicenzino – Physiotherapy management of lateral epicondylalgia, J Physiother 2015','https://pubmed.ncbi.nlm.nih.gov/26361816/'],
+ le:['Bisset & Vicenzino – Physiotherapy management of lateral epicondylalgia, J Physiother 2015','https://pubmed.ncbi.nlm.nih.gov/26361816/'],
  oarsi:['Bannuru et al. – OARSI guidelines for non-surgical management of knee, hip and polyarticular OA, 2019',PM('OARSI guidelines non-surgical management knee hip polyarticular osteoarthritis Bannuru 2019')],
  rathleff:['Rathleff et al. – High-load strength training for plantar fasciitis, Scand J Med Sci Sports 2015',PM('Rathleff high-load strength training plantar fasciitis 2015')],
  alfredson:['Alfredson et al. – Heavy-load eccentric calf muscle training for Achilles tendinosis, Am J Sports Med 1998',PM('Alfredson heavy-load eccentric calf muscle training chronic Achilles tendinosis 1998')],
