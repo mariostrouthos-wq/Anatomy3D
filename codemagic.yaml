@@ -70,6 +70,41 @@ workflows:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
 
+  # Χτίζει το .aab για το Google Play, υπογεγραμμένο με το upload key «anatomy3d_upload»
+  # (Team settings → Code signing identities → Android keystores· αυτό περιμένει το Play για το Anatomy 3D).
+  # Builds the signed .aab for Google Play. Upload it in Play Console → Test and release.
+  android-aab:
+    name: Android → .aab (Google Play)
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    environment:
+      node: 22
+      java: 21
+      android_signing:
+        - anatomy3d_upload
+    triggering:
+      events: []
+    scripts:
+      - name: Εγκατάσταση και έργο Android / Install and Android project
+        script: |
+          cd store/capacitor
+          npm ci --no-audit --no-fund
+          node prepare-www.mjs
+          rm -rf android
+          npx cap add android
+          npx cap sync android
+          node android-setup.mjs "$BUILD_NUMBER"
+      - name: Build .aab
+        script: |
+          cd store/capacitor/android
+          ./gradlew bundleRelease \
+            -Pandroid.injected.signing.store.file="$CM_KEYSTORE_PATH" \
+            -Pandroid.injected.signing.store.password="$CM_KEYSTORE_PASSWORD" \
+            -Pandroid.injected.signing.key.alias="$CM_KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$CM_KEY_PASSWORD"
+    artifacts:
+      - store/capacitor/android/app/build/outputs/bundle/release/*.aab
+
   # Βάζει το νεότερο build στην έκδοση και δείχνει την κατάσταση των αγορών. Δεν υποβάλλει τίποτα.
   # Attaches the newest build to the version and reports IAP states. Never submits for review.
   asc-prepare:
