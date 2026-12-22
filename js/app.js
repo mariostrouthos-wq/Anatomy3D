@@ -1045,7 +1045,7 @@ function applyHash(h){ h=(h||'').replace(/^#/,''); let v; try{ v=decodeURICompon
   if(k==='print'||k==='maps'){ prnShow(a); return true; }
   if(k==='rhb'){ rhbShow(a||null); return true; }
   if(k==='ref'){ if(window.refShow){ window.refShow(a||null); return true; } return false; }
-  if(/^(prob|mcase|osce|appr|sheet)$/.test(k)){ if(k==='sheet'&&a){ if(window.clnSheetOpen) window.clnSheetOpen(a); return true; } if(window.clnShow){ window.clnShow(k,a||null); return true; } return false; }
+  if(/^(prob|mcase|osce|appr|sheet)$/.test(k)){ if(window.clnShow){ window.clnShow(k,a||null); return true; } return false; }
   if(k==='prog'){ if(window.progShow){ window.progShow(); return true; } return false; }
   if(k==='loc'){ locShow(); return true; }
   if(k==='case'){ caseShow(); return true; } if(k==='test'){ stShow(a); return true; } if(k==='quiz'){ qzShow(true); return true; }
