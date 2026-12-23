@@ -14,12 +14,11 @@
 </head>
 <body class="shon">
 <p id="msg" role="status">…</p><div id="clnSheet" hidden></div><div id="ts" role="status" hidden></div>
-<script src="rehab/vid.js?v=1"></script>
 <script src="js/sheet.js?v=110"></script>
 <script>
 /* Ελαφριά σελίδα για τον ασθενή: δεν φορτώνει το 3D. Το πρόγραμμα είναι στον σύνδεσμο, μετά το «#». */
 (async function(){
-  var HAVE=['el','en'], V=2, q=new URLSearchParams(location.search).get('lang'), L=HAVE.indexOf(q)<0?'en':q, msg=document.getElementById('msg'), box=document.getElementById('clnSheet'), ts=document.getElementById('ts'), tt;
+  var HAVE=['el','en','es','fr','de','it','pt','ru','tr','ar','zh'], V=3, q=new URLSearchParams(location.search).get('lang'), L=HAVE.indexOf(q)<0?'en':q, msg=document.getElementById('msg'), box=document.getElementById('clnSheet'), ts=document.getElementById('ts'), tt;
   document.documentElement.lang=L; document.documentElement.dir=L==='ar'?'rtl':'ltr';
   try{ await new Promise(function(ok,no){ var s=document.createElement('script'); s.src='clinic/'+L+'.js?v='+V; s.onload=ok; s.onerror=no; document.head.appendChild(s); }); }catch(e){ msg.textContent='⚠️'; return; }
   var ui=window.CLN_TX.ui, day=new Date().toDateString();
