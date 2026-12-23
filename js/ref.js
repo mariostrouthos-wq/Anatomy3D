@@ -5,7 +5,7 @@
    Σύνδεσμοι δομής: m:<ελληνικό όνομα μυός> b:<αγγλικό όνομα οστού> l:<σύνδεσμος> n:<νεύρο> o:<όργανο/αγγείο> r:<ρίζα> t:<τεστ> h:<πρωτόκολλο> j:<εύρος κίνησης> e:<άλλη κάρτα> */
 (function(){
 const REF_V=19, LANGS=['el','en','es','fr','de','it','pt','ru','tr','ar','zh'];
-const BTN={el:'📖 Οδηγός',en:'📖 Guide',es:'📖 Guía',fr:'📖 Guide',de:'📖 Leitfaden',it:'📖 Guida',pt:'📖 Guia',ru:'📖 Справочник',tr:'📖 Rehber',ar:'📖 الدليل',zh:'📖 指南'};
+const BTN={el:'📖 Κλινική ανατομία',en:'📖 Clinical anatomy',es:'📖 Anatomía clínica',fr:'📖 Anatomie clinique',de:'📖 Klinische Anatomie',it:'📖 Anatomia clinica',pt:'📖 Anatomia clínica',ru:'📖 Клиническая анатомия',tr:'📖 Klinik anatomi',ar:'📖 التشريح السريري',zh:'📖 临床解剖'};
 const LANG=String((typeof window.LANG==='string'&&window.LANG)||(typeof LANG_G!=='undefined'&&LANG_G)||document.documentElement.lang||'el').slice(0,2);
 window.refLabel=()=>(BTN[LANG]||BTN.en).replace(/^\S+\s/,'');
 const btn=document.getElementById('refBtn'); if(btn) btn.textContent=BTN[LANG]||BTN.en;
@@ -36,7 +36,7 @@ const fold=t=>String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 function off(){ if(!ON) return; ON=null; if(btn) btn.setAttribute('aria-pressed','false'); }
 window.refOff=off;
 function exit(){ off(); try{ R().clear(); }catch(e){} try{ R().setHash(''); }catch(e){} const d=document.getElementById('detail'); if(d&&d.querySelector('.ref')) d.innerHTML=''; }
-function head(){ return `<div class="les-h"><h3>📖 ${esc(U('h'))}</h3><button class="nb" id="refX" aria-label="✕">✕</button></div>`; }
+function head(){ return `<div class="les-h"><h3>${esc(BTN[LANG]||BTN.en)}</h3><button class="nb" id="refX" aria-label="✕">✕</button></div>`; }
 // γραμμές πεδίου → λίστα· 💡 = υπόθεση
 function fieldHtml(txt){ const L=String(txt).split(/\s*\|\s*/).filter(Boolean);
   return `<ul class="ref-ul">${L.map(x=>{ const h=/^💡/.test(x); return `<li${h?' class="hyp"':''}>${h?`<b class="ref-hy">💡 ${esc(U('hyp'))}</b> `:''}${esc(x.replace(/^💡\s*/,''))}</li>`; }).join('')}</ul>`; }

@@ -9,6 +9,8 @@ const R=()=>window.__ref, D=()=>document.getElementById('detail');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let TX=null, M=null, ON=null;
 const U=(k,...a)=>{ const v=TX&&TX.ui[k]; return typeof v==='string'?v.replace(/\{(\d)\}/g,(_,i)=>a[i]):v; };
+// νυστέρι: δεν υπάρχει emoji, γι’ αυτό μπαίνει δικό μας σχέδιο στη θέση του 🔪 των αρχείων κειμένου
+const SCALPEL=window.icoScalpel='<svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(135 16 16)"><rect x="1" y="13.6" width="17" height="4.8" rx="2.2" fill="#4d7fc4"/><path d="M5 16h9" stroke="#c9dcf5" stroke-width="1.2" stroke-linecap="round"/><path d="M17.5 13.4H24c4.2 0 7 2.4 7.6 5.2H17.5z" fill="#b9c4d0" stroke="#6b7a8a" stroke-width=".9" stroke-linejoin="round"/></g></svg>';
 const LS={ get(){ try{ return JSON.parse(localStorage.getItem('v3dCln'))||{}; }catch(e){ return {}; } }, set(o){ try{ localStorage.setItem('v3dCln',JSON.stringify(o)); }catch(e){} } };
 const PRG=Object.assign({c:{},o:{}},LS.get()); const save=()=>LS.set(PRG);
 
@@ -20,7 +22,7 @@ function load(){ if(loading) return loading; loading=(async()=>{
   if(!window.CLN_META) await add('clinic/meta.js?v='+V);
   const l=HAVE.includes(LANG)?LANG:'en', chain=l==='el'||l==='en'?[l]:['en',l]; let T={};
   for(const x of chain){ window.CLN_TX=null; try{ await add('clinic/'+x+'.js?v='+V); }catch(e){ if(x==='en'||x==='el') throw e; } if(window.CLN_TX) T=merge(T,window.CLN_TX); }
-  M=window.CLN_META; TX=T; })().catch(e=>{ loading=null; throw e; }); return loading; }
+  M=window.CLN_META; TX=T; if(TX.ui&&TX.ui.tl&&TX.ui.tl.appr) TX.ui.tl.appr=[SCALPEL,...TX.ui.tl.appr.slice(1)]; })().catch(e=>{ loading=null; throw e; }); return loading; }
 // βίντεο άσκησης στις σελίδες των πρωτοκόλλων (js/app.js)
 const shT=k=>U('sh')[k]||k;
 window.clnVid=(keys,q)=>load().then(()=>SHT.player(SHT.vids(keys),q,shT));
@@ -83,7 +85,7 @@ VIEW.prob=(el,id)=>{ if(!M.P[id]) id=null;
    <section>${n(4,U('s4'))}<ol class="cl-t">${T.t.map((x,i)=>`<li><p>${esc(x)}</p>${P.t[i].length?`<div class="rhb-m">${P.t[i].map(q=>`<button type="button" data-l="t:${q}">${esc(name('t:'+q))}</button>`).join('')}</div>`:''}</li>`).join('')}</ol></section>
    <section>${n(5,U('s5'))}<ul class="cl-q">${T.im.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>
    <section>${n(6,U('s6'))}<div class="rhb-m">${rh.map(x=>`<button type="button" data-l="h:${x}">${esc(name('h:'+x))}</button>`).join('')}</div></section>
-   <section class="cl-more"><span class="lbl">${esc(U('more'))}</span><div class="rhb-m"><button type="button" data-go="mcase" data-id="reg:${id}">📋 ${esc(U('cases'))}</button><button type="button" data-go="osce" data-id="${id}">⏱ ${esc(U('osceT')[id])}</button>${M.A.some(a=>a[1]===id)?`<button type="button" data-go="appr" data-id="reg:${id}">🔪 ${esc(U('appr'))}</button>`:''}</div></section>
+   <section class="cl-more"><span class="lbl">${esc(U('more'))}</span><div class="rhb-m"><button type="button" data-go="mcase" data-id="reg:${id}">📋 ${esc(U('cases'))}</button><button type="button" data-go="osce" data-id="${id}">⏱ ${esc(U('osceT')[id])}</button>${M.A.some(a=>a[1]===id)?`<button type="button" data-go="appr" data-id="reg:${id}">${SCALPEL} ${esc(U('appr'))}</button>`:''}</div></section>
    ${srcHtml(P.src)}`}<p class="rhb-d">${esc(U('disc'))}</p></div>`;
   show3(P.b.map(x=>'b:'+x).join('; '),false,id);
   el.querySelectorAll('.cl-c').forEach((d,i)=>d.addEventListener('toggle',()=>{ if(d.open){ el.querySelectorAll('.cl-c').forEach(x=>{ if(x!==d) x.open=false; }); show3(P.c[i][1],false,M.V[P.c[i][0]]||id); } })); };
@@ -138,12 +140,12 @@ VIEW.osce=(el,id)=>{ if(!M.O[id]) id=null;
 // ================= 4. Χειρουργικές προσπελάσεις =================
 const AP={reg:'',st:{}};
 VIEW.appr=(el,id)=>{ if(id&&id.startsWith('reg:')){ AP.reg=id.slice(4); id=null; } const a=M.A.find(x=>x[0]===id);
-  if(!a){ el.innerHTML=`<div class="cln">${head('🔪',U('appr'))}<p class="cl-i">${esc(U('apprI'))}</p>${regBar(AP.reg,r=>M.A.some(x=>x[1]===r))}<div class="rhb-l">${M.A.filter(x=>!AP.reg||x[1]===AP.reg).map(x=>`<button type="button" class="rhb-it" data-go="appr" data-id="${x[0]}"><span>${esc(TX.A[x[0]].t)}<small>${esc(U('reg')[x[1]])} · ${esc(TX.A[x[0]].use)}</small></span><span class="rhb-k cons">${lock('appr',x[0])||'›'}</span></button>`).join('')}</div><p class="rhb-d">${esc(U('apprD'))}</p></div>`;
+  if(!a){ el.innerHTML=`<div class="cln">${head(SCALPEL,U('appr'))}<p class="cl-i">${esc(U('apprI'))}</p>${regBar(AP.reg,r=>M.A.some(x=>x[1]===r))}<div class="rhb-l">${M.A.filter(x=>!AP.reg||x[1]===AP.reg).map(x=>`<button type="button" class="rhb-it" data-go="appr" data-id="${x[0]}"><span>${esc(TX.A[x[0]].t)}<small>${esc(U('reg')[x[1]])} · ${esc(TX.A[x[0]].use)}</small></span><span class="rhb-k cons">${lock('appr',x[0])||'›'}</span></button>`).join('')}</div><p class="rhb-d">${esc(U('apprD'))}</p></div>`;
     el.querySelectorAll('[data-reg]').forEach(b=>b.onclick=()=>{ AP.reg=b.dataset.reg; VIEW.appr(el,null); }); return; }
   if(locked('appr',id)){ R().paywall(''); return; }
   const T=TX.A[id], n=a[2].length; let k=Math.min(AP.st[id]||0,n-1);
   const row=(l,t)=>`<p class="cl-r"><b>${esc(U(l))}</b> ${esc(t)}</p>`;
-  el.innerHTML=`<div class="cln">${head('🔪',T.t)}${back('appr')}${row('use',T.use)}${row('pos',T.pos)}${row('inc',T.inc)}${row('int',T.int)}
+  el.innerHTML=`<div class="cln">${head(SCALPEL,T.t)}${back('appr')}${row('use',T.use)}${row('pos',T.pos)}${row('inc',T.inc)}${row('int',T.int)}
    <div class="rhb-ph cl-ph" role="tablist">${T.st.map((s,i)=>`<button type="button" role="tab" data-i="${i}" title="${esc(s[0])}">${i+1}</button>`).join('')}</div><div id="apS"></div>
    <section class="cl-red">${`<h4 class="cl-n"><i>!</i>${esc(U('dang'))}</h4>`}<ul>${T.dg.map(([s,t],i)=>`<li><b>${esc(s)}</b><span>${esc(t)}</span><button type="button" class="vb" data-3="${esc(a[3][i])}">🧍 ${esc(U('see3d'))}</button></li>`).join('')}</ul></section>
    ${srcHtml(a[4])}<p class="rhb-d">${esc(U('apprD'))}</p></div>`;
