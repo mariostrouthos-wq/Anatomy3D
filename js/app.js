@@ -3712,7 +3712,7 @@ const PR0=renderer.getPixelRatio(), PRL=[1,0.8,0.66]; let prLvl=0, prLvlT=0, prN
 function prSet(p){ if(Math.abs(p-prNow)<0.01) return; prNow=p; renderer.setPixelRatio(p); }
 const LODS=[]; let lodOn=false;
 function lodSet(on){ on=!!on&&LODS.length>0; if(on===lodOn) return; lodOn=on; for(const L of LODS){ L.rg.index=on?L.lod:L.full; L.rg.userData.lodOn=on; } }
-function lodStart(){ if(LODS.length||typeof Worker==='undefined') return; let w; try{ w=new Worker('js/lodw.js?v=119'); }catch(e){ return; }
+function lodStart(){ if(LODS.length||typeof Worker==='undefined') return; let w; try{ w=new Worker('js/lodw.js?v=120'); }catch(e){ return; }
   const f32=a=>a&&a.array instanceof Float32Array&&a.itemSize===3&&!a.isInterleavedBufferAttribute;
   if(!f32(BN.geo.attributes.position)||!f32(MU.geo.attributes.position)) { w.terminate(); return; }
   const U=a=>a instanceof Uint32Array?a:Uint32Array.from(a), mg=new Uint32Array(MU.info.length*2); MU.info.forEach((g,i)=>{ mg[2*i]=g.i0; mg[2*i+1]=g.in; });
@@ -3814,6 +3814,13 @@ const PRO_CFG={ webFree:false, pay:'https://fitnutriplans-api.mariostrouthos.wor
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 // Χωρίς bundler: το πρόσθετο RevenueCat φτάνει από τη γέφυρα του Capacitor (registerPlugin), με το ίδιο όνομα «Purchases».
 const RC=NATIVE?((window.Capacitor.Plugins&&window.Capacitor.Plugins.Purchases)||(window.Capacitor.registerPlugin&&window.Capacitor.registerPlugin('Purchases'))||null):null;
+// Android: όροι του Google Play αντί της Apple, και κουμπί «πίσω» του κινητού: κλείνει πρώτα ό,τι είναι ανοιχτό.
+if(NATIVE&&window.Capacitor.getPlatform()==='android'){ PRO_CFG.terms='https://play.google.com/about/play-terms/';
+  const AP=(window.Capacitor.Plugins&&window.Capacitor.Plugins.App)||(window.Capacitor.registerPlugin&&window.Capacitor.registerPlugin('App'));
+  if(AP&&AP.addListener) AP.addListener('backButton',ev=>{ const d=[...document.querySelectorAll('dialog[open]')].pop();
+    if(d){ d.close(); return; }
+    if(document.body.classList.contains('f3d')||document.fullscreenElement){ document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true})); window.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'})); return; }
+    if(ev&&ev.canGoBack) history.back(); else if(AP.minimizeApp) AP.minimizeApp(); }); }
 let PROON=NATIVE&&LS.get('v3dPro')==='1', PKG={month:null,year:null};
 const FREEDEMO=/[?&]free=1\b/.test(location.search);
 const isPro=()=>PROON||(!NATIVE&&PRO_CFG.webFree&&!FREEDEMO);
