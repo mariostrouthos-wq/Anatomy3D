@@ -3820,7 +3820,9 @@ const WEB=(()=>{ if(NATIVE||PRO_CFG.webFree||!PRO_CFG.pay) return null;
   const sync=async()=>{ if(!R.tok) return; try{ const r=await call('/a3d'); if(r.ok) take(r.j); }catch(e){} };
   const money=c=>{ try{ return new Intl.NumberFormat(LANG,{style:'currency',currency:(S&&S.price.currency)||'EUR'}).format(c/100); }catch(e){ return (c/100).toFixed(2)+' €'; } };
   const price=k=>S?money(S.price[k]):k==='y'?PRO_CFG.year:PRO_CFG.life;
-  function html(){ const opt=k=>`<button type="button" class="pw-buy${plan===k?'':' alt'}" data-w="${k}" aria-pressed="${plan===k}"><b>${esc(W[k])} · ${esc(price(k))}</b><span>${esc(W.one)}</span></button>`;
+  function html(){
+    if(/github\.io$/.test(location.hostname)) return `<p class="pw-t"><a href="https://anatomy3d-ultimate.pages.dev/">${el?'Το Pro αγοράζεται στο':'Buy Pro at'} anatomy3d-ultimate.pages.dev</a></p>`; // ο server δέχεται πληρωμές μόνο από εκεί
+    const opt=k=>`<button type="button" class="pw-buy${plan===k?'':' alt'}" data-w="${k}" aria-pressed="${plan===k}"><b>${esc(W[k])} · ${esc(price(k))}</b><span>${esc(W.one)}</span></button>`;
     if(R.life) return `<p class="pw-t">${esc(W.ever)} · ${esc(f(W.who,R.mail||''))}</p><button type="button" class="pw-r" data-a="out">${esc(W.out)}</button>`;
     const top=live()?`<p class="pw-t">${esc(f(W.till,new Date(R.until).toLocaleDateString(LANG)))}. ${esc(W.add)}:</p>`:'';
     const form=!R.tok?(sent?`<label class="pw-f"><span>${esc(W.code)}</span><input id="pwC" inputmode="numeric" autocomplete="one-time-code" maxlength="7"></label><button type="button" class="pw-go" data-a="verify">${esc(W.ok)}</button>`
