@@ -45,6 +45,11 @@ const NEURO=[
  [null,'American Spinal Injury Association. International Standards for Neurological Classification of SCI (ISNCSCI) worksheet.','https://asia-spinalinjury.org/']];
 // Κλινικά τεστ: η σύντομη παραπομπή της κάρτας (π.χ. «Wainner 2003») → πλήρης παραπομπή
 const TESTS={
+ 'Thoomes 2026':'Thoomes EJ, Arvanitidis M, van Geest S, et al. Diagnostic accuracy of physical examination tests for painful cervical radiculopathy: update of a systematic review and meta-analysis. BMC Musculoskelet Disord. 2026;27(1):338.',
+ 'Goossens 2015':'Goossens P, Keijsers E, van Geenen RJ, et al. Validity of the Thessaly test in evaluating meniscal tears compared with arthroscopy: a diagnostic accuracy study. J Orthop Sports Phys Ther. 2015;45(1):18-24.',
+ 'Uitvlugt 1988':'Uitvlugt G, Indenbaum S. Clinical assessment of atlantoaxial instability using the Sharp-Purser test. Arthritis Rheum. 1988;31(7):918-922.',
+ 'Mansfield 2019':'Mansfield CJ, Domnisch C, Iglar L, et al. Systematic review of the diagnostic accuracy, reliability, and safety of the Sharp-Purser test. J Man Manip Ther. 2020;28(2):72-81.',
+ 'Cook 2010':'Cook C, Brown C, Isaacs R, et al. Clustered clinical findings for diagnosis of cervical spine myelopathy. J Man Manip Ther. 2010;18(4):175-180.',
  'Wainner 2003':'Wainner RS, Fritz JM, Irrgang JJ, et al. Reliability and diagnostic accuracy of the clinical examination and patient self-report measures for cervical radiculopathy. Spine. 2003;28(1):52-62.',
  'Gillard 2001':'Gillard J, Pérez-Cousin M, Hachulla E, et al. Diagnosing thoracic outlet syndrome: contribution of provocative tests, ultrasonography, electrophysiology, and helical computed tomography. Joint Bone Spine. 2001;68(5):416-424.',
  'Glaser 2001':'Glaser JA, Cure JK, Bailey KL, Morrow DL. Cervical spinal cord compression and the Hoffmann sign. Iowa Orthop J. 2001;21:49-52.',
