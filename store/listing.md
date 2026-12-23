@@ -36,7 +36,7 @@
 • Ξενάγηση 30 δευτερολέπτων στην πρώτη χρήση και οδηγός ❓ με όλες τις δυνατότητες.
 • Δουλεύει χωρίς ίντερνετ. 11 γλώσσες.
 
-Δωρεάν για πάντα: όλη η ανατομία (3D μοντέλο, μύες, νεύρα, ρίζες, οστά, σύνδεσμοι, χάρτες, εύρος κίνησης). Η έκδοση Pro ξεκλειδώνει τα 123 πρωτόκολλα αποκατάστασης, και τα 62 κλινικά τεστ, τον εντοπισμό βλάβης, απεριόριστη εξάσκηση (βλάβες, περιστατικά, κουίζ) και τον βοηθό με πηγές (συνδρομή 19,99 € τον χρόνο με 7 μέρες δωρεάν δοκιμή, ή εφάπαξ 49,99 €).
+Δωρεάν για πάντα: όλη η ανατομία (3D μοντέλο, μύες, νεύρα, ρίζες, οστά, σύνδεσμοι, χάρτες, εύρος κίνησης). Η έκδοση Pro ξεκλειδώνει τα 123 πρωτόκολλα αποκατάστασης, και τα 62 κλινικά τεστ, τον εντοπισμό βλάβης, απεριόριστη εξάσκηση (βλάβες, περιστατικά, κουίζ) και τον βοηθό με πηγές (συνδρομή 9 € τον μήνα, ή 49 € τον χρόνο με 7 μέρες δωρεάν δοκιμή).
 
 Χωρίς λογαριασμό, χωρίς διαφημίσεις, χωρίς συλλογή δεδομένων.
 
@@ -78,7 +78,7 @@ EASY FROM THE FIRST MINUTE
 • A 30-second tour on first use and a ❓ guide to every feature.
 • Works offline. 11 languages.
 
-Free forever: all the anatomy (3D model, muscles, nerves, roots, bones, ligaments, maps, range of motion). Pro unlocks 123 rehabilitation protocols, all 62 clinical tests, lesion localization, unlimited practice (lesions, cases, quizzes) and the assistant with sources (€19.99 per year with a 7-day free trial, or €49.99 one-time).
+Free forever: all the anatomy (3D model, muscles, nerves, roots, bones, ligaments, maps, range of motion). Pro unlocks 123 rehabilitation protocols, all 62 clinical tests, lesion localization, unlimited practice (lesions, cases, quizzes) and the assistant with sources (€9 per month, or €49 per year with a 7-day free trial).
 
 No account, no ads, no data collection.
 
