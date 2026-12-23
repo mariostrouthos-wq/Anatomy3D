@@ -57,12 +57,16 @@ jobs:
           echo "PREVIEW=https://$name.anatomy3d-ultimate.pages.dev" >> "$GITHUB_ENV"
       - name: Check that the preview opens
         run: |
-          for i in $(seq 1 20); do
-            if curl -fsSL "$PREVIEW/sw.js?c=$i" | cmp -s - "$RUNNER_TEMP/site/sw.js" && curl -fsSL "$PREVIEW/s.html" | cmp -s - "$RUNNER_TEMP/site/s.html"; then
-              echo "Preview: $PREVIEW"; echo "Preview: $PREVIEW" >> "$GITHUB_STEP_SUMMARY"; exit 0
-            fi
+          for i in $(seq 1 12); do
+            ok=1
+            for p in sw.js s.html; do
+              curl -sSL -o "$RUNNER_TEMP/got" -w "$p %{http_code} %{url_effective}\n" "$PREVIEW/$p?c=$i" | cut -c1-200 || true
+              cmp "$RUNNER_TEMP/got" "$RUNNER_TEMP/site/$p" || ok=0
+            done
+            if [ $ok = 1 ]; then echo "Preview: $PREVIEW" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
             sleep 10
           done
+          diff "$RUNNER_TEMP/got" "$RUNNER_TEMP/site/s.html" | cut -c1-300 | head -20 || true
           echo "::error::The preview does not open"; exit 1
 
   deploy:
