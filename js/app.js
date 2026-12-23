@@ -2606,7 +2606,9 @@ var RHB=null; const RHBS={reg:'',q:'',ph:{}};
 let rhbLoading=null;
 // βίντεο ασκήσεων: αναζήτηση στο YouTube με το αγγλικό όνομα της άσκησης και της πάθησης (rehab/yt.js, ίδια σειρά με rehab/<γλώσσα>.js)
 function rhbYt(id,k,j){ const Y=window.RHB_YT, q=Y&&Y[id]&&Y[id][k]&&Y[id][k][j]; if(!q) return ''; const [e,c]=q.split(' | '); return 'https://www.youtube.com/results?search_query='+encodeURIComponent(e+' exercise '+(c||'')+' physiotherapy'); }
-{ const sc=document.createElement('script'); sc.src='rehab/yt.js?v=8'; sc.async=true; sc.onload=()=>{ const b=document.getElementById('rhbP'); if(b&&!b.querySelector('.rhb-v')){ const a=document.querySelector('.rhb-ph [aria-selected=true]'); if(a) a.click(); } }; setTimeout(()=>document.head.appendChild(sc),3000); }
+// έτοιμα βίντεο: rehab/vidmap.js (ποια άσκηση) και rehab/vid.js (ποιο βίντεο)· όπου δεν υπάρχει, μένει η αναζήτηση
+function rhbVk(id,k,j){ const m=window.RHB_VM; return window.RHB_VC&&window.clnVid&&m&&m[id]&&m[id][k]&&m[id][k][j]||''; }
+{ const sc=document.createElement('script'); sc.src='rehab/yt.js?v=8'; sc.async=true; sc.onload=()=>{ const b=document.getElementById('rhbP'); if(b&&!b.querySelector('.rhb-v')){ const a=document.querySelector('.rhb-ph [aria-selected=true]'); if(a) a.click(); } }; setTimeout(()=>{ ['rehab/vid.js?v=1','rehab/vidmap.js?v=1'].forEach(u=>{ const x=document.createElement('script'); x.src=u; x.async=false; document.head.appendChild(x); }); sc.async=false; document.head.appendChild(sc); },3000); }
 function rhbLoad(cb){ if(window.RHB_TX) return cb(); if(rhbLoading){ rhbLoading.push(cb); return; } rhbLoading=[cb]; const done=()=>{ const q=rhbLoading; rhbLoading=null; q.forEach(f=>f()); }; cb=done; const add=(l,fb)=>{ const sc=document.createElement('script'); sc.src='rehab/'+l+'.js?v=17'; sc.onload=()=>cb(); sc.onerror=()=>fb?fb():cb(); document.head.appendChild(sc); };
   const l=RHB_LANGS.includes(LANG)?LANG:'en';
   // Αν η γλώσσα δεν έχει ακόμη κάποιο πρωτόκολλο, το συμπληρώνει από τα αγγλικά (ή τα ελληνικά)
@@ -2658,12 +2660,13 @@ function rhbShow(id){ if(LES) lesOff(); if(typeof romOff==='function') romOff();
   const drawP=()=>{ const f=P.ph[k], box=el.querySelector('#rhbP');
     box.innerHTML=`<div class="rhb-b"><h5>${esc(rhbU('phase'))} ${k+1}: ${esc(f[0])}</h5><span class="w">⏱ ${esc(f[1])}</span>
      <span class="lbl">${esc(rhbU('goals'))}</span><p>${esc(f[2])}</p>
-     <span class="lbl">${esc(rhbU('ex'))}</span><ul class="rhb-ex">${f[3].map((x,j)=>{ const q=rhbYt(id,k,j); return `<li><span>${esc(x)}</span>${q?`<a class="rhb-v" href="${esc(q)}" target="_blank" rel="noopener" title="${esc(tx('stVidT2'))}" aria-label="${esc(tx('stVidT2'))}: ${esc(x)}">▶</a>`:''}</li>`; }).join('')}</ul>${window.RHB_YT?`<p class="rhb-vn">▶ ${esc(tx('stVidN'))}</p>`:''}
+     <span class="lbl">${esc(rhbU('ex'))}</span><ul class="rhb-ex">${f[3].map((x,j)=>{ const q=rhbYt(id,k,j); return `<li><span>${esc(x)}</span>${rhbVk(id,k,j)?`<button type="button" class="rhb-v" data-vj="${j}" title="${esc(tx('stVidT2'))}" aria-label="${esc(tx('stVidT2'))}: ${esc(x)}">▶</button>`:q?`<a class="rhb-v s" href="${esc(q)}" target="_blank" rel="noopener" title="${esc(tx('stVidT2'))}" aria-label="${esc(tx('stVidT2'))}: ${esc(x)}">▶</a>`:''}</li>`; }).join('')}</ul>${window.RHB_YT?`<p class="rhb-vn">▶ ${esc(tx('stVidN'))}</p>`:''}
      ${f[4]?`<div class="rhb-c">✅ <b>${esc(rhbU(k<n-1?'crit':'critEnd'))}:</b> ${esc(f[4])}</div>`:''}${f[5]?`<div class="rhb-w">⚠️ <b>${esc(rhbU('caut'))}:</b> ${esc(f[5])}</div>`:''}
      ${window.clnSheet?`<button type="button" class="case-o rhb-sh" id="rhbSh">📄 ${esc((window.clnUi&&window.clnUi('sheetB'))||SHEET_T[LANG]||SHEET_T.en)}</button>`:''}
      <div class="rhb-nav">${k>0?`<button type="button" class="case-o" id="rhbPrev">${esc(rhbU('prev'))}</button>`:''}${k<n-1?`<button type="button" class="vb case-next" id="rhbNext" style="margin-top:0">${esc(rhbU('next'))}</button>`:''}</div></div>`;
     el.querySelectorAll('.rhb-ph button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.i===k));
     const go=d=>{ k+=d; RHBS.ph[id]=k; drawP(); el.querySelector('.rhb-ph [aria-selected=true]').scrollIntoView({block:'nearest',inline:'nearest'}); };
+    box.querySelectorAll('[data-vj]').forEach(b=>b.onclick=()=>{ const li=b.closest('li'), p=li.querySelector('.es-pl'); if(p){ p.remove(); b.setAttribute('aria-expanded','false'); return; } const q=window.RHB_YT&&RHB_YT[id]&&RHB_YT[id][k]&&RHB_YT[id][k][+b.dataset.vj]; window.clnVid(rhbVk(id,k,+b.dataset.vj),q||'').then(x=>{ box.querySelectorAll('.es-pl').forEach(y=>y.remove()); box.querySelectorAll('[data-vj]').forEach(y=>y.setAttribute('aria-expanded',y===b)); li.append(x); }).catch(()=>{}); });
     const sb=box.querySelector('#rhbSh'); if(sb) sb.onclick=()=>window.clnSheet(id,k);
     const pv=box.querySelector('#rhbPrev'), nx=box.querySelector('#rhbNext'); if(pv) pv.onclick=()=>go(-1); if(nx) nx.onclick=()=>go(1);
     // με τον ήχο ανοιχτό: τίτλος και περίληψη την πρώτη φορά, μετά η φάση (στόχοι και ασκήσεις)

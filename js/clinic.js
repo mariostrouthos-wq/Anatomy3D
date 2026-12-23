@@ -21,6 +21,9 @@ function load(){ if(loading) return loading; loading=(async()=>{
   const l=HAVE.includes(LANG)?LANG:'en', chain=l==='el'||l==='en'?[l]:['en',l]; let T={};
   for(const x of chain){ window.CLN_TX=null; try{ await add('clinic/'+x+'.js?v='+V); }catch(e){ if(x==='en'||x==='el') throw e; } if(window.CLN_TX) T=merge(T,window.CLN_TX); }
   M=window.CLN_META; TX=T; })().catch(e=>{ loading=null; throw e; }); return loading; }
+// βίντεο άσκησης στις σελίδες των πρωτοκόλλων (js/app.js)
+const shT=k=>U('sh')[k]||k;
+window.clnVid=(keys,q)=>load().then(()=>SHT.player(SHT.vids(keys),q,shT));
 window.clnLoad=load; window.clnUi=k=>TX?U(k):null;
 
 // ---- σύνδεσμοι και 3D ----
@@ -154,6 +157,7 @@ VIEW.appr=(el,id)=>{ if(id&&id.startsWith('reg:')){ AP.reg=id.slice(4); id=null;
 const SH={rid:null,k:0,it:[],note:'',reg:''};
 window.clnSheet=(rid,k)=>{ if(SH.rid!==rid){ SH.rid=rid; SH.it=[]; SH.note=''; } SH.k=k||0; show('sheet'); };
 const ytq=(id,k,j)=>{ const Y=window.RHB_YT; return (Y&&Y[id]&&Y[id][k]&&Y[id][k][j])||''; };
+const vkeys=(id,k,j)=>{ const m=window.RHB_VM; return (m&&m[id]&&m[id][k]&&m[id][k][j])||''; };
 // τα δικά του βίντεο ανά άσκηση μένουν στη συσκευή, για να μη τα ξαναγράφει
 const VID={ all(){ try{ return JSON.parse(localStorage.getItem('v3dVid'))||{}; }catch(e){ return {}; } }, get(k){ return this.all()[k]||''; }, set(k,v){ const a=this.all(); if(v) a[k]=v; else delete a[k]; try{ localStorage.setItem('v3dVid',JSON.stringify(a)); }catch(e){} } };
 const vk=(k,j)=>SH.rid+'.'+k+'.'+j;
@@ -162,11 +166,11 @@ VIEW.sheet=el=>{ const r=R(), P=window.RHB_TX&&RHB_TX.p[SH.rid];
     el.querySelectorAll('[data-reg]').forEach(b=>b.onclick=()=>{ SH.reg=b.dataset.reg; VIEW.sheet(el); }); el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ if(window.__rhbLock&&window.__rhbLock(b.dataset.p)){ r.paywall('rhb'); return; } window.clnSheet(b.dataset.p,0); el.scrollTop=0; }); return; }
   const n=P.ph.length, k=SH.k=Math.min(SH.k,n-1), f=P.ph[k], F=U('f'), find=j=>SH.it.find(x=>x.k===k&&x.j===j);
   const inp=(x,fld,lab,ph,type)=>`<label>${esc(lab)}<input data-f="${fld}" value="${esc(x[fld]||'')}" maxlength="${fld==='n'?120:24}"${type?` inputmode="${type}"`:''} placeholder="${esc(ph||'')}"></label>`;
-  const vs=x=>U('sh')[!x.u?(x.v?'ytAuto':'ytNone'):SHT.video(x.u)?'ytOk':'ytBad'];
+  const vs=x=>U('sh')[!x.u?(vkeys(SH.rid,x.k,x.j)?'ytReady':x.v?'ytAuto':'ytNone'):SHT.video(x.u)?'ytOk':'ytBad'];
   el.innerHTML=`<div class="cln">${head('📄',U('sheetB'))}<button type="button" class="rhb-back" id="shB">${esc(U('back'))}</button><h4 class="cl-h4">${esc(P.t)}</h4><p class="cl-i">${esc(U('sheetI'))}</p>
    <div class="rhb-ph cl-ph">${P.ph.map((p,i)=>`<button type="button" data-i="${i}" aria-selected="${i===k}" title="${esc(p[0])}">${i+1}<small>${esc(p[1])}</small></button>`).join('')}</div>
    <h4 class="cl-g">${esc(f[0])}</h4>
-   ${f[3].map((t,j)=>{ const x=find(j); return `<div class="cl-ex${x?' on':''}"><label class="cl-ck"><input type="checkbox" data-j="${j}"${x?' checked':''}> <span>${esc(t)}</span></label>${x?`<div class="cl-dose" data-j="${j}">${inp(x,'s',U('sets'),'','numeric')}${inp(x,'r',U('reps'))}<label>${esc(U('freq'))}<select data-f="q"><option value=""></option>${F.map((o,i)=>`<option value="${i}"${x.q===String(i)?' selected':''}>${esc(o)}</option>`).join('')}</select></label>${inp(x,'n',U('note'),U('notePh'))}<label class="cl-vid">▶ ${esc(U('sh').own)}<input data-f="u" type="url" inputmode="url" autocapitalize="off" spellcheck="false" maxlength="200" value="${esc(x.u||'')}" placeholder="https://youtu.be/…"></label><p class="sysn cl-vid" data-vs>${esc(vs(x))}${x.u?'':` <a href="${esc(SHT.search(x.v))}" target="_blank" rel="noopener">${esc(U('sh').ytFind)}</a>`}</p></div>`:''}</div>`; }).join('')}
+   ${f[3].map((t,j)=>{ const x=find(j); return `<div class="cl-ex${x?' on':''}"><label class="cl-ck"><input type="checkbox" data-j="${j}"${x?' checked':''}> <span>${esc(t)}</span></label>${x?`<div class="cl-dose" data-j="${j}">${inp(x,'s',U('sets'),'','numeric')}${inp(x,'r',U('reps'))}<label>${esc(U('freq'))}<select data-f="q"><option value=""></option>${F.map((o,i)=>`<option value="${i}"${x.q===String(i)?' selected':''}>${esc(o)}</option>`).join('')}</select></label>${inp(x,'n',U('note'),U('notePh'))}<label class="cl-vid">▶ ${esc(U('sh').own)}<input data-f="u" type="url" inputmode="url" autocapitalize="off" spellcheck="false" maxlength="200" value="${esc(x.u||'')}" placeholder="https://youtu.be/…"></label><p class="sysn cl-vid" data-vs>${esc(vs(x))}${x.u?'':` <a href="${esc(SHT.search(x.v))}" target="_blank" rel="noopener">${esc(U('sh').ytFind)}</a>`}</p>${!x.u&&vkeys(SH.rid,k,j)?`<button type="button" class="vb cl-vid" data-pv="${j}">▶ ${esc(U('sh').ytSee)}</button>`:''}</div>`:''}</div>`; }).join('')}
    <label class="cl-note">${esc(U('noteAll'))}<textarea id="shN" rows="2" maxlength="300">${esc(SH.note)}</textarea></label>
    <p class="sysn">${esc(U('doseN'))}</p><p class="cl-priv">🔒 ${esc(U('priv'))}</p>
    <label class="cl-lng">🌐 ${esc(U('sh').plang)} <select id="shL">${(window.LANGS||[]).filter(l=>HAVE.includes(l[0])).map(l=>`<option value="${l[0]}"${l[0]===(SH.lang||LANG)?' selected':''}>${esc(l[1])}</option>`).join('')}</select></label>${SH.lang&&SH.lang!==LANG?`<p class="sysn">${esc(U('sh').plangN)}</p>`:''}
@@ -175,13 +179,14 @@ VIEW.sheet=el=>{ const r=R(), P=window.RHB_TX&&RHB_TX.p[SH.rid];
   el.querySelectorAll('.cl-ph button').forEach(b=>b.onclick=()=>{ SH.k=+b.dataset.i; VIEW.sheet(el); });
   el.querySelectorAll('[type=checkbox]').forEach(c=>c.onchange=()=>{ const j=+c.dataset.j; if(c.checked) SH.it.push({k,j,t:f[3][j],v:ytq(SH.rid,k,j),u:VID.get(vk(k,j))}); else SH.it=SH.it.filter(x=>!(x.k===k&&x.j===j)); const y=el.scrollTop; VIEW.sheet(el); el.scrollTop=y; requestAnimationFrame(()=>{ el.scrollTop=y; }); const q=el.querySelector(`.cl-dose[data-j="${j}"] input`); if(q&&!matchMedia('(pointer:coarse)').matches) q.focus({preventScroll:true}); });
   el.querySelectorAll('.cl-dose').forEach(d=>d.querySelectorAll('[data-f]').forEach(i=>i.oninput=()=>{ const x=find(+d.dataset.j); x[i.dataset.f]=i.value.trim(); if(i.dataset.f==='u'){ d.querySelector('[data-vs]').textContent=vs(x); if(!x.u||SHT.video(x.u)) VID.set(vk(x.k,x.j),x.u); } }));
+  el.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{ b.after(SHT.player(SHT.vids(vkeys(SH.rid,k,+b.dataset.pv)),ytq(SH.rid,k,+b.dataset.pv),shT)); b.remove(); });
   el.querySelector('#shN').oninput=e=>{ SH.note=e.target.value; };
   const lng=el.querySelector('#shL'); lng.value=SH.lang&&HAVE.includes(SH.lang)?SH.lang:HAVE.includes(LANG)?LANG:'en'; SH.lang=lng.value; lng.onchange=()=>{ SH.lang=lng.value; const y=el.scrollTop; VIEW.sheet(el); el.scrollTop=y; };
   const say=t=>window.toast&&window.toast(t);
   // δεδομένα στη γλώσσα του ασθενή· οι γενικές οδηγίες μένουν όπως γράφτηκαν
   const make=async()=>{ if(!SH.it.length){ say(U('none')); return null; } if(SH.it.some(x=>x.u&&!SHT.video(x.u))){ say(U('sh').ytBad); return null; }
     let p=P, ui=TX.ui; if(SH.lang!==LANG){ try{ const L=await other(SH.lang); ui=L.ui; const q=L.p[SH.rid]; if(q&&SH.it.every(x=>q.ph[x.k]&&q.ph[x.k][3].length===P.ph[x.k][3].length)) p=q; else throw 0; }catch(e){ say(U('sh').plangE); return null; } }
-    return {ui,d:{t:p.t.split(' (')[0],n:SH.note.trim(),i:SH.it.slice().sort((a,b)=>a.k-b.k||a.j-b.j).map(x=>[p.ph[x.k][3][x.j],x.s||'',x.r||'',x.q===undefined||x.q===''?'':+x.q,x.n||'',x.v||'',x.u||''])}}; };
+    return {ui,d:{t:p.t.split(' (')[0],n:SH.note.trim(),i:SH.it.slice().sort((a,b)=>a.k-b.k||a.j-b.j).map(x=>[p.ph[x.k][3][x.j],x.s||'',x.r||'',x.q===undefined||x.q===''?'':+x.q,x.n||'',x.v||'',x.u||'',x.u?'':vkeys(SH.rid,x.k,x.j)])}}; };
   el.querySelector('#shP').onclick=async()=>{ const m=await make(); if(m) sheetOpen(m); };
   el.querySelector('#shQ').onclick=async()=>{ const m=await make(); if(m) qrOpen(m.d); };
   el.querySelector('#shS').onclick=async()=>{ const m=await make(); if(m) share(m.d); }; };

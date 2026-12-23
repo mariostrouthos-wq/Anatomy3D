@@ -32,5 +32,11 @@
 .sh-paper h1{font-size:26px;margin:0}.sh-t{font-size:18px;margin:2px 0 12px}.sh-nm{display:flex;gap:8px;align-items:flex-end;margin:14px 0}.sh-nm i{flex:2;border-bottom:1px solid #444;height:22px}.sh-nm i.s{flex:1}.sh-n{border:1px solid #999;border-radius:8px;padding:8px 12px}
 .sh-paper ol{margin:0;padding-inline-start:26px}.sh-paper li{padding:10px 0;border-top:1px solid #ccc;break-inside:avoid}.sh-paper li::marker{font-weight:800}.sh-d{display:flex;flex-wrap:wrap;gap:2px 18px;margin:4px 0}.sh-o{margin:2px 0;font-style:italic}
 .sh-w{display:flex;gap:10px;margin-top:6px;font-size:12px}.sh-w span{display:grid;justify-items:center;gap:2px}.sh-w i{width:22px;height:22px;border:1.5px solid #555;border-radius:4px}.sh-f{font-size:14px;margin:8px 0}.sh-stop{border:1.5px solid #b71c1c;border-radius:8px;padding:8px 12px;break-inside:avoid}}
-.es-fr{margin:10px 0!important;font-weight:600}.es-yt{display:inline-block;padding:10px 0;color:#1658b0;font-weight:600}.es-p .es-go{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:1;box-shadow:0 0 0 8px #fff,0 6px 20px 8px #10202f26}
+.es-fr{margin:10px 0!important;font-weight:600}.es-p .es-go{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:1;box-shadow:0 0 0 8px #fff,0 6px 20px 8px #10202f26}
 #esMid{display:contents}
+
+/* παίκτης βίντεο: φύλλο ασθενή και σελίδες πρωτοκόλλων */
+.es-pl{flex:1 0 100%;width:100%;margin:4px 0 12px}.es-pl .es-if{margin:8px 0}
+.es-tabs{display:flex;gap:8px;flex-wrap:wrap}.es-tabs button{font:inherit;font-weight:600;min-height:44px;padding:6px 14px;border-radius:12px;border:1px solid #1658b0;background:#fff;color:#1658b0;cursor:pointer}.es-tabs [aria-pressed=true]{background:#1658b0;color:#fff}
+.es-vb{display:flex;flex-wrap:wrap;gap:0 18px}.es-vb a,.es-vb button{font:inherit;font-weight:600;min-height:44px;display:inline-flex;align-items:center;padding:0;border:0;background:none;color:#1658b0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.es-vn{margin:2px 0 0;font-size:15px;color:#43566a}

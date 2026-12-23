@@ -9,23 +9,37 @@ const script=src=>new Promise((ok,no)=>{ const s=document.createElement('script'
 const flate=()=>window.fflate?Promise.resolve():script('js/vendor/fflate.js?v=1');
 const lib=()=>window.qrcode?Promise.resolve():script('js/vendor/qrcode.js?v=1');
 
-// ---- σύνδεσμος: συμπιεσμένο JSON {t: τίτλος, n: γενική οδηγία, i:[[άσκηση, σετ, επαναλήψεις, δείκτης συχνότητας, οδηγία, αναζήτηση βίντεο, δικό του βίντεο]]} ----
+// ---- σύνδεσμος: συμπιεσμένο JSON {t: τίτλος, n: γενική οδηγία, i:[[άσκηση, σετ, επαναλήψεις, δείκτης συχνότητας, οδηγία, αναζήτηση βίντεο, δικό του βίντεο, κλειδιά βίντεο του rehab/vid.js]]} ----
 const b64=u=>{ let s=''; u.forEach(c=>s+=String.fromCharCode(c)); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); };
 const u8=s=>{ s=s.replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4) s+='='; return Uint8Array.from(atob(s),c=>c.charCodeAt(0)); };
 async function encode(d){ await flate(); return b64(fflate.deflateSync(new TextEncoder().encode(JSON.stringify(d)),{level:9})); }
 async function decode(s){ if(!s||s.length>12000) return null; try{ await flate(); const raw=fflate.inflateSync(u8(s),{out:new Uint8Array(40000)}); return clean(JSON.parse(new TextDecoder().decode(raw))); }catch(e){ return null; } }
 const str=(v,n)=>String(v==null?'':v).slice(0,n);
-function clean(d){ if(!d||!Array.isArray(d.i)) return null; const i=d.i.slice(0,40).filter(Array.isArray).map(x=>[str(x[0],200),str(x[1],24),str(x[2],24),Number.isInteger(x[3])?x[3]:'',str(x[4],120),str(x[5],200),video(x[6])?str(x[6],200):'']).filter(x=>x[0]); return i.length?{t:str(d.t,160),n:str(d.n,300),i}:null; }
+function clean(d){ if(!d||!Array.isArray(d.i)) return null; const i=d.i.slice(0,40).filter(Array.isArray).map(x=>[str(x[0],200),str(x[1],24),str(x[2],24),Number.isInteger(x[3])?x[3]:'',str(x[4],120),str(x[5],200),video(x[6])?str(x[6],200):'',/^[a-z0-9 ]{2,60}$/.test(x[7]||'')?x[7]:'']).filter(x=>x[0]); return i.length?{t:str(d.t,160),n:str(d.n,300),i}:null; }
 const url=async(d,lang)=>BASE+'s.html?lang='+lang+'#'+await encode(d);
 
 // ---- βίντεο: μόνο YouTube και Vimeo, για να μη γίνεται το φύλλο φορέας άγνωστων συνδέσμων ----
+const yt=id=>({src:'https://www.youtube-nocookie.com/embed/'+id+'?rel=0&playsinline=1&enablejsapi=1&origin='+encodeURIComponent(location.origin),url:'https://www.youtube.com/watch?v='+id});
 function video(s){ let u; try{ u=new URL(String(s||'').trim().replace(/^(?!https?:)/i,'https://')); }catch(e){ return null; }
   const h=u.hostname.replace(/^(www|m)\./,''); let m;
   if(h==='youtu.be') m=u.pathname.match(/^\/([\w-]{11})/); else if(h==='youtube.com') m=(u.pathname==='/watch'?'/'+(u.searchParams.get('v')||''):u.pathname.replace(/^\/(shorts|embed|live)/,'')).match(/^\/([\w-]{11})$/);
-  if(m) return {src:'https://www.youtube-nocookie.com/embed/'+m[1]+'?rel=0&playsinline=1',url:'https://www.youtube.com/watch?v='+m[1]};
+  if(m) return yt(m[1]);
   if(h==='vimeo.com'&&(m=u.pathname.match(/^\/(\d{6,12})/))) return {src:'https://player.vimeo.com/video/'+m[1],url:'https://vimeo.com/'+m[1]};
   return null; }
 const search=q=>{ const [e,c]=String(q).split(' | '); return 'https://www.youtube.com/results?search_query='+encodeURIComponent(e+' exercise '+(c||'')+' physiotherapy'); };
+
+// έτοιμα βίντεο της άσκησης: [[προτεινόμενο, εφεδρικά…], …], έως τρία διαφορετικά (rehab/vid.js)
+const vids=keys=>String(keys||'').split(' ').map(k=>(window.RHB_VC||{})[k]).filter(Boolean).slice(0,3).map(v=>v.split(' ').map(yt));
+/* Παίκτης: list = αποτέλεσμα του vids ή [[δικό του βίντεο]], q = αναζήτηση για το «βρες άλλο», T = κείμενα (ui.sh).
+   Αν το YouTube πει ότι το βίντεο δεν υπάρχει ή δεν επιτρέπεται εδώ, περνά μόνο του στο εφεδρικό. */
+function player(list,q,T){ const el=document.createElement('div'); el.className='es-pl'; let a=0, b=0, f=null;
+  const more=()=>b+1<list[a].length;
+  const draw=()=>{ const v=list[a][b]; el.innerHTML=`${list.length>1?`<div class="es-tabs" role="group" aria-label="${esc(T('video'))}">${list.map((_,i)=>`<button type="button" data-n="${i}" aria-pressed="${i===a}">${esc(T('video'))} ${i+1}</button>`).join('')}</div>`:''}<iframe class="es-if" src="${esc(v.src)}" title="${esc(T('watch'))}" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="es-vb"><a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(T('openYt'))} ↗</a>${list[a].length>1?`<button type="button" data-o="1">${esc(T('other'))}</button>`:''}${q?`<a href="${esc(search(q))}" target="_blank" rel="noopener">${esc(T('find'))} ↗</a>`:''}</div><p class="es-vn">${esc(T('vNote'))}</p>`;
+    f=el.querySelector('iframe'); f.onload=()=>{ try{ f.contentWindow.postMessage('{"event":"listening","id":1,"channel":"widget"}','https://www.youtube-nocookie.com'); }catch(e){} }; };
+  const msg=e=>{ if(!el.isConnected){ removeEventListener('message',msg); return; } if(!f||e.source!==f.contentWindow||e.origin!=='https://www.youtube-nocookie.com') return; let d; try{ d=JSON.parse(e.data); }catch(x){ return; } if(d&&d.event==='onError'&&more()){ b++; draw(); } };
+  addEventListener('message',msg);
+  el.onclick=e=>{ const t=e.target.closest('button'); if(!t) return; e.stopPropagation(); if(t.dataset.n){ a=+t.dataset.n; b=0; draw(); el.querySelector('[data-n="'+a+'"]').focus(); } else if(t.dataset.o){ b=(b+1)%list[a].length; draw(); el.querySelector('[data-o]').focus(); } };
+  draw(); return el; }
 
 // ---- δόση σε αριθμούς, μόνο από όσα έγραψε ο θεραπευτής ----
 const secs=r=>{ const s=String(r||''); let m=s.match(/(\d+)\s*(?:δευτ|δλ|sec|seg|sek|s\b|″|"|''|сек|sn\b|saniye|秒|ث)/i); if(m) return Math.min(+m[1],1800); m=s.match(/(\d+)\s*(?:λεπτ|min|мин|dk\b|dakika|分|د)/i); return m?Math.min(+m[1]*60,3600):0; };
@@ -59,7 +73,8 @@ function render(box,d,o){ const U=o.U, T=(k,...a)=>{ const v=(U('sh')||{})[k]; r
   const doseH=x=>{ const q=dose(x).slice(0), fr=F[x[3]]; if(fr) q.pop(); return `${q.length?`<div class="es-d">${q.map(([l,v])=>`<span><b>${esc(v)}</b><small>${esc(l)}</small></span>`).join('')}</div>`:''}${fr?`<p class="es-fr">🗓 ${esc(fr)}</p>`:''}`; };
   const ring=(a,b)=>{ const c=2*Math.PI*34; return `<svg class="es-r" viewBox="0 0 80 80" role="img" aria-label="${esc(T('of',a,b))}"><circle cx="40" cy="40" r="34"/><circle class="v" cx="40" cy="40" r="34" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-(b?a/b:0))}" transform="rotate(-90 40 40)"${a?'':' stroke-opacity="0"'}/><text x="40" y="47" text-anchor="middle">${a}/${b}</text></svg>`; };
   const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
-  function vid(x,big){ const v=video(x[6]); if(v) return `<button type="button" class="es-v${big?' big':''}" data-v="${esc(v.src)}" data-u="${esc(v.url)}">▶ ${esc(T(big?'watch':'video'))}</button>`; return x[5]?`<a class="es-v s${big?' big':''}" href="${esc(search(x[5]))}" target="_blank" rel="noopener">▶ ${esc(T(big?'find':'video'))}</a>`:''; }
+  const listOf=x=>{ const v=video(x[6]); return v?[[v]]:vids(x[7]); };
+  function vid(x,big){ if(listOf(x).length) return `<button type="button" class="es-v${big?' big':''}" data-v="${d.i.indexOf(x)}">▶ ${esc(T(big?'watch':'video'))}</button>`; return x[5]?`<a class="es-v s${big?' big':''}" href="${esc(search(x[5]))}" target="_blank" rel="noopener">▶ ${esc(T(big?'find':'video'))}</a>`:''; }
   function home(){ stopT(); awake(false); cur=-1; const n=nDone(), all=n===N, tdy=today(), days=U('days')||[];
     main.innerHTML=`<header class="es-h"><div><h1>${esc(U('shT'))}</h1><p>${esc(d.t)}</p></div>${ring(n,N)}</header>
      <p class="es-say${all?' ok':''}" role="status">${esc(all?T('all'):n?T('left',N-n):T('hello'))}</p>
@@ -96,7 +111,7 @@ function render(box,d,o){ const U=o.U, T=(k,...a)=>{ const v=(U('sh')||{})[k]; r
   box.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const D=b.dataset;
     if(D.s){ stopT(); awake(false); o.onBar&&o.onBar(D.s); return; }
     if(D.i!=null) return play(+D.i);
-    if(D.v){ const f=document.createElement('iframe'); f.src=D.v; f.className='es-if'; f.allow='fullscreen; picture-in-picture; encrypted-media'; f.allowFullscreen=true; f.title=T('watch'); f.referrerPolicy='strict-origin-when-cross-origin'; const l=document.createElement('a'); l.href=D.u; l.target='_blank'; l.rel='noopener'; l.className='es-yt'; l.textContent=T('openYt')+' ↗'; const li=b.closest('li'); if(li) li.append(f,l); else b.after(f,l); b.remove(); return; }
+    if(D.v){ const x=d.i[+D.v], p=player(listOf(x),x[5],T), li=b.closest('li'); if(li) li.append(p); else b.after(p); b.remove(); return; }
     if(D.k!=null){ const k=+D.k, g=got(cur); set(cur,k<g?k:k+1); return play(cur,1); }
     const a=D.a; if(a==='go'){ cur=-1; const j=nextOpen(); play(j<0?0:j); } else if(a==='home'){ home(); box.scrollTop=0; } else if(a==='prev') play(cur-1); else if(a==='skip') play(cur+1);
     else if(a==='set'){ set(cur,got(cur)+1); play(cur,1); } else if(a==='next'){ const j=nextOpen(); if(j<0){ home(); box.scrollTop=0; } else play(j); }
@@ -106,5 +121,5 @@ function render(box,d,o){ const U=o.U, T=(k,...a)=>{ const v=(U('sh')||{})[k]; r
   home(); return {close(){ stopT(); awake(false); }}; }
 
 async function qr(u){ await lib(); const q=qrcode(0,'L'); q.addData(u,'Byte'); q.make(); return q.createSvgTag({cellSize:4,margin:16,scalable:true}); }
-window.SHT={render,encode,decode,url,video,search,qr,clean};
+window.SHT={render,encode,decode,url,video,vids,player,search,qr,clean};
 })();

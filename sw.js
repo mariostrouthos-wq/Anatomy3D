@@ -8,7 +8,7 @@ const CORE = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 // Τα αρχεία γλώσσας (i18n/*.js) αποθηκεύονται όταν ζητηθούν (cache-first παρακάτω).
 // Τα όργανα κατεβαίνουν όταν τα ανοίξει ο χρήστης· τα κρατάμε στο παρασκήνιο για offline.
-const LATER = ['./s.html', './js/vendor/fflate.js?v=1', './js/vendor/qrcode.js?v=1', './ao.bin', './organs.json', './organs.bin', './extra.json', './extra.bin'];
+const LATER = ['./s.html', './js/vendor/fflate.js?v=1', './js/vendor/qrcode.js?v=1', './rehab/vid.js?v=1', './rehab/vidmap.js?v=1', './ao.bin', './organs.json', './organs.bin', './extra.json', './extra.bin'];
 const CDN = ['https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js',
   'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js',
   'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/renderers/CSS2DRenderer.js',
