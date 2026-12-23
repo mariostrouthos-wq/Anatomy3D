@@ -146,3 +146,28 @@ workflows:
         script: |
           pip3 install --quiet pyjwt cryptography
           python3 store/capacitor/asc-prepare.py
+
+  # Έκδοση 1.0.2: φτιάχνει την έκδοση, βάζει κείμενα, build 13 και ΥΠΟΒΑΛΛΕΙ. Μόνο με το OK του Mario (23/12).
+  # Version 1.0.2: create version, set texts, attach build, SUBMIT for review. Run only with the owner's OK.
+  asc-release:
+    name: App Store → new version + texts + SUBMIT
+    instance_type: mac_mini_m2
+    max_build_duration: 10
+    integrations:
+      app_store_connect: anatomy3d
+    environment:
+      vars:
+        BUNDLE_ID: com.mariostrouthos.anatomy3d
+        VERSION: "1.0.2"
+        BUILD: "13"
+        SUBMIT: "1"
+    triggering:
+      events: []
+    scripts:
+      - name: Version and texts
+        script: |
+          pip3 install --quiet pyjwt cryptography
+          python3 store/capacitor/asc-release.py
+      - name: Attach build and submit for review
+        script: |
+          python3 store/capacitor/asc-prepare.py
