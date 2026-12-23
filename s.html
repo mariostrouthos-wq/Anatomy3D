@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#1658b0">
+<title>Anatomy 3D · Οι ασκήσεις μου</title>
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/sheet.css?v=111">
+<style>body{margin:0;background:#eaf0f7}#msg{font:18px/1.5 system-ui,sans-serif;padding:60px 24px;text-align:center;color:#10202f}#ts{position:fixed;inset-inline:16px;bottom:24px;z-index:900;margin:auto;max-width:480px;background:#10202f;color:#fff;border-radius:14px;padding:12px 16px;font:16px/1.4 system-ui,sans-serif;white-space:pre-line}</style>
+</head>
+<body class="shon">
+<p id="msg" role="status">…</p><div id="clnSheet" hidden></div><div id="ts" role="status" hidden></div>
+<script src="rehab/vid.js?v=1"></script>
+<script src="js/sheet.js?v=111"></script>
+<script>
+/* Ελαφριά σελίδα για τον ασθενή: δεν φορτώνει το 3D. Το πρόγραμμα είναι στον σύνδεσμο, μετά το «#». */
+(async function(){
+  var HAVE=['el','en','es','fr','de','it','pt','ru','tr','ar','zh'], V=3, q=new URLSearchParams(location.search).get('lang'), L=HAVE.indexOf(q)<0?'en':q, msg=document.getElementById('msg'), box=document.getElementById('clnSheet'), ts=document.getElementById('ts'), tt;
+  document.documentElement.lang=L; document.documentElement.dir=L==='ar'?'rtl':'ltr';
+  try{ await new Promise(function(ok,no){ var s=document.createElement('script'); s.src='clinic/'+L+'.js?v='+V; s.onload=ok; s.onerror=no; document.head.appendChild(s); }); }catch(e){ msg.textContent='⚠️'; return; }
+  var ui=window.CLN_TX.ui, day=new Date().toDateString();
+  async function open(){ var d=await SHT.decode(location.hash.slice(1)); if(!d){ msg.textContent=ui.sh.broken; msg.hidden=false; box.hidden=true; return; }
+    document.title=ui.shT; msg.hidden=true; box.hidden=false; SHT.render(box,d,{U:function(k){ return ui[k]; },lang:L,toast:function(t){ ts.textContent=t; ts.hidden=false; clearTimeout(tt); tt=setTimeout(function(){ ts.hidden=true; },4000); }}); }
+  open(); addEventListener('hashchange',open); document.addEventListener('visibilitychange',function(){ if(!document.hidden&&new Date().toDateString()!==day){ day=new Date().toDateString(); open(); } });
+})();
+</script>
+</body>
+</html>

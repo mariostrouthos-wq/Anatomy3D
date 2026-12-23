@@ -141,14 +141,14 @@ const li=(c,u)=>`<li>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${e
 const sec=(h,items,open)=>items.length?`<details class="src-sec"${open?' open':''}><summary>${esc(h)} <span class="src-n">${items.length} ${esc(t('n'))}</span></summary><ol>${items.join('')}</ol></details>`:'';
 function add(src){ return new Promise(ok=>{ const s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=ok; document.head.appendChild(s); }); }
 let dlg=null;
-async function show(){ if(!window.REF_META) await add('ref/meta.js?v=17');
+async function show(){ if(!window.REF_META) await add('ref/meta.js?v=17'); const cl=window.clnSources?await window.clnSources().catch(()=>[]):[];
   if(!dlg){ dlg=document.createElement('dialog'); dlg.id='srcDlg'; dlg.className='fbd src-d'; dlg.setAttribute('aria-labelledby','srcT'); document.body.appendChild(dlg);
     dlg.addEventListener('click',e=>{ if(e.target===dlg||e.target.closest('[data-x]')) dlg.close(); }); dlg.addEventListener('close',()=>{ if(location.hash==='#sources') history.replaceState(null,'',location.pathname+location.search); }); }
   const R=window.RHB_SRC||{}, rh=[...new Map(Object.values(R).map(([c,u])=>[u+c,[c,u]])).values()].sort((a,b)=>a[0].localeCompare(b[0]));
   const S=(window.REF_META&&REF_META.S)||{}, rf=Object.values(S).map(([c,u])=>li(c,u==='p'?PMC(c):u||WC(c.replace(/\.\s.*$/,''))));
   dlg.innerHTML=`<div class="src-w"><h2 id="srcT">📚 ${esc(t('h'))}</h2><p class="src-disc">⚠️ ${esc(t('disc'))}</p><p>${esc(t('intro'))}</p>
    ${sec(t('books'),BOOKS.map(([,c,u])=>li(c,u)),true)}${sec(t('neuro'),NEURO.map(([,c,u])=>li(c,u)),true)}
-   ${sec(t('tests'),Object.values(TESTS).map(c=>li(c,PMC(c))),true)}${sec(t('rhb'),rh.map(([c,u])=>li(c,u)))}${sec(t('ref'),rf)}
+   ${sec(t('tests'),Object.values(TESTS).map(c=>li(c,PMC(c))),true)}${sec(t('rhb'),rh.map(([c,u])=>li(c,u)))}${sec(t('ref'),rf)}${sec((window.clnUi&&window.clnUi('hS'))||'',cl.map(([c,u])=>li(c,u)))}
    ${sec(t('data'),DATA.map(([c,u])=>li(c,u)),true)}<p class="sysn">${esc(t('ask'))}</p>
    <div class="fbbtns"><button type="button" class="vb" data-x="1">${esc(t('close'))}</button></div></div>`;
   if(!dlg.open) dlg.showModal(); const w=dlg.querySelector('.src-w'); if(w) w.scrollTop=0; }
