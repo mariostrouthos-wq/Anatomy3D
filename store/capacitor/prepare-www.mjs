@@ -39,5 +39,8 @@ const map = { imports: { three: './vendor/three.module.js', 'three/addons/': './
 const before = html;
 html = html.replace(/<script type="importmap">[\s\S]*?<\/script>/, `<script type="importmap">${JSON.stringify(map)}</script>`);
 if (html === before) { console.error('Δεν βρέθηκε το importmap στο index.html'); process.exit(1); }
+// και τα modulepreload στα τοπικά αρχεία, αλλιώς η εφαρμογή κατεβάζει άσκοπα το three.js από το διαδίκτυο
+for (const [to, from] of Object.entries(vend)) html = html.replace(new RegExp(`https://cdn\\.jsdelivr\\.net/npm/${from.replace(/^([^/]+)\//, '$1@[\\d.]+/').replace(/\.js$/, '\\.js')}`, 'g'), './vendor/' + to);
+if (html.includes('cdn.jsdelivr.net')) { console.error('Έμεινε σύνδεσμος προς το CDN στο index.html'); process.exit(1); }
 writeFileSync(join(www, 'index.html'), html);
 console.log('Έτοιμο: www/ με', files.length, 'αρχεία, i18n, icons και vendor/three.js');
