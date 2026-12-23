@@ -3712,7 +3712,7 @@ const PR0=renderer.getPixelRatio(), PRL=[1,0.8,0.66]; let prLvl=0, prLvlT=0, prN
 function prSet(p){ if(Math.abs(p-prNow)<0.01) return; prNow=p; renderer.setPixelRatio(p); }
 const LODS=[]; let lodOn=false;
 function lodSet(on){ on=!!on&&LODS.length>0; if(on===lodOn) return; lodOn=on; for(const L of LODS){ L.rg.index=on?L.lod:L.full; L.rg.userData.lodOn=on; } }
-function lodStart(){ if(LODS.length||typeof Worker==='undefined') return; let w; try{ w=new Worker('js/lodw.js?v=115'); }catch(e){ return; }
+function lodStart(){ if(LODS.length||typeof Worker==='undefined') return; let w; try{ w=new Worker('js/lodw.js?v=116'); }catch(e){ return; }
   const f32=a=>a&&a.array instanceof Float32Array&&a.itemSize===3&&!a.isInterleavedBufferAttribute;
   if(!f32(BN.geo.attributes.position)||!f32(MU.geo.attributes.position)) { w.terminate(); return; }
   const U=a=>a instanceof Uint32Array?a:Uint32Array.from(a), mg=new Uint32Array(MU.info.length*2); MU.info.forEach((g,i)=>{ mg[2*i]=g.i0; mg[2*i+1]=g.in; });
@@ -3836,11 +3836,12 @@ const WEB=(()=>{ if(NATIVE||PRO_CFG.webFree||!PRO_CFG.pay) return null;
   const f=(t,x)=>t.replace('{0}',x), NAMES={viva:'Viva Wallet',rev:'Revolut'};
   const live=()=>!!R.life||(R.until||0)>Date.now();
   const save=()=>{ LS.set('v3dWeb',JSON.stringify(R)); PROON=live(); proUi(); };
-  const call=async(p,body)=>{ const h={}; if(body) h['content-type']='application/json'; if(R.tok) h.authorization='Bearer '+R.tok;
+  const call=async(p,body)=>{ const h={}, tok=R.tok; if(body) h['content-type']='application/json'; if(R.tok) h.authorization='Bearer '+R.tok;
     const r=await fetch(PRO_CFG.pay+p,{method:body?'POST':'GET',headers:h,body:body?JSON.stringify(body):undefined}); const j=await r.json().catch(()=>({}));
-    if(r.status===401&&R.tok){ R={}; S=null; save(); } return {ok:r.ok,s:r.status,j}; };
-  const take=j=>{ S=j; R.life=!!j.life; R.until=j.until||0; save(); };
-  const sync=async()=>{ if(!R.tok) return; try{ const r=await call('/a3d'); if(r.ok) take(r.j); }catch(e){} };
+    if(r.status===401&&tok&&tok===R.tok){ R={}; S=null; save(); } return {ok:r.ok,s:r.status,j,tok}; };
+  const take=({j,tok})=>{ if(tok!==R.tok) return; S=j; // αποσυνδέθηκε στο μεταξύ: η παλιά απάντηση δεν ισχύει
+    R.life=!!j.life; R.until=j.until||0; save(); };
+  const sync=async()=>{ if(!R.tok) return; try{ const r=await call('/a3d'); if(r.ok) take(r); }catch(e){} };
   const money=c=>{ try{ return new Intl.NumberFormat(LANG,{style:'currency',currency:(S&&S.price.currency)||'EUR'}).format(c/100); }catch(e){ return (c/100).toFixed(2)+' €'; } };
   const price=k=>S?money(S.price[k]):k==='y'?PRO_CFG.year:PRO_CFG.life;
   function html(){
@@ -3869,7 +3870,7 @@ const WEB=(()=>{ if(NATIVE||PRO_CFG.webFree||!PRO_CFG.pay) return null;
     // Δικό του μήνυμα πάνω από όλα: το πάνελ ξαναζωγραφίζεται όσο φορτώνει η εφαρμογή
     const n=document.createElement('div'); n.className='pw-note'; n.setAttribute('role','status'); n.innerHTML='<span></span><button type="button" aria-label="OK">✕</button>'; n.lastChild.onclick=()=>n.remove(); const say=t=>{ n.firstChild.textContent=t; }; document.body.appendChild(n); say(W.chk);
     const go=async()=>{ let ok=false; for(let i=0;i<4&&!ok;i++){ if(i) await new Promise(r=>setTimeout(r,2500));
-        try{ const r=v&&q.get('t')?await call('/a3d/viva',{t:q.get('t'),s:q.get('s')||''}):await call('/a3d/check',{}); if(r.ok){ take(r.j); ok=r.j.pro; } }catch(e){} }
+        try{ const r=v&&q.get('t')?await call('/a3d/viva',{t:q.get('t'),s:q.get('s')||''}):await call('/a3d/check',{}); if(r.ok){ take(r); ok=r.j.pro; } }catch(e){} }
       say(ok?tx('proOk'):W.no); if(ok) setTimeout(()=>n.remove(),12000); };
     go(); return true; }
   PROON=live();
@@ -4172,13 +4173,13 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
 
   // ---- κάτω πάνελ (στο κινητό): μισό / όλη η οθόνη, σύρσιμο για κλείσιμο ----
   const dG=$('dGrab'), dX=$('dX'), dM=$('dMore'); let dFull=false;
-  const dh=full=>{ dFull=full; H.style.setProperty('--dh',full?'calc(100dvh - var(--tbh) - 4px)':'46dvh'); dM.setAttribute('aria-label',tx(full?'shLess':'shMore')); setTimeout(resize,40); };
-  dh(false); dX.setAttribute('aria-label',tx('mrClose')); dX.onclick=()=>detSet(false); dM.onclick=()=>dh(!dFull);
+  const dh=full=>{ dFull=full; document.body.style.setProperty('--dh',full?'calc(100dvh - var(--tbh) - 4px)':'46dvh'); dM.setAttribute('aria-label',tx(full?'shLess':'shMore')); setTimeout(resize,40); };
+  window.detFull=dh; dh(false); dX.setAttribute('aria-label',tx('mrClose')); dX.onclick=()=>detSet(false); dM.onclick=()=>dh(!dFull);
   { let y0=null; dG.addEventListener('pointerdown',e=>{ if(e.target===dX) return; y0=e.clientY; try{ dG.setPointerCapture(e.pointerId); }catch(_){} });
     const up=e=>{ if(y0==null) return; const dy=e.clientY-y0; y0=null; if(Math.abs(dy)<12) return; if(dy>60) { if(dFull) dh(false); else detSet(false); } else if(dy<-40) dh(true); };
     dG.addEventListener('pointerup',up); dG.addEventListener('pointercancel',()=>{ y0=null; }); }
   // κάθε νέο εργαλείο στο πάνελ ξεκινά από πάνω
-  new MutationObserver(()=>{ $('detail').scrollTop=0; }).observe($('detail'),{childList:true});
+  new MutationObserver(()=>{ const d=$('detail'); d.scrollTop=+d.dataset.keepy||0; }).observe($('detail'),{childList:true});
 
   // ---- μπάρα κάτω ----
   const exitAll=keep=>{ if(window.refOff&&keep!=='ref') window.refOff(); if(window.clnOff) window.clnOff(); if(PRN&&keep!=='maps') prnExit(); if(LES&&keep!=='prac') lesExit(); if(RHB&&keep!=='rhb') rhbExit(); if(ROM&&keep!=='rom') romExit(); };
