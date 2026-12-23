@@ -1,7 +1,7 @@
 {
   "name": "anatomy3d-app",
   "private": true,
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Native wrapper (Capacitor) for the 3D Anatomy Ultimate web app",
   "type": "module",
   "scripts": {
@@ -15,7 +15,8 @@
     "@capacitor/ios": "^8.0.0",
     "@revenuecat/purchases-capacitor": "^14.2.0",
     "three": "0.170.0",
-    "three-mesh-bvh": "0.8.3"
+    "three-mesh-bvh": "0.8.3",
+    "@capacitor-community/in-app-review": "^8.0.0"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.0.0"

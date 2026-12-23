@@ -1,0 +1,42 @@
+/* Φύλλο ασκήσεων του ασθενή: οθόνη (.es) και χαρτί (.sh-paper). Το φορτώνουν το index.html και το s.html. */
+#clnSheet{position:fixed;inset:0;z-index:400;overflow:auto;background:#eaf0f7;color:#10202f;color-scheme:light;-webkit-overflow-scrolling:touch;font:17px/1.45 "Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif}#clnSheet[hidden]{display:none}body.shon{overflow:hidden}
+.sh-paper{display:none}
+.es{max-width:620px;min-height:100%;margin:0 auto;box-sizing:border-box;background:#fff;padding:0 18px calc(40px + env(safe-area-inset-bottom))}
+.es *{box-sizing:border-box}.es h1,.es h2,.es p,.es ul{margin:0;padding:0}
+.es button,.es a.es-v,.es summary{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.es :focus-visible{outline:3px solid #ffb000;outline-offset:2px}.es h2:focus{outline:none}
+.es-own{display:flex;flex-wrap:wrap;gap:8px;margin:0 -18px;padding:calc(10px + env(safe-area-inset-top)) 18px 10px;background:#10202f;color:#fff;position:sticky;top:0;z-index:2}.es-own p{flex-basis:100%;font-size:14px;opacity:.85}.es-own button{min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid #ffffff55;background:none;color:#fff;font-weight:600}.es-own .hi{background:#2f7be0;border-color:#2f7be0}
+.es-h{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:0 -18px;padding:calc(20px + env(safe-area-inset-top)) 18px 20px;background:#1658b0;color:#fff}.es-own+main .es-h{padding-top:20px}.es-h h1{font-size:28px;line-height:1.1;font-weight:800;color:#fff}.es-h p{margin-top:6px;opacity:.95}
+.es-r{width:84px;flex:none}.es-r circle{fill:none;stroke:#ffffff40;stroke-width:8}.es-r .v{stroke:#7ff0b0;stroke-linecap:round;transition:stroke-dashoffset .5s}.es-r text{fill:#fff;font:800 20px system-ui,sans-serif}
+.es-say{padding:16px 0 4px!important;font-weight:700;font-size:19px}.es-say.ok{color:#11683c}
+.es-w{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:12px 0 16px;text-align:center;font-size:14px}.es-w span{display:grid;justify-items:center;gap:4px;color:#43566a}.es-w i{width:36px;height:36px;border-radius:50%;background:#e6ecf3;display:grid;place-items:center;font-style:normal;font-weight:800}.es-w .full i{background:#17814b;color:#fff}.es-w .part i{background:#bfe8d0;color:#11683c}.es-w .tdy{font-weight:800;color:#10202f}.es-w .tdy i{box-shadow:0 0 0 3px #1658b0}
+.es-n{background:#fff6da;border-radius:14px;padding:12px 14px!important;margin:12px 0!important}
+.es-go{display:block;width:100%;min-height:60px;border:0;border-radius:18px;background:#1658b0;color:#fff;font-size:20px!important;font-weight:800!important;margin:14px 0}.es-go:active{background:#0e4287}
+.es-l{list-style:none}.es-l li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-top:1px solid #d9e1ea;padding:6px 0}
+.es-i{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:64px;padding:6px 0!important;background:none;border:0;color:inherit;text-align:start}.es-c{flex:none;width:36px;height:36px;border-radius:50%;background:#e2ecfa;color:#1658b0;display:grid;place-items:center;font-weight:800}.ok .es-c{background:#17814b;color:#fff}.es-t{min-width:0}.es-t b{display:block;overflow-wrap:anywhere}.es-t small{font-size:15px;color:#43566a}
+.es-v{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:12px;border:0;background:#c4161c;color:#fff;font-weight:700!important;text-decoration:none}.es-v.s{background:#fde8e8;color:#a01015}.es-v.big{width:100%;min-height:54px;margin:12px 0}
+.es-if{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:14px;margin:12px 0;background:#000}
+.es-stop{border:2px solid #c4161c;border-radius:14px;padding:12px 14px!important;margin:18px 0!important}
+.es-x{border-top:1px solid #d9e1ea}.es-x summary{min-height:52px;display:flex;align-items:center;font-weight:700}.es-x p{color:#43566a;font-size:16px;margin-bottom:10px!important}.es-x[open]{padding-bottom:14px}.es-row{display:flex;flex-wrap:wrap;gap:8px}.es-row input{font:inherit;min-height:48px;padding:6px 10px;border:1px solid #8a9bb0;border-radius:12px;background:#fff;color:inherit}
+.es-b{min-height:48px;padding:8px 16px;border-radius:12px;border:1px solid #8a9bb0;background:#fff;color:#10202f;font-weight:600!important}.es-b:disabled{opacity:.4}.es-b.wide{width:100%;margin:14px 0}
+.es-f{font-size:14px;color:#43566a;margin-top:8px!important}.es-f a{color:#1658b0}
+.es-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 0 10px;font-weight:700}.es-bar{height:8px;border-radius:4px;background:#e2e9f1;overflow:hidden}.es-bar i{display:block;height:100%;background:#17814b;transition:width .4s}
+.es-p h2{font-size:27px;line-height:1.2;margin:18px 0 12px;color:inherit;font-weight:800;overflow-wrap:anywhere}
+.es-d{display:flex;flex-wrap:wrap;gap:8px}.es-d span{flex:1 1 28%;background:#edf3fb;border-radius:14px;padding:10px 12px}.es-d b{display:block;font-size:20px;line-height:1.2}.es-d small{font-size:14px;color:#43566a}
+.es-tm{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:14px 0}.es-tm>b{font-size:40px;line-height:1;font-variant-numeric:tabular-nums;min-width:104px}
+.es-s>div{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0}.es-s small{flex-basis:100%;font-size:15px;color:#43566a}.es-s button{width:52px;height:52px;border-radius:50%;border:2px solid #1658b0;background:#fff;color:#1658b0;font-weight:800;padding:0}.es-s [aria-pressed=true]{background:#17814b;border-color:#17814b;color:#fff}
+.es-nav{display:flex;justify-content:space-between;gap:10px}
+.es-qr{position:fixed;inset:0;z-index:5;background:#10202fdd;display:grid;place-items:center;padding:18px}.es-qr>div{background:#fff;color:#10202f;border-radius:20px;padding:18px;width:min(94vw,460px);max-height:94vh;overflow:auto;text-align:center;font-size:17px}.es-qr svg{width:100%;height:auto;display:block}
+@media(prefers-reduced-motion:reduce){.es *{transition:none!important}}
+@media print{@page{margin:14mm}body.shon{overflow:visible!important;background:#fff!important}body.shon>*:not(#clnSheet){display:none!important}#clnSheet{position:static;overflow:visible;background:#fff;color:#111;font-size:16px}.es,.es-qr{display:none!important}.sh-paper{display:block}
+.sh-paper h1{font-size:26px;margin:0}.sh-t{font-size:18px;margin:2px 0 12px}.sh-nm{display:flex;gap:8px;align-items:flex-end;margin:14px 0}.sh-nm i{flex:2;border-bottom:1px solid #444;height:22px}.sh-nm i.s{flex:1}.sh-n{border:1px solid #999;border-radius:8px;padding:8px 12px}
+.sh-paper ol{margin:0;padding-inline-start:26px}.sh-paper li{padding:10px 0;border-top:1px solid #ccc;break-inside:avoid}.sh-paper li::marker{font-weight:800}.sh-d{display:flex;flex-wrap:wrap;gap:2px 18px;margin:4px 0}.sh-o{margin:2px 0;font-style:italic}
+.sh-w{display:flex;gap:10px;margin-top:6px;font-size:12px}.sh-w span{display:grid;justify-items:center;gap:2px}.sh-w i{width:22px;height:22px;border:1.5px solid #555;border-radius:4px}.sh-f{font-size:14px;margin:8px 0}.sh-stop{border:1.5px solid #b71c1c;border-radius:8px;padding:8px 12px;break-inside:avoid}}
+.es-fr{margin:10px 0!important;font-weight:600}.es-p .es-go{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:1;box-shadow:0 0 0 8px #fff,0 6px 20px 8px #10202f26}
+#esMid{display:contents}
+
+/* παίκτης βίντεο: φύλλο ασθενή και σελίδες πρωτοκόλλων */
+.es-pl{flex:1 0 100%;width:100%;margin:4px 0 12px}.es-pl .es-if{margin:8px 0}
+.es-tabs{display:flex;gap:8px;flex-wrap:wrap}.es-tabs button{font:inherit;font-weight:600;min-height:44px;padding:6px 14px;border-radius:12px;border:1px solid #1658b0;background:#fff;color:#1658b0;cursor:pointer}.es-tabs [aria-pressed=true]{background:#1658b0;color:#fff}
+.es-vb{display:flex;flex-wrap:wrap;gap:0 18px}.es-vb a,.es-vb button{font:inherit;font-weight:600;min-height:44px;display:inline-flex;align-items:center;padding:0;border:0;background:none;color:#1658b0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.es-vn{margin:2px 0 0;font-size:15px;color:#43566a}

@@ -113,7 +113,7 @@ RevenueCat: entitlement `pro`, offering `default` με τα πακέτα **Annua
 ### Η ιστοσελίδα (Cloudflare Pages: https://anatomy3d-ultimate.pages.dev)
 
 - **Ως τον Δεκέμβριο 2026** η ιστοσελίδα ήταν ανοιχτή σε όλους (`webFree:true`).
-- **Από την έκδοση 109** (`webFree:false`): ίδια δωρεάν έκδοση με το κινητό, και το Pro πωλείται με κάρτα (Viva / Revolut), μία πληρωμή, στον server του Fit&NutriPlans (`server/src/a3d.js`, `PRO_CFG.pay`). Οι εφαρμογές κινητού συνεχίζουν με RevenueCat.
+- **Από την έκδοση 112** (`webFree:false`): ίδια δωρεάν έκδοση με το κινητό, και το Pro πωλείται με κάρτα (Viva / Revolut), μία πληρωμή, στον server του Fit&NutriPlans (`server/src/a3d.js`, `PRO_CFG.pay`). Οι εφαρμογές κινητού συνεχίζουν με RevenueCat.
 - Μια αγορά στο κινητό δεν ξεκλειδώνει την ιστοσελίδα, ούτε το αντίστροφο.
 - Για δοκιμή: πρόσθεσε `?free=1` στη διεύθυνση και βλέπεις τη δωρεάν έκδοση ακόμα και τώρα.
 
