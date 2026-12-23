@@ -4239,17 +4239,21 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   const homeDlg=$('homeDlg'), homeW=$('homeW');
   const HMG=[['learn',['root','mus','bones','rom','maps']],['prac',['prac','mcase','osce']],['clin',['test','rhb','sheet','appr','loc','ask']]];
   // ανά ρόλο: τα εργαλεία που χρησιμοποιεί πιο συχνά, πρώτα
-  const HROLE={ortho:['prob','appr','test','rhb','mcase','rom'],physio:['prob','rhb','sheet','test','rom','osce'],stud:['prob','mcase','osce','mus','root','prac']};
+  const HROLE={ortho:['prob','appr','test','rhb','mcase','rom'],physio:['prob','rhb','sheet','test','rom','osce'],neuro:['loc','case','root','maps','les','test','rhb','prob'],stud:['prob','mcase','osce','mus','root','prac']};
+  // το πρώτο, μεγάλο κουμπί: ο εντοπισμός βλάβης για τον νευρολόγο, ο οδηγός ανά πρόβλημα για τους υπόλοιπους
+  const HTOP={neuro:'loc'};
   const CLNK=['prob','appr','mcase','osce','sheet'];
-  function homeOpen(){ const HM=Object.assign({},tx('hm')||{},clnT()||{}), CU=k=>window.clnUi&&window.clnUi(k), last=REC.find(x=>x.h!==location.hash.slice(1))||REC[0];
+  // για τον νευρολόγο: ειδικά κουμπιά για περιστατικά, ρίζες και προσομοίωση βλάβης, με τα κείμενα του οδηγού ❓
+  const obT=role=>{ const F=role==='neuro'&&tx('obF'); return F?{case:F.case,root:F.root,les:F.les}:{}; };
+  function homeOpen(){ const HM=Object.assign({},tx('hm')||{},clnT()||{},obT(LS.get('v3dRole'))), CU=k=>window.clnUi&&window.clnUi(k), last=REC.find(x=>x.h!==location.hash.slice(1))||REC[0];
     if(!clnT()&&window.clnLoad) window.clnLoad().then(()=>{ if(homeDlg.open) homeOpen(); }).catch(()=>{});
     const role=LS.get('v3dRole'), RL=CU('roles'), t=k=>`<button type="button" class="hmt" data-a="${k}"><span class="oi" aria-hidden="true">${HM[k][0]}</span><b>${esc(HM[k][1])}</b><span>${esc(HM[k][2])}</span></button>`;
-    const grid=ks=>`<div class="hmg">${ks.filter(k=>HM[k]).map(t).join('')}</div>`, mine=RL&&HROLE[role];
+    const grid=ks=>`<div class="hmg">${ks.filter(k=>HM[k]).map(t).join('')}</div>`, mine=RL&&HROLE[role], top=HTOP[role]||'prob', TP=top==='prob'?['🩹',...(CU('hmProb')||[])]:HM[top];
     const all=HMG.map(([g,ks])=>`<h3 class="hmh">${esc((tx('hmG')||{})[g]||g)}</h3>${grid(ks)}`).join('');
     homeW.innerHTML=`<h2 id="homeT">${esc(tx('hmT'))}</h2>${RL?`<div class="hmr" role="group" aria-label="${esc(CU('role'))}"><span>${esc(CU('role'))}:</span>${Object.keys(HROLE).map(k=>`<button type="button" data-role="${k}" aria-pressed="${role===k}">${esc(RL[k])}</button>`).join('')}</div>`:`<p class="fbi">${esc(tx('hmSub'))}</p>`}
     ${last?`<button type="button" class="hmc" data-h="${esc(last.h)}">↩ ${esc(tx('hmCont',last.l))}</button>`:''}
-    ${RL?`<button type="button" class="hmp" data-a="prob"><span class="oi" aria-hidden="true">🩹</span><span><b>${esc(CU('hmProb')[0])}</b><small>${esc(CU('hmProb')[1])}</small></span></button>`:''}
-    ${mine?`<h3 class="hmh">${esc(CU('forYou'))}</h3>${grid(mine.filter(k=>k!=='prob'))}<details class="hma"><summary>${esc(CU('everything'))}</summary>${all}</details>`:all}
+    ${RL?`<button type="button" class="hmp" data-a="${top}"><span class="oi" aria-hidden="true">${TP[0]}</span><span><b>${esc(TP[1])}</b><small>${esc(TP[2])}</small></span></button>`:''}
+    ${mine?`<h3 class="hmh">${esc(CU('forYou'))}</h3>${grid(mine.filter(k=>k!==top))}<details class="hma"><summary>${esc(CU('everything'))}</summary>${all}</details>`:all}
     <label class="hmf"><input type="checkbox" id="hmShow"${LS.get('v3dHome')==='0'?'':' checked'}> ${esc(tx('hmShow'))}</label>
     <div class="fbbtns"><button type="button" class="vb" data-x="1">${esc(tx('mrClose'))}</button></div>`; dlgOpen(homeDlg); }
   homeW.addEventListener('change',e=>{ if(e.target.id==='hmShow') LS.set('v3dHome',e.target.checked?'1':'0'); });
@@ -4258,7 +4262,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
     const a=b.dataset.a; if(!a) return; homeDlg.close();
     if(CLNK.includes(a)){ exitAll(); window.clnShow(a,null); detSet(true); return; }
     ({ test:()=>{ exitAll('prac'); stShow(); detSet(true); }, root:()=>$('rootBtn').click(), mus:()=>setTimeout(()=>{ srIn.focus(); },80), bones:()=>{ exitAll(); bonesMode(); }, rom:()=>{ exitAll('rom'); romShow(romLast); detSet(true); },
-       prac:()=>tabGo('prac'), loc:()=>{ exitAll('prac'); locShow(); detSet(true); }, maps:()=>tabGo('maps'), rhb:()=>tabGo('rhb'), ask:()=>$('askBtn').click() })[a](); });
+       case:()=>{ exitAll('prac'); caseShow(); detSet(true); }, les:()=>{ exitAll('prac'); lesApply(lesLast); detSet(true); }, prac:()=>tabGo('prac'), loc:()=>{ exitAll('prac'); locShow(); detSet(true); }, maps:()=>tabGo('maps'), rhb:()=>tabGo('rhb'), ask:()=>$('askBtn').click() })[a](); });
   window.homeOpen=homeOpen;
   if(LS.get('v3dOb')&&LS.get('v3dHome')!=='0'&&!window.__deep&&!/[?&](notour|shot|nohome)=/.test(location.search)) setTimeout(()=>{ if(!document.querySelector('dialog[open]')&&!document.getElementById('obTour')) homeOpen(); },1400);
 
