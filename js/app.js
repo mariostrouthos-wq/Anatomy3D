@@ -4150,9 +4150,17 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   $('moreBtn').textContent='☰ '+tx('tb_more');
   const tile=(k,i,t,pr)=>`<button type="button" class="mrt" data-m="${k}"${pr!=null?` aria-pressed="${!!pr}"`:''}><span class="oi" aria-hidden="true">${i}</span><span>${esc(t)}</span></button>`;
   const clnT=()=>window.clnUi&&window.clnUi('tl');
+  // «Είμαι»: η ίδια επιλογή ρόλου στην Αρχική και πάνω πάνω στα «Περισσότερα»
+  const roleBar=()=>{ const CU=window.clnUi, RL=CU&&CU('roles'), role=LS.get('v3dRole'); return RL?`<div class="hmr" role="group" aria-label="${esc(CU('role'))}"><span>${esc(CU('role'))}:</span>${Object.keys(HROLE).map(k=>`<button type="button" data-role="${k}" aria-pressed="${role===k}">${esc(RL[k])}</button>`).join('')}</div>`:''; };
+  const roleSet=k=>LS.set('v3dRole',LS.get('v3dRole')===k?'':k);
+  const CLNK=['prob','sheet','mcase','osce','appr'];
   function moreOpen(){ const v=[...document.querySelectorAll('.vbs [data-view]')], th=LS.get('v3dTheme')||'auto', fs=LS.get('v3dFs')||'m';
-    moreW.innerHTML=`<h2 id="moreT">${esc(tx('tb_more'))}</h2>
-    ${clnT()?`<h3>${esc((tx('hmG')||{}).clin||'')}</h3><div class="mrg">${['prob','sheet','mcase','osce','appr'].map(k=>tile(k,clnT()[k][0],clnT()[k][1])).join('')}</div>`:''}
+    if(!clnT()&&window.clnLoad) window.clnLoad().then(()=>{ if(moreDlg.open) moreOpen(); }).catch(()=>{});
+    // με ρόλο: πρώτα τα δικά του εργαλεία, και στην «κλινική» μόνο όσα δεν φάνηκαν ήδη
+    const mine=clnT()&&HROLE[LS.get('v3dRole')]||[], HM=mine.length?homeTx():{}, rest=CLNK.filter(k=>!mine.includes(k));
+    moreW.innerHTML=`<h2 id="moreT" tabindex="-1" autofocus>${esc(tx('tb_more'))}</h2>${roleBar()}
+    ${mine.length?`<h3>${esc(window.clnUi('forYou'))}</h3><div class="mrg">${mine.map(k=>tile('r:'+k,HM[k][0],HM[k][1])).join('')}</div>`:''}
+    ${clnT()&&rest.length?`<h3>${esc((tx('hmG')||{}).clin||'')}</h3><div class="mrg">${rest.map(k=>tile(k,clnT()[k][0],clnT()[k][1])).join('')}</div>`:''}
     <h3>${esc(tx('mrTools'))}</h3><div class="mrg">${tile('rom','📐',tx('mrRom'),!!ROM)}${tile('bones','🦴',tx('mrBones'))}${tile('ask','🤖',tx('askT'))}${tile('ref','📖',window.refLabel?window.refLabel():'📖')}${window.progShow?tile('prog','💪',window.progLabel?window.progLabel():'💪'):''}${tile('src','📑',window.srcLabel?window.srcLabel():'Sources')}${tile('lib','📚',tx('mrLib'))}${tile('fav','⭐',tx('mrFav'))}${tile('lay','🧱',tx('mrLay'))}${tile('listen','🎧',tx('mrListen'))}${tile('home','🏠',tx('mrHome'))}${tile('vw','📸',tx('vwH'))}${tile('pat','👤',tx('pat').h)}${tile('sec','✂️',tx('secTile'),secMode.value!=='off')}${tile('pro','💎',tx('mrPro'))}</div>
     <h3>${esc(tx('mrView'))}</h3><div class="mrc">${v.map((b,i)=>`<button type="button" data-v="${i}">${esc(b.textContent)}</button>`).join('')}</div>${posSeg('mrpos')}
     <div class="mrg">${tile('spin','🔄',$('spinBtn').textContent,$('spinBtn').getAttribute('aria-pressed')==='true')}${tile('sex','🚻',$('sexBtn').textContent)}${tile('voice','🔊',$('voiceBtn').textContent.replace(/^\S+\s/,''),$('voiceBtn').getAttribute('aria-pressed')==='true')}${tile('ui','👁',tx('uiHide'))}${mob()?'':tile('fs','⛶',tx('fsOn'))}</div>
@@ -4171,10 +4179,11 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   moreW.addEventListener('change',e=>{ if(e.target.id==='mrLang'){ const ls=$('langSel'); ls.value=e.target.value; ls.dispatchEvent(new Event('change',{bubbles:true})); } });
   moreW.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
     if(b.dataset.v!=null){ const v=[...document.querySelectorAll('.vbs [data-view]')][+b.dataset.v]; moreDlg.close(); if(v) v.click(); return; }
+    if(b.dataset.role){ const k=b.dataset.role; roleSet(k); moreOpen(); moreW.querySelector(`[data-role=${k}]`).focus({preventScroll:true}); return; }
     if(b.dataset.th){ themeSet(b.dataset.th); moreW.querySelectorAll('[data-th]').forEach(x=>x.setAttribute('aria-pressed',x===b)); return; }
     if(b.dataset.fs){ fsSet(b.dataset.fs); moreW.querySelectorAll('[data-fs]').forEach(x=>x.setAttribute('aria-pressed',x===b)); return; }
     const m=b.dataset.m; if(!m) return; moreDlg.close();
-    if(['prob','sheet','mcase','osce','appr'].includes(m)){ exitAll(); window.clnShow(m,null); detSet(true); return; }
+    if(m.startsWith('r:')||CLNK.includes(m)){ homeDo(m.replace('r:','')); return; }
     ({ vw:()=>{ favOpen(); setTimeout(()=>{ const i=$('vwName'); if(i&&!COARSE) i.focus(); },50); }, pat:()=>patOn(), sec:()=>{ if(secMode.value!=='off') secSet('off'); else { detSet(false); secSet('ax'); const lb=$('lyBone'); if(!lb.checked) lb.click(); } },
       rom:()=>{ exitAll('rom'); if(ROM) romExit(); else { romShow(romLast); detSet(true); } }, bones:()=>{ exitAll(); bonesMode(); }, ask:()=>$('askBtn').click(), ref:()=>{ exitAll(); window.refShow&&window.refShow(null); }, prog:()=>{ exitAll(); window.progShow&&window.progShow(); detSet(true); }, src:()=>window.srcShow&&window.srcShow(), lib:libOpen, fav:favOpen,
        lay:()=>{ detSet(false); $('layers').open=true; }, pro:()=>paywall(''), listen:()=>{ detSet(false); $('listen').open=true; }, home:homeOpen,
@@ -4242,15 +4251,15 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   const HROLE={ortho:['prob','appr','test','rhb','mcase','rom'],physio:['prob','rhb','sheet','test','rom','osce'],neuro:['loc','case','root','maps','les','test','rhb','prob'],stud:['prob','mcase','osce','mus','root','prac']};
   // το πρώτο, μεγάλο κουμπί: ο εντοπισμός βλάβης για τον νευρολόγο, ο οδηγός ανά πρόβλημα για τους υπόλοιπους
   const HTOP={neuro:'loc'};
-  const CLNK=['prob','appr','mcase','osce','sheet'];
   // για τον νευρολόγο: ειδικά κουμπιά για περιστατικά, ρίζες και προσομοίωση βλάβης, με τα κείμενα του οδηγού ❓
   const obT=role=>{ const F=role==='neuro'&&tx('obF'); return F?{case:F.case,root:F.root,les:F.les}:{}; };
-  function homeOpen(){ const HM=Object.assign({},tx('hm')||{},clnT()||{},obT(LS.get('v3dRole'))), CU=k=>window.clnUi&&window.clnUi(k), last=REC.find(x=>x.h!==location.hash.slice(1))||REC[0];
+  const homeTx=()=>Object.assign({},tx('hm')||{},clnT()||{},obT(LS.get('v3dRole')));
+  function homeOpen(){ const HM=homeTx(), CU=k=>window.clnUi&&window.clnUi(k), last=REC.find(x=>x.h!==location.hash.slice(1))||REC[0];
     if(!clnT()&&window.clnLoad) window.clnLoad().then(()=>{ if(homeDlg.open) homeOpen(); }).catch(()=>{});
     const role=LS.get('v3dRole'), RL=CU('roles'), t=k=>`<button type="button" class="hmt" data-a="${k}"><span class="oi" aria-hidden="true">${HM[k][0]}</span><b>${esc(HM[k][1])}</b><span>${esc(HM[k][2])}</span></button>`;
     const grid=ks=>`<div class="hmg">${ks.filter(k=>HM[k]).map(t).join('')}</div>`, mine=RL&&HROLE[role], top=HTOP[role]||'prob', TP=top==='prob'?['🩹',...(CU('hmProb')||[])]:HM[top];
     const all=HMG.map(([g,ks])=>`<h3 class="hmh">${esc((tx('hmG')||{})[g]||g)}</h3>${grid(ks)}`).join('');
-    homeW.innerHTML=`<h2 id="homeT">${esc(tx('hmT'))}</h2>${RL?`<div class="hmr" role="group" aria-label="${esc(CU('role'))}"><span>${esc(CU('role'))}:</span>${Object.keys(HROLE).map(k=>`<button type="button" data-role="${k}" aria-pressed="${role===k}">${esc(RL[k])}</button>`).join('')}</div>`:`<p class="fbi">${esc(tx('hmSub'))}</p>`}
+    homeW.innerHTML=`<h2 id="homeT" tabindex="-1" autofocus>${esc(tx('hmT'))}</h2>${RL?roleBar():`<p class="fbi">${esc(tx('hmSub'))}</p>`}
     ${last?`<button type="button" class="hmc" data-h="${esc(last.h)}">↩ ${esc(tx('hmCont',last.l))}</button>`:''}
     ${RL?`<button type="button" class="hmp" data-a="${top}"><span class="oi" aria-hidden="true">${TP[0]}</span><span><b>${esc(TP[1])}</b><small>${esc(TP[2])}</small></span></button>`:''}
     ${mine?`<h3 class="hmh">${esc(CU('forYou'))}</h3>${grid(mine.filter(k=>k!==top))}<details class="hma"><summary>${esc(CU('everything'))}</summary>${all}</details>`:all}
@@ -4258,11 +4267,13 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
     <div class="fbbtns"><button type="button" class="vb" data-x="1">${esc(tx('mrClose'))}</button></div>`; dlgOpen(homeDlg); }
   homeW.addEventListener('change',e=>{ if(e.target.id==='hmShow') LS.set('v3dHome',e.target.checked?'1':'0'); });
   homeW.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.x){ homeDlg.close(); return; } if(b.dataset.h){ go(b.dataset.h); return; }
-    if(b.dataset.role){ LS.set('v3dRole',LS.get('v3dRole')===b.dataset.role?'':b.dataset.role); homeOpen(); return; }
-    const a=b.dataset.a; if(!a) return; homeDlg.close();
+    if(b.dataset.role){ roleSet(b.dataset.role); homeOpen(); return; }
+    const a=b.dataset.a; if(!a) return; homeDlg.close(); homeDo(a); });
+  // ανοίγει ένα εργαλείο της Αρχικής
+  function homeDo(a){
     if(CLNK.includes(a)){ exitAll(); window.clnShow(a,null); detSet(true); return; }
     ({ test:()=>{ exitAll('prac'); stShow(); detSet(true); }, root:()=>$('rootBtn').click(), mus:()=>setTimeout(()=>{ srIn.focus(); },80), bones:()=>{ exitAll(); bonesMode(); }, rom:()=>{ exitAll('rom'); romShow(romLast); detSet(true); },
-       case:()=>{ exitAll('prac'); caseShow(); detSet(true); }, les:()=>{ exitAll('prac'); lesApply(lesLast); detSet(true); }, prac:()=>tabGo('prac'), loc:()=>{ exitAll('prac'); locShow(); detSet(true); }, maps:()=>tabGo('maps'), rhb:()=>tabGo('rhb'), ask:()=>$('askBtn').click() })[a](); });
+       case:()=>{ exitAll('prac'); caseShow(); detSet(true); }, les:()=>{ exitAll('prac'); lesApply(lesLast); detSet(true); }, prac:()=>tabGo('prac'), loc:()=>{ exitAll('prac'); locShow(); detSet(true); }, maps:()=>tabGo('maps'), rhb:()=>tabGo('rhb'), ask:()=>$('askBtn').click() })[a](); }
   window.homeOpen=homeOpen;
   if(LS.get('v3dOb')&&LS.get('v3dHome')!=='0'&&!window.__deep&&!/[?&](notour|shot|nohome)=/.test(location.search)) setTimeout(()=>{ if(!document.querySelector('dialog[open]')&&!document.getElementById('obTour')) homeOpen(); },1400);
 
