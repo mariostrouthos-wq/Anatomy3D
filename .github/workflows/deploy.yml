@@ -55,19 +55,19 @@ jobs:
             --project-name anatomy3d-ultimate --branch "$name" \
             --commit-hash "$HEAD_SHA" --commit-message "Preview $HEAD_SHA"
           echo "PREVIEW=https://$name.anatomy3d-ultimate.pages.dev" >> "$GITHUB_ENV"
-      - name: Check that the preview opens
+      # The previews of this Cloudflare project are behind Cloudflare Access: whoever opens one signs in
+      # with the account's e-mail and a one-time code. So from here only the sign-in page can be seen.
+      - name: Check that the preview answers
         run: |
           for i in $(seq 1 12); do
-            ok=1
-            for p in sw.js s.html; do
-              curl -sSL -o "$RUNNER_TEMP/got" -w "$p %{http_code} %{url_effective}\n" "$PREVIEW/$p?c=$i" | cut -c1-200 || true
-              cmp "$RUNNER_TEMP/got" "$RUNNER_TEMP/site/$p" || ok=0
-            done
-            if [ $ok = 1 ]; then echo "Preview: $PREVIEW" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+            to=$(curl -sSL -o "$RUNNER_TEMP/got" -w '%{http_code} %{url_effective}' "$PREVIEW/sw.js?c=$i" || true)
+            case "$to" in
+              "200 https://"*".cloudflareaccess.com/"*) echo "Preview (Cloudflare sign-in needed): $PREVIEW" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0;;
+            esac
+            if cmp -s "$RUNNER_TEMP/got" "$RUNNER_TEMP/site/sw.js"; then echo "Preview: $PREVIEW" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
             sleep 10
           done
-          diff "$RUNNER_TEMP/got" "$RUNNER_TEMP/site/s.html" | cut -c1-300 | head -20 || true
-          echo "::error::The preview does not open"; exit 1
+          echo "Last answer: ${to:0:200}"; echo "::error::The preview does not answer"; exit 1
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
