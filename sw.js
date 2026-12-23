@@ -1,14 +1,14 @@
 /* Service worker: η εφαρμογή δουλεύει χωρίς ίντερνετ μετά την πρώτη φόρτωση. */
-const VERSION = 'anatomy3d-v110';
+const VERSION = 'anatomy3d-v111';
 // Τα αρχεία κώδικα έχουν ?v=… στο index.html· άλλαξέ το και εδώ (AV) σε κάθε έκδοση.
-const AV = '110';
+const AV = '111';
 const CORE = ['./', './index.html', './manifest.webmanifest',
   ...['js/ui-el.js', 'js/regions.js', 'js/muscles.js', 'js/blood.js', 'js/app.js', 'js/ref.js', 'js/sources.js', 'js/clinic.js', 'js/sheet.js', 'js/lodw.js', 'css/app.css', 'css/sheet.css'].map(f => './' + f + '?v=' + AV),
   './anatomy.json', './anatomy.bin', './js/vendor/meshopt_simplifier.js?v=1',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 // Τα αρχεία γλώσσας (i18n/*.js) αποθηκεύονται όταν ζητηθούν (cache-first παρακάτω).
 // Τα όργανα κατεβαίνουν όταν τα ανοίξει ο χρήστης· τα κρατάμε στο παρασκήνιο για offline.
-const LATER = ['./s.html', './js/vendor/fflate.js?v=1', './js/vendor/qrcode.js?v=1', './ao.bin', './organs.json', './organs.bin', './extra.json', './extra.bin'];
+const LATER = ['./s.html', './js/vendor/fflate.js?v=1', './js/vendor/qrcode.js?v=1', './rehab/vid.js?v=1', './rehab/vidmap.js?v=1', './ao.bin', './organs.json', './organs.bin', './extra.json', './extra.bin'];
 const CDN = ['https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js',
   'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js',
   'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/renderers/CSS2DRenderer.js',

@@ -2607,8 +2607,8 @@ let rhbLoading=null;
 // βίντεο ασκήσεων: αναζήτηση στο YouTube με το αγγλικό όνομα της άσκησης και της πάθησης (rehab/yt.js, ίδια σειρά με rehab/<γλώσσα>.js)
 function rhbYt(id,k,j){ const Y=window.RHB_YT, q=Y&&Y[id]&&Y[id][k]&&Y[id][k][j]; if(!q) return ''; const [e,c]=q.split(' | '); return 'https://www.youtube.com/results?search_query='+encodeURIComponent(e+' exercise '+(c||'')+' physiotherapy'); }
 // έτοιμα βίντεο: rehab/vidmap.js (ποια άσκηση) και rehab/vid.js (ποιο βίντεο)· όπου δεν υπάρχει, μένει η αναζήτηση
-// Κλειστά μέχρι να εγκριθεί η λίστα των βίντεο· για να ανοίξουν: true εδώ, και τα δύο αρχεία στο s.html και στο LATER του sw.js
-const RHB_VID=false;
+// Εγκρίθηκαν 23/12/2026. Για να κλείσουν: false εδώ, και έξω τα δύο αρχεία από το s.html και το LATER του sw.js
+const RHB_VID=true;
 function rhbVk(id,k,j){ const m=window.RHB_VM; return window.RHB_VC&&window.clnVid&&m&&m[id]&&m[id][k]&&m[id][k][j]||''; }
 { const sc=document.createElement('script'); sc.src='rehab/yt.js?v=8'; sc.async=true; sc.onload=()=>{ const b=document.getElementById('rhbP'); if(b&&!b.querySelector('.rhb-v')){ const a=document.querySelector('.rhb-ph [aria-selected=true]'); if(a) a.click(); } }; setTimeout(()=>{ (RHB_VID?['rehab/vid.js?v=1','rehab/vidmap.js?v=1']:[]).forEach(u=>{ const x=document.createElement('script'); x.src=u; x.async=false; document.head.appendChild(x); }); sc.async=false; document.head.appendChild(sc); },3000); }
 function rhbLoad(cb){ if(window.RHB_TX) return cb(); if(rhbLoading){ rhbLoading.push(cb); return; } rhbLoading=[cb]; const done=()=>{ const q=rhbLoading; rhbLoading=null; q.forEach(f=>f()); }; cb=done; const add=(l,fb)=>{ const sc=document.createElement('script'); sc.src='rehab/'+l+'.js?v=17'; sc.onload=()=>cb(); sc.onerror=()=>fb?fb():cb(); document.head.appendChild(sc); };
