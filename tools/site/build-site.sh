@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Collects the files of the website into a folder, exactly as they go to Cloudflare Pages.
+# Usage: tools/site/build-site.sh <output folder>
+# A new top-level file or folder must be listed below as public or private; otherwise the
+# script stops, so that nothing is published or left out by accident.
+set -euo pipefail
+
+out=${1:?usage: build-site.sh <output folder>}
+cd "$(dirname "$0")/../.."
+if [ -e "$out" ] && [ -n "$(ls -A "$out")" ]; then
+  echo "::error::Output folder is not empty: $out"; exit 1
+fi
+mkdir -p "$out"
+
+public=()
+unknown=()
+while IFS= read -r entry; do
+  case "$entry" in
+    clinic|css|i18n|icons|js|ref|rehab|tests|vhp) public+=("$entry") ;;
+    *.html|sw.js|manifest.webmanifest|LICENSE|.nojekyll) public+=("$entry") ;;
+    anatomy.bin|anatomy.json|ao.bin|extra.bin|extra.json|organs.bin|organs.json) public+=("$entry") ;;
+    .github|.gitignore|README.md|assistant-server|codemagic.yaml|program|store|tools) ;;
+    *) unknown+=("$entry") ;;
+  esac
+done < <(git ls-files | cut -d/ -f1 | sort -u)
+
+if [ ${#unknown[@]} -gt 0 ]; then
+  echo "::error::Not listed as public or private in tools/site/build-site.sh: ${unknown[*]}"
+  exit 1
+fi
+
+git ls-files -z -- "${public[@]}" | xargs -0 cp --parents -t "$out"
+
+for f in index.html sw.js manifest.webmanifest js/app.js css/app.css anatomy.bin anatomy.json; do
+  [ -s "$out/$f" ] || { echo "::error::Missing or empty: $f"; exit 1; }
+done
+# Cloudflare Pages refuses files over 25 MiB.
+big=$(find "$out" -type f -size +25600k)
+[ -z "$big" ] || { echo "::error::Over 25 MiB: $big"; exit 1; }
+
+version=$(sed -n "s/^const VERSION = '\(.*\)';.*/\1/p" "$out/sw.js")
+[ -n "$version" ] || { echo "::error::No VERSION in sw.js"; exit 1; }
+echo "$version: $(find "$out" -type f | wc -l) files, $(du -sh "$out" | cut -f1)"

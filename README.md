@@ -64,6 +64,10 @@
 
 Η μηχανή είναι η ίδια με του Biofitness: τα `program/program-engine.js` και `program/program-data.js` (≈7.500 ασκήσεις με ετικέτες) φτιάχνονται από το repository biofitness-app με `node scripts/build-engine-bundle.mjs <φάκελος program του anatomy3d>`. Μην τα αλλάζετε με το χέρι.
 
+## Δημοσίευση της ιστοσελίδας
+
+Κάθε merge στο `main` ανεβάζει μόνο του τη νέα έκδοση στο Cloudflare Pages (`.github/workflows/deploy.yml`). Το `tools/site/build-site.sh` διαλέγει ποια αρχεία δημοσιεύονται· κάθε νέο αρχείο ή φάκελος στη ρίζα πρέπει να δηλωθεί εκεί, αλλιώς ο έλεγχος του pull request αποτυγχάνει. Σε κάθε έκδοση αλλάζει το `VERSION` και το `AV` στο `sw.js`.
+
 ## Google Play και App Store
 
 Ο φάκελος `store/` έχει ό,τι χρειάζεται για τα καταστήματα: κείμενα (`store/listing.md`), στιγμιότυπα, πολιτική απορρήτου (`privacy.html`), έργο Capacitor (`store/capacitor/`) και οδηγίες βήμα βήμα στα ελληνικά (`store/STORE.md`).
