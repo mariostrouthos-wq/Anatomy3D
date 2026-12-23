@@ -3,7 +3,7 @@
    Δεδομένα: clinic/meta.js (δομές, σύνδεσμοι, πηγές) και clinic/<γλώσσα>.js (κείμενα· ό,τι λείπει έρχεται από τα αγγλικά).
    Το 3D το χειρίζεται η γέφυρα window.__ref του js/app.js. Δεν ζητούνται ούτε αποθηκεύονται στοιχεία ασθενών. */
 (function(){
-const V=3, HAVE=['el','en','es','fr','de','it','pt','ru','tr','ar','zh'];
+const V=4, HAVE=['el','en','es','fr','de','it','pt','ru','tr','ar','zh'];
 const LANG=String(window.LANG||document.documentElement.lang||'el').slice(0,2);
 const R=()=>window.__ref, D=()=>document.getElementById('detail');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
