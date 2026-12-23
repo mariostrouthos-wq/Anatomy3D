@@ -3,7 +3,7 @@
    Δεδομένα: clinic/meta.js (δομές, σύνδεσμοι, πηγές) και clinic/<γλώσσα>.js (κείμενα· ό,τι λείπει έρχεται από τα αγγλικά).
    Το 3D το χειρίζεται η γέφυρα window.__ref του js/app.js. Δεν ζητούνται ούτε αποθηκεύονται στοιχεία ασθενών. */
 (function(){
-const V=5, HAVE=['el','en','es','fr','de','it','pt','ru','tr','ar','zh'];
+const V=6, HAVE=['el','en','es','fr','de','it','pt','ru','tr','ar','zh'];
 const LANG=String(window.LANG||document.documentElement.lang||'el').slice(0,2);
 const R=()=>window.__ref, D=()=>document.getElementById('detail');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -169,6 +169,8 @@ const VID={ all(){ try{ return JSON.parse(localStorage.getItem('v3dVid'))||{}; }
 const PICKS={ all(){ try{ return JSON.parse(localStorage.getItem('v3dPick'))||{}; }catch(e){ return {}; } }, get(k){ const ok=ready(k), a=this.all()[k]; return k&&Array.isArray(a)?a.filter(x=>ok.includes(x)):[]; }, set(k,v){ const a=this.all(); if(v.length) a[k]=v; else delete a[k]; try{ localStorage.setItem('v3dPick',JSON.stringify(a)); }catch(e){} } };
 const ready=keys=>{ const L=SHT.vids(keys); return [...new Set([...L.map(v=>v[0]),...L.flatMap(v=>v.slice(1))].map(v=>v.url.slice(-11)))].slice(0,8); };
 const VOP=new Set();
+// ο αντιγραμμένος σύνδεσμος: το YouTube στο iPhone μπορεί να τον αφήνει ως διεύθυνση (text/uri-list) και όχι ως κείμενο, γι' αυτό κοιτάμε και τα δύο με ένα μόνο αίτημα άδειας
+async function clipLink(){ const c=navigator.clipboard; if(!c) return ''; try{ if(!c.read) return await c.readText(); let t=''; for(const i of await c.read()) for(const y of ['text/uri-list','text/plain']) if(i.types.includes(y)) t+=await (await i.getType(y)).text()+'\n'; return t; }catch(e){ return ''; } }
 // το app.js γυρίζει το πάνελ στην αρχή σε κάθε αλλαγή περιεχομένου· το data-keepy κρατά τη θέση όταν ξαναγράφεται η ίδια σελίδα
 let keepT=0; const keepY=f=>{ const d=D(), y=d.scrollTop; d.dataset.keepy=y; f(); d.scrollTop=y; clearTimeout(keepT); keepT=setTimeout(()=>{ delete d.dataset.keepy; },500); };
 const vk=(k,j)=>SH.rid+'.'+k+'.'+j;
@@ -182,7 +184,8 @@ VIEW.sheet=el=>{ const r=R(), P=window.RHB_TX&&RHB_TX.p[SH.rid];
   const dose=(x,j)=>`<div class="cl-dose" data-j="${j}">${inp(x,'s',U('sets'),'','numeric')}${inp(x,'r',U('reps'))}<label>${esc(U('freq'))}<select data-f="q"><option value=""></option>${F.map((o,i)=>`<option value="${i}"${x.q===String(i)?' selected':''}>${esc(o)}</option>`).join('')}</select></label>${inp(x,'n',U('note'),U('notePh'))}</div>`;
   const vidBox=j=>{ const R=ready(keys(j)), p=picks(j), x=find(j); return `<div class="cl-vb" data-j="${j}">${R.length?`<p class="cl-vh">${esc(S.pk)}</p>${R.map((id,i)=>`<div class="cl-vr"><label class="cl-ck"><input type="checkbox" data-pk="${id}"${p.includes(id)?' checked':''}> <span>${esc(S.video)} ${i+1}</span></label><button type="button" class="vb" data-see="${id}">▶ ${esc(S.ytSee)}</button></div>`).join('')}`:''}
     <label class="cl-vh" for="shU${j}">${esc(S.own)}</label><div class="cl-pst"><input id="shU${j}" data-u type="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc((x?x.u:VID.get(vk(k,j)))||'')}" placeholder="https://youtu.be/…"><button type="button" class="vb" data-paste>${esc(S.paste)}</button></div>
-    <a class="cl-yt" href="${esc(SHT.search(ytq(SH.rid,k,j)||f[3][j]))}" target="_blank" rel="noopener">${esc(S.find)} ↗</a><p class="sysn" data-vs role="status">${esc(vs(j))}</p></div>`; };
+    <p class="sysn" data-vs role="status">${esc(vs(j))}</p><div class="cl-own"><button type="button" class="vb" data-seeu hidden>▶ ${esc(S.ytSee)}</button></div>
+    <a class="cl-yt" href="${esc(SHT.search(ytq(SH.rid,k,j)||f[3][j]))}" target="_blank" rel="noopener">${esc(S.find)} ↗</a></div>`; };
   el.innerHTML=`<div class="cln">${head('📄',U('sheetB'))}<button type="button" class="rhb-back" id="shB">${esc(U('back'))}</button><h4 class="cl-h4">${esc(P.t)}</h4><p class="cl-i">${esc(U('sheetI'))}</p>
    <div class="rhb-ph cl-ph">${P.ph.map((p,i)=>`<button type="button" data-i="${i}" aria-selected="${i===k}" title="${esc(p[0])}">${i+1}<small>${esc(p[1])}</small></button>`).join('')}</div>
    <h4 class="cl-g">${esc(f[0])}</h4>
@@ -198,10 +201,13 @@ VIEW.sheet=el=>{ const r=R(), P=window.RHB_TX&&RHB_TX.p[SH.rid];
   const take=j=>{ if(find(j)) return find(j); const x=add(j), e=el.querySelector(`.cl-ex[data-x="${j}"]`); e.classList.add('on'); e.querySelector('[data-j]').checked=true; const o=e.querySelector('[data-vo]'); o&&o.remove(); const V=e.querySelector('.cl-vb'), y=V.getBoundingClientRect().top; V.insertAdjacentHTML('beforebegin',dose(x,j)); el.scrollTop+=V.getBoundingClientRect().top-y; wire(e.querySelector('.cl-dose')); el.querySelector('#shP').textContent=`📱 ${S.see} (${SH.it.length})`; return x; };
   const redraw=()=>keepY(()=>VIEW.sheet(el));
   el.querySelectorAll('[data-vo]').forEach(b=>b.onclick=()=>{ const q=vk(k,+b.dataset.vo); VOP.has(q)?VOP.delete(q):VOP.add(q); redraw(); const n=el.querySelector(`[data-vo="${b.dataset.vo}"]`); n&&n.focus({preventScroll:true}); });
-  el.querySelectorAll('.cl-vb').forEach(d=>{ const j=+d.dataset.j, inU=d.querySelector('[data-u]'), st=()=>{ d.querySelector('[data-vs]').textContent=vs(j); };
+  el.querySelectorAll('.cl-vb').forEach(d=>{ const j=+d.dataset.j, inU=d.querySelector('[data-u]'), st=()=>{ d.querySelector('[data-vs]').textContent=vs(j); const ok=!!SHT.video(inU.value); d.querySelector('[data-seeu]').hidden=!ok; if(!ok||d.dataset.pl!==inU.value) d.querySelectorAll('.cl-own .es-pl').forEach(y=>y.remove()); d.dataset.pl=inU.value; }; st();
     const own=t=>{ const m=t.match(/https?:\/\/\S+/i), u=m?m[0]:t.trim(); if(u) take(j); const x=find(j); if(x) x.u=u; if(!u||SHT.video(u)) VID.set(vk(k,j),u); st(); };
     inU.oninput=()=>own(inU.value);
-    d.querySelector('[data-paste]').onclick=async()=>{ let t=''; try{ t=await navigator.clipboard.readText(); }catch(e){} if(!SHT.video(t)){ inU.focus(); window.toast&&window.toast(S.pasteE); return; } inU.value=SHT.video(t).url; own(inU.value); };
+    d.querySelector('[data-paste]').onclick=async()=>{ const v=SHT.video(await clipLink()); if(v){ inU.value=v.url; own(v.url); return; }
+      // δεν πήραμε σύνδεσμο: αν το πεδίο έχει ήδη σωστό, δεν είναι λάθος· αλλιώς οδηγία κάτω από το πεδίο και όχι toast, που κρύβει ό,τι υπάρχει από κάτω
+      if(SHT.video(inU.value)) own(inU.value); else { d.querySelector('[data-vs]').textContent=S.pasteE; inU.focus(); } };
+    d.querySelector('[data-seeu]').onclick=()=>{ const h=d.querySelector('.cl-own'), o=h.querySelector('.es-pl'), v=SHT.video(inU.value); d.querySelectorAll('.es-pl').forEach(y=>y.remove()); if(!o&&v) h.append(SHT.player([[v]],'',shT)); };
     d.querySelectorAll('[data-pk]').forEach(c=>c.onchange=()=>{ PICKS.set(keys(j),[...d.querySelectorAll('[data-pk]:checked')].map(y=>y.dataset.pk)); if(c.checked) take(j); st(); });
     d.querySelectorAll('[data-see]').forEach(b=>b.onclick=()=>{ const row=b.closest('.cl-vr'), o=row.querySelector('.es-pl'); d.querySelectorAll('.es-pl').forEach(y=>y.remove()); d.querySelectorAll('[data-see]').forEach(y=>y.setAttribute('aria-expanded','false')); if(o) return; row.append(SHT.player([[SHT.yt(b.dataset.see)]],'',shT)); b.setAttribute('aria-expanded','true'); }); });
   el.querySelectorAll('.cl-eh [type=checkbox]').forEach(c=>c.onchange=()=>{ const j=+c.dataset.j; if(c.checked) { add(j); } else SH.it=SH.it.filter(x=>!(x.k===k&&x.j===j)); redraw(); const q=el.querySelector(`.cl-dose[data-j="${j}"] input`); if(q&&!matchMedia('(pointer:coarse)').matches) q.focus({preventScroll:true}); });
