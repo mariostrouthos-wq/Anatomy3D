@@ -659,3 +659,6 @@ body:has(.srres:not([hidden])) .pkrail{visibility:hidden}
 .cl-vb{border-top:1px solid var(--line);padding:10px 0}.cl-vh{display:block;margin:4px 0;font-size:14px;font-weight:600;color:var(--ink)}.cl-vr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:3px 0}.cl-vr .cl-ck{flex:1}
 .cl-vr+.cl-vh{margin-top:14px}.cl-pst{display:flex;gap:8px}.cl-pst input{flex:1;min-width:0;box-sizing:border-box;min-height:44px;padding:6px 10px;border:1px solid var(--line-strong);border-radius:9px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}.cl-yt{display:inline-flex;align-items:center;min-height:44px}
 .cl-own{margin:6px 0}
+.cl-mn{flex:1;min-width:0;box-sizing:border-box;min-height:44px;padding:6px 10px;border:1px solid var(--line-strong);border-radius:9px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;font-weight:600}.cl-eh:has(.cl-mn) .cl-ck{flex:none}
+.cl-add{width:100%;min-height:48px;justify-content:center;margin:8px 0}.cl-del{min-height:44px;padding:0;border:0;background:none;color:var(--muted);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.cl-eh .cl-hx{min-width:44px;padding:0;justify-content:center;background:none;border-color:transparent;color:var(--muted)}
