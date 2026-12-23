@@ -16,6 +16,7 @@ const v3=a=>new THREE.Vector3(a[0],a[1],a[2]);
 
 /* ================= 0. Φόρτωση του ανατομικού μοντέλου (BodyParts3D) ================= */
 loadEl.textContent=tx('ld1');
+const BOOT_URL={q:location.search,h:window.__deep||location.hash}; // όπως άνοιξε η σελίδα (το # αλλάζει μόλις διαλεχτεί η πρώτη ρίζα)
 const META=await (await fetch('anatomy.json')).json();
 async function fetchProgress(url,label){ const r=await fetch(url); if(!r.ok) throw new Error(url+' '+r.status); const tot=+r.headers.get('content-length')||0; if(!r.body||!tot||!label) return new Uint8Array(await r.arrayBuffer());
   const rd=r.body.getReader(), parts=[]; let got=0; for(;;){ const {done,value}=await rd.read(); if(done) break; parts.push(value); got+=value.length; loadEl.textContent=label+' '+Math.min(99,Math.round(got/tot*100))+'%'; }
@@ -3801,10 +3802,11 @@ fsLbl();
 /* ================= 13θ. Έκδοση Pro: τι μένει δωρεάν, τι κλειδώνει, αγορά ================= */
 // Δωρεάν: όλη η ανατομία (3D, μύες, νεύρα, ρίζες, οστά, σύνδεσμοι, χάρτες, εύρος κίνησης).
 // Pro: αποκατάσταση, κλινικά τεστ, εντοπισμός βλάβης, εξάσκηση (βλάβες, περιστατικά, κουίζ, ακρόαση), βοηθός 🤖 (όριο στον server).
-// Αγορές μόνο μέσα στην εφαρμογή (Google Play / App Store) μέσω RevenueCat (Capacitor).
-// Ιστοσελίδα: webFree:true = όλα ανοιχτά (ως την κυκλοφορία στα καταστήματα). Με false η ιστοσελίδα έχει την ίδια δωρεάν έκδοση και δείχνει τα καταστήματα.
+// Εφαρμογή κινητού: αγορές μέσω RevenueCat (Google Play / App Store).
+// Ιστοσελίδα: πληρωμή με κάρτα (Viva / Revolut) στον server PRO_CFG.pay, βλ. WEB πιο κάτω. webFree:true = όλα ανοιχτά για όλους, χωρίς πληρωμή.
 // ?free=1 στη διεύθυνση δείχνει τη δωρεάν έκδοση για δοκιμή.
-const PRO_CFG={ webFree:true, rcApple:'appl_rkmwxAdxnglVoKygjrOYpLSHbcF', rcGoogle:'goog_socSyVKaXPsXmWaxsMJXXeEqpdV', ent:'pro', year:'19,99 €', life:'49,99 €',
+const PRO_CFG={ webFree:false, pay:'https://fitnutriplans-api.mariostrouthos.workers.dev', webTerms:'terms.html', rcApple:'appl_rkmwxAdxnglVoKygjrOYpLSHbcF', rcGoogle:'goog_socSyVKaXPsXmWaxsMJXXeEqpdV', ent:'pro', month:'9 €', year:'49 €', // το «για πάντα» δεν πωλείται πια (23/12/2026)· όποιος το έχει, το κρατά
+ 
   ios:'https://apps.apple.com/app/id6840547473', play:'', terms:'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/', privacy:'privacy.html',
   freeLes:new Set(['n:rad','r:C5','r:L5']), freeCases:3, freeQuiz:10,
   freeTst:new Set(['spur','slr','lach','neer','phal','thomp']), freeRhb:new Set(['neckpain','lbp','ank']),
@@ -3812,7 +3814,7 @@ const PRO_CFG={ webFree:true, rcApple:'appl_rkmwxAdxnglVoKygjrOYpLSHbcF', rcGoog
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 // Χωρίς bundler: το πρόσθετο RevenueCat φτάνει από τη γέφυρα του Capacitor (registerPlugin), με το ίδιο όνομα «Purchases».
 const RC=NATIVE?((window.Capacitor.Plugins&&window.Capacitor.Plugins.Purchases)||(window.Capacitor.registerPlugin&&window.Capacitor.registerPlugin('Purchases'))||null):null;
-let PROON=LS.get('v3dPro')==='1', PKG={year:null,life:null};
+let PROON=NATIVE&&LS.get('v3dPro')==='1', PKG={month:null,year:null};
 const FREEDEMO=/[?&]free=1\b/.test(location.search);
 const isPro=()=>PROON||(!NATIVE&&PRO_CFG.webFree&&!FREEDEMO);
 window.__rhbLock=id=>!isPro()&&!PRO_CFG.freeRhb.has(id);
@@ -3823,8 +3825,58 @@ function proActive(ci){ try{ return !!(ci&&ci.entitlements&&ci.entitlements.acti
 async function proInit(){ if(!RC) return; const key=window.Capacitor.getPlatform()==='ios'?PRO_CFG.rcApple:PRO_CFG.rcGoogle; if(!key) return;
   try{ await RC.configure({apiKey:key}); const r=await RC.getCustomerInfo(); proSet(proActive(r.customerInfo||r));
     const o=await RC.getOfferings(); const cur=o&&(o.current||(o.all&&Object.values(o.all)[0]));
-    (cur&&cur.availablePackages||[]).forEach(k=>{ if(k.packageType==='ANNUAL') PKG.year=k; else if(k.packageType==='LIFETIME') PKG.life=k; }); }catch(e){ console.warn('pro',e); } }
+    (cur&&cur.availablePackages||[]).forEach(k=>{ if(k.packageType==='MONTHLY') PKG.month=k; else if(k.packageType==='ANNUAL') PKG.year=k; }); }catch(e){ console.warn('pro',e); } }
 proInit();
+/* Αγορά στην ιστοσελίδα: σύνδεση με κωδικό στο email, μία πληρωμή με κάρτα (1 μήνας ή 1 χρόνος, χωρίς αυτόματη ανανέωση).
+   Στη συσκευή μένουν το κλειδί σύνδεσης και ως πότε ισχύει το Pro, ώστε να δουλεύει και χωρίς ίντερνετ. */
+const WEB=(()=>{ if(NATIVE||PRO_CFG.webFree||!PRO_CFG.pay) return null;
+  const el=LANG==='el', W=el?{ one:'Μία πληρωμή, χωρίς αυτόματη ανανέωση', mail:'Το email σου', send:'Στείλε μου κωδικό', code:'Ο 6ψήφιος κωδικός από το email', ok:'Σύνδεση', pay:'Πλήρωσε με {0}', who:'Σύνδεση ως {0}', out:'Αποσύνδεση', have:'Αγόρασες ήδη; Βάλε το ίδιο email και το Pro ανοίγει.', chk:'Ελέγχω την πληρωμή…', net:'Δεν υπάρχει σύνδεση με τον server. Δοκίμασε ξανά.', bad:'Ο κωδικός δεν είναι σωστός ή έληξε.', lim:'Πολλές προσπάθειες. Δοκίμασε αργότερα.', em:'Γράψε ένα σωστό email.', sent:'Σου στείλαμε κωδικό. Δες και στα ανεπιθύμητα.', no:'Η πληρωμή δεν ολοκληρώθηκε. Αν χρεώθηκες, άνοιξε ξανά αυτή την καρτέλα σε λίγα λεπτά.', till:'Ισχύει έως {0}', ever:'Ισχύει για πάντα', m:'1 μήνας', y:'1 χρόνος', l:'Για πάντα', leg:'Πωλητής: BIOAPHRODITE LIMITED, Λεμεσός. Ισχύει για την ιστοσελίδα, σε όποιον browser συνδεθείς.', soon:'Η πληρωμή με κάρτα δεν είναι διαθέσιμη αυτή τη στιγμή.', add:'Πρόσθεσε χρόνο' }
+    :{ one:'One payment, no automatic renewal', mail:'Your email', send:'Send me a code', code:'The 6-digit code from the email', ok:'Sign in', pay:'Pay with {0}', who:'Signed in as {0}', out:'Sign out', have:'Already bought it? Use the same email and Pro opens.', chk:'Checking the payment…', net:'Could not reach the server. Try again.', bad:'The code is wrong or has expired.', lim:'Too many tries. Try again later.', em:'Enter a valid email.', sent:'We sent you a code. Check your spam folder too.', no:'The payment was not completed. If you were charged, open this card again in a few minutes.', till:'Valid until {0}', ever:'Valid forever', m:'1 month', y:'1 year', l:'Forever', leg:'Sold by BIOAPHRODITE LIMITED, Limassol, Cyprus. Valid on the website, in any browser you sign in to.', soon:'Card payment is not available right now.', add:'Add more time' };
+  let R={}; try{ R=JSON.parse(LS.get('v3dWeb')||'{}')||{}; }catch(e){}
+  let plan='y', S=null, mail='', sent=false;
+  const f=(t,x)=>t.replace('{0}',x), NAMES={viva:'Viva Wallet',rev:'Revolut'};
+  const live=()=>!!R.life||(R.until||0)>Date.now();
+  const save=()=>{ LS.set('v3dWeb',JSON.stringify(R)); PROON=live(); proUi(); };
+  const call=async(p,body)=>{ const h={}, tok=R.tok; if(body) h['content-type']='application/json'; if(R.tok) h.authorization='Bearer '+R.tok;
+    const r=await fetch(PRO_CFG.pay+p,{method:body?'POST':'GET',headers:h,body:body?JSON.stringify(body):undefined}); const j=await r.json().catch(()=>({}));
+    if(r.status===401&&tok&&tok===R.tok){ R={}; S=null; save(); } return {ok:r.ok,s:r.status,j,tok}; };
+  const take=({j,tok})=>{ if(tok!==R.tok) return; S=j; // αποσυνδέθηκε στο μεταξύ: η παλιά απάντηση δεν ισχύει
+    R.life=!!j.life; R.until=j.until||0; save(); };
+  const sync=async()=>{ if(!R.tok) return; try{ const r=await call('/a3d'); if(r.ok) take(r); }catch(e){} };
+  const money=c=>{ try{ return new Intl.NumberFormat(LANG,{style:'currency',currency:(S&&S.price.currency)||'EUR'}).format(c/100); }catch(e){ return (c/100).toFixed(2)+' €'; } };
+  const LOCAL={m:PRO_CFG.month,y:PRO_CFG.year}, price=k=>S?S.price[k]&&money(S.price[k]):LOCAL[k];
+  function html(){
+    if(/github\.io$/.test(location.hostname)) return `<p class="pw-t"><a href="https://anatomy3d-ultimate.pages.dev/">${el?'Το Pro αγοράζεται στο':'Buy Pro at'} anatomy3d-ultimate.pages.dev</a></p>`; // ο server δέχεται πληρωμές μόνο από εκεί
+    const opt=k=>`<button type="button" class="pw-buy${plan===k?'':' alt'}" data-w="${k}" aria-pressed="${plan===k}"><b>${esc(W[k])} · ${esc(price(k))}</b><span>${esc(W.one)}</span></button>`;
+    if(R.life) return `<p class="pw-t">${esc(W.ever)} · ${esc(f(W.who,R.mail||''))}</p><button type="button" class="pw-r" data-a="out">${esc(W.out)}</button>`;
+    const top=live()?`<p class="pw-t">${esc(f(W.till,new Date(R.until).toLocaleDateString(LANG)))}. ${esc(W.add)}:</p>`:'';
+    const form=!R.tok?(sent?`<label class="pw-f"><span>${esc(W.code)}</span><input id="pwC" inputmode="numeric" autocomplete="one-time-code" maxlength="7"></label><button type="button" class="pw-go" data-a="verify">${esc(W.ok)}</button>`
+        :`<label class="pw-f"><span>${esc(W.mail)}</span><input id="pwE" type="email" autocomplete="email" value="${esc(mail)}"></label><button type="button" class="pw-go" data-a="send">${esc(W.send)}</button><p class="pw-t">${esc(W.have)}</p>`)
+      :`${S&&!S.providers.length?`<p class="pw-t">${esc(W.soon)}</p>`:((S&&S.providers)||[]).map(p=>`<button type="button" class="pw-go" data-p="${p}">💳 ${esc(f(W.pay,NAMES[p]))} · ${esc(price(plan))}</button>`).join('')}
+        <p class="pw-t">${esc(f(W.who,R.mail||''))} · <button type="button" class="pw-r" data-a="out">${esc(W.out)}</button></p>`;
+    return top+['y','m'].filter(price).map(opt).join('')+form+`<p class="pw-t">${esc(W.leg)}</p><p class="pw-lg"><a href="${esc(PRO_CFG.webTerms)}" target="_blank" rel="noopener">${esc(tx('proTermsL'))}</a> · <a href="${esc(PRO_CFG.privacy)}" target="_blank" rel="noopener">${esc(tx('proPrivL'))}</a></p>`; }
+  function mount(box,msg,done){ const was=live(), draw=()=>{ box.innerHTML=html(); bind(); };
+    const run=async(b,fn)=>{ if(b.disabled) return; b.disabled=true; msg('…'); try{ await fn(); }catch(e){ msg(W.net); } b.disabled=false; };
+    const bind=()=>{ box.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{ const e=box.querySelector('#pwE'); if(e) mail=e.value; plan=b.dataset.w; draw(); });
+      box.querySelectorAll('input').forEach(i=>i.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); box.querySelector('.pw-go').click(); } });
+      box.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>run(b,async()=>{ const r=await call('/a3d/buy',{p:b.dataset.p,plan}); if(r.ok&&r.j.url){ location.href=r.j.url; return; } if(r.s===401) draw(); msg(W.net); }));
+      box.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>run(b,async()=>{ const a=b.dataset.a;
+        if(a==='send'){ mail=box.querySelector('#pwE').value.trim(); const r=await call('/auth/start',{email:mail,lang:LANG}); if(r.ok){ sent=true; draw(); msg(W.sent); box.querySelector('#pwC').focus(); } else msg(r.s===400?W.em:r.s===429?W.lim:W.net); }
+        else if(a==='verify'){ const r=await call('/auth/verify',{email:mail,code:box.querySelector('#pwC').value}); if(!r.ok){ msg(r.s===429?W.lim:r.s===400?W.bad:W.net); return; } R={tok:r.j.token,mail:r.j.email}; sent=false; save(); await sync(); msg(''); if(live()&&!was) done(); else draw(); }
+        else { await call('/auth/logout',{}).catch(()=>{}); R={}; S=null; sent=false; save(); draw(); msg(''); } })); };
+    draw(); if(R.tok) sync().then(()=>{ if(!box.isConnected) return; if(live()&&!was) done(); else draw(); }); }
+  // Επιστροφή από Viva (?vp=1&t=…&s=…) ή Revolut (#pro-paid)
+  function back(){ const q=new URLSearchParams(BOOT_URL.q), v=q.get('vp')==='1', h=/^#pro-paid/.test(BOOT_URL.h); if(!v&&!h) return false;
+    history.replaceState(null,'',location.pathname+(h&&/^#pro-paid/.test(location.hash)?'':location.hash));
+    // Δικό του μήνυμα πάνω από όλα: το πάνελ ξαναζωγραφίζεται όσο φορτώνει η εφαρμογή
+    const n=document.createElement('div'); n.className='pw-note'; n.setAttribute('role','status'); n.innerHTML='<span></span><button type="button" aria-label="OK">✕</button>'; n.lastChild.onclick=()=>n.remove(); const say=t=>{ n.firstChild.textContent=t; }; document.body.appendChild(n); say(W.chk);
+    const go=async()=>{ let ok=false; for(let i=0;i<4&&!ok;i++){ if(i) await new Promise(r=>setTimeout(r,2500));
+        try{ const r=v&&q.get('t')?await call('/a3d/viva',{t:q.get('t'),s:q.get('s')||''}):await call('/a3d/check',{}); if(r.ok){ take(r); ok=r.j.pro; } }catch(e){} }
+      say(ok?tx('proOk'):W.no); if(ok) setTimeout(()=>n.remove(),12000); };
+    go(); return true; }
+  PROON=live();
+  return {mount,sync,back}; })();
+if(WEB){ proUi(); if(!WEB.back()) WEB.sync(); }
 // Βαθμολογία στο App Store: μόνο στην εφαρμογή iOS/Android, μετά από ≥3 διαφορετικές μέρες χρήσης και ≥4 ανοίγματα,
 // αφού ο χρήστης δουλέψει ≥90 δ. σε αυτό το άνοιγμα, το πολύ μία φορά ανά 120 μέρες. Το πότε θα φανεί το αποφασίζει η Apple (έως 3 φορές τον χρόνο).
 // Store rating prompt (native only): ≥3 distinct days, ≥4 launches, ≥90 s into this session, at most once per 120 days.
@@ -3844,19 +3896,20 @@ function freeUse(k,add){ let u={}; try{ u=JSON.parse(LS.get('v3dFree')||'{}'); }
 let pwBack=null;
 function paywall(why){ if(ROM) romExit(); if(LES) lesExit(); if(typeof rhbOff==='function') rhbOff(); if(PRN){ PRN=false; prnBtn.setAttribute('aria-pressed','false'); }
   document.querySelectorAll('dialog[open]').forEach(d=>d.close());
-  const el=document.getElementById('detail'), L=tx('proList'), have=isPro(), canBuy=!have&&!!RC&&!!(PKG.year||PKG.life);
-  const py=PKG.year&&PKG.year.product?PKG.year.product.priceString:PRO_CFG.year, pl=PKG.life&&PKG.life.product?PKG.life.product.priceString:PRO_CFG.life;
+  const el=document.getElementById('detail'), L=tx('proList'), have=isPro(), canBuy=!have&&!!RC&&!!(PKG.month||PKG.year);
+  const cost=k=>PKG[k]&&PKG[k].product?PKG[k].product.priceString:PRO_CFG[k];
   const store=[PRO_CFG.ios&&`<a class="pw-st" href="${esc(PRO_CFG.ios)}" target="_blank" rel="noopener"> App Store</a>`,PRO_CFG.play&&`<a class="pw-st" href="${esc(PRO_CFG.play)}" target="_blank" rel="noopener">▶ Google Play</a>`].filter(Boolean).join('');
   const legal=`<p class="pw-lg"><a href="${esc(PRO_CFG.terms)}" target="_blank" rel="noopener">${esc(tx('proTermsL'))}</a> · <a href="${esc(PRO_CFG.privacy)}" target="_blank" rel="noopener">${esc(tx('proPrivL'))}</a></p>`;
   el.innerHTML=`<div class="pw"><div class="pw-h"><span class="pw-b">PRO</span><h2>${esc(tx('proT'))}</h2><button class="vb" id="pwX" type="button" aria-label="${esc(tx('proLater'))}">✕</button></div>
    ${have?`<p class="pw-ok">✓ ${esc(tx('proHave'))}</p>`:why?`<p class="pw-why">🔒 ${esc(tx('proWhy')[why]||'')}</p>`:''}
    <ul class="pw-l">${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
    <p class="pw-free">🎁 ${esc(tx('proFree'))}</p>
-   ${have?(RC?`<button class="pw-r" type="button" id="pwR">${esc(tx('proRestore'))}</button>`:'')
-   :canBuy?`<button class="pw-buy" type="button" data-p="year"><b>${esc(tx('proYear',py))}</b><span>${esc(tx('proTrial'))}</span></button>
-   <button class="pw-buy alt" type="button" data-p="life"><i class="pw-tag">${esc(tx('proBest'))}</i><b>${esc(tx('proLife',pl))}</b><span>${esc(tx('proLifeSub'))}</span></button>
+   ${have&&WEB?'<div class="pw-web" id="pwWeb"></div>':have?(RC?`<button class="pw-r" type="button" id="pwR">${esc(tx('proRestore'))}</button>`:'')
+   :WEB?'<div class="pw-web" id="pwWeb"></div>'
+   :canBuy?`${PKG.year?`<button class="pw-buy" type="button" data-p="year"><i class="pw-tag">${esc(tx('proBest'))}</i><b>${esc(tx('proYear',cost('year')))}</b><span>${esc(tx('proTrial'))}</span></button>`:''}
+   ${PKG.month?`<button class="pw-buy alt" type="button" data-p="month"><b>${esc(tx('proMonth',cost('month')))}</b></button>`:''}
    <p class="pw-t">${esc(tx('proTerms'))}</p><button class="pw-r" type="button" id="pwR">${esc(tx('proRestore'))}</button>${legal}`
-   :`<div class="pw-p"><div><b>${esc(tx('proYear',PRO_CFG.year))}</b> · ${esc(tx('proTrial'))}</div><div><b>${esc(tx('proLife',PRO_CFG.life))}</b> · ${esc(tx('proLifeSub'))}</div></div>
+   :`<div class="pw-p"><div><b>${esc(tx('proYear',PRO_CFG.year))}</b> · ${esc(tx('proTrial'))}</div><div><b>${esc(tx('proMonth',PRO_CFG.month))}</b></div></div>
    <p class="pw-t">${esc(tx(NATIVE?'proSoon':'proWeb'))}</p>${store?`<div class="pw-sts">${store}</div>`:''}`}
    <button class="pw-later" type="button" id="pwL">${esc(tx(have?'mrClose':'proLater'))}</button>
    <p class="pw-msg" id="pwMsg" aria-live="polite"></p></div>`;
@@ -3864,7 +3917,8 @@ function paywall(why){ if(ROM) romExit(); if(LES) lesExit(); if(typeof rhbOff===
   const close=()=>{ const c=window.currentRoot(); if(c) select(c); };
   el.querySelector('#pwX').onclick=close; el.querySelector('#pwL').onclick=close;
   const msg=t=>{ const m=el.querySelector('#pwMsg'); m.textContent=t; if(t) m.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'}); };
-  el.querySelectorAll('.pw-buy').forEach(b=>b.onclick=async()=>{ const k=PKG[b.dataset.p]; if(!k) return; b.disabled=true;
+  if(WEB){ const w=el.querySelector('#pwWeb'); if(w) WEB.mount(w,msg,()=>{ paywall(''); const m=document.getElementById('pwMsg'); if(m) m.textContent=tx('proOk'); }); }
+  else el.querySelectorAll('.pw-buy').forEach(b=>b.onclick=async()=>{ const k=PKG[b.dataset.p]; if(!k) return; b.disabled=true;
     try{ const r=await RC.purchasePackage({aPackage:k}); proSet(proActive(r.customerInfo||r)); msg(tx(isPro()?'proOk':'proErr')); if(isPro()) setTimeout(close,1500); }
     catch(e){ msg(e&&(e.userCancelled||e.code==='1')?'':tx('proErr')); } b.disabled=false; });
   const rb=el.querySelector('#pwR'); if(rb) rb.onclick=async()=>{ rb.disabled=true; msg('…'); try{ const r=await RC.restorePurchases(); proSet(proActive(r.customerInfo||r)); msg(tx(isPro()?'proOk':'proNone')); if(isPro()) setTimeout(close,1500); }catch(e){ msg(tx('proErr')); } rb.disabled=false; };

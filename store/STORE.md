@@ -87,10 +87,12 @@
 
 | Προϊόν | Τύπος | Τιμή | Product ID (ίδιο στα δύο καταστήματα) |
 |---|---|---|---|
-| Ετήσια συνδρομή | Αυτόματα ανανεούμενη συνδρομή, 7 μέρες δωρεάν δοκιμή | 19,99 € | `pro_yearly` |
-| Εφάπαξ «για πάντα» | Μη αναλώσιμη αγορά (non-consumable) | 49,99 € | `pro_lifetime` |
+| Ετήσια συνδρομή | Αυτόματα ανανεούμενη συνδρομή, 7 μέρες δωρεάν δοκιμή | 49 € | `pro_yearly` |
+| Μηνιαία συνδρομή | Αυτόματα ανανεούμενη συνδρομή | 9 € | `pro_monthly` |
 
-RevenueCat: entitlement `pro`, offering `default` με τα πακέτα **Annual** (`pro_yearly`) και **Lifetime** (`pro_lifetime`).
+Οι τιμές ισχύουν από 23/12/2026 (πριν: 19,99 € τον χρόνο, 49,99 € για πάντα). Το `pro_lifetime` δεν πωλείται πια· μένει συνδεδεμένο στο entitlement `pro` για όσους το αγόρασαν.
+
+RevenueCat: entitlement `pro`, offering `default` με τα πακέτα **Annual** (`pro_yearly`) και **Monthly** (`pro_monthly`).
 
 ### Τι είναι δωρεάν και τι Pro
 
@@ -112,9 +114,9 @@ RevenueCat: entitlement `pro`, offering `default` με τα πακέτα **Annua
 
 ### Η ιστοσελίδα (Cloudflare Pages: https://anatomy3d-ultimate.pages.dev)
 
-- **Ως την κυκλοφορία στα καταστήματα:** μένει ανοιχτή σε όλους (`webFree:true`), για να μη χάσουν τίποτα όσοι τη χρησιμοποιούν ήδη.
-- **Από την ημέρα που βγαίνει η εφαρμογή:** αλλάζουμε σε `webFree:false`. Η ιστοσελίδα έχει τότε την ίδια δωρεάν έκδοση με την εφαρμογή, και το paywall δείχνει κουμπιά για App Store και Google Play (`PRO_CFG.ios`, `PRO_CFG.play`: βάζω τους συνδέσμους μόλις υπάρχουν). Αλλιώς κανείς δεν θα είχε λόγο να αγοράσει Pro.
-- Αγορές στην ιστοσελίδα δεν γίνονται, και μια αγορά στο κινητό δεν ξεκλειδώνει την ιστοσελίδα (δεν έχουμε λογαριασμούς χρηστών).
+- **Ως τον Δεκέμβριο 2026** η ιστοσελίδα ήταν ανοιχτή σε όλους (`webFree:true`).
+- **Από την έκδοση 118** (`webFree:false`): ίδια δωρεάν έκδοση με το κινητό, και το Pro πωλείται με κάρτα (Viva / Revolut), μία πληρωμή, στον server του Fit&NutriPlans (`server/src/a3d.js`, `PRO_CFG.pay`). Οι εφαρμογές κινητού συνεχίζουν με RevenueCat.
+- Μια αγορά στο κινητό δεν ξεκλειδώνει την ιστοσελίδα, ούτε το αντίστροφο.
 - Για δοκιμή: πρόσθεσε `?free=1` στη διεύθυνση και βλέπεις τη δωρεάν έκδοση ακόμα και τώρα.
 
 ### Τι κάνεις εσύ, με τη σειρά
@@ -132,17 +134,17 @@ RevenueCat: entitlement `pro`, offering `default` με τα πακέτα **Annua
 - Τον ΦΠΑ των πωλήσεων στην ΕΕ τον εισπράττουν και τον αποδίδουν τα ίδια τα καταστήματα. Τα έσοδα όμως τα δηλώνεις εσύ στη φορολογική σου δήλωση· ρώτα λογιστή αν χρειάζεσαι εγγραφή ως αυτοαπασχολούμενος.
 
 **4. Τα προϊόντα στα καταστήματα** (θέλουν πρώτα ανεβασμένο ένα build με το πρόσθετο αγορών, έστω σε εσωτερική δοκιμή):
-- **App Store Connect → η εφαρμογή → Monetization → Subscriptions:** φτιάξε Subscription Group με όνομα `Pro`, και μέσα συνδρομή με Product ID `pro_yearly`, διάρκεια 1 year, τιμή 19,99 €, **Introductory Offer: Free, 1 week**. Μετά **In-App Purchases → +**, τύπος **Non-Consumable**, Product ID `pro_lifetime`, τιμή 49,99 €. Σε καθένα βάλε όνομα και περιγραφή (ελληνικά και αγγλικά) και ένα στιγμιότυπο του paywall για τον έλεγχο.
+- **App Store Connect → η εφαρμογή → Monetization → Subscriptions:** φτιάξε Subscription Group με όνομα `Pro`, και μέσα συνδρομή με Product ID `pro_yearly`, διάρκεια 1 year, τιμή 49 €, **Introductory Offer: Free, 1 week**. Στο ίδιο group, δεύτερη συνδρομή με Product ID `pro_monthly`, διάρκεια 1 month, τιμή 9 €. Σε καθένα βάλε όνομα και περιγραφή (ελληνικά και αγγλικά) και ένα στιγμιότυπο του paywall για τον έλεγχο.
 - **Play Console → η εφαρμογή → Monetize with Play → Products:**
-  - **Subscriptions → Create subscription:** Product ID `pro_yearly`, base plan ID `yearly`, αυτόματη ανανέωση κάθε 1 χρόνο, 19,99 €. Πρόσθεσε **offer** με ID `trial7`: free trial 7 ημερών, για νέους πελάτες.
-  - **In-app products → Create product:** Product ID `pro_lifetime`, 49,99 €.
+  - **Subscriptions → Create subscription:** Product ID `pro_yearly`, base plan ID `yearly`, αυτόματη ανανέωση κάθε 1 χρόνο, 49 €. Πρόσθεσε **offer** με ID `trial7`: free trial 7 ημερών, για νέους πελάτες.
+  - **Subscriptions → Create subscription:** Product ID `pro_monthly`, base plan ID `monthly`, αυτόματη ανανέωση κάθε 1 μήνα, 9 €.
   - Ενεργοποίησε (Activate) και τα δύο.
 
 **5. RevenueCat** (https://www.revenuecat.com, δωρεάν ως 2.500 $ έσοδα τον μήνα):
 - Νέο project «3D Anatomy Ultimate». Πρόσθεσε δύο apps: **App Store** (Bundle ID `com.mariostrouthos.anatomy3d`, με το In-App Purchase Key από το App Store Connect → Users and Access → Integrations) και **Play Store** (package `com.mariostrouthos.anatomy3d`, με το JSON κλειδί service account από το Google Cloud, όπως δείχνει ο οδηγός της RevenueCat).
-- **Products:** εισήγαγε τα `pro_yearly` και `pro_lifetime` και από τα δύο καταστήματα.
+- **Products:** εισήγαγε τα `pro_yearly` και `pro_monthly` και από τα δύο καταστήματα.
 - **Entitlements → New:** identifier `pro`, και σύνδεσε σε αυτό και τα τέσσερα προϊόντα.
-- **Offerings → New:** identifier `default` (Current), πακέτα **Annual** → `pro_yearly` και **Lifetime** → `pro_lifetime`.
+- **Offerings → New:** identifier `default` (Current), πακέτα **Annual** → `pro_yearly` και **Monthly** → `pro_monthly`.
 - **API keys:** αντέγραψε τα δύο **public** κλειδιά: της Apple (αρχίζει με `appl_`) και της Google (αρχίζει με `goog_`). **Στείλε μου τα δύο αυτά κλειδιά** και τα βάζω στο `PRO_CFG` (`rcApple`, `rcGoogle`). Δεν είναι μυστικά· είναι φτιαγμένα για να μπαίνουν μέσα στην εφαρμογή. **Μη μου στείλεις** τα secret κλειδιά (`sk_…`) ή το JSON του service account.
 
 **6. Προμήθεια 15% αντί για 30%.**
