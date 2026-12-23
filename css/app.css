@@ -654,3 +654,7 @@ body.mob #pwX{display:none}
 /* φύλλο ασκήσεων: πάντα λευκό χαρτί, για εκτύπωση */
 body:has(.srres:not([hidden])) .pkrail{visibility:hidden}
 .cl-vid{grid-column:1/-1}.cl-qr{display:grid;justify-items:center;gap:8px;text-align:center}.cl-lng{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}.cl-lng select{min-height:44px;font-size:16px}
+/* επιλογή βίντεο στο φύλλο ασκήσεων */
+.cl-eh{display:flex;align-items:center;gap:8px}.cl-eh .cl-ck{flex:1;min-width:0}.cl-eh .vb,.cl-vr .vb,.cl-pst .vb{flex:none;min-height:44px}
+.cl-vb{border-top:1px solid var(--line);padding:10px 0}.cl-vh{display:block;margin:4px 0;font-size:14px;font-weight:600;color:var(--ink)}.cl-vr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:3px 0}.cl-vr .cl-ck{flex:1}
+.cl-vr+.cl-vh{margin-top:14px}.cl-pst{display:flex;gap:8px}.cl-pst input{flex:1;min-width:0;box-sizing:border-box;min-height:44px;padding:6px 10px;border:1px solid var(--line-strong);border-radius:9px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}.cl-yt{display:inline-flex;align-items:center;min-height:44px}

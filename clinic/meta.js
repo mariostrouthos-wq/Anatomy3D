@@ -140,6 +140,7 @@ A:[
  ['acd','neck',['b:fifth cervical vertebra; b:sixth cervical vertebra','m:Πλατύσμας; m:Στερνοκλειδομαστοειδής','m:Στερνοκλειδομαστοειδής; o:Κοινή καρωτίδα; o:Οισοφάγος; o:Τραχεία','m:Μακρός τραχήλου – κάθετη μοίρα; b:fifth cervical vertebra; b:sixth cervical vertebra'],['o:Τραχεία; o:Οισοφάγος; b:sixth cervical vertebra','o:Οισοφάγος; b:fifth cervical vertebra','o:Κοινή καρωτίδα; o:Έσω σφαγίτιδα φλέβα','m:Μακρός τραχήλου – κάθετη μοίρα; b:fifth cervical vertebra'],['aoAcd','gray']]
 ],
 S:/*S*/{
+ "nprs":["Williamson A, Hoggart B. Pain: a review of three commonly used pain rating scales. J Clin Nurs 2005;14(7):798-804", "https://pubmed.ncbi.nlm.nih.gov/16000093/"],
  "abduljabbar16":["Abduljabbar FH et al. Bilateral simultaneous quadriceps tendon rupture: case report and review of the literature. Case Rep Orthop 2016;2016:4713137", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5093266/"],
  "abrams":["Abrams R, Akbarnia H. Shoulder dislocations overview. StatPearls, NCBI Bookshelf", "https://www.ncbi.nlm.nih.gov/books/NBK459125/"],
  "aoAcd":["AO Surgery Reference. Subaxial cervical spine: anterior approach", "https://surgeryreference.aofoundation.org/spine/trauma/subaxial-cervical/approach/anterior-approach-to-the-cervical-spine"],

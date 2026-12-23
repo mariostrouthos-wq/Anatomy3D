@@ -3,7 +3,7 @@
    Δεδομένα: clinic/meta.js (δομές, σύνδεσμοι, πηγές) και clinic/<γλώσσα>.js (κείμενα· ό,τι λείπει έρχεται από τα αγγλικά).
    Το 3D το χειρίζεται η γέφυρα window.__ref του js/app.js. Δεν ζητούνται ούτε αποθηκεύονται στοιχεία ασθενών. */
 (function(){
-const V=4, HAVE=['el','en','es','fr','de','it','pt','ru','tr','ar','zh'];
+const V=5, HAVE=['el','en','es','fr','de','it','pt','ru','tr','ar','zh'];
 const LANG=String(window.LANG||document.documentElement.lang||'el').slice(0,2);
 const R=()=>window.__ref, D=()=>document.getElementById('detail');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -47,7 +47,9 @@ window.clnSources=()=>load().then(()=>[...new Map(Object.keys(M.S).map(srcOf).ma
 // ---- πλαίσιο ----
 const FREE={prob:['sh'],appr:['dp'],mcase:['c_rad','c_scaph','c_acl'],osce:['sh']};
 const locked=(k,id)=>{ try{ return !R().isPro()&&!FREE[k].includes(id); }catch(e){ return false; } };
-function off(){ if(!ON) return; stopT(); ON=null; if(cur3){ cur3=null; try{ R().clear(); }catch(e){} } }
+// το φύλλο θέλει χώρο: στο κινητό ανοίγει σε όλη την οθόνη και το πάνελ ξαναμικραίνει όταν φύγει
+let tall=false; const room=on=>{ if(on===tall) return; tall=on; window.detFull&&window.detFull(on); };
+function off(){ if(!ON) return; room(false); stopT(); ON=null; if(cur3){ cur3=null; try{ R().clear(); }catch(e){} } }
 window.clnOff=off;
 function exit(){ off(); try{ R().setHash(''); }catch(e){} const d=D(); if(d&&d.querySelector('.cln')) d.innerHTML=''; R().view(); }
 const head=(ic,t)=>`<div class="les-h"><h3>${ic} ${esc(t)}</h3><button type="button" class="nb" data-x="1" aria-label="${esc(U('close'))}">✕</button></div>`;
@@ -58,6 +60,7 @@ const VIEW={};
 function show(k,id){ const r=R(); if(!r){ setTimeout(()=>show(k,id),300); return; }
   stopT(); const same=ON&&ON.k===k&&ON.id===id; r.prep(); ON={k,id:id||null}; r.setHash(k+(id?'='+id:'')); const el=D(); if(!el) return;
   if(!TX){ el.innerHTML='<div class="cln"><p class="sysn">…</p></div>'; load().then(()=>{ if(ON&&ON.k===k) show(k,id); }).catch(()=>{ el.innerHTML='<div class="cln"><p class="sysn">⚠️</p></div>'; }); return; }
+  if(k!=='sheet') room(false);
   let need=0; if(!window.STX&&!show.st){ show.st=1; need++; r.stLoad(()=>again(k,id)); } if(!window.RHB_TX&&!show.rh){ show.rh=1; need++; r.rhbLoad(()=>again(k,id)); }
   VIEW[k](el,id||null); if(!same) el.scrollTop=0; if(window.tabSync) window.tabSync(); }
 // όταν φορτώσουν τα ονόματα τεστ και πρωτοκόλλων, ξαναγράφονται μόνο τα κουμπιά τους
@@ -157,38 +160,61 @@ VIEW.appr=(el,id)=>{ if(id&&id.startsWith('reg:')){ AP.reg=id.slice(4); id=null;
 // ================= 2. Φύλλο ασκήσεων για τον ασθενή =================
 /* Ο σύνδεσμος περιέχει μόνο τις ασκήσεις και τη δόση, μετά το «#» (δεν στέλνεται σε διακομιστή). Κανένα στοιχείο ασθενή. */
 const SH={rid:null,k:0,it:[],note:'',reg:''};
-window.clnSheet=(rid,k)=>{ if(SH.rid!==rid){ SH.rid=rid; SH.it=[]; SH.note=''; } SH.k=k||0; show('sheet'); };
+window.clnSheet=(rid,k)=>{ if(SH.rid!==rid){ SH.rid=rid; SH.it=[]; SH.note=''; } SH.k=k||0; show('sheet'); room(true); };
 const ytq=(id,k,j)=>{ const Y=window.RHB_YT; return (Y&&Y[id]&&Y[id][k]&&Y[id][k][j])||''; };
 const vkeys=(id,k,j)=>{ const m=window.RHB_VM; return (m&&m[id]&&m[id][k]&&m[id][k][j])||''; };
 // τα δικά του βίντεο ανά άσκηση μένουν στη συσκευή, για να μη τα ξαναγράφει
 const VID={ all(){ try{ return JSON.parse(localStorage.getItem('v3dVid'))||{}; }catch(e){ return {}; } }, get(k){ return this.all()[k]||''; }, set(k,v){ const a=this.all(); if(v) a[k]=v; else delete a[k]; try{ localStorage.setItem('v3dVid',JSON.stringify(a)); }catch(e){} } };
+// τα έτοιμα βίντεο που διάλεξε με ✓, ανά άσκηση (ίδια σε όλα τα πρωτόκολλα)
+const PICKS={ all(){ try{ return JSON.parse(localStorage.getItem('v3dPick'))||{}; }catch(e){ return {}; } }, get(k){ const ok=ready(k), a=this.all()[k]; return k&&Array.isArray(a)?a.filter(x=>ok.includes(x)):[]; }, set(k,v){ const a=this.all(); if(v.length) a[k]=v; else delete a[k]; try{ localStorage.setItem('v3dPick',JSON.stringify(a)); }catch(e){} } };
+const ready=keys=>{ const L=SHT.vids(keys); return [...new Set([...L.map(v=>v[0]),...L.flatMap(v=>v.slice(1))].map(v=>v.url.slice(-11)))].slice(0,8); };
+const VOP=new Set();
+// το app.js γυρίζει το πάνελ στην αρχή σε κάθε αλλαγή περιεχομένου· το data-keepy κρατά τη θέση όταν ξαναγράφεται η ίδια σελίδα
+let keepT=0; const keepY=f=>{ const d=D(), y=d.scrollTop; d.dataset.keepy=y; f(); d.scrollTop=y; clearTimeout(keepT); keepT=setTimeout(()=>{ delete d.dataset.keepy; },500); };
 const vk=(k,j)=>SH.rid+'.'+k+'.'+j;
 VIEW.sheet=el=>{ const r=R(), P=window.RHB_TX&&RHB_TX.p[SH.rid];
   if(!P){ SH.rid=null; el.innerHTML=`<div class="cln">${head('📄',U('sheet'))}<p class="cl-i">${esc(U('fromP'))}</p>${regBar(SH.reg)}<div class="rhb-l">${window.RHB_TX?(SH.reg?[SH.reg]:M.R).flatMap(x=>window.rhbFor(x)).map(p=>`<button type="button" class="rhb-it" data-p="${p.id}"><span>${esc(p.name)}</span><span class="rhb-k cons">${window.__rhbLock&&window.__rhbLock(p.id)?'🔒':'›'}</span></button>`).join(''):'<p class="sysn">…</p>'}</div></div>`;
     el.querySelectorAll('[data-reg]').forEach(b=>b.onclick=()=>{ SH.reg=b.dataset.reg; VIEW.sheet(el); }); el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ if(window.__rhbLock&&window.__rhbLock(b.dataset.p)){ r.paywall('rhb'); return; } window.clnSheet(b.dataset.p,0); el.scrollTop=0; }); return; }
   const n=P.ph.length, k=SH.k=Math.min(SH.k,n-1), f=P.ph[k], F=U('f'), find=j=>SH.it.find(x=>x.k===k&&x.j===j);
   const inp=(x,fld,lab,ph,type)=>`<label>${esc(lab)}<input data-f="${fld}" value="${esc(x[fld]||'')}" maxlength="${fld==='n'?120:24}"${type?` inputmode="${type}"`:''} placeholder="${esc(ph||'')}"></label>`;
-  const vs=x=>U('sh')[!x.u?(vkeys(SH.rid,x.k,x.j)?'ytReady':x.v?'ytAuto':'ytNone'):SHT.video(x.u)?'ytOk':'ytBad'];
+  const S=U('sh'), keys=j=>vkeys(SH.rid,k,j), picks=j=>PICKS.get(keys(j));
+  const vs=j=>{ const u=VID.get(vk(k,j)), x=find(j), t=x?x.u||'':u; return t&&!SHT.video(t)?S.ytBad:picks(j).length?S.pkOk:t?S.ytOk:keys(j)?S.ytReady:ytq(SH.rid,k,j)?S.ytAuto:S.ytNone; };
+  const dose=(x,j)=>`<div class="cl-dose" data-j="${j}">${inp(x,'s',U('sets'),'','numeric')}${inp(x,'r',U('reps'))}<label>${esc(U('freq'))}<select data-f="q"><option value=""></option>${F.map((o,i)=>`<option value="${i}"${x.q===String(i)?' selected':''}>${esc(o)}</option>`).join('')}</select></label>${inp(x,'n',U('note'),U('notePh'))}</div>`;
+  const vidBox=j=>{ const R=ready(keys(j)), p=picks(j), x=find(j); return `<div class="cl-vb" data-j="${j}">${R.length?`<p class="cl-vh">${esc(S.pk)}</p>${R.map((id,i)=>`<div class="cl-vr"><label class="cl-ck"><input type="checkbox" data-pk="${id}"${p.includes(id)?' checked':''}> <span>${esc(S.video)} ${i+1}</span></label><button type="button" class="vb" data-see="${id}">▶ ${esc(S.ytSee)}</button></div>`).join('')}`:''}
+    <label class="cl-vh" for="shU${j}">${esc(S.own)}</label><div class="cl-pst"><input id="shU${j}" data-u type="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc((x?x.u:VID.get(vk(k,j)))||'')}" placeholder="https://youtu.be/…"><button type="button" class="vb" data-paste>${esc(S.paste)}</button></div>
+    <a class="cl-yt" href="${esc(SHT.search(ytq(SH.rid,k,j)||f[3][j]))}" target="_blank" rel="noopener">${esc(S.find)} ↗</a><p class="sysn" data-vs role="status">${esc(vs(j))}</p></div>`; };
   el.innerHTML=`<div class="cln">${head('📄',U('sheetB'))}<button type="button" class="rhb-back" id="shB">${esc(U('back'))}</button><h4 class="cl-h4">${esc(P.t)}</h4><p class="cl-i">${esc(U('sheetI'))}</p>
    <div class="rhb-ph cl-ph">${P.ph.map((p,i)=>`<button type="button" data-i="${i}" aria-selected="${i===k}" title="${esc(p[0])}">${i+1}<small>${esc(p[1])}</small></button>`).join('')}</div>
    <h4 class="cl-g">${esc(f[0])}</h4>
-   ${f[3].map((t,j)=>{ const x=find(j); return `<div class="cl-ex${x?' on':''}"><label class="cl-ck"><input type="checkbox" data-j="${j}"${x?' checked':''}> <span>${esc(t)}</span></label>${x?`<div class="cl-dose" data-j="${j}">${inp(x,'s',U('sets'),'','numeric')}${inp(x,'r',U('reps'))}<label>${esc(U('freq'))}<select data-f="q"><option value=""></option>${F.map((o,i)=>`<option value="${i}"${x.q===String(i)?' selected':''}>${esc(o)}</option>`).join('')}</select></label>${inp(x,'n',U('note'),U('notePh'))}<label class="cl-vid">▶ ${esc(U('sh').own)}<input data-f="u" type="url" inputmode="url" autocapitalize="off" spellcheck="false" maxlength="200" value="${esc(x.u||'')}" placeholder="https://youtu.be/…"></label><p class="sysn cl-vid" data-vs>${esc(vs(x))}${x.u?'':` <a href="${esc(SHT.search(x.v))}" target="_blank" rel="noopener">${esc(U('sh').ytFind)}</a>`}</p>${!x.u&&vkeys(SH.rid,k,j)?`<button type="button" class="vb cl-vid" data-pv="${j}">▶ ${esc(U('sh').ytSee)}</button>`:''}</div>`:''}</div>`; }).join('')}
+   ${f[3].map((t,j)=>{ const x=find(j), op=x||VOP.has(vk(k,j)); return `<div class="cl-ex${x?' on':''}" data-x="${j}"><div class="cl-eh"><label class="cl-ck"><input type="checkbox" data-j="${j}"${x?' checked':''}> <span>${esc(t)}</span></label>${x?'':`<button type="button" class="vb" data-vo="${j}" aria-expanded="${!!op}">▶ ${esc(S.video)}</button>`}</div>${x?dose(x,j):''}${op?vidBox(j):''}</div>`; }).join('')}
    <label class="cl-note">${esc(U('noteAll'))}<textarea id="shN" rows="2" maxlength="300">${esc(SH.note)}</textarea></label>
-   <p class="sysn">${esc(U('doseN'))}</p><p class="cl-priv">🔒 ${esc(U('priv'))}</p>
+   <p class="sysn">${esc(U('doseN'))}</p><p class="sysn">💬 ${esc(S.repT)}</p>${srcHtml(['nprs'])}<p class="cl-priv">🔒 ${esc(U('priv'))}</p>
    <label class="cl-lng">🌐 ${esc(U('sh').plang)} <select id="shL">${(window.LANGS||[]).filter(l=>HAVE.includes(l[0])).map(l=>`<option value="${l[0]}"${l[0]===(SH.lang||LANG)?' selected':''}>${esc(l[1])}</option>`).join('')}</select></label>${SH.lang&&SH.lang!==LANG?`<p class="sysn">${esc(U('sh').plangN)}</p>`:''}
    <div class="cl-act"><button type="button" class="vb fbgo" id="shP">📱 ${esc(U('sh').see)} (${SH.it.length})</button><button type="button" class="vb" id="shQ">▦ ${esc(U('sh').qr)}</button><button type="button" class="vb" id="shS">🔗 ${esc(U('send'))}</button></div></div>`;
   el.querySelector('#shB').onclick=()=>{ off(); r.go('h:'+SH.rid); };
   el.querySelectorAll('.cl-ph button').forEach(b=>b.onclick=()=>{ SH.k=+b.dataset.i; VIEW.sheet(el); });
-  el.querySelectorAll('[type=checkbox]').forEach(c=>c.onchange=()=>{ const j=+c.dataset.j; if(c.checked) SH.it.push({k,j,t:f[3][j],v:ytq(SH.rid,k,j),u:VID.get(vk(k,j))}); else SH.it=SH.it.filter(x=>!(x.k===k&&x.j===j)); const y=el.scrollTop; VIEW.sheet(el); el.scrollTop=y; requestAnimationFrame(()=>{ el.scrollTop=y; }); const q=el.querySelector(`.cl-dose[data-j="${j}"] input`); if(q&&!matchMedia('(pointer:coarse)').matches) q.focus({preventScroll:true}); });
-  el.querySelectorAll('.cl-dose').forEach(d=>d.querySelectorAll('[data-f]').forEach(i=>i.oninput=()=>{ const x=find(+d.dataset.j); x[i.dataset.f]=i.value.trim(); if(i.dataset.f==='u'){ d.querySelector('[data-vs]').textContent=vs(x); if(!x.u||SHT.video(x.u)) VID.set(vk(x.k,x.j),x.u); } }));
-  el.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{ b.after(SHT.player(SHT.vids(vkeys(SH.rid,k,+b.dataset.pv)),ytq(SH.rid,k,+b.dataset.pv),shT)); b.remove(); });
+  const add=j=>{ let x=find(j); if(!x){ x={k,j,t:f[3][j],v:ytq(SH.rid,k,j),u:VID.get(vk(k,j))}; SH.it.push(x); } return x; };
+  // διάλεξε βίντεο: μπαίνει και η άσκηση, χωρίς να ξαναζωγραφιστεί το πάνελ (θα σταματούσε το βίντεο που παίζει)
+  const take=j=>{ if(find(j)) return find(j); const x=add(j), e=el.querySelector(`.cl-ex[data-x="${j}"]`); e.classList.add('on'); e.querySelector('[data-j]').checked=true; const o=e.querySelector('[data-vo]'); o&&o.remove(); const V=e.querySelector('.cl-vb'), y=V.getBoundingClientRect().top; V.insertAdjacentHTML('beforebegin',dose(x,j)); el.scrollTop+=V.getBoundingClientRect().top-y; wire(e.querySelector('.cl-dose')); el.querySelector('#shP').textContent=`📱 ${S.see} (${SH.it.length})`; return x; };
+  const redraw=()=>keepY(()=>VIEW.sheet(el));
+  el.querySelectorAll('[data-vo]').forEach(b=>b.onclick=()=>{ const q=vk(k,+b.dataset.vo); VOP.has(q)?VOP.delete(q):VOP.add(q); redraw(); const n=el.querySelector(`[data-vo="${b.dataset.vo}"]`); n&&n.focus({preventScroll:true}); });
+  el.querySelectorAll('.cl-vb').forEach(d=>{ const j=+d.dataset.j, inU=d.querySelector('[data-u]'), st=()=>{ d.querySelector('[data-vs]').textContent=vs(j); };
+    const own=t=>{ const m=t.match(/https?:\/\/\S+/i), u=m?m[0]:t.trim(); if(u) take(j); const x=find(j); if(x) x.u=u; if(!u||SHT.video(u)) VID.set(vk(k,j),u); st(); };
+    inU.oninput=()=>own(inU.value);
+    d.querySelector('[data-paste]').onclick=async()=>{ let t=''; try{ t=await navigator.clipboard.readText(); }catch(e){} if(!SHT.video(t)){ inU.focus(); window.toast&&window.toast(S.pasteE); return; } inU.value=SHT.video(t).url; own(inU.value); };
+    d.querySelectorAll('[data-pk]').forEach(c=>c.onchange=()=>{ PICKS.set(keys(j),[...d.querySelectorAll('[data-pk]:checked')].map(y=>y.dataset.pk)); if(c.checked) take(j); st(); });
+    d.querySelectorAll('[data-see]').forEach(b=>b.onclick=()=>{ const row=b.closest('.cl-vr'), o=row.querySelector('.es-pl'); d.querySelectorAll('.es-pl').forEach(y=>y.remove()); d.querySelectorAll('[data-see]').forEach(y=>y.setAttribute('aria-expanded','false')); if(o) return; row.append(SHT.player([[SHT.yt(b.dataset.see)]],'',shT)); b.setAttribute('aria-expanded','true'); }); });
+  el.querySelectorAll('.cl-eh [type=checkbox]').forEach(c=>c.onchange=()=>{ const j=+c.dataset.j; if(c.checked) { add(j); } else SH.it=SH.it.filter(x=>!(x.k===k&&x.j===j)); redraw(); const q=el.querySelector(`.cl-dose[data-j="${j}"] input`); if(q&&!matchMedia('(pointer:coarse)').matches) q.focus({preventScroll:true}); });
+  function wire(d){ d.querySelectorAll('[data-f]').forEach(i=>i.oninput=()=>{ find(+d.dataset.j)[i.dataset.f]=i.value.trim(); }); }
+  el.querySelectorAll('.cl-dose').forEach(wire);
   el.querySelector('#shN').oninput=e=>{ SH.note=e.target.value; };
-  const lng=el.querySelector('#shL'); lng.value=SH.lang&&HAVE.includes(SH.lang)?SH.lang:HAVE.includes(LANG)?LANG:'en'; SH.lang=lng.value; lng.onchange=()=>{ SH.lang=lng.value; const y=el.scrollTop; VIEW.sheet(el); el.scrollTop=y; };
+  const lng=el.querySelector('#shL'); lng.value=SH.lang&&HAVE.includes(SH.lang)?SH.lang:HAVE.includes(LANG)?LANG:'en'; SH.lang=lng.value; lng.onchange=()=>{ SH.lang=lng.value; redraw(); };
   const say=t=>window.toast&&window.toast(t);
   // δεδομένα στη γλώσσα του ασθενή· οι γενικές οδηγίες μένουν όπως γράφτηκαν
+  const vid=x=>{ const K=vkeys(SH.rid,x.k,x.j), p=PICKS.get(K), u=x.u?SHT.video(x.u).url:''; return p.length?[u,'',p.join(' ')]:[u,u?'':K]; };
   const make=async()=>{ if(!SH.it.length){ say(U('none')); return null; } if(SH.it.some(x=>x.u&&!SHT.video(x.u))){ say(U('sh').ytBad); return null; }
     let p=P, ui=TX.ui; if(SH.lang!==LANG){ try{ const L=await other(SH.lang); ui=L.ui; const q=L.p[SH.rid]; if(q&&SH.it.every(x=>q.ph[x.k]&&q.ph[x.k][3].length===P.ph[x.k][3].length)) p=q; else throw 0; }catch(e){ say(U('sh').plangE); return null; } }
-    return {ui,d:{t:p.t.split(' (')[0],n:SH.note.trim(),i:SH.it.slice().sort((a,b)=>a.k-b.k||a.j-b.j).map(x=>[p.ph[x.k][3][x.j],x.s||'',x.r||'',x.q===undefined||x.q===''?'':+x.q,x.n||'',x.v||'',x.u||'',x.u?'':vkeys(SH.rid,x.k,x.j)])}}; };
+    return {ui,d:{t:p.t.split(' (')[0],n:SH.note.trim(),i:SH.it.slice().sort((a,b)=>a.k-b.k||a.j-b.j).map(x=>[p.ph[x.k][3][x.j],x.s||'',x.r||'',x.q===undefined||x.q===''?'':+x.q,x.n||'',x.v||'',...vid(x)])}}; };
   el.querySelector('#shP').onclick=async()=>{ const m=await make(); if(m) sheetOpen(m); };
   el.querySelector('#shQ').onclick=async()=>{ const m=await make(); if(m) qrOpen(m.d); };
   el.querySelector('#shS').onclick=async()=>{ const m=await make(); if(m) share(m.d); }; };
@@ -208,7 +234,7 @@ function sheetOpen(m){ const NAT=!!(window.Capacitor&&window.Capacitor.isNativeP
   box.hidden=false; document.body.classList.add('shon'); box.scrollTop=0; }
 
 // ---- σύνδεσμοι στο άνοιγμα και σβήσιμο όταν άλλο εργαλείο γράψει στο πάνελ ----
-const det=D(); if(det) new MutationObserver(()=>{ if(ON&&!det.querySelector('.cln')){ stopT(); if(cur3&&!det.querySelector('.ref')){ cur3=null; R().clear(); } ON=null; } }).observe(det,{childList:true});
+const det=D(); if(det) new MutationObserver(()=>{ if(ON&&!det.querySelector('.cln')){ room(false); stopT(); if(cur3&&!det.querySelector('.ref')){ cur3=null; R().clear(); } ON=null; } }).observe(det,{childList:true});
 const H=/^#(prob|mcase|osce|appr|sheet)(?:=(.*))?$/, h0=location.hash.match(H);
 if(h0){ const go=n=>{ const h=location.hash.match(H); if(!h||h[1]!==h0[1]) return; const d=D(); if(R()&&d&&!d.querySelector('.cln')) show(h0[1],h0[2]?decodeURIComponent(h0[2]):null); if(n>0) setTimeout(()=>go(n-1),1200); }; setTimeout(()=>go(6),1500); }
 setTimeout(()=>load().catch(()=>{}),2500);
