@@ -4120,8 +4120,8 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
 
   // ---- κάτω πάνελ (στο κινητό): μισό / όλη η οθόνη, σύρσιμο για κλείσιμο ----
   const dG=$('dGrab'), dX=$('dX'), dM=$('dMore'); let dFull=false;
-  const dh=full=>{ dFull=full; H.style.setProperty('--dh',full?'calc(100dvh - var(--tbh) - 4px)':'46dvh'); dM.setAttribute('aria-label',tx(full?'shLess':'shMore')); setTimeout(resize,40); };
-  dh(false); dX.setAttribute('aria-label',tx('mrClose')); dX.onclick=()=>detSet(false); dM.onclick=()=>dh(!dFull);
+  const dh=full=>{ dFull=full; document.body.style.setProperty('--dh',full?'calc(100dvh - var(--tbh) - 4px)':'46dvh'); dM.setAttribute('aria-label',tx(full?'shLess':'shMore')); setTimeout(resize,40); };
+  window.detFull=dh; dh(false); dX.setAttribute('aria-label',tx('mrClose')); dX.onclick=()=>detSet(false); dM.onclick=()=>dh(!dFull);
   { let y0=null; dG.addEventListener('pointerdown',e=>{ if(e.target===dX) return; y0=e.clientY; try{ dG.setPointerCapture(e.pointerId); }catch(_){} });
     const up=e=>{ if(y0==null) return; const dy=e.clientY-y0; y0=null; if(Math.abs(dy)<12) return; if(dy>60) { if(dFull) dh(false); else detSet(false); } else if(dy<-40) dh(true); };
     dG.addEventListener('pointerup',up); dG.addEventListener('pointercancel',()=>{ y0=null; }); }

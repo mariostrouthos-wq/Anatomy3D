@@ -47,7 +47,9 @@ window.clnSources=()=>load().then(()=>[...new Map(Object.keys(M.S).map(srcOf).ma
 // ---- πλαίσιο ----
 const FREE={prob:['sh'],appr:['dp'],mcase:['c_rad','c_scaph','c_acl'],osce:['sh']};
 const locked=(k,id)=>{ try{ return !R().isPro()&&!FREE[k].includes(id); }catch(e){ return false; } };
-function off(){ if(!ON) return; stopT(); ON=null; if(cur3){ cur3=null; try{ R().clear(); }catch(e){} } }
+// το φύλλο θέλει χώρο: στο κινητό ανοίγει σε όλη την οθόνη και το πάνελ ξαναμικραίνει όταν φύγει
+let tall=false; const room=on=>{ if(on===tall) return; tall=on; window.detFull&&window.detFull(on); };
+function off(){ if(!ON) return; room(false); stopT(); ON=null; if(cur3){ cur3=null; try{ R().clear(); }catch(e){} } }
 window.clnOff=off;
 function exit(){ off(); try{ R().setHash(''); }catch(e){} const d=D(); if(d&&d.querySelector('.cln')) d.innerHTML=''; R().view(); }
 const head=(ic,t)=>`<div class="les-h"><h3>${ic} ${esc(t)}</h3><button type="button" class="nb" data-x="1" aria-label="${esc(U('close'))}">✕</button></div>`;
@@ -58,6 +60,7 @@ const VIEW={};
 function show(k,id){ const r=R(); if(!r){ setTimeout(()=>show(k,id),300); return; }
   stopT(); const same=ON&&ON.k===k&&ON.id===id; r.prep(); ON={k,id:id||null}; r.setHash(k+(id?'='+id:'')); const el=D(); if(!el) return;
   if(!TX){ el.innerHTML='<div class="cln"><p class="sysn">…</p></div>'; load().then(()=>{ if(ON&&ON.k===k) show(k,id); }).catch(()=>{ el.innerHTML='<div class="cln"><p class="sysn">⚠️</p></div>'; }); return; }
+  if(k!=='sheet') room(false);
   let need=0; if(!window.STX&&!show.st){ show.st=1; need++; r.stLoad(()=>again(k,id)); } if(!window.RHB_TX&&!show.rh){ show.rh=1; need++; r.rhbLoad(()=>again(k,id)); }
   VIEW[k](el,id||null); if(!same) el.scrollTop=0; if(window.tabSync) window.tabSync(); }
 // όταν φορτώσουν τα ονόματα τεστ και πρωτοκόλλων, ξαναγράφονται μόνο τα κουμπιά τους
@@ -157,7 +160,7 @@ VIEW.appr=(el,id)=>{ if(id&&id.startsWith('reg:')){ AP.reg=id.slice(4); id=null;
 // ================= 2. Φύλλο ασκήσεων για τον ασθενή =================
 /* Ο σύνδεσμος περιέχει μόνο τις ασκήσεις και τη δόση, μετά το «#» (δεν στέλνεται σε διακομιστή). Κανένα στοιχείο ασθενή. */
 const SH={rid:null,k:0,it:[],note:'',reg:''};
-window.clnSheet=(rid,k)=>{ if(SH.rid!==rid){ SH.rid=rid; SH.it=[]; SH.note=''; } SH.k=k||0; show('sheet'); };
+window.clnSheet=(rid,k)=>{ if(SH.rid!==rid){ SH.rid=rid; SH.it=[]; SH.note=''; } SH.k=k||0; show('sheet'); room(true); };
 const ytq=(id,k,j)=>{ const Y=window.RHB_YT; return (Y&&Y[id]&&Y[id][k]&&Y[id][k][j])||''; };
 const vkeys=(id,k,j)=>{ const m=window.RHB_VM; return (m&&m[id]&&m[id][k]&&m[id][k][j])||''; };
 // τα δικά του βίντεο ανά άσκηση μένουν στη συσκευή, για να μη τα ξαναγράφει
@@ -231,7 +234,7 @@ function sheetOpen(m){ const NAT=!!(window.Capacitor&&window.Capacitor.isNativeP
   box.hidden=false; document.body.classList.add('shon'); box.scrollTop=0; }
 
 // ---- σύνδεσμοι στο άνοιγμα και σβήσιμο όταν άλλο εργαλείο γράψει στο πάνελ ----
-const det=D(); if(det) new MutationObserver(()=>{ if(ON&&!det.querySelector('.cln')){ stopT(); if(cur3&&!det.querySelector('.ref')){ cur3=null; R().clear(); } ON=null; } }).observe(det,{childList:true});
+const det=D(); if(det) new MutationObserver(()=>{ if(ON&&!det.querySelector('.cln')){ room(false); stopT(); if(cur3&&!det.querySelector('.ref')){ cur3=null; R().clear(); } ON=null; } }).observe(det,{childList:true});
 const H=/^#(prob|mcase|osce|appr|sheet)(?:=(.*))?$/, h0=location.hash.match(H);
 if(h0){ const go=n=>{ const h=location.hash.match(H); if(!h||h[1]!==h0[1]) return; const d=D(); if(R()&&d&&!d.querySelector('.cln')) show(h0[1],h0[2]?decodeURIComponent(h0[2]):null); if(n>0) setTimeout(()=>go(n-1),1200); }; setTimeout(()=>go(6),1500); }
 setTimeout(()=>load().catch(()=>{}),2500);
