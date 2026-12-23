@@ -1,5 +1,5 @@
 # Publishes the site to Cloudflare Pages (https://anatomy3d-ultimate.pages.dev) on every merge
-# to main. On pull requests it only checks that the site folder can be built.
+# to main. On pull requests it checks that the site folder can be built and uploads a preview copy.
 # Needs the repository secret CLOUDFLARE_API_TOKEN (permission: Account, Cloudflare Pages, Edit).
 name: Site
 
@@ -22,6 +22,48 @@ jobs:
         with:
           persist-credentials: false
       - run: tools/site/build-site.sh "$RUNNER_TEMP/site"
+
+  # A copy of the pull request on its own address (https://v<version>-<commit>.anatomy3d-ultimate.pages.dev),
+  # so that it can be tried on a phone before merging. It never touches the live site: the live site is
+  # only the branch "main" on Cloudflare. Not for forks, which do not get the secret.
+  preview:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 22
+      - run: tools/site/build-site.sh "$RUNNER_TEMP/site"
+      - name: Upload the preview to Cloudflare Pages
+        working-directory: ${{ runner.temp }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 9237f5aa25d59b55c5ef06304e6ce29a
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          v=$(sed -n "s/^const VERSION = 'anatomy3d-v\([0-9]*\)';.*/\1/p" site/sw.js)
+          if [ -z "$v" ]; then echo "::error::No version found in sw.js"; exit 1; fi
+          name="v$v-${HEAD_SHA:0:7}"
+          npx --yes wrangler@4.40.0 pages deploy site \
+            --project-name anatomy3d-ultimate --branch "$name" \
+            --commit-hash "$HEAD_SHA" --commit-message "Preview $HEAD_SHA"
+          echo "PREVIEW=https://$name.anatomy3d-ultimate.pages.dev" >> "$GITHUB_ENV"
+      - name: Check that the preview opens
+        run: |
+          for i in $(seq 1 20); do
+            if curl -fsSL "$PREVIEW/sw.js?c=$i" | cmp -s - "$RUNNER_TEMP/site/sw.js" && curl -fsSL "$PREVIEW/s.html" | cmp -s - "$RUNNER_TEMP/site/s.html"; then
+              echo "Preview: $PREVIEW"; echo "Preview: $PREVIEW" >> "$GITHUB_STEP_SUMMARY"; exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::The preview does not open"; exit 1
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

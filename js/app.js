@@ -3711,7 +3711,7 @@ const PR0=renderer.getPixelRatio(), PRL=[1,0.8,0.66]; let prLvl=0, prLvlT=0, prN
 function prSet(p){ if(Math.abs(p-prNow)<0.01) return; prNow=p; renderer.setPixelRatio(p); }
 const LODS=[]; let lodOn=false;
 function lodSet(on){ on=!!on&&LODS.length>0; if(on===lodOn) return; lodOn=on; for(const L of LODS){ L.rg.index=on?L.lod:L.full; L.rg.userData.lodOn=on; } }
-function lodStart(){ if(LODS.length||typeof Worker==='undefined') return; let w; try{ w=new Worker('js/lodw.js?v=115'); }catch(e){ return; }
+function lodStart(){ if(LODS.length||typeof Worker==='undefined') return; let w; try{ w=new Worker('js/lodw.js?v=116'); }catch(e){ return; }
   const f32=a=>a&&a.array instanceof Float32Array&&a.itemSize===3&&!a.isInterleavedBufferAttribute;
   if(!f32(BN.geo.attributes.position)||!f32(MU.geo.attributes.position)) { w.terminate(); return; }
   const U=a=>a instanceof Uint32Array?a:Uint32Array.from(a), mg=new Uint32Array(MU.info.length*2); MU.info.forEach((g,i)=>{ mg[2*i]=g.i0; mg[2*i+1]=g.in; });
@@ -4126,7 +4126,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
     const up=e=>{ if(y0==null) return; const dy=e.clientY-y0; y0=null; if(Math.abs(dy)<12) return; if(dy>60) { if(dFull) dh(false); else detSet(false); } else if(dy<-40) dh(true); };
     dG.addEventListener('pointerup',up); dG.addEventListener('pointercancel',()=>{ y0=null; }); }
   // κάθε νέο εργαλείο στο πάνελ ξεκινά από πάνω
-  new MutationObserver(()=>{ $('detail').scrollTop=0; }).observe($('detail'),{childList:true});
+  new MutationObserver(()=>{ const d=$('detail'); d.scrollTop=+d.dataset.keepy||0; }).observe($('detail'),{childList:true});
 
   // ---- μπάρα κάτω ----
   const exitAll=keep=>{ if(window.refOff&&keep!=='ref') window.refOff(); if(window.clnOff) window.clnOff(); if(PRN&&keep!=='maps') prnExit(); if(LES&&keep!=='prac') lesExit(); if(RHB&&keep!=='rhb') rhbExit(); if(ROM&&keep!=='rom') romExit(); };
