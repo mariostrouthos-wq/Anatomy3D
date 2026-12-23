@@ -1,0 +1,62 @@
+# Publishes the site to Cloudflare Pages (https://anatomy3d-ultimate.pages.dev) on every merge
+# to main. On pull requests it only checks that the site folder can be built.
+# Needs the repository secret CLOUDFLARE_API_TOKEN (permission: Account, Cloudflare Pages, Edit).
+name: Site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: tools/site/build-site.sh "$RUNNER_TEMP/site"
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: deploy-site
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 22
+      - run: tools/site/build-site.sh "$RUNNER_TEMP/site"
+      - name: Upload to Cloudflare Pages
+        working-directory: ${{ runner.temp }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 9237f5aa25d59b55c5ef06304e6ce29a
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::The repository secret CLOUDFLARE_API_TOKEN is missing"; exit 1
+          fi
+          npx --yes wrangler@4.40.0 pages deploy site \
+            --project-name anatomy3d-ultimate --branch main \
+            --commit-hash "$GITHUB_SHA" --commit-message "Deploy $GITHUB_SHA"
+      - name: Check that the new version is live
+        run: |
+          for i in $(seq 1 20); do
+            if curl -fsS "https://anatomy3d-ultimate.pages.dev/sw.js?c=$GITHUB_SHA-$i" | cmp -s - "$RUNNER_TEMP/site/sw.js"; then
+              echo "Live: $(sed -n "s/^const VERSION = '\(.*\)';.*/\1/p" "$RUNNER_TEMP/site/sw.js")"; exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::The live site does not serve the new sw.js"; exit 1
