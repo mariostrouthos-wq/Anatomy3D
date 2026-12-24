@@ -6,5 +6,56 @@
  "el": {
   "subtitle": "Ανατομία: μύες, νεύρα & τεστ",
   "keywords": "φυσικοθεραπεία,φυσιοθεραπεία,αποκατάσταση,άτλαντας,οστά,σύνδεσμοι,δερμοτόμια,σκελετός,σώμα,ασκήσεις"
+ },
+ "es-ES": {
+  "subtitle": "Anatomía: músculos y nervios",
+  "keywords": "fisioterapia,rehabilitación,atlas,huesos,esqueleto,ligamentos,dermatomas,cuerpo,humano,medicina,test"
+ },
+ "es-MX": {
+  "subtitle": "Anatomía: músculos y nervios",
+  "keywords": "fisioterapia,kinesiología,rehabilitación,atlas,huesos,esqueleto,ligamentos,dermatomas,cuerpo,humano",
+  "shots": "es-ES"
+ },
+ "fr-FR": {
+  "subtitle": "Anatomie : muscles et nerfs",
+  "keywords": "kinésithérapie,kiné,rééducation,atlas,os,squelette,ligaments,dermatomes,corps,humain,médecine,tests"
+ },
+ "fr-CA": {
+  "subtitle": "Anatomie : muscles et nerfs",
+  "keywords": "physiothérapie,physio,réadaptation,rééducation,atlas,os,squelette,ligaments,dermatomes,corps,humain",
+  "shots": "fr-FR"
+ },
+ "de-DE": {
+  "subtitle": "Anatomie: Muskeln & Nerven",
+  "keywords": "physiotherapie,physio,reha,atlas,knochen,skelett,bänder,dermatome,körper,mensch,medizin,tests,quiz"
+ },
+ "it": {
+  "subtitle": "Anatomia: muscoli e nervi",
+  "keywords": "fisioterapia,riabilitazione,atlante,ossa,scheletro,legamenti,dermatomeri,corpo,umano,medicina,test"
+ },
+ "pt-BR": {
+  "subtitle": "Anatomia: músculos e nervos",
+  "keywords": "fisioterapia,reabilitação,atlas,ossos,esqueleto,ligamentos,dermátomos,corpo,humano,medicina,testes"
+ },
+ "ru": {
+  "subtitle": "Анатомия: мышцы и нервы",
+  "keywords": "физиотерапия,реабилитация,лфк,атлас,кости,скелет,связки,дерматомы,тело,человек,медицина,тесты"
+ },
+ "tr": {
+  "subtitle": "Anatomi: kaslar ve sinirler",
+  "keywords": "fizyoterapi,fizik,tedavi,rehabilitasyon,atlas,kemik,iskelet,bağ,dermatom,insan,vücudu,tıp,test,quiz"
+ },
+ "ar-SA": {
+  "subtitle": "أطلس التشريح: عضلات وأعصاب",
+  "keywords": "علاج,طبيعي,فيزيائي,تأهيل,عظام,هيكل,عظمي,أربطة,مفاصل,جسم,الإنسان,طب,اختبار,جلدي,تشريح"
+ },
+ "zh-Hans": {
+  "subtitle": "人体解剖图谱：肌肉、神经与骨骼",
+  "keywords": "理疗,物理治疗,康复,韧带,皮节,肌节,医学,医学生,关节,解剖学,测验,神经根,脊柱,临床检查,反射,椎间盘,三维,关节活动度,运动,体格检查"
+ },
+ "en-GB": {
+  "subtitle": "Physio atlas: muscles & nerves",
+  "keywords": "physiotherapy,physiotherapist,special,tests,osce,dermatome,myotome,skeleton,bone,ligament,spine,quiz",
+  "shots": "en-US"
  }
 }

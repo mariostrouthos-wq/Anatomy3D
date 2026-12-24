@@ -2,6 +2,8 @@
 """Εμφάνιση στο App Store: υπότιτλος, λέξεις-κλειδιά, στιγμιότυπα, χωρίς βίντεο (store/appstore/<έκδοση>/).
 Store look of an unreleased version: subtitle and keywords from look.json, screenshots from
 <locale>/6.9 and <locale>/6.3 in file-name order (they replace all current ones), app previews removed.
+6.3 is optional: without it Apple scales the 6.9 ones. "shots": "<locale>" in look.json reuses another locale's folder.
+A locale missing from the app info is created with the en-US name and privacy link (asc-release.py creates it in the version).
 Does nothing if the folder is missing; can be run again. Never submits. Env: as asc-prepare.py."""
 import hashlib, json, os, sys, time, urllib.request
 
@@ -19,10 +21,16 @@ if not os.path.isdir(folder):
     print("No store look for", VERSION)
     sys.exit(0)
 look = json.load(open(os.path.join(folder, "look.json"), encoding="utf-8"))
-shots = {(loc, size): sorted(os.path.join(folder, loc, size, f) for f in os.listdir(os.path.join(folder, loc, size)) if f.endswith(".jpg"))
-         for loc in look for size in DISPLAY}
+shots = {}
+for loc, t in look.items():
+    for size in DISPLAY:
+        d = os.path.join(folder, t.get("shots", loc), size)
+        if size == "6.9" or os.path.isdir(d):
+            shots[loc, size] = sorted(os.path.join(d, f) for f in os.listdir(d) if f.endswith(".jpg")) if os.path.isdir(d) else []
 if not all(0 < len(f) <= 10 for f in shots.values()):
-    sys.exit("STOP: every locale and size needs 1 to 10 screenshots")
+    sys.exit(f"STOP: every locale and size needs 1 to 10 screenshots: {[k for k, f in shots.items() if not 0 < len(f) <= 10]}")
+if bad := [l for l, t in look.items() if not 0 < len(t["subtitle"]) <= 30 or not 0 < len(t["keywords"]) <= 100]:
+    sys.exit(f"STOP: subtitle over 30 or keywords over 100 characters: {bad}")
 
 app_id = call("GET", f"/v1/apps?filter[bundleId]={BUNDLE}")["data"][0]["id"]
 vers = call("GET", f"/v1/apps/{app_id}/appStoreVersions?filter[platform]=IOS&limit=10")["data"]
@@ -33,9 +41,10 @@ info = next((i for i in call("GET", f"/v1/apps/{app_id}/appInfos")["data"]
              if (i["attributes"].get("state") or i["attributes"].get("appStoreState")) in EDITABLE), None)
 if not info:
     sys.exit("STOP: no editable app info")
-info_locs = {l["attributes"]["locale"]: l["id"] for l in call("GET", f"/v1/appInfos/{info['id']}/appInfoLocalizations?limit=50")["data"]}
+infos = {l["attributes"]["locale"]: l for l in call("GET", f"/v1/appInfos/{info['id']}/appInfoLocalizations?limit=50")["data"]}
+info_locs = {k: l["id"] for k, l in infos.items()}
 ver_locs = {l["attributes"]["locale"]: l["id"] for l in call("GET", f"/v1/appStoreVersions/{ver['id']}/appStoreVersionLocalizations?limit=50")["data"]}
-if missing := [l for l in look if l not in info_locs or l not in ver_locs]:
+if missing := [l for l in look if l not in ver_locs]:
     sys.exit(f"STOP: locales missing in App Store Connect: {missing}")
 
 def patch(kind, id_, attrs):
@@ -44,6 +53,14 @@ def patch(kind, id_, attrs):
 def create(kind, attrs, rel, rel_kind, rel_id):
     return call("POST", f"/v1/{kind}", {"data": {"type": kind, "attributes": attrs,
                 "relationships": {rel: {"data": {"type": rel_kind, "id": rel_id}}}}})["data"]
+
+common = {k: v for k in ("name", "privacyPolicyUrl") if (v := infos["en-US"]["attributes"].get(k))}
+for loc in look:
+    if loc not in info_locs:
+        info_locs[loc] = create("appInfoLocalizations", {"locale": loc, **common}, "appInfo", "appInfos", info["id"])["id"]
+        print(loc, "app info created")
+    elif not infos[loc]["attributes"].get("name"):  # φτιαγμένη αυτόματα από την Apple, χωρίς όνομα
+        patch("appInfoLocalizations", info_locs[loc], common)
 
 def upload(set_id, file):
     data = open(file, "rb").read()
@@ -77,6 +94,8 @@ for loc, t in look.items():
     for s in call("GET", f"{base}/appScreenshotSets?limit=50")["data"]:
         call("DELETE", f"/v1/appScreenshotSets/{s['id']}")
     for size, kind in DISPLAY.items():
+        if (loc, size) not in shots:
+            continue
         set_id = create("appScreenshotSets", {"screenshotDisplayType": kind}, "appStoreVersionLocalization",
                         "appStoreVersionLocalizations", ver_locs[loc])["id"]
         ids = [upload(set_id, f) for f in shots[loc, size]]

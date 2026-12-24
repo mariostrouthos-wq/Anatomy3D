@@ -5,6 +5,8 @@ Category: Education · Tags: Anatomy, Medical education
 Contact email: as set in Play Console · Website: https://anatomy3d-ultimate.pages.dev/
 Privacy policy: https://anatomy3d-ultimate.pages.dev/privacy.html
 
+All languages, ready to paste, one folder per Play locale: `listings/<locale>/` (title, short and full description). Screenshots 1320x2640: project files `anatomy3d-play/listings/1.0.3/<locale>/phoneScreenshots/`.
+
 ## English (en-US, default)
 
 Short description (≤80):

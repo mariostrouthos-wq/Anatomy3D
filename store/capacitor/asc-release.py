@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Νέα έκδοση στο App Store Connect: τη φτιάχνει αν λείπει και βάζει τα κείμενα (release-<VERSION>.json).
 Creates the App Store version VERSION if it is missing and writes its texts from release-<VERSION>.json
-(whatsNew, promotionalText, description per locale). asc-prepare.py then attaches the build.
+(whatsNew, promotionalText, description per locale). Locales that App Store Connect does not have yet are
+created, with the support and marketing links of en-US. asc-prepare.py then attaches the build.
 This script never submits. If an older version is still waiting for review it stops, unless WITHDRAW=1:
 then it takes that version out of review and renames it to VERSION.
 Env: as asc-prepare.py."""
@@ -16,6 +17,18 @@ ns = {"__name__": "asc_common", "__file__": os.path.join(HERE, "asc-prepare.py")
 exec(compile(head, "asc-prepare-head", "exec"), ns)
 call, BUNDLE, VERSION = ns["call"], ns["BUNDLE"], ns["WANT_VERSION"]
 texts = json.load(open(os.path.join(HERE, f"release-{VERSION}.json"), encoding="utf-8"))
+# έλεγχος αρχείων πριν αλλάξει οτιδήποτε στο App Store Connect
+look_dir = os.path.join(HERE, "..", "appstore", VERSION)
+look = json.load(open(os.path.join(look_dir, "look.json"), encoding="utf-8")) if os.path.isdir(look_dir) else {}
+LIMITS = {"whatsNew": 4000, "promotionalText": 170, "description": 4000}
+new_ok = {l for l, t in texts.items() if not l.startswith("_") and l in look and all(t.get(k) for k in LIMITS)}
+if bad := [(l, k) for l, t in texts.items() if not l.startswith("_") for k, n in LIMITS.items() if len(t.get(k) or "") > n]:
+    sys.exit(f"STOP: texts too long: {bad}")
+if bad := [l for l in look if l not in texts]:
+    sys.exit(f"STOP: locales in look.json without texts: {bad}")
+shot_dir = lambda l: os.path.join(look_dir, look[l].get("shots", l), "6.9")
+if bad := [l for l in look if not (os.path.isdir(shot_dir(l)) and any(f.endswith(".jpg") for f in os.listdir(shot_dir(l))))]:
+    sys.exit(f"STOP: locales without 6.9 screenshots: {bad}")
 
 app_id = call("GET", f"/v1/apps?filter[bundleId]={BUNDLE}")["data"][0]["id"]
 vers = call("GET", f"/v1/apps/{app_id}/appStoreVersions?filter[platform]=IOS&limit=10")["data"]
@@ -52,6 +65,13 @@ if not ver:
     print("CREATED version", VERSION, ver["id"])
 
 locs = call("GET", f"/v1/appStoreVersions/{ver['id']}/appStoreVersionLocalizations?limit=50")["data"]
+main = next(l["attributes"] for l in locs if l["attributes"]["locale"] == "en-US")
+have = {l["attributes"]["locale"] for l in locs}
+for loc in sorted(new_ok - have):
+    attrs = {"locale": loc, **{k: main[k] for k in ("supportUrl", "marketingUrl") if main.get(k)}}
+    locs.append(call("POST", "/v1/appStoreVersionLocalizations", {"data": {"type": "appStoreVersionLocalizations", "attributes": attrs,
+                "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": ver["id"]}}}}})["data"])
+    print("LOCALE created:", loc)
 for l in locs:
     loc = l["attributes"]["locale"]
     t = texts.get(loc) or texts.get(loc.split("-")[0]) or {"whatsNew": texts["_default_whatsNew"]}
