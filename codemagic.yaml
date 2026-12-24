@@ -160,6 +160,9 @@ workflows:
         script: |
           pip3 install --quiet pyjwt cryptography
           python3 store/capacitor/asc-release.py
+      - name: Subtitle, keywords and screenshots
+        script: |
+          python3 store/capacitor/asc-look.py
       - name: Attach build
         script: |
           python3 store/capacitor/asc-prepare.py
