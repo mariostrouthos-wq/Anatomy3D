@@ -127,7 +127,7 @@ async function handleAsk(req, env, client) {
   const uKey = `u:${month()}:${device}`, used = int(await kv.get(uKey), 0);
   if (used >= lim) return J({ error: 'limit', pro, limit: lim }, 429);
   const ip = await sha(req.headers.get('cf-connecting-ip') || 'x');
-  if (int(await kv.get(`ip:${day()}:${ip}`), 0) >= int(env.IP_DAILY, 40)) return J({ error: 'limit', pro, limit: lim }, 429);
+  if (int(await kv.get(`ip:${day()}:${ip}`), 0) >= int(env.IP_DAILY, 10)) return J({ error: 'busy' }, 429); // «δοκίμασε ξανά αύριο», όχι «τελείωσαν του μήνα»
   if (int(await kv.get(`g:${day()}`), 0) >= int(env.GLOBAL_DAILY, 300)) return J({ error: 'busy' }, 503);
 
   let r;
