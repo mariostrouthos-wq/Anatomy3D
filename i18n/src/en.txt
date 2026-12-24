@@ -2264,3 +2264,24 @@
 2264	Subcostal nerve T12
 2265	Rotation of the neck to the opposite side
 2266	Rotation of the trunk to the opposite side
+2267	Intertransversarii thoracis
+2268	Transversus menti (variant)
+2269	Anatomical variant (in 9 of 16 specimens in one study): joins the right and left depressor anguli oris below the chin
+2270	Pyramidalis auriculae (variant)
+2271	Anatomical variant: fibres of the tragicus that reach the spine of the helix (vestigial muscle)
+2272	Muscle of the terminal notch of the auricle (variant)
+2273	Anatomical variant: small vestigial muscle at the terminal notch of the auricular cartilage
+2274	Transversus nuchae (variant)
+2275	Innervation not clarified
+2276	Anatomical variant (on about 1 in 3 sides): thin superficial band from the occipital protuberance towards the mastoid process
+2277	Abductor of the 5th metatarsal (variant)
+2278	Anatomical variant: slip of abductor digiti minimi that ends on the 5th metatarsal
+2279	Ceratocricoid (variant)
+2280	Anatomical variant (in about 14% of adults): small muscle between the cricoid and thyroid cartilages, close to the recurrent laryngeal nerve
+2281	Transverse processes of T10–T12
+2282	Transverse processes of the vertebra just below (T11–L1)
+2283	Lower border of depressor anguli oris
+2284	Midline, below the chin
+2285	External occipital protuberance
+2286	Around the mastoid process, or platysma
+2287	Lateral process of the calcaneal tuberosity

@@ -2264,3 +2264,24 @@
 2264	Nervus subcostalis T12
 2265	Drehung des Halses zur Gegenseite
 2266	Drehung des Rumpfes zur Gegenseite
+2267	Intertransversarii thoracis
+2268	M. transversus menti (Variante)
+2269	Anatomische Variante (bei 9 von 16 Präparaten einer Studie): verbindet unter dem Kinn den rechten und linken Depressor anguli oris
+2270	M. pyramidalis auriculae (Variante)
+2271	Anatomische Variante: Fasern des M. tragicus, die bis zur Spina helicis reichen (rudimentärer Muskel)
+2272	M. incisurae terminalis auriculae (Variante)
+2273	Anatomische Variante: kleiner rudimentärer Muskel an der Incisura terminalis des Ohrknorpels
+2274	M. transversus nuchae (Variante)
+2275	Innervation nicht geklärt
+2276	Anatomische Variante (auf etwa 1 von 3 Seiten): dünner oberflächlicher Streifen von der Protuberantia occipitalis zum Processus mastoideus
+2277	M. abductor metatarsi quinti (Variante)
+2278	Anatomische Variante: Bündel des Abductor digiti minimi, das am 5. Mittelfußknochen endet
+2279	M. ceratocricoideus (Variante)
+2280	Anatomische Variante (bei etwa 14 % der Erwachsenen): kleiner Muskel zwischen Ring- und Schildknorpel, nahe am N. laryngeus recurrens
+2281	Querfortsätze T10–T12
+2282	Querfortsätze des nächsttieferen Wirbels (T11–L1)
+2283	Unterrand des Depressor anguli oris
+2284	Mittellinie unter dem Kinn
+2285	Protuberantia occipitalis externa
+2286	Umgebung des Processus mastoideus oder Platysma
+2287	Processus lateralis tuberis calcanei

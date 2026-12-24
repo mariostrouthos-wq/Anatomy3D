@@ -2264,3 +2264,24 @@
 2264	Nervio subcostal T12
 2265	Rotación del cuello hacia el lado opuesto
 2266	Rotación del tronco hacia el lado opuesto
+2267	Intertransversos torácicos
+2268	Transverso del mentón (variante)
+2269	Variante anatómica (en 9 de 16 especímenes de un estudio): une por debajo del mentón los depresores del ángulo de la boca derecho e izquierdo
+2270	Piramidal de la oreja (variante)
+2271	Variante anatómica: fibras del músculo del trago que llegan a la espina del hélix (músculo vestigial)
+2272	Músculo de la incisura terminal de la oreja (variante)
+2273	Variante anatómica: pequeño músculo vestigial en la incisura terminal del cartílago de la oreja
+2274	Transverso de la nuca (variante)
+2275	Inervación no aclarada
+2276	Variante anatómica (en aproximadamente 1 de cada 3 lados): banda superficial delgada desde la protuberancia occipital hacia la apófisis mastoides
+2277	Abductor del 5.º metatarsiano (variante)
+2278	Variante anatómica: fascículo del abductor del dedo pequeño que termina en el 5.º metatarsiano
+2279	Ceratocricoideo (variante)
+2280	Variante anatómica (en torno al 14 % de los adultos): pequeño músculo entre los cartílagos cricoides y tiroides, cerca del nervio laríngeo recurrente
+2281	Apófisis transversas de T10–T12
+2282	Apófisis transversas de la vértebra inmediatamente inferior (T11–L1)
+2283	Borde inferior del depresor del ángulo de la boca
+2284	Línea media, por debajo del mentón
+2285	Protuberancia occipital externa
+2286	Alrededor de la apófisis mastoides, o platisma
+2287	Apófisis lateral de la tuberosidad del calcáneo

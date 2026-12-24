@@ -2264,3 +2264,24 @@
 2264	Nerf subcostal T12
 2265	Rotation du cou du côté opposé
 2266	Rotation du tronc du côté opposé
+2267	Intertransversaires du thorax
+2268	Transverse du menton (variante)
+2269	Variante anatomique (9 spécimens sur 16 dans une étude) : unit sous le menton les abaisseurs droit et gauche de l’angle de la bouche
+2270	Pyramidal de l'auricule (variante)
+2271	Variante anatomique : fibres du muscle du tragus qui atteignent l’épine de l’hélix (muscle vestigial)
+2272	Muscle de l'incisure terminale de l'auricule (variante)
+2273	Variante anatomique : petit muscle vestigial au niveau de l’incisure terminale du cartilage auriculaire
+2274	Transverse de la nuque (variante)
+2275	Innervation non élucidée
+2276	Variante anatomique (environ 1 côté sur 3) : fine bande superficielle allant de la protubérance occipitale vers le processus mastoïde
+2277	Abducteur du 5e métatarsien (variante)
+2278	Variante anatomique : faisceau de l’abducteur du petit orteil qui se termine sur le 5e métatarsien
+2279	Cérato-cricoïdien (variante)
+2280	Variante anatomique (environ 14 % des adultes) : petit muscle entre les cartilages cricoïde et thyroïde, proche du nerf laryngé récurrent
+2281	Processus transverses de T10–T12
+2282	Processus transverses de la vertèbre sous-jacente (T11–L1)
+2283	Bord inférieur de l’abaisseur de l’angle de la bouche
+2284	Ligne médiane, sous le menton
+2285	Protubérance occipitale externe
+2286	Autour du processus mastoïde, ou platysma
+2287	Processus latéral de la tubérosité calcanéenne

@@ -1996,5 +1996,12 @@ CLX.de={
 "1ος ραχιαίος μεσόστεος (ποδιού)":"1ος σκωληκοειδής (ποδιού)",
 "2ος ραχιαίος μεσόστεος (ποδιού)":"1ος σκωληκοειδής (ποδιού)",
 "3ος ραχιαίος μεσόστεος (ποδιού)":"1ος σκωληκοειδής (ποδιού)",
-"4ος ραχιαίος μεσόστεος (ποδιού)":"1ος σκωληκοειδής (ποδιού)"
+"4ος ραχιαίος μεσόστεος (ποδιού)":"1ος σκωληκοειδής (ποδιού)",
+"Μεσεγκάρσιοι θώρακα":["—", "—", "Stabilisieren die unteren Brustwirbel; sie erzeugen kaum Bewegung.", "—", "—", "Nicht getestet.", "—", "—", "—", "—", "—"],
+"Εγκάρσιος του γενείου (παραλλαγή)":["—", "Depressor anguli oris.", "—", "—", "—", "Nicht getestet.", "Wurde zur Rekonstruktion von Defekten um den Mundwinkel vorgeschlagen.", "—", "—", "—", "—"],
+"Πυραμοειδής του πτερυγίου (παραλλαγή)":["—", "M. tragicus.", "—", "—", "—", "Nicht getestet.", "—", "—", "—", "—", "—"],
+"Μυς της τελικής εντομής του πτερυγίου (παραλλαγή)":["—", "—", "—", "—", "—", "Nicht getestet.", "—", "—", "—", "—", "—"],
+"Εγκάρσιος του αυχένα (παραλλαγή)":["—", "—", "—", "—", "—", "Nicht getestet.", "Liegt meist unterhalb des N. occipitalis major; der N. occipitalis minor verläuft oft unter dem Muskel in der Tiefe.", "—", "—", "—", "—"],
+"Απαγωγός του 5ου μεταταρσίου (παραλλαγή)":["—", "Abductor digiti minimi (Fuß).", "—", "—", "—", "Nicht getestet.", "—", "—", "—", "—", "—"],
+"Κερατοκρικοειδής (παραλλαγή)":["—", "—", "—", "—", "—", "Nicht getestet.", "Der N. laryngeus recurrens, der ihn versorgt, zieht hinter dem Krikothyreoidgelenk neben dem Muskel entlang.", "—", "—", "—", "—"]
 };

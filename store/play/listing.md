@@ -15,7 +15,7 @@ The 3D atlas for physiotherapy and medical students and health professionals. Ro
 
 LEARN THE ANATOMY
 • Spinal roots C1 to Co1: the root lights up from the cord to its foramen, with its dermatome, myotome, reflex and ASIA key point.
-• All skeletal muscles (291) from a real anatomical model: nerve, roots, action, origin and insertion on the bone, and the movement in 3D.
+• All skeletal muscles on a real anatomical model: nerve, roots, action, origin and insertion on the bone, and the movement in 3D.
 • Nerves: an animated path from the root, through the plexus, to the muscles it supplies.
 • Bones, ligaments, intervertebral discs, joints and organs with one tap. Layers, male and female body.
 • Cross-sections at any level, like CT or MRI, beside real anatomical sections.
@@ -59,7 +59,7 @@ For education only. It does not replace clinical examination or diagnosis.
 
 ΜΑΘΕ ΤΗΝ ΑΝΑΤΟΜΙΑ
 • Νωτιαίες ρίζες Α1 έως Κ1: η ρίζα φωτίζεται από τον μυελό ως το τρήμα, μαζί με το δερμοτόμιο, το μυοτόμιο, το αντανακλαστικό και το σημείο ASIA.
-• Όλοι οι σκελετικοί μύες (291) από πραγματικό ανατομικό μοντέλο: νεύρο, ρίζες, δράση, έκφυση και κατάφυση πάνω στο οστό, και η κίνηση σε 3D.
+• Όλοι οι σκελετικοί μύες σε πραγματικό ανατομικό μοντέλο: νεύρο, ρίζες, δράση, έκφυση και κατάφυση πάνω στο οστό, και η κίνηση σε 3D.
 • Νεύρα: κινούμενη διαδρομή από τη ρίζα, μέσα από το πλέγμα, ως τους μύες που νευρώνει.
 • Οστά, σύνδεσμοι, μεσοσπονδύλιοι δίσκοι, αρθρώσεις και όργανα με ένα άγγιγμα. Στρώσεις, ανδρικό και γυναικείο σώμα.
 • Τομές σε οποιοδήποτε επίπεδο, σαν αξονική ή μαγνητική, δίπλα σε πραγματικές ανατομικές τομές.

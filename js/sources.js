@@ -38,7 +38,17 @@ const BOOKS=[
  [/StatPearls/g,'StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; updated continuously. NCBI Bookshelf.',SP],
  [/Golanó/g,'Golanó P, Vega J, de Leeuw PAJ, et al. Anatomy of the ankle ligaments: a pictorial essay. Knee Surg Sports Traumatol Arthrosc. 2010;18(5):557-569.',PM('Golano anatomy of the ankle ligaments pictorial essay')],
  [/Vleeming/g,'Vleeming A, Schuenke MD, Masi AT, et al. The sacroiliac joint: an overview of its anatomy, function and potential clinical implications. J Anat. 2012;221(6):537-567.',PM('Vleeming sacroiliac joint overview anatomy function potential clinical implications')],
- [/Berger 2001/g,'Berger RA. The anatomy of the ligaments of the wrist and distal radioulnar joints. Clin Orthop Relat Res. 2001;(383):32-40.',PM('Berger anatomy of the ligaments of the wrist and distal radioulnar joints')]];
+ [/Berger 2001/g,'Berger RA. The anatomy of the ligaments of the wrist and distal radioulnar joints. Clin Orthop Relat Res. 2001;(383):32-40.',PM('Berger anatomy of the ligaments of the wrist and distal radioulnar joints')],
+ // μύες που συμπληρώθηκαν με βάση τη διεθνή ονοματολογία (παραλλαγές, μεσεγκάρσιοι θώρακα)
+ [/TA98 \(IFAA\)/g,'Federative Committee on Anatomical Terminology. Terminologia Anatomica (TA98), chapter 4: Muscles; chapter 15: Sense organs. Online version, IFAA / University of Fribourg.','https://ifaa.unifr.ch/Public/EntryPage/TA98NavigCh04.html'],
+ [/Elsevier: Intertransversarii thoracis/g,'Intertransversarii thoracis muscles. Complete Anatomy, Elsevier.','https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-back/intertransversarii-thoracis-muscles-right/16628'],
+ [/Anatomy Atlases: Depressor anguli oris/g,'Bergman RA, Afifi AK, Miyauchi R. Illustrated Encyclopedia of Human Anatomic Variation: Depressor anguli oris (transversus menti). Anatomy Atlases.','https://www.anatomyatlases.org/AnatomicVariants/MuscularSystem/Text/D/03Depressor.shtml'],
+ [/Anatomy Atlases: Abductor ossis metatarsi quinti/g,'Bergman RA, Afifi AK, Miyauchi R. Illustrated Encyclopedia of Human Anatomic Variation: Abductor ossis metatarsi quinti. Anatomy Atlases.','https://www.anatomyatlases.org/AnatomicVariants/MuscularSystem/Text/A/07Abductor.shtml'],
+ [/IMAIOS/g,'Muscle of terminal notch. e-Anatomy, IMAIOS.','https://www.imaios.cn/en/e-anatomy/anatomical-structures/muscle-of-terminal-notch-14214804'],
+ [/Transversus menti 1978/g,'Frequency of occurrence of the transversus menti muscle. Plast Reconstr Surg. 1978;61(2):231-233.','https://experts.umn.edu/en/publications/frequency-of-occurrence-of-the-transversus-menti-muscle/'],
+ [/Transversus nuchae 2017/g,'Anatomical study of the transversus nuchae muscle (124 sides of 62 cadavers). Clin Anat. 2017;30(1):32-38. doi:10.1002/ca.22797','https://doi.org/10.1002/ca.22797'],
+ [/Nayyar 2010/g,'Nayyar et al. Anatomy (Int J Exp Clin Anat). 2010;4:72-75 (abductor ossis metatarsi quinti). doi:10.2399/ana.09.040','https://doi.org/10.2399/ana.09.040'],
+ [/Maranillo 2009/g,'Maranillo E, Vázquez T, Mirapeix R, et al. Ceratocricoid muscle: an embryological and anatomical study. Clin Anat. 2009;22(4):463-470.','https://doi.org/10.1002/ca.20795']];
 const NEURO=[
  [/(?:ASIA\/ISCoS )?ISNCSCI(?: 2019)?/g,'Rupp R, Biering-Sørensen F, Burns SP, et al. International Standards for Neurological Classification of Spinal Cord Injury: Revised 2019. Top Spinal Cord Inj Rehabil. 2021;27(2):1-22.',PM('International Standards for Neurological Classification of Spinal Cord Injury revised 2019 Rupp')],
  [null,'Lee MWL, McPhee RW, Stringer MD. An evidence-based approach to human dermatomes. Clin Anat. 2008;21(5):363-373.',PM('Lee McPhee Stringer evidence-based approach to human dermatomes')],

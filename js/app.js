@@ -269,15 +269,21 @@ function addTend(s,name,sg){ const T=PATCH_TEND[name]; if(!s||!T) return s; cons
   const pos=new Float32Array((n+m)*3); pos.set(s.pos); pos.set(r.pos,n*3); const tend=new Float32Array(n+m); tend.set(s.tend); tend.set(r.tend,n);
   return Object.assign(s,{pos, idx:s.idx.concat(r.idx.map(i=>i+n)), tend}); }
 const TUBE={'Έσω σφιγκτήρας του πρωκτού':[[0,0.838,-0.0745],[0,0.868,-0.0665],0.0045,0.0085]};
+// Μύες σε διαδοχικά μεσοδιαστήματα: μία άτρακτος σε κάθε ζεύγος σημείων (εγκάρσιες αποφύσεις Θ10–Ο1), ενωμένες σε έναν μυ.
+const SEGS={'Μεσεγκάρσιοι θώρακα':[[[0.032,1.2114,-0.0708],[0.025,1.1895,-0.0615],[0.0207,1.1578,-0.053],[0.032,1.127,-0.0427]],0.0032,0.6]};
+function segGeo(sg,P,r,flat){ const s=P.slice(1).map((q,i)=>spindleGeo([sg*P[i][0],P[i][1],P[i][2]],[sg*q[0],q[1],q[2]],r,flat,[0,0,-1])), pos=new Float32Array(s.reduce((n,g)=>n+g.pos.length,0)); let o=0;
+  for(const g of s){ pos.set(g.pos,o); o+=g.pos.length; } return {pos, idx:Array.from({length:o/3},(_,i)=>i), A:s[0].A, B:s[s.length-1].B}; }
+// Λεπτοί μύες που ακολουθούν καμπύλη επιφάνεια: ταινία [σημεία, πλάτος, πάχος].
+const RIBN={'Εγκάρσιος του αυχένα (παραλλαγή)':[[[0.0037,1.598,-0.1159],[0.0188,1.5965,-0.115],[0.0355,1.594,-0.1065],[0.0488,1.591,-0.0938],[0.0598,1.588,-0.0795],[0.067,1.586,-0.055]],0.009,0.0018]};
 const schem=[]; SCHEM.forEach(([name,rs,nerve,act,anim,a,b,r,flat,out])=>[1,-1].forEach(sg=>{
-  const s=(TUBE[name]&&halfTube(sg,...TUBE[name]))||(PATCH[name]&&addTend(patchGeo(PATCH[name],sg),name,sg))||spindleGeo([sg*a[0],a[1],a[2]],[sg*b[0],b[1],b[2]],r,flat,[sg*out[0],out[1],out[2]]); s.name=name; s.meta=[name,rs,nerve,act,anim]; s.sg=sg; schem.push(s); }));
+  const s=(TUBE[name]&&halfTube(sg,...TUBE[name]))||(PATCH[name]&&addTend(patchGeo(PATCH[name],sg),name,sg))||(SEGS[name]&&segGeo(sg,...SEGS[name]))||(RIBN[name]&&Object.assign(ribbonGeo(sg,...RIBN[name]),{patch:true,tend:null}))||spindleGeo([sg*a[0],a[1],a[2]],[sg*b[0],b[1],b[2]],r,flat,[sg*out[0],out[1],out[2]]); s.name=name; s.meta=[name,rs,nerve,act,anim]; s.sg=sg; schem.push(s); }));
 const MU=buildGroup('mus',schem);
 // οι σχηματικοί μύες μένουν κάτω από το δέρμα (ακτίνα από τον άξονα του μυός προς κάθε κορυφή)
 { if(!SK.geo.boundsTree) SK.geo.computeBoundsTree(); const bvh=SK.geo.boundsTree, mp=MU.geo.attributes.position;
   const q=new THREE.Vector3(), c=new THREE.Vector3(), ab=new THREE.Vector3(), ray=new THREE.Ray();
   const px=new THREE.Ray(), inside=pt=>{ px.set(pt,new THREE.Vector3(1,0.013,0.007).normalize()); return bvh.raycast(px,THREE.DoubleSide).length%2===1; };
   // οι νέοι βαθιοί σχηματικοί μύες (γλώσσα, πύελος, πόδι, παραλλαγές) έχουν τοποθετηθεί με το χέρι πάνω στα οστά: δεν μετακινούνται
-  const NOPUSH=/^\dος ραχιαίος μεσόστεος \(ποδιού\)|\(παραλλαγή\)$|μυς της γλώσσας$|^Συμπιεστής της ουρήθρας|^Ουρηθροκολπικός|^Αρθρικός του γόνατος|^Κρεμαστήρας/;
+  const NOPUSH=/^\dος ραχιαίος μεσόστεος \(ποδιού\)|\(παραλλαγή\)$|μυς της γλώσσας$|^Συμπιεστής της ουρήθρας|^Ουρηθροκολπικός|^Αρθρικός του γόνατος|^Κρεμαστήρας|^Μεσεγκάρσιοι θώρακα/;
   for(const p of MU.info){ if(!p.sch||p.sch.patch||NOPUSH.test(p.sch.name)) continue; const {A,B}=p.sch; ab.subVectors(B,A); const L2=ab.lengthSq();
     for(let v=p.v0;v<p.v0+p.vn;v++){ q.fromBufferAttribute(mp,v); const t=Math.min(0.97,Math.max(0.03,q.clone().sub(A).dot(ab)/L2)); c.copy(A).addScaledVector(ab,t); if(!inside(c)){ if(Math.abs(c.x)>0.2) continue; c.set(0,q.y,q.y>1.5?-0.01:0); }
       const L=q.distanceTo(c); if(L<1e-5) continue; ray.set(c,q.clone().sub(c).divideScalar(L)); const h=bvh.raycastFirst(ray,THREE.DoubleSide);
@@ -1391,14 +1397,23 @@ document.getElementById('detail').addEventListener('click',e=>{ const b=e.target
 setTimeout(()=>stLoad(()=>{ const c=window.currentRoot(), d=document.getElementById('detail'); if(c&&!LES&&!ROM&&!RHB&&!PRN&&(!d.firstElementChild||d.querySelector('.d-head'))) renderDetail(byId[c]); }),4000);
 // Κλινική κάρτα μυός (11 πεδία): js/clinical/<LANG>.js, φορτώνεται όταν χρειαστεί. Στο Pro· οι μύες του PRO_CFG.freeClx είναι δωρεάν.
 let clxOpen=false;
+const MSRC={'Μεσεγκάρσιοι θώρακα':['Gray’s','TA98 (IFAA)','Elsevier: Intertransversarii thoracis'],
+ 'Εγκάρσιος του γενείου (παραλλαγή)':['TA98 (IFAA)','Transversus menti 1978','Anatomy Atlases: Depressor anguli oris'],
+ 'Πυραμοειδής του πτερυγίου (παραλλαγή)':['Gray’s','TA98 (IFAA)'],
+ 'Μυς της τελικής εντομής του πτερυγίου (παραλλαγή)':['TA98 (IFAA)','IMAIOS'],
+ 'Εγκάρσιος του αυχένα (παραλλαγή)':['TA98 (IFAA)','Transversus nuchae 2017'],
+ 'Απαγωγός του 5ου μεταταρσίου (παραλλαγή)':['Nayyar 2010','Anatomy Atlases: Abductor ossis metatarsi quinti'],
+ 'Κερατοκρικοειδής (παραλλαγή)':['Maranillo 2009','TA98 (IFAA)']};
 function clxLoad(cb){ const C=window.CLX||{}; if(C[LANG]||clxLoad.fail) return cb&&cb(); (clxLoad.q=clxLoad.q||[]).push(cb); if(clxLoad.q.length>1) return;
-  const s=document.createElement('script'); s.src='js/clinical/'+LANG+'.js?v=2'; const fin=()=>{ const q=clxLoad.q; clxLoad.q=null; q.forEach(f=>f&&f()); };
+  const s=document.createElement('script'); s.src='js/clinical/'+LANG+'.js?v=3'; const fin=()=>{ const q=clxLoad.q; clxLoad.q=null; q.forEach(f=>f&&f()); };
   s.onload=fin; s.onerror=()=>{ clxLoad.fail=1; fin(); }; document.head.appendChild(s); }
 const clxOf=info=>{ const C=window.CLX&&window.CLX[LANG]; let d=C&&C[info.name]; if(typeof d==='string') d=C[d]; return d||null; }; // τιμή-κείμενο = «ίδια με» άλλον μυ
 const clxLock=info=>{ try{ return !isPro()&&!PRO_CFG.freeClx.has(info.name); }catch(e){ return false; } };
 function clxHtml(info){ const d=clxOf(info); if(!d) return ''; const F=tx('clxF')||[];
-  if(clxLock(info)) return `<div class="clx"><button type="button" class="clxk">🔒 ${esc(tx('clxT'))}</button></div>`;
-  return `<details class="clx"${clxOpen?' open':''}><summary>${esc(tx('clxT'))}</summary><dl>${d.map((v,i)=>v&&v!=='—'?`<dt>${esc(F[i]||'')}</dt><dd>${esc(v)}</dd>`:'').join('')}</dl><p class="clxs">${esc(tx('clxSrc'))}</p></details>`; }
+  // μύες με δικές τους πηγές (MSRC): οι πηγές φαίνονται πάντα, και χωρίς Pro
+  const own=MSRC[info.name], src=`<p class="clxs">${esc(own?tx('clxSrc').match(/^[^:：]*[:：]\s*/)[0]+own.join(' · '):tx('clxSrc'))}</p>`;
+  if(clxLock(info)) return `<div class="clx"><button type="button" class="clxk">🔒 ${esc(tx('clxT'))}</button></div>${own?src:''}`;
+  return `<details class="clx"${clxOpen?' open':''}><summary>${esc(tx('clxT'))}</summary><dl>${d.map((v,i)=>v&&v!=='—'?`<dt>${esc(F[i]||'')}</dt><dd>${esc(v)}</dd>`:'').join('')}</dl>${own?'':src}</details>${own?src:''}`; }
 function clxLate(info){ if(window.CLX&&window.CLX[LANG]) return; clxLoad(()=>{ if(!nowEl.hidden&&+nowEl.dataset.idx===MUSC.indexOf(info)&&!nowTxt.querySelector('.clx')) nowTxt.insertAdjacentHTML('beforeend',clxHtml(info)); }); }
 nowTxt.addEventListener('click',e=>{ if(e.target.closest('.clxk')){ e.stopPropagation(); paywall('clx'); } else if(e.target.closest('.clx')) e.stopPropagation(); });
 nowTxt.addEventListener('toggle',e=>{ if(e.target.classList&&e.target.classList.contains('clx')) clxOpen=e.target.open; },true);
@@ -1609,7 +1624,7 @@ const ROMS=[
  ['neck_rot','neck','rot',60,a=>({neck:[0,a*0.5],head:[0,a*0.5]}),'front',[0,1.5,-0.02],RX([[/^Στερνοκλειδομαστοειδής/],[/^Σπληνοειδής/],[/^Κάτω λοξός κεφαλής/],[/^Μείζων οπίσθιος ορθός κεφαλής/]]),1,'neckRot'],
  ['tr_flex','trunk','flex',80,a=>({trunk:[a]}),'side',[0,1.05,-0.02],RX([[/^Ορθός κοιλιακός/],[/^(Έξω|Έσω) λοξός κοιλιακός/]]),1,''],
  ['tr_ext','trunk','ext',25,a=>({trunk:[-a]}),'side',[0,1.05,-0.02],RX([[/^Λαγονοπλευρικός (θώρακα|οσφύος)/],[/^Μακρότατος θώρακα/],[/^Ακανθώδης/],[/^Πολυσχιδής/],[/^Τετράγωνος οσφυϊκός/],[/^Ημιακανθώδης θώρακα/]]),1,''],
- ['tr_lat','trunk','lat',35,a=>({trunk:[0,0,-a]}),'front',[0,1.05,-0.02],RX([[/^Τετράγωνος οσφυϊκός/],[/^(Έξω|Έσω) λοξός κοιλιακός/],[/^Λαγονοπλευρικός οσφύος/],[/οσφυϊκοί μεσεγκάρσιοι$/]]),1,'latIpsi'],
+ ['tr_lat','trunk','lat',35,a=>({trunk:[0,0,-a]}),'front',[0,1.05,-0.02],RX([[/^Τετράγωνος οσφυϊκός/],[/^(Έξω|Έσω) λοξός κοιλιακός/],[/^Λαγονοπλευρικός οσφύος/],[/οσφυϊκοί μεσεγκάρσιοι$|^Μεσεγκάρσιοι θώρακα/]]),1,'latIpsi'],
  ['tr_rot','trunk','rot',45,a=>({trunk:[0,a]}),'front',[0,1.05,-0.02],RX([[/^(Έξω|Έσω) λοξός κοιλιακός/],[/^Πολυσχιδής/],[/^Στροφείς/]]),1,'trRot']
 ];
 // Φάσεις κατά Kapandji: [από, έως, κλειδί κειμένου]
@@ -3273,7 +3288,7 @@ const lyP=document.getElementById('layers'), lnP=document.getElementById('listen
 /* ================= 13δ. Στρώσεις (ξεφλούδισμα) και τομές ================= */
 // Στρώσεις ανάτομης (όπως σε άτλαντα ανατομής): 1 επιφανειακοί, 2 μέσοι, 3 εν τω βάθει
 const LAYR=[
- [3,/πτερυγοειδής|Βελονογλωσσικός|Υπερωογλωσσικός|Μυς του αναβολέα|Τείνων το τύμπανο|Υποπλεύριοι|Εν τω βάθει εγκάρσιος|Σφιγκτήρας της ουρήθρας|Αρθρικός|φάρυγγα|φαρυγγικός|μεσόστεο|Προσαγωγός του αντίχειρα|Προσαγωγός του μεγάλου|Βραχύς καμπτήρας του μεγάλου|Βραχύς καμπτήρας του μικρού δακτύλου \(ποδιού\)|Αντιθετικός του μικρού δακτύλου \(ποδιού\)|Οπίσθιος κνημιαίος|Μακρός καμπτήρας των δακτύλων|Μακρός καμπτήρας του μεγάλου|Ιγνυακός|Μικρός γλουτιαίος|Έξω θυροειδής|Εν τω βάθει καμπτήρας|Μακρός καμπτήρας του αντίχειρα|Τετράγωνος πρηνιστής|Υπτιαστής|Εκτείνων τον δείκτη|Υποπλάτιος|Λαγονοπλευρικός|Μακρότατος|Ακανθώδης|Ημιακανθώδης (θώρακα|τραχήλου)|Πολυσχιδής|Στροφείς|Μεσακάνθιοι|μεσεγκάρσιοι|ανελκτήρες των πλευρών|οπίσθιος ορθός κεφαλής|λοξός κεφαλής|Τετράγωνος οσφυϊκός|Εγκάρσιος κοιλιακός|Έσω μεσοπλεύριοι|Εσώτατοι|Εγκάρσιος θωρακικός|Διάφραγμα|ψοΐτης|Λαγόνιος|Ηβοκοκκυγικός|Ηβοορθικός|Λαγονοκοκκυγικός|Κοκκυγικός|Στερνοθυρεοειδής|Θυρεοϋοειδής|Γενειοϋοειδής|Γενειογλωσσικός|Υογλωσσικός|Μακρός κεφαλής|Μακρός τραχήλου|ορθός κεφαλής|κρικο|Κρικο|αρυταινοειδής|Θυρεοαρυταινοειδής|Αρυεπιγλωττιδικός|Φωνητικός|υπερώιο|σταφυλής|οφθαλμού|άνω βλεφάρου/],
+ [3,/πτερυγοειδής|Βελονογλωσσικός|Υπερωογλωσσικός|Μυς του αναβολέα|Τείνων το τύμπανο|Υποπλεύριοι|Εν τω βάθει εγκάρσιος|Σφιγκτήρας της ουρήθρας|Αρθρικός|φάρυγγα|φαρυγγικός|μεσόστεο|Προσαγωγός του αντίχειρα|Προσαγωγός του μεγάλου|Βραχύς καμπτήρας του μεγάλου|Βραχύς καμπτήρας του μικρού δακτύλου \(ποδιού\)|Αντιθετικός του μικρού δακτύλου \(ποδιού\)|Οπίσθιος κνημιαίος|Μακρός καμπτήρας των δακτύλων|Μακρός καμπτήρας του μεγάλου|Ιγνυακός|Μικρός γλουτιαίος|Έξω θυροειδής|Εν τω βάθει καμπτήρας|Μακρός καμπτήρας του αντίχειρα|Τετράγωνος πρηνιστής|Υπτιαστής|Εκτείνων τον δείκτη|Υποπλάτιος|Λαγονοπλευρικός|Μακρότατος|Ακανθώδης|Ημιακανθώδης (θώρακα|τραχήλου)|Πολυσχιδής|Στροφείς|Μεσακάνθιοι|[Μμ]εσεγκάρσιοι|Κερατοκρικοειδής|Απαγωγός του 5ου μεταταρσίου|ανελκτήρες των πλευρών|οπίσθιος ορθός κεφαλής|λοξός κεφαλής|Τετράγωνος οσφυϊκός|Εγκάρσιος κοιλιακός|Έσω μεσοπλεύριοι|Εσώτατοι|Εγκάρσιος θωρακικός|Διάφραγμα|ψοΐτης|Λαγόνιος|Ηβοκοκκυγικός|Ηβοορθικός|Λαγονοκοκκυγικός|Κοκκυγικός|Στερνοθυρεοειδής|Θυρεοϋοειδής|Γενειοϋοειδής|Γενειογλωσσικός|Υογλωσσικός|Μακρός κεφαλής|Μακρός τραχήλου|ορθός κεφαλής|κρικο|Κρικο|αρυταινοειδής|Θυρεοαρυταινοειδής|Αρυεπιγλωττιδικός|Φωνητικός|υπερώιο|σταφυλής|οφθαλμού|άνω βλεφάρου/],
  [2,/Ημιυμενώδης|Δικέφαλος μηριαίος – βραχεία|Μέσος πλατύς|Βραχύς προσαγωγός|Μέγας προσαγωγός|Ελάχιστος προσαγωγός|Κτενίτης|Μέσος γλουτιαίος|Απιοειδής|δίδυμος|Έσω θυροειδής|Τετράγωνος μηριαίος|Υποκνημίδιος|Πελματικός|Τρίτος περονιαίος|Μακρός εκτείνων τον μεγάλο|Τετράγωνος πελματικός|σκωληκοειδής \(ποδιού\)|Επιπολής καμπτήρας των δακτύλων|Βραχιόνιος$|Κορακοβραχιόνιος|Τρικέφαλος βραχιόνιος – έσω|Μακρός απαγωγός του αντίχειρα|εκτείνων τον αντίχειρα|Αντιθετικός του αντίχειρα|Αντιθετικός του μικρού δακτύλου \(χεριού\)|Σκωληκοειδείς \(χεριού\)|Υπερακάνθιος|Υπακάνθιος|Ελάσσων στρογγύλος|Ελάσσων θωρακικός|Υποκλείδιος|ρομβοειδής|Ανελκτήρας της ωμοπλάτης|οπίσθιος οδοντωτός|Σπληνοειδής|Ημιακανθώδης κεφαλής|Έσω λοξός κοιλιακός|Έξω μεσοπλεύριοι|Στερνοϋοειδής|Ωμοϋοειδής|Διγάστορας|Βελονοϋοειδής|Μυλοϋοειδής|σκαληνός|Βυκανητής/],
  [1,/./]];
 const layerByName=n=>{ for(const [l,re] of LAYR) if(re.test(n)) return l; return 1; };

@@ -1997,5 +1997,12 @@ CLX.en={
 "1ος ραχιαίος μεσόστεος (ποδιού)":"1ος σκωληκοειδής (ποδιού)",
 "2ος ραχιαίος μεσόστεος (ποδιού)":"1ος σκωληκοειδής (ποδιού)",
 "3ος ραχιαίος μεσόστεος (ποδιού)":"1ος σκωληκοειδής (ποδιού)",
-"4ος ραχιαίος μεσόστεος (ποδιού)":"1ος σκωληκοειδής (ποδιού)"
+"4ος ραχιαίος μεσόστεος (ποδιού)":"1ος σκωληκοειδής (ποδιού)",
+"Μεσεγκάρσιοι θώρακα":["—", "—", "Stabilise the lower thoracic vertebrae; they produce little movement.", "—", "—", "Not tested.", "—", "—", "—", "—", "—"],
+"Εγκάρσιος του γενείου (παραλλαγή)":["—", "Depressor anguli oris.", "—", "—", "—", "Not tested.", "Has been proposed for reconstructing defects around the corner of the mouth.", "—", "—", "—", "—"],
+"Πυραμοειδής του πτερυγίου (παραλλαγή)":["—", "Tragicus.", "—", "—", "—", "Not tested.", "—", "—", "—", "—", "—"],
+"Μυς της τελικής εντομής του πτερυγίου (παραλλαγή)":["—", "—", "—", "—", "—", "Not tested.", "—", "—", "—", "—", "—"],
+"Εγκάρσιος του αυχένα (παραλλαγή)":["—", "—", "—", "—", "—", "Not tested.", "Usually lies below the greater occipital nerve; the lesser occipital nerve often runs deep to the muscle.", "—", "—", "—", "—"],
+"Απαγωγός του 5ου μεταταρσίου (παραλλαγή)":["—", "Abductor digiti minimi (foot).", "—", "—", "—", "Not tested.", "—", "—", "—", "—", "—"],
+"Κερατοκρικοειδής (παραλλαγή)":["—", "—", "—", "—", "—", "Not tested.", "The recurrent laryngeal nerve, which supplies it, runs behind the cricothyroid joint, next to the muscle.", "—", "—", "—", "—"]
 };
