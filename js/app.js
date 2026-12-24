@@ -199,9 +199,9 @@ const PATCH={
  'Πολυσχιδής':[boneBack(0.004,0.04,0.88,1.55,0.002,0.012,6),[[0.006,0.905],[0.02,0.9],[0.03,0.93],[0.036,0.99],[0.036,1.09],[0.028,1.15],[0.024,1.25],[0.024,1.38],[0.022,1.45],[0.018,1.52],[0.01,1.535],[0.005,1.53]],-0.0008,lerpT([[0.9,0.012],[0.95,0.022],[1.1,0.022],[1.18,0.011],[1.4,0.011],[1.53,0.008]]),0.006,0.003,null],
  'Μασητήρας':['side',[[0.008,1.6],[0.048,1.6],[0.044,1.55],[0.03,1.515],[0.002,1.515],[-0.006,1.535],[0,1.575]],-0.0005,0.009,0.01,0.003,null],
  'Κροταφίτης':['side',[[-0.065,1.645],[-0.055,1.685],[-0.02,1.705],[0.02,1.705],[0.045,1.675],[0.05,1.635],[0.04,1.605],[0.02,1.6],[0.008,1.62],[0.005,1.645]],-0.0005,0.005,0.012,0.003,null],
- 'Μετωπιαίος':['front',[[0.004,1.645],[0.05,1.64],[0.06,1.67],[0.055,1.715],[0.03,1.735],[0.004,1.74]],-0.0004,0.0022,0.008,0.003,(u,v)=>v>1.715?Math.min(1,(v-1.715)/0.012):0],
- 'Σφιγκτήρας των βλεφάρων':['front',{c:[0.033,1.627],o:[0.027,0.022],i:[0.014,0.005]},0.0015,0.0028,0.006,0.002,null],
- 'Σφιγκτήρας του στόματος':['front',{c:[0,1.556],o:[0.03,0.018],i:[0.021,0.003],half:1},0.002,0.005,0.006,0.002,null],
+ 'Μετωπιαίος':['front',[[0.004,1.619],[0.03,1.621],[0.05,1.617],[0.0605,1.65],[0.055,1.715],[0.03,1.735],[0.004,1.74]],-0.0004,0.0022,0.008,0.003,(u,v)=>v>1.715?Math.min(1,(v-1.715)/0.012):0],
+ 'Σφιγκτήρας των βλεφάρων':['front',{c:[0.033,1.597],o:[0.026,0.021],i:[0.0165,0.007]},0.0015,0.0028,0.006,0.002,null],
+ 'Σφιγκτήρας του στόματος':['front',{c:[0,1.535],o:[0.03,0.0175],i:[0.021,0.003],half:1},0.002,0.005,0.006,0.002,null],
  'Στερνικός (παραλλαγή)':['front',[[0.02,1.345],[0.034,1.345],[0.046,1.24],[0.04,1.225],[0.028,1.23]],0.0015,0.0035,0.006,0.003,null],
  'Βραχύς εκτείνων τους δακτύλους (ποδιού)':['top',[[0.105,0.035],[0.126,0.04],[0.122,0.065],[0.112,0.1],[0.076,0.1],[0.082,0.075],[0.095,0.045]],0.003,0.005,0.008,0.003,(u,v)=>v>0.07?Math.min(1,(v-0.07)/0.012):0]};
 function polySD(P,u,v){ let d=1e9, ins=false; for(let i=0,j=P.length-1;i<P.length;j=i++){ const [ax,ay]=P[j],[bx,by]=P[i];
@@ -221,7 +221,7 @@ function patchGeo(def,sg){ const [proj,shape,depth,thick,taper,st,tendF]=def, on
     let h; if(typeof proj==='function'){ const q=proj(u,v,sg); if(!q) continue; h={point:q.p}; nrm.copy(q.n); ray.direction.copy(q.n).negate(); } else {
     if(proj==='front') ray.set(new THREE.Vector3(sg*u,v,1),new THREE.Vector3(0,0,-1)); else if(proj==='back') ray.set(new THREE.Vector3(sg*u,v,-1),new THREE.Vector3(0,0,1));
     else if(proj==='side') ray.set(new THREE.Vector3(sg*1,v,u),new THREE.Vector3(-sg,0,0)); else ray.set(new THREE.Vector3(sg*u,0.12,v),new THREE.Vector3(0,-1,0));
-    h=bvh.raycastFirst(ray,THREE.DoubleSide); if(!h) continue; const f=h.face;
+    h=bvh.raycastFirst(ray,THREE.DoubleSide); if(!h||(proj==='front'&&v>1.5&&h.point.z<0)) continue; const f=h.face; // άνοιγμα των βλεφάρων: η ακτίνα περνά ως πίσω
     [[pA,nA,f.a],[pB,nB,f.b],[pC,nC,f.c]].forEach(([p,n,k])=>{ p.fromBufferAttribute(SP,k); n.fromBufferAttribute(SN,k); });
     THREE.Triangle.getInterpolation(h.point,pA,pB,pC,nA,nB,nC,nrm); nrm.normalize(); if(nrm.dot(ray.direction)>0) nrm.negate(); }
     const w=Math.max(0,Math.min(1,d/taper)), th=(typeof thick==='function'?thick(u,v):thick)*(0.12+0.88*w*w*(3-2*w));
@@ -275,8 +275,29 @@ function segGeo(sg,P,r,flat){ const s=P.slice(1).map((q,i)=>spindleGeo([sg*P[i][
   for(const g of s){ pos.set(g.pos,o); o+=g.pos.length; } return {pos, idx:Array.from({length:o/3},(_,i)=>i), A:s[0].A, B:s[s.length-1].B}; }
 // Λεπτοί μύες που ακολουθούν καμπύλη επιφάνεια: ταινία [σημεία, πλάτος, πάχος].
 const RIBN={'Εγκάρσιος του αυχένα (παραλλαγή)':[[[0.0037,1.598,-0.1159],[0.0188,1.5965,-0.115],[0.0355,1.594,-0.1065],[0.0488,1.591,-0.0938],[0.0598,1.588,-0.0795],[0.067,1.586,-0.055]],0.009,0.0018]};
+// Μικροί μύες του προσώπου: λεπτές ταινίες που ακολουθούν το δέρμα από μέσα (όχι «άτρακτοι», που έβγαιναν σαν αγκάθια).
+// [αρχή (x,y), τέλος (x,y), πλάτος αρχής, πλάτος τέλους, βάθος κάτω από το δέρμα, πάχος]
+const FACE={ // ορόσημα του μοντέλου: βλεφαρική σχισμή y 1.597, στοματική σχισμή y 1.535, κάτω χείλος της γνάθου y 1.505
+ 'Μείζων ζυγωματικός':[[0.053,1.583],[0.0275,1.537],0.010,0.006,0.0028,0.0026],
+ 'Ελάσσων ζυγωματικός':[[0.043,1.581],[0.020,1.550],0.007,0.005,0.0030,0.0022],
+ 'Ανελκτήρας του άνω χείλους':[[0.029,1.580],[0.0155,1.550],0.013,0.008,0.0038,0.0022],
+ 'Ανελκτήρας του άνω χείλους και του πτερυγίου της ρινός':[[0.0120,1.594],[0.0150,1.553],0.0055,0.006,0.0026,0.0020],
+ 'Ανελκτήρας της γωνίας του στόματος':[[0.027,1.570],[0.0265,1.540],0.011,0.006,0.0060,0.0022],
+ 'Βυκανητής':[[0.049,1.545],[0.028,1.536],0.022,0.011,0.0065,0.0026],
+ 'Γελαστήριος':[[0.054,1.532],[0.0285,1.5355],0.011,0.005,0.0022,0.0018],
+ 'Καταστολέας της γωνίας του στόματος':[[0.029,1.509],[0.0275,1.533],0.017,0.006,0.0026,0.0024],
+ 'Καταστολέας του κάτω χείλους':[[0.0185,1.509],[0.0125,1.524],0.012,0.010,0.0040,0.0022],
+ 'Γενειακός':[[0.0050,1.521],[0.0065,1.507],0.007,0.010,0.0050,0.0028],
+ 'Ρινικός':[[0.0135,1.562],[0.0045,1.580],0.008,0.006,0.0018,0.0014],
+ 'Καταστολέας του ρινικού διαφράγματος':[[0.0035,1.547],[0.0025,1.558],0.004,0.003,0.0032,0.0018],
+ 'Πυραμοειδής της ρινός':[[0.0035,1.594],[0.0045,1.621],0.005,0.006,0.0018,0.0014],
+ 'Επισκύνιος':[[0.0085,1.612],[0.0300,1.624],0.007,0.005,0.0050,0.0022],
+ 'Καταστολέας του φρυδιού':[[0.0095,1.601],[0.0125,1.618],0.004,0.006,0.0048,0.0018]};
+function faceGeo([a,b,wa,wb,dep,th],sg){ const dx=b[0]-a[0], dy=b[1]-a[1], L=Math.hypot(dx,dy), nx=-dy/L, ny=dx/L, P=[], w=t=>(wa+(wb-wa)*t)/2*Math.min(1,0.45+4*Math.min(t,1-t));
+  for(const side of [1,-1]) for(let i=0;i<=8;i++){ const t=side>0?i/8:1-i/8; P.push([Math.max(0.0008,a[0]+dx*t+side*nx*w(t)),a[1]+dy*t+side*ny*w(t)]); }
+  const g=patchGeo(['front',P,dep,th,0.0022,0.001,null],sg); return g&&Object.assign(g,{noQz:true}); }
 const schem=[]; SCHEM.forEach(([name,rs,nerve,act,anim,a,b,r,flat,out])=>[1,-1].forEach(sg=>{
-  const s=(TUBE[name]&&halfTube(sg,...TUBE[name]))||(PATCH[name]&&addTend(patchGeo(PATCH[name],sg),name,sg))||(SEGS[name]&&segGeo(sg,...SEGS[name]))||(RIBN[name]&&Object.assign(ribbonGeo(sg,...RIBN[name]),{patch:true,tend:null}))||spindleGeo([sg*a[0],a[1],a[2]],[sg*b[0],b[1],b[2]],r,flat,[sg*out[0],out[1],out[2]]); s.name=name; s.meta=[name,rs,nerve,act,anim]; s.sg=sg; schem.push(s); }));
+  const s=(TUBE[name]&&halfTube(sg,...TUBE[name]))||(PATCH[name]&&addTend(patchGeo(PATCH[name],sg),name,sg))||(FACE[name]&&faceGeo(FACE[name],sg))||(SEGS[name]&&segGeo(sg,...SEGS[name]))||(RIBN[name]&&Object.assign(ribbonGeo(sg,...RIBN[name]),{patch:true,noQz:true,tend:null}))||spindleGeo([sg*a[0],a[1],a[2]],[sg*b[0],b[1],b[2]],r,flat,[sg*out[0],out[1],out[2]]); s.name=name; s.meta=[name,rs,nerve,act,anim]; s.sg=sg; schem.push(s); }));
 const MU=buildGroup('mus',schem);
 // οι σχηματικοί μύες μένουν κάτω από το δέρμα (ακτίνα από τον άξονα του μυός προς κάθε κορυφή)
 { if(!SK.geo.boundsTree) SK.geo.computeBoundsTree(); const bvh=SK.geo.boundsTree, mp=MU.geo.attributes.position;
@@ -1223,7 +1244,7 @@ function caseAnswer(ci,k){ if(CS.ans) return; const c=CASES[ci], ok=k===c[0]; CS
 var QZ={reg:'all',n:0,ok:0,done:0,target:null,tries:0,state:'ask',vis:null,last:[]};
 // ποιοι μύες φαίνονται από έξω (ακτίνες από εμπρός, πίσω και τα πλάγια)· οι βαθιοί δεν μπαίνουν στο κουίζ
 // οι σχηματικοί μύες μπαίνουν μόνο αν έχουν πραγματικό σχήμα (φύλλο πάνω στο δέρμα ή στο οστό)
-const qzOk=i=>!i.sch||i.parts.every(p=>MU.info[p.gi].sch&&MU.info[p.gi].sch.patch);
+const qzOk=i=>!i.sch||i.parts.every(p=>MU.info[p.gi].sch&&MU.info[p.gi].sch.patch&&!MU.info[p.gi].sch.noQz);
 function qzScan(){ const cnt=new Map(), bvh=MU.geo.boundsTree, bb=BN.geo.boundsTree, r=new THREE.Ray(), st=0.012;
   const shoot=(o,d)=>{ r.origin.set(o[0],o[1],o[2]); r.direction.set(d[0],d[1],d[2]); const h=bvh.raycastFirst(r,THREE.DoubleSide); if(!h) return; const hb=bb.raycastFirst(r,THREE.DoubleSide); if(hb&&hb.distance<h.distance) return; const p=partOfFace(h.faceIndex); if(p) cnt.set(p.info,(cnt.get(p.info)||0)+1); };
   for(let y=0.02;y<1.8;y+=st){ for(let x=-0.4;x<=0.4;x+=st){ shoot([x,y,2],[0,0,-1]); shoot([x,y,-2],[0,0,1]); } for(let z=-0.2;z<=0.2;z+=st){ shoot([2,y,z],[-1,0,0]); shoot([-2,y,z],[1,0,0]); } }
