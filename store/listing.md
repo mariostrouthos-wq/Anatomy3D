@@ -1,5 +1,8 @@
 # Κείμενα για τα καταστήματα / Store listing texts
 
+> **Παλιό κείμενο (πρώτη έκδοση).** Τα τρέχοντα: App Store στο `capacitor/release-<έκδοση>.json`, Google Play στο `play/listing.md`.
+> Outdated. Current texts: `capacitor/release-<version>.json` (App Store), `play/listing.md` (Google Play).
+
 Όρια: τίτλος 30 χαρακτήρες (και στα δύο), σύντομη περιγραφή Play 80, υπότιτλος Apple 30, λέξεις-κλειδιά Apple 100.
 
 ## Ελληνικά
