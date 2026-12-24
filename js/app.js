@@ -197,11 +197,6 @@ const PATCH={
  'Εγκάρσιος κοιλιακός':['front',[[0.045,0.93],[0.1,0.92],[0.15,0.99],[0.155,1.1],[0.13,1.2],[0.08,1.22],[0.05,1.15],[0.045,1.0]],0.02,0.004,0.02,0.006,(u,v)=>u<0.07?Math.min(1,(0.07-u)/0.015):0],
  'Τετράγωνος οσφυϊκός':[(u,v,sg)=>({p:new THREE.Vector3(sg*u,v,-0.058+0.1*(u-0.034)),n:new THREE.Vector3(0,0,-1)}),[[0.034,1.035],[0.05,1.025],[0.07,1.025],[0.09,1.03],[0.094,1.045],[0.08,1.098],[0.06,1.112],[0.04,1.128],[0.032,1.13]],0,0.013,0.012,0.003,(u,v)=>Math.max(u<0.042?Math.min(1,(0.042-u)/0.008):0,v<1.035?Math.min(1,(1.035-v)/0.01):0)*0.8],
  'Πολυσχιδής':[boneBack(0.004,0.04,0.88,1.55,0.002,0.012,6),[[0.006,0.905],[0.02,0.9],[0.03,0.93],[0.036,0.99],[0.036,1.09],[0.028,1.15],[0.024,1.25],[0.024,1.38],[0.022,1.45],[0.018,1.52],[0.01,1.535],[0.005,1.53]],-0.0008,lerpT([[0.9,0.012],[0.95,0.022],[1.1,0.022],[1.18,0.011],[1.4,0.011],[1.53,0.008]]),0.006,0.003,null],
- 'Μασητήρας':['side',[[0.008,1.6],[0.048,1.6],[0.044,1.55],[0.03,1.515],[0.002,1.515],[-0.006,1.535],[0,1.575]],-0.0005,0.009,0.01,0.003,null],
- 'Κροταφίτης':['side',[[-0.065,1.645],[-0.055,1.685],[-0.02,1.705],[0.02,1.705],[0.045,1.675],[0.05,1.635],[0.04,1.605],[0.02,1.6],[0.008,1.62],[0.005,1.645]],-0.0005,0.005,0.012,0.003,null],
- 'Μετωπιαίος':['front',[[0.004,1.619],[0.03,1.621],[0.05,1.617],[0.0605,1.65],[0.055,1.715],[0.03,1.735],[0.004,1.74]],-0.0004,0.0022,0.008,0.003,(u,v)=>v>1.715?Math.min(1,(v-1.715)/0.012):0],
- 'Σφιγκτήρας των βλεφάρων':['front',{c:[0.033,1.597],o:[0.026,0.021],i:[0.0165,0.007]},0.0015,0.0028,0.006,0.002,null],
- 'Σφιγκτήρας του στόματος':['front',{c:[0,1.535],o:[0.03,0.0175],i:[0.021,0.003],half:1},0.002,0.005,0.006,0.002,null],
  'Στερνικός (παραλλαγή)':['front',[[0.02,1.345],[0.034,1.345],[0.046,1.24],[0.04,1.225],[0.028,1.23]],0.0015,0.0035,0.006,0.003,null],
  'Βραχύς εκτείνων τους δακτύλους (ποδιού)':['top',[[0.105,0.035],[0.126,0.04],[0.122,0.065],[0.112,0.1],[0.076,0.1],[0.082,0.075],[0.095,0.045]],0.003,0.005,0.008,0.003,(u,v)=>v>0.07?Math.min(1,(v-0.07)/0.012):0]};
 function polySD(P,u,v){ let d=1e9, ins=false; for(let i=0,j=P.length-1;i<P.length;j=i++){ const [ax,ay]=P[j],[bx,by]=P[i];
@@ -221,7 +216,7 @@ function patchGeo(def,sg){ const [proj,shape,depth,thick,taper,st,tendF]=def, on
     let h; if(typeof proj==='function'){ const q=proj(u,v,sg); if(!q) continue; h={point:q.p}; nrm.copy(q.n); ray.direction.copy(q.n).negate(); } else {
     if(proj==='front') ray.set(new THREE.Vector3(sg*u,v,1),new THREE.Vector3(0,0,-1)); else if(proj==='back') ray.set(new THREE.Vector3(sg*u,v,-1),new THREE.Vector3(0,0,1));
     else if(proj==='side') ray.set(new THREE.Vector3(sg*1,v,u),new THREE.Vector3(-sg,0,0)); else ray.set(new THREE.Vector3(sg*u,0.12,v),new THREE.Vector3(0,-1,0));
-    h=bvh.raycastFirst(ray,THREE.DoubleSide); if(!h||(proj==='front'&&v>1.5&&h.point.z<0)) continue; const f=h.face; // άνοιγμα των βλεφάρων: η ακτίνα περνά ως πίσω
+    h=bvh.raycastFirst(ray,THREE.DoubleSide); if(!h) continue; const f=h.face;
     [[pA,nA,f.a],[pB,nB,f.b],[pC,nC,f.c]].forEach(([p,n,k])=>{ p.fromBufferAttribute(SP,k); n.fromBufferAttribute(SN,k); });
     THREE.Triangle.getInterpolation(h.point,pA,pB,pC,nA,nB,nC,nrm); nrm.normalize(); if(nrm.dot(ray.direction)>0) nrm.negate(); }
     const w=Math.max(0,Math.min(1,d/taper)), th=(typeof thick==='function'?thick(u,v):thick)*(0.12+0.88*w*w*(3-2*w));
@@ -275,29 +270,96 @@ function segGeo(sg,P,r,flat){ const s=P.slice(1).map((q,i)=>spindleGeo([sg*P[i][
   for(const g of s){ pos.set(g.pos,o); o+=g.pos.length; } return {pos, idx:Array.from({length:o/3},(_,i)=>i), A:s[0].A, B:s[s.length-1].B}; }
 // Λεπτοί μύες που ακολουθούν καμπύλη επιφάνεια: ταινία [σημεία, πλάτος, πάχος].
 const RIBN={'Εγκάρσιος του αυχένα (παραλλαγή)':[[[0.0037,1.598,-0.1159],[0.0188,1.5965,-0.115],[0.0355,1.594,-0.1065],[0.0488,1.591,-0.0938],[0.0598,1.588,-0.0795],[0.067,1.586,-0.055]],0.009,0.0018]};
-// Μικροί μύες του προσώπου: λεπτές ταινίες που ακολουθούν το δέρμα από μέσα (όχι «άτρακτοι», που έβγαιναν σαν αγκάθια).
-// [αρχή (x,y), τέλος (x,y), πλάτος αρχής, πλάτος τέλους, βάθος κάτω από το δέρμα, πάχος]
-const FACE={ // ορόσημα του μοντέλου: βλεφαρική σχισμή y 1.597, στοματική σχισμή y 1.535, κάτω χείλος της γνάθου y 1.505
- 'Μείζων ζυγωματικός':[[0.053,1.583],[0.0275,1.537],0.010,0.006,0.0028,0.0026],
- 'Ελάσσων ζυγωματικός':[[0.043,1.581],[0.020,1.550],0.007,0.005,0.0030,0.0022],
- 'Ανελκτήρας του άνω χείλους':[[0.029,1.580],[0.0155,1.550],0.013,0.008,0.0038,0.0022],
- 'Ανελκτήρας του άνω χείλους και του πτερυγίου της ρινός':[[0.0120,1.594],[0.0150,1.553],0.0055,0.006,0.0026,0.0020],
- 'Ανελκτήρας της γωνίας του στόματος':[[0.027,1.570],[0.0265,1.540],0.011,0.006,0.0060,0.0022],
- 'Βυκανητής':[[0.049,1.545],[0.028,1.536],0.022,0.011,0.0065,0.0026],
- 'Γελαστήριος':[[0.054,1.532],[0.0285,1.5355],0.011,0.005,0.0022,0.0018],
- 'Καταστολέας της γωνίας του στόματος':[[0.029,1.509],[0.0275,1.533],0.017,0.006,0.0026,0.0024],
- 'Καταστολέας του κάτω χείλους':[[0.0185,1.509],[0.0125,1.524],0.012,0.010,0.0040,0.0022],
- 'Γενειακός':[[0.0050,1.521],[0.0065,1.507],0.007,0.010,0.0050,0.0028],
- 'Ρινικός':[[0.0135,1.562],[0.0045,1.580],0.008,0.006,0.0018,0.0014],
- 'Καταστολέας του ρινικού διαφράγματος':[[0.0035,1.547],[0.0025,1.558],0.004,0.003,0.0032,0.0018],
- 'Πυραμοειδής της ρινός':[[0.0035,1.594],[0.0045,1.621],0.005,0.006,0.0018,0.0014],
- 'Επισκύνιος':[[0.0085,1.612],[0.0300,1.624],0.007,0.005,0.0050,0.0022],
- 'Καταστολέας του φρυδιού':[[0.0095,1.601],[0.0125,1.618],0.004,0.006,0.0048,0.0018]};
-function faceGeo([a,b,wa,wb,dep,th],sg){ const dx=b[0]-a[0], dy=b[1]-a[1], L=Math.hypot(dx,dy), nx=-dy/L, ny=dx/L, P=[], w=t=>(wa+(wb-wa)*t)/2*Math.min(1,0.45+4*Math.min(t,1-t));
-  for(const side of [1,-1]) for(let i=0;i<=8;i++){ const t=side>0?i/8:1-i/8; P.push([Math.max(0.0008,a[0]+dx*t+side*nx*w(t)),a[1]+dy*t+side*ny*w(t)]); }
-  const g=patchGeo(['front',P,dep,th,0.0022,0.001,null],sg); return g&&Object.assign(g,{noQz:true}); }
+/* ---------- Πρόσωπο: οι μύες πλάθονται πάνω στο κρανίο ----------
+   Κυλινδρικός χάρτης του κεφαλιού (γωνία θ από μπροστά προς το αυτί, ύψος y): ακτίνα του οστού και του δέρματος, με γεμισμένα τα ανοίγματα
+   (κόγχες, στόμα, βλέφαρα) και λεία επιφάνεια. Κάθε μυς είναι λείο φύλλο ανάμεσά τους: f=0 πάνω στο οστό, f=1 κάτω από το δέρμα. */
+const HM={}, HM_Y0=1.484, HM_DY=0.003, HM_NY=78, HM_DT=2.5*Math.PI/180, HM_NT=73;
+function headMap(sg){ if(HM[sg]) return HM[sg]; const ray=new THREE.Ray(), D=new THREE.Vector3(), N=HM_NT*HM_NY;
+  const cast=(g,lo)=>{ const b=g.boundsTree||(g.computeBoundsTree(),g.boundsTree), a=new Float32Array(N).fill(NaN);
+    for(let j=0;j<HM_NY;j++) for(let i=0;i<HM_NT;i++){ const t=i*HM_DT, y=HM_Y0+j*HM_DY; D.set(sg*Math.sin(t),0,Math.cos(t)); ray.set(new THREE.Vector3(D.x*0.3,y,D.z*0.3),D.clone().negate());
+      const h=b.raycastFirst(ray,THREE.DoubleSide); if(h&&h.distance<0.3-lo) a[j*HM_NT+i]=0.3-h.distance; } return a; };
+  // κενά: τα γεμίζουν οι γείτονές τους· μετά λείανση
+  const fill=(a,it,ref)=>{ const bad=[]; let n=0,s=0; for(const x of a) if(x===x){ n++; s+=x; } for(let k=0;k<N;k++) if(a[k]!==a[k]){ bad.push(k); a[k]=ref?ref[k]-0.006:s/n; }
+    const nb=k=>{ const i=k%HM_NT, j=(k-i)/HM_NT; return [i?k-1:k+1,i<HM_NT-1?k+1:k-1,j?k-HM_NT:k,j<HM_NY-1?k+HM_NT:k]; };
+    for(let r=0;r<160;r++) for(const k of bad){ const q=nb(k); a[k]=(a[q[0]]+a[q[1]]+a[q[2]]+a[q[3]])/4; }
+    for(let r=0;r<it;r++){ const c=a.slice(); for(let k=0;k<N;k++){ const q=nb(k); a[k]=c[k]*0.4+(c[q[0]]+c[q[1]]+c[q[2]]+c[q[3]])*0.15; } } return a; };
+  const s=fill(cast(SK.geo,0.03),2), b=cast(BNG,0.02); for(let k=0;k<N;k++) if(b[k]===b[k]&&s[k]-b[k]>0.015) b[k]=NaN; const raw=b.slice(); fill(b,2,s);
+  for(let k=0;k<N;k++){ for(const n of [k,k-1,k+1,k-HM_NT,k+HM_NT]) if(raw[n]===raw[n]&&raw[n]-b[k]<0.004) b[k]=Math.max(b[k],raw[n]-(n===k?0:0.0004)); s[k]=Math.max(s[k],b[k]+0.0028); } // το οστό δεν περνά ποτέ μέσα από τον μυ
+  // κροταφική γραμμή: μικρές προεξοχές ανάμεσα στα σημεία του πλέγματος (δεύτερη δειγματοληψία στα κέντρα των κελιών)
+  for(let j=38;j<70;j++) for(let i=16;i<48;i++){ const t=(i+0.5)*HM_DT; D.set(sg*Math.sin(t),0,Math.cos(t)); ray.set(new THREE.Vector3(D.x*0.3,HM_Y0+(j+0.5)*HM_DY,D.z*0.3),D.clone().negate()); const h=BNG.boundsTree.raycastFirst(ray,THREE.DoubleSide);
+    if(h) for(const k of [j*HM_NT+i,j*HM_NT+i+1,(j+1)*HM_NT+i,(j+1)*HM_NT+i+1]){ const r=0.3-h.distance; if(r-b[k]<0.004) b[k]=Math.max(b[k],r); s[k]=Math.max(s[k],b[k]+0.0028); } }
+  const at=(a,t,y)=>{ const u=Math.max(0,Math.min(HM_NT-1.001,Math.abs(t)/HM_DT)), v=Math.max(0,Math.min(HM_NY-1.001,(y-HM_Y0)/HM_DY)), i=u|0, j=v|0, p=u-i, q=v-j, k=j*HM_NT+i;
+    return (a[k]*(1-p)+a[k+1]*p)*(1-q)+(a[k+HM_NT]*(1-p)+a[k+HM_NT+1]*p)*q; };
+  const eye=new THREE.Vector3(...EYE), M={ r(t,y,f){ const B=at(b,t,y)+0.0006, S=at(s,t,y)-0.0012; let r=B+f*(S-B);
+      // πάνω από τον βολβό του ματιού (τα βλέφαρα τον σκεπάζουν)
+      D.set(Math.sin(t),0,Math.cos(t)); const dy=y-eye.y, c=D.x*eye.x+D.z*eye.z, d2=eye.x*eye.x+eye.z*eye.z-c*c+dy*dy, R=EYER+0.0014; if(d2<R*R) r=Math.max(r,c+Math.sqrt(R*R-d2)); return r; },
+    p(t,y,r){ return new THREE.Vector3(sg*r*Math.sin(t),y,r*Math.cos(t)); },
+    th(x,y){ if(x>=1) return x*Math.PI/180; let t=0; for(let i=0;i<12;i++) t=Math.asin(Math.min(0.99,x/at(s,t,y))); return t; } };
+  return HM[sg]=M; }
+const EYE=[0.0300,1.5962,0.0508], EYER=0.0129; // κέντρο και ακτίνα του βολβού (σκληρός χιτώνας του μοντέλου)
+const crv=(L,t)=>{ const n=L.length-1; if(n<1) return L[0]; const x=t*n, i=Math.min(n-1,x|0), u=x-i, a=L[Math.max(0,i-1)], b=L[i], c=L[i+1], d=L[Math.min(n,i+2)]; return b+0.5*u*(c-a+u*(2*a-5*b+4*c-d+u*(3*(b-c)+d-a))); };
+// κλειστό φύλλο: διατομή-φακός (παχύ στη μέση, μηδέν στις άκρες) από συνάρτηση at(u, s∈[-1,1], h∈[-1,1]) → σημείο
+function lensGeo(sg,nu,ns,at,ring){ const pos=[], idx=[], m=2*ns; for(let i=0;i<=nu;i++) for(let k=0;k<m;k++){ const a=Math.PI*k/ns; pos.push(...at(i/nu,Math.cos(a),Math.sin(a)).toArray()); }
+  const q=(a,b,c,d)=>sg>0?idx.push(a,c,b,b,c,d):idx.push(a,b,c,b,d,c);
+  for(let i=0;i<nu;i++) for(let k=0;k<m;k++){ const k1=(k+1)%m; q(i*m+k,i*m+k1,(i+1)*m+k,(i+1)*m+k1); }
+  if(!ring) for(const i of [0,nu]) for(let k=0;k<ns-1;k++){ const a=i*m+k, b=i*m+k+1, c=i*m+(m-k)%m, d=i*m+m-k-1; i?q(a,b,c,d):q(b,a,d,c); }
+  // φορά τριγώνων προς τα έξω (θετικός όγκος)
+  { let V=0; const p=k=>[pos[3*k],pos[3*k+1]-1.6,pos[3*k+2]]; for(let k=0;k<idx.length;k+=3){ const [a,b,c]=[p(idx[k]),p(idx[k+1]),p(idx[k+2])]; V+=a[0]*(b[1]*c[2]-b[2]*c[1])-a[1]*(b[0]*c[2]-b[2]*c[0])+a[2]*(b[0]*c[1]-b[1]*c[0]); }
+    if(V<0) for(let k=0;k<idx.length;k+=3){ const t=idx[k+1]; idx[k+1]=idx[k+2]; idx[k+2]=t; } }
+  const C=new THREE.Vector3(); for(let k=0;k<pos.length;k+=3) C.add(new THREE.Vector3(pos[k],pos[k+1],pos[k+2])); C.multiplyScalar(3/pos.length);
+  return {pos:new Float32Array(pos), idx, A:C.clone(), B:C, patch:true}; }
+const sst=(a,b,x)=>{ x=Math.max(0,Math.min(1,(x-a)/(b-a))); return x*x*(3-2*x); };
+// [σημεία του άξονα (x σε μέτρα ή γωνία σε μοίρες, y), πλάτη, βάθη f, πάχος, εκτός κουίζ]
+const FACE={ // ορόσημα του μοντέλου: βλεφαρική σχισμή y 1.597, στοματική σχισμή y 1.535, κάτω χείλος της γνάθου y 1.505, ζυγωματικό τόξο y 1.58
+ 'Μετωπιαίος':[[[21,1.611],[23,1.655],[28,1.701]],[0.054,0.060,0.042],[0.35,0.3,0.4],0.0020],
+ 'Κροταφίτης':[[[82,1.682],[77,1.642],[66,1.602],[59,1.572]],[0.082,0.080,0.046,0.018],[0.2,0.25,0.3,0.2],0.0042],
+ 'Μασητήρας':[[[57,1.582],[66,1.551],[75,1.517]],[0.034,0.037,0.027],[0.45,0.7,0.8],0.0080],
+ 'Κροταφοβρεγματικός':[[[88,1.634],[80,1.676]],[0.026,0.036],[1.12,1.12],0.0010,1],
+ 'Ινιακός':[[[157,1.598],[155,1.625],[153,1.655]],[0.044,0.050,0.046],[0.6,0.7,0.7],0.0026,1],
+ 'Πρόσθιος ωτιαίος':[[[70,1.609],[85,1.600]],[0.014,0.008],[1.15,1.0],0.0012,1],
+ 'Άνω ωτιαίος':[[[98,1.656],[97,1.635],[95,1.611]],[0.044,0.030,0.012],[1.12,1.12,1.0],0.0011,1],
+ 'Οπίσθιος ωτιαίος':[[[127,1.590],[106,1.588]],[0.010,0.008],[0.6,0.9],0.0016,1],
+ 'Μείζων ζυγωματικός':[[[0.054,1.573],[0.042,1.556],[0.0245,1.5375]],[0.012,0.011,0.008],[0.4,0.75,0.85],0.0034,1],
+ 'Ελάσσων ζυγωματικός':[[[0.041,1.578],[0.031,1.563],[0.0195,1.546]],[0.010,0.009,0.007],[0.4,0.7,0.8],0.0024,1],
+ 'Ανελκτήρας του άνω χείλους':[[[0.027,1.580],[0.0225,1.565],[0.0165,1.546]],[0.019,0.015,0.011],[0.3,0.55,0.75],0.0024,1],
+ 'Ανελκτήρας του άνω χείλους και του πτερυγίου της ρινός':[[[0.0115,1.595],[0.0155,1.575],[0.0155,1.551]],[0.006,0.007,0.008],[0.6,0.75,0.8],0.0018,1],
+ 'Ανελκτήρας της γωνίας του στόματος':[[[0.0245,1.569],[0.0250,1.539]],[0.014,0.008],[0.2,0.5],0.0022,1],
+ 'Βυκανητής':[[[53,1.546],[37,1.542],[0.0240,1.536]],[0.032,0.028,0.013],[0.25,0.35,0.55],0.0026,1],
+ 'Γελαστήριος':[[[57,1.532],[37,1.534],[0.0250,1.5355]],[0.014,0.010,0.006],[0.95,0.95,0.9],0.0014,1],
+ 'Καταστολέας της γωνίας του στόματος':[[[0.0270,1.507],[0.0292,1.521],[0.0255,1.5345]],[0.023,0.014,0.007],[0.6,0.8,0.85],0.0024,1],
+ 'Καταστολέας του κάτω χείλους':[[[0.0165,1.507],[0.0130,1.523]],[0.018,0.016],[0.35,0.7],0.0022,1],
+ 'Γενειακός':[[[0.0050,1.521],[0.0060,1.505]],[0.008,0.012],[0.35,0.75],0.0030,1],
+ 'Ρινικός':[[[0.0165,1.565],[0.0105,1.577],[0.0015,1.583]],[0.009,0.009,0.009],[0.6,0.85,0.95],0.0016,1],
+ 'Καταστολέας του ρινικού διαφράγματος':[[[0.0035,1.547],[0.0022,1.558]],[0.004,0.003],[0.3,0.5],0.0016,1],
+ 'Πυραμοειδής της ρινός':[[[0.0042,1.592],[0.0050,1.620]],[0.007,0.010],[0.7,0.8],0.0016,1],
+ 'Επισκύνιος':[[[0.0090,1.611],[0.0200,1.616],[0.0320,1.620]],[0.008,0.007,0.005],[0.2,0.4,0.6],0.0024,1],
+ 'Καταστολέας του φρυδιού':[[[0.0095,1.602],[0.0120,1.616]],[0.005,0.007],[0.4,0.55],0.0018,1],
+ 'Εγκάρσιος του γενείου (παραλλαγή)':[[[0.0260,1.5095],[0.0130,1.5045],[0.0008,1.5025]],[0.007,0.006,0.005],[0.6,0.45,0.4],0.0014,1]};
+function faceGeo([P,W,F,th,noQz],sg){ const M=headMap(sg), T=P.map(q=>M.th(q[0],q[1])), Y=P.map(q=>q[1]);
+  return Object.assign(lensGeo(sg,24,8,(u0_,s,h)=>{ const u=(1-Math.cos(Math.PI*u0_))/2, t=crv(T,u), y=crv(Y,u), f=crv(F,u), R=M.r(t,y,f), e=0.01, u0=Math.max(0,u-e), u1=Math.min(1,u+e), dx=(crv(T,u1)-crv(T,u0))*R, dy=crv(Y,u1)-crv(Y,u0), L=Math.hypot(dx,dy)||1;
+    const e1=Math.min(1,Math.min(u,1-u)/0.12), cap=0.2+0.8*Math.sqrt(1-(1-e1)*(1-e1)), w=crv(W,u)/2*cap*s, t2=Math.max(0.002,t-dy/L*w/R), y2=y+dx/L*w, k=(1-s*s*s*s)*(0.25+0.75*sst(0,0.2,Math.min(u,1-u)));
+    return M.p(t2,y2,M.r(t2,y2,f)+th*(h>0?0.35:-0.65)*(Math.abs(h)>1e-6?1:0)*k); }),{noQz:!!noQz}); }
+// Σφιγκτήρες: δαχτυλίδι από το εσωτερικό άνοιγμα ως το εξωτερικό όριο (βλέφαρα· μισό δαχτυλίδι ανά πλευρά στο στόμα)
+const FRING={
+ 'Σφιγκτήρας των βλεφάρων':{c:[0.0302,1.5962],i:[0.0122,0.0050],o:[0.0290,0.0225,0.0215,0.0205],f:[0.45,0.75],th:0.0020},
+ 'Σφιγκτήρας του στόματος':{c:[0,1.5350],i:[0.0205,0.0011],o:[0.0290,0.0290,0.0170,0.0160],f:[0.95,0.75],th:0.0040,half:1}};
+function ringGeo({c,i,o,f,th,half},sg){ const M=headMap(sg), tc=M.th(c[0],c[1]), Rc=M.r(tc,c[1],0.8);
+  return lensGeo(sg,half?26:52,8,(u,s,h)=>{ const a=half?Math.PI*(u-0.5):2*Math.PI*u, ca=Math.cos(a), sa=Math.sin(a), q=(1-s)/2, x=(ca>0?o[0]:o[1])*ca, y=(sa>0?o[2]:o[3])*sa;
+    const X=i[0]*ca+(x-i[0]*ca)*q, Yy=i[1]*sa*(1-0.25*ca*ca)+(y-i[1]*sa)*q, t=Math.max(0,tc+X/Rc), yy=c[1]+Yy, k=1-s*s*s*s;
+    return M.p(t,yy,M.r(t,yy,f[0]+(f[1]-f[0])*q)+th*(h>0?0.35:-0.65)*(Math.abs(h)>1e-6?1:0)*k); },!half); }
+// Πτερύγιο του αυτιού: λείο ανάγλυφο (έλικα, ανθέλικα, κόγχη, τράγος, λοβίο) στη θέση του μοντέλου. (φ από μπροστά προς τα πάνω, ρ από το κέντρο) → σημείο
+function earAt(sg,ph,ro,off){ const c=Math.cos(ph), s=Math.sin(ph), egg=1-0.2*Math.max(0,-s), rz=(c>0?0.0155:0.0200)*egg, ry=s>0?0.0270:0.0265, z=-0.0125+ro*rz*c, y=1.5865+ro*ry*s, bump=(x,m,w)=>Math.exp(-(((x-m)/w)**2));
+  const back=sst(-0.2,-0.75,c)*0+sst(0.35,-0.5,c), up=sst(-0.75,-0.1,s), rim=Math.max(up*sst(1.05,0.6,c-0.35*s),back*up);
+  let h=0.0034*rim*bump(ro,0.93,0.075)-0.0010*rim*bump(ro,0.78,0.07)+0.0028*Math.max(back,up*0.5)*sst(-0.98,-0.6,s)*bump(ro,0.62,0.10)-0.0075*(1-sst(0.15,0.55,ro)); // έλικα, αύλακα, ανθέλικα, κόγχη
+  h+=0.0040*bump(ph,-0.12,0.42)*bump(ro,0.60,0.16)+0.0026*bump(ph,-1.75,0.35)*bump(ro,0.58,0.12)+0.0022*bump(ph,0.25,0.22)*sst(0.25,0.5,ro)*sst(1,0.8,ro); // τράγος, αντιτράγος, σκέλος της έλικας
+  return new THREE.Vector3(sg*(0.0705+0.0125*(0.0035-z)/0.036+h+off),y,z); }
+const EARM={ // [φ (μοίρες), ρ] αρχή → τέλος, πλάτος, όψη (−1: κρανιακή)
+ 'Μείζων μυς της έλικας':[[28,0.93],[62,0.93],0.0036,1],'Ελάσσων μυς της έλικας':[[16,0.80],[14,0.42],0.0032,1],'Τραγικός':[[-32,0.66],[8,0.66],0.0040,1],'Αντιτραγικός':[[-82,0.58],[-128,0.66],0.0036,1],
+ 'Πυραμοειδής του πτερυγίου (παραλλαγή)':[[9,0.68],[27,0.88],0.0024,1],'Μυς της τελικής εντομής του πτερυγίου (παραλλαγή)':[[-48,0.62],[-66,0.74],0.0026,1],'Εγκάρσιος μυς του πτερυγίου':[[165,0.48],[168,0.86],0.0110,-1],'Λοξός μυς του πτερυγίου':[[108,0.52],[104,0.84],0.0060,-1]};
+function earMus([a,b,w,side],sg){ const R=Math.PI/180; return Object.assign(lensGeo(sg,12,5,(u,s,h)=>{ const ph=(a[0]+(b[0]-a[0])*u)*R, ro=a[1]+(b[1]-a[1])*u, r=0.02, dx=(b[0]-a[0])*R*ro*r, dy=(b[1]-a[1])*r, L=Math.hypot(dx,dy), q=w/2*s*(0.4+0.6*sst(0,0.3,Math.min(u,1-u))), k=(1-s*s*s*s)*sst(-0.1,0.25,Math.min(u,1-u));
+    return earAt(sg,ph-dy/L*q/(ro*r),ro+dx/L*q/r,side>0?0.0002+0.0006*(1+Math.sign(Math.round(h*1e6)))*k:-0.0024-0.0006*(1-Math.sign(Math.round(h*1e6)))*k); }),{noQz:true}); }
 const schem=[]; SCHEM.forEach(([name,rs,nerve,act,anim,a,b,r,flat,out])=>[1,-1].forEach(sg=>{
-  const s=(TUBE[name]&&halfTube(sg,...TUBE[name]))||(PATCH[name]&&addTend(patchGeo(PATCH[name],sg),name,sg))||(FACE[name]&&faceGeo(FACE[name],sg))||(SEGS[name]&&segGeo(sg,...SEGS[name]))||(RIBN[name]&&Object.assign(ribbonGeo(sg,...RIBN[name]),{patch:true,noQz:true,tend:null}))||spindleGeo([sg*a[0],a[1],a[2]],[sg*b[0],b[1],b[2]],r,flat,[sg*out[0],out[1],out[2]]); s.name=name; s.meta=[name,rs,nerve,act,anim]; s.sg=sg; schem.push(s); }));
+  const s=(TUBE[name]&&halfTube(sg,...TUBE[name]))||(PATCH[name]&&addTend(patchGeo(PATCH[name],sg),name,sg))||(FACE[name]&&faceGeo(FACE[name],sg))||(FRING[name]&&ringGeo(FRING[name],sg))||(EARM[name]&&earMus(EARM[name],sg))||(SEGS[name]&&segGeo(sg,...SEGS[name]))||(RIBN[name]&&Object.assign(ribbonGeo(sg,...RIBN[name]),{patch:true,noQz:true,tend:null}))||spindleGeo([sg*a[0],a[1],a[2]],[sg*b[0],b[1],b[2]],r,flat,[sg*out[0],out[1],out[2]]); s.name=name; s.meta=[name,rs,nerve,act,anim]; s.sg=sg; schem.push(s); }));
 const MU=buildGroup('mus',schem);
 // οι σχηματικοί μύες μένουν κάτω από το δέρμα (ακτίνα από τον άξονα του μυός προς κάθε κορυφή)
 { if(!SK.geo.boundsTree) SK.geo.computeBoundsTree(); const bvh=SK.geo.boundsTree, mp=MU.geo.attributes.position;
@@ -433,6 +495,22 @@ function rgeoOf(src){ const g=new THREE.BufferGeometry(); g.index=src.index; g.a
 function compactGroups(rg){ const src=rg.userData.lg, out=rg.groups, L=rg.userData.lodOn?rg.userData.lodR:null, sg=src.groups; out.length=0; let cur=null;
   for(let i=0;i<sg.length;i++){ const q=sg[i], st=L?L[2*i]:q.start, cn=L?L[2*i+1]:q.count; if(!cn) continue;
     if(cur&&cur.materialIndex===q.materialIndex&&cur.start+cur.count===st) cur.count+=cn; else { cur={start:st,count:cn,materialIndex:q.materialIndex}; out.push(cur); } } }
+// Μάτια, αυτιά και χόνδροι της μύτης πλάι στους μύες του προσώπου (μόνο εικόνα: δεν πατιούνται)
+const headDecor=(()=>{ const pos=[], col=[], idx=[], w=BONE.head.userData.w; const add=(P,I,cf)=>{ const o=pos.length/3; for(let k=0;k<P.length;k+=3){ pos.push(P[k]-w.x,P[k+1]-w.y,P[k+2]-w.z); col.push(...cf(k/3)); } for(const i of I) idx.push(i+o); };
+  const lin=h=>new THREE.Color(h).toArray(), WH=lin(0xf3efe8), IR=lin(0x6d4a2c), PU=lin(0x0b0807), LI=lin(0x2c1a10), CA=lin(0xd9dfdc), EA=lin(0xd8a88e);
+  for(const sg of [1,-1]){ // βολβός: σκληρός χιτώνας, ίριδα, κόρη
+    { const P=[], I=[], C=[], n=28, m=40; for(let i=0;i<=n;i++) for(let j=0;j<=m;j++){ const a=(i<14?i*2.4:33.6+(i-14)*(146.4/14))*Math.PI/180, b=2*Math.PI*j/m, dg=a*180/Math.PI, r=EYER+0.0011*(1-sst(12,30,dg));
+        P.push(sg*EYE[0]+r*Math.sin(a)*Math.cos(b),EYE[1]+r*Math.sin(a)*Math.sin(b),EYE[2]+r*Math.cos(a)); C.push(dg<11?PU:dg<25?IR:dg<27?LI:WH); if(i<n&&j<m){ const k=i*(m+1)+j; I.push(k,k+m+1,k+1,k+1,k+m+1,k+m+2); } }
+      add(P,I,k=>C[k]); }
+    { const nr=26, na=72, P=[], I=[]; for(const f of [0,1]) for(let i=0;i<=nr;i++) for(let j=0;j<na;j++){ const e=sst(1,0.9,i/nr), q=earAt(sg,2*Math.PI*j/na,i/nr,f?-0.0011-0.0013*e:-0.0011+0.0011*e); P.push(q.x,q.y,q.z); }
+      for(const f of [0,1]) for(let i=0;i<nr;i++) for(let j=0;j<na;j++){ const o=f*(nr+1)*na, j1=(j+1)%na, a=o+i*na+j, b=o+i*na+j1, c=a+na, d=b+na; (sg>0)!==!!f?I.push(a,b,c,b,d,c):I.push(a,c,b,b,c,d); }
+      add(P,I,()=>EA); }
+    { const g=faceGeo([[[0.0056,1.590],[0.0062,1.578],[0.0066,1.567]],[0.010,0.0128,0.0135],[0.35,0.4,0.6],0.0014],sg); add(g.pos,g.idx,()=>CA); } }
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(col,3)); g.setIndex(idx); g.computeVertexNormals();
+  const m=new THREE.Mesh(g,new THREE.MeshPhysicalMaterial({vertexColors:true,roughness:0.42,clearcoat:0.35,clearcoatRoughness:0.2,side:THREE.DoubleSide})); m.raycast=()=>{}; if(SHADOWS){ m.castShadow=true; m.receiveShadow=true; } BONE.head.add(m); return m; })();
+const headGi=MU.info.findIndex(p=>p.name==='Σφιγκτήρας των βλεφάρων');
+// φαίνονται μόνο όταν φαίνεται και ο σφιγκτήρας των βλεφάρων (όχι όταν οι μύες είναι κρυμμένοι ή διάφανοι) και δεν έχουν ανοίξει τα αληθινά όργανα του ματιού
+function headDecorSync(){ const mi=MU.geo.groups[headGi].materialIndex; const m=musMesh.material[mi]; headDecor.visible=G.mus.visible&&musMesh.visible&&m.visible&&!(m.transparent&&m.opacity<0.9)&&!sysM[8].visible; }
 const RGEO=[]; { const rg=rgeoOf(MU.geo); musMesh.geometry=rg; RGEO.push(rg); }
 SK.geo.setAttribute('color',new THREE.BufferAttribute(new Float32Array(SK.geo.attributes.position.count*3),3));
 let posA=SK.geo.attributes.position, colA=SK.geo.attributes.color, nrmA=SK.geo.attributes.normal;
@@ -3784,7 +3862,7 @@ renderer.setAnimationLoop(()=>{ const now=performance.now();
   if(PLAY) stepPlay(); if(ATTP.length) attSync(); if(NP&&!NP.done) npStep();
   const dist=camera.position.distanceTo(controls.target); staticLabs.visible=dist<1.6&&!clipOn; musLabs.visible=G.mus.visible&&dist<1.1&&!clipOn&&!BV; dynLabs.visible=!BV;
   if(clipOn){ if(++clipTick%30===0) applyClip(); syncCaps(); }
-  controls.update(); lodSet(!clipOn&&(dist*2*TANF/(VH*PR0))>(lodOn?0.0009:0.0011)); lightsFollow(); for(const rg of RGEO) compactGroups(rg); renderer.render(scene,camera); if(G.lab.visible){ labelR.render(scene,camera); if(++declN%(moving?4:2)===0) declutter(); } });
+  controls.update(); lodSet(!clipOn&&(dist*2*TANF/(VH*PR0))>(lodOn?0.0009:0.0011)); lightsFollow(); headDecorSync(); for(const rg of RGEO) compactGroups(rg); renderer.render(scene,camera); if(G.lab.visible){ labelR.render(scene,camera); if(++declN%(moving?4:2)===0) declutter(); } });
 loadEl.remove();
 /* ================= 13η. Μεγάλο 3D: πάνελ που μαζεύει, πλήρης οθόνη ================= */
 // Πάνελ επιλογής με 3 θέσεις (μικρό, μισό, πλήρες): σύρσιμο ή πάτημα στη λαβή. Πλήρης οθόνη 3D· πάτημα σε κενό σημείο κρύβει/δείχνει τα κουμπιά.
