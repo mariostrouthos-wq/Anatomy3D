@@ -4291,8 +4291,9 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
     if(readC.checked&&o.say) speak(o.say); scroll(); }
   const fromItem=(x,kind)=>({kind, badge:tx(kind==='ok'?'askOk':'askAi'), h:esc(x.answer).replace(/\n+/g,'<br>').replace(/^/,'<p>')+'</p>', note:kind==='ai'?tx('askAiNote'):'', sources:x.sources, acts:structActs(x.structures), say:[x.answer]});
   async function online(q,manual){ if(!ASK_CFG.url){ answer({kind:'err',badge:'ℹ️',h:`<p>${esc(manual?tx('askNoSrv'):tx('askNone')+' '+tx('askNoSrv'))}</p>`}); return; }
-    if(!navigator.onLine){ answer({kind:'err',badge:'📴',h:`<p>${esc((manual?'':tx('askNone')+' ')+tx('askNoNet'))}</p>`}); return; }
     const k=qkey(q); if(MINE[k]){ answer(fromItem(MINE[k],'ai')); return; }
+    if(!isPro()){ answer({kind:'err',badge:'🔒',h:`<p>${esc((manual?'':tx('askNone')+' ')+tx('proWhy').ask)}</p>`,pro:true}); return; } // online ερωτήσεις μόνο με ενεργή συνδρομή
+    if(!navigator.onLine){ answer({kind:'err',badge:'📴',h:`<p>${esc((manual?'':tx('askNone')+' ')+tx('askNoNet'))}</p>`}); return; }
     const w=bubble('bot wait',`<span class="ask-dots" aria-hidden="true"><i></i><i></i><i></i></span> ${esc(tx('askWait'))}`);
     let r, j={}; try{ r=await fetch(ASK_CFG.url+'/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({q,lang:LANG,device:dev(),pro:isPro()})}); j=await r.json().catch(()=>({})); }catch(e){ r=null; }
     w.remove();
