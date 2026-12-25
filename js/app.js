@@ -1862,8 +1862,8 @@ const ROMS=[
  ['sh_flex','sh','flex',180,a=>({sh:[-a]}),'side',ARM.S,RX([[/^Δελτοειδής – κλειδική/],[/^Μείζων θωρακικός – κλειδική/],[/^Κορακοβραχιόνιος/],[/^Δικέφαλος βραχιόνιος/],[/^Πρόσθιος οδοντωτός/,60],[/^Τραπεζοειδής – (κατιούσα|ανιούσα)/,60],[/^(Λαγονοπλευρικός|Μακρότατος) (θώρακα|οσφύος)/,120]]),0,'shFlex'],
  ['sh_ext','sh','ext',60,a=>({sh:[a]}),'side',ARM.S,RX([[/^Πλατύς ραχιαίος/],[/^Μείζων στρογγύλος/],[/^Δελτοειδής – ακανθική/],[/^Τρικέφαλος βραχιόνιος – μακρά/]]),0,''],
  ['sh_abd','sh','abd',180,a=>({sh:[0,0,a]}),'front',ARM.S,RX([[/^Υπερακάνθιος/],[/^Δελτοειδής – ακρωμιακή/],[/^Πρόσθιος οδοντωτός/,90],[/^Τραπεζοειδής – (κατιούσα|ανιούσα)/,90],[/^(Λαγονοπλευρικός|Μακρότατος) (θώρακα|οσφύος)/,150]]),0,'shAbd'],
- ['sh_hab','sh','hab',45,a=>({sh:[0,-a,90]}),'top',ARM.S,RX([[/^Δελτοειδής – ακανθική/],[/^Υπακάνθιος/],[/^Ελάσσων στρογγύλος/],[/^Τραπεζοειδής – εγκάρσια/],[/ρομβοειδής$/]]),0,'shHor'],
- ['sh_had','sh','had',135,a=>({sh:[0,a,90]}),'top',ARM.S,RX([[/^Μείζων θωρακικός – (κλειδική|στερνοπλευρική)/],[/^Δελτοειδής – κλειδική/],[/^Κορακοβραχιόνιος/],[/^Πρόσθιος οδοντωτός/]]),0,'shHor'],
+ ['sh_hab','sh','hab',45,a=>({sh:[0,a,90]}),'top',ARM.S,RX([[/^Δελτοειδής – ακανθική/],[/^Υπακάνθιος/],[/^Ελάσσων στρογγύλος/],[/^Τραπεζοειδής – εγκάρσια/],[/ρομβοειδής$/]]),0,'shHor'],
+ ['sh_had','sh','had',135,a=>({sh:[0,-a,90]}),'top',ARM.S,RX([[/^Μείζων θωρακικός – (κλειδική|στερνοπλευρική)/],[/^Δελτοειδής – κλειδική/],[/^Κορακοβραχιόνιος/],[/^Πρόσθιος οδοντωτός/]]),0,'shHor'],
  ['sh_er','sh','er',90,a=>({el:[-90],sh:[0,a]}),'front',ARM.S,RX([[/^Υπακάνθιος/],[/^Ελάσσων στρογγύλος/],[/^Δελτοειδής – ακανθική/]]),0,'shRot'],
  ['sh_ir','sh','ir',70,a=>({el:[-90],sh:[0,-a]}),'front',ARM.S,RX([[/^Υποπλάτιος/],[/^Μείζων θωρακικός/],[/^Πλατύς ραχιαίος/],[/^Μείζων στρογγύλος/],[/^Δελτοειδής – κλειδική/]]),0,'shRot'],
  ['el_flex','el','flex',150,a=>({el:[-a]}),'side',ARM.E,RX([[/^Βραχιόνιος$/],[/^Δικέφαλος βραχιόνιος/],[/^Βραχιονοκερκιδικός/],[/^Στρογγύλος πρηνιστής/]]),0,''],
@@ -1915,7 +1915,8 @@ function romSet(a){ if(!ROM) return; const R=ROMBY[ROM.key]; a=Math.max(0,Math.m
   const anti=new Set(a>0?R.anti:[]);
   musLabs.clear(); MUSC.forEach(info=>{ const act=on.has(info), st=!act&&anti.has(info); info.parts.forEach(p=>{ const sd=R.ax||p.sg>=0; let mi=sd&&act?2:sd&&st?7:0; if(ROMMV==='none') mi=3; else if(ROMMV==='act'&&mi!==2&&mi!==7) mi=8; setMat(p,mi); });
     if(act||st&&ROMMV!=='none'){ const p=info.parts.find(q=>q.sg>0)||info.parts[0]; musLabs.add(mkLabel(shortNm(info),'dim mus'+(st?' str':''),p.c)); } });
-  arthUpd(a); if(typeof ligTension==='function') ligTension(ROM.key,a/R.max); const el=document.getElementById('romDeg'); if(el) el.textContent=a+'°'; const sl=document.getElementById('romSl'); if(sl&&+sl.value!==a) sl.value=a;
+  arthUpd(a); if(typeof ligTension==='function') ligTension(ROM.key,a/R.max); const el=document.getElementById('romDeg'); if(el) el.textContent=(R.m==='extf'?R.max-a:a)+'°'; // «από πλήρη κάμψη»: οι μοίρες κατεβαίνουν προς το 0
+  const sl=document.getElementById('romSl'); if(sl){ if(+sl.value!==a) sl.value=a; sl.setAttribute('aria-valuetext',el?el.textContent:a+'°'); }
   document.querySelectorAll('#romList li').forEach(li=>li.classList.toggle('on',a>=+li.dataset.from));
   document.querySelectorAll('#romPh li').forEach((li,k,all)=>li.classList.toggle('on',a>=+li.dataset.f&&(a<+li.dataset.t||k===all.length-1&&a>=+li.dataset.t)&&!(a===0&&k>0))); }
 function romShow(key){ if(LES) lesOff(); orgUnpick(); clearAttach(); if(PLAY) endPlay(); HOLD=[]; nervClear(); G.path.clear(); dynLabs.clear(); pulse=[]; nowEl.hidden=true;
@@ -1927,7 +1928,7 @@ function romShow(key){ if(LES) lesOff(); orgUnpick(); clearAttach(); if(PLAY) en
   const rows=li.filter(o=>{ const k=o.i.nm; if(seen.has(k)) return false; seen.add(k); return true; }).map(o=>`<li data-from="${o.from}"><b>${esc(o.i.nm)}</b>${o.from?` <span class="from">${esc(tx('romFrom',o.from))}</span>`:''}<small>${o.i.roots.length?esc(rng(o.i.roots))+' · ':''}${esc(o.i.nerveT)}</small></li>`).join('');
   el.innerHTML=`<div class="les-h"><h3>📐 ${tx('romH')}</h3><button class="nb" id="romX" aria-label="${esc(tx('lesExit'))}">✕</button></div>
   <label class="les-sel"><span>${tx('romPick')}</span><select id="romSel">${opts}</select></label>
-  <div class="rom-g"><div class="rom-deg" id="romDeg">0°</div><div class="rom-n">${tx('romNorm')}<b>${R.key.endsWith('_ext')&&R.m==='extf'?R.max+'° → 0°':'0–'+R.max+'°'}</b></div></div>
+  <div class="rom-g"><div class="rom-deg" id="romDeg">${R.m==='extf'?R.max:0}°</div><div class="rom-n">${tx('romNorm')}<b>${R.key.endsWith('_ext')&&R.m==='extf'?R.max+'° → 0°':'0–'+R.max+'°'}</b></div></div>
   <div class="rom-sl"><input type="range" id="romSl" min="0" max="${R.max}" value="0" step="1" aria-label="${esc(tx('romAngle'))}"><button class="vb" id="romPlay" type="button">${tx('romPlay')}</button></div>
   <div class="rom-mv seg" id="romMv"><span>🦴 ${esc(tx('romMV'))}</span>${['act','none','all'].map(k=>`<button type="button" data-v="${k}" aria-pressed="${ROMMV===k}">${esc(tx('romMVo')[k])}</button>`).join('')}</div>
   ${R.ph?`<div class="lbl" style="margin-top:12px">${tx('romPhH')}</div><ol class="rom-ph" id="romPh">${R.ph.map(([f,t,k])=>`<li data-f="${f}" data-t="${t}"><b>${f}–${t}°</b> ${esc(tx('romPh')[k])}</li>`).join('')}</ol>`:''}
@@ -4002,7 +4003,7 @@ const PR0=renderer.getPixelRatio(), PRL=[1,0.8,0.66]; let prLvl=0, prLvlT=0, prN
 function prSet(p){ if(Math.abs(p-prNow)<0.01) return; prNow=p; renderer.setPixelRatio(p); }
 const LODS=[]; let lodOn=false;
 function lodSet(on){ on=!!on&&LODS.length>0; if(on===lodOn) return; lodOn=on; for(const L of LODS){ L.rg.index=on?L.lod:L.full; L.rg.userData.lodOn=on; } }
-function lodStart(){ if(LODS.length||typeof Worker==='undefined') return; let w; try{ w=new Worker('js/lodw.js?v=122'); }catch(e){ return; }
+function lodStart(){ if(LODS.length||typeof Worker==='undefined') return; let w; try{ w=new Worker('js/lodw.js?v=123'); }catch(e){ return; }
   const f32=a=>a&&a.array instanceof Float32Array&&a.itemSize===3&&!a.isInterleavedBufferAttribute;
   if(!f32(BN.geo.attributes.position)||!f32(MU.geo.attributes.position)) { w.terminate(); return; }
   const U=a=>a instanceof Uint32Array?a:Uint32Array.from(a), mg=new Uint32Array(MU.info.length*2); MU.info.forEach((g,i)=>{ mg[2*i]=g.i0; mg[2*i+1]=g.in; });
