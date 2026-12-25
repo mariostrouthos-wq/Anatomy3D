@@ -245,6 +245,7 @@ joints:{"sho": "Shoulder joint (glenohumeral)", "elb": "Elbow joint", "wri": "Wr
  romStop:"⏸ Stop",
  romAngle:"Angle in degrees",
  romSrcTR:"Degrees: Muscolino 2015 (healthy averages); side bending and rotation to one side. For the whole trunk AAOS gives 80° flexion, 25° extension, 35° side bending, 45° rotation. Split across the vertebrae: Dvořák 1991 (lumbar flexion, extension), the rest approximately from White & Panjabi 1990.",
+ romSrcNR:"Rotation to each side, active movement. Sources differ: Magee, Sueki & Chepeha 2011 70–90°, Neumann 65–75°, AAOS 60°. The coloured band on the slider marks 75–90°.",
  romSrcSG:"Degrees: Neumann (approximate, varying between people). The model moves the left side.",
  romSrc:"Normal range: AAOS (Greene & Heckman, 1994). Muscles: Kendall, Neumann, Moore. The model moves only the joint you choose, on the left side. Muscles marked “from …°” join in once the angle gets there.",
  romJ:{"sh": "Shoulder", "el": "Elbow", "fa": "Forearm", "wr": "Wrist", "hip": "Hip", "kn": "Knee", "an": "Ankle and foot", "neck": "Cervical spine", "trunk": "Thoracolumbar spine", "sg": "Shoulder girdle", "tho": "Thoracic spine", "lum": "Lumbar spine", "mcp": "Fingers (MCP)", "pip": "Fingers (PIP)", "dip": "Fingers (DIP)", "cmc": "Thumb (CMC)", "tmc": "Thumb (MCP)", "tip": "Thumb (IP)", "mtp": "Big toe (MTP)"},

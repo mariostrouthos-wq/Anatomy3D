@@ -244,6 +244,7 @@ joints:{"sho": "Articulation de l’épaule (glénohumérale)", "elb": "Articula
  romStop:"⏸ Arrêter",
  romAngle:"Angle en degrés",
  romSrcTR:"Degrés : Muscolino 2015 (moyennes chez des sujets sains) ; inclinaison latérale et rotation d’un seul côté. Pour tout le tronc, l’AAOS donne 80° de flexion, 25° d’extension, 35° d’inclinaison latérale et 45° de rotation. Répartition entre les vertèbres : Dvořák 1991 (flexion et extension lombaires), le reste approximativement d’après White & Panjabi 1990.",
+ romSrcNR:"Rotation de chaque côté, mouvement actif. Les sources diffèrent : Magee, Sueki & Chepeha 2011 70–90°, Neumann 65–75°, AAOS 60°. La bande colorée du curseur indique 75–90°.",
  romSrcSG:"Degrés : Neumann (approximatifs, variables selon les personnes). Le modèle bouge le côté gauche.",
  romSrc:"Amplitude normale : AAOS (Greene et Heckman, 1994). Muscles : Kendall, Neumann, Moore. Le modèle ne bouge que l’articulation choisie, du côté gauche. Les muscles marqués « à partir de …° » entrent en jeu quand l’angle y arrive.",
  romJ:{"sh": "Épaule", "el": "Coude", "fa": "Avant-bras", "wr": "Poignet", "hip": "Hanche", "kn": "Genou", "an": "Cheville et pied", "neck": "Rachis cervical", "trunk": "Rachis thoraco-lombaire", "sg": "Ceinture scapulaire", "tho": "Rachis thoracique", "lum": "Rachis lombaire", "mcp": "Doigts (MCP)", "pip": "Doigts (IPP)", "dip": "Doigts (IPD)", "cmc": "Pouce (CMC)", "tmc": "Pouce (MCP)", "tip": "Pouce (IP)", "mtp": "Gros orteil (MTP)"},

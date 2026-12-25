@@ -244,6 +244,7 @@ joints:{"sho": "Articulación del hombro (glenohumeral)", "elb": "Articulación 
  romStop:"⏸ Parar",
  romAngle:"Ángulo en grados",
  romSrcTR:"Grados: Muscolino 2015 (promedios en personas sanas); inclinación lateral y rotación hacia un lado. Para todo el tronco la AAOS da 80° de flexión, 25° de extensión, 35° de inclinación lateral y 45° de rotación. Reparto entre las vértebras: Dvořák 1991 (flexión y extensión lumbar), el resto de forma aproximada según White & Panjabi 1990.",
+ romSrcNR:"Rotación hacia cada lado, movimiento activo. Las fuentes difieren: Magee, Sueki & Chepeha 2011 70–90°, Neumann 65–75°, AAOS 60°. La franja de color del control marca 75–90°.",
  romSrcSG:"Grados: Neumann (aproximados, varían entre personas). El modelo mueve el lado izquierdo.",
  romSrc:"Rango normal: AAOS (Greene y Heckman, 1994). Músculos: Kendall, Neumann, Moore. El modelo mueve solo la articulación elegida, en el lado izquierdo. Los músculos marcados «desde …°» se activan cuando el ángulo llega ahí.",
  romJ:{"sh": "Hombro", "el": "Codo", "fa": "Antebrazo", "wr": "Muñeca", "hip": "Cadera", "kn": "Rodilla", "an": "Tobillo y pie", "neck": "Columna cervical", "trunk": "Columna toracolumbar", "sg": "Cintura escapular", "tho": "Columna torácica", "lum": "Columna lumbar", "mcp": "Dedos (MCF)", "pip": "Dedos (IFP)", "dip": "Dedos (IFD)", "cmc": "Pulgar (CMC)", "tmc": "Pulgar (MCF)", "tip": "Pulgar (IF)", "mtp": "Dedo gordo del pie (MTF)"},

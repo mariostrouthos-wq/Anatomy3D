@@ -245,6 +245,7 @@ joints:{"sho": "Articolazione della spalla (glenomerale)", "elb": "Articolazione
  romStop:"⏸ Ferma",
  romAngle:"Angolo in gradi",
  romSrcTR:"Gradi: Muscolino 2015 (medie in soggetti sani); inclinazione laterale e rotazione verso un lato. Per tutto il tronco l’AAOS indica 80° di flessione, 25° di estensione, 35° di inclinazione laterale, 45° di rotazione. Ripartizione tra le vertebre: Dvořák 1991 (flessione ed estensione lombare), il resto in modo approssimativo da White & Panjabi 1990.",
+ romSrcNR:"Rotazione verso ciascun lato, movimento attivo. Le fonti differiscono: Magee, Sueki & Chepeha 2011 70–90°, Neumann 65–75°, AAOS 60°. La fascia colorata del cursore indica 75–90°.",
  romSrcSG:"Gradi: Neumann (approssimativi, variabili tra le persone). Il modello muove il lato sinistro.",
  romSrc:"Escursione normale: AAOS (Greene e Heckman, 1994). Muscoli: Kendall, Neumann, Moore. Il modello muove solo l’articolazione scelta, sul lato sinistro. I muscoli segnati «da …°» entrano in azione quando l’angolo ci arriva.",
  romJ:{"sh": "Spalla", "el": "Gomito", "fa": "Avambraccio", "wr": "Polso", "hip": "Anca", "kn": "Ginocchio", "an": "Caviglia e piede", "neck": "Rachide cervicale", "trunk": "Rachide toraco-lombare", "sg": "Cingolo scapolare", "tho": "Rachide toracico", "lum": "Rachide lombare", "mcp": "Dita (MCF)", "pip": "Dita (IFP)", "dip": "Dita (IFD)", "cmc": "Pollice (CMC)", "tmc": "Pollice (MCF)", "tip": "Pollice (IF)", "mtp": "Alluce (MTF)"},

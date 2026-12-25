@@ -245,6 +245,7 @@ joints:{"sho": "Omuz eklemi (glenohumeral)", "elb": "Dirsek eklemi", "wri": "El 
  romStop:"⏸ Durdur",
  romAngle:"Derece cinsinden açı",
  romSrcTR:"Dereceler: Muscolino 2015 (sağlıklı kişilerde ortalamalar); yana eğilme ve rotasyon tek yöne. Tüm gövde için AAOS 80° fleksiyon, 25° ekstansiyon, 35° yana eğilme, 45° rotasyon verir. Omurlara dağılım: Dvořák 1991 (lomber fleksiyon, ekstansiyon), geri kalanı yaklaşık olarak White & Panjabi 1990.",
+ romSrcNR:"Her iki yana ayrı ayrı rotasyon, aktif hareket. Kaynaklar farklıdır: Magee, Sueki & Chepeha 2011 70–90°, Neumann 65–75°, AAOS 60°. Kaydırıcıdaki renkli bant 75–90° aralığını gösterir.",
  romSrcSG:"Dereceler: Neumann (yaklaşık, kişiden kişiye değişir). Model sol tarafı hareket ettirir.",
  romSrc:"Normal açıklık: AAOS (Greene ve Heckman, 1994). Kaslar: Kendall, Neumann, Moore. Model yalnızca seçtiğin eklemi, sol tarafta hareket ettirir. “…°’den itibaren” yazan kaslar açı oraya gelince devreye girer.",
  romJ:{"sh": "Omuz", "el": "Dirsek", "fa": "Önkol", "wr": "El bileği", "hip": "Kalça", "kn": "Diz", "an": "Ayak bileği ve ayak", "neck": "Servikal omurga", "trunk": "Torakolomber omurga", "sg": "Omuz kuşağı", "tho": "Torakal omurga", "lum": "Lomber omurga", "mcp": "Parmaklar (MKF)", "pip": "Parmaklar (PİF)", "dip": "Parmaklar (DİF)", "cmc": "Başparmak (KMK)", "tmc": "Başparmak (MKF)", "tip": "Başparmak (İF)", "mtp": "Ayak başparmağı (MTF)"},

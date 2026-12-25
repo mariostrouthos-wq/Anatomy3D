@@ -245,6 +245,7 @@ joints:{"sho": "Articulação do ombro (glenoumeral)", "elb": "Articulação do 
  romStop:"⏸ Parar",
  romAngle:"Ângulo em graus",
  romSrcTR:"Graus: Muscolino 2015 (médias em pessoas saudáveis); inclinação lateral e rotação para um lado. Para todo o tronco a AAOS indica 80° de flexão, 25° de extensão, 35° de inclinação lateral e 45° de rotação. Distribuição entre as vértebras: Dvořák 1991 (flexão e extensão lombar), o restante de forma aproximada segundo White & Panjabi 1990.",
+ romSrcNR:"Rotação para cada lado, movimento ativo. As fontes diferem: Magee, Sueki & Chepeha 2011 70–90°, Neumann 65–75°, AAOS 60°. A faixa colorida do controle marca 75–90°.",
  romSrcSG:"Graus: Neumann (aproximados, variam entre pessoas). O modelo move o lado esquerdo.",
  romSrc:"Amplitude normal: AAOS (Greene e Heckman, 1994). Músculos: Kendall, Neumann, Moore. O modelo move só a articulação escolhida, do lado esquerdo. Os músculos marcados «a partir de …°» entram em ação quando o ângulo chega lá.",
  romJ:{"sh": "Ombro", "el": "Cotovelo", "fa": "Antebraço", "wr": "Punho", "hip": "Quadril", "kn": "Joelho", "an": "Tornozelo e pé", "neck": "Coluna cervical", "trunk": "Coluna toracolombar", "sg": "Cintura escapular", "tho": "Coluna torácica", "lum": "Coluna lombar", "mcp": "Dedos (MCF)", "pip": "Dedos (IFP)", "dip": "Dedos (IFD)", "cmc": "Polegar (CMC)", "tmc": "Polegar (MCF)", "tip": "Polegar (IF)", "mtp": "Hálux (MTF)"},
