@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Νέα έκδοση στο App Store Connect: τη φτιάχνει αν λείπει και βάζει τα κείμενα (release-<VERSION>.json).
 Creates the App Store version VERSION if it is missing and writes its texts from release-<VERSION>.json
-(whatsNew, promotionalText, description per locale). Locales that App Store Connect does not have yet are
+(whatsNew, promotionalText, description per locale; "_review_notes" = notes for App Review). Locales that App Store Connect does not have yet are
 created, with the support and marketing links of en-US. asc-prepare.py then attaches the build.
 This script never submits. If an older version is still waiting for review it stops, unless WITHDRAW=1:
 then it takes that version out of review and renames it to VERSION.
@@ -80,3 +80,15 @@ for l in locs:
          "id": l["id"], "attributes": attrs}})
     print("TEXTS set for", loc, sorted(attrs))
 print("TEXTS DONE")
+
+# σημειώσεις για τον έλεγχο της Apple· τα στοιχεία επικοινωνίας μένουν όπως είναι στο App Store Connect
+if notes := texts.get("_review_notes"):
+    detail = call("GET", f"/v1/appStoreVersions/{ver['id']}/appStoreReviewDetail").get("data")
+    if detail:
+        call("PATCH", f"/v1/appStoreReviewDetails/{detail['id']}", {"data": {"type": "appStoreReviewDetails", "id": detail["id"],
+             "attributes": {"notes": notes}}})
+    else:
+        call("POST", "/v1/appStoreReviewDetails", {"data": {"type": "appStoreReviewDetails", "attributes": {"notes": notes},
+             "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": ver["id"]}}}}})
+        print("!! no App Review contact details on this version: fill them in App Store Connect before submitting")
+    print("REVIEW NOTES set")

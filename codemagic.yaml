@@ -120,6 +120,25 @@ workflows:
           pip3 install --quiet pyjwt cryptography
           python3 store/capacitor/asc-prepare.py
 
+  # Μόνο ανάγνωση: κατάσταση εκδόσεων, τιμές, διαθεσιμότητα ανά χώρα. Δεν αλλάζει τίποτα.
+  # Read only: version states, prices, availability per country. Changes nothing.
+  asc-status:
+    name: App Store → status (read only)
+    instance_type: mac_mini_m2
+    max_build_duration: 10
+    integrations:
+      app_store_connect: anatomy3d
+    environment:
+      vars:
+        BUNDLE_ID: com.mariostrouthos.anatomy3d
+    triggering:
+      events: []
+    scripts:
+      - name: Status
+        script: |
+          pip3 install --quiet pyjwt cryptography
+          python3 store/capacitor/asc-status.py
+
   # ΥΠΟΒΑΛΛΕΙ την έκδοση και τις πρώτες αγορές για έλεγχο από την Apple. Μόνο με το OK του Mario.
   # SUBMITS the version plus first in-app purchases to App Review. Run only with the owner's OK.
   asc-submit:
