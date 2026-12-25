@@ -111,7 +111,7 @@ const keyL=new THREE.DirectionalLight(0xfff4e8,2.8); keyL.position.set(1.2,2.4,2
 scene.add(keyL.target);
 if(SHADOWS){ keyL.castShadow=true; keyL.target.position.set(0,0.9,0); const sc=keyL.shadow.camera; sc.left=-0.75; sc.right=0.75; sc.top=0.95; sc.bottom=-0.95; sc.near=1.5; sc.far=5.5;
   keyL.shadow.mapSize.set(2048,2048); keyL.shadow.bias=-0.0004; keyL.shadow.normalBias=0.004; keyL.shadow.radius=4; }
-const rimL=new THREE.DirectionalLight(0x8fb4ff,1.2); rimL.position.set(-1.5,1.6,-2.2); scene.add(rimL);
+const rimL=new THREE.DirectionalLight(0xb9cdf5,1.1); rimL.position.set(-1.5,1.6,-2.2); scene.add(rimL);
 // Τα φώτα ακολουθούν την κάμερα (όπως σε φωτογράφιση ανατομικού παρασκευάσματος): το κύριο φως έρχεται πάντα από πάνω-δεξιά
 // της κάμερας και το φως περιγράμματος από πίσω, οπότε το σώμα φωτίζεται σωστά από οποιαδήποτε πλευρά κι αν το κοιτάμε.
 scene.add(rimL.target); const KEYD=new THREE.Vector3(0.42,0.72,0.55).normalize(), RIMD=new THREE.Vector3(-0.55,0.45,-0.7).normalize(), _ld=new THREE.Vector3();
@@ -190,11 +190,46 @@ function boneBack(u0,u1,v0,v1,st,rad,it){ const cache={}; return (u,v,sg)=>(cach
       const q=[z[j*nu+i],z[j*nu+i+1],z[(j+1)*nu+i],z[(j+1)*nu+i+1]], w=[(1-a)*(1-b),a*(1-b),(1-a)*b,a*b]; let s=0,c=0; q.forEach((x,k)=>{ if(x===x){ s+=x*w[k]; c+=w[k]; } }); if(!c) return null;
       return {p:new THREE.Vector3(sg*u,v,s/c), n:new THREE.Vector3(0,0,-1)}; }; } }
 const lerpT=T=>x=>{ if(x<=T[0][0]) return T[0][1]; for(let i=1;i<T.length;i++) if(x<=T[i][0]){ const [a,p]=T[i-1],[b,q]=T[i]; return p+(q-p)*(x-a)/(b-a); } return T[T.length-1][1]; };
+// Κοιλιακό τοίχωμα: οι σχηματικοί μύες πλάθονται πάνω στην πραγματική επιφάνεια του έξω λοξού και του θώρακα, όχι κάτω από το δέρμα.
+// front: u = |x| με ακτίνες από εμπρός (επιφάνεια = το πιο έξω σημείο) · cyl: u = γωνία γύρω από τον κορμό × 0,13 m (0 = μέση γραμμή εμπρός). off: απόσταση από την επιφάνεια.
+const WZ=-0.01, WR=0.13, DG=Math.PI/180*WR;
+const partGeo=re=>{ const pos=[], idx=[]; for(const p of META.parts){ if(!re.test(p[1])) continue; const o=pos.length/3; for(let k=0;k<p[4]*3;k++) pos.push(deq(p[3]*3+k,k%3)); for(let k=0;k<p[6];k++) idx.push(QI[p[5]+k]+o); }
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeBoundsTree(); return g; };
+let EOG=null, RIBG=null;
+function wall(kind,off,ribs){ const cache={}, st=0.004, V0=0.88, nv=106, nu=kind==='cyl'?104:32; const f=(u,v,sg)=>(cache[sg]||(cache[sg]=build(sg)))(u,v,sg); f.kind=kind; return f;
+  function build(sg){ EOG=EOG||partGeo(/external oblique$/i); RIBG=RIBG||partGeo(/\brib$|costal cartilage|^sternum|xiphoid|body of sternum/i); const ray=new THREE.Ray(), N=nu*nv; let a=new Float32Array(N).fill(NaN);
+    const D=u=>{ const t=u/WR; return new THREE.Vector3(sg*Math.sin(t),0,Math.cos(t)); };
+    for(let j=0;j<nv;j++) for(let i=0;i<nu;i++){ const u=i*st, y=V0+j*st; let best=NaN; if(kind==='cyl'){ const d=D(u); ray.set(d.clone().multiplyScalar(0.3).add(new THREE.Vector3(0,y,WZ)),d.negate()); } else ray.set(new THREE.Vector3(sg*u,y,0.3),new THREE.Vector3(0,0,-1));
+      const h=EOG.boundsTree.raycastFirst(ray,THREE.DoubleSide); if(h&&h.distance<0.27) best=0.3-h.distance; if(ribs){ const q=RIBG.boundsTree.raycastFirst(ray,THREE.DoubleSide); if(q&&q.distance<0.27&&!(0.3-q.distance<=best)) best=0.3-q.distance; } a[j*nu+i]=best; }
+    // κενά: πρώτα από τον πλησιέστερο γείτονα στην ίδια σειρά, μετά διάχυση
+    const raw=a.slice(), bad=[]; let mean=0,cn=0; for(const x of a) if(x===x){ mean+=x; cn++; } mean/=cn||1;
+    for(let k=0;k<N;k++){ if(raw[k]===raw[k]) continue; const i=k%nu, j=k-i; let v=mean; for(let r=1;r<nu;r++){ const l=i-r>=0?raw[j+i-r]:NaN, q=i+r<nu?raw[j+i+r]:NaN; if(l===l){ v=l; break; } if(q===q){ v=q; break; } } a[k]=v; bad.push(k); }
+    const nb=k=>{ const i=k%nu, j=k/nu|0; return [i?k-1:k+1,i<nu-1?k+1:k,j?k-nu:k,j<nv-1?k+nu:k]; };
+    for(let r=0;r<120;r++) for(const k of bad){ const q=nb(k); a[k]=(a[q[0]]+a[q[1]]+a[q[2]]+a[q[3]])/4; }
+    if(ribs){ const o=a.slice(); for(let k=0;k<N;k++){ const q=nb(k); a[k]=Math.max(o[k],o[q[0]],o[q[1]],o[q[2]],o[q[3]]); } }
+    for(let r=0;r<4;r++){ const o=a.slice(); for(let k=0;k<N;k++){ const q=nb(k); a[k]=o[k]*0.4+(o[q[0]]+o[q[1]]+o[q[2]]+o[q[3]])*0.15; } }
+    const at=(u,v)=>{ const p=Math.max(0,Math.min(nu-1.001,Math.abs(u)/st)), q=Math.max(0,Math.min(nv-1.001,(v-V0)/st)), i=p|0, j=q|0, x=p-i, y=q-j, k=j*nu+i; return (a[k]*(1-x)+a[k+1]*x)*(1-y)+(a[k+nu]*(1-x)+a[k+nu+1]*x)*y; };
+    const P=(u,v)=>{ const r=at(u,v); if(kind!=='cyl') return new THREE.Vector3(sg*u,v,r); const d=D(u); return new THREE.Vector3(d.x*r,v,WZ+d.z*r); };
+    return (u,v)=>{ const e=0.002, p=P(u,v), n=P(u+e,v).sub(P(u-e,v)).cross(P(u,v+e).sub(P(u,v-e))).multiplyScalar(sg).normalize(); return {p:p.addScaledVector(n,off),n}; }; } }
+// Πλατύς ραχιαίος: κάτω ακουμπά στα πλευρά, στους ιερονωτιαίους και στη λαγόνια ακρολοφία· ψηλότερα (προς τη μασχάλη) μένει όπως ήταν, λίγο κάτω από το δέρμα.
+function latWall(){ const cache={}, st=0.004, V0=0.92, nu=40, nv=88; return (u,v,sg)=>(cache[sg]||(cache[sg]=build(sg)))(u,v);
+  function build(sg){ const g=partGeo(/external oblique$|\brib$|vertebra$|^sacrum|hip bone$|serratus|iliocostalis|longissimus|spinalis thoracis|gluteus medius$/i), ray=new THREE.Ray(), N=nu*nv; let a=new Float32Array(N).fill(NaN); const skb=SK.geo.boundsTree||(SK.geo.computeBoundsTree(),SK.geo.boundsTree), hit=new THREE.Vector3();
+    for(let j=0;j<nv;j++) for(let i=0;i<nu;i++){ const y=V0+j*st; ray.set(new THREE.Vector3(sg*i*st,y,-0.4),new THREE.Vector3(0,0,1)); const s=skb.raycastFirst(ray,THREE.DoubleSide), h=g.boundsTree.raycastFirst(ray,THREE.DoubleSide), k=sst(1.17,1.25,y), zs=s?s.distance-0.4+0.004:NaN; let zt=h&&h.distance<0.45?h.distance-0.4-0.0042:NaN; if(zs===zs&&zt===zt) zt=Math.max(zt,zs-0.0015); // όχι έξω από το δέρμα
+      a[j*nu+i]=k<=0?zt:k>=1?zs:zt===zt&&zs===zs?zt*(1-k)+zs*k:zs; }
+    const nb=k=>{ const i=k%nu, j=k/nu|0; return [i?k-1:k+1,i<nu-1?k+1:k,j?k-nu:k,j<nv-1?k+nu:k]; };
+    for(let r=0;r<12;r++){ const o=a.slice(); for(let k=0;k<N;k++) if(o[k]!==o[k]){ let s=0,c=0; for(const q of nb(k)) if(o[q]===o[q]){ s+=o[q]; c++; } if(c) a[k]=s/c; } }
+    { const o=a.slice(); for(let k=0;k<N;k++) if(k/nu<70) for(const q of nb(k)) if(o[q]<a[k]) a[k]=o[q]; }
+    for(let r=0;r<5;r++){ const o=a.slice(); for(let k=0;k<N;k++){ let s=o[k]*0.4,c=0.4; for(const q of nb(k)) if(o[q]===o[q]){ s+=o[q]*0.15; c+=0.15; } a[k]=s/c; } }
+    const at=(u,v)=>{ const p=Math.max(0,Math.min(nu-1.001,Math.abs(u)/st)), q=Math.max(0,Math.min(nv-1.001,(v-V0)/st)), i=p|0, j=q|0, x=p-i, y=q-j, k=j*nu+i; let s=0,c=0; [[k,(1-x)*(1-y)],[k+1,x*(1-y)],[k+nu,(1-x)*y],[k+nu+1,x*y]].forEach(([q,w])=>{ if(a[q]===a[q]){ s+=a[q]*w; c+=w; } }); return c?s/c:NaN; };
+    return (u,v)=>{ const e=0.003, z=at(u,v); if(z!==z) return null; const dx=(at(u+e,v)-at(u-e,v))/(2*e), dy=(at(u,v+e)-at(u,v-e))/(2*e); return {p:new THREE.Vector3(sg*u,v,z),n:new THREE.Vector3(sg*(dx||0),dy||0,-1).normalize()}; }; } }
+// κατεύθυνση ινών (du,dv) στις συντεταγμένες του τοιχώματος
+const wallFib={'Ορθός κοιλιακός':['front',0,1],'Έσω λοξός κοιλιακός':['cyl',-0.72,0.69],'Εγκάρσιος κοιλιακός':['cyl',1,0]};
+const RECI=[1.062,1.126,1.188], reci=(u,v)=>{ let m=0; RECI.forEach((y,k)=>{ const c=y+0.0022*Math.sin(u*210+k*2.1)+0.0012*Math.sin(u*520+k), e=Math.exp(-(((v-c)/0.0030)**2))*(k===0?sst(0.075,0.05,u):1); m=Math.max(m,e); }); return m; };
 const PATCH={
- 'Πλατύς ραχιαίος':['back',[[0.012,0.985],[0.03,1.1],[0.06,1.19],[0.095,1.235],[0.13,1.28],[0.148,1.325],[0.165,1.318],[0.16,1.285],[0.148,1.262],[0.145,1.2],[0.145,1.1],[0.142,1.0],[0.1,0.972],[0.05,0.968]],0.004,0.009,0.025,0.006,(u,v)=>{ const uB=v>1.2?0.018:0.018+Math.min(1,(1.2-v)/0.225)*0.085; return Math.max(0,Math.min(1,(uB-u)/0.014+0.5)); }],
- 'Ορθός κοιλιακός':['front',[[0.008,0.905],[0.03,0.905],[0.055,1.0],[0.07,1.12],[0.085,1.24],[0.075,1.27],[0.035,1.265],[0.008,1.25]],(u,v)=>0.0025+Math.max(0,Math.min(1,(0.975-v)/0.07))**1.5*0.033,0.012,0.015,0.005,(u,v)=>Math.max(...[1.075,1.15,1.21].map(y=>Math.exp(-(((v-y)/0.0045)**2))))*0.6],
- 'Έσω λοξός κοιλιακός':['front',[[0.06,0.93],[0.1,0.92],[0.14,0.98],[0.15,1.06],[0.13,1.16],[0.09,1.17],[0.07,1.08],[0.06,0.99]],0.014,0.006,0.02,0.006,(u,v)=>u<0.08?Math.min(1,(0.08-u)/0.015):0],
- 'Εγκάρσιος κοιλιακός':['front',[[0.045,0.93],[0.1,0.92],[0.15,0.99],[0.155,1.1],[0.13,1.2],[0.08,1.22],[0.05,1.15],[0.045,1.0]],0.02,0.004,0.02,0.006,(u,v)=>u<0.07?Math.min(1,(0.07-u)/0.015):0],
+ 'Πλατύς ραχιαίος':[latWall(),[[0.012,0.935],[0.012,0.985],[0.03,1.1],[0.06,1.19],[0.095,1.235],[0.13,1.28],[0.148,1.325],[0.165,1.318],[0.16,1.285],[0.146,1.255],[0.137,1.2],[0.13,1.12],[0.124,1.04],[0.112,1.006],[0.085,1.002],[0.06,0.985],[0.04,0.955]],0,(u,v)=>0.0035+0.0055*sst(1.16,1.24,v),0.014,0.004,(u,v)=>{ const uB=v>1.2?0.018:0.018+Math.min(1,(1.2-v)/0.225)*0.085; return sst(0.010,-0.010,u-uB); }],
+ 'Ορθός κοιλιακός':[wall('front',0.0012,true),[[-0.0004,0.895],[0.022,0.9],[0.036,0.94],[0.052,1.0],[0.066,1.08],[0.074,1.16],[0.078,1.225],[0.07,1.246],[0.045,1.238],[0.03,1.222],[-0.0004,1.214]],0,(u,v)=>0.0042*(1-0.6*reci(u,v))*sst(0.004,0.018,u),0.012,0.003,(u,v)=>Math.max(reci(u,v)*0.95,sst(0.0085,0.0055,u),sst(0.918,0.900,v))],
+ 'Έσω λοξός κοιλιακός':[wall('cyl',-0.0055),[[3,0.905],[3,1.195],[25,1.185],[45,1.15],[70,1.12],[100,1.105],[126,1.095],[129,1.04],[100,1.02],[75,1.0],[50,0.96],[25,0.915]].map(([a,y])=>[a*DG,y]),0,0.004,0.012,0.005,(u,v)=>sst(50*DG,40*DG,u)],
+ 'Εγκάρσιος κοιλιακός':[wall('cyl',-0.0105),[[3,0.905],[3,1.225],[20,1.232],[35,1.21],[60,1.155],[90,1.125],[130,1.12],[133,1.03],[100,1.02],[75,1.0],[50,0.96],[25,0.915]].map(([a,y])=>[a*DG,y]),0,0.003,0.012,0.005,(u,v)=>Math.max(sst(46*DG,36*DG,u-0.03*Math.cos((v-1.07)*9)+0.03),sst(120*DG,130*DG,u))],
  'Τετράγωνος οσφυϊκός':[(u,v,sg)=>({p:new THREE.Vector3(sg*u,v,-0.058+0.1*(u-0.034)),n:new THREE.Vector3(0,0,-1)}),[[0.034,1.035],[0.05,1.025],[0.07,1.025],[0.09,1.03],[0.094,1.045],[0.08,1.098],[0.06,1.112],[0.04,1.128],[0.032,1.13]],0,0.013,0.012,0.003,(u,v)=>Math.max(u<0.042?Math.min(1,(0.042-u)/0.008):0,v<1.035?Math.min(1,(1.035-v)/0.01):0)*0.8],
  'Πολυσχιδής':[boneBack(0.004,0.04,0.88,1.55,0.002,0.012,6),[[0.006,0.905],[0.02,0.9],[0.03,0.93],[0.036,0.99],[0.036,1.09],[0.028,1.15],[0.024,1.25],[0.024,1.38],[0.022,1.45],[0.018,1.52],[0.01,1.535],[0.005,1.53]],-0.0008,lerpT([[0.9,0.012],[0.95,0.022],[1.1,0.022],[1.18,0.011],[1.4,0.011],[1.53,0.008]]),0.006,0.003,null],
  'Στερνικός (παραλλαγή)':['front',[[0.02,1.345],[0.034,1.345],[0.046,1.24],[0.04,1.225],[0.028,1.23]],0.0015,0.0035,0.006,0.003,null],
@@ -210,7 +245,7 @@ function patchGeo(def,sg){ const [proj,shape,depth,thick,taper,st,tendF]=def, on
   let u0=1e9,u1=-1e9,v0=1e9,v1=-1e9; pts.forEach(([u,v])=>{ u0=Math.min(u0,u); u1=Math.max(u1,u); v0=Math.min(v0,v); v1=Math.max(v1,v); }); if(!Array.isArray(shape)&&shape.half) u0=0;
   const nu=Math.ceil((u1-u0)/st)+1, nv=Math.ceil((v1-v0)/st)+1, ray=new THREE.Ray(), nA=new THREE.Vector3(), nB=new THREE.Vector3(), nC=new THREE.Vector3(), pA=new THREE.Vector3(), pB=new THREE.Vector3(), pC=new THREE.Vector3(), nrm=new THREE.Vector3();
   const SP=G_.attributes.position, SN=G_.attributes.normal;
-  const top=[], bot=[], tnd=[], id=new Int32Array(nu*nv).fill(-1);
+  const top=[], bot=[], tnd=[], uv=[], id=new Int32Array(nu*nv).fill(-1);
   for(let j=0;j<nv;j++) for(let i=0;i<nu;i++){ let u=u0+i*st, v=v0+j*st, d=sd(u,v); if(d<-st*1.5) continue;
     if(d<0){ for(let it=0;it<3&&d<0;it++){ const e=1e-4, gu=(sd(u+e,v)-sd(u-e,v))/(2*e), gv=(sd(u,v+e)-sd(u,v-e))/(2*e), g=Math.hypot(gu,gv)||1; u-=gu/g*d; v-=gv/g*d; d=sd(u,v); } d=0; } // οι κορυφές έξω από το περίγραμμα πάνε πάνω του: λεία άκρη
     let h; if(typeof proj==='function'){ const q=proj(u,v,sg); if(!q) continue; h={point:q.p}; nrm.copy(q.n); ray.direction.copy(q.n).negate(); } else {
@@ -220,7 +255,7 @@ function patchGeo(def,sg){ const [proj,shape,depth,thick,taper,st,tendF]=def, on
     [[pA,nA,f.a],[pB,nB,f.b],[pC,nC,f.c]].forEach(([p,n,k])=>{ p.fromBufferAttribute(SP,k); n.fromBufferAttribute(SN,k); });
     THREE.Triangle.getInterpolation(h.point,pA,pB,pC,nA,nB,nC,nrm); nrm.normalize(); if(nrm.dot(ray.direction)>0) nrm.negate(); }
     const w=Math.max(0,Math.min(1,d/taper)), th=(typeof thick==='function'?thick(u,v):thick)*(0.12+0.88*w*w*(3-2*w));
-    id[j*nu+i]=top.length; const dp=dep(u,v); if(onBone){ top.push(h.point.clone().addScaledVector(nrm,-dp+th)); bot.push(h.point.clone().addScaledVector(nrm,-dp)); } else { top.push(h.point.clone().addScaledVector(nrm,-dp)); bot.push(h.point.clone().addScaledVector(nrm,-dp-th)); } tnd.push(tendF?Math.max(0,Math.min(1,tendF(u,v))):0); }
+    id[j*nu+i]=top.length; const dp=dep(u,v); if(onBone){ top.push(h.point.clone().addScaledVector(nrm,-dp+th)); bot.push(h.point.clone().addScaledVector(nrm,-dp)); } else { top.push(h.point.clone().addScaledVector(nrm,-dp)); bot.push(h.point.clone().addScaledVector(nrm,-dp-th)); } tnd.push(tendF?Math.max(0,Math.min(1,tendF(u,v))):0); uv.push(u,v); }
   const cin=(i,j)=>i>=0&&j>=0&&i<nu-1&&j<nv-1&&[id[j*nu+i],id[j*nu+i+1],id[(j+1)*nu+i],id[(j+1)*nu+i+1]].every(x=>x>=0)&&sd(u0+(i+0.5)*st,v0+(j+0.5)*st)>-st*0.75;
   const n=top.length, pos=new Float32Array(n*6), idx=[], tend=new Float32Array(n*2);
   for(let k=0;k<n;k++){ pos.set(top[k].toArray(),3*k); pos.set(bot[k].toArray(),3*(n+k)); tend[k]=tend[n+k]=tnd[k]; }
@@ -235,7 +270,7 @@ function patchGeo(def,sg){ const [proj,shape,depth,thick,taper,st,tendF]=def, on
   { const a=idx[0],b=idx[1],c=idx[2], A=top[a], e1=top[b].clone().sub(A), e2=top[c].clone().sub(A); if(e1.cross(e2).dot(ray.direction)>0) for(let k=0;k<idx.length;k+=3){ const t=idx[k+1]; idx[k+1]=idx[k+2]; idx[k+2]=t; } }
   // μη αναφερόμενες κορυφές δεν πειράζουν· άκρα για συμβατότητα
   const C=new THREE.Vector3(); top.forEach(p=>C.add(p)); C.multiplyScalar(1/n);
-  return {pos, idx, A:C.clone(), B:C.clone(), tend, patch:true}; }
+  return {pos, idx, A:C.clone(), B:C.clone(), tend, uv, patch:true}; }
 // Κυκλικοί μύες γύρω από σωλήνα (π.χ. έσω σφιγκτήρας του πρωκτού): μισός παχύς δακτύλιος για κάθε πλευρά, από το P0 στο P1
 function halfTube(sg,P0,P1,ri,ro,seg=10,ns=8){ const A=v3(P0),B=v3(P1),ax=B.clone().sub(A),L=ax.length(); ax.normalize(); const ex=new THREE.Vector3(1,0,0).addScaledVector(ax,-ax.x).normalize(), ey=new THREE.Vector3().crossVectors(ax,ex);
   const pos=[], idx=[], vi=(i,j,k)=>(i*(ns+1)+j)*2+k;
@@ -524,7 +559,7 @@ loadEl.textContent=tx('ld5'); await new Promise(r=>setTimeout(r,20));
 
 /* ================= 6. Υλικά και πλέγματα ================= */
 const boneM=new THREE.MeshStandardMaterial({color:0xffffff, vertexColors:true, roughness:0.55});
-const BONEC=new THREE.Color(0xe8dfcb), ORIC=new THREE.Color(0xe5483c), INSC=new THREE.Color(0x3c7fe6), BOTHC=new THREE.Color(0xa65ad8);
+const BONEC=new THREE.Color(0xe9dcc0), ORIC=new THREE.Color(0xe5483c), INSC=new THREE.Color(0x3c7fe6), BOTHC=new THREE.Color(0xa65ad8);
 // Μεσοσπονδύλιοι δίσκοι (BodyParts3D): δικό τους χρώμα (ινοχόνδρος) και επίπεδο, π.χ. ['L4','L5']
 const DISCC=new THREE.Color(0xd3e0e6), DSKN={first:1,second:2,third:3,fourth:4,fifth:5,sixth:6,seventh:7,eighth:8,ninth:9,tenth:10,eleventh:11,twelfth:12};
 function discLv(raw){ const n=raw.toLowerCase().trim(); if(n==='intervertebral disk') return ['T12','L1']; let m=n.match(/^intervertebral disk of (.+)$/); if(!m) return null; const t=m[1]; let c=null;
@@ -532,13 +567,16 @@ function discLv(raw){ const n=raw.toLowerCase().trim(); if(n==='intervertebral d
   return [c,({C7:'T1',T12:'L1',L5:'S1'})[c]||c[0]+(+c.slice(1)+1)]; }
 BN.info.forEach(p=>{ const lv=discLv(p.name); if(lv) p.disc=lv; });
 { const n=BN.geo.attributes.position.count, c=new Float32Array(n*3), dk=new Float32Array(n*4); for(let i=0;i<n;i++){ c[3*i]=BONEC.r; c[3*i+1]=BONEC.g; c[3*i+2]=BONEC.b; }
+  // ό,τι δεν είναι οστό έχει δικό του υλικό: 2 τένοντας/απονεύρωση, 3 υαλοειδής χόνδρος, 4 δόντι, 5 ούλα
+  const TIS=[[/calcaneal tendon|iliotibial tract|interosseous membrane/i,2,new THREE.Color(0xd2cbb9)],[/cartilage/i,3,new THREE.Color(0xc9d3d3)],[/tooth$/i,4,new THREE.Color(0xf3eee0)],[/gingiva/i,5,new THREE.Color(0xc9807a)]];
+  BN.info.forEach(p=>{ const t=TIS.find(q=>q[0].test(p.name)); if(t) for(let v=p.v0;v<p.v0+p.vn;v++){ c[3*v]=t[2].r; c[3*v+1]=t[2].g; c[3*v+2]=t[2].b; dk[4*v+3]=t[1]; } });
   BN.info.forEach(p=>{ if(!p.disc) return; for(let v=p.v0;v<p.v0+p.vn;v++){ c[3*v]=DISCC.r; c[3*v+1]=DISCC.g; c[3*v+2]=DISCC.b; dk[4*v]=p.c.x; dk[4*v+1]=p.c.y; dk[4*v+2]=p.c.z; dk[4*v+3]=1; } });
   BN.geo.setAttribute('color',new THREE.BufferAttribute(c,3)); BN.geo.setAttribute('dsk',new THREE.BufferAttribute(dk,4)); }
 const BCOL0=BN.geo.attributes.color.array.slice();
 // μυς: υγρή μεμβράνη (περιμύιο) πάνω από τις ίνες, σαν σε ανατομικό παρασκεύασμα
-const musBase=new THREE.MeshPhysicalMaterial({color:0x6a1614, roughness:0.6, clearcoat:0.45, clearcoatRoughness:0.26, envMapIntensity:0.4});
+const musBase=new THREE.MeshPhysicalMaterial({color:0x6a1614, roughness:0.6, clearcoat:0.34, clearcoatRoughness:0.28, envMapIntensity:0.4});
 const musFace=musBase.clone(); musFace.transparent=true; musFace.alphaTest=0.02; // ίδιο υλικό για τα φύλλα του προσώπου, με άκρες που σβήνουν απαλά
-const musOn=new THREE.MeshStandardMaterial({color:0xff5d48, roughness:0.45, emissive:0x7a1608, emissiveIntensity:0.6});
+const musOn=new THREE.MeshStandardMaterial({color:0xf24a30, roughness:0.45, emissive:0x7a1608, emissiveIntensity:0.45});
 const musAct=new THREE.MeshStandardMaterial({color:0xffc04d, roughness:0.42, emissive:0xff7a00, emissiveIntensity:0.4});
 const musHide=new THREE.MeshBasicMaterial({visible:false});
 // προσομοίωση βλάβης: παράλυτος (γκρι) και αδύναμος (πορτοκαλί) μυς
@@ -772,7 +810,7 @@ const TEND=new Float32Array(MU.geo.attributes.position.count), TEND_END=new Int8
       const len=A.distanceTo(B); if(len<0.03) return; AX.copy(B).sub(A).normalize();
       // ποια άκρη είναι η κατάφυση
       const iA=reI&&nearBone(reI,A,p.sg), iB=reI&&nearBone(reI,B,p.sg), oA=reO&&nearBone(reO,A,p.sg), oB=reO&&nearBone(reO,B,p.sg);
-      let insAtB; if(iA&&iB) insAtB=iB.d<iA.d; else if(oA&&oB) insAtB=oA.d<oB.d; else return;
+      let insAtB; if(iA&&iB) insAtB=iB.d<iA.d; else if(oA&&oB) insAtB=oA.d<oB.d; else return; mi.insB=insAtB;
       const ins=insAtB?iB:iA, org=insAtB?oA:oB;
       // τένοντες: λεπτά τμήματα στις άκρες του μυός (ακτίνα διατομής < ~30% της κοιλίας)
       if(len>0.06&&!/rectus$|oblique$|levator palpebrae|crico|aryt|vocalis|pharyng|platysma|glossus|veli|uvul|pectoralis|trapezius|serratus|intercostal|rhomboid|subclavius|levatores|transversus|external oblique|diaphragm|splenius|semispinalis|longissimus|iliocostalis|spinalis|multifid|rotator|interspinal|intertransvers|scalenus|longus colli|hyoid|digastric/i.test(mi.name)){
@@ -800,6 +838,8 @@ const TEND=new Float32Array(MU.geo.attributes.position.count), TEND_END=new Int8
       nFix++; }); });
   msi.needsUpdate=true; msw.needsUpdate=true; window.__wrapN=nFix; }
 MU.info.forEach(p=>{ if(p.sch&&p.sch.tend) TEND.set(p.sch.tend,p.v0); }); // απονευρώσεις των σχηματικών φύλλων
+// Έξω λοξός: απονεύρωση μπροστά από τη μηνοειδή γραμμή και κάτω από τη γραμμή πρόσθιας άνω λαγόνιας άκανθας – ομφαλού
+{ const mp=MU.geo.attributes.position; MU.info.forEach(p=>{ if(!/external oblique$/i.test(p.name)) return; for(let v=p.v0;v<p.v0+p.vn;v++){ const a=Math.atan2(Math.abs(mp.getX(v)),mp.getZ(v)-WZ)*180/Math.PI, y=mp.getY(v), e=46+Math.max(0,1.035-y)*420; TEND[v]=sst(e+5,e-5,a); } }); }
 // Τένοντες: ανοιχτόχρωμοι (σαν μαργαριτάρι) πάνω στο ίδιο πλέγμα του μυός
 let tendOn=true; const tendU={value:1};
 MU.geo.setAttribute('tend',new THREE.BufferAttribute(TEND,1));
@@ -824,6 +864,11 @@ const FCO=new Float32Array(MU.geo.attributes.position.count*3), FDIR=new Int8Arr
       // κατεύθυνση της ίνας = γραμμή πεδίου ανάμεσα στους δύο πόλους (a/|a|³ − b/|b|³), πάνω στο εφαπτόμενο επίπεδο της επιφάνειας
       fd.copy(a).multiplyScalar(1/(la*la*la)).addScaledVector(b,-1/(lb*lb*lb)); nn.fromBufferAttribute(mn,v); fd.addScaledVector(nn,-fd.dot(nn)); if(fd.lengthSq()<1e-12) fd.copy(AX); fd.normalize();
       FDIR[4*v]=Math.round(fd.x*127); FDIR[4*v+1]=Math.round(fd.y*127); FDIR[4*v+2]=Math.round(fd.z*127); FDIR[4*v+3]=Math.round(Math.max(0,Math.min(1,a.dot(AX)/L))*127); } }); }
+// κοιλιακό τοίχωμα: ίνες με την πραγματική τους διεύθυνση (έξω λοξός κάτω και έσω, έσω λοξός πάνω και έσω, εγκάρσιος οριζόντια, ορθός κάθετα)
+{ const mn=MU.geo.attributes.normal, mp=MU.geo.attributes.position, d=new THREE.Vector3(), n=new THREE.Vector3(); MU.info.forEach(p=>{ const eo=/external oblique$/i.test(p.name), W=eo?['cyl',-0.62,-0.78]:p.sch&&p.sch.uv&&wallFib[p.name]; if(!W) return; const [kind,du,dv]=W, m=p.sch?p.sch.uv.length/2:0;
+  for(let k=0;k<p.vn;k++){ const v=p.v0+k, x=mp.getX(v), sg=x<0?-1:1; let u,y; if(m){ u=p.sch.uv[2*(k%m)]; y=p.sch.uv[2*(k%m)+1]; } else { u=Math.atan2(Math.abs(x),mp.getZ(v)-WZ)*WR; y=mp.getY(v); }
+    FCO[3*v]=u*dv-y*du; FCO[3*v+1]=0; FCO[3*v+2]=u*du+y*dv; const t=u/WR; if(kind==='cyl') d.set(sg*Math.cos(t)*du,dv,-Math.sin(t)*du); else d.set(sg*du,dv,0);
+    n.fromBufferAttribute(mn,v); d.addScaledVector(n,-d.dot(n)).normalize(); for(let a=0;a<3;a++) FDIR[4*v+a]=Math.round(d.getComponent(a)*127); } }); }
 // φύλλα του προσώπου: δικές τους ίνες (κατά μήκος του άξονα, συγκλίνουν με το πλάτος), λείες κάθετες και άκρες που ξεφτίζουν
 MU.geo.userData.fgi=new Set(MU.info.map((p,i)=>p.sch&&p.sch.edg?i:-1).filter(i=>i>=0).sort((a,b)=>{ const o=i=>{ const k=FORD.indexOf(MU.info[i].name); return k<0?99:k; }; return o(a)-o(b)||a-b; })); // αριθμοί ομάδων με δικό τους υλικό στη σχεδίαση
 const EDG=new Uint8Array(MU.geo.attributes.position.count*2); for(let v=0;v<EDG.length;v+=2) EDG[v]=255;
@@ -878,11 +923,13 @@ float dNoise2(vec2 x){ vec2 i=floor(x), f=fract(x); f=f*f*(3.0-2.0*f); return mi
       `+(m===musFace?`// οι ίνες του μυός «μπαίνουν» απαλά μέσα στον τένοντα και στην άκρη
       fTone*=mix(1.0,0.72+0.56*fNoise(fS2*vec3(1.9,1.9,0.8)),fAA2*detK); float fSoft=(fH-0.5)*fAA; tdW=clamp(vTend*vTend*(3.0-2.0*vTend)+fSoft*1.1*vTend*(1.0-vTend)*2.0,0.0,1.0)*tendK;
       diffuseColor.a*=smoothstep(0.02,0.95,vEdg.x+fSoft*0.7*(1.0-vEdg.x));
-      `:'')+`
+      `:`// μυοτενόντια ένωση: δέσμες τένοντα και μυός μπαίνουν η μία μέσα στην άλλη
+      { float jB=fNoise(fS*vec3(0.42,0.42,0.16)+vec3(1.3,8.1,0.0)); tdW=smoothstep(0.16,0.58,(vTend+((jB-0.5)*1.0+(fH-0.5)*0.12*fAA)*vTend*(1.0-vTend)*3.2*detK)*tendK); }
+      `)+`
       diffuseColor.rgb*=mix(fTone,1.0,tdW*0.75);
       `+(ACT?`// μυς σε σύσπαση: πορτοκαλί στις άκρες, κίτρινο στην κοιλία
       diffuseColor.rgb=mix(diffuseColor.rgb*vec3(1.0,0.62,0.38),diffuseColor.rgb,sin(3.14159*clamp(vFt,0.0,1.0)));
-      `:'')+`diffuseColor.rgb=mix(diffuseColor.rgb, mix(vec3(0.88,0.87,0.84)*(0.94+0.1*fH*fAA),vec3(0.70,0.60,0.53)*(0.78+0.36*fH),step(0.5,vEdg.y)), tdW*mix(1.0,0.92,step(0.5,vEdg.y))*`+K0+`);`)
+      `:'')+`diffuseColor.rgb=mix(diffuseColor.rgb, mix(vec3(0.74,0.70,0.62)*(0.86+0.26*fH*fAA+0.1*(fLo-0.5)),vec3(0.70,0.60,0.53)*(0.78+0.36*fH),step(0.5,vEdg.y)), tdW*mix(1.0,0.92,step(0.5,vEdg.y))*`+K0+`);`)
     .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
       { float fB=fH*fAA*detK*mix(0.03,0.013,tdW); normal=dPerturb(-vViewPosition,normal,vec2(dFdx(fB),dFdy(fB))*60.0,faceDirection); }`)
     .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n roughnessFactor=clamp(roughnessFactor+(0.5-fH)*0.2*fAA*detK-tdW*0.2,0.2,1.0);')
@@ -899,17 +946,21 @@ float dNoise2(vec2 x){ vec2 i=floor(x), f=fract(x); f=f*f*(3.0-2.0*f); return mi
             float th=dot(T1,H); float sTH=sqrt(max(0.0,1.0-th*th));
             float sp=pow(sTH,mix(60.0,140.0,tdW))*mix(1.0,mix(0.5,1.0,fH1),fAA);
             aS+=directionalLights[i].color*sp*smoothstep(0.0,0.35,nl); }
-          reflectedLight.directSpecular+=aS*mix(0.07,0.20,tdW)*mix(vec3(1.0,0.86,0.82),vec3(1.0),tdW)*detK; } }
+          reflectedLight.directSpecular+=aS*mix(0.05,0.13,tdW)*mix(vec3(1.0,0.86,0.82),vec3(1.0),tdW)*detK; } }
       #endif`); };
-  m.customProgramCacheKey=()=>'tend4'+(ACT?'a':m===musBase?'b':m===musFace?'f':''); m.needsUpdate=true; });
+  m.customProgramCacheKey=()=>'tend5'+(ACT?'a':m===musBase?'b':m===musFace?'f':''); m.needsUpdate=true; });
 // Οστά: πορώδης επιφάνεια και ελαφριές αποχρώσεις φίλντισιού
 boneM.onBeforeCompile=sh=>{ sh.uniforms.detK=detU;
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 dsk; varying vec3 vRest; varying vec4 vDk;').replace('#include <begin_vertex>','#include <begin_vertex>\nvRest=position; vDk=dsk;');
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float detK; varying vec3 vRest; varying vec4 vDk;'+DETAIL_GLSL)
     .replace('#include <color_fragment>',`#include <color_fragment>
       vec3 bS=vRest*700.0; float bH=dNoise(bS)*0.6+dNoise(bS*2.3+3.3)*0.4; float bAA=1.0-smoothstep(0.35,0.9,length(fwidth(bS)));
-      float bLo=dNoise(vRest*30.0)*0.6+dNoise(vRest*90.0)*0.4; float isD=step(0.5,vDk.w);
-      diffuseColor.rgb*=mix(vec3(1.0),mix(vec3(0.90,0.86,0.78),vec3(1.03,1.02,0.99),bLo)*(0.94+0.1*bH*bAA),detK*(1.0-isD));
+      float bLo=dNoise(vRest*30.0)*0.6+dNoise(vRest*90.0)*0.4; float isD=step(0.5,vDk.w)*step(vDk.w,1.5), isT=step(1.5,vDk.w)*step(vDk.w,2.5), isC=step(2.5,vDk.w)*step(vDk.w,3.5), isE=step(3.5,vDk.w), isB=1.0-step(0.5,vDk.w);
+      diffuseColor.rgb*=mix(vec3(1.0),mix(vec3(0.90,0.86,0.78),vec3(1.03,1.02,0.99),bLo)*(0.94+0.1*bH*bAA),detK*isB);
+      // στις εσοχές, στα τρήματα και στις ραφές το οστό σκουραίνει προς το καφέ, όπως σε πραγματικό παρασκεύασμα
+      { float cv=1.0-clamp(vAo,0.0,1.0); diffuseColor.rgb*=mix(vec3(1.0),vec3(0.86,0.70,0.50),smoothstep(0.12,0.75,cv)*0.8*detK*isB); }
+      float tFib=0.0; if(isT>0.5){ vec3 tS=vRest*vec3(1100.0,26.0,1100.0); float tAA=1.0-smoothstep(0.4,1.1,length(fwidth(tS))); vec3 tS1=vRest*vec3(260.0,7.0,260.0); float tA1=1.0-smoothstep(0.4,1.1,length(fwidth(tS1)));
+        tFib=(dNoise(tS)-0.5)*tAA; diffuseColor.rgb*=1.0+(0.30*tFib+0.22*(dNoise(tS1)-0.5)*tA1)*detK; }
       float dFib=0.0;
       if(isD>0.5){ // ινώδης δακτύλιος: στιβάδες με λοξές ίνες (±30°) που διασταυρώνονται
         vec3 dr=vRest-vDk.xyz; float dR=length(dr.xz), dS=atan(dr.z,dr.x)*max(dR,0.004), dHh=dr.y;
@@ -917,10 +968,10 @@ boneM.onBeforeCompile=sh=>{ sh.uniforms.detK=detU;
         float lam=step(0.5,fract(dHh*900.0+dNoise(vRest*400.0)*0.6));
         dFib=mix(sin(a1),sin(a2),lam)*dAA;
         diffuseColor.rgb*=mix(1.0,0.955+0.045*dFib,detK)*(0.98+0.04*dNoise(vRest*260.0)); }`)
-    .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n roughnessFactor=mix(roughnessFactor,0.32,step(0.5,vDk.w));')
+    .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n roughnessFactor=mix(roughnessFactor,isT>0.5?0.42:isC>0.5?0.34:isE>0.5?0.22:0.32,step(0.5,vDk.w));')
     .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-      { float bB=(bH*bAA*(1.0-isD)+dFib*0.2*isD)*detK*0.006; normal=dPerturb(-vViewPosition,normal,vec2(dFdx(bB),dFdy(bB))*60.0,faceDirection); }`); };
-boneM.customProgramCacheKey=()=>'bone3'; boneM.needsUpdate=true;
+      { float bB=(bH*bAA*isB+dFib*0.2*isD+tFib*1.6)*detK*0.006; normal=dPerturb(-vViewPosition,normal,vec2(dFdx(bB),dFdy(bB))*60.0,faceDirection); }`); };
+boneM.customProgramCacheKey=()=>'bone4'; boneM.needsUpdate=true;
 // Σκίαση στις εσοχές (ambient occlusion), υπολογισμένη εκ των προτέρων για κάθε κορυφή (ao.bin, 2 bytes ανά κορυφή:
 // [από όλους τους μύες και τα οστά, μόνο από τον ίδιο τον μυ και τα οστά]). Φορτώνεται στο παρασκήνιο· μέχρι τότε όλα 1.
 const aoMixU={value:1};
@@ -934,10 +985,14 @@ const AO_F='#include <aomap_fragment>\n { float aoF=clamp(vAo,0.0,1.0); aoF=pow(
   sh.vertexShader=sh.vertexShader.replace('#include <common>',AO_V).replace('#include <begin_vertex>',AO_B);
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vAo;').replace('#include <aomap_fragment>',AO_F); }; m.needsUpdate=true; });
 (async()=>{ try{ const raw=new Uint8Array(await new Response(new Blob([await fetchBin('ao')]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
-  if(raw.length!==META.nv*2) return;
+  if(raw.length!==META.nv*2&&raw.length!==META.nv*3) return;
   const fill=(grp,G_,A)=>{ const arr=A.array; G_.info.forEach(f=>{ const i=f.src!=null?f.src:f.mir; if(i==null) return; const p=META.parts[i];
     if(f.perm) f.perm.forEach((v,k)=>{ arr[(f.v0+k)*2]=raw[(p[3]+v)*2]; arr[(f.v0+k)*2+1]=raw[(p[3]+v)*2+1]; }); else arr.set(raw.subarray(p[3]*2,(p[3]+p[4])*2),f.v0*2); }); A.needsUpdate=true; };
-  fill('mus',MU,AO_MU); fill('bone',BN,AO_BN); }catch(e){ console.warn('ao',e); } })();
+  fill('mus',MU,AO_MU); fill('bone',BN,AO_BN);
+  // τρίτο κανάλι: πού ο μυς είναι τένοντας (από το πάχος του πλέγματος), για τους μύες με μακριούς τένοντες σε πήχη και κνήμη
+  if(raw.length===META.nv*3){ const T=raw.subarray(META.nv*2); MU.info.forEach(f=>{ const i=f.src!=null?f.src:f.mir; if(i==null) return; const o=META.parts[i][3], at=k=>T[o+(f.perm?f.perm[k]:k)]; let any=0; for(let k=0;k<f.vn;k++) any|=at(k); if(!any) return;
+      for(let k=0;k<f.vn;k++){ const v=f.v0+k; TEND[v]=at(k)/252; TEND_END[v]=TEND[v]>0.02?((FDIR[4*v+3]>63)===(f.insB!==false)?1:-1):0; } }); MU.geo.attributes.tend.needsUpdate=true; }
+  window.v3dWake&&window.v3dWake(); }catch(e){ console.warn('ao',e); } })();
 // Ονόματα τενόντων (Moore, Gray's): [κανόνας για το όνομα του μυός, άκρη (1 κατάφυση, -1 έκφυση, 0 και οι δύο), όνομα]
 const TNAME=[
  [/^Γαστροκνήμιος|^Υποκνημίδιος|^Πελματικός/,1,'Αχίλλειος τένοντας (πτερνιαίος)'],
