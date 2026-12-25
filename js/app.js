@@ -778,7 +778,7 @@ const oiHtml=info=>{ const oi=oiT(info); return oi?` · <span class="oi o">${tx(
 // και δεν «τυλίγεται» γύρω από την άρθρωση. Εδώ οι κορυφές κοντά στην κατάφυση πηγαίνουν σταδιακά στο οστό κατάφυσης (π.χ. ωλένη),
 // και κοντά στην έκφυση στο οστό έκφυσης.
 // Τένοντες με γνωστό μήκος (κλάσμα του μήκους του μυός: στην έκφυση, στην κατάφυση), για μύες που το πλέγμα δεν τους ξεχωρίζει από το πάχος
-const TFRAC=[[/^Δικέφαλος βραχιόνιος – μακρά/,0.2,0.11],[/^Δικέφαλος βραχιόνιος/,0.1,0.11],[/^Ορθός μηριαίος$/,0.07,0.13],[/^Μέσος πλατύς$/,0,0.12],[/^(Έξω|Έσω) πλατύς$/,0,0.06],[/^Ημιυμενώδης$/,0.24,0.07],[/^Ημιτενοντώδης$/,0,0.3],[/^Ισχνός$/,0,0.2],[/^Ραπτικός$/,0,0.05],
+const TFRAC=[[/^Δικέφαλος βραχιόνιος – μακρά/,0.2,0.11],[/^Δικέφαλος βραχιόνιος/,0.1,0.11],[/^Ορθός μηριαίος$/,0.07,0.23],[/^Μέσος πλατύς$/,0,0.2],[/^Έξω πλατύς$/,0,0.19],[/^Έσω πλατύς$/,0,0.09],[/^Ημιυμενώδης$/,0.24,0.07],[/^Ημιτενοντώδης$/,0,0.3],[/^Ισχνός$/,0,0.2],[/^Ραπτικός$/,0,0.05],
  [/^Δικέφαλος μηριαίος – μακρά/,0.05,0.16],[/^Δικέφαλος μηριαίος/,0,0.12],[/^Γαστροκνήμιος/,0.05,0.09],[/^Υποκνημίδιος$/,0,0.08],[/^Υπερακάνθιος$/,0,0.2],[/^Υπακάνθιος$|^Υποπλάτιος$/,0,0.16],[/^Ελάσσων στρογγύλος$/,0,0.16],[/^Μείζων στρογγύλος$/,0,0.08],[/^Τρικέφαλος βραχιόνιος – μακρά/,0.07,0.15],[/^Τρικέφαλος βραχιόνιος/,0,0.13],
  [/^Βραχιόνιος$/,0,0.13],[/^Κορακοβραχιόνιος$/,0.08,0],[/^Δελτοειδής/,0,0.07],[/^(Μέσος|Μικρός) γλουτιαίος$/,0,0.12],[/^Μακρός προσαγωγός$/,0.09,0],[/^Μείζων ψοΐτης$|^Λαγόνιος$/,0,0.09],[/^Ιγνυακός$/,0.14,0],[/^Απιοειδής$/,0,0.22],[/^Στρογγύλος πρηνιστής – βραχ/,0,0.12],
  [/^Βραχιονοκερκιδικός$/,0,0.36],[/^Κερκιδικός καμπτήρας/,0,0.42],[/^Ωλένιος καμπτήρας/,0,0.2],[/^Βραχύς κερκιδικός εκτείνων/,0,0.4],[/^Μακρός κερκιδικός εκτείνων/,0,0.48],[/^Ωλένιος εκτείνων/,0,0.26],[/σκωληκοειδής/,0,0.18]];
@@ -1194,11 +1194,14 @@ const nervSel=new THREE.MeshStandardMaterial({color:0xff8c1a, roughness:0.35, em
 const NG=[]; // ομάδες: {id, i0, n}
 let nervMesh=null, nervGeo=null, nervPick=null, nervCur=null;
 { const geos=[], fats=[]; let io=0;
-  const add=(id,pts,r)=>{ [1,-1].forEach(sg=>{ const P=pts.map(p=>new THREE.Vector3(sg*p[0],p[1],p[2])); const curve=new THREE.CatmullRomCurve3(P,false,'centripetal');
+  const add=(id,pts,r,tip)=>{ [1,-1].forEach(sg=>{ const P=pts.map(p=>new THREE.Vector3(sg*p[0],p[1],p[2])); const curve=new THREE.CatmullRomCurve3(P,false,'centripetal');
     const len=curve.getLength(), seg=Math.max(6,Math.round(len/0.006));
-    const g=new THREE.TubeGeometry(curve,seg,r,8,false); const f=new THREE.TubeGeometry(curve,Math.max(4,Math.round(seg/2)),Math.max(0.006,r*2.5),6,false);
+    const g=new THREE.TubeGeometry(curve,seg,r,8,false);
+    // το περιφερικό άκρο λεπταίνει σε κλαδάκι αντί να κόβεται απότομα
+    if(tip){ const q=g.attributes.position, L=Math.min(0.03,len*0.25), c=new THREE.Vector3(); for(let i=0;i<=seg;i++){ const k=0.22+0.78*sst(0,1,(1-i/seg)*len/L); if(k>0.999) continue; curve.getPointAt(i/seg,c); for(let j=0;j<=8;j++){ const v=i*9+j; q.setXYZ(v,c.x+(q.getX(v)-c.x)*k,c.y+(q.getY(v)-c.y)*k,c.z+(q.getZ(v)-c.z)*k); } } }
+    const f=new THREE.TubeGeometry(curve,Math.max(4,Math.round(seg/2)),Math.max(0.006,r*2.5),6,false);
     const n=g.index.count; NG.push({id,i0:io,n,sg}); io+=n; geos.push(g); fats.push([f,id]); }); };
-  NERVES.forEach(([id,,,,r,,pts])=>{ const n=NBY[id]; n.segs.forEach(([a,b])=>add(id,[a,[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2],b],r)); if(pts) add(id,pts.map(rp),r); });
+  NERVES.forEach(([id,,,,r,,pts])=>{ const n=NBY[id]; n.segs.forEach(([a,b])=>add(id,[a,[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2],b],r)); if(pts) add(id,pts.map(rp),r,true); });
   // συγχώνευση
   let nv=0, ni=0; geos.forEach(g=>{ nv+=g.attributes.position.count; ni+=g.index.count; });
   const pos=new Float32Array(nv*3), nor=new Float32Array(nv*3), idx=new Uint32Array(ni); let vo=0, ii=0;
@@ -3254,10 +3257,12 @@ const LIGBY={}; LIGD.forEach(d=>LIGBY[d[0]]=d);
 const LIGMID=new Set(LIGD.filter(d=>d[4]).map(d=>d[0]));
 const ligBands=d=>d[3]==='ring'||d[3].arc?[]:Array.isArray(d[3])?d[3]:d[3].chain.slice(0,-1).map((c,i)=>[c[0],c[1],d[3].chain[i+1][0],d[3].chain[i+1][1]]);
 G.lig=new THREE.Group(); scene.add(G.lig); G.lig.visible=document.getElementById('lyLig').checked; const LIGM=[]; let ligSel=null;
-const ligTex=(()=>{ const c=document.createElement('canvas'); c.width=8; c.height=128; const g=c.getContext('2d'); g.fillStyle='#ffffff'; g.fillRect(0,0,8,128);
-  for(let y=0;y<128;y++){ const v=0.78+0.22*Math.random(); g.fillStyle=`rgba(${Math.round(150*v)},${Math.round(140*v)},${Math.round(120*v)},${0.25+0.4*Math.random()*(y%3?0.5:1)})`; g.fillRect(0,y,8,1); }
-  const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(1,2); t.colorSpace=THREE.SRGBColorSpace; return t; })();
-const LIGC=new THREE.Color(0xc9dce8), LIGT=new THREE.Color(0xff9d3b), LIGS=new THREE.Color(0x5ab8ff);
+// ίνες κολλαγόνου κατά μήκος του συνδέσμου, σε δεσμίδες με ελαφρύ κυματισμό
+const ligTex=(()=>{ const W=128, H=64, c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d'), D=g.createImageData(W,H); let q=7; const rnd=()=>(q=(q*16807)%2147483647)/2147483647;
+  const N=new Float32Array(W); for(const [st,am] of [[16,0.5],[5,0.55],[2,0.45]]) for(let i=0;i<W;i+=st){ const v=(rnd()-0.5)*am; for(let k=0;k<st;k++) for(const d of [0,st>>1]) N[(i+k+d)%W]+=v/2; }
+  for(let y=0;y<H;y++){ const w=1.1*Math.sin(y/H*2*Math.PI); for(let x=0;x<W;x++){ const f=x+w+W, i=Math.floor(f), u=f-i, v=N[i%W]*(1-u)+N[(i+1)%W]*u, k=Math.max(0,Math.min(1,0.9+v*0.5)), o=4*(y*W+x); D.data[o]=255*Math.min(1,k*1.0); D.data[o+1]=255*k*0.985; D.data[o+2]=255*k*0.955; D.data[o+3]=255; } }
+  g.putImageData(D,0,0); const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(2,1); t.anisotropy=4; t.colorSpace=THREE.SRGBColorSpace; return t; })();
+const LIGC=new THREE.Color(0xd5dfe2), LIGT=new THREE.Color(0xff9d3b), LIGS=new THREE.Color(0x5ab8ff);
 function ligPart(bone,sg){ const i=BN.info.findIndex((p,i)=>boneBase[i]===bone&&Math.sign(p.c.x)===sg); return i>=0?i:BN.info.findIndex((p,i)=>boneBase[i]===bone&&Math.abs(p.c.x)<0.02); }
 const _ta=new THREE.Vector3(), _tb=new THREE.Vector3(), _tc=new THREE.Vector3(), _tq=new THREE.Vector3(), _tri=new THREE.Triangle();
 // το δέντρο BVH αναδιατάσσει τα τρίγωνα: τα τρίγωνα κάθε οστού συλλέγονται μία φορά από τις κορυφές του
@@ -3281,8 +3286,10 @@ function ligSnap(pi,t){ const {V,S,n:N}=ligFlat(pi); let bd=1e9, br=Infinity; co
 // ταινία: ελλειπτική διατομή κατά μήκος καμπύλης· ίνες στην υφή, φαρδαίνει λίγο στις προσφύσεις
 function ligBand(pts,nrm,w,th,segA,segB,closed,skin){ const N=pts.length, S=12, pos=[], uv=[], si=[], sw=[], idx=[]; const t=new THREE.Vector3(), b=new THREE.Vector3(), n=new THREE.Vector3();
   for(let i=0;i<N;i++){ const u=i/(N-1); if(closed) t.copy(pts[(i+1)%N]).sub(pts[(i-1+N)%N]); else t.copy(pts[Math.min(N-1,i+1)]).sub(pts[Math.max(0,i-1)]); t.normalize();
-    n.copy(nrm[i]).addScaledVector(t,-nrm[i].dot(t)).normalize(); b.crossVectors(t,n).normalize(); const fl=closed?1:1+(skin?0.15:0.3)*Math.pow(Math.abs(2*u-1),skin?12:4), wb=closed?0:u*u*(3-2*u);
-    for(let j=0;j<=S;j++){ const a=j/S*Math.PI*2; const p=pts[i].clone().addScaledVector(b,Math.cos(a)*w*fl).addScaledVector(n,Math.sin(a)*th*(closed?1:(0.75+0.25*fl)));
+    n.copy(nrm[i]).addScaledVector(t,-nrm[i].dot(t)).normalize(); b.crossVectors(t,n).normalize(); const fl=closed?1:1+(skin?0.15:0.12)*Math.pow(Math.abs(2*u-1),skin?12:4), wb=closed?0:u*u*(3-2*u);
+    // στις προσφύσεις ο σύνδεσμος λεπταίνει, βυθίζεται στο οστό και το περίγραμμά του στρογγυλεύει
+    const e=closed?0:Math.pow(Math.abs(2*u-1),7), ed=1-0.8*e, out=(u<0.5?-1:1)*e*w*0.7;
+    for(let j=0;j<=S;j++){ const a=j/S*Math.PI*2; const p=pts[i].clone().addScaledVector(b,Math.cos(a)*w*fl).addScaledVector(n,Math.sin(a)*th*(closed?1:(0.75+0.25*fl)*ed)-(closed?0:th*0.75*(1-ed))).addScaledVector(t,out*(1-Math.cos(a)**2));
       pos.push(p.x,p.y,p.z); uv.push(j/S,u*Math.max(1,pts[0].distanceTo(pts[N-1])/0.02)); if(skin){ const k=skin[i]; si.push(k[0],k[1],0,0); sw.push(1-k[2],k[2],0,0); } else { si.push(segA,segB,0,0); sw.push(1-wb,wb,0,0); } } }
   for(let i=0;i<N-1;i++) for(let j=0;j<S;j++){ const a=i*(S+1)+j, c=a+S+1; idx.push(a,c,a+1,a+1,c,c+1); }
   const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
