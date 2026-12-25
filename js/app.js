@@ -4801,8 +4801,8 @@ const FIT_APP={ name:'Fit&NutriPlans', url:'https://fitnutriplans.pages.dev' };
     return `<div class="pat-rx"><div class="pat-rt">🏋️ ${esc(P.t.split(' (')[0])}</div><div class="pat-ph"><button type="button" class="vb ico" data-pp="-1" ${k?'':'disabled'} aria-label="${esc(rhbU('prev'))}">◀</button><b>${esc(rhbU('phase'))} ${k+1}/${n}: ${esc(f[0])}</b><button type="button" class="vb ico" data-pp="1" ${k<n-1?'':'disabled'} aria-label="${esc(rhbU('next'))}">▶</button></div>
       <span class="lbl">${esc(rhbU('ex'))}</span><ol class="pat-ex">${f[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${f[5]?`<p class="pat-w">⚠️ ${esc(f[5])}</p>`:''}</div>`; }
   let patRid=null, patHiId=null, patX=null;
-  // st.r = [πρωτόκολλο, φάση], st.x = [όνομα φάσης, [ασκήσεις], προσοχή]: ό,τι δείχνει η κάρτα του ασθενή
-  const patTake=st=>{ const x=st&&st.r&&st.x; patX=Array.isArray(x)&&Array.isArray(x[1])?{id:st.r[0],k:st.r[1]>0?st.r[1]|0:0,f:[String(x[0]||''),'','',x[1].slice(0,40).map(String),'',String(x[2]||'')]}:null; };
+  // st.r = [πρωτόκολλο, φάση], st.ph = [όνομα φάσης, [ασκήσεις], προσοχή]: ό,τι δείχνει η κάρτα του ασθενή. Τον σύνδεσμο μπορεί να τον γράψει οποιοσδήποτε: μόνο απλό κείμενο, με όριο μήκους
+  const patTake=st=>{ const x=st&&st.r&&st.ph, s=v=>String(v||'').slice(0,400); patX=Array.isArray(x)&&Array.isArray(x[1])?{id:st.r[0],k:st.r[1]>0?st.r[1]|0:0,f:[s(x[0]),'','',x[1].slice(0,40).map(s),'',s(x[2])]}:null; };
   function patDraw(){ if(!PAT) return; const P=tx('pat'), h=location.hash.slice(1); let v=h; try{ v=decodeURIComponent(h); }catch(e){}
     const rid=/^rhb=/.test(v)?v.slice(4):/^(m|n|lig)=/.test(v)?null:(RHB&&RHB.id)||patRid; const s=rid?null:patSel();
     if(rid&&RHBBY[rid]&&rid!==patHiId){ patRid=patHiId=rid; rhbLoad(()=>{ const b=patHi(RHBBY[rid][3].flatMap(rhbMusAll).filter(Boolean)); if(b&&!b.isEmpty()) focusBox(b.expandByScalar(0.05)); }); }
@@ -4816,7 +4816,7 @@ const FIT_APP={ name:'Fit&NutriPlans', url:'https://fitnutriplans.pages.dev' };
     if(b.dataset.px) patOff();
     else if(b.dataset.pv){ if(POS!=='stand') posSet('stand',false); flyTo(v3(VIEWS[b.dataset.pv][0]),v3(VIEWS[b.dataset.pv][1])); }
     else if(b.dataset.pspin){ spinBtn.click(); b.setAttribute('aria-pressed',controls.autoRotate); }
-    else if(b.dataset.psh){ const st=vwGet(), s=patSel(), n=s?s.t:(patRid&&window.RHB_TX&&RHB_TX.p[patRid]?RHB_TX.p[patRid].t:tx('pat').h); if(patRid){ const p=window.RHB_TX&&RHB_TX.p[patRid], k=p?Math.min(RHBS.ph[patRid]||0,p.ph.length-1):0, f=p&&!PROC.stub(p)&&p.ph[k]; st.r=[patRid,k]; st.h='rhb='+patRid; if(f) st.x=[f[0],f[3],f[5]||'']; } vwShare(vwUrl(st,n,true),n); }
+    else if(b.dataset.psh){ const st=vwGet(), s=patSel(), n=s?s.t:(patRid&&window.RHB_TX&&RHB_TX.p[patRid]?RHB_TX.p[patRid].t:tx('pat').h); if(patRid){ const p=window.RHB_TX&&RHB_TX.p[patRid], k=p?Math.min(RHBS.ph[patRid]||0,p.ph.length-1):0, f=p&&!PROC.stub(p)&&p.ph[k]; st.r=[patRid,k]; st.h='rhb='+patRid; if(f) st.ph=[f[0],f[3],f[5]||'']; } vwShare(vwUrl(st,n,true),n); }
     else if(b.dataset.pp){ const id=patRid; if(!id) return; const n=RHB_TX.p[id].ph.length; RHBS.ph[id]=Math.max(0,Math.min(n-1,(RHBS.ph[id]||0)+ +b.dataset.pp)); patDraw(); } });
   new MutationObserver(()=>{ if(!PAT) return; clearTimeout(patT); patT=setTimeout(()=>{ if(/^(m|n|lig)=/.test(location.hash.slice(1))){ patRid=null; if(patHiId){ patHiId=null; patHi(null); } } patDraw(); },120); }).observe(nowTxt,{childList:true,subtree:true,characterData:true});
   new ResizeObserver(()=>{ if(PAT) resize(); }).observe(patEl);
