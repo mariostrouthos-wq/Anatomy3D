@@ -47,7 +47,14 @@ window.clnSources=()=>load().then(()=>[...new Map(Object.keys(M.S).map(srcOf).ma
 
 // ---- πλαίσιο ----
 const FREE={prob:['sh'],appr:['dp'],mcase:['c_rad','c_scaph','c_acl'],osce:['sh']};
-const locked=(k,id)=>{ try{ return !R().isPro()&&!FREE[k].includes(id); }catch(e){ return false; } };
+const locked=(k,id)=>{ try{ return !R().isPro()&&!FREE[k].includes(id)&&!(k==='mcase'&&id===dayId()); }catch(e){ return false; } };
+// Περιστατικό της ημέρας: ίδιο για όλους μέσα στην ίδια (τοπική) μέρα, με τη σειρά μέσα από όσα δεν είναι ήδη δωρεάν.
+// v3dDay: ποια μέρα λύθηκε τελευταία φορά και πόσες στη σειρά· μένει μόνο στη συσκευή.
+const dayN=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+function dayId(){ const L=M.C.filter(c=>!FREE.mcase.includes(c[0])); return L[dayN()*7%L.length][0]; }
+const dayGet=()=>{ try{ return JSON.parse(localStorage.getItem('v3dDay'))||{}; }catch(e){ return {}; } };
+function dayDone(){ const d=dayGet(), t=dayN(); if(d.d===t) return; try{ localStorage.setItem('v3dDay',JSON.stringify({d:t,n:d.d===t-1?(d.n||0)+1:1})); }catch(e){} }
+window.clnDay=()=>{ if(!TX) return null; const id=dayId(), d=dayGet(), t=dayN(); return {id,t:TX.C[id][0],done:d.d===t,n:d.d>=t-1?d.n||0:0}; };
 // το φύλλο θέλει χώρο: στο κινητό ανοίγει σε όλη την οθόνη και το πάνελ ξαναμικραίνει όταν φύγει
 let tall=false; const room=on=>{ if(on===tall) return; tall=on; window.detFull&&window.detFull(on); };
 function off(){ if(!ON) return; room(false); stopT(); ON=null; if(cur3){ cur3=null; try{ R().clear(); }catch(e){} } }
@@ -56,6 +63,8 @@ function exit(){ off(); try{ R().setHash(''); }catch(e){} const d=D(); if(d&&d.q
 const head=(ic,t)=>`<div class="les-h"><h3>${ic} ${esc(t)}</h3><button type="button" class="nb" data-x="1" aria-label="${esc(U('close'))}">✕</button></div>`;
 const back=(k,t)=>`<button type="button" class="rhb-back" data-go="${k}">${esc(t||U('back'))}</button>`;
 const lock=(k,id)=>locked(k,id)?' 🔒':'';
+// στις λίστες πρώτα ό,τι ανοίγει δωρεάν
+const free1=(k,L,id)=>[...L].sort((a,b)=>!!locked(k,id(a))-!!locked(k,id(b)));
 const regBar=(cur,onlyWith)=>`<div class="rhb-f" role="group">${['',...M.R].filter(r=>!r||!onlyWith||onlyWith(r)).map(r=>`<button type="button" data-reg="${r}" aria-pressed="${cur===r}">${esc(r?U('reg')[r]:U('all'))}</button>`).join('')}</div>`;
 const VIEW={};
 // Pro χωρίς το κείμενο στη συσκευή ακόμη: στη θέση της κάρτας κατεβαίνει το πακέτο (js/pro.js)
@@ -74,12 +83,12 @@ window.clnLabel=(k,a)=>{ if(!TX) return null; const t=(U('tl')||{})[k]; const nm
 document.addEventListener('click',e=>{ const b=e.target.closest('.cln button'); if(!b||!ON||!D()||!D().contains(b)) return; const d=b.dataset;
   if(d.x) exit(); else if(d.go) show(d.go,d.id||null); else if(d[3]) show3(d[3],true);
   else if(d.l){ const l=d.l; if('th'.includes(l[0])) off(); R().go(l); }
-  else if(d.pro) R().paywall(''); });
+  else if(d.pro) R().paywall('prob',{t:U('pain')[ON.id],h:'prob='+ON.id,from:'prob'}); });
 
 // ================= 1. Οδηγός ανά πρόβλημα =================
 VIEW.prob=(el,id)=>{ if(!M.P[id]) id=null;
-  if(!id){ el.innerHTML=`<div class="cln">${head('🩹',U('h'))}<p class="cl-i">${esc(U('probI'))}</p>
-    <div class="cl-regs">${M.R.map(r=>`<button type="button" class="rhb-it" data-go="prob" data-id="${r}"><span>${esc(U('pain')[r])}<small>${esc(Object.values(TX.P[r].c).slice(0,3).map(c=>c[0].split(' (')[0]).join(' · '))}…</small></span><span class="rhb-k cons">${lock('prob',r)||'›'}</span></button>`).join('')}</div>
+  if(!id){ el.innerHTML=`<div class="cln" data-tall>${head('🩹',U('h'))}<p class="cl-i">${esc(U('probI'))}</p>
+    <div class="cl-regs">${free1('prob',M.R,r=>r).map(r=>`<button type="button" class="rhb-it" data-go="prob" data-id="${r}"><span>${esc(U('pain')[r])}<small>${esc(Object.values(TX.P[r].c).slice(0,3).map(c=>c[0].split(' (')[0]).join(' · '))}…</small></span><span class="rhb-k cons">${lock('prob',r)||'›'}</span></button>`).join('')}</div>
     <p class="rhb-d">${esc(U('disc'))}</p></div>`; return; }
   if(!locked('prob',id)&&wait(el,'prob',id,'🩹',U('pain')[id],TX.P[id])) return;
   const P=M.P[id], T=TX.P[id], lk=locked('prob',id), n=(i,t)=>`<h4 class="cl-n"><i>${i}</i>${esc(t)}</h4>`;
@@ -101,28 +110,27 @@ VIEW.prob=(el,id)=>{ if(!M.P[id]) id=null;
 const CS={reg:'',ans:{}};
 VIEW.mcase=(el,id)=>{ if(id&&id.startsWith('reg:')){ CS.reg=id.slice(4); id=null; }
   const i=id?M.C.findIndex(c=>c[0]===id):-1; if(i<0) id=null;
-  const L=M.C.filter(c=>!CS.reg||c[1]===CS.reg);
+  const L=free1('mcase',M.C.filter(c=>!CS.reg||c[1]===CS.reg),c=>c[0]);
   if(!id){ const v=Object.values(PRG.c);
-    el.innerHTML=`<div class="cln">${head('📋',U('cases'))}<p class="cl-i">${esc(U('casesI'))}</p>${v.length?`<p class="cl-sc">${esc(U('score',v.filter(x=>x===1).length,v.length))}</p>`:''}${regBar(CS.reg)}
-    <div class="rhb-l">${L.map(c=>`<button type="button" class="rhb-it" data-go="mcase" data-id="${c[0]}"><span>${esc(TX.C[c[0]][0])}<small>${esc(U('reg')[c[1]])}</small></span><span class="rhb-k cons">${lock('mcase',c[0])||(PRG.c[c[0]]!=null?'✓ '+esc(U('solved')):'›')}</span></button>`).join('')}</div><p class="rhb-d">${esc(U('disc'))}</p></div>`;
+    el.innerHTML=`<div class="cln" data-tall>${head('📋',U('cases'))}<p class="cl-i">${esc(U('casesI'))}</p>${v.length?`<p class="cl-sc">${esc(U('score',v.filter(x=>x===1).length,v.length))}</p>`:''}${regBar(CS.reg)}
+    <div class="rhb-l">${L.map(c=>`<button type="button" class="rhb-it" data-go="mcase" data-id="${c[0]}"><span>${esc(TX.C[c[0]][0])}<small>${esc(U('reg')[c[1]])}${c[0]===dayId()?' · 📅 '+esc(R().tx('dyT')):''}</small></span><span class="rhb-k cons">${lock('mcase',c[0])||(PRG.c[c[0]]!=null?'✓ '+esc(U('solved')):'›')}</span></button>`).join('')}</div><p class="rhb-d">${esc(U('disc'))}</p></div>`;
     el.querySelectorAll('[data-reg]').forEach(b=>b.onclick=()=>{ CS.reg=b.dataset.reg; VIEW.mcase(el,null); }); return; }
-  if(locked('mcase',id)){ R().paywall(''); return; }
-  if(wait(el,'mcase',id,'📋',TX.C[id][0],TX.C[id])) return;
+  if(locked('mcase',id)){ R().paywall('mcase',{t:TX.C[id][0],s:TX.C[id][1],h:'mcase='+id,from:'mcase'}); return; }
   const c=M.C[i], T=TX.C[id], got=CS.ans[id], done=got!=null, k=L.indexOf(c), nx=L[(k+1)%L.length]||M.C[(i+1)%M.C.length];
   el.innerHTML=`<div class="cln">${head('📋',T[0])}${back('mcase')}<p class="cl-sc">${k>=0?esc(U('caseN',k+1,L.length))+' · ':''}${esc(U('reg')[c[1]])}</p>
-   <p class="cl-story">${esc(T[1])}</p><div class="case-opts">${T[2].map((o,j)=>`<button type="button" class="case-o${done&&j===c[2]?' ok':done&&j===got?' bad':''}" data-a="${j}"${done?' disabled':''}>${esc(o)}</button>`).join('')}</div>
+   <p class="cl-story">${esc(T[1])}</p><div class="case-opts"${done?'':' data-tall'}>${T[2].map((o,j)=>`<button type="button" class="case-o${done&&j===c[2]?' ok':done&&j===got?' bad':''}" data-a="${j}"${done?' disabled':''}>${esc(o)}</button>`).join('')}</div>
    ${done?`<div class="cl-res" role="status"><p><b>${esc(got===c[2]?U('ok'):U('bad'))}</b></p><span class="lbl">${esc(U('why'))}</span><p>${esc(T[3])}</p><span class="lbl">${esc(U('next'))}</span><p>${esc(T[4])}</p></div>
    ${legend(c[3])}${chips(U('tests'),c[4].map(x=>'t:'+x))}${chips(U('rhb'),c[5].map(x=>'h:'+x))}
    <button type="button" class="vb case-next" data-go="mcase" data-id="${nx[0]}">${esc(U('nextC'))}</button>${srcHtml(c[6])}`:''}<p class="rhb-d">${esc(U('disc'))}</p></div>`;
-  el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ const a=+b.dataset.a; CS.ans[id]=a; if(PRG.c[id]==null){ PRG.c[id]=a===c[2]?1:0; save(); } VIEW.mcase(el,id); const r=el.querySelector('.cl-res'); if(r) r.scrollIntoView({block:'nearest',behavior:'smooth'}); });
+  el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ const a=+b.dataset.a; CS.ans[id]=a; if(PRG.c[id]==null){ PRG.c[id]=a===c[2]?1:0; save(); } if(id===dayId()) dayDone(); VIEW.mcase(el,id); if(window.panTo) window.panTo('.cl-res'); const r=el.querySelector('.cl-res'); if(r&&!document.body.classList.contains('mob')) r.scrollIntoView({block:'nearest',behavior:'smooth'}); });
   if(done) show3(c[3],false,M.V[id]||c[1]); else if(cur3){ cur3=null; R().clear(); } };
 
 // ================= 3β. OSCE =================
 const OS={min:8,left:0,run:0,t:null,sc:{},hide:false};
 function stopT(){ if(OS.t){ clearInterval(OS.t); OS.t=null; } OS.run=0; }
 VIEW.osce=(el,id)=>{ if(!M.O[id]) id=null;
-  if(!id){ el.innerHTML=`<div class="cln">${head('⏱',U('osce'))}<p class="cl-i">${esc(U('osceI'))}</p><div class="rhb-l">${M.R.map(r=>`<button type="button" class="rhb-it" data-go="osce" data-id="${r}"><span>${esc(U('osceT')[r])}<small>${PRG.o[r]!=null?esc(U('best'))+': '+PRG.o[r]+'%':TX.O[r].g.reduce((s,g)=>s+g[1].length,6)+' ✓'}</small></span><span class="rhb-k cons">${lock('osce',r)||'›'}</span></button>`).join('')}</div><p class="rhb-d">${esc(U('osceN'))}</p></div>`; return; }
-  if(locked('osce',id)){ R().paywall(''); return; }
+  if(!id){ el.innerHTML=`<div class="cln" data-tall>${head('⏱',U('osce'))}<p class="cl-i">${esc(U('osceI'))}</p><div class="rhb-l">${free1('osce',M.R,r=>r).map(r=>`<button type="button" class="rhb-it" data-go="osce" data-id="${r}"><span>${esc(U('osceT')[r])}<small>${PRG.o[r]!=null?esc(U('best'))+': '+PRG.o[r]+'%':TX.O[r].g.reduce((s,g)=>s+g[1].length,6)+' ✓'}</small></span><span class="rhb-k cons">${lock('osce',r)||'›'}</span></button>`).join('')}</div><p class="rhb-d">${esc(U('osceN'))}</p></div>`; return; }
+  if(locked('osce',id)){ R().paywall('osce',{t:U('osceT')[id],s:TX.O[id].task,h:'osce='+id,from:'osce'}); return; }
   if(wait(el,'osce',id,'⏱',U('osceT')[id],TX.O[id])) return;
   const O=M.O[id], T=TX.O[id], G=[[U('oI'),U('oIi')],...T.g,[U('oE'),U('oEi')]], N=G.reduce((s,g)=>s+g[1].length,0);
   if(OS.id!==id){ OS.id=id; OS.sc={}; OS.left=OS.min*60; OS.hide=false; }
@@ -149,9 +157,9 @@ VIEW.osce=(el,id)=>{ if(!M.O[id]) id=null;
 // ================= 4. Χειρουργικές προσπελάσεις =================
 const AP={reg:'',st:{}};
 VIEW.appr=(el,id)=>{ if(id&&id.startsWith('reg:')){ AP.reg=id.slice(4); id=null; } const a=M.A.find(x=>x[0]===id);
-  if(!a){ el.innerHTML=`<div class="cln">${head(SCALPEL,U('appr'))}<p class="cl-i">${esc(U('apprI'))}</p>${regBar(AP.reg,r=>M.A.some(x=>x[1]===r))}<div class="rhb-l">${M.A.filter(x=>!AP.reg||x[1]===AP.reg).map(x=>`<button type="button" class="rhb-it" data-go="appr" data-id="${x[0]}"><span>${esc(TX.A[x[0]].t)}<small>${esc(U('reg')[x[1]])} · ${esc(TX.A[x[0]].use)}</small></span><span class="rhb-k cons">${lock('appr',x[0])||'›'}</span></button>`).join('')}</div><p class="rhb-d">${esc(U('apprD'))}</p></div>`;
+  if(!a){ el.innerHTML=`<div class="cln" data-tall>${head(SCALPEL,U('appr'))}<p class="cl-i">${esc(U('apprI'))}</p>${regBar(AP.reg,r=>M.A.some(x=>x[1]===r))}<div class="rhb-l">${M.A.filter(x=>!AP.reg||x[1]===AP.reg).map(x=>`<button type="button" class="rhb-it" data-go="appr" data-id="${x[0]}"><span>${esc(TX.A[x[0]].t)}<small>${esc(U('reg')[x[1]])} · ${esc(TX.A[x[0]].use)}</small></span><span class="rhb-k cons">${lock('appr',x[0])||'›'}</span></button>`).join('')}</div><p class="rhb-d">${esc(U('apprD'))}</p></div>`;
     el.querySelectorAll('[data-reg]').forEach(b=>b.onclick=()=>{ AP.reg=b.dataset.reg; VIEW.appr(el,null); }); return; }
-  if(locked('appr',id)){ R().paywall(''); return; }
+  if(locked('appr',id)){ R().paywall('appr',{t:TX.A[id].t,h:'appr='+id,from:'appr'}); return; }
   if(wait(el,'appr',id,SCALPEL,TX.A[id].t,TX.A[id])) return;
   const T=TX.A[id], n=a[2].length; let k=Math.min(AP.st[id]||0,n-1);
   const row=(l,t)=>`<p class="cl-r"><b>${esc(U(l))}</b> ${esc(t)}</p>`;
@@ -187,8 +195,8 @@ const MY={ all(){ try{ return JSON.parse(localStorage.getItem('v3dMyEx'))||{}; }
 const HID={ all(){ try{ return JSON.parse(localStorage.getItem('v3dExOff'))||[]; }catch(e){ return []; } }, save(a){ try{ localStorage.setItem('v3dExOff',JSON.stringify(a)); }catch(e){} } };
 const vk=(k,j)=>isMy(j)?'my.'+j:SH.rid+'.'+k+'.'+j;
 VIEW.sheet=el=>{ const r=R(), P=window.RHB_TX&&RHB_TX.p[SH.rid];
-  if(!P){ SH.rid=null; el.innerHTML=`<div class="cln">${head('📄',U('sheet'))}<p class="cl-i">${esc(U('fromP'))}</p>${regBar(SH.reg)}<div class="rhb-l">${window.RHB_TX?(SH.reg?[SH.reg]:M.R).flatMap(x=>window.rhbFor(x)).map(p=>`<button type="button" class="rhb-it" data-p="${p.id}"><span>${esc(p.name)}</span><span class="rhb-k cons">${window.__rhbLock&&window.__rhbLock(p.id)?'🔒':'›'}</span></button>`).join(''):'<p class="sysn">…</p>'}</div></div>`;
-    el.querySelectorAll('[data-reg]').forEach(b=>b.onclick=()=>{ SH.reg=b.dataset.reg; VIEW.sheet(el); }); el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ if(window.__rhbLock&&window.__rhbLock(b.dataset.p)){ r.paywall('rhb'); return; } window.clnSheet(b.dataset.p,0); el.scrollTop=0; }); return; }
+  if(!P){ SH.rid=null; el.innerHTML=`<div class="cln" data-tall>${head('📄',U('sheet'))}<p class="cl-i">${esc(U('fromP'))}</p>${regBar(SH.reg)}<div class="rhb-l">${window.RHB_TX?(SH.reg?[SH.reg]:M.R).flatMap(x=>window.rhbFor(x)).map(p=>`<button type="button" class="rhb-it" data-p="${p.id}"><span>${esc(p.name)}</span><span class="rhb-k cons">${window.__rhbLock&&window.__rhbLock(p.id)?'🔒':'›'}</span></button>`).join(''):'<p class="sysn">…</p>'}</div></div>`;
+    el.querySelectorAll('[data-reg]').forEach(b=>b.onclick=()=>{ SH.reg=b.dataset.reg; VIEW.sheet(el); }); el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ if(window.__rhbLock&&window.__rhbLock(b.dataset.p)){ r.paywall('rhb',{id:b.dataset.p,h:'rhb='+b.dataset.p,from:'sheet'}); return; } window.clnSheet(b.dataset.p,0); el.scrollTop=0; }); return; }
   if(PROC.stub(P)){ if(window.__rhbLock&&window.__rhbLock(SH.rid)){ SH.rid=null; r.paywall('rhb'); return; } wait(el,'sheet',null,'📄',U('sheetB'),P); return; }
   const n=P.ph.length, k=SH.k=Math.min(SH.k,n-1), f=P.ph[k], F=U('f'), find=j=>SH.it.find(x=>x.j===j&&(isMy(j)||x.k===k));
   const inp=(x,fld,lab,ph,type)=>`<label>${esc(lab)}<input data-f="${fld}" value="${esc(x[fld]||'')}" maxlength="${fld==='n'?120:24}"${type?` inputmode="${type}"`:''} placeholder="${esc(ph||'')}"></label>`;

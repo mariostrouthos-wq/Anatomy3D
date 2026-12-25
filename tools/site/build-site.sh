@@ -18,7 +18,7 @@ while IFS= read -r entry; do
   case "$entry" in
     clinic|css|fonts|i18n|icons|js|ref|rehab|tests|vhp) public+=("$entry") ;;
     *.html|sw.js|manifest.webmanifest|LICENSE|.nojekyll) public+=("$entry") ;;
-    anatomy.bin|anatomy.json|ao.bin|extra.bin|extra.json|organs.bin|organs.json) public+=("$entry") ;;
+    anatomy2.bin|anatomy2.json|ao2.bin|extra.bin|extra.json|organs.bin|organs.json) public+=("$entry") ;;
     .github|.gitignore|README.md|assistant-server|codemagic.yaml|program|store|tools) ;;
     *) unknown+=("$entry") ;;
   esac
@@ -32,7 +32,7 @@ fi
 # Not the source texts (ref/src, i18n/src) and scripts: the app does not load them, and ref/src holds all the Pro texts
 git ls-files -z -- "${public[@]}" ':!:ref/src' ':!:i18n/src' ':!:*.py' | xargs -0 cp --parents -t "$out"
 
-for f in index.html sw.js manifest.webmanifest js/app.js css/app.css anatomy.bin anatomy.json; do
+for f in index.html sw.js manifest.webmanifest js/app.js css/app.css anatomy2.bin anatomy2.json; do
   [ -s "$out/$f" ] || { echo "::error::Missing or empty: $f"; exit 1; }
 done
 # Cloudflare Pages refuses files over 25 MiB.

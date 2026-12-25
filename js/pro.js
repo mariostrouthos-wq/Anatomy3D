@@ -31,7 +31,7 @@ const wipe=()=>db('readwrite',s=>s.clear()).catch(()=>{});
 const put=(a,b)=>{ if(a&&b) Object.assign(a,b); };
 function apply(){ const d=O&&PACK[O.lang]&&PACK[O.lang].d; if(!d||!O.isPro()) return;
   if(window.RHB_TX) put(RHB_TX.p,d.rhb); if(window.STX) put(STX.t,d.stx); if(window.REF_TX) put(REF_TX.E,d.ref);
-  if(window.CLX) put(CLX[O.lang],d.clx); if(PROC.cln) ['P','C','O','A'].forEach(k=>put(PROC.cln[k],d.cln[k]));
+  if(window.CLX) put(CLX[O.lang],d.clx); if(PROC.cln) ['P','O','A'].forEach(k=>put(PROC.cln[k],d.cln[k]));
   if(window.RHB_YT) put(RHB_YT,d.yt); if(window.RHB_VM) put(RHB_VM,d.vm); }
 
 // ---- λήψη ----

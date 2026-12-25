@@ -17,7 +17,7 @@ self.onmessage = async e => {
       const sub = new Uint32Array(c); for (let i = 0; i < c; i++) sub[i] = idx[s + i] - a;
       // μικρά κομμάτια μένουν όπως είναι (δεν κερδίζουμε τίποτα και κρατάμε τη μορφή τους)
       let out = sub;
-      if (c >= 300) { const r = MeshoptSimplifier.simplify(sub, pos.subarray(3 * a, 3 * (b + 1)), 3, 0, err, flags); if (r[0].length >= 3) out = r[0]; }
+      if (c >= 300 && !(err.length && err[g] === 0)) { const r = MeshoptSimplifier.simplify(sub, pos.subarray(3 * a, 3 * (b + 1)), 3, 0, err.length ? err[g] : err, err.length && err[g] > 0.0002 ? ['ErrorAbsolute'] : flags); if (r[0].length >= 3) out = r[0]; }
       const o = new Uint32Array(out.length); for (let i = 0; i < out.length; i++) o[i] = out[i] + a;
       R[2 * g] = tot; R[2 * g + 1] = o.length; tot += o.length; parts.push(o);
     }

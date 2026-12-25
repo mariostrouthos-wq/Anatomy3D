@@ -29,15 +29,16 @@ const cln = lit('js/clinic.js', /const FREE=(\{[^}]*\});/);
 const FREE = {
   rhb: new Set(lit('js/app.js', /freeRhb:new Set\((\[[^\]]*\])\)/)), stx: new Set(lit('js/app.js', /freeTst:new Set\((\[[^\]]*\])\)/)),
   clx: new Set(lit('js/app.js', /freeClx:new Set\((\[[^\]]*\])\)/)), ref: new Set(lit('js/ref.js', /const FREE=new Set\((\[[^\]]*\])\);/)),
-  P: new Set(cln.prob), C: new Set(cln.mcase), O: new Set(cln.osce), A: new Set(cln.appr) };
+  P: new Set(cln.prob), O: new Set(cln.osce), A: new Set(cln.appr) };
 
+// The cases (clinic, C) stay public: one of them is free every day, so everyone gets all of them in turn.
 // ---- the stubs: only what the lists and the search show ----
 const STUB = {
-  rhb: p => ({ t: p.t, s: '', ph: p.ph.map(() => ['', '', '', [], '', '']), x: 1 }),   // title and number of phases
+  rhb: p => ({ t: p.t, s: '', ph: p.ph.map(f => [f[0], f[1], '', f[3].map(() => ''), '', '']), x: 1 }), // title, names of the phases, number of exercises (the Pro screen shows them)
   stx: t => [t[0], t[1]],                                                               // name, what it is for
   clx: () => [], ref: e => [e[0]],
   P: p => ({ rf: p.rf, c: Object.fromEntries(Object.entries(p.c).slice(0, 3).map(([k, c]) => [k, [c[0]]])), x: 1 }), // the red flags are free for everyone
-  C: c => [c[0]], O: o => ({ g: o.g.map(g => ['', g[1].map(() => '')]), x: 1 }), A: a => ({ t: a.t, use: a.use, x: 1 }) };
+  O: o => ({ task: o.task, g: o.g.map(g => ['', g[1].map(() => '')]), x: 1 }), A: a => ({ t: a.t, use: a.use, x: 1 }) };
 
 const sources = {}; // the same file is read once
 const load = f => sources[f] ||= run(f);
@@ -53,7 +54,7 @@ function pack(l) {
   const d = {
     rhb: only({ ...el.rhb, ...en.rhb, ...t.rhb }, paid('rhb')), yt: only(YT, paid('rhb')), vm: only(VM, paid('rhb')),
     stx: only(t.stx, paid('stx')), clx: Object.fromEntries(Object.keys(t.clx).filter(paid('clx')).map(k => [k, cx(k)])),
-    cln: Object.fromEntries(['P', 'C', 'O', 'A'].map(k => [k, only(c[k], paid(k))])), ref: only({ ...en.ref, ...t.ref }, paid('ref')) };
+    cln: Object.fromEntries(['P', 'O', 'A'].map(k => [k, only(c[k], paid(k))])), ref: only({ ...en.ref, ...t.ref }, paid('ref')) };
   for (const [k, o] of Object.entries({ ...d, ...d.cln, cln: {}, yt: {}, vm: {} })) for (const [id, v] of Object.entries(o)) if (!v || stub(v)) die(`${l}: ${k} ${id} looks like a stub in the sources`);
   return d;
 }
@@ -77,7 +78,7 @@ if (mode === 'packs') {
     put(`js/clinical/${l}.js`, `(window.CLX=window.CLX||{})[${js(l)}]=${js(Object.fromEntries(Object.keys(C).map(k => [k, FREE.clx.has(k) ? alias(C)(k) : []])))};`);
     // a language may have only some of the clinic texts (the rest come from English): the stub is made from the complete one
     const full = l === 'el' || l === 'en' ? N : merge(load('clinic/en.js').CLN_TX, N);
-    put(`clinic/${l}.js`, `window.CLN_TX=${js({ ...N, ...Object.fromEntries(['P', 'C', 'O', 'A'].map(k => [k, cut(full[k], k)])) })};`);
+    put(`clinic/${l}.js`, `window.CLN_TX=${js({ ...N, ...Object.fromEntries(['P', 'O', 'A'].map(k => [k, cut(full[k], k)])) })};`);
     put(`ref/${l}.js`, `window.REF_TX=${js({ ...F, E: cut(F.E || {}, 'ref') })};`);
   }
   put('rehab/yt.js', `window.RHB_YT=${js(only(YT, id => FREE.rhb.has(id)))};`);
@@ -93,7 +94,7 @@ if (mode === 'packs') {
   for (const l of LANGS) { const t = text(l); // sentences that a free item or the interface also has, or that a stub shows on purpose
     strings([{ ...load(`rehab/${l}.js`).RHB_TX, p: 0 }, { ...load(`tests/${l}.js`).STX, t: 0 }, t.cln.ui, { ...load(`ref/${l}.js`).REF_TX, E: 0 }], x => free.add(x));
     for (const k of ['rhb', 'stx', 'clx', 'ref']) for (const [id, v] of Object.entries(t[k])) strings(FREE[k].has(id) ? v : STUB[k](v), x => free.add(x));
-    for (const k of ['P', 'C', 'O', 'A']) for (const [id, v] of Object.entries(t.cln[k] || {})) strings(FREE[k].has(id) ? v : STUB[k]({ rf: [], c: {}, g: [], ...v }), x => free.add(x)); }
+    for (const k of ['P', 'O', 'A']) for (const [id, v] of Object.entries(t.cln[k] || {})) strings(FREE[k].has(id) ? v : STUB[k]({ rf: [], c: {}, g: [], ...v }), x => free.add(x)); }
   // 40-character windows of every public file, in a set: a search for each of the ~200.000 sentences would take minutes
   const W = 40, paid = new Map();
   for (const l of LANGS) strings(JSON.parse(packs[l]), x => { if (x.length >= W && !free.has(x)) paid.set(js(x).slice(1, 1 + W), x); });

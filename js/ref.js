@@ -51,7 +51,7 @@ function show(id){ const r=R(); if(!r){ setTimeout(()=>show(id),300); return; }
   const el=document.getElementById('detail'); if(!el) return;
   if(!window.REF_TX||!window.REF_META||!REF_TX.ui.h){ el.innerHTML=`<div class="ref"><p class="sysn">…</p></div>`; load().then(()=>{ if((ON&&ON.id===id)||/^#ref/.test(location.hash)) show(id); }).catch(()=>{ el.innerHTML=`<div class="ref"><p class="sysn">⚠️</p></div>`; }); return; }
   if(id&&!BY()[id]) id=null;
-  if(id&&locked(id)){ r.paywall('ref'); return; }
+  if(id&&locked(id)){ r.paywall('ref',{t:nameOf(id),h:'ref='+id,from:'ref'}); return; }
   // ετικέτες για ρίζες/τεστ/πρωτόκολλα φορτώνονται στο παρασκήνιο
   if(!window.STX&&!S.stl){ S.stl=1; r.stLoad(()=>{ if(ON&&ON.id===id) show(id); }); }
   if(!window.RHB_TX&&!S.rhl){ S.rhl=1; r.rhbLoad(()=>{ if(ON&&ON.id===id) show(id); }); }

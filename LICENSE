@@ -28,6 +28,8 @@ their own licences, and their attributions must be kept):
   STL conversion by K. M. Moerman (https://github.com/Kevin-Mattheus-Moerman/BodyParts3D),
   simplified and aligned to this model. Intervertebral discs rebuilt to fill
   the space between the vertebral endplates (tools/hdbones).
+  Higher-detail muscles (2026-12): BodyParts3D release 3.0 (20110915) meshes,
+  same STL conversion, simplified and fitted to this model (tools/hdmuscles).
 - Human Reference Atlas 3D Reference Organs, HuBMAP, CC BY 4.0
   (female organs), and MakeHuman skin, CC0, both via open-anatomy-3d
   (https://github.com/MervinR07/open-anatomy-3d, CC BY 4.0), adapted
