@@ -788,6 +788,12 @@ const oiHtml=info=>{ const oi=oiT(info); return oi?` · <span class="oi o">${tx(
 // Χωρίς αυτό, η άκρη ενός μυός δένεται με την περιοχή του σώματος όπου βρίσκεται (π.χ. ο τένοντας του τρικεφάλου με τον βραχίονα)
 // και δεν «τυλίγεται» γύρω από την άρθρωση. Εδώ οι κορυφές κοντά στην κατάφυση πηγαίνουν σταδιακά στο οστό κατάφυσης (π.χ. ωλένη),
 // και κοντά στην έκφυση στο οστό έκφυσης.
+// Τένοντες με γνωστό μήκος (κλάσμα του μήκους του μυός: στην έκφυση, στην κατάφυση), για μύες που το πλέγμα δεν τους ξεχωρίζει από το πάχος
+const TFRAC=[[/^Δικέφαλος βραχιόνιος – μακρά/,0.2,0.11],[/^Δικέφαλος βραχιόνιος/,0.1,0.11],[/^Ορθός μηριαίος$/,0.07,0.13],[/^Μέσος πλατύς$/,0,0.12],[/^(Έξω|Έσω) πλατύς$/,0,0.06],[/^Ημιυμενώδης$/,0.24,0.07],[/^Ημιτενοντώδης$/,0,0.3],[/^Ισχνός$/,0,0.2],[/^Ραπτικός$/,0,0.05],
+ [/^Δικέφαλος μηριαίος – μακρά/,0.05,0.16],[/^Δικέφαλος μηριαίος/,0,0.12],[/^Γαστροκνήμιος/,0.05,0.09],[/^Υποκνημίδιος$/,0,0.08],[/^Υπερακάνθιος$/,0,0.2],[/^Υπακάνθιος$|^Υποπλάτιος$/,0,0.16],[/^Ελάσσων στρογγύλος$/,0,0.16],[/^Μείζων στρογγύλος$/,0,0.08],[/^Τρικέφαλος βραχιόνιος – μακρά/,0.07,0.15],[/^Τρικέφαλος βραχιόνιος/,0,0.13],
+ [/^Βραχιόνιος$/,0,0.13],[/^Κορακοβραχιόνιος$/,0.08,0],[/^Δελτοειδής/,0,0.07],[/^(Μέσος|Μικρός) γλουτιαίος$/,0,0.12],[/^Μακρός προσαγωγός$/,0.09,0],[/^Μείζων ψοΐτης$|^Λαγόνιος$/,0,0.09],[/^Ιγνυακός$/,0.14,0],[/^Απιοειδής$/,0,0.22],[/^Στρογγύλος πρηνιστής – βραχ/,0,0.12],
+ [/^Βραχιονοκερκιδικός$/,0,0.36],[/^Κερκιδικός καμπτήρας/,0,0.42],[/^Ωλένιος καμπτήρας/,0,0.2],[/^Βραχύς κερκιδικός εκτείνων/,0,0.4],[/^Μακρός κερκιδικός εκτείνων/,0,0.48],[/^Ωλένιος εκτείνων/,0,0.26],[/σκωληκοειδής/,0,0.18]];
+function tendFrac(p){ const T=p.tf; if(!T) return; const mp=MU.geo.attributes.position; for(let v=p.v0;v<p.v0+p.vn;v++){ const t=((mp.getX(v)-T.A.x)*T.X.x+(mp.getY(v)-T.A.y)*T.X.y+(mp.getZ(v)-T.A.z)*T.X.z)/T.len, i=T.B?1-t:t, a=T.i?sst(T.i*1.3,T.i*0.7,i):0, b=T.o?sst(T.o*1.3,T.o*0.7,1-i):0, w=Math.max(a,b); if(w>TEND[v]){ TEND[v]=w; TEND_END[v]=a>=b?1:-1; } } }
 const TEND=new Float32Array(MU.geo.attributes.position.count), TEND_END=new Int8Array(MU.geo.attributes.position.count);
 { const mp=MU.geo.attributes.position, bp=BN.geo.attributes.position, bsi=BN.geo.attributes.skinIndex, msi=MU.geo.attributes.skinIndex, msw=MU.geo.attributes.skinWeight;
   const q=new THREE.Vector3(), A=new THREE.Vector3(), B=new THREE.Vector3(), C=new THREE.Vector3(), AX=new THREE.Vector3();
@@ -805,7 +811,7 @@ const TEND=new Float32Array(MU.geo.attributes.position.count), TEND_END=new Int8
       const len=A.distanceTo(B); if(len<0.03) return; AX.copy(B).sub(A).normalize();
       // ποια άκρη είναι η κατάφυση
       const iA=reI&&nearBone(reI,A,p.sg), iB=reI&&nearBone(reI,B,p.sg), oA=reO&&nearBone(reO,A,p.sg), oB=reO&&nearBone(reO,B,p.sg);
-      let insAtB; if(iA&&iB) insAtB=iB.d<iA.d; else if(oA&&oB) insAtB=oA.d<oB.d; else return; mi.insB=insAtB;
+      let insAtB; if(iA&&iB) insAtB=iB.d<iA.d; else if(oA&&oB) insAtB=oA.d<oB.d; else return; mi.insB=insAtB; { const f=TFRAC.find(q=>q[0].test(info.name)); if(f) mi.tf={A:A.clone(),X:AX.clone(),len,B:insAtB,o:f[1],i:f[2]}; }
       const ins=insAtB?iB:iA, org=insAtB?oA:oB;
       // τένοντες: λεπτά τμήματα στις άκρες του μυός (ακτίνα διατομής < ~30% της κοιλίας)
       if(len>0.06&&!/rectus$|oblique$|levator palpebrae|crico|aryt|vocalis|pharyng|platysma|glossus|veli|uvul|pectoralis|trapezius|serratus|intercostal|rhomboid|subclavius|levatores|transversus|external oblique|diaphragm|splenius|semispinalis|longissimus|iliocostalis|spinalis|multifid|rotator|interspinal|intertransvers|scalenus|longus colli|hyoid|digastric/i.test(mi.name)){
@@ -821,6 +827,7 @@ const TEND=new Float32Array(MU.geo.attributes.position.count), TEND_END=new Int8
           for(let v=mi.v0;v<mi.v0+mi.vn;v++){ const tt=tv[v-mi.v0], x=tt*NB-0.5, b0=Math.max(0,Math.min(NB-1,Math.floor(x))), b1=Math.min(NB-1,b0+1), u=Math.min(1,Math.max(0,x-b0)); const w=tb[b0]*(1-u)+tb[b1]*u;
             if(w>0.02){ TEND[v]=w; TEND_END[v]=((tt>0.5)===insAtB)?1:-1; } } }
       }
+      tendFrac(mi);
       const ends=[]; if(ins&&ins.d<0.05) ends.push([insAtB?1:0, ins.seg]); if(org&&org.d<0.05) ends.push([insAtB?0:1, org.seg]);
       if(!ends.length) return;
       for(let v=mi.v0;v<mi.v0+mi.vn;v++){ q.fromBufferAttribute(mp,v); const t=q.clone().sub(A).dot(AX)/len;
@@ -912,14 +919,15 @@ float dNoise2(vec2 x){ vec2 i=floor(x), f=fract(x); f=f*f*(3.0-2.0*f); return mi
       vec3 fS2=vec3(0.8*fS.x-0.6*fS.y,0.6*fS.x+0.8*fS.y,fS.z*1.7)*2.6+vec3(7.1,3.3,0.37);
       float fH=(fNoise(fS)*0.7+fNoise(fS+vec3(0.0,0.0,0.5))*0.3)*0.6+(fNoise(fS2)-0.5)*0.4*fAA2+0.2*(1.0-fAA2);
       // αυλάκια ανάμεσα στις δέσμες: σκοτεινές λεπτές γραμμές (περιμύιο)
-      float fGr=smoothstep(0.32,0.1,fNoise(fS*vec3(0.5,0.5,0.35)+vec3(3.7,1.1,0.0)))*(1.0-smoothstep(0.25,0.6,length(fwidth(fS))));
+      float jB=fNoise(fS*vec3(0.5,0.5,0.25)+vec3(3.7,1.1,0.0)); // θόρυβος δεσμών: και για τα αυλάκια και για τη μυοτενόντια ένωση
+      float fGr=smoothstep(0.32,0.1,jB)*(1.0-smoothstep(0.25,0.6,length(fwidth(fS))));
       float fLo=dNoise(vRest*38.0);
       float fTone=mix(1.0,(0.74+0.46*fH)*(1.0-0.28*fGr),fAA*detK)*mix(1.0,0.9+0.2*fLo,detK);
       `+(m===musFace?`// οι ίνες του μυός «μπαίνουν» απαλά μέσα στον τένοντα και στην άκρη
       fTone*=mix(1.0,0.72+0.56*fNoise(fS2*vec3(1.9,1.9,0.8)),fAA2*detK); float fSoft=(fH-0.5)*fAA; tdW=clamp(vTend*vTend*(3.0-2.0*vTend)+fSoft*1.1*vTend*(1.0-vTend)*2.0,0.0,1.0)*tendK;
       diffuseColor.a*=smoothstep(0.02,0.95,vEdg.x+fSoft*0.7*(1.0-vEdg.x));
       `:`// μυοτενόντια ένωση: δέσμες τένοντα και μυός μπαίνουν η μία μέσα στην άλλη
-      { float jB=fNoise(fS*vec3(0.42,0.42,0.16)+vec3(1.3,8.1,0.0)); tdW=smoothstep(0.16,0.58,(vTend+((jB-0.5)*1.0+(fH-0.5)*0.12*fAA)*vTend*(1.0-vTend)*3.2*detK)*tendK); }
+      { tdW=smoothstep(0.16,0.58,(vTend+((jB-0.5)*1.0+(fH-0.5)*0.12*fAA)*vTend*(1.0-vTend)*3.2*detK)*tendK); }
       `)+`
       diffuseColor.rgb*=mix(fTone,1.0,tdW*0.75);
       `+(ACT?`// μυς σε σύσπαση: πορτοκαλί στις άκρες, κίτρινο στην κοιλία
@@ -986,7 +994,7 @@ const AO_F='#include <aomap_fragment>\n { float aoF=clamp(vAo,0.0,1.0); aoF=pow(
   fill('mus',MU,AO_MU); fill('bone',BN,AO_BN);
   // τρίτο κανάλι: πού ο μυς είναι τένοντας (από το πάχος του πλέγματος), για τους μύες με μακριούς τένοντες σε πήχη και κνήμη
   if(raw.length===META.nv*3){ const T=raw.subarray(META.nv*2); MU.info.forEach(f=>{ const i=f.src!=null?f.src:f.mir; if(i==null) return; const o=META.parts[i][3], at=k=>T[o+(f.perm?f.perm[k]:k)]; let any=0; for(let k=0;k<f.vn;k++) any|=at(k); if(!any) return;
-      for(let k=0;k<f.vn;k++){ const v=f.v0+k; TEND[v]=at(k)/252; TEND_END[v]=TEND[v]>0.02?((FDIR[4*v+3]>63)===(f.insB!==false)?1:-1):0; } }); MU.geo.attributes.tend.needsUpdate=true; }
+      for(let k=0;k<f.vn;k++){ const v=f.v0+k; TEND[v]=at(k)/252; TEND_END[v]=TEND[v]>0.02?((FDIR[4*v+3]>63)===(f.insB!==false)?1:-1):0; } tendFrac(f); }); MU.geo.attributes.tend.needsUpdate=true; }
   window.v3dWake&&window.v3dWake(); }catch(e){ console.warn('ao',e); } })();
 // Ονόματα τενόντων (Moore, Gray's): [κανόνας για το όνομα του μυός, άκρη (1 κατάφυση, -1 έκφυση, 0 και οι δύο), όνομα]
 const TNAME=[
@@ -3986,6 +3994,8 @@ function lodStart(){ if(LODS.length||typeof Worker==='undefined') return; let w;
   const f32=a=>a&&a.array instanceof Float32Array&&a.itemSize===3&&!a.isInterleavedBufferAttribute;
   if(!f32(BN.geo.attributes.position)||!f32(MU.geo.attributes.position)) { w.terminate(); return; }
   const U=a=>a instanceof Uint32Array?a:Uint32Array.from(a), mg=new Uint32Array(MU.info.length*2); MU.info.forEach((g,i)=>{ mg[2*i]=g.i0; mg[2*i+1]=g.in; });
+  // λεπτά σχηματικά φύλλα (πρόσωπο κ.ά.): 0,1 mm για να μην τα διαπερνά το οστό· κλειστά πλέγματα: 0,35 mm, κάτω από μισό pixel στην απόσταση που μπαίνει το LOD· 0 = μένει ως έχει (οι τενόντιες εγγραφές του ορθού θα χάνονταν)
+  const lodErr=Float32Array.from(MU.info,g=>g.name==='Ορθός κοιλιακός'?0:g.src!=null&&g.vn>150&&!/intercostal|diaphragm/i.test(g.name)?0.00035:0.0001);
   let left=2; w.onerror=()=>w.terminate();
   w.onmessage=e=>{ const d=e.data; if(--left<=0) w.terminate(); if(d.error){ console.warn('LOD',d.error); return; }
     const lod=new THREE.BufferAttribute(d.idx,1);
@@ -3996,7 +4006,7 @@ function lodStart(){ if(LODS.length||typeof Worker==='undefined') return; let w;
     else { const rg=RGEO[0]; LODM={lod,I0:d.idx.slice(),R:d.ranges}; rg.userData.lodR=d.ranges; LODS.push({rg,full:MU.geo.index,lod}); if(peel||(MHID&&MHID.size)) applyPeel(); }
     if(lodOn){ lodOn=false; lodSet(true); } wake(); };
   w.postMessage({id:'bone',pos:BN.geo.attributes.position.array,idx:U(BN.geo.index.array),groups:null,err:0.0005,permissive:false});
-  w.postMessage({id:'mus',pos:MU.geo.attributes.position.array,idx:IDX0,groups:mg,err:0.0001,permissive:true}); }
+  w.postMessage({id:'mus',pos:MU.geo.attributes.position.array,idx:IDX0,groups:mg,err:lodErr,permissive:true}); }
 setTimeout(lodStart,1200);
 const TANF=Math.tan(camera.fov*Math.PI/360);
 renderer.setAnimationLoop(()=>{ const now=performance.now();
