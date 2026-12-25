@@ -1,0 +1,1 @@
+import fs from 'fs';import zlib from 'zlib'; const [,,src,dst]=process.argv; const a=zlib.gunzipSync(fs.readFileSync(src)),t=fs.readFileSync('tend.raw'); const n=t.length; fs.writeFileSync(dst,zlib.gzipSync(Buffer.concat([a.subarray(0,2*n),t]),{level:9})); console.log(fs.statSync(dst).size);
