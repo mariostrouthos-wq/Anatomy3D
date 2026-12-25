@@ -137,11 +137,17 @@ async function askClaude(q, lang, env, client) {
   return parseReply(msg);
 }
 
-async function handleAsk(req, env, client) {
-  const kv = env.KV, raw = int(req.headers.get('content-length'), 0) > MAX_BODY ? null : await req.text();
+// Το JSON του αιτήματος, ή η απάντηση λάθους
+async function readBody(req) {
+  const raw = int(req.headers.get('content-length'), 0) > MAX_BODY ? null : await req.text();
   if (raw == null || raw.length > MAX_BODY) return J({ error: 'bad' }, 413);
   let body; try { body = JSON.parse(raw); } catch (e) { /* βλ. κάτω */ }
-  if (!body || typeof body !== 'object') return J({ error: 'bad' }, 400);
+  return body && typeof body === 'object' ? body : J({ error: 'bad' }, 400);
+}
+
+async function handleAsk(req, env, client) {
+  const kv = env.KV, body = await readBody(req);
+  if (body instanceof Response) return body;
   const q = String(body.q || '').trim().slice(0, 500), lang = Object.hasOwn(LANG_NAMES, body.lang) ? body.lang : 'en';
   const device = String(body.device || '').replace(/[^a-zA-Z0-9-]/g, '').slice(0, 40);
   if (q.length < 4 || !device) return J({ error: 'bad' }, 400);
@@ -182,6 +188,28 @@ async function handleAsk(req, env, client) {
   return J({ ...item, left: Math.max(0, lim - Math.max(...got.n.slice(0, mine.length))), limit: lim });
 }
 
+/* Τα κείμενα Pro της εφαρμογής: POST /pro {lang, have, rcId+os ή web} → ολόκληρο το πακέτο της γλώσσας, μόνο με επιβεβαιωμένη συνδρομή.
+ * Η εφαρμογή το κρατά στη συσκευή και δουλεύει χωρίς ίντερνετ. have = η έκδοση που έχει ήδη: αν είναι η ίδια, απαντά {same:true}.
+ * Τα πακέτα τα φτιάχνει το tools/site/split-pro.mjs σε κάθε δημοσίευση (wrangler.toml, [build]) και τα διαβάζει μόνο ο κώδικας εδώ
+ * (run_worker_first: κανένα αρχείο δεν ανοίγει με τη διεύθυνσή του). */
+async function handlePro(req, env) {
+  const NO = { 'cache-control': 'no-store' }, body = await readBody(req);
+  if (body instanceof Response) return body;
+  if (!env.PACKS || !Object.hasOwn(LANG_NAMES, body.lang)) return J({ error: 'bad' }, 400, NO);
+  const D = day(), DAY = 2 * 86400;
+  if (!(await limits(env, { op: 'take', items: [{ k: `pt:${D}:${await ipKey(req, env)}`, max: int(env.PACK_IP_DAILY, 200), ttl: DAY }] })).ok) return J({ error: 'busy' }, 429, NO);
+  // Με απόδειξη και υπηρεσία που δεν απαντά, το who() λέει «claim»: δεν δίνουμε το πακέτο, αλλά ούτε λέμε «δεν έχεις συνδρομή»
+  const w = await who({ rcId: body.rcId, os: body.os, web: body.web, pro: !!(body.rcId || body.web) }, req, env);
+  if (w.tier === 'free') return J({ error: 'pro' }, 403, NO);
+  if (w.tier !== 'pro') return J({ error: 'busy' }, 503, NO);
+  const file = f => env.PACKS.fetch('https://packs/' + f);
+  if (body.have) { const v = await file('v.json'); if (v.ok && (await v.json()).v === body.have) return J({ same: true }, 200, NO); }
+  if (!(await limits(env, { op: 'take', items: [{ k: `pack:${D}:${w.id}`, max: int(env.PACK_DAILY, 40), ttl: DAY }] })).ok) return J({ error: 'busy' }, 429, NO); // μία συνδρομή που μοιράστηκε σε πολλούς
+  const r = await file(body.lang + '.json');
+  if (!r.ok) { console.error('pack', body.lang, r.status); return J({ error: 'server' }, 500, NO); }
+  return new Response(r.body, { headers: { 'content-type': 'application/json; charset=utf-8', 'x-content-type-options': 'nosniff', ...NO } });
+}
+
 async function listPrefix(kv, prefix, max = 500) {
   const out = []; let cursor;
   do { const r = await kv.list({ prefix, cursor, limit: 1000 }); for (const k of r.keys) { const v = await kv.get(k.name, 'json'); if (v) out.push(v); if (out.length >= max) return out; } cursor = r.list_complete ? null : r.cursor; } while (cursor);
@@ -210,7 +238,7 @@ async function handle(req, env, client) {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: c });
   const withC = r => { Object.entries(c).forEach(([k, v]) => r.headers.set(k, v)); return r; };
 
-  if (p === '/ask' && req.method === 'POST') { if (!c['access-control-allow-origin'] && req.headers.get('origin')) return J({ error: 'origin' }, 403); return withC(await handleAsk(req, env, client)); }
+  if ((p === '/ask' || p === '/pro') && req.method === 'POST') { if (!c['access-control-allow-origin'] && req.headers.get('origin')) return J({ error: 'origin' }, 403); return withC(await (p === '/pro' ? handlePro(req, env) : handleAsk(req, env, client))); }
   if (p === '/approved' && req.method === 'GET') {
     const lang = url.searchParams.get('lang'), a = await approved(env);
     return withC(J(lang ? a.filter(x => x.lang === lang) : a, 200, { 'cache-control': 'public, max-age=600' }));

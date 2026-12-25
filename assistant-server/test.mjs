@@ -12,9 +12,10 @@ const SITE = 'https://anatomy3d-ultimate.pages.dev', TOKEN = 'web-token-01234567
 function setup(vars = {}, pay = () => Response.json({ until: FUTURE })) {
   const db = new DatabaseSync(':memory:'), kv = new Map();
   const obj = new Limits({ storage: { sql: { exec: (q, ...a) => { const s = db.prepare(q); return /^SELECT/.test(q) ? s.all(...a) : (s.run(...a), []); } } } });
-  const calls = { ai: 0, pay: [], list: 0 };
+  const calls = { ai: 0, pay: [], list: 0, packs: [] };
   const env = { ADMIN_TOKEN: 'correct horse', PRO_MONTHLY: '30', FREE_MONTHLY: '0', IP_DAILY: '10', CLAIM_DAILY: '5', GLOBAL_DAILY: '30', ALLOWED_ORIGINS: SITE, SITE, PAY_HOST: 'pay.test', RC_APPLE: 'appl_x', RC_GOOGLE: 'goog_x', ...vars,
     LIMITS: { idFromName: n => n, get: () => ({ fetch: (u, i) => obj.fetch(new Request(u, i)) }) },
+    PACKS: { fetch: async u => { calls.packs.push(u); return u.endsWith('/v.json') ? Response.json({ v: 'v1' }) : Response.json({ v: 'v1', d: { secret: 1 } }); } },
     PAY: { fetch: async (u, i) => { calls.pay.push([u, i.headers.authorization]); return pay(i); } },
     KV: { get: async (k, t) => { const v = kv.get(k); return v === undefined ? null : t === 'json' ? JSON.parse(v) : v; }, put: async (k, v) => { kv.set(k, v); }, delete: async k => { kv.delete(k); },
       list: async ({ prefix }) => { calls.list++; return { keys: [...kv.keys()].filter(k => k.startsWith(prefix)).map(name => ({ name })), list_complete: true }; } } };
@@ -23,7 +24,8 @@ function setup(vars = {}, pay = () => Response.json({ until: FUTURE })) {
   let n = 0;
   const ask = async (b = {}, ip = '1.2.3.4') => { const r = await handle(new Request('https://a.test/ask', { method: 'POST', headers: { origin: SITE, 'cf-connecting-ip': ip }, body: JSON.stringify({ q: 'question number ' + (++n), lang: 'en', device: 'dev-1', ...b }) }), env, client); return { s: r.status, ...(await r.json()) }; };
   const get = (path, h = {}, init = {}) => handle(new Request('https://a.test' + path, { headers: h, ...init }), env, client);
-  return { env, kv, calls, ask, get, setReply: f => { reply = f; } };
+  const pack = async (b = {}, ip = '1.2.3.4') => { const r = await handle(new Request('https://a.test/pro', { method: 'POST', headers: { origin: SITE, 'cf-connecting-ip': ip }, body: JSON.stringify({ lang: 'en', ...b }) }), env, client); return { s: r.status, cache: r.headers.get('cache-control'), ...(await r.json()) }; };
+  return { env, kv, calls, ask, pack, get, setReply: f => { reply = f; } };
 }
 const rc = f => { const old = globalThis.fetch, seen = []; globalThis.fetch = async (u, i) => { seen.push([String(u), i.headers.authorization]); return f(); }; return { seen, off: () => { globalThis.fetch = old; } }; };
 const sub = exp => Response.json({ subscriber: { original_app_user_id: '$RCAnonymousID:abc', entitlements: { pro: { expires_date: exp } } } });
@@ -85,4 +87,26 @@ test('admin: wrong passwords are limited, approving publishes without listing th
 test('other websites are refused and the review page is locked down', async () => {
   const t = setup(); const r = await handle(new Request('https://a.test/ask', { method: 'POST', headers: { origin: 'https://evil.example' }, body: '{}' }), t.env); assert.equal(r.status, 403);
   assert.match((await t.get('/review')).headers.get('content-security-policy'), /default-src 'none'/);
+});
+test('Pro content: only a verified subscriber gets it, and it is never cached on the way', async () => {
+  const t = setup(), r = await t.pack({ web: TOKEN }); assert.equal(r.s, 200); assert.deepEqual(r.d, { secret: 1 }); assert.equal(r.cache, 'no-store'); assert.deepEqual(t.calls.packs, ['https://packs/en.json']);
+  for (const b of [{}, { pro: true }]) assert.equal((await t.pack(b)).s, 403);
+  for (const b of [{ rcId: 5 }, { web: 'short', pro: true }]) assert.equal((await t.pack(b)).d, undefined);
+  for (const pay of [() => Response.json({ until: 1 }), () => new Response(null, { status: 401 })]) assert.equal((await setup({}, pay).pack({ web: TOKEN, pro: true })).s, 403);
+  assert.equal(t.calls.packs.length, 1);
+  const m = rc(() => sub(new Date(FUTURE).toISOString())); try { assert.equal((await t.pack({ rcId: '$RCAnonymousID:abc', os: 'ios' })).s, 200); } finally { m.off(); }
+  const x = rc(() => sub('2020-01-01T00:00:00Z')); try { assert.equal((await t.pack({ rcId: '$RCAnonymousID:abc', os: 'ios' })).s, 403); } finally { x.off(); }
+});
+test('Pro content: if the subscription cannot be checked, "try later" and not "no subscription"', async () => {
+  const t = setup({}, () => new Response(null, { status: 500 })); assert.equal((await t.pack({ web: TOKEN })).s, 503); assert.equal(t.calls.packs.length, 0);
+});
+test('Pro content: same version is not sent again, unknown languages and other sites are refused, no file has a public address', async () => {
+  const t = setup(); assert.equal((await t.pack({ web: TOKEN, have: 'v1' })).same, true); assert.deepEqual((await t.pack({ web: TOKEN, have: 'v0' })).d, { secret: 1 });
+  for (const lang of ['xx', '../v', '__proto__', undefined]) assert.equal((await t.pack({ web: TOKEN, lang })).s, 400);
+  assert.equal((await t.get('/pro', {}, { method: 'POST', headers: { origin: 'https://evil.test' }, body: '{}' })).status, 403);
+  for (const p of ['/en.json', '/v.json', '/pro', '/pro/en.json', '/.pro/en.json']) assert.equal((await t.get(p)).status, 404);
+});
+test('Pro content: a subscription shared with many people runs out for the day', async () => {
+  const t = setup({ PACK_DAILY: '3' }); for (let i = 0; i < 3; i++) assert.equal((await t.pack({ web: TOKEN }, '1.1.1.' + i)).s, 200); assert.equal((await t.pack({ web: TOKEN }, '1.1.1.9')).s, 429); assert.equal((await t.pack({ web: TOKEN, have: 'v1' })).same, true);
+  const u = setup({ PACK_IP_DAILY: '2' }); await u.pack(); await u.pack(); assert.equal((await u.pack({ web: TOKEN })).s, 429);
 });

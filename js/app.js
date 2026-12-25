@@ -1532,8 +1532,8 @@ const ST_EN={"sharp": "Sharp-Purser test", "invsup": "Inverted supinator sign", 
 const stVid=id=>{ const n=(ST_EN[id]||stT(id)[0]).replace(/\s*\(.*?\)/g,'').split(' / ')[0]; return 'https://www.youtube.com/results?search_query='+encodeURIComponent(n+(/test|sign|rules/i.test(n)?'':' test')+' physiotherapy'); };
 const STBY=Object.fromEntries(STESTS.map(t=>[t[0],t])), ST_REG=['neck','head','sh','el','wr','lb','hip','kn','an'];
 var ST={id:'spur',reg:'all',q:''}, STX_OK=false;
-function stLoad(cb){ if(window.STX) return cb&&cb(); const s=document.createElement('script'); s.src='tests/'+LANG+'.js?v=6';
-  s.onload=()=>{ STX_OK=true; cb&&cb(); }; s.onerror=()=>{ if(LANG==='el') return; const e=document.createElement('script'); e.src='tests/el.js?v=6'; e.onload=()=>cb&&cb(); document.head.appendChild(e); }; document.head.appendChild(s); }
+function stLoad(cb0){ const cb=()=>PROC.then(()=>cb0&&cb0()); if(window.STX) return cb(); const s=document.createElement('script'); s.src='tests/'+LANG+'.js?v=7';
+  s.onload=()=>{ STX_OK=true; cb(); }; s.onerror=()=>{ if(LANG==='el') return; const e=document.createElement('script'); e.src='tests/el.js?v=7'; e.onload=cb; document.head.appendChild(e); }; document.head.appendChild(s); }
 const stT=id=>(window.STX&&STX.t[id])||[id,'','','',''];
 const stMus=pre=>MUSC.filter(i=>i.name.startsWith(pre));
 // ποια τεστ αφορούν έναν μυ, ένα νεύρο ή μια ρίζα (για τα κουμπιά στις κάρτες)
@@ -1582,6 +1582,7 @@ function stRender(){ const el=document.getElementById('detail'); if(LMODE!=='tes
    <div class="st-ev"><div class="lbl">${esc(tx('stEvH'))}</div>${stEv(t)}</div>
    ${T[4]?`<div class="note"><span class="lbl">${tx('lblNote')}</span>${esc(T[4])}</div>`:''}${stLinks(t)}${stRhb(t)}
    <p class="st-n">${esc(tx('stDisc'))}</p></div>`;
+  if(PROC.stub(T)) PROC.need(el.querySelector('.st-card'),()=>{ if(LMODE==='test') stRender(); });
   lesWire(el);
   el.querySelector('#stReg').onchange=e=>{ ST.reg=e.target.value; stRender(); };
   const q=el.querySelector('#stQ'); q.oninput=()=>{ ST.q=q.value; const p=q.selectionStart; stRender(); const n=document.getElementById('stQ'); if(n){ n.focus(); try{ n.setSelectionRange(p,p); }catch(e){} } };
@@ -1609,7 +1610,7 @@ const MSRC={'Μεσεγκάρσιοι θώρακα':['Gray’s','TA98 (IFAA)','E
  'Απαγωγός του 5ου μεταταρσίου (παραλλαγή)':['Nayyar 2010','Anatomy Atlases: Abductor ossis metatarsi quinti'],
  'Κερατοκρικοειδής (παραλλαγή)':['Maranillo 2009','TA98 (IFAA)']};
 function clxLoad(cb){ const C=window.CLX||{}; if(C[LANG]||clxLoad.fail) return cb&&cb(); (clxLoad.q=clxLoad.q||[]).push(cb); if(clxLoad.q.length>1) return;
-  const s=document.createElement('script'); s.src='js/clinical/'+LANG+'.js?v=3'; const fin=()=>{ const q=clxLoad.q; clxLoad.q=null; q.forEach(f=>f&&f()); };
+  const s=document.createElement('script'); s.src='js/clinical/'+LANG+'.js?v=4'; const fin=()=>PROC.then(()=>{ const q=clxLoad.q; clxLoad.q=null; q.forEach(f=>f&&f()); });
   s.onload=fin; s.onerror=()=>{ clxLoad.fail=1; fin(); }; document.head.appendChild(s); }
 const clxOf=info=>{ const C=window.CLX&&window.CLX[LANG]; let d=C&&C[info.name]; if(typeof d==='string') d=C[d]; return d||null; }; // τιμή-κείμενο = «ίδια με» άλλον μυ
 const clxLock=info=>{ try{ return !isPro()&&!PRO_CFG.freeClx.has(info.name); }catch(e){ return false; } };
@@ -1617,9 +1618,10 @@ function clxHtml(info){ const d=clxOf(info); if(!d) return ''; const F=tx('clxF'
   // μύες με δικές τους πηγές (MSRC): οι πηγές φαίνονται πάντα, και χωρίς Pro
   const own=MSRC[info.name], src=`<p class="clxs">${esc(own?tx('clxSrc').match(/^[^:：]*[:：]\s*/)[0]+own.join(' · '):tx('clxSrc'))}</p>`;
   if(clxLock(info)) return `<div class="clx"><button type="button" class="clxk">🔒 ${esc(tx('clxT'))}</button></div>${own?src:''}`;
+  if(PROC.stub(d)) return `<div class="clx"><button type="button" class="clxn" data-i="${MUSC.indexOf(info)}">⬇ ${esc(tx('clxT'))}</button></div>${own?src:''}`;
   return `<details class="clx"${clxOpen?' open':''}><summary>${esc(tx('clxT'))}</summary><dl>${d.map((v,i)=>v&&v!=='—'?`<dt>${esc(F[i]||'')}</dt><dd>${esc(v)}</dd>`:'').join('')}</dl>${own?'':src}</details>${own?src:''}`; }
 function clxLate(info){ if(window.CLX&&window.CLX[LANG]) return; clxLoad(()=>{ if(!nowEl.hidden&&+nowEl.dataset.idx===MUSC.indexOf(info)&&!nowTxt.querySelector('.clx')) nowTxt.insertAdjacentHTML('beforeend',clxHtml(info)); }); }
-nowTxt.addEventListener('click',e=>{ if(e.target.closest('.clxk')){ e.stopPropagation(); paywall('clx'); } else if(e.target.closest('.clx')) e.stopPropagation(); });
+nowTxt.addEventListener('click',e=>{ const w=e.target.closest('.clxn'); if(w){ e.stopPropagation(); const box=w.closest('.clx'), i=MUSC[w.dataset.i]; PROC.need(box,()=>{ clxOpen=true; box.outerHTML=clxHtml(i); }); } else if(e.target.closest('.clxk')){ e.stopPropagation(); paywall('clx'); } else if(e.target.closest('.clx')) e.stopPropagation(); });
 nowTxt.addEventListener('toggle',e=>{ if(e.target.classList&&e.target.classList.contains('clx')) clxOpen=e.target.open; },true);
 setTimeout(()=>clxLoad(),5000);
 const lesBtn=document.getElementById('lesBtn'); lesBtn.title=tx('pracTip');
@@ -2831,8 +2833,8 @@ function rhbYt(id,k,j){ const Y=window.RHB_YT, q=Y&&Y[id]&&Y[id][k]&&Y[id][k][j]
 // Εγκρίθηκαν 23/12/2026. Για να κλείσουν: false εδώ, και έξω τα δύο αρχεία από το s.html και το LATER του sw.js
 const RHB_VID=true;
 function rhbVk(id,k,j){ const m=window.RHB_VM; return window.RHB_VC&&window.clnVid&&m&&m[id]&&m[id][k]&&m[id][k][j]||''; }
-{ const sc=document.createElement('script'); sc.src='rehab/yt.js?v=8'; sc.async=true; sc.onload=()=>{ const b=document.getElementById('rhbP'); if(b&&!b.querySelector('.rhb-v')){ const a=document.querySelector('.rhb-ph [aria-selected=true]'); if(a) a.click(); } }; setTimeout(()=>{ (RHB_VID?['rehab/vid.js?v=1','rehab/vidmap.js?v=1']:[]).forEach(u=>{ const x=document.createElement('script'); x.src=u; x.async=false; document.head.appendChild(x); }); sc.async=false; document.head.appendChild(sc); },3000); }
-function rhbLoad(cb){ if(window.RHB_TX) return cb(); if(rhbLoading){ rhbLoading.push(cb); return; } rhbLoading=[cb]; const done=()=>{ const q=rhbLoading; rhbLoading=null; q.forEach(f=>f()); }; cb=done; const add=(l,fb)=>{ const sc=document.createElement('script'); sc.src='rehab/'+l+'.js?v=17'; sc.onload=()=>cb(); sc.onerror=()=>fb?fb():cb(); document.head.appendChild(sc); };
+{ const sc=document.createElement('script'); sc.src='rehab/yt.js?v=9'; sc.async=true; sc.onload=()=>{ PROC.apply(); const b=document.getElementById('rhbP'); if(b&&!b.querySelector('.rhb-v')){ const a=document.querySelector('.rhb-ph [aria-selected=true]'); if(a) a.click(); } }; setTimeout(()=>{ (RHB_VID?['rehab/vid.js?v=1','rehab/vidmap.js?v=2']:[]).forEach(u=>{ const x=document.createElement('script'); x.src=u; x.async=false; x.onload=PROC.apply; document.head.appendChild(x); }); sc.async=false; document.head.appendChild(sc); },3000); }
+function rhbLoad(cb){ if(window.RHB_TX) return cb(); if(rhbLoading){ rhbLoading.push(cb); return; } rhbLoading=[cb]; const done=()=>PROC.then(()=>{ const q=rhbLoading; rhbLoading=null; q.forEach(f=>f()); }); cb=done; const add=(l,fb)=>{ const sc=document.createElement('script'); sc.src='rehab/'+l+'.js?v=18'; sc.onload=()=>cb(); sc.onerror=()=>fb?fb():cb(); document.head.appendChild(sc); };
   const l=RHB_LANGS.includes(LANG)?LANG:'en';
   // Αν η γλώσσα δεν έχει ακόμη κάποιο πρωτόκολλο, το συμπληρώνει από τα αγγλικά (ή τα ελληνικά)
   const fill=()=>{ const T=window.RHB_TX, miss=T?RHB_META.filter(m=>!T.p[m[0]]).map(m=>m[0]):[]; if(!T||!miss.length||l==='el') return done();
@@ -2870,6 +2872,8 @@ function rhbShow(id){ if(LES) lesOff(); if(typeof romOff==='function') romOff();
     el.querySelectorAll('.rhb-f button').forEach(b=>b.onclick=()=>{ RHBS.reg=b.dataset.r; el.querySelectorAll('.rhb-f button').forEach(x=>x.setAttribute('aria-pressed',x===b)); draw(); });
     el.querySelector('#rhbQ').oninput=e=>{ RHBS.q=e.target.value; draw(); };
     draw(); el.querySelector('#rhbX').onclick=rhbExit; el.scrollIntoView({block:'nearest',behavior:'smooth'}); return; }
+  if(PROC.stub(RHB_TX.p[id])){ el.innerHTML=`<div class="rhb">${head}<button type="button" class="rhb-back" id="rhbBack">${esc(rhbU('back'))}</button><div class="rhb-t"><h4>${esc(RHB_TX.p[id].t)}</h4>${badge(RHBBY[id])}</div><div id="rhbP"></div></div>`;
+    el.querySelector('#rhbBack').onclick=()=>rhbShow(null); el.querySelector('#rhbX').onclick=rhbExit; PROC.need(el.querySelector('#rhbP'),()=>rhbShow(id)); return; }
   const m=RHBBY[id], P=RHB_TX.p[id], n=P.ph.length; let k=Math.min(RHBS.ph[id]||0,n-1), said=false;
   const mus=m[3].flatMap(rhbMusAll).filter(Boolean), tests=(typeof window.stShow==='function'?m[5]:[]);
   el.innerHTML=`<div class="rhb">${head}<button type="button" class="rhb-back" id="rhbBack">${esc(rhbU('back'))}</button>
@@ -4045,11 +4049,12 @@ const FREEDEMO=/[?&]free=1\b/.test(location.search);
 const isPro=()=>PROON||(!NATIVE&&PRO_CFG.webFree&&!FREEDEMO);
 window.__rhbLock=id=>!isPro()&&!PRO_CFG.freeRhb.has(id);
 function proSet(on){ PROON=!!on; LS.set('v3dPro',on?'1':'0'); proUi(); }
-function proUi(){ const on=isPro(); document.body.classList.toggle('pro',on); const c=document.getElementById('proChip'); if(c){ c.textContent=on?'PRO ✓':'PRO'; c.classList.toggle('on',on); c.title=tx(on?'proHave':'mrPro'); } }
+function proUi(){ const on=isPro(); document.body.classList.toggle('pro',on); const c=document.getElementById('proChip'); if(c){ c.textContent=on?'PRO ✓':'PRO'; c.classList.toggle('on',on); c.title=tx(on?'proHave':'mrPro'); } PROC.sync(); }
 { const c=document.getElementById('proChip'); if(c) c.onclick=()=>paywall(''); proUi(); }
 function proActive(ci){ try{ return !!(ci&&ci.entitlements&&ci.entitlements.active&&ci.entitlements.active[PRO_CFG.ent]); }catch(e){ return false; } }
+let rcOk; const RCOK=new Promise(ok=>{ rcOk=ok; }); // λύνεται όταν ξεκινήσει το RevenueCat: πριν από αυτό δεν δίνει κωδικό
 async function proInit(){ if(!RC) return; const key=window.Capacitor.getPlatform()==='ios'?PRO_CFG.rcApple:PRO_CFG.rcGoogle; if(!key) return;
-  try{ await RC.configure({apiKey:key}); const r=await RC.getCustomerInfo(); proSet(proActive(r.customerInfo||r));
+  try{ await RC.configure({apiKey:key}); rcOk(); const r=await RC.getCustomerInfo(); proSet(proActive(r.customerInfo||r));
     const o=await RC.getOfferings(); const cur=o&&(o.current||(o.all&&Object.values(o.all)[0]));
     (cur&&cur.availablePackages||[]).forEach(k=>{ if(k.packageType==='MONTHLY') PKG.month=k; else if(k.packageType==='ANNUAL') PKG.year=k; }); }catch(e){ console.warn('pro',e); } }
 proInit();
@@ -4103,6 +4108,10 @@ const WEB=(()=>{ if(NATIVE||PRO_CFG.webFree||!PRO_CFG.pay) return null;
   PROON=live();
   return {mount,sync,back,key:()=>R.tok||''}; })();
 if(WEB){ proUi(); if(!WEB.back()) WEB.sync(); }
+const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' }; // ο server του βοηθού και του περιεχομένου Pro
+// Απόδειξη συνδρομής για αυτόν τον server: ο ανώνυμος κωδικός του RevenueCat (κινητό) ή το κλειδί σύνδεσης (ιστοσελίδα)
+async function proof(){ if(WEB) return {web:WEB.key()}; if(!RC) return {}; try{ await Promise.race([RCOK,new Promise(ok=>setTimeout(ok,8000))]); return {rcId:(await RC.getAppUserID()).appUserID,os:window.Capacitor.getPlatform()}; }catch(e){ return {}; } }
+PROC.init({lang:LANG,url:ASK_CFG.url,isPro,proof});
 // Βαθμολογία στο App Store: μόνο στην εφαρμογή iOS/Android, μετά από ≥3 διαφορετικές μέρες χρήσης και ≥4 ανοίγματα,
 // αφού ο χρήστης δουλέψει ≥90 δ. σε αυτό το άνοιγμα, το πολύ μία φορά ανά 120 μέρες. Το πότε θα φανεί το αποφασίζει η Apple (έως 3 φορές τον χρόνο).
 // Store rating prompt (native only): ≥3 distinct days, ≥4 launches, ≥90 s into this session, at most once per 120 days.
@@ -4199,7 +4208,6 @@ const APP_VER='0.9.0-beta', FB_CFG={ beta:true, web3:'a32adc73-8623-44e0-9a32-4f
 const IOS_GET={el:'Κατέβασε την εφαρμογή για iPhone',en:'Get the iPhone app',de:'iPhone-App laden',fr:'Télécharger l’app iPhone',es:'Descarga la app para iPhone',it:'Scarica l’app per iPhone',pt:'Baixe o app para iPhone',ru:'Скачать приложение для iPhone',tr:'iPhone uygulamasını indir',ar:'نزّل تطبيق iPhone',zh:'下载 iPhone 应用'};
 const iosGet=()=>IOS_GET[window.LANG]||IOS_GET.en;
 const FIT_APP={ name:'Fit&NutriPlans', url:'https://fitnutriplans.pages.dev' };
-const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
 { const f=id=>document.getElementById(id), dlg=f('askDlg'), log=f('askLog'), inp=f('askIn'), micB=f('askMic'), readC=f('askRead');
   const AI=tx('askInt'), STOPA=new Set(norm(tx('askStop')+' '+tx('stopw')).split(/\s+/).filter(Boolean));
   const tok=s=>{ const n=norm(s); if(LANG==='zh'){ const out=(n.match(/[a-z]{3,}/g)||[]).filter(w=>!STOPA.has(w)); (n.match(/[^\sa-z\p{N}]+/gu)||[]).forEach(r=>{ const c=[...r]; if(c.length<2) out.push(r); else for(let i=0;i<c.length-1;i++) out.push(c[i]+c[i+1]); }); return out; }
@@ -4250,6 +4258,11 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
     if(e&&e.type==='root'){ const d=byId[e.id], ms=MUSC.filter(i=>i.roots.includes(e.id)), any=I.derm||I.reflex||(I.muscles&&!I.action);
       const h=`<p class="ask-e">${esc(tx('spinalRoot'))} ${esc(GR(e.id))}</p>`+((!any)?line(tx('spMove'),tr(d.move)):'')+((!any||I.derm)?line(tx('spDerm'),tr(d.derm)):'')+((!any||I.reflex)?line(tx('spReflex'),d.reflex&&d.reflex!=='—'?tr(d.reflex):''):'')+((!any||I.muscles)&&ms.length?line(tx('askMus'),mList(ms)):'');
       return {h,acts:[{l:tx('askShow')+' · '+GR(e.id),f:()=>{ window.selectRoot(e.id); const b=document.querySelector('[data-view="focus"]'); if(b) b.click(); }}],say:[plain(h).replace(/:/g,'.')]}; }
+    // ο τίτλος υπάρχει, το κείμενο είναι στο Pro: το κουμπί ανοίγει την κάρτα (ή το παράθυρο του Pro)
+    const only=(nm,why,hash,ic)=>({h:`<p class="ask-e">${esc(nm)}</p>${!isPro()&&why?`<p>🔒 ${esc(why)}</p>`:''}`,acts:isPro()?[{l:ic+' '+tx('askOpen')+' · '+nm,f:()=>applyHash(hash)}]:[],pro:!isPro(),say:[nm+'.']});
+    if(e&&e.type==='t'&&PROC.stub(stT(e.id))) return only(stT(e.id)[0],tx('proWhy').tst,'test='+e.id,'🩺');
+    if(e&&e.type==='r'&&PROC.stub(RHB_TX.p[e.id])) return only(RHB_TX.p[e.id].t,tx('proWhy').rhb,'rhb='+e.id,'🏋️');
+    if(e&&e.type==='g'&&PROC.stub(REF_TX.E[e.id])) return only(REF_TX.E[e.id][0],'','ref='+e.id,'📖');
     if(e&&e.type==='t'){ const t=stT(e.id); const h=`<p class="ask-e">${esc(t[0])}</p>`+line(tx('askTcond'),t[1])+line(tx('askThow'),t[2])+line(tx('askTpos'),t[3])+(t[4]?`<p class="ask-n">${esc(t[4])}</p>`:'');
       return {h,acts:[{l:'🩺 '+tx('askOpen')+' · '+t[0],f:()=>applyHash('test='+e.id)}],say:[t[0]+'.',t[2],t[3]]}; }
     if(e&&e.type==='r'){ const P=RHB_TX.p[e.id]; const h=`<p class="ask-e">${esc(P.t)}</p><p>${esc(P.s||'')}</p><ol class="ask-ph">${P.ph.map(p=>`<li><b>${esc(p[0])}</b> · ${esc(p[1])}</li>`).join('')}</ol>`;
@@ -4273,8 +4286,6 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   function similar(q,list){ const Q=tok(q); let b=null; list.forEach(x=>{ if(x.lang&&x.lang!==LANG) return; const A=tok(x.q); if(!A.length) return; const s=Math.min(overlap(A,Q)/A.length,overlap(Q,A)/Math.max(1,Q.length)); if(s>=0.75&&(!b||s>b.s)) b={x,s}; }); return b&&b.x; }
   async function syncApproved(){ if(!ASK_CFG.url||!navigator.onLine||Date.now()-APR.t<6*3600e3) return; try{ const r=await fetch(ASK_CFG.url+'/approved?lang='+LANG); if(r.ok){ APR={t:Date.now(),a:await r.json()}; LS.set('v3dAskA',JSON.stringify(APR)); } }catch(e){} }
   const dev=()=>{ let d=LS.get('v3dDev'); if(!d){ d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now()); LS.set('v3dDev',d); } return d; };
-  // Απόδειξη συνδρομής για τον server του βοηθού: ο ανώνυμος κωδικός του RevenueCat (κινητό) ή το κλειδί σύνδεσης (ιστοσελίδα)
-  async function proof(){ if(WEB) return {web:WEB.key()}; if(!RC) return {}; try{ return {rcId:(await RC.getAppUserID()).appUserID,os:window.Capacitor.getPlatform()}; }catch(e){ return {}; } }
   // Δομές που αναφέρει μια online απάντηση → κουμπιά για το 3D
   function structActs(st){ return (st||[]).map(s=>{ if(s.type==='root'&&byId[s.name]) return {l:tx('askShow')+' · '+GR(s.name),f:()=>window.selectRoot(s.name)};
       if(s.type==='nerve'&&NBY[s.name]) return {l:tx('askShow')+' · '+shortNm({nm:NBY[s.name].nm}),f:()=>applyHash('n='+s.name)};
@@ -4762,7 +4773,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
     if(b.dataset.vs!=null){ const x=VWS[+b.dataset.vs]; if(x) vwShare(vwUrl(x.s,x.n),x.n); return true; }
     if(b.dataset.vd!=null){ VWS.splice(+b.dataset.vd,1); vwSave(); favOpen(); return true; }
     return false; }
-  window.__vwOpen=a=>{ const st=b64d(a); if(!st) return; setTimeout(()=>vwApply(st).then(()=>{ if(st.n&&!PAT) toast('📸 '+st.n); if(PAT){ if(st.r&&st.r[0]&&RHBBY[st.r[0]]){ patRid=st.r[0]; RHBS.ph[patRid]=st.r[1]>0?st.r[1]|0:0; } patDraw(); } }),0); };
+  window.__vwOpen=a=>{ const st=b64d(a); if(!st) return; patTake(st); setTimeout(()=>vwApply(st).then(()=>{ if(st.n&&!PAT) toast('📸 '+st.n); if(PAT){ if(st.r&&st.r[0]&&RHBBY[st.r[0]]){ patRid=st.r[0]; RHBS.ph[patRid]=st.r[1]>0?st.r[1]|0:0; } patDraw(); } }),0); };
 
   // ---- Λειτουργία για τον ασθενή: καθαρή οθόνη, μεγάλες ετικέτες, απλή κάρτα και ασκήσεις του πρωτοκόλλου ----
   const PATLINK=/[?&]pat=1\b/.test(location.search);
@@ -4782,10 +4793,16 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
     const b=!nowEl.hidden&&nowTxt.querySelector('b'); if(b) return {t:b.textContent,d:[]};
     return null; }
   function patRhb(id){ if(!window.RHB_TX){ rhbLoad(()=>patDraw()); return `<p class="sysn">${esc(tx('loading'))}</p>`; }
-    const P=RHB_TX.p[id], m=RHBBY[id]; if(!P||!m) return ''; const n=P.ph.length, k=Math.min(RHBS.ph[id]||0,n-1), f=P.ph[k];
+    const P=RHB_TX.p[id], m=RHBBY[id]; if(!P||!m) return ''; const n=P.ph.length, k=Math.min(RHBS.ph[id]||0,n-1), sent=PROC.stub(P)&&patX&&patX.id===id;
+    if(PROC.stub(P)&&!sent) return `<div class="pat-rx"><div class="pat-rt">🏋️ ${esc(P.t.split(' (')[0])}</div>${!isPro()?`<p class="pat-w">${esc(PROC.old())}</p>`:'<div data-need="1"></div>'}</div>`;
+    const f=sent?patX.f:P.ph[k];
+    if(sent) return `<div class="pat-rx"><div class="pat-rt">🏋️ ${esc(P.t.split(' (')[0])}</div><div class="pat-ph"><b>${esc(rhbU('phase'))} ${patX.k+1}/${n}: ${esc(f[0])}</b></div>
+      <span class="lbl">${esc(rhbU('ex'))}</span><ol class="pat-ex">${f[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${f[5]?`<p class="pat-w">⚠️ ${esc(f[5])}</p>`:''}</div>`;
     return `<div class="pat-rx"><div class="pat-rt">🏋️ ${esc(P.t.split(' (')[0])}</div><div class="pat-ph"><button type="button" class="vb ico" data-pp="-1" ${k?'':'disabled'} aria-label="${esc(rhbU('prev'))}">◀</button><b>${esc(rhbU('phase'))} ${k+1}/${n}: ${esc(f[0])}</b><button type="button" class="vb ico" data-pp="1" ${k<n-1?'':'disabled'} aria-label="${esc(rhbU('next'))}">▶</button></div>
       <span class="lbl">${esc(rhbU('ex'))}</span><ol class="pat-ex">${f[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${f[5]?`<p class="pat-w">⚠️ ${esc(f[5])}</p>`:''}</div>`; }
-  let patRid=null, patHiId=null;
+  let patRid=null, patHiId=null, patX=null;
+  // st.r = [πρωτόκολλο, φάση], st.x = [όνομα φάσης, [ασκήσεις], προσοχή]: ό,τι δείχνει η κάρτα του ασθενή
+  const patTake=st=>{ const x=st&&st.r&&st.x; patX=Array.isArray(x)&&Array.isArray(x[1])?{id:st.r[0],k:st.r[1]>0?st.r[1]|0:0,f:[String(x[0]||''),'','',x[1].slice(0,40).map(String),'',String(x[2]||'')]}:null; };
   function patDraw(){ if(!PAT) return; const P=tx('pat'), h=location.hash.slice(1); let v=h; try{ v=decodeURIComponent(h); }catch(e){}
     const rid=/^rhb=/.test(v)?v.slice(4):/^(m|n|lig)=/.test(v)?null:(RHB&&RHB.id)||patRid; const s=rid?null:patSel();
     if(rid&&RHBBY[rid]&&rid!==patHiId){ patRid=patHiId=rid; rhbLoad(()=>{ const b=patHi(RHBBY[rid][3].flatMap(rhbMusAll).filter(Boolean)); if(b&&!b.isEmpty()) focusBox(b.expandByScalar(0.05)); }); }
@@ -4793,17 +4810,18 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
       ${rid&&RHBBY[rid]?patRhb(rid):s?`<h2 class="pat-t">${esc(s.t)}</h2>${s.d.filter(x=>x[1]).map(([l,t])=>`<p class="pat-d"><b>${esc(l)}:</b> ${esc(t)}</p>`).join('')}`:`<p class="pat-d">${esc(P.none)}</p>`}
       <div class="pat-b"><button type="button" class="vb" data-pv="front">${esc(P.front)}</button><button type="button" class="vb" data-pv="back">${esc(P.back)}</button><button type="button" class="vb" data-pspin="1" aria-pressed="${controls.autoRotate}">🔄</button>${PATLINK?'':`<button type="button" class="vb fbgo" data-psh="1">🔗 ${esc(P.send)}</button>`}<button type="button" class="vb" data-px="1">${esc(PATLINK?P.full:P.exit)}</button></div>
       ${posSeg('pat-pos')}`;
+    const nd=patEl.querySelector('[data-need]'); if(nd) PROC.need(nd,patDraw);
     posSync(); }
   patEl.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
     if(b.dataset.px) patOff();
     else if(b.dataset.pv){ if(POS!=='stand') posSet('stand',false); flyTo(v3(VIEWS[b.dataset.pv][0]),v3(VIEWS[b.dataset.pv][1])); }
     else if(b.dataset.pspin){ spinBtn.click(); b.setAttribute('aria-pressed',controls.autoRotate); }
-    else if(b.dataset.psh){ const st=vwGet(), s=patSel(), n=s?s.t:(patRid&&window.RHB_TX&&RHB_TX.p[patRid]?RHB_TX.p[patRid].t:tx('pat').h); if(patRid) st.r=[patRid,RHBS.ph[patRid]||0], st.h='rhb='+patRid; vwShare(vwUrl(st,n,true),n); }
+    else if(b.dataset.psh){ const st=vwGet(), s=patSel(), n=s?s.t:(patRid&&window.RHB_TX&&RHB_TX.p[patRid]?RHB_TX.p[patRid].t:tx('pat').h); if(patRid){ const p=window.RHB_TX&&RHB_TX.p[patRid], k=p?Math.min(RHBS.ph[patRid]||0,p.ph.length-1):0, f=p&&!PROC.stub(p)&&p.ph[k]; st.r=[patRid,k]; st.h='rhb='+patRid; if(f) st.x=[f[0],f[3],f[5]||'']; } vwShare(vwUrl(st,n,true),n); }
     else if(b.dataset.pp){ const id=patRid; if(!id) return; const n=RHB_TX.p[id].ph.length; RHBS.ph[id]=Math.max(0,Math.min(n-1,(RHBS.ph[id]||0)+ +b.dataset.pp)); patDraw(); } });
   new MutationObserver(()=>{ if(!PAT) return; clearTimeout(patT); patT=setTimeout(()=>{ if(/^(m|n|lig)=/.test(location.hash.slice(1))){ patRid=null; if(patHiId){ patHiId=null; patHi(null); } } patDraw(); },120); }).observe(nowTxt,{childList:true,subtree:true,characterData:true});
   new ResizeObserver(()=>{ if(PAT) resize(); }).observe(patEl);
   window.patOn=patOn;
-  if(PATLINK) setTimeout(()=>{ patOn(); const st=b64d((location.hash.match(/^#v=(.+)$/)||[])[1]||''); if(st&&st.r&&RHBBY[st.r[0]]){ patRid=null; RHBS.ph[st.r[0]]=st.r[1]>0?st.r[1]|0:0; history.replaceState(null,'','#rhb='+st.r[0]); patDraw(); } },0);
+  if(PATLINK) setTimeout(()=>{ patOn(); const st=b64d((location.hash.match(/^#v=(.+)$/)||[])[1]||''); if(st&&st.r&&RHBBY[st.r[0]]){ patTake(st); patRid=null; RHBS.ph[st.r[0]]=st.r[1]>0?st.r[1]|0:0; history.replaceState(null,'','#rhb='+st.r[0]); patDraw(); } },0);
 
 }
 
