@@ -413,7 +413,7 @@ body.f3d.uioff .tb.views,body.f3d.uioff .layers,body.f3d.uioff .hint,body.f3d.ui
 html[data-fs="l"] :is(.detail,.now,.fbd,.layers,.srres,.toast){zoom:1.12}
 html[data-fs="xl"] :is(.detail,.now,.fbd,.layers,.srres,.toast){zoom:1.25}
 html[data-fs="s"] :is(.detail,.now,.fbd,.layers,.srres){zoom:.92}
-.dgrab{display:none}
+.dgrab,.rom-more{display:none}
 @media (max-width:700px){
   .tb.views{overflow:visible!important}
   body.mob{--tbh:calc(60px + env(safe-area-inset-bottom));overflow:hidden;height:100dvh}
@@ -425,7 +425,8 @@ html[data-fs="s"] :is(.detail,.now,.fbd,.layers,.srres){zoom:.92}
   body.mob .layers:not([open]),body.mob .listen:not([open]){display:none}
   body.mob .layers[open]{position:absolute;bottom:0;z-index:7}
   body.mob .now{bottom:0}
-  body.mob .mhbar{top:64px;right:8px}
+  body.mob .mhbar{top:calc(64px + env(safe-area-inset-top));right:8px;max-width:calc(100% - 78px);flex-wrap:wrap;justify-content:flex-end;gap:5px;padding:5px;font-size:12px}
+  body.mob .mhbar .vb{padding:0 8px;font-size:12px}
   body.mob.uioff .tb.views,body.mob.uioff .now{display:none!important}
   body.mob .stage>#detail{display:none;position:fixed;z-index:60;left:0;right:0;bottom:var(--tbh);top:auto;height:var(--dh,46dvh);overflow:auto;border-radius:18px 18px 0 0;padding:40px 16px 20px;box-shadow:0 -10px 40px rgba(0,0,0,.45);overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
   body.mob.mdet .stage>#detail{display:block}
@@ -435,6 +436,21 @@ html[data-fs="s"] :is(.detail,.now,.fbd,.layers,.srres){zoom:.92}
   .dgrab .dm{position:absolute;left:0;right:56px;top:0;bottom:0;border:0;background:none;cursor:pointer}
   body.mob.mdet .now{display:none}
   body.mob.mdet:has(#detail .les-h .nb) .dgrab .dx{display:none}
+  /* εύρος κίνησης: μικρό διάφανο πάνελ, για να φαίνεται η κίνηση από πίσω */
+  body.mob .rom-more{display:grid;margin-inline-start:auto}
+  body.mob.rmini.mdet .dgrab{display:none}
+  body.mob.rmini.mdet .stage>#detail{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"sel sel more x" "play sl deg deg";gap:8px;align-items:center;height:auto;left:8px;right:8px;bottom:calc(var(--tbh) + 8px);padding:8px;border:1px solid #ffffff2e;border-radius:16px;background:rgba(14,21,29,.28);box-shadow:none;color:#fff;overflow:visible}
+  body.mob.rmini #detail>*,body.mob.rmini #detail .les-h h3,body.mob.rmini #detail .rom-n,body.mob.rmini #detail .les-sel span{display:none}
+  body.mob.rmini #detail>.les-h,body.mob.rmini #detail>.les-sel,body.mob.rmini #detail>.rom-g,body.mob.rmini #detail>.rom-sl{display:contents}
+  body.mob.rmini #romSel{grid-area:sel;width:100%;min-width:0;margin:0}
+  body.mob.rmini #romMore{grid-area:more}
+  body.mob.rmini #romX{grid-area:x}
+  body.mob.rmini #romPlay{grid-area:play}
+  body.mob.rmini #romSl{grid-area:sl;width:100%;min-width:0;margin:0}
+  body.mob.rmini #romDeg{grid-area:deg;display:flex;align-items:baseline;justify-content:flex-end;gap:5px;min-width:98px;font-size:26px;color:#fff;text-shadow:0 1px 4px #000}
+  body.mob.rmini #romDeg::after{content:attr(data-max);font-size:13px;font-weight:600;opacity:.85}
+  body.mob.rmini #detail :is(#romSel,#romPlay,#romMore,#romX){height:44px;color:#fff;background-color:rgba(14,21,29,.6);border:1px solid #ffffff3d;border-radius:12px}
+  body.mob.rmini #romSel :is(option,optgroup){color:#111;background:#fff}
   body.mob .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:70;height:var(--tbh);padding-bottom:env(safe-area-inset-bottom);background:light-dark(rgba(255,255,255,.97),rgba(14,21,29,.97));border-top:1px solid var(--line);backdrop-filter:blur(10px)}
   .tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;border:0;background:none;color:var(--muted);font:inherit;font-size:11px;font-weight:600;cursor:pointer;padding:4px 2px;-webkit-tap-highlight-color:transparent}
   .tabbar button .ti{font-size:21px;line-height:1;filter:grayscale(.6);opacity:.8}
@@ -531,7 +547,7 @@ body.pat .lab.seclab{font-size:13px}
 .realc.big .realn{display:block}
 .realc small{opacity:.65;font-size:10px}
 .realc .realax{margin:4px;color:#b9c4d0}
-body.mob .realc{top:62px;width:min(62%,360px)}
+body.mob .realc{top:calc(62px + env(safe-area-inset-top));width:min(62%,360px)}
 body.mob .realc.big{width:calc(100% - 24px)}
 
 .st-hh{display:flex;align-items:center;justify-content:space-between;gap:8px}.st-vid{display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border-radius:999px;background:#d93025;color:#fff!important;font-size:13px;font-weight:700;text-decoration:none;text-transform:none;letter-spacing:0;white-space:nowrap;min-height:32px}.st-vid:active{transform:scale(.96)}
