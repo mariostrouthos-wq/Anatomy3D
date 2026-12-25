@@ -698,3 +698,12 @@ body.mob .pw-h h2{font-size:19px}
 .rhb-in[aria-expanded=false]{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:4px 0 0}
 .rhb-it>span:first-child{min-width:0;overflow-wrap:break-word}.rhb-it{hyphens:auto}.rhb-it .rhb-k{flex:none;hyphens:none}
 .hmt b{hyphens:auto}
+/* μικρά κινητά: οι μεγάλες λέξεις χωρούν ολόκληρες και οι τίτλοι του πάνελ μένουν σε μία γραμμή */
+.pw-more summary{min-height:44px;display:flex;align-items:center;color:var(--rc);font-weight:600;cursor:pointer}.pw-more summary::before{content:'＋';margin-inline-end:8px}.pw-more[open] summary::before{content:'－'}
+.mrt{hyphens:auto}.mrt>span:last-child{min-width:0;overflow-wrap:break-word}
+@media(max-width:400px){
+  body.mob .les-h h3{font-size:17px}
+  .mrt{gap:7px;padding:8px;font-size:14px}.mrt .oi{width:30px;height:30px;font-size:17px}
+  .w1r{padding:10px}.w1r b{font-size:14.5px}.w1r,.w1b{hyphens:auto}
+  .hmt b{font-size:14.5px}
+}

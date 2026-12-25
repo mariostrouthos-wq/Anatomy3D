@@ -1574,7 +1574,7 @@ const stList=()=>{ const q=(ST.q||'').toLowerCase().normalize('NFD').replace(/[�
 function stRender(){ const el=document.getElementById('detail'); if(LMODE!=='test') return; const t=STBY[ST.id], T=stT(ST.id), G=(window.STX&&STX.g)||{};
   const opts=`<option value="all"${ST.reg==='all'?' selected':''}>${esc(tx('stAll'))}</option>`+ST_REG.map(r=>`<option value="${r}"${ST.reg===r?' selected':''}>${esc(G[r]||r)}</option>`).join('');
   const L=stList(), groups=ST_REG.filter(r=>L.some(x=>x[1]===r)).map(r=>`<div class="st-g"><div class="lbl">${esc(G[r]||r)}</div>${L.filter(x=>x[1]===r).map(x=>`<button type="button" class="st-o${x[0]===ST.id?' on':''}" data-id="${x[0]}" aria-pressed="${x[0]===ST.id}"${!isPro()&&!PRO_CFG.freeTst.has(x[0])?' data-lock="1"':''}>${esc(stT(x[0])[0])}</button>`).join('')}</div>`).join('');
-  el.innerHTML=lesHead()+`<div class="st-f"><label class="les-sel"><span>${tx('stReg')}</span><select id="stReg">${opts}</select></label>
+  el.innerHTML=lesHead()+`<div class="st-f"${ST.pick?'':' data-tall'}><label class="les-sel"><span>${tx('stReg')}</span><select id="stReg">${opts}</select></label>
   <input type="search" id="stQ" class="st-q" placeholder="${esc(tx('stSearch'))}" value="${esc(ST.q||'')}" aria-label="${esc(tx('stSearch'))}"></div>
   <div class="st-list">${groups||`<p>${esc(tx('stNone'))}</p>`}</div>
   <div class="st-card"><h4>🧪 ${esc(T[0])}</h4><div class="st-for"><span class="lbl">${esc(tx('stFor'))}</span> ${esc(T[1])}</div>
@@ -1586,11 +1586,11 @@ function stRender(){ const el=document.getElementById('detail'); if(LMODE!=='tes
   lesWire(el);
   el.querySelector('#stReg').onchange=e=>{ ST.reg=e.target.value; stRender(); };
   const q=el.querySelector('#stQ'); q.oninput=()=>{ ST.q=q.value; const p=q.selectionStart; stRender(); const n=document.getElementById('stQ'); if(n){ n.focus(); try{ n.setSelectionRange(p,p); }catch(e){} } };
-  el.querySelectorAll('.st-o').forEach(b=>b.onclick=()=>{ stApply(b.dataset.id); setTimeout(()=>{ const c=document.querySelector('.st-card'); if(c) c.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'}); },60); });
+  el.querySelectorAll('.st-o').forEach(b=>b.onclick=()=>{ ST.pick=true; stApply(b.dataset.id); if(document.body.classList.contains('mob')&&window.panTo) window.panTo('.st-card'); else setTimeout(()=>{ const c=document.querySelector('.st-card'); if(c) c.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'}); },60); });
   el.querySelectorAll('.st-r').forEach(b=>b.onclick=()=>{ lesExit(); if(window.rhbShow) window.rhbShow(b.dataset.r); else location.hash='rhb='+b.dataset.r; });
   el.querySelectorAll('.st-l:not(.st-r)').forEach(b=>b.onclick=()=>{ const h=b.dataset.h; lesExit(); if(h.startsWith('r:')) select(h.slice(2)); else if(h.startsWith('n:')) applyHash('n='+h.slice(2)); else applyHash(h); }); }
 // με συγκεκριμένο τεστ (αναζήτηση, σύνδεσμος, άλλη κάρτα) το πάνελ πάει κατευθείαν στην κάρτα του, κάτω από τη λίστα
-function stShow(id){ stLoad(()=>{ const ok=id&&STBY[id]; stApply(ok?id:ST.id); if(ok&&window.panTo) window.panTo('.st-card'); }); }
+function stShow(id){ stLoad(()=>{ const ok=id&&STBY[id]; ST.pick=!!ok; stApply(ok?id:ST.id); if(ok&&window.panTo) window.panTo('.st-card'); }); }
 window.stShow=stShow;
 // σύνδεσμοι προς τα πρωτόκολλα αποκατάστασης της ίδιας περιοχής (αν υπάρχουν)
 function stRhb(t){ let L=[]; try{ L=window.rhbFor?window.rhbFor(t[1],t[0])||[]:[]; }catch(e){} if(!L.length) return '';
@@ -2861,7 +2861,7 @@ function rhbShow(id){ if(LES) lesOff(); if(typeof romOff==='function') romOff();
   if(!window.RHB_TX){ el.innerHTML=`<div class="rhb"><p class="sysn">${esc(tx('loading'))}</p></div>`; rhbLoad(()=>{ if(RHB&&RHB.id===id&&window.RHB_TX) rhbShow(id); }); return; }
   const head=`<div class="les-h"><h3>🏋️ ${esc(rhbU('h'))}</h3><button class="nb" id="rhbX" aria-label="${esc(tx('lesExit'))}">✕</button></div>`;
   const badge=m=>`<span class="rhb-k ${m[2]?'op':'cons'}">${esc(rhbU(m[2]?'op':'cons'))}</span>`;
-  if(!id){ el.innerHTML=`<div class="rhb">${head}<button type="button" class="rhb-in" id="rhbIn" aria-expanded="false">${esc(rhbU('intro'))}</button>
+  if(!id){ el.innerHTML=`<div class="rhb" data-tall>${head}<button type="button" class="rhb-in" id="rhbIn" aria-expanded="false">${esc(rhbU('intro'))}</button>
     <input class="rhb-q" id="rhbQ" type="search" placeholder="${esc(rhbU('find'))}" aria-label="${esc(rhbU('find'))}" value="${esc(RHBS.q)}">
     <div class="rhb-f" role="group">${['',...(isPro()?[]:['free']),...(RHB_TX.ui.newF?['new']:[]),...RHB_REG].map(r=>`<button type="button" data-r="${r}" aria-pressed="${RHBS.reg===r}">${esc(r==='free'?'🎁 '+tx('freeTag'):r==='new'?rhbU('newF'):r?rhbU('reg')[r]:rhbU('all'))}</button>`).join('')}</div>
     <div class="rhb-l" id="rhbL"></div><p class="rhb-d">${esc(rhbU('disc'))}</p></div>`;
@@ -4073,7 +4073,7 @@ proInit();
 const WEB=(()=>{ if(NATIVE||PRO_CFG.webFree||!PRO_CFG.pay) return null;
   const W=tx('web');
   let R={}; try{ R=JSON.parse(LS.get('v3dWeb')||'{}')||{}; }catch(e){}
-  let plan='y', S=null, mail='', sent=false;
+  let plan='y', S=null, mail='', sent=false, more=false;
   const f=(t,x)=>t.replace('{0}',x), NAMES={viva:'Viva Wallet',rev:'Revolut'};
   const live=()=>!!R.life||(R.until||0)>Date.now();
   const save=()=>{ LS.set('v3dWeb',JSON.stringify(R)); PROON=live(); proUi(); };
@@ -4094,8 +4094,11 @@ const WEB=(()=>{ if(NATIVE||PRO_CFG.webFree||!PRO_CFG.pay) return null;
         :`<label class="pw-f"><span>${esc(W.mail)}</span><input id="pwE" type="email" autocomplete="email" value="${esc(mail)}"></label><button type="button" class="pw-go" data-a="send">${esc(W.send)}</button><p class="pw-t">${esc(W.have)}</p>`)
       :`${!S?'<p class="pw-t">…</p>':!S.providers.length?`<p class="pw-t">${esc(W.soon)}</p>`:S.providers.map(p=>`<button type="button" class="pw-go" data-p="${p}">💳 ${esc(f(W.pay,NAMES[p]))} · ${esc(price(plan))}</button>`).join('')}
         <p class="pw-t">${esc(f(W.who,R.mail||''))} · <button type="button" class="pw-r" data-a="out">${esc(W.out)}</button></p>`;
-    return top+planHtml({y:price('y'),m:price('m')},plan,{y:per})+`<p class="pw-t pw-one">✓ ${esc(W.one)}</p>`+form; }
-  function mount(box,msg,done){ const was=live(), draw=()=>{ box.innerHTML=html(); bind(); };
+    const buy=planHtml({y:price('y'),m:price('m')},plan,{y:per})+`<p class="pw-t pw-one">✓ ${esc(W.one)}</p>`+form;
+    // με πάνω από έναν μήνα μπροστά του, ο συνδρομητής δεν βλέπει πρώτα ξανά πληρωμή
+    if(live()&&R.until-Date.now()>31*864e5) return `<p class="pw-t">${esc(f(W.till,new Date(R.until).toLocaleDateString(LANG)))}</p><details class="pw-more"${more?' open':''}><summary>${esc(W.add)}</summary>${buy}</details>`;
+    return top+buy; }
+  function mount(box,msg,done){ const was=live(), draw=()=>{ const o=box.querySelector('.pw-more'); if(o) more=o.open; box.innerHTML=html(); bind(); };
     const legal=()=>{ const l=box.parentElement.querySelector('.pw-leg'); if(l) l.innerHTML=`<p class="pw-t">${esc(W.leg)}</p><p class="pw-lg"><a href="${esc(PRO_CFG.webTerms)}" target="_blank" rel="noopener">${esc(tx('proTermsL'))}</a> · <a href="${esc(PRO_CFG.privacy)}" target="_blank" rel="noopener">${esc(tx('proPrivL'))}</a></p>`; };
     const run=async(b,fn)=>{ if(b.disabled) return; b.disabled=true; msg('…'); try{ await fn(); }catch(e){ msg(W.net); } b.disabled=false; };
     const bind=()=>{ box.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{ const e=box.querySelector('#pwE'); if(e) mail=e.value; plan=b.dataset.w; draw(); const n=box.querySelector(`[data-w="${plan}"]`); if(n) n.focus({preventScroll:true}); });
@@ -4454,21 +4457,21 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   function fsSet(f){ LS.set('v3dFs',f); if(f&&f!=='m') H.dataset.fs=f; else delete H.dataset.fs; }
 
   // ---- κάτω πάνελ (στο κινητό): μισό / όλη η οθόνη, σύρσιμο για κλείσιμο ----
-  const dG=$('dGrab'), dX=$('dX'), dM=$('dMore'); let dFull=false, dAuto=false;
+  const dG=$('dGrab'), dX=$('dX'), dM=$('dMore'); let dFull=false, dAuto=false, dNo=''; const hk=()=>location.hash.split('=')[0]||'#';
   const dh=full=>{ dFull=full; dAuto=false; document.body.style.setProperty('--dh',full?'calc(100dvh - var(--tbh) - 4px)':'46dvh'); dM.setAttribute('aria-label',tx(full?'shLess':'shMore')); setTimeout(resize,40); };
-  window.detFull=dh; window.detIsFull=()=>dFull; dh(false); dX.setAttribute('aria-label',tx('mrClose')); dX.onclick=()=>detSet(false); dM.onclick=()=>dh(!dFull);
+  window.detFull=dh; window.detIsFull=()=>dFull; dh(false); dX.setAttribute('aria-label',tx('mrClose')); dX.onclick=()=>detSet(false); dM.onclick=()=>{ dNo=dFull?hk():''; dh(!dFull); };
   { let y0=null; dG.addEventListener('pointerdown',e=>{ if(e.target===dX) return; y0=e.clientY; try{ dG.setPointerCapture(e.pointerId); }catch(_){} });
-    const up=e=>{ if(y0==null) return; const dy=e.clientY-y0; y0=null; if(Math.abs(dy)<12) return; if(dy>60) { if(dFull) dh(false); else detSet(false); } else if(dy<-40) dh(true); };
+    const up=e=>{ if(y0==null) return; const dy=e.clientY-y0; y0=null; if(Math.abs(dy)<12) return; if(dy>60) { if(dFull){ dNo=hk(); dh(false); } else detSet(false); } else if(dy<-40) dh(true); };
     dG.addEventListener('pointerup',up); dG.addEventListener('pointercancel',()=>{ y0=null; }); }
-  // κάθε νέο περιεχόμενο στο πάνελ ξεκινά από πάνω. Στο κινητό: ό,τι έχει data-tall (Pro, αναπάντητο περιστατικό) ανοίγει ψηλό και μετά το πάνελ
-  // ξαναμικραίνει, εκτός αν το άλλαξε ο χρήστης· κουίζ και περιστατικά δείχνουν πρώτα την ερώτηση ή την απάντηση, και το panTo() κρατά ένα σημείο
+  // κάθε νέο περιεχόμενο στο πάνελ ξεκινά από πάνω. Στο κινητό: ό,τι έχει data-tall (Pro, λίστες, αναπάντητο περιστατικό) ανοίγει ψηλό και μετά το πάνελ
+  // ξαναμικραίνει, εκτός αν το άλλαξε ο χρήστης (dNo: το μίκρυνε ο ίδιος, δεν ξαναψηλώνει)· κουίζ και περιστατικά δείχνουν πρώτα την ερώτηση ή την απάντηση, και το panTo() κρατά ένα σημείο
   // στην κορυφή όσο ξαναγράφεται η ίδια σελίδα (ώσπου ο χρήστης να αγγίξει το πάνελ).
   const det=$('detail'); let anc='', ancT=0;
   const ancGo=()=>{ const t=mob()&&(anc&&det.querySelector(anc)||(det.querySelector('.case-opts~.case-res')||det.querySelector('.case-v'))); det.scrollTop=+det.dataset.keepy||(t?det.scrollTop+t.getBoundingClientRect().top-det.getBoundingClientRect().top-42:0); };
   window.panTo=q=>{ anc=q; clearTimeout(ancT); ancT=setTimeout(()=>{ anc=''; },2500); ancGo(); };
   ['pointerdown','wheel'].forEach(e=>det.addEventListener(e,()=>{ anc=''; },{passive:true}));
   new MutationObserver(()=>{ const tall=mob()&&!!det.querySelector('[data-tall]');
-    if(tall&&!dFull){ dh(true); dAuto=true; } else if(!tall&&dAuto){ dAuto=false; if(!/^#sheet/.test(location.hash)) dh(false); }
+    if(!tall) dNo=''; if(tall&&!dFull&&dNo!==hk()){ dh(true); dAuto=true; } else if(!tall&&dAuto){ dAuto=false; if(!/^#sheet/.test(location.hash)) dh(false); }
     ancGo(); }).observe(det,{childList:true});
 
   // ---- μπάρα κάτω ----
@@ -4614,7 +4617,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   const obT=role=>{ const F=role==='neuro'&&tx('obF'); return F?{case:F.case,root:F.root,les:F.les}:{}; };
   const homeTx=()=>Object.assign({},tx('hm')||{},clnT()||{},obT(LS.get('v3dRole')));
   // Περιστατικό της ημέρας: ένα από τα μυοσκελετικά περιστατικά, δωρεάν για όλους (js/clinic.js)
-  const dayRow=()=>{ const d=window.clnDay&&window.clnDay(); if(!d) return ''; return `<button type="button" class="hmd${d.done?' ok':''}" data-day="${esc(d.id)}"><span class="oi" aria-hidden="true">${d.done?'✅':'📅'}</span><span><small>${esc(tx('dyT'))}</small><b>${esc(d.t)}</b><small>${esc(tx(d.done?'dyDone':'dyS'))}${d.n>1?' · 🔥 '+esc(tx('dyRow',d.n)):''}</small></span></button>`; };
+  const dayRow=()=>{ const d=window.clnDay&&window.clnDay(); if(!d) return ''; return `<button type="button" class="hmd${d.done?' ok':''}" data-day="${esc(d.id)}"><span class="oi" aria-hidden="true">${d.done?'✅':'📅'}</span><span><small>${esc(tx('dyT'))}</small><b>${esc(d.t)}</b><small>${esc([d.done?tx('dyDone'):isPro()?'':tx('dyS'),d.n>1?'🔥 '+tx('dyRow',d.n):''].filter(Boolean).join(' · '))}</small></span></button>`; };
   function homeOpen(){ homeW.classList.remove('w1'); const HM=homeTx(), CU=k=>window.clnUi&&window.clnUi(k), last=REC.find(x=>x.h!==location.hash.slice(1))||REC[0];
     if(!clnT()&&window.clnLoad) window.clnLoad().then(()=>{ if(homeDlg.open) homeOpen(); }).catch(()=>{});
     const role=LS.get('v3dRole'), RL=CU('roles'), t=k=>`<button type="button" class="hmt" data-a="${k}"><span class="oi" aria-hidden="true">${HM[k][0]}</span><b>${esc(HM[k][1])}</b><span>${esc(HM[k][2])}</span></button>`;
