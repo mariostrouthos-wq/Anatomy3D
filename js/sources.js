@@ -24,6 +24,23 @@ const PMC=c=>PM(c.replace(/\.\s*[^.]*\d{4};.*$/,'').replace(/[.:,;]/g,' ').repla
 const SP='https://www.ncbi.nlm.nih.gov/books/NBK430685/';
 // [ταίριασμα στο κείμενο της κάρτας, πλήρης παραπομπή, σύνδεσμος]
 const BOOKS=[
+ // μύες στις κινήσεις (εύρος κίνησης): η σελίδα που ελέγχθηκε. Πριν από τις γενικές, για να πιάνουν πρώτες
+ [/Neumann \(Hip\)/g,"Neumann DA. Kinesiology of the Musculoskeletal System: Foundations for Rehabilitation. Chapter 12: Hip.","https://clinicalgate.com/2015/03/18/hip-5/"],
+ [/Neumann \(Shoulder Complex\)/g,"Neumann DA. Kinesiology of the Musculoskeletal System: Foundations for Rehabilitation. Chapter 5: Shoulder Complex.","https://clinicalgate.com/shoulder-complex/"],
+ [/Neumann \(Wrist\)/g,"Neumann DA. Anatomy and Kinesiology of the Wrist: Reviewing the Essentials. Lecture slides, 2024.","https://sites.uwm.edu/wihand/files/2024/04/01-Thursday-Neumann-Anatomy-and-Kinesiology-of-the-Wrist-Reviewing-the-Essentials-9647c935db580609.pdf"],
+ [/Bagg & Forrest 1986/g,"Bagg SD, Forrest WJ. Electromyographic study of the scapular rotators during arm abduction in the scapular plane. Am J Phys Med. 1986;65(3):111-124.","https://pubmed.ncbi.nlm.nih.gov/3717317/"],
+ [/StatPearls \(Shoulder\)/g,"Miniato MA, Anand P, Varacallo M. Anatomy, Shoulder and Upper Limb, Shoulder. StatPearls Publishing.","https://www.ncbi.nlm.nih.gov/books/NBK536933/"],
+ [/StatPearls \(Scapula\)/g,"Cowan PT, Mudreac A, Varacallo M. Anatomy, Back, Scapula. StatPearls Publishing.","https://www.ncbi.nlm.nih.gov/books/NBK531475/"],
+ [/StatPearls \(Hand Flexors\)/g,"Nguyen JD, Duong H. Anatomy, Shoulder and Upper Limb, Hand Long Flexor Tendons and Sheaths. StatPearls Publishing.","https://www.ncbi.nlm.nih.gov/books/NBK546607/"],
+ [/StatPearls \(Foot Muscles\)/g,"Card RK, Bordoni B. Anatomy, Bony Pelvis and Lower Limb, Foot Muscles. StatPearls Publishing.","https://www.ncbi.nlm.nih.gov/books/NBK539705/"],
+ [/StatPearls \(Back\)/g,"Anatomy, Back. StatPearls Publishing.","https://www.statpearls.com/point-of-care/18088"],
+ [/Kinetic Anatomy/g,"Behnke RS, Koldenhoven RM. Kinetic Anatomy. 5th ed. Human Kinetics.","https://us.humankinetics.com/blogs/excerpt/muscles-of-the-knee-and-lower-leg"],
+ [/OpenStax \(Upper Limb\)/g,"OpenStax. Anatomy and Physiology, 11.5 Muscles of the Pectoral Girdle and Upper Limbs.","https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs"],
+ [/OpenStax \(Trunk\)/g,"OpenStax. Anatomy and Physiology, 11.4 Axial Muscles of the Abdominal Wall and Thorax.","https://openstax.org/books/anatomy-and-physiology/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax"],
+ [/WSU \(Hand\)/g,"Washington State University, College of Medicine. Gross Anatomy: Hand.","https://learning.medicine.wsu.edu/gross-anatomy/textbook/11-hand"],
+ [/Thompson \(Thumb\)/g,"Thompson D. Intrinsic muscles of the thumb. University of Oklahoma Health Sciences Center.","https://ouhsc.edu/bserdac/dthompso/web/namics/thumm2.htm"],
+ [/Kenhub \(Back Muscles\)/g,"Kenhub. Intrinsic back muscles.","https://www.kenhub.com/en/library/anatomy/intrinsic-back-muscles"],
+ [/Kenhub \(Trunk\)/g,"Kenhub. Muscles of the trunk.","https://www.kenhub.com/en/library/anatomy/muscles-of-the-trunk"],
  [/Gray[’']s(?: Anatomy)?/g,'Standring S (ed.). Gray’s Anatomy: The Anatomical Basis of Clinical Practice. 42nd ed. Elsevier; 2020.',WC("Gray's Anatomy anatomical basis of clinical practice Standring")],
  [/Moore(?:, Clinically Oriented Anatomy)?/g,'Moore KL, Dalley AF, Agur AMR. Clinically Oriented Anatomy. 9th ed. Wolters Kluwer; 2022.',WC('Clinically Oriented Anatomy Moore Dalley Agur')],
  [/Muscolino(?:, Manual Therapy for the Low Back and Pelvis)?(?:,? 2015)?/g,'Muscolino JE. Manual Therapy for the Low Back and Pelvis: A Clinical Orthopedic Approach. Wolters Kluwer; 2015.','https://learnmuscles.com/blog/2026/02/17/motions-lumbar-spine/'],
