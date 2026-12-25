@@ -12,17 +12,37 @@ rules = [{ type = "Text", globs = ["**/*.html"], fallthrough = true }]
 binding = "KV"
 id = "3017c3c8efab45038045d5ace327dcb0"
 
+# Οι μετρητές των ορίων (src/limits.js)
+[[durable_objects.bindings]]
+name = "LIMITS"
+class_name = "Limits"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Limits"]
+
+# Ο server πληρωμών της ιστοσελίδας (αποθετήριο fitnutriplans). Εδώ μόνο ρωτάμε αν μια σύνδεση έχει Pro (GET /a3d).
+[[services]]
+binding = "PAY"
+service = "fitnutriplans-api"
+
 [vars]
+PAY_HOST = "fitnutriplans-api.mariostrouthos.workers.dev"
+SITE = "https://anatomy3d-ultimate.pages.dev"
+# Δημόσια κλειδιά του RevenueCat, τα ίδια που έχει μέσα της η εφαρμογή (js/app.js, PRO_CFG)
+RC_APPLE = "appl_rkmwxAdxnglVoKygjrOYpLSHbcF"
+RC_GOOGLE = "goog_socSyVKaXPsXmWaxsMJXXeEqpdV"
 MODEL = "claude-opus-5-5"     # μοντέλο AI· φθηνότερο: "claude-haiku-5-5"
 EFFORT = "low"                 # βάθος σκέψης: low | medium | high
 MAX_SEARCHES = "3"             # αναζητήσεις ανά ερώτηση (κάθε αναζήτηση κοστίζει)
 FREE_MONTHLY = "0"             # online ερωτήσεις τον μήνα, δωρεάν χρήστες (0 = μόνο Pro)
 PRO_MONTHLY = "30"             # online ερωτήσεις τον μήνα, Pro
 IP_DAILY = "10"                # ερωτήσεις την ημέρα ανά σύνδεση, ώστε ένας να μην εξαντλεί το GLOBAL_DAILY
+CLAIM_DAILY = "5"              # μέσα στο GLOBAL_DAILY: ερωτήσεις την ημέρα, όλων μαζί, που δηλώνουν Pro χωρίς απόδειξη (εκδόσεις πριν την 1.0.3)
 GLOBAL_DAILY = "30"            # ανώτατο όριο ερωτήσεων την ημέρα για όλους (όριο κόστους)
 ALLOWED_ORIGINS = "https://anatomy3d-ultimate.pages.dev,https://mariostrouthos-wq.github.io"
 
 # Μυστικά (ΔΕΝ γράφονται εδώ):
 #   npx wrangler secret put ANTHROPIC_API_KEY
 #   npx wrangler secret put ADMIN_TOKEN
-#   (αργότερα, για έλεγχο Pro) npx wrangler secret put RC_SECRET
+#   (προαιρετικό: χωρίς αυτό ο έλεγχος γίνεται με τα δημόσια κλειδιά) npx wrangler secret put RC_SECRET

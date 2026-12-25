@@ -16,7 +16,7 @@ public=()
 unknown=()
 while IFS= read -r entry; do
   case "$entry" in
-    clinic|css|i18n|icons|js|ref|rehab|tests|vhp) public+=("$entry") ;;
+    clinic|css|fonts|i18n|icons|js|ref|rehab|tests|vhp) public+=("$entry") ;;
     *.html|sw.js|manifest.webmanifest|LICENSE|.nojekyll) public+=("$entry") ;;
     anatomy2.bin|anatomy2.json|ao2.bin|extra.bin|extra.json|organs.bin|organs.json) public+=("$entry") ;;
     .github|.gitignore|README.md|assistant-server|codemagic.yaml|program|store|tools) ;;
@@ -37,6 +37,8 @@ done
 # Cloudflare Pages refuses files over 25 MiB.
 big=$(find "$out" -type f -size +25600k)
 [ -z "$big" ] || { echo "::error::Over 25 MiB: $big"; exit 1; }
+
+node tools/site/headers.mjs "$out"
 
 version=$(sed -n "s/^const VERSION = '\(.*\)';.*/\1/p" "$out/sw.js")
 [ -n "$version" ] || { echo "::error::No VERSION in sw.js"; exit 1; }
