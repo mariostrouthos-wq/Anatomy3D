@@ -448,7 +448,7 @@ mhHide:"✂️ Hide", mhHideT:"Hide this muscle to see what lies beneath", mhDig
  srK:{root:"Root",mus:"Muscle",nerve:"Nerve",tend:"Tendon",comp:"Compartment",bone:"Bone",joint:"Joint",rom:"Movement",test:"Clinical test",rhb:"Rehab",map:"Map",tool:"Tool"},
  bnT:"Skeleton only. Tap a bone: name, joint, movements and glides.", bnClear:"🦴 Clear joint", bnClearT:"Hides only the muscles around the joint", bnMove:"↔ Movements and glides",
  bnHidden:"{0} muscles around the joint are hidden. “Show all” brings them back.",
- romMV:"Muscles:", romMVo:{act:"Only the working ones",none:"None (bones only)",all:"All"},
+ romZ1:"🔍 C0–C2 close-up", romZ0:"Whole head", romMV:"Muscles:", romMVo:{act:"Only the working ones",none:"None (bones only)",all:"All"},
  arH:"Arthrokinematics: what the joint surfaces do",
  arCvx:"The convex surface ({0}) moves on the concave one ({1}): roll and glide go in opposite directions.",
  arCcv:"The concave surface ({0}) moves on the convex one ({1}): roll and glide go in the same direction.",

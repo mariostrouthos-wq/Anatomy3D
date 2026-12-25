@@ -448,7 +448,7 @@ mhHide:"✂️ Ocultar", mhHideT:"Oculte este músculo para ver o que há embaix
  srK:{root:"Raiz",mus:"Músculo",nerve:"Nervo",tend:"Tendão",comp:"Compartimento",bone:"Osso",joint:"Articulação",rom:"Movimento",test:"Teste clínico",rhb:"Reabilitação",map:"Mapa",tool:"Ferramenta"},
  bnT:"Só esqueleto. Toque um osso: nome, articulação, movimentos e deslizamentos.", bnClear:"🦴 Liberar articulação", bnClearT:"Oculta só os músculos ao redor da articulação", bnMove:"↔ Movimentos e deslizamentos",
  bnHidden:"{0} músculos ao redor da articulação foram ocultados. “Mostrar todos” os traz de volta.",
- romMV:"Músculos:", romMVo:{act:"Só os que trabalham",none:"Nenhum (só ossos)",all:"Todos"},
+ romZ1:"🔍 C0–C2 de perto", romZ0:"Cabeça inteira", romMV:"Músculos:", romMVo:{act:"Só os que trabalham",none:"Nenhum (só ossos)",all:"Todos"},
  arH:"Artrocinemática: o que fazem as superfícies articulares",
  arCvx:"A superfície convexa ({0}) se move sobre a côncava ({1}): rolamento e deslizamento vão em sentidos opostos.",
  arCcv:"A superfície côncava ({0}) se move sobre a convexa ({1}): rolamento e deslizamento vão no mesmo sentido.",

@@ -449,7 +449,7 @@ mhHide:"✂️ Nascondi", mhHideT:"Nascondi questo muscolo per vedere cosa c’�
  srK:{root:"Radice",mus:"Muscolo",nerve:"Nervo",tend:"Tendine",comp:"Compartimento",bone:"Osso",joint:"Articolazione",rom:"Movimento",test:"Test clinico",rhb:"Riabilitazione",map:"Mappa",tool:"Strumento"},
  bnT:"Solo scheletro. Tocca un osso: nome, articolazione, movimenti e scivolamenti.", bnClear:"🦴 Libera l'articolazione", bnClearT:"Nasconde solo i muscoli intorno all'articolazione", bnMove:"↔ Movimenti e scivolamenti",
  bnHidden:"Nascosti {0} muscoli intorno all'articolazione. «Mostra tutti» li riporta.",
- romMV:"Muscoli:", romMVo:{act:"Solo quelli che lavorano",none:"Nessuno (solo ossa)",all:"Tutti"},
+ romZ1:"🔍 C0–C2 da vicino", romZ0:"Testa intera", romMV:"Muscoli:", romMVo:{act:"Solo quelli che lavorano",none:"Nessuno (solo ossa)",all:"Tutti"},
  arH:"Artrocinematica: cosa fanno le superfici articolari",
  arCvx:"Si muove la superficie convessa ({0}) su quella concava ({1}): rotolamento e scivolamento vanno in direzioni opposte.",
  arCcv:"Si muove la superficie concava ({0}) su quella convessa ({1}): rotolamento e scivolamento vanno nella stessa direzione.",

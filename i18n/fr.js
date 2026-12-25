@@ -449,7 +449,7 @@ mhHide:"✂️ Masquer", mhHideT:"Masquer ce muscle pour voir ce qu’il y a des
  srK:{root:"Racine",mus:"Muscle",nerve:"Nerf",tend:"Tendon",comp:"Loge",bone:"Os",joint:"Articulation",rom:"Mouvement",test:"Test clinique",rhb:"Rééducation",map:"Carte",tool:"Outil"},
  bnT:"Squelette seul. Touchez un os : nom, articulation, mouvements et glissements.", bnClear:"🦴 Dégager l'articulation", bnClearT:"Masque seulement les muscles autour de l'articulation", bnMove:"↔ Mouvements et glissements",
  bnHidden:"{0} muscles autour de l'articulation sont masqués. « Tout afficher » les fait revenir.",
- romMV:"Muscles :", romMVo:{act:"Seulement ceux qui travaillent",none:"Aucun (os seulement)",all:"Tous"},
+ romZ1:"🔍 C0–C2 de près", romZ0:"Tête entière", romMV:"Muscles :", romMVo:{act:"Seulement ceux qui travaillent",none:"Aucun (os seulement)",all:"Tous"},
  arH:"Arthrocinématique : ce que font les surfaces articulaires",
  arCvx:"La surface convexe ({0}) se déplace sur la concave ({1}) : roulement et glissement vont en sens opposés.",
  arCcv:"La surface concave ({0}) se déplace sur la convexe ({1}) : roulement et glissement vont dans le même sens.",

@@ -449,7 +449,7 @@ mhHide:"✂️ Ausblenden", mhHideT:"Diesen Muskel ausblenden, um zu sehen, was 
  srK:{root:"Wurzel",mus:"Muskel",nerve:"Nerv",tend:"Sehne",comp:"Loge",bone:"Knochen",joint:"Gelenk",rom:"Bewegung",test:"Klinischer Test",rhb:"Reha",map:"Karte",tool:"Werkzeug"},
  bnT:"Nur Skelett. Tippe auf einen Knochen: Name, Gelenk, Bewegungen und Gleiten.", bnClear:"🦴 Gelenk freilegen", bnClearT:"Blendet nur die Muskeln um das Gelenk aus", bnMove:"↔ Bewegungen und Gleiten",
  bnHidden:"{0} Muskeln um das Gelenk sind ausgeblendet. „Alle zeigen“ holt sie zurück.",
- romMV:"Muskeln:", romMVo:{act:"Nur die arbeitenden",none:"Keine (nur Knochen)",all:"Alle"},
+ romZ1:"🔍 C0–C2 aus der Nähe", romZ0:"Ganzer Kopf", romMV:"Muskeln:", romMVo:{act:"Nur die arbeitenden",none:"Keine (nur Knochen)",all:"Alle"},
  arH:"Arthrokinematik: was die Gelenkflächen tun",
  arCvx:"Die konvexe Fläche ({0}) bewegt sich auf der konkaven ({1}): Rollen und Gleiten gehen in entgegengesetzte Richtungen.",
  arCcv:"Die konkave Fläche ({0}) bewegt sich auf der konvexen ({1}): Rollen und Gleiten gehen in dieselbe Richtung.",

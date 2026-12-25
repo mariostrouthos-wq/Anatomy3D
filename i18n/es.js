@@ -449,7 +449,7 @@ mhHide:"✂️ Ocultar", mhHideT:"Oculta este músculo para ver lo que hay debaj
  srK:{root:"Raíz",mus:"Músculo",nerve:"Nervio",tend:"Tendón",comp:"Compartimento",bone:"Hueso",joint:"Articulación",rom:"Movimiento",test:"Prueba clínica",rhb:"Rehabilitación",map:"Mapa",tool:"Herramienta"},
  bnT:"Solo esqueleto. Toca un hueso: nombre, articulación, movimientos y deslizamientos.", bnClear:"🦴 Despejar articulación", bnClearT:"Oculta solo los músculos alrededor de la articulación", bnMove:"↔ Movimientos y deslizamientos",
  bnHidden:"Se ocultaron {0} músculos alrededor de la articulación. «Mostrar todo» los recupera.",
- romMV:"Músculos:", romMVo:{act:"Solo los que trabajan",none:"Ninguno (solo huesos)",all:"Todos"},
+ romZ1:"🔍 C0–C2 de cerca", romZ0:"Toda la cabeza", romMV:"Músculos:", romMVo:{act:"Solo los que trabajan",none:"Ninguno (solo huesos)",all:"Todos"},
  arH:"Artrocinemática: qué hacen las superficies articulares",
  arCvx:"Se mueve la superficie convexa ({0}) sobre la cóncava ({1}): rodamiento y deslizamiento van en sentidos opuestos.",
  arCcv:"Se mueve la superficie cóncava ({0}) sobre la convexa ({1}): rodamiento y deslizamiento van en el mismo sentido.",

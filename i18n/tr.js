@@ -449,7 +449,7 @@ mhHide:"✂️ Gizle", mhHideT:"Altında ne olduğunu görmek için bu kası giz
  srK:{root:"Kök",mus:"Kas",nerve:"Sinir",tend:"Tendon",comp:"Kompartman",bone:"Kemik",joint:"Eklem",rom:"Hareket",test:"Klinik test",rhb:"Rehabilitasyon",map:"Harita",tool:"Araç"},
  bnT:"Yalnızca iskelet. Bir kemiğe dokun: adı, eklemi, hareketleri ve kaymaları.", bnClear:"🦴 Eklemi aç", bnClearT:"Yalnızca eklem çevresindeki kasları gizler", bnMove:"↔ Hareketler ve kaymalar",
  bnHidden:"Eklem çevresindeki {0} kas gizlendi. “Tümünü göster” geri getirir.",
- romMV:"Kaslar:", romMVo:{act:"Yalnızca çalışanlar",none:"Hiçbiri (yalnızca kemikler)",all:"Tümü"},
+ romZ1:"🔍 C0–C2 yakından", romZ0:"Tüm baş", romMV:"Kaslar:", romMVo:{act:"Yalnızca çalışanlar",none:"Hiçbiri (yalnızca kemikler)",all:"Tümü"},
  arH:"Artrokinematik: eklem yüzeyleri ne yapar",
  arCvx:"Konveks yüzey ({0}) konkav yüzey ({1}) üzerinde hareket eder: yuvarlanma ve kayma zıt yönlerdedir.",
  arCcv:"Konkav yüzey ({0}) konveks yüzey ({1}) üzerinde hareket eder: yuvarlanma ve kayma aynı yöndedir.",
