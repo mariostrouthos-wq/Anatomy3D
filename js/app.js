@@ -4464,7 +4464,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   // ξαναμικραίνει, εκτός αν το άλλαξε ο χρήστης· κουίζ και περιστατικά δείχνουν πρώτα την ερώτηση ή την απάντηση, και το panTo() κρατά ένα σημείο
   // στην κορυφή όσο ξαναγράφεται η ίδια σελίδα (ώσπου ο χρήστης να αγγίξει το πάνελ).
   const det=$('detail'); let anc='', ancT=0;
-  const ancGo=()=>{ const t=mob()&&(anc&&det.querySelector(anc)||(det.querySelector('.case-opts~.case-res')||det.querySelector('.case-v'))); det.scrollTop=+det.dataset.keepy||(t?det.scrollTop+t.getBoundingClientRect().top-det.getBoundingClientRect().top-26:0); };
+  const ancGo=()=>{ const t=mob()&&(anc&&det.querySelector(anc)||(det.querySelector('.case-opts~.case-res')||det.querySelector('.case-v'))); det.scrollTop=+det.dataset.keepy||(t?det.scrollTop+t.getBoundingClientRect().top-det.getBoundingClientRect().top-42:0); };
   window.panTo=q=>{ anc=q; clearTimeout(ancT); ancT=setTimeout(()=>{ anc=''; },2500); ancGo(); };
   ['pointerdown','wheel'].forEach(e=>det.addEventListener(e,()=>{ anc=''; },{passive:true}));
   new MutationObserver(()=>{ const tall=mob()&&!!det.querySelector('[data-tall]');

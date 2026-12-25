@@ -429,7 +429,7 @@ html[data-fs="s"] :is(.detail,.now,.fbd,.layers,.srres){zoom:.92}
   body.mob.uioff .tb.views,body.mob.uioff .now{display:none!important}
   body.mob .stage>#detail{display:none;position:fixed;z-index:60;left:0;right:0;bottom:var(--tbh);top:auto;height:var(--dh,46dvh);overflow:auto;border-radius:18px 18px 0 0;padding:40px 16px 20px;box-shadow:0 -10px 40px rgba(0,0,0,.45);overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
   body.mob.mdet .stage>#detail{display:block}
-  body.mob.mdet .dgrab{display:flex;position:fixed;z-index:61;left:0;right:0;bottom:calc(var(--tbh) + var(--dh,46dvh) - 40px);height:40px;align-items:center;justify-content:center;touch-action:none}
+  body.mob.mdet .dgrab{display:flex;position:fixed;z-index:61;left:0;right:0;bottom:calc(var(--tbh) + var(--dh,46dvh) - 40px);height:40px;align-items:center;justify-content:center;touch-action:none;border-radius:18px 18px 0 0;background:linear-gradient(var(--surface) 32px,transparent)}
   body.mob.mdet .dgrab::before{content:'';width:48px;height:5px;border-radius:3px;background:var(--line-strong)}
   .dgrab .dx{position:absolute;right:8px;top:2px;width:44px;height:36px;border:0;border-radius:10px;background:none;color:var(--ink);font-size:18px;cursor:pointer}
   .dgrab .dm{position:absolute;left:0;right:56px;top:0;bottom:0;border:0;background:none;cursor:pointer}
