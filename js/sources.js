@@ -25,11 +25,6 @@ const SP='https://www.ncbi.nlm.nih.gov/books/NBK430685/';
 // [ταίριασμα στο κείμενο της κάρτας, πλήρης παραπομπή, σύνδεσμος]
 const BOOKS=[
  // μύες στις κινήσεις (εύρος κίνησης): η σελίδα που ελέγχθηκε. Πριν από τις γενικές, για να πιάνουν πρώτες
- [/Como 2024/g,"Como CJ, LeVasseur CM, Oyekan A, et al. Dynamic in vivo 3D atlantooccipital kinematics during multiplanar physiologic motions. J Biomech. 2024;173:112236.","https://doi.org/10.1016/j.jbiomech.2024.112236"],
- [/Kenhub \(Atlantoaxial\)/g,"Kenhub. Atlantoaxial joint.","https://www.kenhub.com/en/library/anatomy/atlantoaxial-joint"],
- [/Ishii 2004/g,"Ishii T, et al. Kinematics of the upper cervical spine in rotation: in vivo three-dimensional analysis. Spine. 2004.","https://pubmed.ncbi.nlm.nih.gov/15087810/"],
- [/Ishii 2006/g,"Ishii T, Mukai Y, Hosono N, et al. Kinematics of the cervical spine in lateral bending: in vivo three-dimensional analysis. Spine. 2006.","https://pubmed.ncbi.nlm.nih.gov/16418633/"],
- [/Boszczyk 2012/g,"Boszczyk BM, Littlewood AP, Putz R. A geometrical model of vertical translation and alar ligament tension in atlanto-axial rotation. Eur Spine J. 2012;21(8):1575-1579.","https://pmc.ncbi.nlm.nih.gov/articles/PMC3535240/"],
  [/Neumann \(Hip\)/g,"Neumann DA. Kinesiology of the Musculoskeletal System: Foundations for Rehabilitation. Chapter 12: Hip.","https://clinicalgate.com/2015/03/18/hip-5/"],
  [/Neumann \(Shoulder Complex\)/g,"Neumann DA. Kinesiology of the Musculoskeletal System: Foundations for Rehabilitation. Chapter 5: Shoulder Complex.","https://clinicalgate.com/shoulder-complex/"],
  [/Neumann \(Wrist\)/g,"Neumann DA. Anatomy and Kinesiology of the Wrist: Reviewing the Essentials. Lecture slides, 2024.","https://sites.uwm.edu/wihand/files/2024/04/01-Thursday-Neumann-Anatomy-and-Kinesiology-of-the-Wrist-Reviewing-the-Essentials-9647c935db580609.pdf"],
@@ -57,8 +52,6 @@ const BOOKS=[
  [/Kenhub \(Semispinalis\)/g,"Kenhub. Semispinalis cervicis muscle.","https://www.kenhub.com/en/library/anatomy/semispinalis-cervicis-muscle"],
  [/Kenhub \(Levator\)/g,"Kenhub. Levator scapulae muscle.","https://www.kenhub.com/en/library/anatomy/levator-scapulae-muscle"],
  [/Kenhub \(Trapezius\)/g,"Kenhub. Trapezius muscle.","https://www.kenhub.com/en/library/anatomy/trapezius-muscle"],
- [/Lecturio \(Neck\)/g,"Lecturio. Muscles of the Neck: Anatomy.","https://lecturio.com/concepts/muscles-of-the-neck"],
- [/Scalene rotation study 2010/g,"Functional anatomy of human scalene musculature: rotation of the cervical spine. J Manipulative Physiol Ther. 2010;33(8):594-602.","https://pubmed.ncbi.nlm.nih.gov/21036281/"],
  [/Kenhub \(Trunk\)/g,"Kenhub. Muscles of the trunk.","https://www.kenhub.com/en/library/anatomy/muscles-of-the-trunk"],
  [/Gray[’']s(?: Anatomy)?/g,'Standring S (ed.). Gray’s Anatomy: The Anatomical Basis of Clinical Practice. 42nd ed. Elsevier; 2020.',WC("Gray's Anatomy anatomical basis of clinical practice Standring")],
  [/Moore(?:, Clinically Oriented Anatomy)?/g,'Moore KL, Dalley AF, Agur AMR. Clinically Oriented Anatomy. 9th ed. Wolters Kluwer; 2022.',WC('Clinically Oriented Anatomy Moore Dalley Agur')],
@@ -76,9 +69,6 @@ const BOOKS=[
  [/AAOS/g,'Greene WB, Heckman JD (eds.). The Clinical Measurement of Joint Motion. American Academy of Orthopaedic Surgeons; 1994.',WC('The Clinical Measurement of Joint Motion Greene Heckman')],
  [/StatPearls/g,'StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; updated continuously. NCBI Bookshelf.',SP],
  [/Golanó/g,'Golanó P, Vega J, de Leeuw PAJ, et al. Anatomy of the ankle ligaments: a pictorial essay. Knee Surg Sports Traumatol Arthrosc. 2010;18(5):557-569.',PM('Golano anatomy of the ankle ligaments pictorial essay')],
- [/Wu 2007/g,'Wu SK, Kuo LC, Lan HC, Tsai SW, Chen CL, Su FC. The quantitative measurements of the intervertebral angulation and translation during cervical flexion and extension. Eur Spine J. 2007;16(9):1435-1444. doi:10.1007/s00586-007-0372-4','https://doi.org/10.1007/s00586-007-0372-4'],
- [/Zhou 2019/g,'Zhou C, Wang H, Wang C, et al. Intervertebral range of motion characteristics of normal cervical spinal segments (C0-T1) during in vivo neck motions. J Biomech. 2019;98:109418. doi:10.1016/j.jbiomech.2019.109418','https://doi.org/10.1016/j.jbiomech.2019.109418'],
- [/Zhao 2013/g,'Zhao X, Wu ZX, Han BJ, Yan YB, Zhang Y, Lei W. Three-dimensional analysis of cervical spine segmental motion in rotation. Arch Med Sci. 2013;9(3):515-520. doi:10.5114/aoms.2013.35325','https://doi.org/10.5114/aoms.2013.35325'],
  [/Vleeming/g,'Vleeming A, Schuenke MD, Masi AT, et al. The sacroiliac joint: an overview of its anatomy, function and potential clinical implications. J Anat. 2012;221(6):537-567.',PM('Vleeming sacroiliac joint overview anatomy function potential clinical implications')],
  [/Berger 2001/g,'Berger RA. The anatomy of the ligaments of the wrist and distal radioulnar joints. Clin Orthop Relat Res. 2001;(383):32-40.',PM('Berger anatomy of the ligaments of the wrist and distal radioulnar joints')],
  // μύες που συμπληρώθηκαν με βάση τη διεθνή ονοματολογία (παραλλαγές, μεσεγκάρσιοι θώρακα)

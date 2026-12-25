@@ -402,7 +402,7 @@ body.f3d.uioff .tb.views,body.f3d.uioff .layers,body.f3d.uioff .hint,body.f3d.ui
 .libb{overflow:auto;padding:0 0 24px;overscroll-behavior:contain}.libb .sec{margin-top:18px}
 .toast{position:fixed;left:50%;bottom:calc(var(--tbh,0px) + 18px);transform:translateX(-50%);z-index:200;background:rgba(14,21,29,.95);color:#e6ecf2;border:1px solid #ffffff22;border-radius:12px;padding:10px 14px;font-size:14px;max-width:calc(100vw - 32px);text-align:center;pointer-events:none;transition:opacity .3s}
 .toast[hidden]{display:none}
-.rom-mv{margin-top:12px}.rom-z{position:static;display:block;height:40px;margin-top:12px;color:inherit;background:var(--bg);border:1px solid var(--line)}#labels.ucz .lab:not(.ucl),#labels:not(.ucz) .ucl{display:none!important}.rom-mv .seg span{min-width:0;margin-inline-end:4px}
+.rom-mv{margin-top:12px}.rom-mv .seg span{min-width:0;margin-inline-end:4px}
 .arth{margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--rc) 6%,var(--surface))}
 .arth h4{margin:0 0 6px;font-size:15px}.arth p{margin:4px 0;font-size:14.5px;line-height:1.5}.arth .ar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .arth .ar span{display:inline-flex;gap:6px;align-items:center;padding:4px 10px;border-radius:999px;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--surface)}
@@ -446,14 +446,12 @@ html[data-fs="s"] :is(.detail,.now,.fbd,.layers,.srres){zoom:.92}
   body.mob.rmini #detail>.rom-ref a{color:#cfe2ff}
   body.mob.rmini #romSel{grid-area:sel;width:100%;min-width:0;margin:0}
   body.mob.rmini #romMore{grid-area:more}
-  body.mob.rmini.rzc.mdet .stage>#detail{grid-template-areas:"sel sel more x" "play sl deg deg" "ref ref z z"}
-  body.mob.rmini #romZ{display:block;grid-area:z;margin:0;font-size:14px;padding:0 10px;white-space:nowrap}
   body.mob.rmini #romX{grid-area:x}
   body.mob.rmini #romPlay{grid-area:play}
   body.mob.rmini #romSl{grid-area:sl;width:100%;min-width:0;margin:0}
   body.mob.rmini #romDeg{grid-area:deg;display:flex;align-items:baseline;justify-content:flex-end;gap:5px;min-width:98px;font-size:26px;color:#fff;text-shadow:0 1px 4px #000}
   body.mob.rmini #romDeg::after{content:attr(data-max);font-size:13px;font-weight:600;opacity:.85}
-  body.mob.rmini #detail :is(#romSel,#romPlay,#romMore,#romX,#romZ){height:44px;color:#fff;background-color:rgba(14,21,29,.6);border:1px solid #ffffff3d;border-radius:12px}
+  body.mob.rmini #detail :is(#romSel,#romPlay,#romMore,#romX){height:44px;color:#fff;background-color:rgba(14,21,29,.6);border:1px solid #ffffff3d;border-radius:12px}
   body.mob.rmini #romSel :is(option,optgroup){color:#111;background:#fff}
   body.mob .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:70;height:var(--tbh);padding-bottom:env(safe-area-inset-bottom);background:light-dark(rgba(255,255,255,.97),rgba(14,21,29,.97));border-top:1px solid var(--line);backdrop-filter:blur(10px)}
   .tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;border:0;background:none;color:var(--muted);font:inherit;font-size:11px;font-weight:600;cursor:pointer;padding:4px 2px;-webkit-tap-highlight-color:transparent}
