@@ -4,16 +4,19 @@ Prepares the App Store version via the App Store Connect API: attaches the newes
 to the editable version and prints the state of every in-app purchase / subscription.
 It submits for review only with SUBMIT=1.
 Env (set by Codemagic's App Store Connect integration): APP_STORE_CONNECT_ISSUER_ID,
-APP_STORE_CONNECT_KEY_IDENTIFIER, APP_STORE_CONNECT_PRIVATE_KEY. Optional: BUILD (number),
+APP_STORE_CONNECT_KEY_IDENTIFIER, APP_STORE_CONNECT_PRIVATE_KEY. Optional: BUILD (number; default: "_build" of
+release-<version>.json, else the newest),
 VERSION (default: package.json), REQUIRE_SUBS (product ids that must be ready, or SUBMIT stops)."""
 import json, os, sys, time, urllib.request, urllib.error
 import jwt
 
 API = "https://api.appstoreconnect.apple.com"
 BUNDLE = os.environ.get("BUNDLE_ID", "com.mariostrouthos.anatomy3d")
-WANT_BUILD = os.environ.get("BUILD", "").strip()
 PACKAGE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "package.json")
 WANT_VERSION = os.environ.get("VERSION", "").strip() or json.load(open(PACKAGE, encoding="utf-8"))["version"]
+# "_build" στο release-<έκδοση>.json κλειδώνει το build, ώστε ένα νεότερο δοκιμαστικό του TestFlight να μη μπει κατά λάθος στην έκδοση
+RELEASE = os.path.join(os.path.dirname(PACKAGE), f"release-{WANT_VERSION}.json")
+WANT_BUILD = os.environ.get("BUILD", "").strip() or (json.load(open(RELEASE, encoding="utf-8")).get("_build", "") if os.path.exists(RELEASE) else "")
 
 def load_key():
     import base64, re, textwrap
@@ -74,7 +77,7 @@ valid = [b for b in builds if b["attributes"]["processingState"] == "VALID" and 
 if WANT_BUILD:
     valid = [b for b in valid if b["attributes"]["version"] == WANT_BUILD]
 if not valid:
-    sys.exit(f"No VALID build of {WANT_VERSION} to attach yet")
+    sys.exit(f"No VALID build {WANT_BUILD} of {WANT_VERSION} to attach yet")
 best = max(valid, key=lambda b: int(b["attributes"]["version"]))
 cur = call("GET", f"/v1/appStoreVersions/{ver['id']}/relationships/build")
 cur_id = (cur.get("data") or {}).get("id")
