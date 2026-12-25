@@ -26,6 +26,9 @@ const SP='https://www.ncbi.nlm.nih.gov/books/NBK430685/';
 const BOOKS=[
  [/Gray[’']s(?: Anatomy)?/g,'Standring S (ed.). Gray’s Anatomy: The Anatomical Basis of Clinical Practice. 42nd ed. Elsevier; 2020.',WC("Gray's Anatomy anatomical basis of clinical practice Standring")],
  [/Moore(?:, Clinically Oriented Anatomy)?/g,'Moore KL, Dalley AF, Agur AMR. Clinically Oriented Anatomy. 9th ed. Wolters Kluwer; 2022.',WC('Clinically Oriented Anatomy Moore Dalley Agur')],
+ [/Muscolino(?:, Manual Therapy for the Low Back and Pelvis)?(?:,? 2015)?/g,'Muscolino JE. Manual Therapy for the Low Back and Pelvis: A Clinical Orthopedic Approach. Wolters Kluwer; 2015.','https://learnmuscles.com/blog/2026/02/17/motions-lumbar-spine/'],
+ [/White (?:&|and|και) Panjabi(?: 1990)?/g,'White AA, Panjabi MM. Clinical Biomechanics of the Spine. 2nd ed. Lippincott; 1990.',WC('Clinical Biomechanics of the Spine White Panjabi')],
+ [/Dvo[řr][áa]k 1991/g,'Dvořák J, Panjabi MM, Chang DG, Theiler R, Grob D. Functional radiographic diagnosis of the lumbar spine: flexion–extension and lateral bending. Spine. 1991;16(5):562–571.','https://doi.org/10.1097/00007632-199105000-00014'],
  [/Neumann(?:, Kinesiology of the Musculoskeletal System)?/g,'Neumann DA. Kinesiology of the Musculoskeletal System: Foundations for Rehabilitation. 3rd ed. Elsevier; 2017.',WC('Kinesiology of the Musculoskeletal System Neumann')],
  [/Magee(?:, Orthopedic Physical Assessment)?/g,'Magee DJ, Manske RC. Orthopedic Physical Assessment. 7th ed. Elsevier; 2021.',WC('Orthopedic Physical Assessment Magee')],
  [/Kendall/g,'Kendall FP, McCreary EK, Provance PG, et al. Muscles: Testing and Function with Posture and Pain. 5th ed. Lippincott Williams & Wilkins; 2005.',WC('Muscles Testing and Function with Posture and Pain Kendall')],

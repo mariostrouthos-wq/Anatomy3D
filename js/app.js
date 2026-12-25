@@ -501,10 +501,21 @@ const IAP=[0.082,1.28,-0.103], SAP=[0.07,1.405,-0.077]; // κάτω και άν�
 JD.push(['at','neck',[0,1.548,-0.025]]); // άτλαντας: γυρίζει γύρω από τον οδόντα του άξονα (Α1–Α2)
 // μέση και κατώτερη αυχενική: κάθε σπόνδυλος Α3–Α6 κινείται μόνος του (το «neck» είναι ο άξονας, Α2· ο Α7 μένει με τον κορμό)
 [['c6',1.468],['c5',1.4835],['c4',1.4985],['c3',1.516]].forEach(([n,y])=>JD.push([n,'trunk',[0,y,-0.02]]));
-const AUXB=/^(dia|pel|at|c[3-6]|(ta|cl|sc|pt|ia|sa|el[123r])[RL])$/;
+// κορμός: οι οσφυϊκοί σπόνδυλοι ένας ένας και η θωρακική μοίρα ανά δύο· το «trunk» είναι το πάνω μέρος του θώρακα (Θ2), το «root» η λεκάνη
+[['l5',1.01],['l4',1.038],['l3',1.067],['l2',1.094],['l1',1.121],['t12',1.152],['t10',1.207],['t8',1.262],['t6',1.322],['t4',1.378]].forEach(([n,y])=>JD.push([n,'root',[0,y,-0.02]]));
+// δάκτυλα: πραγματικές αρθρώσεις (ΜΚΦ, εγγύς και άπω ΦΦ, του αντίχειρα ΜΚΦ και ΦΦ, του μεγάλου δακτύλου του ποδιού ΜΤΦ). DGT: [όνομα, γονιός, βάση του μετακαρπίου, αρθρώσεις…, άκρη], θέσεις από τα οστά του μοντέλου
+const DGT=[['g2','fi',[0.2698,0.8583,0.025],[0.2895,0.801,0.0382],[0.2979,0.7658,0.0535],[0.3063,0.7525,0.0715],[0.3088,0.7415,0.085]],
+ ['g3','fi',[0.2596,0.8579,0.0186],[0.2643,0.8015,0.0388],[0.272,0.764,0.0607],[0.2763,0.742,0.0786],[0.2779,0.7335,0.0934]],
+ ['g4','fi',[0.249,0.8571,0.0217],[0.2489,0.806,0.038],[0.2479,0.7697,0.0587],[0.2505,0.7494,0.0788],[0.2508,0.7444,0.0933]],
+ ['g5','fi',[0.2398,0.8591,0.0253],[0.229,0.8134,0.041],[0.2263,0.7826,0.0568],[0.2214,0.7683,0.0698],[0.2218,0.7564,0.0807]],
+ ['g1','th',[0.2784,0.8696,0.0288],[0.3056,0.8442,0.0497],[0.3138,0.8176,0.061],[0.3217,0.7997,0.0708]],
+ ['ht','an',[0.0811,0.05,0.0427],[0.092,0.0175,0.0885],[0.1205,0.0125,0.1335]]];
+DGT.forEach(([n,p,,...J])=>['R','L'].forEach(s=>J.slice(0,-1).forEach((q,i)=>JD.push([n+(i+1)+s,i?n+i+s:p+s,[s==='R'?q[0]:-q[0],q[1],q[2]]]))));
+const AUXB=/^(dia|pel|at|c[3-6]|l[1-5]|t(12|10|8|6|4)|(ta|cl|sc|pt|ia|sa|el[123r]|g[1-5][123]|ht1)[RL])$/;
 const BONE={}, BL=[];
 JD.forEach(([n,p,w])=>{ const b=new THREE.Bone(); b.name=n; b.userData.w=v3(w); if(p){ BONE[p].add(b); b.position.copy(b.userData.w).sub(BONE[p].userData.w); } else { b.position.copy(b.userData.w); scene.add(b); }
   b.userData.rest=b.position.clone(); BONE[n]=b; BL.push(b); });
+{ const d=BONE.dia, t=BONE.t10; t.add(d); d.position.copy(d.userData.w).sub(t.userData.w); d.userData.rest.copy(d.position); } // το διάφραγμα ακολουθεί τα κάτω πλευρά
 scene.updateMatrixWorld(true); BL.forEach(b=>{ b.userData.inv=b.matrixWorld.clone().invert(); });
 const BI=Object.fromEntries(BL.map((b,i)=>[b.name,i]));
 const PSEG={head:'head',jaw:'head',neck:'neck',chest:'trunk',pec:'trunk',girdle:'trunk',pelvis:'root',butt:'root',delt:'sh',uarm:'sh',farm:'el',palm:'wr',thumb:'th',fing:'fi',thigh:'hip',leg:'kn',calf:'kn',foot:'an',heel:'an'};
@@ -584,12 +595,43 @@ const CLV=[['trunk',1.452,1.4475],['c6',1.468,1.4645],['c5',1.4835,1.4745],['c4'
 const CVN=[[/^axis$/i,'neck'],[/^third cervical vertebra$/i,'c3'],[/^fourth cervical vertebra$/i,'c4'],[/^fifth cervical vertebra$/i,'c5'],[/^sixth cervical vertebra$/i,'c6'],[/^seventh cervical vertebra$/i,'trunk'],[/^hyoid bone$/i,'c3'],[/cartilage$/i,'c5'],
   [/disk of axis$/i,'c3','neck'],[/disk of third cervical/i,'c4','c3'],[/disk of fourth cervical/i,'c5','c4'],[/disk of fifth cervical/i,'c6','c5'],[/disk of sixth cervical/i,'trunk','c6'],[/disk of seventh cervical/i,'trunk']];
 function neckAt(y,z){ const f=Math.min(1,Math.max(0,(-0.02-z)/0.042)), Y=i=>CLV[i][1]+(CLV[i][2]-CLV[i][1])*f; if(y<=Y(0)) return ['trunk','trunk',0]; let i=0; while(i<CLV.length-1&&y>Y(i+1)) i++; return i>=CLV.length-1?['neck','neck',0]:[CLV[i][0],CLV[i+1][0],(y-Y(i))/(Y(i+1)-Y(i))]; }
-const neckSeg=(s,y,z)=>{ if(s!=='neck') return s; const [a,b,u]=neckAt(y,z); return u>0.5?b:a; };
-function neckLv(geo,parts){ const P=geo.attributes.position, si=geo.attributes.skinIndex, sw=geo.attributes.skinWeight, N=BI.neck, W=new Map(), add=(b,w)=>{ if(w>0.001) W.set(b,(W.get(b)||0)+w); };
-  const one=(v,fx)=>{ let nw=0; for(let k=0;k<4;k++) if(si.getComponent(v,k)===N) nw+=sw.getComponent(v,k); if(!(nw>0)) return; W.clear(); for(let k=0;k<4;k++) if(si.getComponent(v,k)!==N) add(si.getComponent(v,k),sw.getComponent(v,k));
-    const [a,b,u]=fx||neckAt(P.getY(v),P.getZ(v)); add(BI[a],nw*(1-u)); add(BI[b],nw*u); const L=[...W.entries()].sort((x,y)=>y[1]-x[1]).slice(0,4), t=L.reduce((q,e)=>q+e[1],0); for(let k=0;k<4;k++){ si.setComponent(v,k,L[k]?L[k][0]:0); sw.setComponent(v,k,L[k]?L[k][1]/t:0); } };
+// TLV: επίπεδα του κορμού [άρθρωση, ύψος]. Στα πλάγια η κίνηση αρχίζει πάνω από τη λαγόνια ακρολοφία
+const TLV=[['root',0.982],['l5',1.01],['l4',1.038],['l3',1.067],['l2',1.094],['l1',1.121],['t12',1.152],['t10',1.207],['t8',1.262],['t6',1.322],['t4',1.378],['trunk',1.42]];
+function trunkAt(x,y){ const k=0.063*sm01(0.045,0.095,Math.abs(x)), Y=i=>TLV[i][1]+k*Math.max(0,1-(TLV[i][1]-0.982)/0.225); if(y<=Y(0)) return ['root','root',0]; let i=0; while(i<TLV.length-1&&y>Y(i+1)) i++; return i>=TLV.length-1?['trunk','trunk',0]:[TLV[i][0],TLV[i+1][0],(y-Y(i))/(Y(i+1)-Y(i))]; }
+const TVN=/^(\w+) (thoracic|lumbar) vertebra$/i, PELV=/hip bone|sacrum|coccy|disk of fifth lumbar/i;
+const neckSeg=(s,y,z,x)=>{ if(s==='trunk'||s==='root'){ const [a,b,u]=trunkAt(x,y); return u>0.5?b:a; } if(s!=='neck') return s; const [a,b,u]=neckAt(y,z); return u>0.5?b:a; };
+// άξονας κάμψης και γωνία ανάπαυσης κάθε άρθρωσης: το μοντέλο έχει τα δάκτυλα λίγο λυγισμένα, οι μοίρες μετρούν από το ίσιο δάκτυλο
+const DGX={}; DGT.forEach(([n,p,...J])=>{ const V=J.map(v3), D=V.slice(1).map((q,i)=>q.clone().sub(V[i]).normalize()), ax=n==='ht'?new THREE.Vector3(1,0,0):new THREE.Vector3().crossVectors(D[0],D[n==='g1'?1:2]).normalize();
+  DGX[n]={p,V,ax,rest:D.slice(1).map((d,i)=>{ const a=D[i].clone().projectOnPlane(ax), b=d.clone().projectOnPlane(ax); return n==='ht'?0:Math.atan2(new THREE.Vector3().crossVectors(a,b).dot(ax),a.dot(b)); })}; });
+const DGN=[[/index finger/i,'g2'],[/middle finger/i,'g3'],[/ring finger/i,'g4'],[/little finger/i,'g5'],[/thumb/i,'g1'],[/big toe/i,'ht']], DGF=['g2','g3','g4','g5'], _dp=new THREE.Vector3(), _dq=new THREE.Vector3(), _dl=new THREE.Line3();
+const dgSeg=(n,x,y,z)=>{ const V=DGX[n].V; let bd=1; _dp.set(Math.abs(x),y,z); for(let i=0;i<V.length-1;i++){ _dl.start.copy(V[i]); _dl.end.copy(V[i+1]); bd=Math.min(bd,_dl.closestPointToPoint(_dp,true,_dq).distanceTo(_dp)); } return bd; };
+// βάρη ενός σημείου στις αρθρώσεις του δακτύλου του: ομαλό πέρασμα ±rb γύρω από κάθε άρθρωση (στο επίπεδο που διχοτομεί τα δύο οστά)
+function dgAt(P,x,y,z){ let n=P==='th'?'g1':P==='an'?'ht':null; if(!n){ let b=1; for(const k of DGF){ const d=dgSeg(k,x,y,z); if(d<b){ b=d; n=k; } } }
+  if(n==='ht'&&(z<0.075||Math.abs(x)>0.107+0.55*Math.max(0,z-0.088))) return null; const {V}=DGX[n], sd=x>=0?'R':'L', out=[]; _dp.set(Math.abs(x),y,z); let left=1;
+  for(let i=V.length-2;i>=1;i--){ const d=_dq.copy(V[i+1]).sub(V[i]).normalize().add(_dl.start.copy(V[i]).sub(V[i-1]).normalize()).normalize().dot(_dl.end.copy(_dp).sub(V[i])), rb=n==='ht'?0.008:0.006, u=sm01(-rb,rb,d), w=left*u; if(w>0.001) out.push([n+i+sd,w]); left-=w; if(left<0.001) break; }
+  if(left>0.001) out.push([DGF.includes(n)?n+1+sd:P+sd,left]); return out; }
+function dgLv(geo,parts){ const P=geo.attributes.position, si=geo.attributes.skinIndex, sw=geo.attributes.skinWeight, W=new Map(), add=(b,w)=>{ if(w>0.001) W.set(b,(W.get(b)||0)+w); }, B={}; ['fi','th','an'].forEach(k=>['R','L'].forEach(s=>B[BI[k+s]]=k));
+  const one=(v,fx)=>{ let g=null, t=0; for(let k=0;k<4;k++){ const w=sw.getComponent(v,k), b=B[si.getComponent(v,k)]; if(w>0&&b){ g=b; t+=w; } } if(!g) return; const D=fx?[[fx,1]]:dgAt(g,P.getX(v),P.getY(v),P.getZ(v)); if(!D) return;
+    W.clear(); for(let k=0;k<4;k++){ const b=si.getComponent(v,k); if(!B[b]) add(b,sw.getComponent(v,k)); } D.forEach(([b,w])=>add(BI[b],w*t));
+    const L=[...W.entries()].sort((x,y)=>y[1]-x[1]).slice(0,4), T=L.reduce((q,e)=>q+e[1],0); for(let k=0;k<4;k++){ si.setComponent(v,k,L[k]?L[k][0]:0); sw.setComponent(v,k,L[k]?L[k][1]/T:0); } };
   if(!parts){ for(let v=0;v<P.count;v++) one(v); return; }
-  parts.forEach(p=>{ const e=CVN.find(q=>q[0].test(p.name)), fx=e?[e[1],e[2]||e[1],e[2]?0.5:0]:null; for(let v=p.v0;v<p.v0+p.vn;v++) one(v,fx); }); }
+  parts.forEach(p=>{ const m=/^(proximal|middle|distal) phalanx/i.exec(p.name.replace(/^(left|right) /i,'')), e=m&&DGN.find(q=>q[0].test(p.name)); if(!e){ return; } const n=e[1], i=Math.min(DGX[n].V.length-2,/prox/i.test(m[1])?1:/mid/i.test(m[1])?2:3); for(let v=p.v0;v<p.v0+p.vn;v++) one(v,n+i+(P.getX(v)>=0?'R':'L')); }); }
+// dg: {mcp,pip,dip} για τα δάκτυλα, {tm,ti} για τον αντίχειρα, {mtp} για το μεγάλο δάκτυλο του ποδιού, σε μοίρες από την ίσια θέση
+function dgPose(o,sg){ const s=sg>0?'R':'L', set=(n,i,a)=>{ const X=DGX[n], b=BONE[n+i+s]; _gv.copy(X.ax); if(sg<0){ _gv.y*=-1; _gv.z*=-1; } b.quaternion.setFromAxisAngle(_gv,a*deg-X.rest[i-1]); };
+  if('mcp' in o) DGF.forEach(n=>{ set(n,1,o.mcp); set(n,2,o.pip||0); set(n,3,o.dip||0); }); if('tm' in o){ set('g1',1,o.tm); set('g1',2,o.ti||0); } if('mtp' in o) set('ht',1,o.mtp); }
+// ωμική ζώνη: μετατόπιση του ώμου ώστε η κλείδα να στραφεί el μοίρες πάνω και pr μοίρες μπροστά στη στερνοκλειδική
+function sgT(el,pr){ const a=v3(ACP).sub(v3(CLP)), h=new THREE.Vector3(a.x,0,a.z).normalize(), b=a.clone().applyAxisAngle(new THREE.Vector3().crossVectors(h,_UP),el*deg).applyAxisAngle(_UP,-pr*deg).sub(a); return [0,0,0,b.x,b.y,b.z]; }
+// μύες που κρατιούνται μόνο από την ωμοπλάτη και τον βραχίονα: ακολουθούν την ωμοπλάτη (πάνω θώρακας), όχι τους σπονδύλους στο ύψος τους
+const SCM=/subscapularis|spinatus|teres|deltoid|coracobrachialis|biceps brachii|triceps brachii/i;
+function neckLv(geo,parts,mus){ dgLv(geo,parts);  const P=geo.attributes.position, si=geo.attributes.skinIndex, sw=geo.attributes.skinWeight, N=BI.neck, T=BI.trunk, O=BI.root, W=new Map(), add=(b,w)=>{ if(w>0.001) W.set(b,(W.get(b)||0)+w); };
+  const one=(v,fx,ft)=>{ let nw=0, tw=0; for(let k=0;k<4;k++){ const b=si.getComponent(v,k), w=sw.getComponent(v,k); if(b===N) nw+=w; else if(b===T||b===O) tw+=w; } if(!(nw>0||tw>0)) return; W.clear(); for(let k=0;k<4;k++){ const b=si.getComponent(v,k); if(b!==N&&b!==T&&b!==O) add(b,sw.getComponent(v,k)); }
+    if(nw>0){ const [a,b,u]=fx||neckAt(P.getY(v),P.getZ(v)); add(BI[a],nw*(1-u)); add(BI[b],nw*u); } if(tw>0){ const [a,b,u]=ft||trunkAt(P.getX(v),P.getY(v)); add(BI[a],tw*(1-u)); add(BI[b],tw*u); }
+    const L=[...W.entries()].sort((x,y)=>y[1]-x[1]).slice(0,4), t=L.reduce((q,e)=>q+e[1],0); for(let k=0;k<4;k++){ si.setComponent(v,k,L[k]?L[k][0]:0); sw.setComponent(v,k,L[k]?L[k][1]/t:0); } };
+  if(!parts){ const TS=['trunk','trunk',0], sk=new Uint8Array(P.count); (mus||[]).forEach(p=>{ if(SCM.test(p.name)) sk.fill(1,p.v0,p.v0+p.vn); }); for(let v=0;v<P.count;v++) one(v,null,sk[v]?TS:null); return; }
+  // οστά: κάθε σπόνδυλος μένει άκαμπτος (βάρη από το σώμα του), η λεκάνη δεν λυγίζει
+  parts.forEach(p=>{ if(PELV.test(p.name)) return; const e=CVN.find(q=>q[0].test(p.name)), fx=e?[e[1],e[2]||e[1],e[2]?0.5:0]:null, m=p.name.match(TVN); let ft=null; if(m){ const n=DSKN0[m[1].toLowerCase()], l=/lumbar/i.test(m[2]); ft=l?['l'+n,'l'+n,0]:n<3?['trunk','trunk',0]:n===3?['t4','trunk',0.5]:n%2?['t'+(n+1),'t'+(n-1),0.5]:['t'+n,'t'+n,0]; }
+    for(let v=p.v0;v<p.v0+p.vn;v++) one(v,fx,ft); }); }
+const DSKN0={first:1,second:2,third:3,fourth:4,fifth:5,sixth:6,seventh:7,eighth:8,ninth:9,tenth:10,eleventh:11,twelfth:12};
 weigh(SK.geo); neckLv(SK.geo);
 loadEl.textContent=tx('ld5'); await new Promise(r=>setTimeout(r,20));
 
@@ -711,11 +753,11 @@ function joinGeos(list,skinned){ let nv=0, ni=0; list.forEach(g=>{ nv+=g.attribu
 // άκαμπτα: μυελός και ρίζες
 const RIGID=[], nervPickR=new THREE.Group(); nervPickR.visible=false;
 // ο μυελός λυγίζει μαζί με τη σπονδυλική στήλη (αλλιώς έβγαινε πίσω από τον αυχένα στην κάμψη)
-{ const o=G.nerve.children.find(m=>m.userData.cord), g=o.geometry, P=g.attributes.position, n=P.count, si=new Uint16Array(n*4), sw=new Float32Array(n*4), J=[['root','trunk',1.04,1.095],...CLV.slice(1).map((e,i)=>[CLV[i][0],e[0],CLV[i][1],e[1]]),['neck','head',1.54,1.562]];
+{ const o=G.nerve.children.find(m=>m.userData.cord), g=o.geometry, P=g.attributes.position, n=P.count, si=new Uint16Array(n*4), sw=new Float32Array(n*4), J=[...TLV.slice(1).map((e,i)=>[TLV[i][0],e[0],TLV[i][1],e[1]]),...CLV.slice(1).map((e,i)=>[CLV[i][0],e[0],CLV[i][1],e[1]]),['neck','head',1.54,1.562]];
   for(let v=0;v<n;v++){ const y=P.getY(v); let j=J.length-1; while(j>0&&y<J[j][2]) j--; const [a,b,y0,y1]=J[j]; let u=Math.min(1,Math.max(0,(y-y0)/(y1-y0))); u=u*u*(3-2*u); si[4*v]=BI[a]; si[4*v+1]=BI[b]; sw[4*v]=1-u; sw[4*v+1]=u; }
   g.setAttribute('skinIndex',new THREE.Uint16BufferAttribute(si,4)); g.setAttribute('skinWeight',new THREE.Float32BufferAttribute(sw,4));
   const m=new THREE.SkinnedMesh(g,cordM); m.frustumCulled=false; m.bind(skeleton); m.userData.cord=1; G.nerve.remove(o); G.nerve.add(m); }
-G.nerve.children.forEach(o=>{ if(o.isSkinnedMesh) return; o.updateMatrix(); const c=new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()); o.matrixAutoUpdate=false; RIGID.push({o,seg:neckSeg(segOf(c.x,c.y,c.z),c.y,c.z),rest:o.matrix.clone()}); });
+G.nerve.children.forEach(o=>{ if(o.isSkinnedMesh) return; o.updateMatrix(); const c=new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()); o.matrixAutoUpdate=false; RIGID.push({o,seg:neckSeg(segOf(c.x,c.y,c.z),c.y,c.z,c.x),rest:o.matrix.clone()}); });
 { const bySeg={}; RIGID.filter(r=>r.o.userData.root).forEach(r=>(bySeg[r.seg]=bySeg[r.seg]||[]).push(r));
   Object.entries(bySeg).forEach(([seg,rs])=>{ const {geo,R}=joinGeos(rs.map(r=>r.o.geometry.clone().applyMatrix4(r.rest)));
     const rg=rgeoOf(geo); RGEO.push(rg); const M=new THREE.Mesh(rg,[nerveM]); M.matrixAutoUpdate=false; G.nerve.add(M); RIGID.push({o:M,seg,rest:new THREE.Matrix4()});
@@ -958,7 +1000,7 @@ const TEND=new Float32Array(MU.geo.attributes.position.count), TEND_END=new Int8
       for(let i=-1;i<2;i++) for(let j=-1;j<2;j++) for(let k=-1;k<2;k++){ const l=BG.get(cell(a+i,b+j,c+k)); if(l) for(let e=0;e<l.length;e+=2){ const u=l[e], d=(aP.getX(u)-x)**2+(aP.getY(u)-y)**2+(aP.getZ(u)-z)**2; if(d<bd&&R[1].test(BN.info[l[e+1]].name)){ bd=d; bv=u; } } }
       if(bv<0) continue; H.add(v); for(let k=0;k<4;k++){ msi.setComponent(v,k,aI.getComponent(bv,k)); msw.setComponent(v,k,aW.getComponent(bv,k)); } } return H; };
   todo.forEach(({p,t})=>smoothW(MU.geo,p.v0,p.vn,t,true,holdOf(p)));
-  neckLv(BN.geo,BN.info); neckLv(MU.geo);
+  neckLv(BN.geo,BN.info); neckLv(MU.geo,null,MU.info);
   // βάρη στο κέντρο κάθε μυός, για την ετικέτα του (τα δεδομένα του πλέγματος δεν μένουν στη μνήμη)
   MU.info.forEach(p=>{ let d=1e9, c=p.v0; for(let v=p.v0;v<p.v0+p.vn;v++){ const u=(mp.getX(v)-p.c.x)**2+(mp.getY(v)-p.c.y)**2+(mp.getZ(v)-p.c.z)**2; if(u<d){ d=u; c=v; } } p.cw=[]; let t=0; for(let k=0;k<4;k++){ const w=msw.getComponent(c,k); if(w>0){ p.cw.push([BL[msi.getComponent(c,k)].name,w]); t+=w; } } p.cw.forEach(e=>e[1]/=t); });
   msi.needsUpdate=true; msw.needsUpdate=true; window.__wrapN=nFix; }
@@ -1225,8 +1267,8 @@ function girdle(){ GRD.forEach(({s,sg,P,C,A,ax,ce,n,arm})=>{ const el=BONE['el'+
     const az=Math.atan2(d.z,d.x*sg)/deg, front=1-(1-sm01(-80,-35,az))*se, up=52*Math.pow(e/Math.PI,1.3)*front*deg, pr=0.15*(az-35)*se*deg, k=up/(52*deg);
     // οι αναλογίες βγήκαν από μέτρηση: με αυτές η ωμοπλάτη μένει πάνω στα πλευρά σε όλο το εύρος
     _gq.setFromAxisAngle(ce,0.2*up); _gr.setFromAxisAngle(_UP,sg*(0.33*up-pr)); _gq.premultiply(_gr);
-    const a1=arm.clone().applyQuaternion(_gq); if(tr.lengthSq()>1e-9){ const a2=a1.clone().add(tr).normalize(); _gr.setFromUnitVectors(a1.clone().normalize(),a2); _gq.premultiply(_gr); a1.applyQuaternion(_gr); }
-    BONE['cl'+s].quaternion.copy(_gq); _gs.setFromAxisAngle(n,sg*up); _gr.setFromAxisAngle(_XX,-0.25*up); _gs.premultiply(_gr); _gr.setFromAxisAngle(_UP,-sg*(42*deg*k*k+pr)); _gs.premultiply(_gr);
+    let syw=0, stl=0; const a1=arm.clone().applyQuaternion(_gq); if(tr.lengthSq()>1e-9){ const a2=a1.clone().add(tr).normalize(); _gr.setFromUnitVectors(a1.clone().normalize(),a2); _gq.premultiply(_gr); const yw=Math.atan2(a1.x*sg,a1.z), y0=a1.y; a1.applyQuaternion(_gr); syw=Math.atan2(a1.x*sg,a1.z)-yw; syw*=sg*(syw>0?1.15:0.5); if(GLAG) syw=-GLAG*(GLAG*sg>0?0.95:0.7); stl=Math.max(0,a1.y-y0)*2.2; }
+    BONE['cl'+s].quaternion.copy(_gq); _gs.setFromAxisAngle(n,sg*up); _gr.setFromAxisAngle(_XX,-0.25*up); _gs.premultiply(_gr); _gr.setFromAxisAngle(_UP,-sg*(42*deg*k*k+pr)+syw); _gs.premultiply(_gr); if(stl) _gs.premultiply(_gr.setFromAxisAngle(_XX,stl)); // η ωμοπλάτη γλιστρά γύρω από τον θώρακα: στρέφεται κι αυτή, η μισή στροφή της κλείδας
     const sc=BONE['sc'+s]; sc.quaternion.copy(_gs); a1.add(C); sc.position.copy(a1).sub(T); ['ia','sa'].forEach(q=>{ const b=BONE[q+s]; b.position.copy(b.userData.w).sub(A).applyQuaternion(_gs).add(a1).sub(T); }); sh.position.copy(S).sub(A).applyQuaternion(_gs).add(a1).sub(T); });
   // επιγονατίδα: ο σύνδεσμός της γέρνει πίσω από το κνημιαίο κύρτωμα και η ίδια υστερεί ~28% της κάμψης, ώστε να μένει στην τροχιλία του μηριαίου (γωνίες ανά 15°, από μέτρηση στο μοντέλο)
   ['R','L'].forEach(s=>{ const th=Math.max(0,BONE['kn'+s].rotation.x), b=BONE['pt'+s]; if(!th) return; const i=th/deg/15, k=Math.min(PTAU.length-2,Math.floor(i)), ta=PTAU[k]+(PTAU[k+1]-PTAU[k])*Math.min(1,i-k), r=b.userData.rest, w=BONE['kn'+s].userData.w, cy=0.414-w.y, cz=0.014-w.z, y=r.y-cy, z=r.z-cz, c=Math.cos(ta*deg), q=Math.sin(ta*deg);
@@ -1242,19 +1284,33 @@ function ucSplit(){ const h=BONE.head, a=BONE.at, {x,y,z}=h.rotation; if(!x&&!y&
 // Μέση και κατώτερη αυχενική (Α2–Α7): η κίνηση μοιράζεται στα πέντε επίπεδα, από κάτω (Α6–Α7) προς τα πάνω (Α2–Α3).
 // Αναλογίες: κάμψη και έκταση Wu 2007 (56 υγιείς), πλάγια κάμψη Zhou 2019, στροφή Zhao 2013
 const LCR={flex:[10,9.6,10,7.3,5.8],ext:[7.9,9.4,12.6,10,7.7],lat:[10.6,10,9.8,12.4,11.3],rot:[2.3,4.6,5.3,4,3.1]}, lcK=(m,i)=>LCR[m][i]/LCR[m].reduce((a,b)=>a+b,0);
-const LCP=[1.453,1.468,1.4825,1.4965,1.514].map(y=>new THREE.Vector3(0,y,-0.022)), LCB=['c6','c5','c4','c3','neck'], _cqn=new THREE.Quaternion(), _cpn=new THREE.Vector3(), _cdn=new THREE.Vector3(), _ctn=new THREE.Vector3();
-function lcSplit(){ const n=BONE.neck, {x,y,z}=n.rotation, T=BONE.trunk.userData.w; _cdn.copy(n.position).sub(n.userData.rest); if(!x&&!y&&!z&&_cdn.lengthSq()<1e-12) return;
-  // _cqn, _ctn: η μέχρι τώρα κίνηση p → q·p + t
-  _cqn.identity(); _ctn.set(0,0,0); let s=0; LCB.forEach((k,i)=>{ const P=LCP[i], b=BONE[k], w=b.userData.w; _ctn.add(_cpn.copy(P).applyQuaternion(_cqn));
-    _cqn.multiply(_uo.setFromEuler(_ue.set(x*lcK(x>0?'flex':'ext',i),y*lcK('rot',i),z*lcK('lat',i)))); _ctn.sub(_cpn.copy(P).applyQuaternion(_cqn)); s=(i+1)/5;
-    b.quaternion.copy(_cqn); b.position.copy(w).applyQuaternion(_cqn).add(_ctn).addScaledVector(_cdn,s).sub(T); }); }
-function applyPose(pose,sg){ BL.forEach(b=>{ b.rotation.set(0,0,0); b.position.copy(b.userData.rest); });
+const LCP=[1.453,1.468,1.4825,1.4965,1.514].map(y=>new THREE.Vector3(0,y,-0.022)), LCB=['c6','c5','c4','c3','neck'];
+const _cq=new THREE.Quaternion(), _cp=new THREE.Vector3(), _cd=new THREE.Vector3(), _ct=new THREE.Vector3();
+// αλυσίδα σπονδύλων από κάτω προς τα πάνω: BB άρθρωσεις, PV άξονες (δίσκοι), K(i) οι γωνίες κάθε επιπέδου [x,y,z] σε ακτίνια· O: η άρθρωση από κάτω. (_cq, _ct: η μέχρι τώρα κίνηση p → q·p + t)
+function chain(BB,PV,K,O,end){ _cd.copy(end.position).sub(end.userData.rest); _cq.identity(); _ct.set(0,0,0);
+  BB.forEach((k,i)=>{ const P=PV[i], b=BONE[k], a=K(i); _ct.add(_cp.copy(P).applyQuaternion(_cq)); _cq.multiply(_uo.setFromEuler(_ue.set(a[0],a[1],a[2]))); _ct.sub(_cp.copy(P).applyQuaternion(_cq));
+    b.quaternion.copy(_cq); b.position.copy(b.userData.w).applyQuaternion(_cq).add(_ct).addScaledVector(_cd,(i+1)/BB.length).sub(O); }); }
+function lcSplit(){ const n=BONE.neck, {x,y,z}=n.rotation; if(!x&&!y&&!z&&n.position.distanceToSquared(n.userData.rest)<1e-12) return;
+  chain(LCB,LCP,i=>[x*lcK(x>0?'flex':'ext',i),y*lcK('rot',i),z*lcK('lat',i)],BONE.trunk.userData.w,n); }
+// Κορμός: μοίρες [θωρακικής, οσφυϊκής] από Muscolino 2015. Μέσα σε κάθε περιοχή μοιράζονται στα επίπεδα (από κάτω προς τα πάνω): οσφυϊκή κάμψη–έκταση από μέτρηση σε ακτινογραφίες (Dvořák 1991, πίνακας 1, PMC8009657), τα υπόλοιπα κατά προσέγγιση από White και Panjabi 1990
+const TRR={flex:[35,50],ext:[25,15],lat:[25,20],rot:[30,5]}, trK=m=>TRR[m][0]/(TRR[m][0]+TRR[m][1]);
+const TRB=['l5','l4','l3','l2','l1','t12','t10','t8','t6','t4','trunk'], TRP=[[0.988,-0.028],[1.021,-0.015],[1.05,-0.006],[1.085,-0.003],[1.119,-0.006],[1.147,-0.012],[1.18,-0.024],[1.235,-0.038],[1.29,-0.05],[1.35,-0.05],[1.4,-0.038]].map(([y,z])=>new THREE.Vector3(0,y,z));
+const TRL={flex:[[17,18.2,15.3,14.5,11.9],[12,21,12,11,8,8]],ext:[[17,18.2,15.3,14.5,11.9],[12,21,12,11,8,8]],lat:[[3,6,6,6,6],[8,16,12,12,12,11]],rot:[[5,2,2,2,2],[2,4,10,14,16,17]]};
+Object.values(TRL).forEach(L=>L.forEach(a=>{ const t=a.reduce((x,y)=>x+y,0); a.forEach((v,i)=>a[i]=v/t); }));
+let GLAG=0, TRX=null; // {lum:[x,y,z], tho:[x,y,z]} σε μοίρες, για τις κινήσεις μιας μόνο περιοχής
+function trSplit(){ const n=BONE.trunk, {x,y,z}=n.rotation; if(!x&&!y&&!z&&!TRX&&n.position.distanceToSquared(n.userData.rest)<1e-12) return; const kx=trK(x>0?'flex':'ext'), ky=trK('rot'), kz=trK('lat');
+  const Q=g=>{ const e=TRX&&TRX[g?'tho':'lum']||[0,0,0], a=[x*(g?kx:1-kx)+(e[0]||0)*deg,y*(g?ky:1-ky)+(e[1]||0)*deg,z*(g?kz:1-kz)+(e[2]||0)*deg]; return a; }, L=Q(0), H=Q(1);
+  // στη στροφή η ωμοπλάτη γλιστρά στα πλευρά και ακολουθεί περίπου τον Θ5, όχι τον Θ2: υστερεί γύρω από τον άξονα της σπονδυλικής στήλης, όπως τα πλευρά
+  const lag=GLAG=H[1]*(TRL.rot[1][4]+TRL.rot[1][5]); if(lag) GRD.forEach(g=>{ const sh=BONE['sh'+g.s]; sh.position.add(_cp.set(g.A.x,0,g.A.z+0.045).applyAxisAngle(_UP,-lag*(lag*g.sg>0?0.9:1.6))); sh.position.x-=g.A.x; sh.position.z-=g.A.z+0.045; });
+  chain(TRB,TRP,i=>{ const g=i>4?1:0, a=g?H:L, j=g?i-5:i; return [a[0]*TRL[a[0]>0?'flex':'ext'][g][j],a[1]*TRL.rot[g][j],a[2]*TRL.lat[g][j]]; },BONE.root.userData.w,n); }
+function applyPose(pose,sg){ BL.forEach(b=>{ b.rotation.set(0,0,0); b.position.copy(b.userData.rest); }); GLAG=0; TRX=pose.lum||pose.tho?pose:null;
   for(const k in pose){ const a=pose[k], b=BONE[AXIAL.includes(k)?k:k+(sg>0?'R':'L')]; if(!b) continue;
     const v=[0,1,2,3,4,5].map(i=>a[i]||0), f=i=>(sg<0&&(i===1||i===2||i===3))?-1:1;
     b.rotation.set(v[0]*deg*f(0),v[1]*deg*f(1),v[2]*deg*f(2)); b.position.x+=v[3]*f(3); b.position.y+=v[4]; b.position.z+=v[5]; }
   // αναστροφή/ανάσπαση: ο άξονας περνά κάτω από τον αστράγαλο, ώστε να μην ανοίγει κενό στον ταρσό
   ['R','L'].forEach(s=>{ const an=BONE['an'+s], z=an.rotation.z; BONE['ta'+s].rotation.x=an.rotation.x; an.position.x-=SUBT*Math.sin(z); an.position.y-=SUBT*(1-Math.cos(z)); });
-  ucSplit(); lcSplit(); girdle(); }
+  if(pose.dg) dgPose(pose.dg,sg);
+  ucSplit(); lcSplit(); trSplit(); girdle(); }
 function updateRig(){ BONE.root.updateMatrixWorld(true); BL.forEach(b=>DM[b.name].multiplyMatrices(b.matrixWorld,b.userData.inv));
   RIGID.forEach(r=>{ r.o.matrix.multiplyMatrices(DM[r.seg],r.rest); r.o.matrixWorldNeedsUpdate=true; }); }
 function poseAt(fr,t){ let i=0; while(i<fr.length-2&&t>=fr[i+1][0]) i++;
@@ -2036,31 +2092,49 @@ const RX=(a)=>a.map(([r,f])=>[r,f||0]);
 const ROMS=[
  ['sh_flex','sh','flex',180,a=>({sh:[-a]}),'side',ARM.S,RX([[/^Δελτοειδής – κλειδική/],[/^Μείζων θωρακικός – κλειδική/],[/^Κορακοβραχιόνιος/],[/^Δικέφαλος βραχιόνιος/],[/^Πρόσθιος οδοντωτός/,60],[/^Τραπεζοειδής – (κατιούσα|ανιούσα)/,60],[/^(Λαγονοπλευρικός|Μακρότατος) (θώρακα|οσφύος)/,120]]),0,'shFlex'],
  ['sh_ext','sh','ext',60,a=>({sh:[a]}),'side',ARM.S,RX([[/^Πλατύς ραχιαίος/],[/^Μείζων στρογγύλος/],[/^Δελτοειδής – ακανθική/],[/^Τρικέφαλος βραχιόνιος – μακρά/]]),0,''],
- ['sh_abd','sh','abd',180,a=>({sh:[0,0,a]}),'front',ARM.S,RX([[/^Υπερακάνθιος/],[/^Δελτοειδής – ακρωμιακή/],[/^Πρόσθιος οδοντωτός/,90],[/^Τραπεζοειδής – (κατιούσα|ανιούσα)/,90],[/^(Λαγονοπλευρικός|Μακρότατος) (θώρακα|οσφύος)/,150]]),0,'shAbd'],
+ ['sh_abd','sh','abd',180,a=>({sh:[0,0,a]}),'front',ARM.S,RX([[/^Υπερακάνθιος/],[/^Δελτοειδής – ακρωμιακή/],[/^Πρόσθιος οδοντωτός/,30],[/^Τραπεζοειδής – (κατιούσα|ανιούσα)/,30],[/^(Λαγονοπλευρικός|Μακρότατος) (θώρακα|οσφύος)/,150]]),0,'shAbd'],
+ ['sh_add','sh','add',30,a=>({sh:[-25*a/30,0,-a]}),'front',ARM.S,RX([[/^Μείζων θωρακικός/],[/^Πλατύς ραχιαίος/],[/^Μείζων στρογγύλος/],[/^Κορακοβραχιόνιος/],[/^Τρικέφαλος βραχιόνιος – μακρά/]]),0,'shAdd'],
  ['sh_hab','sh','hab',45,a=>({sh:[0,a,90]}),'top',ARM.S,RX([[/^Δελτοειδής – ακανθική/],[/^Υπακάνθιος/],[/^Ελάσσων στρογγύλος/],[/^Τραπεζοειδής – εγκάρσια/],[/ρομβοειδής$/]]),0,'shHor'],
  ['sh_had','sh','had',135,a=>({sh:[0,-a,90]}),'top',ARM.S,RX([[/^Μείζων θωρακικός – (κλειδική|στερνοπλευρική)/],[/^Δελτοειδής – κλειδική/],[/^Κορακοβραχιόνιος/],[/^Πρόσθιος οδοντωτός/]]),0,'shHor'],
  ['sh_er','sh','er',90,a=>({el:[-90],sh:[0,a]}),'front',ARM.S,RX([[/^Υπακάνθιος/],[/^Ελάσσων στρογγύλος/],[/^Δελτοειδής – ακανθική/]]),0,'shRot'],
  ['sh_ir','sh','ir',70,a=>({el:[-90],sh:[0,-a]}),'front',ARM.S,RX([[/^Υποπλάτιος/],[/^Μείζων θωρακικός/],[/^Πλατύς ραχιαίος/],[/^Μείζων στρογγύλος/],[/^Δελτοειδής – κλειδική/]]),0,'shRot'],
+ ['sg_el','sg','elev',30,a=>({sh:sgT(a,-a*0.1)}),'back',[0.1,1.34,-0.06],RX([[/^Τραπεζοειδής – κατιούσα/],[/^Ανελκτήρας της ωμοπλάτης/],[/ρομβοειδής$/]]),0,'sgSc'],
+ ['sg_dep','sg','dep',10,a=>({sh:sgT(-a,0)}),'back',[0.1,1.34,-0.06],RX([[/^Τραπεζοειδής – ανιούσα/],[/^Πλατύς ραχιαίος/],[/^Ελάσσων θωρακικός/],[/^Υποκλείδιος/]]),0,'sgSc'],
+ ['sg_pro','sg','prot',25,a=>({sh:sgT(0,a)}),'back',[0.1,1.34,-0.06],RX([[/^Πρόσθιος οδοντωτός/],[/^Ελάσσων θωρακικός/]]),0,'sgSc'],
+ ['sg_ret','sg','retr',15,a=>({sh:sgT(0,-a)}),'back',[0.1,1.34,-0.06],RX([[/^Τραπεζοειδής – εγκάρσια/],[/ρομβοειδής$/],[/^Τραπεζοειδής – ανιούσα/]]),0,'sgSc'],
  ['el_flex','el','flex',150,a=>({el:[-a]}),'side',ARM.E,RX([[/^Βραχιόνιος$/],[/^Δικέφαλος βραχιόνιος/],[/^Βραχιονοκερκιδικός/],[/^Στρογγύλος πρηνιστής/]]),0,''],
  ['el_ext','el','extf',150,a=>({el:[-(150-a)]}),'side',ARM.E,RX([[/^Τρικέφαλος βραχιόνιος/],[/^Αγκωνιαίος/]]),0,'fromFlex'],
  ['fa_pron','fa','pron',80,a=>({el:[-90,-80-a]}),'fa',[0.23,1.1,0.12],RX([[/^Στρογγύλος πρηνιστής/],[/^Τετράγωνος πρηνιστής/]]),0,'faMid'],
  ['fa_sup','fa','sup',80,a=>({el:[-90,a-80]}),'fa',[0.23,1.1,0.12],RX([[/^Υπτιαστής/],[/^Δικέφαλος βραχιόνιος/]]),0,'faMid'],
  ['wr_flex','wr','flex',80,a=>({wr:[-a]}),'side',ARM.W,RX([[/^Κερκιδικός καμπτήρας καρπού/],[/^Ωλένιος καμπτήρας καρπού/],[/^Μακρός παλαμικός/],[/^Επιπολής καμπτήρας των δακτύλων/],[/^Εν τω βάθει καμπτήρας των δακτύλων/]]),0,''],
  ['wr_ext','wr','ext',70,a=>({wr:[a]}),'side',ARM.W,RX([[/^Μακρός κερκιδικός εκτείνων/],[/^Βραχύς κερκιδικός εκτείνων/],[/^Ωλένιος εκτείνων τον καρπό/],[/^Εκτείνων τους δακτύλους$/]]),0,''],
- ['wr_rd','wr','rd',20,a=>({wr:[0,0,a]}),'front',ARM.W,RX([[/^Κερκιδικός καμπτήρας καρπού/],[/^(Μακρός|Βραχύς) κερκιδικός εκτείνων/],[/^Μακρός απαγωγός του αντίχειρα/]]),0,''],
+ ['wr_rd','wr','rd',20,a=>({wr:[0,0,a]}),'front',ARM.W,RX([[/^Κερκιδικός καμπτήρας καρπού/],[/^(Μακρός|Βραχύς) κερκιδικός εκτείνων/],[/^Μακρός απαγωγός του αντίχειρα/],[/^Βραχύς εκτείνων τον αντίχειρα/]]),0,''],
  ['wr_ud','wr','ud',30,a=>({wr:[0,0,-a]}),'front',ARM.W,RX([[/^Ωλένιος καμπτήρας καρπού/],[/^Ωλένιος εκτείνων τον καρπό/]]),0,''],
- ['hip_flex','hip','flex',120,a=>({hip:[-a],kn:[a*0.9]}),'side',LEG.H,RX([[/^Μείζων ψοΐτης/],[/^Λαγόνιος$/],[/^Ορθός μηριαίος/],[/^Ραπτικός/],[/^Τείνων την πλατεία/],[/^Κτενίτης/]]),0,'hipFlex'],
+ ['mcp_flex','mcp','flex',90,a=>({dg:{mcp:a}}),'hand',[0.265,0.78,0.05],RX([[/^(Επιπολής|Εν τω βάθει) καμπτήρας των δακτύλων$/],[/μεσόστεος \(χεριού\)$/],[/^Βραχύς καμπτήρας του μικρού δακτύλου \(χεριού\)/]]),0,''],
+ ['mcp_ext','mcp','ext',45,a=>({dg:{mcp:-a}}),'hand',[0.265,0.78,0.05],RX([[/^Εκτείνων τους δακτύλους$/],[/^Εκτείνων τον (δείκτη|μικρό δάκτυλο)/]]),0,''],
+ ['pip_flex','pip','flex',100,a=>({dg:{mcp:0,pip:a}}),'hand',[0.265,0.78,0.05],RX([[/^Επιπολής καμπτήρας των δακτύλων$/],[/^Εν τω βάθει καμπτήρας των δακτύλων$/]]),0,''],
+ ['dip_flex','dip','flex',90,a=>({dg:{mcp:0,dip:a}}),'hand',[0.265,0.78,0.05],RX([[/^Εν τω βάθει καμπτήρας των δακτύλων$/]]),0,''],
+ ['cmc_flex','cmc','flex',15,a=>({th:[0,0,-a]}),'hand',[0.3,0.84,0.05],RX([[/^Βραχύς καμπτήρας του αντίχειρα/],[/^Μακρός καμπτήρας του αντίχειρα/],[/^Προσαγωγός του αντίχειρα/],[/^Αντιθετικός του αντίχειρα/]]),0,''],
+ ['cmc_ext','cmc','ext',20,a=>({th:[0,0,a]}),'hand',[0.3,0.84,0.05],RX([[/^(Μακρός|Βραχύς) εκτείνων τον αντίχειρα/],[/^Μακρός απαγωγός του αντίχειρα/]]),0,''],
+ ['cmc_abd','cmc','abd',70,a=>({th:[30-a]}),'hand',[0.3,0.84,0.05],RX([[/^(Μακρός|Βραχύς) απαγωγός του αντίχειρα/]]),0,''],
+ ['tmc_flex','tmc','flex',50,a=>({dg:{tm:a}}),'hand',[0.3,0.84,0.05],RX([[/^Βραχύς καμπτήρας του αντίχειρα/],[/^Μακρός καμπτήρας του αντίχειρα/]]),0,''],
+ ['tip_flex','tip','flex',80,a=>({dg:{tm:0,ti:a}}),'hand',[0.3,0.84,0.05],RX([[/^Μακρός καμπτήρας του αντίχειρα/]]),0,''],
+ ['hip_flex','hip','flex',120,a=>({hip:[-a],kn:[a*0.9]}),'side',LEG.H,RX([[/^Μείζων ψοΐτης/],[/^Λαγόνιος$/],[/^Ορθός μηριαίος/],[/^Ραπτικός/],[/^Τείνων την πλατεία/],[/^Κτενίτης/],[/^Μακρός προσαγωγός$/]]),0,'hipFlex'],
  ['hip_ext','hip','ext',30,a=>({hip:[a]}),'side',LEG.H,RX([[/^Μέγας γλουτιαίος/],[/^Δικέφαλος μηριαίος – μακρά/],[/^Ημιτενοντώδης/],[/^Ημιυμενώδης/],[/^Μέγας προσαγωγός/]]),0,''],
  ['hip_abd','hip','abd',45,a=>({hip:[0,0,a]}),'front',LEG.H,RX([[/^Μέσος γλουτιαίος/],[/^Μικρός γλουτιαίος/],[/^Τείνων την πλατεία/]]),0,''],
  ['hip_add','hip','add',30,a=>({hip:[0,0,-a]}),'front',LEG.H,RX([[/^(Μακρός|Βραχύς|Μέγας|Ελάχιστος) προσαγωγός$/],[/^Ισχνός/],[/^Κτενίτης/]]),0,'hipAdd'],
  ['hip_er','hip','er',45,a=>({hip:[0,a]}),'front',LEG.H,RX([[/^Απιοειδής/],[/^(Έσω|Έξω) θυροειδής/],[/^(Άνω|Κάτω) δίδυμος/],[/^Τετράγωνος μηριαίος/],[/^Μέγας γλουτιαίος/],[/^Ραπτικός/]]),0,''],
- ['hip_ir','hip','ir',45,a=>({hip:[0,-a]}),'front',LEG.H,RX([[/^Μικρός γλουτιαίος/],[/^Μέσος γλουτιαίος/],[/^Τείνων την πλατεία/]]),0,''],
+ ['hip_ir','hip','ir',45,a=>({hip:[0,-a]}),'front',LEG.H,RX([[/^Μικρός γλουτιαίος/],[/^Μέσος γλουτιαίος/],[/^Τείνων την πλατεία/],[/^(Μακρός|Βραχύς) προσαγωγός$/],[/^Κτενίτης/]]),0,''],
  ['kn_flex','kn','flex',135,a=>({kn:[a]}),'side',LEG.K,RX([[/^Ιγνυακός/],[/^Δικέφαλος μηριαίος/],[/^Ημιτενοντώδης/],[/^Ημιυμενώδης/],[/^Γαστροκνήμιος/],[/^Ισχνός/],[/^Ραπτικός/]]),0,'knFlex'],
  ['kn_ext','kn','extf',135,a=>({kn:[135-a]}),'side',LEG.K,RX([[/^Ορθός μηριαίος/],[/^(Έξω|Έσω|Μέσος) πλατύς/],[/^Αρθρικός του γόνατος/]]),0,'fromFlex'],
+ ['kn_ir','kn','ir',15,a=>({hip:[-90],kn:[90,-a]}),'knr',[0.1,0.7,0.4],RX([[/^Ιγνυακός/],[/^Ημιτενοντώδης/],[/^Ημιυμενώδης/],[/^Ραπτικός/],[/^Ισχνός/]]),0,'knRot'],
+ ['kn_er','kn','er',30,a=>({hip:[-90],kn:[90,a]}),'knr',[0.1,0.7,0.4],RX([[/^Δικέφαλος μηριαίος/]]),0,'knRot'],
  ['an_df','an','df',20,a=>({an:[-a]}),'side',LEG.A,RX([[/^Πρόσθιος κνημιαίος/],[/^Μακρός εκτείνων τον μεγάλο/],[/^Μακρός εκτείνων τους δακτύλους \(ποδιού\)/],[/^Τρίτος περονιαίος/]]),0,''],
  ['an_pf','an','pf',50,a=>({an:[a]}),'side',LEG.A,RX([[/^Γαστροκνήμιος/],[/^Υποκνημίδιος/],[/^Πελματικός$/],[/^Οπίσθιος κνημιαίος/],[/^(Μακρός|Βραχύς) περονιαίος/],[/^Μακρός καμπτήρας (των δακτύλων \(ποδιού\)|του μεγάλου)/]]),0,''],
  ['an_inv','an','inv',35,a=>({an:[0,0,-a]}),'front',LEG.A,RX([[/^Οπίσθιος κνημιαίος/],[/^Πρόσθιος κνημιαίος/],[/^Μακρός καμπτήρας (των δακτύλων \(ποδιού\)|του μεγάλου)/]]),0,''],
  ['an_ev','an','ev',15,a=>({an:[0,0,a]}),'front',LEG.A,RX([[/^(Μακρός|Βραχύς|Τρίτος) περονιαίος/],[/^Μακρός εκτείνων τους δακτύλους \(ποδιού\)/]]),0,''],
+ ['mtp_flex','mtp','flex',45,a=>({hip:[-90],kn:[90],dg:{mtp:a}}),'toe',[0.1,0.46,0.47],RX([[/^Μακρός καμπτήρας του μεγάλου δακτύλου/],[/^Βραχύς καμπτήρας του μεγάλου δακτύλου/]]),0,''],
+ ['mtp_ext','mtp','ext',70,a=>({hip:[-90],kn:[90],dg:{mtp:-a}}),'toe',[0.1,0.46,0.47],RX([[/^(Μακρός|Βραχύς) εκτείνων τον μεγάλο δάκτυλο/]]),0,''],
  ['uc_flex','uc','flex',10,a=>({head:[a]}),'side',[0,1.55,-0.03],RX([[/^Μακρός κεφαλής/],[/^Πρόσθιος ορθός κεφαλής/],[/^Πλάγιος ορθός κεφαλής/]]),1,''],
  ['uc_ext','uc','ext',20,a=>({head:[-a]}),'side',[0,1.55,-0.03],RX([[/οπίσθιος ορθός κεφαλής$/],[/^Άνω λοξός κεφαλής/],[/^Ημιακανθώδης κεφαλής/],[/^Σπληνοειδής κεφαλής/],[/^Μακρότατος κεφαλής/]]),1,''],
  ['uc_lat','uc','lat',5,a=>({head:[0,0,-a]}),'back',[0,1.55,-0.03],RX([[/^Πλάγιος ορθός κεφαλής/],[/^Άνω λοξός κεφαλής/],[/^Σπληνοειδής κεφαλής/],[/^Μακρότατος κεφαλής/],[/^Στερνοκλειδομαστοειδής/]]),1,'latIpsi'],
@@ -2073,10 +2147,18 @@ const ROMS=[
  ['neck_ext','neck','ext',80,a=>({neck:[-a*0.75],head:[-a*0.25]}),'side',[0,1.5,-0.02],RX([[/^Σπληνοειδής/],[/^Ημιακανθώδης (κεφαλής|τραχήλου)/],[/^Μακρότατος (κεφαλής|τραχήλου)/],[/^Τραπεζοειδής – κατιούσα/],[/οπίσθιος ορθός κεφαλής$/],[/^Άνω λοξός κεφαλής/]]),1,''],
  ['neck_lat','neck','lat',40,a=>({neck:[0,0,-a*0.875],head:[0,0,-a*0.125]}),'front',[0,1.5,-0.02],RX([[/σκαληνός$/],[/^Στερνοκλειδομαστοειδής/],[/^Σπληνοειδής/],[/^Ανελκτήρας της ωμοπλάτης/],[/^Τραπεζοειδής – κατιούσα/],[/μεσεγκάρσιοι τραχήλου$/]]),1,'latIpsi'],
  ['neck_rot','neck','rot',75,a=>({neck:[0,a*35/75],head:[0,a*40/75]}),'front',[0,1.5,-0.02],RX([[/^Στερνοκλειδομαστοειδής/],[/^Σπληνοειδής/],[/^Κάτω λοξός κεφαλής/],[/^Μείζων οπίσθιος ορθός κεφαλής/]]),1,'neckRot'],
- ['tr_flex','trunk','flex',80,a=>({trunk:[a]}),'side',[0,1.05,-0.02],RX([[/^Ορθός κοιλιακός/],[/^(Έξω|Έσω) λοξός κοιλιακός/]]),1,''],
- ['tr_ext','trunk','ext',25,a=>({trunk:[-a]}),'side',[0,1.05,-0.02],RX([[/^Λαγονοπλευρικός (θώρακα|οσφύος)/],[/^Μακρότατος θώρακα/],[/^Ακανθώδης/],[/^Πολυσχιδής/],[/^Τετράγωνος οσφυϊκός/],[/^Ημιακανθώδης θώρακα/]]),1,''],
- ['tr_lat','trunk','lat',35,a=>({trunk:[0,0,-a]}),'front',[0,1.05,-0.02],RX([[/^Τετράγωνος οσφυϊκός/],[/^(Έξω|Έσω) λοξός κοιλιακός/],[/^Λαγονοπλευρικός οσφύος/],[/οσφυϊκοί μεσεγκάρσιοι$|^Μεσεγκάρσιοι θώρακα/]]),1,'latIpsi'],
- ['tr_rot','trunk','rot',45,a=>({trunk:[0,a]}),'front',[0,1.05,-0.02],RX([[/^(Έξω|Έσω) λοξός κοιλιακός/],[/^Πολυσχιδής/],[/^Στροφείς/]]),1,'trRot']
+ ['td_flex','tho','flex',35,a=>({tho:[a]}),'side',[0,1.25,-0.02],RX([[/^Ορθός κοιλιακός/],[/^(Έξω|Έσω) λοξός κοιλιακός/]]),1,''],
+ ['td_ext','tho','ext',25,a=>({tho:[-a]}),'side',[0,1.25,-0.02],RX([[/^Λαγονοπλευρικός θώρακα/],[/^Μακρότατος θώρακα/],[/^Ακανθώδης θώρακα/],[/^Ημιακανθώδης θώρακα/],[/^Πολυσχιδής/]]),1,''],
+ ['td_lat','tho','lat',25,a=>({tho:[0,0,-a]}),'front',[0,1.25,-0.02],RX([[/^(Έξω|Έσω) λοξός κοιλιακός/],[/^Λαγονοπλευρικός θώρακα/],[/^Μακρότατος θώρακα/],[/^Μεσεγκάρσιοι θώρακα/]]),1,'latIpsi'],
+ ['td_rot','tho','rot',30,a=>({tho:[0,a]}),'front',[0,1.25,-0.02],RX([[/^(Έξω|Έσω) λοξός κοιλιακός/],[/^Ημιακανθώδης θώρακα/],[/^Πολυσχιδής/],[/^Στροφείς θώρακα/]]),1,'trRot'],
+ ['lb_flex','lum','flex',50,a=>({lum:[a]}),'side',[0,1.06,-0.02],RX([[/^Ορθός κοιλιακός/],[/^(Έξω|Έσω) λοξός κοιλιακός/]]),1,''],
+ ['lb_ext','lum','ext',15,a=>({lum:[-a]}),'side',[0,1.06,-0.02],RX([[/^Λαγονοπλευρικός οσφύος/],[/^Μακρότατος θώρακα/],[/^Πολυσχιδής/],[/^Τετράγωνος οσφυϊκός/]]),1,''],
+ ['lb_lat','lum','lat',20,a=>({lum:[0,0,-a]}),'front',[0,1.06,-0.02],RX([[/^Τετράγωνος οσφυϊκός/],[/^(Έξω|Έσω) λοξός κοιλιακός/],[/^Λαγονοπλευρικός οσφύος/],[/οσφυϊκοί μεσεγκάρσιοι$/]]),1,'latIpsi'],
+ ['lb_rot','lum','rot',5,a=>({lum:[0,a]}),'front',[0,1.06,-0.02],RX([[/^(Έξω|Έσω) λοξός κοιλιακός/],[/^Πολυσχιδής/]]),1,'trRot'],
+ ['tr_flex','trunk','flex',85,a=>({trunk:[a]}),'side',[0,1.05,-0.02],RX([[/^Ορθός κοιλιακός/],[/^(Έξω|Έσω) λοξός κοιλιακός/]]),1,''],
+ ['tr_ext','trunk','ext',40,a=>({trunk:[-a]}),'side',[0,1.05,-0.02],RX([[/^Λαγονοπλευρικός (θώρακα|οσφύος)/],[/^Μακρότατος θώρακα/],[/^Ακανθώδης/],[/^Πολυσχιδής/],[/^Τετράγωνος οσφυϊκός/],[/^Ημιακανθώδης θώρακα/]]),1,''],
+ ['tr_lat','trunk','lat',45,a=>({trunk:[0,0,-a]}),'front',[0,1.05,-0.02],RX([[/^Τετράγωνος οσφυϊκός/],[/^(Έξω|Έσω) λοξός κοιλιακός/],[/^Λαγονοπλευρικός οσφύος/],[/οσφυϊκοί μεσεγκάρσιοι$|^Μεσεγκάρσιοι θώρακα/]]),1,'latIpsi'],
+ ['tr_rot','trunk','rot',35,a=>({trunk:[0,a]}),'front',[0,1.05,-0.02],RX([[/^(Έξω|Έσω) λοξός κοιλιακός/],[/^Πολυσχιδής/],[/^Στροφείς/]]),1,'trRot']
 ];
 // Φάσεις κατά Kapandji: [από, έως, κλειδί κειμένου]
 const ROMPH={sh_flex:[[0,60,'f1'],[60,120,'f2'],[120,180,'f3']], sh_abd:[[0,90,'a1'],[90,150,'a2'],[150,180,'a3']]};
@@ -2084,7 +2166,7 @@ const ROMBY={}; ROMS.forEach(r=>{ ROMBY[r[0]]={key:r[0],j:r[1],m:r[2],max:r[3],p
   ph:ROMPH[r[0]]||null, list:r[7].map(([re,from])=>({from,infos:MUSC.filter(i=>re.test(i.name))})).filter(x=>x.infos.length)}; });
 // ανταγωνιστές: οι μύες της αντίθετης κίνησης διατείνονται όσο προχωρά η κίνηση
 const ROMANT={sh_flex:'sh_ext',sh_ext:'sh_flex',sh_hab:'sh_had',sh_had:'sh_hab',sh_er:'sh_ir',sh_ir:'sh_er',el_flex:'el_ext',el_ext:'el_flex',fa_pron:'fa_sup',fa_sup:'fa_pron',wr_flex:'wr_ext',wr_ext:'wr_flex',wr_rd:'wr_ud',wr_ud:'wr_rd',
- hip_flex:'hip_ext',hip_ext:'hip_flex',hip_abd:'hip_add',hip_add:'hip_abd',hip_er:'hip_ir',hip_ir:'hip_er',kn_flex:'kn_ext',kn_ext:'kn_flex',an_df:'an_pf',an_pf:'an_df',an_inv:'an_ev',an_ev:'an_inv',neck_flex:'neck_ext',neck_ext:'neck_flex',uc_flex:'uc_ext',uc_ext:'uc_flex',lc_flex:'lc_ext',lc_ext:'lc_flex',tr_flex:'tr_ext',tr_ext:'tr_flex'};
+ hip_flex:'hip_ext',hip_ext:'hip_flex',hip_abd:'hip_add',hip_add:'hip_abd',hip_er:'hip_ir',hip_ir:'hip_er',kn_flex:'kn_ext',kn_ext:'kn_flex',an_df:'an_pf',an_pf:'an_df',an_inv:'an_ev',an_ev:'an_inv',neck_flex:'neck_ext',neck_ext:'neck_flex',uc_flex:'uc_ext',uc_ext:'uc_flex',lc_flex:'lc_ext',lc_ext:'lc_flex',td_flex:'td_ext',td_ext:'td_flex',lb_flex:'lb_ext',lb_ext:'lb_flex',tr_flex:'tr_ext',tr_ext:'tr_flex',sh_add:'sh_abd',sg_el:'sg_dep',sg_dep:'sg_el',sg_pro:'sg_ret',sg_ret:'sg_pro',kn_ir:'kn_er',kn_er:'kn_ir',mcp_flex:'mcp_ext',mcp_ext:'mcp_flex',pip_flex:'mcp_ext',dip_flex:'mcp_ext',cmc_flex:'cmc_ext',cmc_ext:'cmc_flex',tmc_flex:'cmc_ext',tip_flex:'cmc_ext',mtp_flex:'mtp_ext',mtp_ext:'mtp_flex'};
 const ROMANTX={sh_abd:/^Μείζων θωρακικός|^Πλατύς ραχιαίος|^Μείζων στρογγύλος|^Κορακοβραχιόνιος/};
 Object.values(ROMBY).forEach(R=>{ const own=new Set(R.list.flatMap(x=>x.infos)); const o=ROMANT[R.key]&&ROMBY[ROMANT[R.key]];
   R.anti=[...new Set(o?o.list.flatMap(x=>x.infos):ROMANTX[R.key]?MUSC.filter(i=>ROMANTX[R.key].test(i.name)):[])].filter(i=>!own.has(i)); });
@@ -2105,6 +2187,8 @@ function labFollow(l){ const q=l.userData.p, p=q&&MU.info[q.gi]; if(!p||!p.cw) r
 const ucLv=(R,f)=>{ const A=LANG==='el'?'Α':'C', n=x=>x.toLocaleString(LANG,{minimumFractionDigits:1,maximumFractionDigits:1})+'°', c=(l,x)=>`<span dir="ltr">${l} <b>${n(x)}</b></span>`;
   if(R.j==='uc'){ const k=ucK(R.m); return c(`${A}0–${A}1`,f*k)+c(`${A}1–${A}2`,f*(1-k)); }
   if(R.j==='lc') return [4,3,2,1,0].map(i=>c(`${A}${6-i}–${A}${7-i}`,f*lcK(R.m,i))).join('');
+  if(R.j==='trunk'){ const J=tx('romJ'), k=trK(R.m); return c(esc(J.tho),f*k)+c(esc(J.lum),f*(1-k)); }
+  if(R.j==='lum'){ const O=LANG==='el'?'Ο':'L', S=LANG==='el'?'Ι':'S'; return [4,3,2,1,0].map(i=>c(`${O}${5-i}–${i?O+(6-i):S+1}`,f*TRL[R.m][0][i])).join(''); }
   const P=R.pose(R.max), v=q=>Math.max(...(q||[0]).map(Math.abs))/R.max; return c(`${A}0–${A}2`,f*v(P.head))+c(`${A}2–${A}7`,f*v(P.neck)); };
 function romSet(a){ if(!ROM) return; const R=ROMBY[ROM.key], f=Math.max(0,Math.min(R.max,a)); a=Math.round(f); ROM.a=a; applyPose(R.pose(f),1); // η στάση με δεκαδικά (ομαλή κίνηση), οι ενδείξεις σε ακέραιες μοίρες
   updateRig(); contrU.value=R.max?f/R.max:0;
@@ -2129,15 +2213,15 @@ function romShow(key){ if(LES) lesOff(); orgUnpick(); clearAttach(); if(PLAY) en
   const rows=li.filter(o=>{ const k=o.i.nm; if(seen.has(k)) return false; seen.add(k); return true; }).map(o=>`<li data-from="${o.from}"><b>${esc(o.i.nm)}</b>${o.from?` <span class="from">${esc(tx('romFrom',o.from))}</span>`:''}<small>${o.i.roots.length?esc(rng(o.i.roots))+' · ':''}${esc(o.i.nerveT)}</small></li>`).join('');
   el.innerHTML=`<div class="les-h"><h3>📐 ${tx('romH')}</h3><button class="nb rom-more" id="romMore" type="button"></button><button class="nb" id="romX" aria-label="${esc(tx('lesExit'))}">✕</button></div>
   <label class="les-sel"><span>${tx('romPick')}</span><select id="romSel">${opts}</select></label>
-  <div class="rom-g"><div class="rom-deg" id="romDeg" data-max="${R.m==='extf'?'→ 0°':'/ '+R.max+'°'}">${R.m==='extf'?R.max:0}°</div><div class="rom-n">${tx('romNorm').replace('AAOS',ROMREF(R))}<b>${R.key.endsWith('_ext')&&R.m==='extf'?R.max+'° → 0°':'0–'+R.max+'°'}</b></div></div>
+  <div class="rom-g"><div class="rom-deg" id="romDeg" data-max="${R.m==='extf'?'→ 0°':'/ '+R.max+'°'}">${R.m==='extf'?R.max:0}°</div><div class="rom-n">${tx('romNorm').replace('AAOS',ROMREF(R))}<b>${ROMNR[R.key]?ROMNR[R.key]:R.key.endsWith('_ext')&&R.m==='extf'?R.max+'° → 0°':'0–'+R.max+'°'}</b></div></div>
   <div class="rom-sl"><input type="range" id="romSl" min="0" max="${R.max}" value="0" step="1" aria-label="${esc(tx('romAngle'))}"><button class="vb" id="romPlay" type="button">${tx('romPlay')}</button></div>
-  <div class="rom-src rom-ref">${esc(tx('pwSr',ROMREF(R)==='AAOS'?'AAOS (Greene & Heckman, 1994)':'Neumann, Kinesiology of the Musculoskeletal System'))}</div>
-  ${/^(uc|lc|neck)$/.test(R.j)?`<div class="rom-lv" id="romLv">${ucLv(R,0)}</div>`:''}<div class="rom-mv seg" id="romMv"><span>🦴 ${esc(tx('romMV'))}</span>${['act','none','all'].map(k=>`<button type="button" data-v="${k}" aria-pressed="${ROMMV===k}">${esc(tx('romMVo')[k])}</button>`).join('')}</div>
+  <div class="rom-src rom-ref">${esc(tx('pwSr',ROMRF[ROMRK(R)][1]))}</div>
+  ${/^(uc|lc|neck|trunk|lum)$/.test(R.j)?`<div class="rom-lv" id="romLv">${ucLv(R,0)}</div>`:''}<div class="rom-mv seg" id="romMv"><span>🦴 ${esc(tx('romMV'))}</span>${['act','none','all'].map(k=>`<button type="button" data-v="${k}" aria-pressed="${ROMMV===k}">${esc(tx('romMVo')[k])}</button>`).join('')}</div>
   ${R.ph?`<div class="lbl" style="margin-top:12px">${tx('romPhH')}</div><ol class="rom-ph" id="romPh">${R.ph.map(([f,t,k])=>`<li data-f="${f}" data-t="${t}"><b>${f}–${t}°</b> ${esc(tx('romPh')[k])}</li>`).join('')}</ol>`:''}
   ${arthHtml(key)}<div class="rom-lg"><span><i class="c"></i>${esc(tx('romLgC'))}</span>${R.anti.length?`<span><i class="s"></i>${esc(tx('romLgS'))}</span>`:''}</div><div class="lbl" style="margin-top:12px">${tx('romMus')}</div><ul class="rom-list" id="romList">${rows}</ul>
   ${R.anti.length?`<div class="lbl" style="margin-top:12px">🔵 ${esc(tx('romAnt'))}</div><ul class="rom-list rom-ant">${[...new Map(R.anti.map(i=>[i.nm.split(' – ')[0],i])).values()].map(i=>`<li><b>${esc(i.nm.split(' – ')[0])}</b><small>${i.roots.length?esc(rng(i.roots))+' · ':''}${esc(i.nerveT)}</small></li>`).join('')}</ul>`:''}
   ${R.note?`<div class="note"><span class="lbl">${tx('lblNote')}</span>${esc(tx('romN')[R.note])}</div>`:''}
-  <p class="sysn rom-src">${esc(/^(uc|lc|neck)$/.test(R.j)?tx('romSrcUC')+(R.j==='lc'?' '+tx('romSrcLC'):''):tx('romSrc'))}</p>`;
+  <p class="sysn rom-src">${esc(/^(uc|lc|neck)$/.test(R.j)?tx('romSrcUC')+(R.j==='lc'?' '+tx('romSrcLC'):''):ROMRK(R)==='M'?tx('romSrcTR'):ROMRK(R)==='N'?tx('romSrcSG'):tx('romSrc'))}</p>`;
   el.querySelector('#romX').onclick=romExit; el.querySelector('#romMore').onclick=()=>{ if(window.detFull) window.detFull(false); romMini(!ROMMINI); }; romMini(); el.querySelector('#romSel').onchange=e=>romShow(e.target.value);
   el.querySelector('#romMv').onclick=e=>{ const b=e.target.closest('button'); if(!b||!ROM) return; ROMMV=b.dataset.v; el.querySelectorAll('#romMv button').forEach(x=>x.setAttribute('aria-pressed',x===b)); romSet(ROM.a); };
   arthOn(key);
@@ -2145,12 +2229,12 @@ function romShow(key){ if(LES) lesOff(); orgUnpick(); clearAttach(); if(PLAY) en
   el.querySelector('#romPlay').onclick=()=>{ if(ROM.raf){ cancelAnimationFrame(ROM.raf); ROM.raf=0; romPlayBtn(); return; } const t0=performance.now(), T=Math.max(2.4,R.max/45);
     const st=()=>{ if(!ROM) return; const u=((performance.now()-t0)/1000)/T; if(u>=1){ romSet(0); ROM.raf=0; romPlayBtn(); return; } romSet(R.max*(u<0.5?(1-Math.cos(u*2*Math.PI))/2:(1-Math.cos(u*2*Math.PI))/2)); ROM.raf=requestAnimationFrame(st); };
     ROM.raf=requestAnimationFrame(st); romPlayBtn(); };
-  const dir=v3(R.view==='side'?[1,0.12,0.15]:R.view==='top'?[0.35,1,0.45]:R.view==='fa'?[0.75,0.75,0.8]:R.view==='back'?[0.45,0.1,-1]:[0.25,0.12,1]).normalize(); let c=v3(R.c), dist=R.j==='uc'||R.j==='lc'?0.62:R.ax?1.3:(/^(sh|hip)/.test(key)?1.25:0.85);
+  const dir=v3(R.view==='side'?[1,0.12,0.15]:R.view==='top'?[0.35,1,0.45]:R.view==='fa'?[0.75,0.75,0.8]:R.view==='back'?[0.45,0.1,-1]:R.view==='hand'?[0.8,0.15,0.6]:R.view==='toe'?[-1,0.35,0.5]:R.view==='knr'?[0.35,0.6,1]:[0.25,0.12,1]).normalize(); let c=v3(R.c), dist=R.j==='uc'||R.j==='lc'?0.62:R.ax?1.3:R.view==='hand'||R.view==='toe'?0.42:(/^(sh|sg|hip|kn_[ie]r)/.test(key)?1.25:0.85);
   if(document.body.classList.contains('mob')) ({c,dist}=romFit(R,c,dir,dist));
   romSet(0); flyTo(c,c.clone().addScaledVector(dir,dist)); }
 // Κινητό: η κάμερα στέκεται εκεί που χωρά όλη η κίνηση, από την αρχή ως το τέλος (άκρα του μέλους σε 5 γωνίες), στο ελεύθερο κομμάτι της οθόνης
-const ROMPT={arm:[['shR',ARM.S],['elR',ARM.E],['wrR',ARM.W],['fiR',[0.262,0.71,0.03]]], leg:[['hipR',LEG.H],['knR',LEG.K],['anR',LEG.A],['anR',[0.09,0.01,0.14]]], uc:[['head',[0,1.66,0.08]],['head',[0,1.6,-0.11]],['trunk',[0,1.44,-0.02]]], neck:[['head',[0,1.74,-0.02]],['trunk',[0.17,1.4,-0.02]],['trunk',[-0.17,1.4,-0.02]]], trunk:[['head',[0,1.74,-0.02]],['root',[0.12,0.85,-0.02]],['root',[-0.12,0.85,-0.02]]]};
-const ROMPJ={sh:['arm',0],el:['arm',0],fa:['arm',1],wr:['arm',2],hip:['leg',0],kn:['leg',0],an:['leg',2],neck:['neck',0],uc:['uc',0],lc:['uc',0],trunk:['trunk',0]};
+const ROMPT={sg:[['shR',ARM.S],['elR',ARM.E],['trunk',[-0.03,1.2,-0.08]],['head',[0,1.58,-0.05]]], hand:[['wrR',ARM.W],['g23R',[0.309,0.7415,0.085]],['g12R',[0.322,0.8,0.071]],['g53R',[0.222,0.756,0.081]]], toe:[['anR',[0.09,0.08,-0.02]],['ht1R',[0.12,0.012,0.13]]], arm:[['shR',ARM.S],['elR',ARM.E],['wrR',ARM.W],['fiR',[0.262,0.71,0.03]]], leg:[['hipR',LEG.H],['knR',LEG.K],['anR',LEG.A],['anR',[0.09,0.01,0.14]]], uc:[['head',[0,1.66,0.08]],['head',[0,1.6,-0.11]],['trunk',[0,1.44,-0.02]]], neck:[['head',[0,1.74,-0.02]],['trunk',[0.17,1.4,-0.02]],['trunk',[-0.17,1.4,-0.02]]], trunk:[['head',[0,1.74,-0.02]],['root',[0.12,0.85,-0.02]],['root',[-0.12,0.85,-0.02]],['root',[0,0.9,-0.17]]]};
+const ROMPJ={sg:['sg',0],mcp:['hand',0],pip:['hand',0],dip:['hand',0],cmc:['hand',0],tmc:['hand',0],tip:['hand',0],mtp:['toe',0],sh:['arm',0],el:['arm',0],fa:['arm',1],wr:['arm',2],hip:['leg',0],kn:['leg',0],an:['leg',2],neck:['neck',0],uc:['uc',0],lc:['uc',0],trunk:['trunk',0],tho:['trunk',0],lum:['trunk',0]};
 function romFit(R,c,dir,min){ const [g,n]=ROMPJ[R.j], P=[], q=new THREE.Vector3();
   for(let k=0;k<5;k++){ applyPose(R.pose(R.max*k/4),1); updateRig(); ROMPT[g].slice(n).forEach(([b,p])=>P.push(v3(p).applyMatrix4(DM[b]).sub(c))); }
   if(R.j==='sh') P.push(v3([0.02,1.42,0.05]).sub(c)); // στον ώμο φαίνεται και το στέρνο, όχι μόνο το χέρι
@@ -2159,7 +2243,11 @@ function romFit(R,c,dir,min){ const [g,n]=ROMPJ[R.j], P=[], q=new THREE.Vector3(
   P.forEach((p,i)=>{ d=Math.max(d,p.dot(dir)+Math.max(Math.abs(X[i]-mx)/tx,Math.abs(Y[i]-my)/ty)); });
   return {c:q.copy(c).addScaledVector(rt,mx).addScaledVector(up,my),dist:Math.min(4,d)}; }
 // κινήσεις και μοίρες κάθε μυός (από τον πίνακα εύρους κίνησης)
-const ROMREF=R=>/^(uc|lc|neck)$/.test(R.j)?'Neumann':'AAOS';
+// εύρος που δείχνει το πάνελ, όπου το μοντέλο σταματά νωρίτερα από το όριο της βιβλιογραφίας (στερνοκλειδική, Neumann)
+const ROMNR={sg_el:'≈ 45°',sg_dep:'≈ 10°',sg_pro:'15–30°',sg_ret:'15–30°'};
+// [σύντομη, πλήρης] πηγή των μοιρών κάθε κίνησης
+const ROMRF={A:['AAOS','AAOS (Greene & Heckman, 1994)'],N:['Neumann','Neumann, Kinesiology of the Musculoskeletal System'],M:['Muscolino','Muscolino, Manual Therapy for the Low Back and Pelvis, 2015']};
+const ROMRK=R=>/^(uc|lc|neck|sg)$/.test(R.j)||/^kn_[ie]r$/.test(R.key)?'N':/^(tho|lum|trunk)$/.test(R.j)?'M':'A', ROMREF=R=>ROMRF[ROMRK(R)][0];
 function romChips(info){ const J=tx('romJ'), M=tx('romM'), out=[]; const src=new Set();
   ROMS.forEach(r=>{ const R=ROMBY[r[0]]; let from=null; R.list.forEach(x=>{ if(x.infos.includes(info)&&(from==null||x.from<from)) from=x.from; }); if(from==null) return;
     src.add(ROMREF(R)); const rngTxt=R.m==='extf'?R.max+'° → 0°':from+'–'+R.max+'°'; out.push(`<button type="button" class="romc" data-k="${R.key}">${esc(J[R.j]+': '+M[R.m])} <b>${rngTxt}</b></button>`); });
@@ -4217,7 +4305,7 @@ const PR0=renderer.getPixelRatio(), PRL=[1,0.8,0.66]; let prLvl=0, prLvlT=0, prN
 function prSet(p){ if(Math.abs(p-prNow)<0.01) return; prNow=p; renderer.setPixelRatio(p); }
 const LODS=[]; let lodOn=false;
 function lodSet(on){ on=!!on&&LODS.length>0; if(on===lodOn) return; lodOn=on; for(const L of LODS){ L.rg.index=on?L.lod:L.full; L.rg.userData.lodOn=on; } }
-function lodStart(){ if(LODS.length||typeof Worker==='undefined') return; let w; try{ w=new Worker('js/lodw.js?v=131'); }catch(e){ return; }
+function lodStart(){ if(LODS.length||typeof Worker==='undefined') return; let w; try{ w=new Worker('js/lodw.js?v=132'); }catch(e){ return; }
   const f32=a=>a&&a.array instanceof Float32Array&&a.itemSize===3&&!a.isInterleavedBufferAttribute;
   if(!f32(BN.geo.attributes.position)||!f32(MU.geo.attributes.position)) { w.terminate(); return; }
   const U=a=>a instanceof Uint32Array?a:Uint32Array.from(a), mg=new Uint32Array(MU.info.length*2); MU.info.forEach((g,i)=>{ mg[2*i]=g.i0; mg[2*i+1]=g.in; });
