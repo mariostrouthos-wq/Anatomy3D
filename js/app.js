@@ -1415,12 +1415,12 @@ function renderCase(ci){ const el=document.getElementById('detail'), c=CASES[ci]
   el.innerHTML=lesHead()+`<div class="case-top"><span>${tx('qzN',CS.n)}</span><span>${tx('caseScore',CS.ok,CS.done)}</span></div>
   <div class="move case-v"><div class="lbl">${tx('casePt')}</div><div class="txt">${esc(T[0])}</div></div>
   <div class="lbl case-ql">${tx('caseQ')}</div>
-  <div class="case-opts">${CS.opts.map(k=>`<button type="button" class="case-o${a?(k===c[0]?' ok':k===a?' bad':''):''}" data-k="${k}"${a?' disabled':''}>${esc(lesTitle(k))}</button>`).join('')}</div>
-  ${res}${a?`<button type="button" class="vb case-next" id="caseNext">${tx('caseNext')}</button>`:''}${prgHtml('c')}`;
+  <div class="case-opts"${a?'':' data-tall'}>${CS.opts.map(k=>`<button type="button" class="case-o${a?(k===c[0]?' ok':k===a?' bad':''):''}" data-k="${k}"${a?' disabled':''}>${esc(lesTitle(k))}</button>`).join('')}</div>
+  ${res}${a?`<button type="button" class="vb case-next" id="caseNext">${tx('caseNext')}</button>`:''}${fuHtml('c',PRO_CFG.freeCases)}${prgHtml('c')}`;
   lesWire(el); prgWire(el,()=>renderCase(ci));
   el.querySelectorAll('.case-o').forEach(b=>b.onclick=()=>caseAnswer(ci,b.dataset.k));
   const nx=el.querySelector('#caseNext'); if(nx) nx.onclick=()=>{ CS.i++; caseShow(); el.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'}); }; }
-function caseAnswer(ci,k){ if(CS.ans) return; const c=CASES[ci], ok=k===c[0]; CS.ans=k; CS.done++; if(ok) CS.ok++; prgRec('c',ci,ok);
+function caseAnswer(ci,k){ if(CS.ans) return; const c=CASES[ci], ok=k===c[0]; CS.ans=k; CS.done++; if(ok) CS.ok++; prgRec('c',ci,ok); if(!isPro()) freeUse('c',true);
   CS.info=lesApply(c[0],true); LES='q:'+ci; renderCase(ci);
   if(voiceOn&&!LN&&spkReady) say([ok?tx('qRight'):clean(tx('caseWrong',lesTitle(c[0]))),clean(tx('cases')[ci][1])]); }
 /* ================= 11στ. Κουίζ «Βρες στο 3D»: δείξε τον μυ πάνω στο μοντέλο ================= */
@@ -1439,7 +1439,7 @@ function qzLevel(l){ const sp=peel, sh=MHID; peel=l; MHID=new Set(); applyPeel()
 function qzDeepMap(){ if(QZ.dm) return QZ.dm; const V=qzVisible(), m=new Map(); V.forEach(i=>m.set(i,0));
   [2,3].forEach(l=>{ const c=qzLevel(l); MUSC.forEach(i=>{ if(qzOk(i)&&!m.has(i)&&(c.get(i)||0)>=10&&layerOf(i)>=l) m.set(i,l); }); }); QZ.dm=m; return m; }
 function setPeel(l){ peelEl.value=l; peelEl.dispatchEvent(new Event('input')); }
-const qzRec=ok=>{ if(QZ.rec) return; QZ.rec=1; prgRec('q',QZ.target.name,ok); };
+const qzRec=ok=>{ if(QZ.rec) return; QZ.rec=1; prgRec('q',QZ.target.name,ok); if(!isPro()) freeUse('q',true); };
 const qzPool=()=>{ const V=QZ.deep?qzDeepMap():qzVisible(); return MUSC.filter(i=>V.has(i)&&(QZ.reg==='all'||regionOf(i)===QZ.reg)); };
 function qzNext(){ const pool=qzPool(); QZ.tries=0; QZ.rec=0; QZ.state='ask'; if(!pool.length){ QZ.target=null; return; }
   let P=pool; if(QZ.wrongOnly){ const W=prgDueWrong(pool,'q',i=>i.name); if(!W.length){ QZ.target=null; QZ.noWrong=true; return; } P=W; } QZ.noWrong=false;
@@ -1464,6 +1464,7 @@ function qzRender(){ const el=document.getElementById('detail'), t=QZ.target, m=
   const opts=`<option value="all"${QZ.reg==='all'?' selected':''}>${tx('allBody')}</option>`+LREG.map(([k,n])=>`<option value="${k}"${QZ.reg===k?' selected':''}>${n}</option>`).join('');
   el.innerHTML=lesHead()+`<label class="les-sel"><span>${tx('qzReg')}</span><select id="qzReg">${opts}</select></label>
   <div class="case-top"><span>${tx('qzN',QZ.n)}</span><span>${tx('caseScore',QZ.ok,QZ.done)}</span></div>
+  ${fuHtml('q',PRO_CFG.freeQuiz)}
   <label class="les-chk"><input type="checkbox" id="qzWrong"${QZ.wrongOnly?' checked':''}> ${tx('prgWrongOnly')}</label>
   <label class="les-chk"><input type="checkbox" id="qzDeep"${QZ.deep?' checked':''}> ${tx('qzDeep')}</label>
   ${t?`<div class="move case-v"><div class="lbl">${tx('qzTab')}</div><div class="txt">${esc(tx('qzAsk',t.nm))}</div><div class="qz-h">${tx('qzHint')}</div></div>`:`<p>${tx(QZ.noWrong?'prgNoWrong':'qzNone')}</p>`}
@@ -1588,7 +1589,8 @@ function stRender(){ const el=document.getElementById('detail'); if(LMODE!=='tes
   el.querySelectorAll('.st-o').forEach(b=>b.onclick=()=>{ stApply(b.dataset.id); setTimeout(()=>{ const c=document.querySelector('.st-card'); if(c) c.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'}); },60); });
   el.querySelectorAll('.st-r').forEach(b=>b.onclick=()=>{ lesExit(); if(window.rhbShow) window.rhbShow(b.dataset.r); else location.hash='rhb='+b.dataset.r; });
   el.querySelectorAll('.st-l:not(.st-r)').forEach(b=>b.onclick=()=>{ const h=b.dataset.h; lesExit(); if(h.startsWith('r:')) select(h.slice(2)); else if(h.startsWith('n:')) applyHash('n='+h.slice(2)); else applyHash(h); }); }
-function stShow(id){ stLoad(()=>stApply(id&&STBY[id]?id:ST.id)); }
+// με συγκεκριμένο τεστ (αναζήτηση, σύνδεσμος, άλλη κάρτα) το πάνελ πάει κατευθείαν στην κάρτα του, κάτω από τη λίστα
+function stShow(id){ stLoad(()=>{ const ok=id&&STBY[id]; stApply(ok?id:ST.id); if(ok&&window.panTo) window.panTo('.st-card'); }); }
 window.stShow=stShow;
 // σύνδεσμοι προς τα πρωτόκολλα αποκατάστασης της ίδιας περιοχής (αν υπάρχουν)
 function stRhb(t){ let L=[]; try{ L=window.rhbFor?window.rhbFor(t[1],t[0])||[]:[]; }catch(e){} if(!L.length) return '';
@@ -1619,7 +1621,7 @@ function clxHtml(info){ const d=clxOf(info); if(!d) return ''; const F=tx('clxF'
   if(clxLock(info)) return `<div class="clx"><button type="button" class="clxk">🔒 ${esc(tx('clxT'))}</button></div>${own?src:''}`;
   return `<details class="clx"${clxOpen?' open':''}><summary>${esc(tx('clxT'))}</summary><dl>${d.map((v,i)=>v&&v!=='—'?`<dt>${esc(F[i]||'')}</dt><dd>${esc(v)}</dd>`:'').join('')}</dl>${own?'':src}</details>${own?src:''}`; }
 function clxLate(info){ if(window.CLX&&window.CLX[LANG]) return; clxLoad(()=>{ if(!nowEl.hidden&&+nowEl.dataset.idx===MUSC.indexOf(info)&&!nowTxt.querySelector('.clx')) nowTxt.insertAdjacentHTML('beforeend',clxHtml(info)); }); }
-nowTxt.addEventListener('click',e=>{ if(e.target.closest('.clxk')){ e.stopPropagation(); paywall('clx'); } else if(e.target.closest('.clx')) e.stopPropagation(); });
+nowTxt.addEventListener('click',e=>{ if(e.target.closest('.clxk')){ e.stopPropagation(); const i=MUSC[+nowEl.dataset.idx]; paywall('clx',i?{t:i.nm,h:'m='+mslug(i),from:'m='+mslug(i)}:{}); } else if(e.target.closest('.clx')) e.stopPropagation(); });
 nowTxt.addEventListener('toggle',e=>{ if(e.target.classList&&e.target.classList.contains('clx')) clxOpen=e.target.open; },true);
 setTimeout(()=>clxLoad(),5000);
 const lesBtn=document.getElementById('lesBtn'); lesBtn.title=tx('pracTip');
@@ -1785,7 +1787,7 @@ function lzRender(R){ if(LMODE!=='loc'||!LES||LES[0]!=='l') return; const el=doc
   el.querySelector('#lzClr').onclick=()=>{ LOC.m={}; LOC.r={}; LOC.s={}; LOC.pts=[]; lzChanged(); };
   el.querySelectorAll('.lz-show').forEach(b=>b.onclick=()=>{ lzShow(b.dataset.k,true); lzChanged(true); if(innerWidth<=700) document.getElementById('viewer').scrollIntoView({block:'start',behavior:RM?'auto':'smooth'}); });
   el.querySelectorAll('.lz-sim').forEach(b=>b.onclick=()=>{ locHide(); lesApply(b.dataset.k); });
-  const lk=el.querySelector('#lzLock'); if(lk) lk.onclick=()=>paywall('loc');
+  const lk=el.querySelector('#lzLock'); if(lk) lk.onclick=()=>paywall('loc',{h:'loc'});
   const go=el.querySelector('#lzGo'); if(go) go.onclick=()=>{ LOC.flash=go.dataset.f; lzRender(); const f=el.querySelector('.lz-flash'); if(f) f.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'}); }; }
 window.locShow=locShow;
 window.__loc={LOC,vOf:(id,i)=>{ const li=IDS.indexOf(id), L=[]; for(let v=0;v<posA.count;v++) if(LAB[v]===li&&posA.getX(v)>0.001) L.push(v); return L[Math.floor((i||0.5)*L.length)]; },scr:v=>{ const p=new THREE.Vector3(posA.getX(v),posA.getY(v),posA.getZ(v)); skin.updateMatrixWorld(); p.project(camera); const r=renderer.domElement.getBoundingClientRect(); return [r.left+(p.x+1)/2*r.width, r.top+(1-p.y)/2*r.height]; },look:v=>{ const c=new THREE.Vector3(posA.getX(v),posA.getY(v),posA.getZ(v)); flyTo(c,c.clone().add(new THREE.Vector3(0.25,0.05,0.6))); },rank:lzRank,score:lzScore,ex:k=>{ const e=LZ_EX[k]; LOC.m=Object.assign({},e.m); LOC.r=Object.assign({},e.r||{}); LOC.s=Object.assign({},e.s||{}); LOC.pts=[]; return lzRank().map(r=>[r.key,Math.round(r.fit*100)]); },tapV:(v,k)=>{ LOC.pts.push({v:lzMirror(v),k:k||'numb',p:[posA.getX(v),posA.getY(v),posA.getZ(v)]}); lzChanged(); return lzRank().map(r=>[r.key,Math.round(r.fit*100)]); }};
@@ -2859,15 +2861,17 @@ function rhbShow(id){ if(LES) lesOff(); if(typeof romOff==='function') romOff();
   if(!window.RHB_TX){ el.innerHTML=`<div class="rhb"><p class="sysn">${esc(tx('loading'))}</p></div>`; rhbLoad(()=>{ if(RHB&&RHB.id===id&&window.RHB_TX) rhbShow(id); }); return; }
   const head=`<div class="les-h"><h3>🏋️ ${esc(rhbU('h'))}</h3><button class="nb" id="rhbX" aria-label="${esc(tx('lesExit'))}">✕</button></div>`;
   const badge=m=>`<span class="rhb-k ${m[2]?'op':'cons'}">${esc(rhbU(m[2]?'op':'cons'))}</span>`;
-  if(!id){ el.innerHTML=`<div class="rhb">${head}<p class="sysn" style="margin:8px 0 0">${esc(rhbU('intro'))}</p>
+  if(!id){ el.innerHTML=`<div class="rhb">${head}<button type="button" class="rhb-in" id="rhbIn" aria-expanded="false">${esc(rhbU('intro'))}</button>
     <input class="rhb-q" id="rhbQ" type="search" placeholder="${esc(rhbU('find'))}" aria-label="${esc(rhbU('find'))}" value="${esc(RHBS.q)}">
-    <div class="rhb-f" role="group">${['',...(RHB_TX.ui.newF?['new']:[]),...RHB_REG].map(r=>`<button type="button" data-r="${r}" aria-pressed="${RHBS.reg===r}">${esc(r==='new'?rhbU('newF'):r?rhbU('reg')[r]:rhbU('all'))}</button>`).join('')}</div>
+    <div class="rhb-f" role="group">${['',...(isPro()?[]:['free']),...(RHB_TX.ui.newF?['new']:[]),...RHB_REG].map(r=>`<button type="button" data-r="${r}" aria-pressed="${RHBS.reg===r}">${esc(r==='free'?'🎁 '+tx('freeTag'):r==='new'?rhbU('newF'):r?rhbU('reg')[r]:rhbU('all'))}</button>`).join('')}</div>
     <div class="rhb-l" id="rhbL"></div><p class="rhb-d">${esc(rhbU('disc'))}</p></div>`;
     const L=el.querySelector('#rhbL'), fold=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
-    const draw=()=>{ const q=fold(RHBS.q.trim()); const list=RHB_META.filter(m=>(!RHBS.reg||(RHBS.reg==='new'?RHB_UPD[m[0]]:m[1]===RHBS.reg))&&(!q||fold(RHB_TX.p[m[0]].t+' '+rhbU('reg')[m[1]]).includes(q)));
-      L.innerHTML=list.length?list.map(m=>`<button type="button" class="rhb-it" data-id="${m[0]}"${window.__rhbLock&&window.__rhbLock(m[0])?' data-lock="1"':''}><span>${esc(RHB_TX.p[m[0]].t)}${rhbNew(m[0])}<small>${esc(rhbU('reg')[m[1]])} · ${RHB_TX.p[m[0]].ph.length} ${esc(rhbU('phases'))}</small></span>${badge(m)}</button>`).join(''):`<p class="sysn">${esc(rhbU('none'))}</p>`;
+    const draw=()=>{ const q=fold(RHBS.q.trim()); const list=RHB_META.filter(m=>(!RHBS.reg||(RHBS.reg==='free'?!window.__rhbLock(m[0]):RHBS.reg==='new'?RHB_UPD[m[0]]:m[1]===RHBS.reg))&&(!q||fold(RHB_TX.p[m[0]].t+' '+rhbU('reg')[m[1]]).includes(q)));
+      if(!isPro()) list.sort((a,b)=>window.__rhbLock(a[0])-window.__rhbLock(b[0])); // τα δωρεάν πρώτα
+      L.innerHTML=list.length?list.map(m=>`<button type="button" class="rhb-it" data-id="${m[0]}"${window.__rhbLock&&window.__rhbLock(m[0])?' data-lock="1"':''}><span>${esc(RHB_TX.p[m[0]].t)}${rhbNew(m[0])}<small>${esc(rhbU('reg')[m[1]])} · ${RHB_TX.p[m[0]].ph.length} ${esc(rhbU('phases'))}${!isPro()&&!window.__rhbLock(m[0])?` · <b class="fre">${esc(tx('freeTag'))}</b>`:''}</small></span>${badge(m)}</button>`).join(''):`<p class="sysn">${esc(rhbU('none'))}</p>`;
       L.querySelectorAll('.rhb-it').forEach(b=>b.onclick=()=>rhbShow(b.dataset.id)); };
     el.querySelectorAll('.rhb-f button').forEach(b=>b.onclick=()=>{ RHBS.reg=b.dataset.r; el.querySelectorAll('.rhb-f button').forEach(x=>x.setAttribute('aria-pressed',x===b)); draw(); });
+    { const n=el.querySelector('#rhbIn'); n.onclick=()=>n.setAttribute('aria-expanded',n.getAttribute('aria-expanded')!=='true'); } // από πού προέρχονται: δύο γραμμές, όλο με πάτημα
     el.querySelector('#rhbQ').oninput=e=>{ RHBS.q=e.target.value; draw(); };
     draw(); el.querySelector('#rhbX').onclick=rhbExit; el.scrollIntoView({block:'nearest',behavior:'smooth'}); return; }
   const m=RHBBY[id], P=RHB_TX.p[id], n=P.ph.length; let k=Math.min(RHBS.ph[id]||0,n-1), said=false;
@@ -2977,7 +2981,7 @@ function refGo(l){ const t=l.slice(0,1), a=l.slice(2); try{
   if(t==='l') return applyHash('lig='+a); if(t==='n') return applyHash('n='+a); if(t==='r'){ select(a); return true; }
   if(t==='t'){ stShow(a); return true; } if(t==='h'){ rhbShow(a); return true; } if(t==='j') return applyHash('rom='+a);
   }catch(e){ console.warn('ref',l,e); } return false; }
-window.__ref={esc,tx,LANG,say:lines=>{ try{ sayCard(lines); }catch(e){} },sayLine:(l,v)=>{ try{ return sayLine(l,v); }catch(e){ return ''; } },cat:refCat,clear:refClear,view:()=>{ if(document.body.classList.contains('mob')&&detOn()) detSet(false); },setHash:h=>setHash(h),prep:refPrep,go:refGo,isPro:()=>isPro(),paywall:w=>paywall(w),musNm:nm=>{ const i=rhbMus(nm); return i?(/ – /.test(i.nm)?i.nm:shortNm(i)):nm; },musOk:nm=>!!rhbMus(nm),
+window.__ref={esc,tx,LANG,say:lines=>{ try{ sayCard(lines); }catch(e){} },sayLine:(l,v)=>{ try{ return sayLine(l,v); }catch(e){ return ''; } },cat:refCat,clear:refClear,view:()=>{ if(document.body.classList.contains('mob')&&detOn()) detSet(false); },setHash:h=>setHash(h),prep:refPrep,go:refGo,isPro:()=>isPro(),paywall:(w,c)=>paywall(w,c),musNm:nm=>{ const i=rhbMus(nm); return i?(/ – /.test(i.nm)?i.nm:shortNm(i)):nm; },musOk:nm=>!!rhbMus(nm),
   testNm:id=>rhbTestName(id)||(ST_EN[id]||id), rhbNm:id=>(window.RHB_TX&&RHB_TX.p[id]&&RHB_TX.p[id].t)||id, ligNm:id=>{ try{ return ligT(id)[0]||id; }catch(e){ return id; } }, nervNm:id=>NBY[id]?NBY[id].nm:id, orgNm:nm=>tr(nm), romNm:k=>{ const R=ROMBY[k]; return R?tx('romJ')[R.j]+': '+tx('romM')[R.m]:k; }, stLoad:cb=>{ try{ if(window.STX) return cb(); stLoad(cb); }catch(e){ cb(); } }, rhbLoad:cb=>rhbLoad(cb)};
 /* ================= 12. Κάμερα ================= */
 const camPad={top:0,bot:0};
@@ -3931,7 +3935,7 @@ const PR0=renderer.getPixelRatio(), PRL=[1,0.8,0.66]; let prLvl=0, prLvlT=0, prN
 function prSet(p){ if(Math.abs(p-prNow)<0.01) return; prNow=p; renderer.setPixelRatio(p); }
 const LODS=[]; let lodOn=false;
 function lodSet(on){ on=!!on&&LODS.length>0; if(on===lodOn) return; lodOn=on; for(const L of LODS){ L.rg.index=on?L.lod:L.full; L.rg.userData.lodOn=on; } }
-function lodStart(){ if(LODS.length||typeof Worker==='undefined') return; let w; try{ w=new Worker('js/lodw.js?v=120'); }catch(e){ return; }
+function lodStart(){ if(LODS.length||typeof Worker==='undefined') return; let w; try{ w=new Worker('js/lodw.js?v=121'); }catch(e){ return; }
   const f32=a=>a&&a.array instanceof Float32Array&&a.itemSize===3&&!a.isInterleavedBufferAttribute;
   if(!f32(BN.geo.attributes.position)||!f32(MU.geo.attributes.position)) { w.terminate(); return; }
   const U=a=>a instanceof Uint32Array?a:Uint32Array.from(a), mg=new Uint32Array(MU.info.length*2); MU.info.forEach((g,i)=>{ mg[2*i]=g.i0; mg[2*i+1]=g.in; });
@@ -4048,16 +4052,26 @@ function proSet(on){ PROON=!!on; LS.set('v3dPro',on?'1':'0'); proUi(); }
 function proUi(){ const on=isPro(); document.body.classList.toggle('pro',on); const c=document.getElementById('proChip'); if(c){ c.textContent=on?'PRO ✓':'PRO'; c.classList.toggle('on',on); c.title=tx(on?'proHave':'mrPro'); } }
 { const c=document.getElementById('proChip'); if(c) c.onclick=()=>paywall(''); proUi(); }
 function proActive(ci){ try{ return !!(ci&&ci.entitlements&&ci.entitlements.active&&ci.entitlements.active[PRO_CFG.ent]); }catch(e){ return false; } }
-async function proInit(){ if(!RC) return; const key=window.Capacitor.getPlatform()==='ios'?PRO_CFG.rcApple:PRO_CFG.rcGoogle; if(!key) return;
-  try{ await RC.configure({apiKey:key}); const r=await RC.getCustomerInfo(); proSet(proActive(r.customerInfo||r));
-    const o=await RC.getOfferings(); const cur=o&&(o.current||(o.all&&Object.values(o.all)[0]));
-    (cur&&cur.availablePackages||[]).forEach(k=>{ if(k.packageType==='MONTHLY') PKG.month=k; else if(k.packageType==='ANNUAL') PKG.year=k; }); }catch(e){ console.warn('pro',e); } }
+// Πακέτα και δωρεάν δοκιμή έρχονται από το κατάστημα: τιμή ή δοκιμή που δεν επιβεβαίωσε το κατάστημα δεν εμφανίζεται ποτέ.
+let TRIAL={}, RCOK=null;
+const trialOf=k=>{ const i=k&&k.product&&k.product.introPrice; if(!i||i.price!==0||!i.periodNumberOfUnits) return null;
+  let n=i.periodNumberOfUnits*(i.cycles||1), u=String(i.periodUnit||'').toLowerCase(); if(u==='week'){ n*=7; u='day'; } if(!['day','month','year'].includes(u)) return null;
+  try{ return new Intl.NumberFormat(LANG,{style:'unit',unit:u,unitDisplay:'long'}).format(n); }catch(e){ return null; } };
+async function pkgLoad(){ const o=await RC.getOfferings(), cur=o&&(o.current||(o.all&&Object.values(o.all)[0]));
+  (cur&&cur.availablePackages||[]).forEach(k=>{ if(k.packageType==='MONTHLY') PKG.month=k; else if(k.packageType==='ANNUAL') PKG.year=k; });
+  const T={}; ['year','month'].forEach(k=>{ T[k]=trialOf(PKG[k]); });
+  // iPhone: η δοκιμή δίνεται μία φορά ανά λογαριασμό· τη δείχνουμε μόνο αν η Apple λέει «δικαιούται» (2)
+  if(window.Capacitor.getPlatform()==='ios'&&(T.year||T.month)){ let E={}; try{ E=await RC.checkTrialOrIntroductoryPriceEligibility({productIdentifiers:['year','month'].filter(k=>T[k]).map(k=>PKG[k].product.identifier)})||{}; }catch(e){}
+    ['year','month'].forEach(k=>{ if(T[k]&&(E[PKG[k].product.identifier]||{}).status!==2) T[k]=null; }); }
+  TRIAL=T; }
+function proInit(){ if(!RC) return Promise.resolve(); const key=window.Capacitor.getPlatform()==='ios'?PRO_CFG.rcApple:PRO_CFG.rcGoogle; if(!key) return Promise.resolve();
+  if(!RCOK) RCOK=Promise.resolve(RC.configure({apiKey:key})).catch(e=>{ RCOK=null; throw e; });
+  return RCOK.then(()=>Promise.all([RC.getCustomerInfo().then(r=>proSet(proActive(r.customerInfo||r))).catch(e=>console.warn('pro',e)),pkgLoad()])).catch(e=>console.warn('pro',e)); }
 proInit();
 /* Αγορά στην ιστοσελίδα: σύνδεση με κωδικό στο email, μία πληρωμή με κάρτα (1 μήνας ή 1 χρόνος, χωρίς αυτόματη ανανέωση).
    Στη συσκευή μένουν το κλειδί σύνδεσης και ως πότε ισχύει το Pro, ώστε να δουλεύει και χωρίς ίντερνετ. */
 const WEB=(()=>{ if(NATIVE||PRO_CFG.webFree||!PRO_CFG.pay) return null;
-  const el=LANG==='el', W=el?{ one:'Μία πληρωμή, χωρίς αυτόματη ανανέωση', mail:'Το email σου', send:'Στείλε μου κωδικό', code:'Ο 6ψήφιος κωδικός από το email', ok:'Σύνδεση', pay:'Πλήρωσε με {0}', who:'Σύνδεση ως {0}', out:'Αποσύνδεση', have:'Αγόρασες ήδη; Βάλε το ίδιο email και το Pro ανοίγει.', chk:'Ελέγχω την πληρωμή…', net:'Δεν υπάρχει σύνδεση με τον server. Δοκίμασε ξανά.', bad:'Ο κωδικός δεν είναι σωστός ή έληξε.', lim:'Πολλές προσπάθειες. Δοκίμασε αργότερα.', em:'Γράψε ένα σωστό email.', sent:'Σου στείλαμε κωδικό. Δες και στα ανεπιθύμητα.', no:'Η πληρωμή δεν ολοκληρώθηκε. Αν χρεώθηκες, άνοιξε ξανά αυτή την καρτέλα σε λίγα λεπτά.', till:'Ισχύει έως {0}', ever:'Ισχύει για πάντα', m:'1 μήνας', y:'1 χρόνος', l:'Για πάντα', leg:'Πωλητής: BIOAPHRODITE LIMITED, Λεμεσός. Ισχύει για την ιστοσελίδα, σε όποιον browser συνδεθείς.', soon:'Η πληρωμή με κάρτα δεν είναι διαθέσιμη αυτή τη στιγμή.', add:'Πρόσθεσε χρόνο' }
-    :{ one:'One payment, no automatic renewal', mail:'Your email', send:'Send me a code', code:'The 6-digit code from the email', ok:'Sign in', pay:'Pay with {0}', who:'Signed in as {0}', out:'Sign out', have:'Already bought it? Use the same email and Pro opens.', chk:'Checking the payment…', net:'Could not reach the server. Try again.', bad:'The code is wrong or has expired.', lim:'Too many tries. Try again later.', em:'Enter a valid email.', sent:'We sent you a code. Check your spam folder too.', no:'The payment was not completed. If you were charged, open this card again in a few minutes.', till:'Valid until {0}', ever:'Valid forever', m:'1 month', y:'1 year', l:'Forever', leg:'Sold by BIOAPHRODITE LIMITED, Limassol, Cyprus. Valid on the website, in any browser you sign in to.', soon:'Card payment is not available right now.', add:'Add more time' };
+  const W=tx('web');
   let R={}; try{ R=JSON.parse(LS.get('v3dWeb')||'{}')||{}; }catch(e){}
   let plan='y', S=null, mail='', sent=false;
   const f=(t,x)=>t.replace('{0}',x), NAMES={viva:'Viva Wallet',rev:'Revolut'};
@@ -4072,25 +4086,27 @@ const WEB=(()=>{ if(NATIVE||PRO_CFG.webFree||!PRO_CFG.pay) return null;
   const money=c=>{ try{ return new Intl.NumberFormat(LANG,{style:'currency',currency:(S&&S.price.currency)||'EUR'}).format(c/100); }catch(e){ return (c/100).toFixed(2)+' €'; } };
   const LOCAL={m:PRO_CFG.month,y:PRO_CFG.year}, price=k=>S?S.price[k]&&money(S.price[k]):LOCAL[k];
   function html(){
-    if(/github\.io$/.test(location.hostname)) return `<p class="pw-t"><a href="https://anatomy3d-ultimate.pages.dev/">${el?'Το Pro αγοράζεται στο':'Buy Pro at'} anatomy3d-ultimate.pages.dev</a></p>`; // ο server δέχεται πληρωμές μόνο από εκεί
-    const opt=k=>`<button type="button" class="pw-buy${plan===k?'':' alt'}" data-w="${k}" aria-pressed="${plan===k}"><b>${esc(W[k])} · ${esc(price(k))}</b><span>${esc(W.one)}</span></button>`;
+    if(/github\.io$/.test(location.hostname)) return `<p class="pw-t"><a href="https://anatomy3d-ultimate.pages.dev/">${esc(W.gh)} anatomy3d-ultimate.pages.dev</a></p>`; // ο server δέχεται πληρωμές μόνο από εκεί
+    const ycent=S?S.price.y:4900, per=ycent?tx('pwPer',money(ycent/12)):'';
     if(R.life) return `<p class="pw-t">${esc(W.ever)} · ${esc(f(W.who,R.mail||''))}</p><button type="button" class="pw-r" data-a="out">${esc(W.out)}</button>`;
     const top=live()?`<p class="pw-t">${esc(f(W.till,new Date(R.until).toLocaleDateString(LANG)))}. ${esc(W.add)}:</p>`:'';
-    const form=!R.tok?(sent?`<label class="pw-f"><span>${esc(W.code)}</span><input id="pwC" inputmode="numeric" autocomplete="one-time-code" maxlength="7"></label><button type="button" class="pw-go" data-a="verify">${esc(W.ok)}</button>`
+    const form=!R.tok?(sent?`<label class="pw-f"><span>${esc(W.code)}</span><input id="pwC" inputmode="numeric" autocomplete="one-time-code" maxlength="7"></label><button type="button" class="pw-go" data-a="verify">${esc(W.ok)}</button><p class="pw-t">${esc(mail)} · <button type="button" class="pw-r" data-a="chg">${esc(W.chg)}</button></p>`
         :`<label class="pw-f"><span>${esc(W.mail)}</span><input id="pwE" type="email" autocomplete="email" value="${esc(mail)}"></label><button type="button" class="pw-go" data-a="send">${esc(W.send)}</button><p class="pw-t">${esc(W.have)}</p>`)
-      :`${S&&!S.providers.length?`<p class="pw-t">${esc(W.soon)}</p>`:((S&&S.providers)||[]).map(p=>`<button type="button" class="pw-go" data-p="${p}">💳 ${esc(f(W.pay,NAMES[p]))} · ${esc(price(plan))}</button>`).join('')}
+      :`${!S?'<p class="pw-t">…</p>':!S.providers.length?`<p class="pw-t">${esc(W.soon)}</p>`:S.providers.map(p=>`<button type="button" class="pw-go" data-p="${p}">💳 ${esc(f(W.pay,NAMES[p]))} · ${esc(price(plan))}</button>`).join('')}
         <p class="pw-t">${esc(f(W.who,R.mail||''))} · <button type="button" class="pw-r" data-a="out">${esc(W.out)}</button></p>`;
-    return top+['y','m'].filter(price).map(opt).join('')+form+`<p class="pw-t">${esc(W.leg)}</p><p class="pw-lg"><a href="${esc(PRO_CFG.webTerms)}" target="_blank" rel="noopener">${esc(tx('proTermsL'))}</a> · <a href="${esc(PRO_CFG.privacy)}" target="_blank" rel="noopener">${esc(tx('proPrivL'))}</a></p>`; }
+    return top+planHtml({y:price('y'),m:price('m')},plan,{y:per})+`<p class="pw-t pw-one">✓ ${esc(W.one)}</p>`+form; }
   function mount(box,msg,done){ const was=live(), draw=()=>{ box.innerHTML=html(); bind(); };
+    const legal=()=>{ const l=box.parentElement.querySelector('.pw-leg'); if(l) l.innerHTML=`<p class="pw-t">${esc(W.leg)}</p><p class="pw-lg"><a href="${esc(PRO_CFG.webTerms)}" target="_blank" rel="noopener">${esc(tx('proTermsL'))}</a> · <a href="${esc(PRO_CFG.privacy)}" target="_blank" rel="noopener">${esc(tx('proPrivL'))}</a></p>`; };
     const run=async(b,fn)=>{ if(b.disabled) return; b.disabled=true; msg('…'); try{ await fn(); }catch(e){ msg(W.net); } b.disabled=false; };
-    const bind=()=>{ box.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{ const e=box.querySelector('#pwE'); if(e) mail=e.value; plan=b.dataset.w; draw(); });
+    const bind=()=>{ box.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{ const e=box.querySelector('#pwE'); if(e) mail=e.value; plan=b.dataset.w; draw(); const n=box.querySelector(`[data-w="${plan}"]`); if(n) n.focus({preventScroll:true}); });
       box.querySelectorAll('input').forEach(i=>i.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); box.querySelector('.pw-go').click(); } });
-      box.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>run(b,async()=>{ const r=await call('/a3d/buy',{p:b.dataset.p,plan}); if(r.ok&&r.j.url){ location.href=r.j.url; return; } if(r.s===401) draw(); msg(W.net); }));
+      box.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>run(b,async()=>{ const r=await call('/a3d/buy',{p:b.dataset.p,plan}); if(r.ok&&r.j.url){ LS.set('v3dWant',PWH||''); location.href=r.j.url; return; } if(r.s===401) draw(); msg(W.net); }));
       box.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>run(b,async()=>{ const a=b.dataset.a;
         if(a==='send'){ mail=box.querySelector('#pwE').value.trim(); const r=await call('/auth/start',{email:mail,lang:LANG}); if(r.ok){ sent=true; draw(); msg(W.sent); box.querySelector('#pwC').focus(); } else msg(r.s===400?W.em:r.s===429?W.lim:W.net); }
+        else if(a==='chg'){ sent=false; draw(); msg(''); }
         else if(a==='verify'){ const r=await call('/auth/verify',{email:mail,code:box.querySelector('#pwC').value}); if(!r.ok){ msg(r.s===429?W.lim:r.s===400?W.bad:W.net); return; } R={tok:r.j.token,mail:r.j.email}; sent=false; save(); await sync(); msg(''); if(live()&&!was) done(); else draw(); }
         else { await call('/auth/logout',{}).catch(()=>{}); R={}; S=null; sent=false; save(); draw(); msg(''); } })); };
-    draw(); if(R.tok) sync().then(()=>{ if(!box.isConnected) return; if(live()&&!was) done(); else draw(); }); }
+    legal(); draw(); if(R.tok) sync().then(()=>{ if(!box.isConnected) return; if(live()&&!was) done(); else draw(); }); }
   // Επιστροφή από Viva (?vp=1&t=…&s=…) ή Revolut (#pro-paid)
   function back(){ const q=new URLSearchParams(BOOT_URL.q), v=q.get('vp')==='1', h=/^#pro-paid/.test(BOOT_URL.h); if(!v&&!h) return false;
     history.replaceState(null,'',location.pathname+(h&&/^#pro-paid/.test(location.hash)?'':location.hash));
@@ -4098,11 +4114,13 @@ const WEB=(()=>{ if(NATIVE||PRO_CFG.webFree||!PRO_CFG.pay) return null;
     const n=document.createElement('div'); n.className='pw-note'; n.setAttribute('role','status'); n.innerHTML='<span></span><button type="button" aria-label="OK">✕</button>'; n.lastChild.onclick=()=>n.remove(); const say=t=>{ n.firstChild.textContent=t; }; document.body.appendChild(n); say(W.chk);
     const go=async()=>{ let ok=false; for(let i=0;i<4&&!ok;i++){ if(i) await new Promise(r=>setTimeout(r,2500));
         try{ const r=v&&q.get('t')?await call('/a3d/viva',{t:q.get('t'),s:q.get('s')||''}):await call('/a3d/check',{}); if(r.ok){ take(r); ok=r.j.pro; } }catch(e){} }
-      say(ok?tx('proOk'):W.no); if(ok) setTimeout(()=>n.remove(),12000); };
+      say(ok?tx('proOk'):W.no); if(ok){ setTimeout(()=>n.remove(),12000); const h=LS.get('v3dWant'); LS.set('v3dWant',''); if(h) setTimeout(()=>{ try{ goHash(h); }catch(e){} },300); } };
     go(); return true; }
   PROON=live();
-  return {mount,sync,back}; })();
-if(WEB){ proUi(); if(!WEB.back()) WEB.sync(); }
+  // πότε λήγει ή έληξε, για την υπενθύμιση στην Αρχική (δεν υπάρχει αυτόματη ανανέωση)
+  const exp=()=>{ if(R.life||!R.until) return null; const d=new Date(R.until).toLocaleDateString(LANG); return R.until<=Date.now()?{end:1,d}:R.until-Date.now()<7*864e5?{soon:1,d}:null; };
+  return {mount,sync,back,exp}; })();
+
 // Βαθμολογία στο App Store: μόνο στην εφαρμογή iOS/Android, μετά από ≥3 διαφορετικές μέρες χρήσης και ≥4 ανοίγματα,
 // αφού ο χρήστης δουλέψει ≥90 δ. σε αυτό το άνοιγμα, το πολύ μία φορά ανά 120 μέρες. Το πότε θα φανεί το αποφασίζει η Apple (έως 3 φορές τον χρόνο).
 // Store rating prompt (native only): ≥3 distinct days, ≥4 launches, ≥90 s into this session, at most once per 120 days.
@@ -4119,46 +4137,79 @@ if(NATIVE){ try{
 // Μετρητές δωρεάν χρήσης ανά ημέρα
 function freeUse(k,add){ let u={}; try{ u=JSON.parse(LS.get('v3dFree')||'{}'); }catch(e){} const d=new Date().toISOString().slice(0,10); if(u.d!==d) u={d};
   if(add){ u[k]=(u[k]||0)+1; LS.set('v3dFree',JSON.stringify(u)); } return u[k]||0; }
-let pwBack=null;
-function paywall(why){ if(ROM) romExit(); if(LES) lesExit(); if(typeof rhbOff==='function') rhbOff(); if(PRN){ PRN=false; prnBtn.setAttribute('aria-pressed','false'); }
+// Τα δύο πλάνα δίπλα δίπλα (ιστοσελίδα και εφαρμογή). P: τιμές, S: μικρό κείμενο κάτω από την τιμή
+const planHtml=(P,on,S)=>`<div class="pw-plans" role="group" aria-label="${esc(tx('pwPlan'))}">${['y','m'].filter(k=>P[k]).map(k=>`<button type="button" class="pw-pl" data-w="${k}" aria-pressed="${on===k}">${k==='y'&&P.m?`<i class="pw-tag">${esc(tx('proBest'))}</i>`:''}<span>${esc(tx(k==='y'?'pwY':'pwM'))}</span><b>${esc(P[k])}</b><small>${esc(S&&S[k]||'')}</small></button>`).join('')}</div>`;
+// Τι υπάρχει πίσω από την κλειδαριά: ο πραγματικός τίτλος και το περίγραμμα αυτού που πάτησε ο χρήστης
+function pwPrev(why,c){ let t=c.t||'', s=c.s||'', L=[]; const id=c.id;
+  try{ if(why==='rhb'&&id&&window.RHB_TX&&RHB_TX.p[id]){ const P=RHB_TX.p[id], m=RHBBY[id]; t=P.t; s=[tx('pwPh',P.ph.length),tx('pwEx',P.ph.reduce((n,f)=>n+f[3].length,0)),tx('pwSr',m[4].filter(k=>RHB_SRC[k]).length)].join(' · '); L=P.ph.map((f,i)=>`${i+1}. ${f[0]} (${f[1]})`); }
+    else if(why==='tst'&&id&&window.STX){ const T=stT(id); t=T[0]; s=T[1]; }
+    else if(why==='les'&&id) t=clean(lesTitle(id));
+    else if(why==='clx'){ L=(tx('clxF')||[]).slice(0,6); } }catch(e){}
+  if(!t) return ''; const more=L.length>4;
+  return `<div class="pw-prev"><b>🔒 ${esc(t)}</b>${s?`<span>${esc(s)}</span>`:''}${L.length?`<ul>${L.slice(0,more?3:4).map(x=>`<li>${esc(x)}</li>`).join('')}${more?'<li>…</li>':''}</ul>`:''}</div>`; }
+// PWH: τι να ανοίξει μόλις ξεκλειδώσει το Pro (και μετά την επιστροφή από την πληρωμή)
+let PWH='', pwPlan='year';
+// Άνοιγμα από διεύθυνση, και σωστή επιστροφή: ποτέ πίσω σε κλειδωμένο ή σε όριο που τελείωσε
+function goHash(h){ if(window.goTo) window.goTo(h); else applyHash(h); }
+function pwFrom(h,why){ if(['case','quiz'].includes(why)) return ''; let v; try{ v=decodeURIComponent(h); }catch(e){ v=h; } const i=v.indexOf('='), k=i<0?v:v.slice(0,i), a=i<0?'':v.slice(i+1);
+  if(k==='rhb') return a&&window.__rhbLock(a)?'rhb':h; if(k==='test') return a&&!PRO_CFG.freeTst.has(a)?'test=spur':h; if(k==='les') return PRO_CFG.freeLes.has(a)?h:'';
+  if(/^(prob|mcase|osce|appr|ref)$/.test(k)) return k; return ['m','n','lig','loc','rom','maps'].includes(k)?h:''; }
+function paywall(why,c){ c=c||{}; const from=c.from!=null?c.from:pwFrom(location.hash.slice(1),why); PWH=c.h||'';
+  if(ROM) romExit(); if(LES) lesExit(); if(typeof rhbOff==='function') rhbOff(); if(PRN){ PRN=false; prnBtn.setAttribute('aria-pressed','false'); }
   document.querySelectorAll('dialog[open]').forEach(d=>d.close());
-  const el=document.getElementById('detail'), L=tx('proList'), have=isPro(), canBuy=!have&&!!RC&&!!(PKG.month||PKG.year);
-  const cost=k=>PKG[k]&&PKG[k].product?PKG[k].product.priceString:PRO_CFG[k];
+  const el=document.getElementById('detail'), have=isPro(), pkgs=!!(PKG.month||PKG.year);
   const store=[PRO_CFG.ios&&`<a class="pw-st" href="${esc(PRO_CFG.ios)}" target="_blank" rel="noopener"> App Store</a>`,PRO_CFG.play&&`<a class="pw-st" href="${esc(PRO_CFG.play)}" target="_blank" rel="noopener">▶ Google Play</a>`].filter(Boolean).join('');
   const legal=`<p class="pw-lg"><a href="${esc(PRO_CFG.terms)}" target="_blank" rel="noopener">${esc(tx('proTermsL'))}</a> · <a href="${esc(PRO_CFG.privacy)}" target="_blank" rel="noopener">${esc(tx('proPrivL'))}</a></p>`;
-  el.innerHTML=`<div class="pw"><div class="pw-h"><span class="pw-b">PRO</span><h2>${esc(tx('proT'))}</h2><button class="vb" id="pwX" type="button" aria-label="${esc(tx('proLater'))}">✕</button></div>
-   ${have?`<p class="pw-ok">✓ ${esc(tx('proHave'))}</p>`:why?`<p class="pw-why">🔒 ${esc(tx('proWhy')[why]||'')}</p>`:''}
-   <ul class="pw-l">${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-   <p class="pw-free">🎁 ${esc(tx('proFree'))}</p>
-   ${have&&WEB?'<div class="pw-web" id="pwWeb"></div>':have?(RC?`<button class="pw-r" type="button" id="pwR">${esc(tx('proRestore'))}</button>`:'')
-   :WEB?'<div class="pw-web" id="pwWeb"></div>'
-   :canBuy?`${PKG.year?`<button class="pw-buy" type="button" data-p="year"><i class="pw-tag">${esc(tx('proBest'))}</i><b>${esc(tx('proYear',cost('year')))}</b><span>${esc(tx('proTrial'))}</span></button>`:''}
-   ${PKG.month?`<button class="pw-buy alt" type="button" data-p="month"><b>${esc(tx('proMonth',cost('month')))}</b></button>`:''}
-   <p class="pw-t">${esc(tx('proTerms'))}</p><button class="pw-r" type="button" id="pwR">${esc(tx('proRestore'))}</button>${legal}`
-   :`<div class="pw-p"><div><b>${esc(tx('proYear',PRO_CFG.year))}</b> · ${esc(tx('proTrial'))}</div><div><b>${esc(tx('proMonth',PRO_CFG.month))}</b></div></div>
-   <p class="pw-t">${esc(tx(NATIVE?'proSoon':'proWeb'))}</p>${store?`<div class="pw-sts">${store}</div>`:''}`}
-   <button class="pw-later" type="button" id="pwL">${esc(tx(have?'mrClose':'proLater'))}</button>
-   <p class="pw-msg" id="pwMsg" aria-live="polite"></p></div>`;
+  const restore=`<button class="pw-r" type="button" id="pwR">${esc(tx('proRestore'))}</button>`;
+  const prev=have?'':pwPrev(why,c), WH=Object.assign({},tx('proWhy'),tx('pwWhy2'))[why]||'';
+  // τα οφέλη με σειρά: πρώτα αυτό που πάτησε, μετά όσα ταιριάζουν στον ρόλο του
+  const PT=tx('proPts'), hit={prob:0,rhb:1,tst:2,pat:3,loc:4,les:4,mcase:5,osce:5,case:5,quiz:5,ref:6,clx:6,appr:6,ask:7,ln:7}[why], ro={ortho:[0,2,6,1],physio:[1,0,3,2],neuro:[4,2,1,0],stud:[5,6,2,4]}[LS.get('v3dRole')]||[];
+  const ord=[...new Set([hit,...ro,...PT.keys()].filter(i=>i!=null))];
+  if(pkgs&&!PKG[pwPlan]) pwPlan=PKG.year?'year':'month';
+  const nat=()=>{ const P=PKG[pwPlan], pr=P.product.priceString, tr=TRIAL[pwPlan], y=pwPlan==='year', pm=PKG.year&&PKG.year.product.pricePerMonthString;
+    return planHtml({y:PKG.year&&PKG.year.product.priceString,m:PKG.month&&PKG.month.product.priceString},y?'y':'m',{y:TRIAL.year?tx('pwTryD',TRIAL.year):pm?tx('pwPer',pm):'',m:TRIAL.month?tx('pwTryD',TRIAL.month):''})
+      +`<button class="pw-go" type="button" id="pwGo">${esc(tx(tr?'pwTry':'pwGo'))}</button><p class="pw-t pw-one">${esc(tx((tr?'pwThen':'pwAuto')+(y?'Y':'M'),pr))}</p>`; };
+  el.innerHTML=`<div class="pw" data-tall><div class="pw-h"><span class="pw-b">PRO</span><h2>${esc(tx(have?'mrPro':'pwHead'))}</h2><button class="vb" id="pwX" type="button" aria-label="${esc(tx('proLater'))}">✕</button></div>
+   ${have?`<p class="pw-ok">✓ ${esc(tx('proHave'))}</p>`:prev||(WH?`<p class="pw-why">🔒 ${esc(WH)}</p>`:'')}
+   ${WEB?'<div class="pw-web" id="pwWeb"></div>':have?(RC?restore:'')
+   :RC?(pkgs?'<div class="pw-web" id="pwNat"></div>':`<p class="pw-t">${esc(tx('proSoon'))}</p><button class="pw-go" type="button" id="pwRe">↻ ${esc(tx('pwRetry'))}</button>`)
+   :store?`<div class="pw-sts">${store}</div>`:''}
+   <p class="pw-msg" id="pwMsg" aria-live="polite"></p>
+   ${prev&&WH?`<p class="pw-t">${esc(WH)}</p>`:''}
+   <h3 class="pw-lh">${esc(tx('pwAll'))}</h3>
+   <ul class="pw-l">${ord.map(i=>PT[i]).map(x=>`<li><i aria-hidden="true">${x[0]}</i><span><b>${esc(x[1])}</b><small>${esc(x[2])}</small></span></li>`).join('')}</ul>
+   ${have?'':`<p class="pw-free">🎁 ${esc(tx('proFree'))}</p>`}
+   ${RC&&!have?`<p class="pw-t">${esc(tx('proTerms'))}</p>${restore}${legal}`:''}<div class="pw-leg"></div>
+   <button class="pw-later" type="button" id="pwL">${esc(tx(have?'mrClose':'proLater'))}</button></div>`;
   nowEl.hidden=true; if(typeof detOn==='function'&&!detOn()) detSet(true);
-  const close=()=>{ const c=window.currentRoot(); if(c) select(c); };
+  const close=()=>{ if(from){ goHash(from); return; } const r=window.currentRoot(); if(r) select(r); if(document.body.classList.contains('mob')) detSet(false); };
+  const won=()=>{ const h=PWH; if(h){ PWH=''; if(window.toast) toast(tx('proOk'),5000); goHash(h); } else { paywall('',{from}); const m=document.getElementById('pwMsg'); if(m) m.textContent=tx('proOk'); } };
   el.querySelector('#pwX').onclick=close; el.querySelector('#pwL').onclick=close;
-  const msg=t=>{ const m=el.querySelector('#pwMsg'); m.textContent=t; if(t) m.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'}); };
-  if(WEB){ const w=el.querySelector('#pwWeb'); if(w) WEB.mount(w,msg,()=>{ paywall(''); const m=document.getElementById('pwMsg'); if(m) m.textContent=tx('proOk'); }); }
-  else el.querySelectorAll('.pw-buy').forEach(b=>b.onclick=async()=>{ const k=PKG[b.dataset.p]; if(!k) return; b.disabled=true;
-    try{ const r=await RC.purchasePackage({aPackage:k}); proSet(proActive(r.customerInfo||r)); msg(tx(isPro()?'proOk':'proErr')); if(isPro()) setTimeout(close,1500); }
-    catch(e){ msg(e&&(e.userCancelled||e.code==='1')?'':tx('proErr')); } b.disabled=false; });
-  const rb=el.querySelector('#pwR'); if(rb) rb.onclick=async()=>{ rb.disabled=true; msg('…'); try{ const r=await RC.restorePurchases(); proSet(proActive(r.customerInfo||r)); msg(tx(isPro()?'proOk':'proNone')); if(isPro()) setTimeout(close,1500); }catch(e){ msg(tx('proErr')); } rb.disabled=false; };
-  el.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'}); }
+  const msg=t=>{ const m=el.querySelector('#pwMsg'); if(!m) return; m.textContent=t; if(t) m.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'}); };
+  if(WEB) WEB.mount(el.querySelector('#pwWeb'),msg,won);
+  const box=el.querySelector('#pwNat'), draw=()=>{ box.innerHTML=nat();
+    box.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{ pwPlan=b.dataset.w==='y'?'year':'month'; draw(); box.querySelector(`[data-w="${b.dataset.w}"]`).focus({preventScroll:true}); });
+    const g=box.querySelector('#pwGo'); g.onclick=async()=>{ g.disabled=true; msg('');
+      try{ const r=await RC.purchasePackage({aPackage:PKG[pwPlan]}); proSet(proActive(r.customerInfo||r)); if(isPro()) won(); else msg(tx('proErr')); }
+      catch(e){ msg(e&&(e.userCancelled||e.code==='1')?'':tx('proErr')); } g.disabled=false; }; };
+  if(box) draw();
+  // χωρίς πακέτα (π.χ. άνοιξε χωρίς ίντερνετ): ξαναρωτά το κατάστημα μόνο του, και με το κουμπί
+  const re=el.querySelector('#pwRe'); if(re){ const again=async()=>{ re.disabled=true; await proInit(); if(!re.isConnected) return; re.disabled=false; if(PKG.month||PKG.year||isPro()) paywall(why,Object.assign({},c,{from})); }; re.onclick=again; again(); }
+  const rb=el.querySelector('#pwR'); if(rb) rb.onclick=async()=>{ rb.disabled=true; msg('…'); try{ const r=await RC.restorePurchases(); proSet(proActive(r.customerInfo||r)); if(isPro()&&!have) won(); else msg(tx(isPro()?'proOk':'proNone')); }catch(e){ msg(tx('proErr')); } rb.disabled=false; };
+  el.scrollTop=0; el.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'}); }
+if(WEB){ proUi(); if(!WEB.back()) WEB.sync(); }
+// «Δωρεάν σήμερα: απομένουν …» κάτω από τα κουίζ και τα περιστατικά
+const fuHtml=(k,max)=>isPro()?'':`<p class="fu">🎁 ${esc(tx('fuLeft',Math.max(0,max-freeUse(k)),max))}</p>`;
 window.paywall=paywall;
 // Κλειδώματα
-{ const _les=lesApply; lesApply=function(key,quiet){ if(!isPro()&&!quiet&&!PRO_CFG.freeLes.has(key)){ paywall('les'); return; } const r=_les.apply(this,arguments);
+{ const _les=lesApply; lesApply=function(key,quiet){ if(!isPro()&&!quiet&&!PRO_CFG.freeLes.has(key)){ paywall('les',{id:key,h:'les='+key}); return; } const r=_les.apply(this,arguments);
     if(!isPro()){ const sel=document.getElementById('lesSel'); if(sel) [...sel.options].forEach(o=>{ if(!PRO_CFG.freeLes.has(o.value)&&!o.text.endsWith('🔒')) o.text+=' 🔒'; }); } return r; };
   if(!isPro()&&!PRO_CFG.freeLes.has(lesLast)) lesLast='n:rad';
-  const _case=caseShow; caseShow=function(){ if(!isPro()){ if(freeUse('c')>=PRO_CFG.freeCases){ paywall('case'); return; } freeUse('c',true); } return _case.apply(this,arguments); };
-  const _qn=qzNext; qzNext=function(){ if(!isPro()&&freeUse('q')>=PRO_CFG.freeQuiz){ QZ.target=null; setTimeout(()=>paywall('quiz'),0); return; } const r=_qn.apply(this,arguments); if(!isPro()&&QZ.target) freeUse('q',true); return r; };
-  const _st=stApply; stApply=function(id){ if(!isPro()&&!PRO_CFG.freeTst.has(id)){ paywall('tst'); return; } return _st.apply(this,arguments); };
+  const _case=caseShow; caseShow=function(){ if(!isPro()){ if(freeUse('c')>=PRO_CFG.freeCases){ paywall('case',{h:'case'}); return; } } return _case.apply(this,arguments); };
+  const _qn=qzNext; qzNext=function(){ if(!isPro()&&freeUse('q')>=PRO_CFG.freeQuiz){ QZ.target=null; setTimeout(()=>paywall('quiz',{h:'quiz'}),0); return; } return _qn.apply(this,arguments); };
+  const _st=stApply; stApply=function(id){ if(!isPro()&&!PRO_CFG.freeTst.has(id)){ paywall('tst',{id,h:'test='+id}); return; } return _st.apply(this,arguments); };
   if(!isPro()&&!PRO_CFG.freeTst.has(ST.id)) ST.id='spur';
-  const _rhb=rhbShow; rhbShow=function(id){ if(id&&window.__rhbLock(id)){ paywall('rhb'); return; } return _rhb.apply(this,arguments); };
+  const _rhb=rhbShow; rhbShow=function(id){ if(id&&window.__rhbLock(id)){ paywall('rhb',{id,h:'rhb='+id}); return; } return _rhb.apply(this,arguments); };
   
   lnBtn.addEventListener('click',e=>{ if(!isPro()&&!LN){ e.stopImmediatePropagation(); paywall('ln'); } },true); }
 
@@ -4381,8 +4432,11 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   function tourEnd(){ LS.set('v3dOb','1'); if(T&&T.o.isConnected) T.o.remove(); }
   function welcome(){ const t=ui(); t.list=[]; t.el=null; show1(tx('obWT'),tx('obW'),`<span class="k"></span><button type="button" class="vb" data-a="x">${esc(tx('obLater'))}</button><button type="button" class="vb fbgo" data-a="g">${esc(tx('obGo'))}</button>`);
     t.x.querySelectorAll('button').forEach(b=>b.onclick=()=>{ if(b.dataset.a==='g') tourStart(); else { tourEnd(); setTimeout(()=>{ if(window.homeOpen&&!document.querySelector('dialog[open]')) window.homeOpen(); },250); } }); }
+  // πρώτο άνοιγμα: «Τι σε περιγράφει;» και τρία δωρεάν πράγματα για δοκιμή (13μ)· αν λείπουν τα κείμενα, η παλιά πρόταση ξενάγησης
+  const first=()=>{ const ok=()=>!LS.get('v3dOb')&&!document.querySelector('dialog[open]')&&!document.getElementById('obTour'); if(!ok()) return;
+    if(window.firstRun&&window.clnLoad) window.clnLoad().then(()=>{ if(ok()) window.firstRun(); }).catch(()=>{ if(ok()) welcome(); }); else welcome(); };
   window.obTour=tourStart; window.obGuide=()=>btn.click();
-  if(!LS.get('v3dOb')&&!window.__deep&&!/[?&](notour|shot)=/.test(location.search)) setTimeout(()=>{ if(!LS.get('v3dOb')&&!document.querySelector('dialog[open]')) welcome(); },1200);
+  if(!LS.get('v3dOb')&&!window.__deep&&!/[?&](notour|shot)=/.test(location.search)) setTimeout(first,900);
 }
 
 /* ================= 13μ. Κινητό και ευκολία: μπάρα κάτω, πάνελ από κάτω, Περισσότερα, αναζήτηση για όλα, Βιβλιοθήκη, αρχική, αγαπημένα, θέμα και γράμματα ================= */
@@ -4400,14 +4454,22 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   function fsSet(f){ LS.set('v3dFs',f); if(f&&f!=='m') H.dataset.fs=f; else delete H.dataset.fs; }
 
   // ---- κάτω πάνελ (στο κινητό): μισό / όλη η οθόνη, σύρσιμο για κλείσιμο ----
-  const dG=$('dGrab'), dX=$('dX'), dM=$('dMore'); let dFull=false;
-  const dh=full=>{ dFull=full; document.body.style.setProperty('--dh',full?'calc(100dvh - var(--tbh) - 4px)':'46dvh'); dM.setAttribute('aria-label',tx(full?'shLess':'shMore')); setTimeout(resize,40); };
-  window.detFull=dh; dh(false); dX.setAttribute('aria-label',tx('mrClose')); dX.onclick=()=>detSet(false); dM.onclick=()=>dh(!dFull);
+  const dG=$('dGrab'), dX=$('dX'), dM=$('dMore'); let dFull=false, dAuto=false;
+  const dh=full=>{ dFull=full; dAuto=false; document.body.style.setProperty('--dh',full?'calc(100dvh - var(--tbh) - 4px)':'46dvh'); dM.setAttribute('aria-label',tx(full?'shLess':'shMore')); setTimeout(resize,40); };
+  window.detFull=dh; window.detIsFull=()=>dFull; dh(false); dX.setAttribute('aria-label',tx('mrClose')); dX.onclick=()=>detSet(false); dM.onclick=()=>dh(!dFull);
   { let y0=null; dG.addEventListener('pointerdown',e=>{ if(e.target===dX) return; y0=e.clientY; try{ dG.setPointerCapture(e.pointerId); }catch(_){} });
     const up=e=>{ if(y0==null) return; const dy=e.clientY-y0; y0=null; if(Math.abs(dy)<12) return; if(dy>60) { if(dFull) dh(false); else detSet(false); } else if(dy<-40) dh(true); };
     dG.addEventListener('pointerup',up); dG.addEventListener('pointercancel',()=>{ y0=null; }); }
-  // κάθε νέο εργαλείο στο πάνελ ξεκινά από πάνω
-  new MutationObserver(()=>{ const d=$('detail'); d.scrollTop=+d.dataset.keepy||0; }).observe($('detail'),{childList:true});
+  // κάθε νέο περιεχόμενο στο πάνελ ξεκινά από πάνω. Στο κινητό: ό,τι έχει data-tall (Pro, αναπάντητο περιστατικό) ανοίγει ψηλό και μετά το πάνελ
+  // ξαναμικραίνει, εκτός αν το άλλαξε ο χρήστης· κουίζ και περιστατικά δείχνουν πρώτα την ερώτηση ή την απάντηση, και το panTo() κρατά ένα σημείο
+  // στην κορυφή όσο ξαναγράφεται η ίδια σελίδα (ώσπου ο χρήστης να αγγίξει το πάνελ).
+  const det=$('detail'); let anc='', ancT=0;
+  const ancGo=()=>{ const t=mob()&&(anc&&det.querySelector(anc)||(det.querySelector('.case-opts~.case-res')||det.querySelector('.case-v'))); det.scrollTop=+det.dataset.keepy||(t?det.scrollTop+t.getBoundingClientRect().top-det.getBoundingClientRect().top-26:0); };
+  window.panTo=q=>{ anc=q; clearTimeout(ancT); ancT=setTimeout(()=>{ anc=''; },2500); ancGo(); };
+  ['pointerdown','wheel'].forEach(e=>det.addEventListener(e,()=>{ anc=''; },{passive:true}));
+  new MutationObserver(()=>{ const tall=mob()&&!!det.querySelector('[data-tall]');
+    if(tall&&!dFull){ dh(true); dAuto=true; } else if(!tall&&dAuto){ dAuto=false; if(!/^#sheet/.test(location.hash)) dh(false); }
+    ancGo(); }).observe(det,{childList:true});
 
   // ---- μπάρα κάτω ----
   const exitAll=keep=>{ if(window.refOff&&keep!=='ref') window.refOff(); if(window.clnOff) window.clnOff(); if(PRN&&keep!=='maps') prnExit(); if(LES&&keep!=='prac') lesExit(); if(RHB&&keep!=='rhb') rhbExit(); if(ROM&&keep!=='rom') romExit(); };
@@ -4443,11 +4505,17 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   const roleBar=()=>{ const CU=window.clnUi, RL=CU&&CU('roles'), role=LS.get('v3dRole'); return RL?`<div class="hmr" role="group" aria-label="${esc(CU('role'))}"><span>${esc(CU('role'))}:</span>${Object.keys(HROLE).map(k=>`<button type="button" data-role="${k}" aria-pressed="${role===k}">${esc(RL[k])}</button>`).join('')}</div>`:''; };
   const roleSet=k=>LS.set('v3dRole',LS.get('v3dRole')===k?'':k);
   const CLNK=['prob','sheet','mcase','osce','appr'];
+  // γραμμή Pro στην Αρχική και στα «Περισσότερα»: τι ανοίγει, ή ότι λήγει / έληξε (ιστοσελίδα, χωρίς αυτόματη ανανέωση)
+  const proRow=()=>{ const x=WEB&&WEB.exp(); if(isPro()&&!(x&&x.soon)) return ''; const t=x?tx(x.end?'pxEnd':'pxSoon',x.d):'';
+    return `<button type="button" class="pxr${x?' al':''}" data-px="1"><span class="pw-b">PRO</span><span><b>${esc(t||tx('pxCard'))}</b>${t?'':`<small>${esc(tx('pxSub'))}</small>`}</span><i aria-hidden="true">›</i></button>`; };
+  const shareApp=async()=>{ const url=NATIVE&&window.Capacitor.getPlatform()==='ios'?PRO_CFG.ios:'https://anatomy3d-ultimate.pages.dev/', d={title:tx('appTitle'),text:tx('shTxt'),url};
+    try{ if(navigator.share){ await navigator.share(d); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
+    try{ await navigator.clipboard.writeText(d.text+' '+url); toast(tx('shOk')); }catch(e){ prompt(tx('shApp'),url); } };
   function moreOpen(){ const v=[...document.querySelectorAll('.vbs [data-view]')], th=LS.get('v3dTheme')||'auto', fs=LS.get('v3dFs')||'m';
     if(!clnT()&&window.clnLoad) window.clnLoad().then(()=>{ if(moreDlg.open) moreOpen(); }).catch(()=>{});
     // με ρόλο: πρώτα τα δικά του εργαλεία, και στην «κλινική» μόνο όσα δεν φάνηκαν ήδη
     const mine=clnT()&&HROLE[LS.get('v3dRole')]||[], HM=mine.length?homeTx():{}, rest=CLNK.filter(k=>!mine.includes(k));
-    moreW.innerHTML=`<h2 id="moreT" tabindex="-1" autofocus>${esc(tx('tb_more'))}</h2>${roleBar()}
+    moreW.innerHTML=`<h2 id="moreT" tabindex="-1" autofocus>${esc(tx('tb_more'))}</h2>${roleBar()}${proRow()}
     <div class="mrg">${tile('home','🏠',tx('mrHome'))}${tile('fav','⭐',tx('mrFav'))}</div>
     ${mine.length?`<h3>${esc(window.clnUi('forYou'))}</h3><div class="mrg">${mine.map(k=>tile('r:'+k,HM[k][0],HM[k][1])).join('')}</div>`:''}
     ${clnT()&&rest.length?`<h3>${esc((tx('hmG')||{}).clin||'')}</h3><div class="mrg">${rest.map(k=>tile(k,clnT()[k][0],clnT()[k][1])).join('')}</div>`:''}
@@ -4458,7 +4526,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
     <div class="seg mrl"><span>🌐 ${esc(tx('mrLang'))}</span><select id="mrLang">${$('langSel').innerHTML}</select></div>
     <div class="seg" id="mrTh"><span>🌓 ${esc(tx('mrTheme'))}</span>${['auto','light','dark'].map(k=>`<button type="button" data-th="${k}" aria-pressed="${th===k}">${esc(tx('th_'+k))}</button>`).join('')}</div>
     <div class="seg" id="mrFs"><span>🔠 ${esc(tx('mrSize'))}</span>${[['s','A−'],['m','A'],['l','A+'],['xl','A++']].map(([k,t])=>`<button type="button" data-fs="${k}" aria-pressed="${fs===k}">${t}</button>`).join('')}</div>
-    <div class="mrg">${tile('pro','💎',tx('mrPro'))}${tile('guide','❓',tx('obT'))}${tile('tour','▶',tx('obTour'))}${tile('fb','💬',tx('mrFb'))}</div>
+    <div class="mrg">${isPro()?tile('pro','💎',tx('mrPro')):''}${tile('share','📣',tx('shApp'))}${tile('guide','❓',tx('obT'))}${tile('tour','▶',tx('obTour'))}${tile('fb','💬',tx('mrFb'))}</div>
     ${!NATIVE&&PRO_CFG.ios?`<a class="iosapp" href="${esc(PRO_CFG.ios)}" target="_blank" rel="noopener">📱 ${esc(iosGet())} · App Store ↗</a>`:''}
     ${FIT_APP.url?`<a class="fitapp" href="${esc(FIT_APP.url)}" target="_blank" rel="noopener">🏃 ${esc(tx('fitApp'))}${FIT_APP.name?` <b>${esc(FIT_APP.name)}</b>`:''} ↗</a>`:''}
     <div class="fbbtns"><button type="button" class="vb" data-m="close">${esc(tx('mrClose'))}</button></div>`;
@@ -4467,7 +4535,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   moreDlg.addEventListener('close',tabSync);
   $('moreBtn').addEventListener('click',moreOpen);
   moreW.addEventListener('change',e=>{ if(e.target.id==='mrLang'){ const ls=$('langSel'); ls.value=e.target.value; ls.dispatchEvent(new Event('change',{bubbles:true})); } });
-  moreW.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
+  moreW.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.px){ paywall(''); return; }
     if(b.dataset.v!=null){ const v=[...document.querySelectorAll('.vbs [data-view]')][+b.dataset.v]; moreDlg.close(); if(v) v.click(); return; }
     if(b.dataset.role){ const k=b.dataset.role; roleSet(k); moreOpen(); moreW.querySelector(`[data-role=${k}]`).focus({preventScroll:true}); return; }
     if(b.dataset.th){ themeSet(b.dataset.th); moreW.querySelectorAll('[data-th]').forEach(x=>x.setAttribute('aria-pressed',x===b)); return; }
@@ -4476,7 +4544,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
     if(m.startsWith('r:')||CLNK.includes(m)){ homeDo(m.replace('r:','')); return; }
     ({ vw:()=>{ favOpen(); setTimeout(()=>{ const i=$('vwName'); if(i&&!COARSE) i.focus(); },50); }, pat:()=>patOn(), sec:()=>{ if(secMode.value!=='off') secSet('off'); else { detSet(false); secSet('ax'); const lb=$('lyBone'); if(!lb.checked) lb.click(); } },
       rom:()=>{ exitAll('rom'); if(ROM) romExit(); else { romShow(romLast); detSet(true); } }, bones:()=>{ exitAll(); bonesMode(); }, ask:()=>$('askBtn').click(), ref:()=>{ exitAll(); window.refShow&&window.refShow(null); }, prog:()=>{ exitAll(); window.progShow&&window.progShow(); detSet(true); }, src:()=>window.srcShow&&window.srcShow(), lib:libOpen, fav:favOpen,
-       lay:()=>{ detSet(false); $('layers').open=true; }, pro:()=>paywall(''), listen:()=>{ detSet(false); $('listen').open=true; }, home:homeOpen,
+       lay:()=>{ detSet(false); $('layers').open=true; }, pro:()=>paywall(''), share:shareApp, listen:()=>{ detSet(false); $('listen').open=true; }, home:homeOpen,
        spin:()=>$('spinBtn').click(), sex:()=>$('sexBtn').click(), voice:()=>$('voiceBtn').click(), ui:()=>{ detSet(false); f3dUi(false); }, fs:()=>fsBtn.click(),
        guide:()=>$('obBtn').click(), tour:()=>window.obTour&&window.obTour(), fb:()=>$('fbBtn').click(), close:()=>{} })[m](); });
 
@@ -4526,6 +4594,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   function go(h){ document.querySelectorAll('dialog[open]').forEach(d=>d.close()); let v; try{ v=decodeURIComponent(h); }catch(e){ v=h; }
     if(byId[v]){ exitAll(); window.selectRoot(v); setHash(v); sheetUp(); return; }
     const k=v.split('=')[0]; if(['m','n'].includes(k)) exitAll(); applyHash(h); if(['rom','rhb','test','maps','print','les','case','quiz','loc','prob','appr','mcase','osce'].includes(k)) sheetUp(); tabSync(); }
+  window.goTo=go;
   const favDlg=$('favDlg'), favW=$('favW');
   const row=(x,rm)=>`<div class="fvi"><button type="button" class="go" data-h="${esc(x.h)}">${x.k==='appr'&&window.icoScalpel||KI[x.k]||'•'} ${esc(x.l)}</button>${rm?`<button type="button" class="rm" data-rm="${esc(x.h)}" aria-label="${esc(tx('favDel'))}">✕</button>`:''}</div>`;
   function favOpen(){ favW.innerHTML=`<h2 id="favT">${esc(tx('mrFav'))}</h2>${vwHtml()}<h3>${esc(tx('favH'))}</h3><div class="fvl">${FAV.length?FAV.map(x=>row(x,1)).join(''):`<p class="fvn">${esc(tx('favNone'))}</p>`}</div>
@@ -4544,19 +4613,25 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   // για τον νευρολόγο: ειδικά κουμπιά για περιστατικά, ρίζες και προσομοίωση βλάβης, με τα κείμενα του οδηγού ❓
   const obT=role=>{ const F=role==='neuro'&&tx('obF'); return F?{case:F.case,root:F.root,les:F.les}:{}; };
   const homeTx=()=>Object.assign({},tx('hm')||{},clnT()||{},obT(LS.get('v3dRole')));
-  function homeOpen(){ const HM=homeTx(), CU=k=>window.clnUi&&window.clnUi(k), last=REC.find(x=>x.h!==location.hash.slice(1))||REC[0];
+  // Περιστατικό της ημέρας: ένα από τα μυοσκελετικά περιστατικά, δωρεάν για όλους (js/clinic.js)
+  const dayRow=()=>{ const d=window.clnDay&&window.clnDay(); if(!d) return ''; return `<button type="button" class="hmd${d.done?' ok':''}" data-day="${esc(d.id)}"><span class="oi" aria-hidden="true">${d.done?'✅':'📅'}</span><span><small>${esc(tx('dyT'))}</small><b>${esc(d.t)}</b><small>${esc(tx(d.done?'dyDone':'dyS'))}${d.n>1?' · 🔥 '+esc(tx('dyRow',d.n)):''}</small></span></button>`; };
+  function homeOpen(){ homeW.classList.remove('w1'); const HM=homeTx(), CU=k=>window.clnUi&&window.clnUi(k), last=REC.find(x=>x.h!==location.hash.slice(1))||REC[0];
     if(!clnT()&&window.clnLoad) window.clnLoad().then(()=>{ if(homeDlg.open) homeOpen(); }).catch(()=>{});
     const role=LS.get('v3dRole'), RL=CU('roles'), t=k=>`<button type="button" class="hmt" data-a="${k}"><span class="oi" aria-hidden="true">${HM[k][0]}</span><b>${esc(HM[k][1])}</b><span>${esc(HM[k][2])}</span></button>`;
     const grid=ks=>`<div class="hmg">${ks.filter(k=>HM[k]).map(t).join('')}</div>`, mine=RL&&HROLE[role], top=HTOP[role]||'prob', TP=top==='prob'?['🩹',...(CU('hmProb')||[])]:HM[top];
     const all=HMG.map(([g,ks])=>`<h3 class="hmh">${esc((tx('hmG')||{})[g]||g)}</h3>${grid(ks)}`).join('');
     homeW.innerHTML=`<h2 id="homeT" tabindex="-1" autofocus>${esc(tx('hmT'))}</h2>${RL?roleBar():`<p class="fbi">${esc(tx('hmSub'))}</p>`}
     ${last?`<button type="button" class="hmc" data-h="${esc(last.h)}">↩ ${esc(tx('hmCont',last.l))}</button>`:''}
+    ${(x=>x&&WEB&&WEB.exp()?x:'')(proRow())}${dayRow()}
     ${RL?`<button type="button" class="hmp" data-a="${top}"><span class="oi" aria-hidden="true">${TP[0]}</span><span><b>${esc(TP[1])}</b><small>${esc(TP[2])}</small></span></button>`:''}
     ${mine?`<h3 class="hmh">${esc(CU('forYou'))}</h3>${grid(mine.filter(k=>k!==top))}<details class="hma"><summary>${esc(CU('everything'))}</summary>${all}</details>`:all}
+    ${WEB&&WEB.exp()?'':proRow()}
     <label class="hmf"><input type="checkbox" id="hmShow"${LS.get('v3dHome')==='0'?'':' checked'}> ${esc(tx('hmShow'))}</label>
     <div class="fbbtns"><button type="button" class="vb" data-x="1">${esc(tx('mrClose'))}</button></div>`; dlgOpen(homeDlg); }
   homeW.addEventListener('change',e=>{ if(e.target.id==='hmShow') LS.set('v3dHome',e.target.checked?'1':'0'); });
   homeW.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.x){ homeDlg.close(); return; } if(b.dataset.h){ go(b.dataset.h); return; }
+    if(b.dataset.px){ paywall(''); return; } if(b.dataset.day){ go('mcase='+b.dataset.day); return; }
+    if(b.dataset.w1!=null){ firstAct(b.dataset.w1); return; }
     if(b.dataset.role){ roleSet(b.dataset.role); homeOpen(); return; }
     const a=b.dataset.a; if(!a) return; homeDlg.close(); homeDo(a); });
   // ανοίγει ένα εργαλείο της Αρχικής
@@ -4565,6 +4640,26 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
     ({ test:()=>{ exitAll('prac'); stShow(); detSet(true); }, root:()=>$('rootBtn').click(), mus:()=>setTimeout(()=>{ srIn.focus(); },80), bones:()=>{ exitAll(); bonesMode(); }, rom:()=>{ exitAll('rom'); romShow(romLast); detSet(true); },
        case:()=>{ exitAll('prac'); caseShow(); detSet(true); }, les:()=>{ exitAll('prac'); lesApply(lesLast); detSet(true); }, prac:()=>tabGo('prac'), loc:()=>{ exitAll('prac'); locShow(); detSet(true); }, maps:()=>tabGo('maps'), rhb:()=>tabGo('rhb'), ask:()=>$('askBtn').click() })[a](); }
   window.homeOpen=homeOpen;
+  // ---- Πρώτο άνοιγμα: ρόλος και μετά τρία πράγματα για άμεση δοκιμή, όλα δωρεάν ----
+  const W1={ortho:['sh','dp','lach'],physio:['sh','neck','abd'],neuro:['loc','rad','maps'],stud:['quiz','mus','day'],any:['mus','abd','bones']};
+  const W1GO={sh:'prob=sh',neck:'rhb=neckpain',abd:'rom=sh_abd',dp:'appr=dp',lach:'test=lach',rad:'les=n:rad',maps:'maps=derm',quiz:'quiz'};
+  function firstRun(role){ const RL=window.clnUi('roles')||{}, IC={ortho:'🦴',physio:'🏋️',neuro:'🧠',stud:'🎓'}, T=tx('w2');
+    homeW.classList.add('w1');
+    homeW.innerHTML=role?`<h2 id="homeT" tabindex="-1" autofocus>${esc(tx('w2T'))}</h2><p class="fbi">${esc(tx('w2S'))}</p>
+      <div class="w1l">${W1[role].map(k=>`<button type="button" class="w1b" data-w1="go:${k}"><span class="oi" aria-hidden="true">${k==='dp'&&window.icoScalpel||T[k][0]}</span><span><b>${esc(T[k][1])}</b><small>${esc(T[k][2])}</small></span></button>`).join('')}</div>
+      <div class="w1f"><button type="button" class="vb" data-w1="back">‹ ${esc(tx('w2Back'))}</button><button type="button" class="vb" data-w1="tour">▶ ${esc(tx('obTour'))}</button><button type="button" class="vb" data-w1="view">🧍 ${esc(tx('w2View'))}</button></div>`
+    :`<p class="w1a">${esc(tx('appTitle'))}</p><h2 id="homeT" tabindex="-1" autofocus>${esc(tx('w1T'))}</h2><h3 class="w1q">${esc(tx('w1Q'))}</h3>
+      <div class="w1g">${Object.keys(HROLE).map(k=>`<button type="button" class="w1r" data-w1="${k}"><span class="oi" aria-hidden="true">${IC[k]}</span><b>${esc(RL[k])}</b></button>`).join('')}</div>
+      <button type="button" class="w1any" data-w1="any">${esc(tx('w1Any'))} ›</button><p class="fbi">${esc(tx('w1S'))}</p>`;
+    dlgOpen(homeDlg); homeW.scrollTop=homeDlg.scrollTop=0; }
+  function firstAct(a){ if(a==='back'){ firstRun(); return; } if(W1[a]){ LS.set('v3dRole',a==='any'?'':a); firstRun(a); return; }
+    homeDlg.close(); if(a==='tour'){ window.obTour(); return; } if(a==='view') return;
+    const k=a.slice(3); if(W1GO[k]){ go(W1GO[k]); return; }
+    if(k==='bones') homeDo('bones'); else if(k==='day'){ const d=window.clnDay(); if(d) go('mcase='+d.id); }
+    else if(k==='mus'){ const i=MUSC.find(i=>/^biceps brachii/i.test(i.en||'')); if(i) go('m='+mslug(i)); }
+    else if(k==='loc'){ go('loc'); setTimeout(()=>{ const e=document.querySelector('#detail .lz-e'); if(e) e.click(); },400); } }
+  homeDlg.addEventListener('close',()=>{ if(homeW.classList.contains('w1')) LS.set('v3dOb','1'); });
+  window.firstRun=firstRun;
   if(LS.get('v3dOb')&&LS.get('v3dHome')!=='0'&&!window.__deep&&!/[?&](notour|shot|nohome)=/.test(location.search)) setTimeout(()=>{ if(!document.querySelector('dialog[open]')&&!document.getElementById('obTour')) homeOpen(); },1400);
 
   // ---- Αναζήτηση για όλα: ρίζες, μύες, νεύρα, τένοντες, διαμερίσματα, οστά, αρθρώσεις, κινήσεις, τεστ, αποκατάσταση, χάρτες, εργαλεία ----
