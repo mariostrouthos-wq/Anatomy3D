@@ -25,6 +25,9 @@ const SP='https://www.ncbi.nlm.nih.gov/books/NBK430685/';
 // [ταίριασμα στο κείμενο της κάρτας, πλήρης παραπομπή, σύνδεσμος]
 const BOOKS=[
  // μύες στις κινήσεις (εύρος κίνησης): η σελίδα που ελέγχθηκε. Πριν από τις γενικές, για να πιάνουν πρώτες
+ [/Ishii 2004/g,"Ishii T, et al. Kinematics of the upper cervical spine in rotation: in vivo three-dimensional analysis. Spine. 2004.","https://pubmed.ncbi.nlm.nih.gov/15087810/"],
+ [/Ishii 2006/g,"Ishii T, Mukai Y, Hosono N, et al. Kinematics of the cervical spine in lateral bending: in vivo three-dimensional analysis. Spine. 2006.","https://pubmed.ncbi.nlm.nih.gov/16418633/"],
+ [/Boszczyk 2012/g,"Boszczyk BM, Littlewood AP, Putz R. A geometrical model of vertical translation and alar ligament tension in atlanto-axial rotation. Eur Spine J. 2012;21(8):1575-1579.","https://pmc.ncbi.nlm.nih.gov/articles/PMC3535240/"],
  [/Neumann \(Hip\)/g,"Neumann DA. Kinesiology of the Musculoskeletal System: Foundations for Rehabilitation. Chapter 12: Hip.","https://clinicalgate.com/2015/03/18/hip-5/"],
  [/Neumann \(Shoulder Complex\)/g,"Neumann DA. Kinesiology of the Musculoskeletal System: Foundations for Rehabilitation. Chapter 5: Shoulder Complex.","https://clinicalgate.com/shoulder-complex/"],
  [/Neumann \(Wrist\)/g,"Neumann DA. Anatomy and Kinesiology of the Wrist: Reviewing the Essentials. Lecture slides, 2024.","https://sites.uwm.edu/wihand/files/2024/04/01-Thursday-Neumann-Anatomy-and-Kinesiology-of-the-Wrist-Reviewing-the-Essentials-9647c935db580609.pdf"],
