@@ -6,7 +6,7 @@ created, with the support and marketing links of en-US. asc-prepare.py then atta
 This script never submits. If an older version is still waiting for review it stops, unless WITHDRAW=1:
 then it takes that version out of review and renames it to VERSION.
 Env: as asc-prepare.py."""
-import json, os, sys, time
+import json, os, sys, time, unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -24,6 +24,9 @@ LIMITS = {"whatsNew": 4000, "promotionalText": 170, "description": 4000}
 new_ok = {l for l, t in texts.items() if not l.startswith("_") and l in look and all(t.get(k) for k in LIMITS)}
 if bad := [(l, k) for l, t in texts.items() if not l.startswith("_") for k, n in LIMITS.items() if len(t.get(k) or "") > n]:
     sys.exit(f"STOP: texts too long: {bad}")
+# η Apple δεν δέχεται σύμβολα όπως ☆ ή emoji στα κείμενα
+if bad := [(l, k, c) for l, t in texts.items() if isinstance(t, dict) for k in LIMITS for c in t.get(k) or "" if unicodedata.category(c) == "So"]:
+    sys.exit(f"STOP: symbols Apple rejects: {bad}")
 if bad := [l for l in look if l not in texts]:
     sys.exit(f"STOP: locales in look.json without texts: {bad}")
 shot_dir = lambda l: os.path.join(look_dir, look[l].get("shots", l), "6.9")
