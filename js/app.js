@@ -2086,16 +2086,16 @@ window.locShow=locShow;
 window.__loc={LOC,vOf:(id,i)=>{ const li=IDS.indexOf(id), L=[]; for(let v=0;v<posA.count;v++) if(LAB[v]===li&&posA.getX(v)>0.001) L.push(v); return L[Math.floor((i||0.5)*L.length)]; },scr:v=>{ const p=new THREE.Vector3(posA.getX(v),posA.getY(v),posA.getZ(v)); skin.updateMatrixWorld(); p.project(camera); const r=renderer.domElement.getBoundingClientRect(); return [r.left+(p.x+1)/2*r.width, r.top+(1-p.y)/2*r.height]; },look:v=>{ const c=new THREE.Vector3(posA.getX(v),posA.getY(v),posA.getZ(v)); flyTo(c,c.clone().add(new THREE.Vector3(0.25,0.05,0.6))); },rank:lzRank,score:lzScore,ex:k=>{ const e=LZ_EX[k]; LOC.m=Object.assign({},e.m); LOC.r=Object.assign({},e.r||{}); LOC.s=Object.assign({},e.s||{}); LOC.pts=[]; return lzRank().map(r=>[r.key,Math.round(r.fit*100)]); },tapV:(v,k)=>{ LOC.pts.push({v:lzMirror(v),k:k||'numb',p:[posA.getX(v),posA.getY(v),posA.getZ(v)]}); lzChanged(); return lzRank().map(r=>[r.key,Math.round(r.fit*100)]); }};
 
 /* ================= 11ζ. Εύρος κίνησης αρθρώσεων: ρυθμιστικό γωνίας και οι μύες που δουλεύουν ================= */
-// Φυσιολογικό εύρος: AAOS (Greene & Heckman 1994). Αυχένας (neck_*, uc_*, lc_*): Neumann. Μύες (κύριοι κινητές): Kendall, Neumann, Moore.
+// Φυσιολογικό εύρος: AAOS (Greene & Heckman 1994). Αυχένας (neck_*, uc_*, lc_*): Neumann. Μύες: ROMMS.
 // [κλειδί, άρθρωση, κίνηση, μέγιστη γωνία, στάση(γωνία), όψη, κέντρο, [[κανόνας μυός, από μοίρες]], αξονική;, σημείωση]
 const RX=(a)=>a.map(([r,f])=>[r,f||0]);
 const ROMS=[
- ['sh_flex','sh','flex',180,a=>({sh:[-a]}),'side',ARM.S,RX([[/^Δελτοειδής – κλειδική/],[/^Μείζων θωρακικός – κλειδική/],[/^Κορακοβραχιόνιος/],[/^Δικέφαλος βραχιόνιος/],[/^Πρόσθιος οδοντωτός/,60],[/^Τραπεζοειδής – (κατιούσα|ανιούσα)/,60],[/^(Λαγονοπλευρικός|Μακρότατος) (θώρακα|οσφύος)/,120]]),0,'shFlex'],
+ ['sh_flex','sh','flex',180,a=>({sh:[-a]}),'side',ARM.S,RX([[/^Δελτοειδής – κλειδική/],[/^Μείζων θωρακικός – κλειδική/],[/^Κορακοβραχιόνιος/],[/^Δικέφαλος βραχιόνιος/],[/^Πρόσθιος οδοντωτός/,60],[/^Τραπεζοειδής – (κατιούσα|ανιούσα)/,60]]),0,'shFlex'],
  ['sh_ext','sh','ext',60,a=>({sh:[a]}),'side',ARM.S,RX([[/^Πλατύς ραχιαίος/],[/^Μείζων στρογγύλος/],[/^Δελτοειδής – ακανθική/],[/^Τρικέφαλος βραχιόνιος – μακρά/]]),0,''],
- ['sh_abd','sh','abd',180,a=>({sh:[0,0,a]}),'front',ARM.S,RX([[/^Υπερακάνθιος/],[/^Δελτοειδής – ακρωμιακή/],[/^Πρόσθιος οδοντωτός/,30],[/^Τραπεζοειδής – (κατιούσα|ανιούσα)/,30],[/^(Λαγονοπλευρικός|Μακρότατος) (θώρακα|οσφύος)/,150]]),0,'shAbd'],
+ ['sh_abd','sh','abd',180,a=>({sh:[0,0,a]}),'front',ARM.S,RX([[/^Υπερακάνθιος/],[/^Δελτοειδής – ακρωμιακή/],[/^Πρόσθιος οδοντωτός/,30],[/^Τραπεζοειδής – (κατιούσα|ανιούσα)/,30]]),0,'shAbd'],
  ['sh_add','sh','add',30,a=>({sh:[-25*a/30,0,-a]}),'front',ARM.S,RX([[/^Μείζων θωρακικός/],[/^Πλατύς ραχιαίος/],[/^Μείζων στρογγύλος/],[/^Κορακοβραχιόνιος/]]),0,'shAdd'],
- ['sh_hab','sh','hab',45,a=>({sh:[0,a,90]}),'top',ARM.S,RX([[/^Δελτοειδής – ακανθική/],[/^Υπακάνθιος/],[/^Ελάσσων στρογγύλος/],[/^Τραπεζοειδής – εγκάρσια/],[/ρομβοειδής$/]]),0,'shHor'],
- ['sh_had','sh','had',135,a=>({sh:[0,-a,90]}),'top',ARM.S,RX([[/^Μείζων θωρακικός – (κλειδική|στερνοπλευρική)/],[/^Δελτοειδής – κλειδική/],[/^Κορακοβραχιόνιος/],[/^Πρόσθιος οδοντωτός/]]),0,'shHor'],
+ ['sh_hab','sh','hab',45,a=>({sh:[0,a,90]}),'top',ARM.S,RX([[/^Δελτοειδής – ακανθική/],[/^Τραπεζοειδής – εγκάρσια/],[/ρομβοειδής$/]]),0,'shHor'],
+ ['sh_had','sh','had',135,a=>({sh:[0,-a,90]}),'top',ARM.S,RX([[/^Μείζων θωρακικός – (κλειδική|στερνοπλευρική)/],[/^Δελτοειδής – κλειδική/],[/^Πρόσθιος οδοντωτός/]]),0,'shHor'],
  ['sh_er','sh','er',90,a=>({el:[-90],sh:[0,a]}),'front',ARM.S,RX([[/^Υπακάνθιος/],[/^Ελάσσων στρογγύλος/],[/^Δελτοειδής – ακανθική/]]),0,'shRot'],
  ['sh_ir','sh','ir',70,a=>({el:[-90],sh:[0,-a]}),'front',ARM.S,RX([[/^Υποπλάτιος/],[/^Μείζων θωρακικός/],[/^Πλατύς ραχιαίος/],[/^Μείζων στρογγύλος/],[/^Δελτοειδής – κλειδική/]]),0,'shRot'],
  ['sg_el','sg','elev',30,a=>({sh:sgT(a,-a*0.1)}),'back',[0.1,1.34,-0.06],RX([[/^Τραπεζοειδής – κατιούσα/],[/^Ανελκτήρας της ωμοπλάτης/],[/ρομβοειδής$/]]),0,'sgSc'],
@@ -2125,8 +2125,8 @@ const ROMS=[
  ['hip_add','hip','add',30,a=>({hip:[0,0,-a]}),'front',LEG.H,RX([[/^(Μακρός|Βραχύς|Μέγας|Ελάχιστος) προσαγωγός$/],[/^Ισχνός/],[/^Κτενίτης/]]),0,'hipAdd'],
  ['hip_er','hip','er',45,a=>({hip:[0,a]}),'front',LEG.H,RX([[/^Απιοειδής/],[/^(Έσω|Έξω) θυροειδής/],[/^(Άνω|Κάτω) δίδυμος/],[/^Τετράγωνος μηριαίος/],[/^Μέγας γλουτιαίος/],[/^Ραπτικός/]]),0,''],
  ['hip_ir','hip','ir',45,a=>({hip:[0,-a]}),'front',LEG.H,RX([[/^Μικρός γλουτιαίος/],[/^Μέσος γλουτιαίος/],[/^Τείνων την πλατεία/],[/^(Μακρός|Βραχύς) προσαγωγός$/],[/^Κτενίτης/]]),0,''],
- ['kn_flex','kn','flex',135,a=>({kn:[a]}),'side',LEG.K,RX([[/^Ιγνυακός/],[/^Δικέφαλος μηριαίος/],[/^Ημιτενοντώδης/],[/^Ημιυμενώδης/],[/^Γαστροκνήμιος/],[/^Ισχνός/],[/^Ραπτικός/]]),0,'knFlex'],
- ['kn_ext','kn','extf',135,a=>({kn:[135-a]}),'side',LEG.K,RX([[/^Ορθός μηριαίος/],[/^(Έξω|Έσω|Μέσος) πλατύς/],[/^Αρθρικός του γόνατος/]]),0,'fromFlex'],
+ ['kn_flex','kn','flex',135,a=>({kn:[a]}),'side',LEG.K,RX([[/^Ιγνυακός/],[/^Δικέφαλος μηριαίος/],[/^Ημιτενοντώδης/],[/^Ημιυμενώδης/],[/^Γαστροκνήμιος/],[/^Ισχνός/],[/^Ραπτικός/],[/^Πελματικός$/]]),0,'knFlex'],
+ ['kn_ext','kn','extf',135,a=>({kn:[135-a]}),'side',LEG.K,RX([[/^Ορθός μηριαίος/],[/^(Έξω|Έσω|Μέσος) πλατύς/]]),0,'fromFlex'],
  ['kn_ir','kn','ir',15,a=>({hip:[-90],kn:[90,-a]}),'knr',[0.1,0.7,0.4],RX([[/^Ιγνυακός/],[/^Ημιτενοντώδης/],[/^Ημιυμενώδης/],[/^Ραπτικός/],[/^Ισχνός/]]),0,'knRot'],
  ['kn_er','kn','er',30,a=>({hip:[-90],kn:[90,a]}),'knr',[0.1,0.7,0.4],RX([[/^Δικέφαλος μηριαίος/]]),0,'knRot'],
  ['an_df','an','df',20,a=>({an:[-a]}),'side',LEG.A,RX([[/^Πρόσθιος κνημιαίος/],[/^Μακρός εκτείνων τον μεγάλο/],[/^Μακρός εκτείνων τους δακτύλους \(ποδιού\)/],[/^Τρίτος περονιαίος/]]),0,''],
@@ -2135,11 +2135,11 @@ const ROMS=[
  ['an_ev','an','ev',15,a=>({an:[0,0,a]}),'front',LEG.A,RX([[/^(Μακρός|Βραχύς|Τρίτος) περονιαίος/],[/^Μακρός εκτείνων τους δακτύλους \(ποδιού\)/]]),0,''],
  ['mtp_flex','mtp','flex',45,a=>({hip:[-90],kn:[90],dg:{mtp:a}}),'toe',[0.1,0.46,0.47],RX([[/^Μακρός καμπτήρας του μεγάλου δακτύλου/],[/^Βραχύς καμπτήρας του μεγάλου δακτύλου/]]),0,''],
  ['mtp_ext','mtp','ext',70,a=>({hip:[-90],kn:[90],dg:{mtp:-a}}),'toe',[0.1,0.46,0.47],RX([[/^(Μακρός|Βραχύς) εκτείνων τον μεγάλο δάκτυλο/]]),0,''],
- ['uc_flex','uc','flex',10,a=>({head:[a]}),'side',[0,1.55,-0.03],RX([[/^Μακρός κεφαλής/],[/^Πρόσθιος ορθός κεφαλής/],[/^Πλάγιος ορθός κεφαλής/]]),1,''],
+ ['uc_flex','uc','flex',10,a=>({head:[a]}),'side',[0,1.55,-0.03],RX([[/^Μακρός κεφαλής/],[/^Πρόσθιος ορθός κεφαλής/]]),1,''],
  ['uc_ext','uc','ext',20,a=>({head:[-a]}),'side',[0,1.55,-0.03],RX([[/οπίσθιος ορθός κεφαλής$/],[/^Άνω λοξός κεφαλής/],[/^Ημιακανθώδης κεφαλής/],[/^Σπληνοειδής κεφαλής/],[/^Μακρότατος κεφαλής/]]),1,''],
  ['uc_lat','uc','lat',5,a=>({head:[0,0,-a]}),'back',[0,1.55,-0.03],RX([[/^Πλάγιος ορθός κεφαλής/],[/^Άνω λοξός κεφαλής/],[/^Σπληνοειδής κεφαλής/],[/^Μακρότατος κεφαλής/],[/^Στερνοκλειδομαστοειδής/]]),1,'latIpsi'],
  ['uc_rot','uc','rot',40,a=>({head:[0,a]}),'back',[0,1.55,-0.03],RX([[/^Κάτω λοξός κεφαλής/],[/^Μείζων οπίσθιος ορθός κεφαλής/],[/^Σπληνοειδής κεφαλής/],[/^Στερνοκλειδομαστοειδής/]]),1,''],
- ['lc_flex','lc','flex',40,a=>({neck:[a]}),'side',[0,1.5,-0.02],RX([[/^Μακρός τραχήλου/],[/^Στερνοκλειδομαστοειδής/],[/^Πρόσθιος σκαληνός/],[/^Μέσος σκαληνός/],[/^Μακρός κεφαλής/]]),1,''],
+ ['lc_flex','lc','flex',40,a=>({neck:[a]}),'side',[0,1.5,-0.02],RX([[/^Μακρός τραχήλου/],[/^Στερνοκλειδομαστοειδής/],[/^Πρόσθιος σκαληνός/],[/^Μακρός κεφαλής/]]),1,''],
  ['lc_ext','lc','ext',60,a=>({neck:[-a]}),'side',[0,1.5,-0.02],RX([[/^Ημιακανθώδης τραχήλου/],[/^Πολυσχιδής/],[/^Σπληνοειδής τραχήλου/],[/^Μακρότατος τραχήλου/],[/^Ημιακανθώδης κεφαλής/],[/^Ανελκτήρας της ωμοπλάτης/],[/^Τραπεζοειδής – κατιούσα/]]),1,''],
  ['lc_lat','lc','lat',35,a=>({neck:[0,0,-a]}),'back',[0,1.5,-0.02],RX([[/σκαληνός$/],[/^Σπληνοειδής τραχήλου/],[/^Μακρότατος τραχήλου/],[/^Ανελκτήρας της ωμοπλάτης/],[/^Στερνοκλειδομαστοειδής/],[/μεσεγκάρσιοι τραχήλου$/]]),1,'latIpsi'],
  ['lc_rot','lc','rot',35,a=>({neck:[0,a]}),'back',[0,1.5,-0.02],RX([[/^Σπληνοειδής τραχήλου/],[/^Ημιακανθώδης τραχήλου/],[/^Πολυσχιδής/],[/^Στερνοκλειδομαστοειδής/],[/σκαληνός$/]]),1,''],
@@ -2247,9 +2247,13 @@ function romFit(R,c,dir,min){ const [g,n]=ROMPJ[R.j], P=[], q=new THREE.Vector3(
 const ROMNR={sg_el:'≈ 45°',sg_dep:'≈ 10°',sg_pro:'15–30°',sg_ret:'15–30°'};
 // [σύντομη, πλήρης] πηγή των μοιρών κάθε κίνησης
 const ROMRF={A:['AAOS','AAOS (Greene & Heckman, 1994)'],N:['Neumann','Neumann, Kinesiology of the Musculoskeletal System'],M:['Muscolino','Muscolino, Manual Therapy for the Low Back and Pelvis, 2015']};
-// πηγές για τους μύες: μόνο όπου η λίστα ελέγχθηκε στην ίδια την πηγή. Οι υπόλοιπες κινήσεις κρατούν τη γενική γραμμή
+// πηγές για τους μύες: κάθε λίστα ελέγχθηκε στη σελίδα που αναφέρεται (βλ. BOOKS στο js/sources.js)
 const ROMMS=[[/^sh_abd$/,'Neumann (Shoulder Complex) · Bagg & Forrest 1986 · StatPearls (Shoulder)'],[/^sh_add$/,'StatPearls (Shoulder)'],[/^wr_rd$/,'Neumann (Wrist)'],[/^hip_(flex|ir)$/,'Neumann (Hip)'],[/^sg_/,'StatPearls (Scapula) · StatPearls (Shoulder)'],[/^kn_[ie]r$/,'Kinetic Anatomy'],
- [/^(mcp|pip|dip)_/,'OpenStax (Upper Limb) · StatPearls (Hand Flexors) · WSU (Hand)'],[/^(cmc|tmc|tip)_/,'WSU (Hand) · OpenStax (Upper Limb) · Thompson (Thumb)'],[/^mtp_/,'StatPearls (Foot Muscles)'],[/^(td|tr|lb)_(ext|lat|rot)$/,'StatPearls (Back) · Kenhub (Back Muscles) · Kenhub (Trunk) · OpenStax (Trunk)'],[/^(td|tr|lb)_flex$/,'Kenhub (Trunk)']];
+ [/^(mcp|pip|dip)_/,'OpenStax (Upper Limb) · StatPearls (Hand Flexors) · WSU (Hand)'],[/^(cmc|tmc|tip)_/,'WSU (Hand) · OpenStax (Upper Limb) · Thompson (Thumb)'],[/^mtp_/,'StatPearls (Foot Muscles)'],[/^(td|tr|lb)_(ext|lat|rot)$/,'StatPearls (Back) · Kenhub (Back Muscles) · Kenhub (Trunk) · OpenStax (Trunk)'],[/^(td|tr|lb)_flex$/,'Kenhub (Trunk)'],
+ [/^sh_/,'StatPearls (Shoulder) · StatPearls (Scapula) · Brookbush (Shoulder)'],[/^el_flex$/,'OpenStax (Upper Limb) · Radiopaedia (Pronator Teres)'],[/^(el|fa)_/,'OpenStax (Upper Limb)'],[/^wr_(flex|ext)$/,'OpenStax (Upper Limb) · Thompson (Hand)'],[/^wr_ud$/,'Neumann (Wrist) · OpenStax (Upper Limb)'],
+ [/^hip_(ext|abd|add)$/,'Neumann (Hip)'],[/^hip_er$/,'Neumann (Hip) · OpenStax (Lower Limb)'],[/^kn_/,'Kinetic Anatomy · OpenStax (Lower Limb)'],[/^an_(inv|ev)$/,'Kenhub (Leg) · WSU (Ankle) · Brookbush (Ankle)'],[/^an_/,'Kenhub (Leg) · WSU (Ankle)'],
+ [/^uc_flex$/,'Kenhub (Neck)'],[/^uc_/,'Kenhub (Suboccipital) · Kenhub (Neck) · Kenhub (Back Muscles)'],[/^lc_flex$/,'Kenhub (Neck) · Lecturio (Neck)'],[/^lc_ext$/,'Kenhub (Back Muscles) · Kenhub (Semispinalis) · Kenhub (Levator) · Kenhub (Trapezius)'],[/^lc_lat$/,'Kenhub (Neck) · Kenhub (Back Muscles) · Kenhub (Levator)'],[/^lc_rot$/,'Kenhub (Neck) · Kenhub (Back Muscles) · Kenhub (Semispinalis) · Scalene rotation study 2010'],
+ [/^neck_flex$/,'Kenhub (Neck)'],[/^neck_ext$/,'Kenhub (Back Muscles) · Kenhub (Semispinalis) · Kenhub (Suboccipital) · Kenhub (Trapezius)'],[/^neck_lat$/,'Kenhub (Neck) · Kenhub (Back Muscles) · Kenhub (Levator) · Kenhub (Trapezius)'],[/^neck_rot$/,'Kenhub (Neck) · Kenhub (Back Muscles) · Kenhub (Suboccipital)']];
 const romMS=k=>(ROMMS.find(e=>e[0].test(k))||[])[1]||'', romNoMus=(k,t)=>romMS(k)?(t.match(/[^.。]+[.。]?/g)||[t]).filter(x=>!/Kendall/.test(x)).join('').trim():t;
 const ROMRK=R=>/^(uc|lc|neck|sg)$/.test(R.j)||/^kn_[ie]r$/.test(R.key)?'N':/^(tho|lum|trunk)$/.test(R.j)?'M':'A', ROMREF=R=>ROMRF[ROMRK(R)][0];
 function romChips(info){ const J=tx('romJ'), M=tx('romM'), out=[]; const src=new Set();
@@ -4309,7 +4313,7 @@ const PR0=renderer.getPixelRatio(), PRL=[1,0.8,0.66]; let prLvl=0, prLvlT=0, prN
 function prSet(p){ if(Math.abs(p-prNow)<0.01) return; prNow=p; renderer.setPixelRatio(p); }
 const LODS=[]; let lodOn=false;
 function lodSet(on){ on=!!on&&LODS.length>0; if(on===lodOn) return; lodOn=on; for(const L of LODS){ L.rg.index=on?L.lod:L.full; L.rg.userData.lodOn=on; } }
-function lodStart(){ if(LODS.length||typeof Worker==='undefined') return; let w; try{ w=new Worker('js/lodw.js?v=133'); }catch(e){ return; }
+function lodStart(){ if(LODS.length||typeof Worker==='undefined') return; let w; try{ w=new Worker('js/lodw.js?v=134'); }catch(e){ return; }
   const f32=a=>a&&a.array instanceof Float32Array&&a.itemSize===3&&!a.isInterleavedBufferAttribute;
   if(!f32(BN.geo.attributes.position)||!f32(MU.geo.attributes.position)) { w.terminate(); return; }
   const U=a=>a instanceof Uint32Array?a:Uint32Array.from(a), mg=new Uint32Array(MU.info.length*2); MU.info.forEach((g,i)=>{ mg[2*i]=g.i0; mg[2*i+1]=g.in; });

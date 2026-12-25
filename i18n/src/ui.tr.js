@@ -246,7 +246,7 @@ joints:{"sho": "Omuz eklemi (glenohumeral)", "elb": "Dirsek eklemi", "wri": "El 
  romSrcLC:"Beş seviyeye dağılım: Wu 2007 (fleksiyon, ekstansiyon), Zhou 2019 (yana eğilme), Zhao 2013 (rotasyon). Modelde C7 sabit kalır.",
  romSrcTR:"Dereceler: Muscolino 2015 (sağlıklı kişilerde ortalamalar); yana eğilme ve rotasyon tek yöne. Tüm gövde için AAOS 80° fleksiyon, 25° ekstansiyon, 35° yana eğilme, 45° rotasyon verir. Omurlara dağılım: Dvořák 1991 (lomber fleksiyon, ekstansiyon), geri kalanı yaklaşık olarak White & Panjabi 1990.",
  romSrcSG:"Dereceler: Neumann (yaklaşık, kişiden kişiye değişir). Model sol tarafı hareket ettirir.",
- romSrcUC:"Dereceler: Neumann (birçok kaynağın ortalaması, kişiden kişiye çok değişir); yana eğilme ve rotasyon tek yöne. Kaslar: Neumann, Moore.",
+ romSrcUC:"Dereceler: Neumann (birçok kaynağın ortalaması, kişiden kişiye çok değişir); yana eğilme ve rotasyon tek yöne.",
  romSrc:"Normal açıklık: AAOS (Greene ve Heckman, 1994). Kaslar: Kendall, Neumann, Moore. Model yalnızca seçtiğin eklemi, sol tarafta hareket ettirir. “…°’den itibaren” yazan kaslar açı oraya gelince devreye girer.",
  romJ:{"sh": "Omuz", "el": "Dirsek", "fa": "Önkol", "wr": "El bileği", "hip": "Kalça", "kn": "Diz", "an": "Ayak bileği ve ayak", "neck": "Servikal omurga", "uc": "Üst servikal", "lc": "Orta–alt servikal", "trunk": "Torakolomber omurga", "sg": "Omuz kuşağı", "tho": "Torakal omurga", "lum": "Lomber omurga", "mcp": "Parmaklar (MKF)", "pip": "Parmaklar (PİF)", "dip": "Parmaklar (DİF)", "cmc": "Başparmak (KMK)", "tmc": "Başparmak (MKF)", "tip": "Başparmak (İF)", "mtp": "Ayak başparmağı (MTF)"},
  romPhH:"Fazlar (Kapandji)",

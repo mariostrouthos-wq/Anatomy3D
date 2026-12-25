@@ -246,7 +246,7 @@ joints:{"sho": "Articulação do ombro (glenoumeral)", "elb": "Articulação do 
  romSrcLC:"Divisão entre os cinco níveis: Wu 2007 (flexão, extensão), Zhou 2019 (inclinação), Zhao 2013 (rotação). No modelo, C7 fica parada.",
  romSrcTR:"Graus: Muscolino 2015 (médias em pessoas saudáveis); inclinação lateral e rotação para um lado. Para todo o tronco a AAOS indica 80° de flexão, 25° de extensão, 35° de inclinação lateral e 45° de rotação. Distribuição entre as vértebras: Dvořák 1991 (flexão e extensão lombar), o restante de forma aproximada segundo White & Panjabi 1990.",
  romSrcSG:"Graus: Neumann (aproximados, variam entre pessoas). O modelo move o lado esquerdo.",
- romSrcUC:"Graus: Neumann (médias de muitas fontes, com grande variação entre pessoas); inclinação lateral e rotação para um lado. Músculos: Neumann, Moore.",
+ romSrcUC:"Graus: Neumann (médias de muitas fontes, com grande variação entre pessoas); inclinação lateral e rotação para um lado.",
  romSrc:"Amplitude normal: AAOS (Greene e Heckman, 1994). Músculos: Kendall, Neumann, Moore. O modelo move só a articulação escolhida, do lado esquerdo. Os músculos marcados «a partir de …°» entram em ação quando o ângulo chega lá.",
  romJ:{"sh": "Ombro", "el": "Cotovelo", "fa": "Antebraço", "wr": "Punho", "hip": "Quadril", "kn": "Joelho", "an": "Tornozelo e pé", "neck": "Coluna cervical", "uc": "Cervical superior", "lc": "Cervical média–inferior", "trunk": "Coluna toracolombar", "sg": "Cintura escapular", "tho": "Coluna torácica", "lum": "Coluna lombar", "mcp": "Dedos (MCF)", "pip": "Dedos (IFP)", "dip": "Dedos (IFD)", "cmc": "Polegar (CMC)", "tmc": "Polegar (MCF)", "tip": "Polegar (IF)", "mtp": "Hálux (MTF)"},
  romPhH:"Fases (Kapandji)",

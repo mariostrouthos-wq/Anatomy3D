@@ -247,7 +247,7 @@ joints:{"sho": "Shoulder joint (glenohumeral)", "elb": "Elbow joint", "wri": "Wr
  romSrcLC:"Split across the five levels: Wu 2007 (flexion, extension), Zhou 2019 (side bending), Zhao 2013 (rotation). In the model C7 stays still.",
  romSrcTR:"Degrees: Muscolino 2015 (healthy averages); side bending and rotation to one side. For the whole trunk AAOS gives 80° flexion, 25° extension, 35° side bending, 45° rotation. Split across the vertebrae: Dvořák 1991 (lumbar flexion, extension), the rest approximately from White & Panjabi 1990.",
  romSrcSG:"Degrees: Neumann (approximate, varying between people). The model moves the left side.",
- romSrcUC:"Degrees: Neumann (averages from many sources, varying widely between people); side bending and rotation to one side. Muscles: Neumann, Moore.",
+ romSrcUC:"Degrees: Neumann (averages from many sources, varying widely between people); side bending and rotation to one side.",
  romSrc:"Normal range: AAOS (Greene & Heckman, 1994). Muscles: Kendall, Neumann, Moore. The model moves only the joint you choose, on the left side. Muscles marked “from …°” join in once the angle gets there.",
  romJ:{"sh": "Shoulder", "el": "Elbow", "fa": "Forearm", "wr": "Wrist", "hip": "Hip", "kn": "Knee", "an": "Ankle and foot", "neck": "Cervical spine", "uc": "Upper cervical", "lc": "Mid–lower cervical", "trunk": "Thoracolumbar spine", "sg": "Shoulder girdle", "tho": "Thoracic spine", "lum": "Lumbar spine", "mcp": "Fingers (MCP)", "pip": "Fingers (PIP)", "dip": "Fingers (DIP)", "cmc": "Thumb (CMC)", "tmc": "Thumb (MCP)", "tip": "Thumb (IP)", "mtp": "Big toe (MTP)"},
  romPhH:"Phases (Kapandji)",
