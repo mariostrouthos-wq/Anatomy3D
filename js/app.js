@@ -1274,8 +1274,12 @@ function mergeGeos(gs){ let nv=0, ni=0; gs.forEach(g=>{ nv+=g.attributes.positio
   const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(pos,3)); geo.setAttribute('d',new THREE.BufferAttribute(dd,1)); geo.setIndex(new THREE.BufferAttribute(idx,1)); return geo; }
 function npStop(){ if(!NP) return; G.pn.remove(NP.mesh); NP.mesh.geometry.dispose(); NP=null; }
 function npPlay(id){ npStop(); const R=npRoute(id); if(!R.edges.length) return; const {N,dist}=R;
+  // κατεύθυνση σε κάθε κόμβο (μέσος όρος όσων μπαίνουν και βγαίνουν), ώστε η διαδρομή να στρίβει μαλακά και όχι με γωνίες
+  const T=new Map(), dir=(i,x)=>{ let t=T.get(i); if(!t) T.set(i,t=[new THREE.Vector3(),new THREE.Vector3()]); return t[x]; };
+  R.edges.forEach(([a,b])=>{ const v=new THREE.Vector3().fromArray(N[b].p).sub(new THREE.Vector3().fromArray(N[a].p)).normalize(); dir(a,1).add(v); dir(b,0).add(v); });
+  T.forEach(t=>{ t[0].normalize().add(t[1].normalize()).normalize(); });
   const geos=[]; [1,-1].forEach(sg=>R.edges.forEach(([a,b])=>{ const A=N[a].p,B=N[b].p, va=new THREE.Vector3(sg*A[0],A[1],A[2]), vb=new THREE.Vector3(sg*B[0],B[1],B[2]);
-    const len=va.distanceTo(vb), seg=Math.max(2,Math.round(len/0.004)), g=new THREE.TubeGeometry(new THREE.LineCurve3(va,vb),seg,0.0034,8,false), n=g.attributes.position.count, d=new Float32Array(n);
+    const len=va.distanceTo(vb), seg=Math.max(2,Math.round(len/0.004)), h=(i,k)=>{ const t=T.get(i)[0]; return new THREE.Vector3(sg*t.x,t.y,t.z).multiplyScalar(k*len/3); }, g=new THREE.TubeGeometry(new THREE.CubicBezierCurve3(va,va.clone().add(h(a,1)),vb.clone().add(h(b,-1)),vb),seg,0.003,8,false), n=g.attributes.position.count, d=new Float32Array(n);
     for(let i=0;i<=seg;i++) for(let j=0;j<=8;j++) d[i*9+j]=dist[a]+(dist[b]-dist[a])*(i/seg);
     g.setAttribute('d',new THREE.BufferAttribute(d,1)); g.deleteAttribute('normal'); g.deleteAttribute('uv'); geos.push(g); }));
   const geo=mergeGeos(geos), mesh=new THREE.Mesh(geo,npMat); mesh.renderOrder=22; mesh.frustumCulled=false; G.pn.add(mesh);
