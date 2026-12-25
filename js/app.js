@@ -1915,12 +1915,16 @@ const romBtn=document.getElementById('romBtn');
 function romOff(){ if(!ROM) return; if(ROM.raf) cancelAnimationFrame(ROM.raf); contrU.value=0; arthOn(null); G.skin.visible=ROM.skin; ROM=null; ROMMINI=true; romMini(); romBtn.setAttribute('aria-pressed','false'); applyPose({},1); updateRig(); musLabs.clear();
   MUSC.forEach(info=>info.parts.forEach(p=>setMat(p,0))); if(curId) paintMus(curId); }
 function romExit(){ romOff(); setHash(window.currentRoot()||''); const c=window.currentRoot(); if(c) select(c); }
-function romSet(a){ if(!ROM) return; const R=ROMBY[ROM.key]; a=Math.max(0,Math.min(R.max,Math.round(a))); ROM.a=a; applyPose(R.pose(a),1); updateRig(); contrU.value=R.max?a/R.max:0;
+function romSet(a){ if(!ROM) return; const R=ROMBY[ROM.key], f=Math.max(0,Math.min(R.max,a)); a=Math.round(f); ROM.a=a; applyPose(R.pose(f),1); // η στάση με δεκαδικά (ομαλή κίνηση), οι ενδείξεις σε ακέραιες μοίρες
+  updateRig(); contrU.value=R.max?f/R.max:0;
   const on=new Set(); R.list.forEach(x=>{ if(a>=x.from||!a&&!x.from) x.infos.forEach(i=>on.add(i)); });
   const anti=new Set(a>0?R.anti:[]);
-  musLabs.clear(); MUSC.forEach(info=>{ const act=on.has(info), st=!act&&anti.has(info); info.parts.forEach(p=>{ const sd=R.ax||p.sg>=0; let mi=sd&&act?2:sd&&st?7:0; if(ROMMV==='none') mi=3; else if(ROMMV==='act'&&mi!==2&&mi!==7) mi=8; setMat(p,mi); });
-    if(act||st&&ROMMV!=='none'){ const p=info.parts.find(q=>q.sg>0)||info.parts[0]; musLabs.add(mkLabel(shortNm(info),'dim mus'+(st?' str':''),p.c)); } });
-  arthUpd(a); if(typeof ligTension==='function') ligTension(ROM.key,a/R.max); const el=document.getElementById('romDeg'); if(el) el.textContent=(R.m==='extf'?R.max-a:a)+'°'; // «από πλήρη κάμψη»: οι μοίρες κατεβαίνουν προς το 0
+  // οι ετικέτες ξαναφτιάχνονται μόνο όταν αλλάζουν οι μύες που δουλεύουν, όχι σε κάθε καρέ
+  const sig=ROMMV+on.size+'/'+anti.size, lab=sig!==ROM.sig||musLabs.children.length!==ROM.nl; if(lab) musLabs.clear();
+  MUSC.forEach(info=>{ const act=on.has(info), st=!act&&anti.has(info); info.parts.forEach(p=>{ const sd=R.ax||p.sg>=0; let mi=sd&&act?2:sd&&st?7:0; if(ROMMV==='none') mi=3; else if(ROMMV==='act'&&mi!==2&&mi!==7) mi=8; setMat(p,mi); });
+    if(lab&&(act||st&&ROMMV!=='none')){ const p=info.parts.find(q=>q.sg>0)||info.parts[0]; musLabs.add(mkLabel(shortNm(info),'dim mus'+(st?' str':''),p.c)); } });
+  if(lab){ ROM.sig=sig; ROM.nl=musLabs.children.length; }
+  arthUpd(f); if(typeof ligTension==='function'){ const lt=ROM.raf?Math.round(f/R.max*25)/25:f/R.max; if(lt!==ROM.lt){ ROM.lt=lt; ligTension(ROM.key,lt); } } const el=document.getElementById('romDeg'); if(el) el.textContent=(R.m==='extf'?R.max-a:a)+'°'; // «από πλήρη κάμψη»: οι μοίρες κατεβαίνουν προς το 0
   const sl=document.getElementById('romSl'); if(sl){ if(+sl.value!==a) sl.value=a; sl.setAttribute('aria-valuetext',el?el.textContent:a+'°'); }
   document.querySelectorAll('#romList li').forEach(li=>li.classList.toggle('on',a>=+li.dataset.from));
   document.querySelectorAll('#romPh li').forEach((li,k,all)=>li.classList.toggle('on',a>=+li.dataset.f&&(a<+li.dataset.t||k===all.length-1&&a>=+li.dataset.t)&&!(a===0&&k>0))); }
@@ -1948,9 +1952,19 @@ function romShow(key){ if(LES) lesOff(); orgUnpick(); clearAttach(); if(PLAY) en
   el.querySelector('#romPlay').onclick=()=>{ if(ROM.raf){ cancelAnimationFrame(ROM.raf); ROM.raf=0; romPlayBtn(); return; } const t0=performance.now(), T=Math.max(2.4,R.max/45);
     const st=()=>{ if(!ROM) return; const u=((performance.now()-t0)/1000)/T; if(u>=1){ romSet(0); ROM.raf=0; romPlayBtn(); return; } romSet(R.max*(u<0.5?(1-Math.cos(u*2*Math.PI))/2:(1-Math.cos(u*2*Math.PI))/2)); ROM.raf=requestAnimationFrame(st); };
     ROM.raf=requestAnimationFrame(st); romPlayBtn(); };
-  romSet(0);
-  const c=v3(R.c), dir=R.view==='side'?[1,0.12,0.15]:R.view==='top'?[0.35,1,0.45]:[0.25,0.12,1], dist=(R.ax?1.3:(/^(sh|hip)/.test(key)?1.25:0.85))*(document.body.classList.contains('mob')?fitK():1); // στενή οθόνη: πιο μακριά, για να χωρά όλη η κίνηση
-  flyTo(c,c.clone().addScaledVector(v3(dir).normalize(),dist)); }
+  const dir=v3(R.view==='side'?[1,0.12,0.15]:R.view==='top'?[0.35,1,0.45]:[0.25,0.12,1]).normalize(); let c=v3(R.c), dist=R.ax?1.3:(/^(sh|hip)/.test(key)?1.25:0.85);
+  if(document.body.classList.contains('mob')) ({c,dist}=romFit(R,c,dir,dist));
+  romSet(0); flyTo(c,c.clone().addScaledVector(dir,dist)); }
+// Κινητό: η κάμερα στέκεται εκεί που χωρά όλη η κίνηση, από την αρχή ως το τέλος (άκρα του μέλους σε 5 γωνίες), στο ελεύθερο κομμάτι της οθόνης
+const ROMPT={arm:[['shR',ARM.S],['elR',ARM.E],['wrR',ARM.W],['fiR',[0.262,0.71,0.03]]], leg:[['hipR',LEG.H],['knR',LEG.K],['anR',LEG.A],['anR',[0.09,0.01,0.14]]], neck:[['head',[0,1.74,-0.02]],['trunk',[0.17,1.4,-0.02]],['trunk',[-0.17,1.4,-0.02]]], trunk:[['head',[0,1.74,-0.02]],['root',[0.12,0.85,-0.02]],['root',[-0.12,0.85,-0.02]]]};
+const ROMPJ={sh:['arm',0],el:['arm',0],fa:['arm',1],wr:['arm',2],hip:['leg',0],kn:['leg',0],an:['leg',2],neck:['neck',0],trunk:['trunk',0]};
+function romFit(R,c,dir,min){ const [g,n]=ROMPJ[R.j], P=[], q=new THREE.Vector3();
+  for(let k=0;k<5;k++){ applyPose(R.pose(R.max*k/4),1); updateRig(); ROMPT[g].slice(n).forEach(([b,p])=>P.push(v3(p).applyMatrix4(DM[b]).sub(c))); }
+  if(R.j==='sh') P.push(v3([0.02,1.42,0.05]).sub(c)); // στον ώμο φαίνεται και το στέρνο, όχι μόνο το χέρι
+  const rt=new THREE.Vector3(0,1,0).cross(dir).normalize(), up=dir.clone().cross(rt), X=P.map(p=>p.dot(rt)), Y=P.map(p=>p.dot(up)), mid=A=>(Math.min(0,...A)+Math.max(0,...A))/2, mx=mid(X), my=mid(Y);
+  const w=viewerEl.clientWidth||1, h=viewerEl.clientHeight||1, t=Math.tan(THREE.MathUtils.degToRad(camera.fov/2)), tx=t*w/h*0.92, ty=t*Math.max(0.5,(h-250)/h); let d=min*1.3;
+  P.forEach((p,i)=>{ d=Math.max(d,p.dot(dir)+Math.max(Math.abs(X[i]-mx)/tx,Math.abs(Y[i]-my)/ty)); });
+  return {c:q.copy(c).addScaledVector(rt,mx).addScaledVector(up,my),dist:Math.min(4,d)}; }
 // κινήσεις και μοίρες κάθε μυός (από τον πίνακα εύρους κίνησης)
 function romChips(info){ const J=tx('romJ'), M=tx('romM'), out=[];
   ROMS.forEach(r=>{ const R=ROMBY[r[0]]; let from=null; R.list.forEach(x=>{ if(x.infos.includes(info)&&(from==null||x.from<from)) from=x.from; }); if(from==null) return;
@@ -4008,7 +4022,7 @@ const PR0=renderer.getPixelRatio(), PRL=[1,0.8,0.66]; let prLvl=0, prLvlT=0, prN
 function prSet(p){ if(Math.abs(p-prNow)<0.01) return; prNow=p; renderer.setPixelRatio(p); }
 const LODS=[]; let lodOn=false;
 function lodSet(on){ on=!!on&&LODS.length>0; if(on===lodOn) return; lodOn=on; for(const L of LODS){ L.rg.index=on?L.lod:L.full; L.rg.userData.lodOn=on; } }
-function lodStart(){ if(LODS.length||typeof Worker==='undefined') return; let w; try{ w=new Worker('js/lodw.js?v=123'); }catch(e){ return; }
+function lodStart(){ if(LODS.length||typeof Worker==='undefined') return; let w; try{ w=new Worker('js/lodw.js?v=124'); }catch(e){ return; }
   const f32=a=>a&&a.array instanceof Float32Array&&a.itemSize===3&&!a.isInterleavedBufferAttribute;
   if(!f32(BN.geo.attributes.position)||!f32(MU.geo.attributes.position)) { w.terminate(); return; }
   const U=a=>a instanceof Uint32Array?a:Uint32Array.from(a), mg=new Uint32Array(MU.info.length*2); MU.info.forEach((g,i)=>{ mg[2*i]=g.i0; mg[2*i+1]=g.in; });
@@ -4038,12 +4052,13 @@ function packGeo(g){ const A=g.attributes, n=A.position.count, w=A.skinWeight, s
 setTimeout(lodStart,1200);
 const TANF=Math.tan(camera.fov*Math.PI/360);
 renderer.setAnimationLoop(()=>{ const now=performance.now();
-  const busy=anim||PLAY||(NP&&!NP.done)||ATTP.length||clipOn||controls.autoRotate||now-actT<1800;
+  const romRun=typeof ROM!=='undefined'&&ROM&&ROM.raf; // το «Παίξε» στο εύρος κίνησης θέλει κάθε καρέ, και χωρίς άγγιγμα
+  const busy=anim||PLAY||romRun||(NP&&!NP.done)||ATTP.length||clipOn||controls.autoRotate||now-actT<1800;
   const pz=pulse.length&&!RM&&now-actT<12000; // οι παλμοί ASIA κινούνται 12 δλ. μετά το τελευταίο άγγιγμα, μετά μένουν σταθεροί (μπαταρία)
   if(!busy&&now-drawT<(pz?66:700)) return;
   if(VW<2||VH<2){ frT=0; return; } // το 3D δεν φαίνεται: τίποτα να σχεδιαστεί
   // ρυθμός καρέ όσο κινείται η εικόνα → ανάλυση
-  const moving=anim||PLAY||(NP&&!NP.done)||controls.autoRotate||now-movT<180||(typeof ROM!=='undefined'&&ROM&&ROM.raf);
+  const moving=anim||PLAY||(NP&&!NP.done)||controls.autoRotate||now-movT<180||romRun;
   if(moving){ if(frT&&now-frT<1000) ema=ema*0.85+Math.min(now-frT,80)*0.15; frT=now;
     if(ema>23&&prLvl<PRL.length-1&&now-prLvlT>400){ prLvl++; prLvlT=now; ema=17; } else if(ema<13&&prLvl>0&&now-prLvlT>2500){ prLvl--; prLvlT=now; }
     prSet(Math.max(0.7,PR0*PRL[prLvl])); }
@@ -4056,7 +4071,7 @@ renderer.setAnimationLoop(()=>{ const now=performance.now();
   if(PLAY) stepPlay(); if(ATTP.length) attSync(); if(NP&&!NP.done) npStep();
   const dist=camera.position.distanceTo(controls.target); staticLabs.visible=dist<1.6&&!clipOn; musLabs.visible=G.mus.visible&&dist<1.1&&!clipOn&&!BV; dynLabs.visible=!BV;
   if(clipOn){ if(++clipTick%30===0) applyClip(); syncCaps(); }
-  controls.update(); { const px=dist*2*TANF/(VH*PR0); lodSet(!clipOn&&px>(moving?(prLvl===PRL.length-1?0.0002:lodOn?0.00045:0.00055):(lodOn?0.0009:0.0011))); } lightsFollow(); headDecorSync(); for(const rg of RGEO) compactGroups(rg); renderer.render(scene,camera); if(G.lab.visible){ labelR.render(scene,camera); if(++declN%(moving?4:2)===0) declutter(); } });
+  controls.update(); { const px=dist*2*TANF/(VH*PR0); lodSet(!clipOn&&px>(moving?(prLvl===PRL.length-1?0.0002:romRun?0.00035:lodOn?0.00045:0.00055):(lodOn?0.0009:0.0011))); } lightsFollow(); headDecorSync(); for(const rg of RGEO) compactGroups(rg); renderer.render(scene,camera); if(G.lab.visible){ labelR.render(scene,camera); if(++declN%(moving?4:2)===0) declutter(); } });
 loadEl.remove();
 /* ================= 13η. Μεγάλο 3D: πάνελ που μαζεύει, πλήρης οθόνη ================= */
 // Πάνελ επιλογής με 3 θέσεις (μικρό, μισό, πλήρες): σύρσιμο ή πάτημα στη λαβή. Πλήρης οθόνη 3D· πάτημα σε κενό σημείο κρύβει/δείχνει τα κουμπιά.
