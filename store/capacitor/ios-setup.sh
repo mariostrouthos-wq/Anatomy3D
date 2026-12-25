@@ -26,5 +26,11 @@ pset ITSAppUsesNonExemptEncryption bool false
 pset NSMicrophoneUsageDescription string "Το μικρόφωνο χρησιμοποιείται μόνο όταν πατάς 🎤 για να κάνεις ερώτηση με τη φωνή σου. / The microphone is used only when you tap 🎤 to ask a question by voice."
 pset NSSpeechRecognitionUsageDescription string "Η αναγνώριση ομιλίας μετατρέπει τη φωνητική σου ερώτηση σε κείμενο. / Speech recognition turns your spoken question into text."
 pset UIStatusBarStyle string UIStatusBarStyleLightContent
+# Γλώσσες της εφαρμογής: αυτές δείχνει το App Store στο «Languages»
+/usr/libexec/PlistBuddy -c "Delete :CFBundleLocalizations" "$PL" >/dev/null 2>&1 || true
+/usr/libexec/PlistBuddy -c "Add :CFBundleLocalizations array" "$PL"
+for l in en el es fr de it pt-BR ru tr ar zh-Hans; do
+  /usr/libexec/PlistBuddy -c "Add :CFBundleLocalizations: string $l" "$PL"
+done
 
 echo "iOS project ready: version $VERSION ($BUILD)"

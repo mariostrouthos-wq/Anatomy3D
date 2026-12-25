@@ -1996,5 +1996,12 @@ CLX.fr={
 "1ος ραχιαίος μεσόστεος (ποδιού)":"1ος σκωληκοειδής (ποδιού)",
 "2ος ραχιαίος μεσόστεος (ποδιού)":"1ος σκωληκοειδής (ποδιού)",
 "3ος ραχιαίος μεσόστεος (ποδιού)":"1ος σκωληκοειδής (ποδιού)",
-"4ος ραχιαίος μεσόστεος (ποδιού)":"1ος σκωληκοειδής (ποδιού)"
+"4ος ραχιαίος μεσόστεος (ποδιού)":"1ος σκωληκοειδής (ποδιού)",
+"Μεσεγκάρσιοι θώρακα":["—", "—", "Stabilisent les vertèbres thoraciques inférieures ; ils produisent peu de mouvement.", "—", "—", "Non testé.", "—", "—", "—", "—", "—"],
+"Εγκάρσιος του γενείου (παραλλαγή)":["—", "Abaisseur de l’angle de la bouche.", "—", "—", "—", "Non testé.", "A été proposé pour reconstruire des pertes de substance autour de la commissure des lèvres.", "—", "—", "—", "—"],
+"Πυραμοειδής του πτερυγίου (παραλλαγή)":["—", "Muscle du tragus.", "—", "—", "—", "Non testé.", "—", "—", "—", "—", "—"],
+"Μυς της τελικής εντομής του πτερυγίου (παραλλαγή)":["—", "—", "—", "—", "—", "Non testé.", "—", "—", "—", "—", "—"],
+"Εγκάρσιος του αυχένα (παραλλαγή)":["—", "—", "—", "—", "—", "Non testé.", "Se situe en général plus bas que le nerf grand occipital ; le nerf petit occipital passe souvent en profondeur du muscle.", "—", "—", "—", "—"],
+"Απαγωγός του 5ου μεταταρσίου (παραλλαγή)":["—", "Abducteur du petit orteil.", "—", "—", "—", "Non testé.", "—", "—", "—", "—", "—"],
+"Κερατοκρικοειδής (παραλλαγή)":["—", "—", "—", "—", "—", "Non testé.", "Le nerf laryngé récurrent, qui l’innerve, passe derrière l’articulation crico-thyroïdienne, à côté du muscle.", "—", "—", "—", "—"]
 };

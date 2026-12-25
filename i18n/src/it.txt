@@ -2264,3 +2264,24 @@
 2264	Nervo sottocostale T12
 2265	Rotazione del collo verso il lato opposto
 2266	Rotazione del tronco verso il lato opposto
+2267	Intertrasversari del torace
+2268	Trasverso del mento (variante)
+2269	Variante anatomica (in 9 campioni su 16 in uno studio): unisce sotto il mento i depressori destro e sinistro dell’angolo della bocca
+2270	Piramidale dell'orecchio (variante)
+2271	Variante anatomica: fibre del muscolo del trago che raggiungono la spina dell’elice (muscolo vestigiale)
+2272	Muscolo dell'incisura terminale dell'orecchio (variante)
+2273	Variante anatomica: piccolo muscolo vestigiale all’incisura terminale della cartilagine dell’orecchio
+2274	Trasverso della nuca (variante)
+2275	Innervazione non chiarita
+2276	Variante anatomica (in circa 1 lato su 3): sottile fascio superficiale dalla protuberanza occipitale verso il processo mastoideo
+2277	Abduttore del 5° metatarso (variante)
+2278	Variante anatomica: fascio dell’abduttore del quinto dito che termina sul 5° metatarso
+2279	Ceratocricoideo (variante)
+2280	Variante anatomica (in circa il 14% degli adulti): piccolo muscolo tra le cartilagini cricoide e tiroide, vicino al nervo laringeo ricorrente
+2281	Processi trasversi di T10–T12
+2282	Processi trasversi della vertebra immediatamente inferiore (T11–L1)
+2283	Margine inferiore del depressore dell’angolo della bocca
+2284	Linea mediana, sotto il mento
+2285	Protuberanza occipitale esterna
+2286	Intorno al processo mastoideo, o platisma
+2287	Processo laterale della tuberosità calcaneare

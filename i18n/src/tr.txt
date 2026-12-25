@@ -2264,3 +2264,24 @@
 2264	Subkostal sinir T12
 2265	Boynun karşı tarafa rotasyonu
 2266	Gövdenin karşı tarafa rotasyonu
+2267	İntertransversarii torasis
+2268	Transversus menti (varyasyon)
+2269	Anatomik varyasyon (bir çalışmada 16 örneğin 9’unda): sağ ve sol depresör anguli oris kaslarını çenenin altında birleştirir
+2270	Pyramidalis auriculae (varyasyon)
+2271	Anatomik varyasyon: tragicus kasının heliks dikenine ulaşan lifleri (körelmiş kas)
+2272	Kulak kepçesi terminal çentik kası (varyasyon)
+2273	Anatomik varyasyon: kulak kıkırdağının terminal çentiğindeki küçük körelmiş kas
+2274	Transversus nuchae (varyasyon)
+2275	İnnervasyonu netleşmemiş
+2276	Anatomik varyasyon (yaklaşık her 3 tarafın 1’inde): oksipital çıkıntıdan mastoid çıkıntıya uzanan ince yüzeyel bant
+2277	Abduktor metatarsi quinti (varyasyon)
+2278	Anatomik varyasyon: abdüktör digiti minimi kasının 5. metatarsta sonlanan demeti
+2279	Seratokrikoid (varyasyon)
+2280	Anatomik varyasyon (yetişkinlerin yaklaşık %14’ünde): krikoid ve tiroid kıkırdaklar arasında, rekürren laringeal sinire yakın küçük kas
+2281	T10–T12 transvers çıkıntıları
+2282	Bir alttaki omurun transvers çıkıntıları (T11–L1)
+2283	Depresör anguli oris’in alt kenarı
+2284	Orta hat, çenenin altı
+2285	Eksternal oksipital çıkıntı
+2286	Mastoid çıkıntı çevresi veya platisma
+2287	Kalkaneus tüberozitesinin lateral çıkıntısı

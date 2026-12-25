@@ -2264,3 +2264,24 @@
 2264	Nervo subcostal T12
 2265	Rotação do pescoço para o lado oposto
 2266	Rotação do tronco para o lado oposto
+2267	Intertransversários do tórax
+2268	Transverso do mento (variante)
+2269	Variante anatômica (em 9 de 16 espécimes de um estudo): une abaixo do queixo os abaixadores direito e esquerdo do ângulo da boca
+2270	Piramidal da orelha (variante)
+2271	Variante anatômica: fibras do músculo do trago que chegam à espinha da hélice (músculo vestigial)
+2272	Músculo da incisura terminal da orelha (variante)
+2273	Variante anatômica: pequeno músculo vestigial na incisura terminal da cartilagem da orelha
+2274	Transverso da nuca (variante)
+2275	Inervação não esclarecida
+2276	Variante anatômica (em cerca de 1 a cada 3 lados): faixa superficial fina da protuberância occipital em direção ao processo mastoide
+2277	Abdutor do 5º metatarsal (variante)
+2278	Variante anatômica: feixe do abdutor do dedo mínimo que termina no 5º metatarsal
+2279	Ceratocricóideo (variante)
+2280	Variante anatômica (em cerca de 14% dos adultos): pequeno músculo entre as cartilagens cricoide e tireoide, próximo ao nervo laríngeo recorrente
+2281	Processos transversos de T10–T12
+2282	Processos transversos da vértebra imediatamente inferior (T11–L1)
+2283	Margem inferior do abaixador do ângulo da boca
+2284	Linha média, abaixo do queixo
+2285	Protuberância occipital externa
+2286	Ao redor do processo mastoide, ou platisma
+2287	Processo lateral da tuberosidade do calcâneo

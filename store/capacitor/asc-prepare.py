@@ -2,16 +2,21 @@
 """Ετοιμάζει την έκδοση για υποβολή μέσω App Store Connect API (χωρίς να την υποβάλει).
 Prepares the App Store version via the App Store Connect API: attaches the newest valid build
 to the editable version and prints the state of every in-app purchase / subscription.
-It never submits anything for review.
+It submits for review only with SUBMIT=1.
 Env (set by Codemagic's App Store Connect integration): APP_STORE_CONNECT_ISSUER_ID,
-APP_STORE_CONNECT_KEY_IDENTIFIER, APP_STORE_CONNECT_PRIVATE_KEY. Optional: BUILD (number), VERSION."""
+APP_STORE_CONNECT_KEY_IDENTIFIER, APP_STORE_CONNECT_PRIVATE_KEY. Optional: BUILD (number; default: "_build" of
+release-<version>.json, else the newest),
+VERSION (default: package.json), REQUIRE_SUBS (product ids that must be ready, or SUBMIT stops)."""
 import json, os, sys, time, urllib.request, urllib.error
 import jwt
 
 API = "https://api.appstoreconnect.apple.com"
 BUNDLE = os.environ.get("BUNDLE_ID", "com.mariostrouthos.anatomy3d")
-WANT_BUILD = os.environ.get("BUILD", "").strip()
-WANT_VERSION = os.environ.get("VERSION", "1.0.0").strip()
+PACKAGE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "package.json")
+WANT_VERSION = os.environ.get("VERSION", "").strip() or json.load(open(PACKAGE, encoding="utf-8"))["version"]
+# "_build" στο release-<έκδοση>.json κλειδώνει το build, ώστε ένα νεότερο δοκιμαστικό του TestFlight να μη μπει κατά λάθος στην έκδοση
+RELEASE = os.path.join(os.path.dirname(PACKAGE), f"release-{WANT_VERSION}.json")
+WANT_BUILD = os.environ.get("BUILD", "").strip() or (json.load(open(RELEASE, encoding="utf-8")).get("_build", "") if os.path.exists(RELEASE) else "")
 
 def load_key():
     import base64, re, textwrap
@@ -63,7 +68,7 @@ ver = next((v for v in vers if v["attributes"]["versionString"] == WANT_VERSION)
 if not ver:
     sys.exit(f"Version {WANT_VERSION} not found")
 
-builds = call("GET", f"/v1/builds?filter[app]={app_id}&sort=-uploadedDate&limit=20&include=preReleaseVersion")["data"]
+builds = call("GET", f"/v1/builds?filter[app]={app_id}&filter[preReleaseVersion.version]={WANT_VERSION}&sort=-uploadedDate&limit=20")["data"]
 for b in builds:
     a = b["attributes"]
     print("BUILD", b["id"], a["version"], a["processingState"], "expired" if a.get("expired") else "",
@@ -72,7 +77,7 @@ valid = [b for b in builds if b["attributes"]["processingState"] == "VALID" and 
 if WANT_BUILD:
     valid = [b for b in valid if b["attributes"]["version"] == WANT_BUILD]
 if not valid:
-    sys.exit("No VALID build to attach yet")
+    sys.exit(f"No VALID build {WANT_BUILD} of {WANT_VERSION} to attach yet")
 best = max(valid, key=lambda b: int(b["attributes"]["version"]))
 cur = call("GET", f"/v1/appStoreVersions/{ver['id']}/relationships/build")
 cur_id = (cur.get("data") or {}).get("id")
@@ -146,7 +151,14 @@ if os.environ.get("SUBMIT") != "1":
     print("DONE (nothing was submitted for review)")
     sys.exit(0)
 
-# ---- SUBMIT=1: app version + first in-app purchases go to App Review together ----
+# ---- SUBMIT=1: app version + new in-app purchases go to App Review together ----
+# Κάθε συνδρομή του REQUIRE_SUBS πρέπει να είναι έτοιμη ή ήδη εγκεκριμένη, αλλιώς δεν υποβάλλεται τίποτα.
+sub_state = {s["attributes"].get("productId"): s["attributes"].get("state")
+             for g in call("GET", f"/v1/apps/{app_id}/subscriptionGroups?limit=20")["data"]
+             for s in call("GET", f"/v1/subscriptionGroups/{g['id']}/subscriptions")["data"]}
+for pid in os.environ.get("REQUIRE_SUBS", "").replace(",", " ").split():
+    if sub_state.get(pid) not in {"READY_TO_SUBMIT", "WAITING_FOR_REVIEW", "IN_REVIEW", "APPROVED"}:
+        sys.exit(f"STOP: subscription {pid} is {sub_state.get(pid)}; nothing was submitted")
 open_states = {"READY_FOR_REVIEW"}
 draft = next((x for x in subs.get("data", []) if x["attributes"].get("state") in open_states), None)
 if draft:

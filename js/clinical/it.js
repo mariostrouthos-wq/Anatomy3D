@@ -1996,5 +1996,12 @@ CLX.it={
 "1ος ραχιαίος μεσόστεος (ποδιού)":"1ος σκωληκοειδής (ποδιού)",
 "2ος ραχιαίος μεσόστεος (ποδιού)":"1ος σκωληκοειδής (ποδιού)",
 "3ος ραχιαίος μεσόστεος (ποδιού)":"1ος σκωληκοειδής (ποδιού)",
-"4ος ραχιαίος μεσόστεος (ποδιού)":"1ος σκωληκοειδής (ποδιού)"
+"4ος ραχιαίος μεσόστεος (ποδιού)":"1ος σκωληκοειδής (ποδιού)",
+"Μεσεγκάρσιοι θώρακα":["—", "—", "Stabilizzano le vertebre toraciche inferiori; producono poco movimento.", "—", "—", "Non si testa.", "—", "—", "—", "—", "—"],
+"Εγκάρσιος του γενείου (παραλλαγή)":["—", "Depressore dell’angolo della bocca.", "—", "—", "—", "Non si testa.", "È stato proposto per ricostruire difetti intorno all’angolo della bocca.", "—", "—", "—", "—"],
+"Πυραμοειδής του πτερυγίου (παραλλαγή)":["—", "Muscolo del trago.", "—", "—", "—", "Non si testa.", "—", "—", "—", "—", "—"],
+"Μυς της τελικής εντομής του πτερυγίου (παραλλαγή)":["—", "—", "—", "—", "—", "Non si testa.", "—", "—", "—", "—", "—"],
+"Εγκάρσιος του αυχένα (παραλλαγή)":["—", "—", "—", "—", "—", "Non si testa.", "Di solito si trova più in basso del nervo grande occipitale; il nervo piccolo occipitale passa spesso in profondità rispetto al muscolo.", "—", "—", "—", "—"],
+"Απαγωγός του 5ου μεταταρσίου (παραλλαγή)":["—", "Abduttore del quinto dito (piede).", "—", "—", "—", "Non si testa.", "—", "—", "—", "—", "—"],
+"Κερατοκρικοειδής (παραλλαγή)":["—", "—", "—", "—", "—", "Non si testa.", "Il nervo laringeo ricorrente, che lo innerva, passa dietro l’articolazione cricotiroidea, accanto al muscolo.", "—", "—", "—", "—"]
 };
