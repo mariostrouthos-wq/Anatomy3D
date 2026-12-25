@@ -1280,12 +1280,14 @@ let UCX=null; const UCD=0.003, _uz=new THREE.Quaternion(), _ui=new THREE.Quatern
 // Άνω αυχενική μοίρα: η κίνηση της κεφαλής μοιράζεται ανάμεσα σε Α0–Α1 (κόνδυλοι του ινιακού πάνω στον άτλαντα) και Α1–Α2 (άτλαντας γύρω από τον οδόντα).
 // Μοίρες ανά επίπεδο: Neumann, πίνακας κινήσεων της κρανιοαυχενικής περιοχής (προς τη μία πλευρά για πλάγια κάμψη και στροφή· 0 = αμελητέα)
 const UCR={flex:[5,5],ext:[10,10],lat:[5,0],rot:[0,40]}, ucK=m=>UCR[m][0]/(UCR[m][0]+UCR[m][1]);
-const UCO=new THREE.Vector3(0,1.577,-0.03), _uo=new THREE.Quaternion(), _ua=new THREE.Quaternion(), _ue=new THREE.Euler(), _uv=new THREE.Vector3();
-function ucSplit(){ const h=BONE.head, a=BONE.at, {x,y,z}=h.rotation; if(!x&&!y&&!z) return; const kx=ucK(x>0?'flex':'ext'), ky=ucK('rot'), kz=ucK('lat'), A=a.userData.w;
+// Άξονες Α0–Α1 (Como 2024, μέτρηση σε ζωντανούς): κάμψη–έκταση ~7 mm πάνω από το κέντρο των κονδύλων, πλάγια κάμψη ~18 mm. Στο μοντέλο το κέντρο των κονδύλων είναι στο y 1,561.
+// Α1–Α2: στην κάμψη ο άτλαντας προχωρά λίγο εμπρός (~1 mm στις 5°, μέσα στο φυσιολογικό διάστημα άτλαντα–οδόντα), στην έκταση πάει πίσω ώσπου το πρόσθιο τόξο να ακουμπήσει στον οδόντα
+const UCF=new THREE.Vector3(0,1.568,-0.031), UCL=new THREE.Vector3(0,1.577,-0.03), UCO=new THREE.Vector3(), _uo=new THREE.Quaternion(), _ua=new THREE.Quaternion(), _ue=new THREE.Euler(), _uv=new THREE.Vector3();
+function ucSplit(){ const h=BONE.head, a=BONE.at, {x,y,z}=h.rotation; if(!x&&!y&&!z) return; const kx=ucK(x>0?'flex':'ext'), ky=ucK('rot'), kz=ucK('lat'), A=a.userData.w, sx=x*(1-kx)/deg, dz=sx>0?Math.min(1.2,sx/5)*0.001:Math.max(-0.8,sx*0.08)*0.001; UCO.lerpVectors(UCL,UCF,x*x/(x*x+z*z||1));
   _uo.setFromEuler(_ue.set(x*kx,y*ky,z*kz)); _ua.setFromEuler(_ue.set(x*(1-kx),y*(1-ky),z*(1-kz)));
   const tz=UCX&&UCX.tz, d=UCD*Math.min(1.2,Math.pow(y*(1-ky)/(40*deg),2)); // οι κλίσεις γίνονται γύρω από τον προσθιοπίσθιο άξονα του Α2, όχι του στραμμένου άτλαντα
   if(tz){ _uo.premultiply(_ui.copy(_ua).invert().multiply(_uz.setFromAxisAngle(_ZZ,tz[0]*deg)).multiply(_ua)); _ua.premultiply(_uz.setFromAxisAngle(_ZZ,tz[1]*deg)); }
-  _uv.copy(h.userData.w).sub(UCO).applyQuaternion(_uo).add(UCO).sub(A).applyQuaternion(_ua).add(A).sub(BONE.neck.userData.w); _uv.y-=d; a.position.y-=d; h.position.sub(h.userData.rest).add(_uv); h.quaternion.copy(_ua).multiply(_uo); a.quaternion.copy(_ua); }
+  _uv.copy(h.userData.w).sub(UCO).applyQuaternion(_uo).add(UCO).sub(A).applyQuaternion(_ua).add(A).sub(BONE.neck.userData.w); _uv.y-=d; a.position.y-=d; _uv.z+=dz; a.position.z+=dz; h.position.sub(h.userData.rest).add(_uv); h.quaternion.copy(_ua).multiply(_uo); a.quaternion.copy(_ua); }
 // Μέση και κατώτερη αυχενική (Α2–Α7): η κίνηση μοιράζεται στα πέντε επίπεδα, από κάτω (Α6–Α7) προς τα πάνω (Α2–Α3).
 // Αναλογίες: κάμψη και έκταση Wu 2007 (56 υγιείς), πλάγια κάμψη Zhou 2019, στροφή Zhao 2013
 const LCR={flex:[10,9.6,10,7.3,5.8],ext:[7.9,9.4,12.6,10,7.7],lat:[10.6,10,9.8,12.4,11.3],rot:[2.3,4.6,5.3,4,3.1]}, lcK=(m,i)=>LCR[m][i]/LCR[m].reduce((a,b)=>a+b,0);
@@ -2239,7 +2241,7 @@ function romShow(key){ if(LES) lesOff(); orgUnpick(); clearAttach(); if(PLAY) en
   ${arthHtml(key)}<div class="rom-lg"><span><i class="c"></i>${esc(tx('romLgC'))}</span>${R.anti.length?`<span><i class="s"></i>${esc(tx('romLgS'))}</span>`:''}</div><div class="lbl" style="margin-top:12px">${tx('romMus')}</div><ul class="rom-list" id="romList">${rows}</ul>${romMS(key)?`<p class="rom-src rom-ms">${esc(tx('pwSr',romMS(key)))}</p>`:''}
   ${R.anti.length?`<div class="lbl" style="margin-top:12px">🔵 ${esc(tx('romAnt'))}</div><ul class="rom-list rom-ant">${[...new Map(R.anti.map(i=>[i.nm.split(' – ')[0],i])).values()].map(i=>`<li><b>${esc(i.nm.split(' – ')[0])}</b><small>${i.roots.length?esc(rng(i.roots))+' · ':''}${esc(i.nerveT)}</small></li>`).join('')}</ul>`:''}
   ${R.note?`<div class="note"><span class="lbl">${tx('lblNote')}</span>${esc(tx('romN')[R.note])}</div>`:''}
-  <p class="sysn rom-src">${esc(/^(uc|lc|neck)$/.test(R.j)?tx('romSrcUC')+(R.j==='lc'?' '+tx('romSrcLC'):/_(lat|rot)$/.test(key)?' '+tx('romSrcCp'):''):ROMRK(R)==='M'?tx('romSrcTR'):ROMRK(R)==='N'?tx('romSrcSG'):romNoMus(key,tx('romSrc')))}</p>`;
+  <p class="sysn rom-src">${esc(/^(uc|lc|neck)$/.test(R.j)?tx('romSrcUC')+(R.j==='lc'?' '+tx('romSrcLC'):/_(lat|rot)$/.test(key)?' '+tx('romSrcCp'):R.j==='uc'?' '+tx('pwSr','Como 2024 · Kenhub (Atlantoaxial)'):''):ROMRK(R)==='M'?tx('romSrcTR'):ROMRK(R)==='N'?tx('romSrcSG'):romNoMus(key,tx('romSrc')))}</p>`;
   el.querySelector('#romX').onclick=romExit; el.querySelector('#romMore').onclick=()=>{ if(window.detFull) window.detFull(false); romMini(!ROMMINI); }; romMini(); el.querySelector('#romSel').onchange=e=>romShow(e.target.value);
   el.querySelector('#romMv').onclick=e=>{ const b=e.target.closest('button'); if(!b||!ROM) return; ROMMV=b.dataset.v; if(uczOn()){ UCZ=false; uczUi(); romCam(); } el.querySelectorAll('#romMv button').forEach(x=>x.setAttribute('aria-pressed',x===b)); romSet(ROM.a); };
   { const z=el.querySelector('#romZ'); if(z) z.onclick=()=>{ UCZ=!UCZ; uczUi(); romCam(); if(window.v3dWake) v3dWake(); }; } uczUi();
@@ -2250,7 +2252,7 @@ function romShow(key){ if(LES) lesOff(); orgUnpick(); clearAttach(); if(PLAY) en
     ROM.raf=requestAnimationFrame(st); romPlayBtn(); };
   romSet(0); romCam(); }
 function romCam(){ if(!ROM) return; const key=ROM.key, R=ROMBY[key], a=ROM.a;
-  const z=uczOn(), dir=v3(z&&R.view==='back'?[0.3,0.04,1]:R.view==='side'?[1,0.12,0.15]:R.view==='top'?[0.35,1,0.45]:R.view==='fa'?[0.75,0.75,0.8]:R.view==='back'?[0.45,0.1,-1]:R.view==='hand'?[0.8,0.15,0.6]:R.view==='toe'?[-1,0.35,0.5]:R.view==='knr'?[0.35,0.6,1]:[0.25,0.12,1]).normalize(); let c=v3(z?[0,1.553,-0.035]:R.c), dist=z?0.27:R.j==='uc'||R.j==='lc'?0.62:R.ax?1.3:R.view==='hand'||R.view==='toe'?0.42:(/^(sh|sg|hip|kn_[ie]r)/.test(key)?1.25:0.85);
+  const z=uczOn(), dir=v3(z?(R.view==='back'?[0.3,0.04,1]:[1,0.03,0.02]):R.view==='side'?[1,0.12,0.15]:R.view==='top'?[0.35,1,0.45]:R.view==='fa'?[0.75,0.75,0.8]:R.view==='back'?[0.45,0.1,-1]:R.view==='hand'?[0.8,0.15,0.6]:R.view==='toe'?[-1,0.35,0.5]:R.view==='knr'?[0.35,0.6,1]:[0.25,0.12,1]).normalize(); let c=v3(z?[0,1.553,-0.035]:R.c), dist=z?0.27:R.j==='uc'||R.j==='lc'?0.62:R.ax?1.3:R.view==='hand'||R.view==='toe'?0.42:(/^(sh|sg|hip|kn_[ie]r)/.test(key)?1.25:0.85);
   if(document.body.classList.contains('mob')) ({c,dist}=romFit(R,c,dir,dist));
   romSet(a); flyTo(c,c.clone().addScaledVector(dir,dist)); }
 // Κινητό: η κάμερα στέκεται εκεί που χωρά όλη η κίνηση, από την αρχή ως το τέλος (άκρα του μέλους σε 5 γωνίες), στο ελεύθερο κομμάτι της οθόνης
@@ -4334,7 +4336,7 @@ const PR0=renderer.getPixelRatio(), PRL=[1,0.8,0.66]; let prLvl=0, prLvlT=0, prN
 function prSet(p){ if(Math.abs(p-prNow)<0.01) return; prNow=p; renderer.setPixelRatio(p); }
 const LODS=[]; let lodOn=false;
 function lodSet(on){ on=!!on&&LODS.length>0; if(on===lodOn) return; lodOn=on; for(const L of LODS){ L.rg.index=on?L.lod:L.full; L.rg.userData.lodOn=on; } }
-function lodStart(){ if(LODS.length||typeof Worker==='undefined') return; let w; try{ w=new Worker('js/lodw.js?v=136'); }catch(e){ return; }
+function lodStart(){ if(LODS.length||typeof Worker==='undefined') return; let w; try{ w=new Worker('js/lodw.js?v=137'); }catch(e){ return; }
   const f32=a=>a&&a.array instanceof Float32Array&&a.itemSize===3&&!a.isInterleavedBufferAttribute;
   if(!f32(BN.geo.attributes.position)||!f32(MU.geo.attributes.position)) { w.terminate(); return; }
   const U=a=>a instanceof Uint32Array?a:Uint32Array.from(a), mg=new Uint32Array(MU.info.length*2); MU.info.forEach((g,i)=>{ mg[2*i]=g.i0; mg[2*i+1]=g.in; });

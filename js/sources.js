@@ -25,6 +25,8 @@ const SP='https://www.ncbi.nlm.nih.gov/books/NBK430685/';
 // [ταίριασμα στο κείμενο της κάρτας, πλήρης παραπομπή, σύνδεσμος]
 const BOOKS=[
  // μύες στις κινήσεις (εύρος κίνησης): η σελίδα που ελέγχθηκε. Πριν από τις γενικές, για να πιάνουν πρώτες
+ [/Como 2024/g,"Como CJ, LeVasseur CM, Oyekan A, et al. Dynamic in vivo 3D atlantooccipital kinematics during multiplanar physiologic motions. J Biomech. 2024;173:112236.","https://doi.org/10.1016/j.jbiomech.2024.112236"],
+ [/Kenhub \(Atlantoaxial\)/g,"Kenhub. Atlantoaxial joint.","https://www.kenhub.com/en/library/anatomy/atlantoaxial-joint"],
  [/Ishii 2004/g,"Ishii T, et al. Kinematics of the upper cervical spine in rotation: in vivo three-dimensional analysis. Spine. 2004.","https://pubmed.ncbi.nlm.nih.gov/15087810/"],
  [/Ishii 2006/g,"Ishii T, Mukai Y, Hosono N, et al. Kinematics of the cervical spine in lateral bending: in vivo three-dimensional analysis. Spine. 2006.","https://pubmed.ncbi.nlm.nih.gov/16418633/"],
  [/Boszczyk 2012/g,"Boszczyk BM, Littlewood AP, Putz R. A geometrical model of vertical translation and alar ligament tension in atlanto-axial rotation. Eur Spine J. 2012;21(8):1575-1579.","https://pmc.ncbi.nlm.nih.gov/articles/PMC3535240/"],
