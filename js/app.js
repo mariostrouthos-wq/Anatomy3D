@@ -3988,7 +3988,7 @@ const wakeShort=()=>{ actT=Math.max(actT,performance.now()-1200); };
 ['keydown','input','change','click'].forEach(ev=>addEventListener(ev,wakeShort,{passive:true,capture:true}));
 controls.addEventListener('change',()=>{ wake(); movT=performance.now(); }); controls.addEventListener('start',wake);
 /* Ταχύτητα 3D χωρίς να χάνεται εικόνα:
-   1. Μακρινή θέα (όλο το σώμα): οστά (σφάλμα 0,5 mm) και μύες (0,1 mm: οι λεπτοί μύες του προσώπου ακουμπούν στο κόκαλο) με απλοποιημένα τρίγωνα, μικρότερο από μισό pixel. Κοντά: τα κανονικά. Όσο γυρίζει η εικόνα, το όριο μπαίνει νωρίτερα (σφάλμα έως περίπου ένα pixel).
+   1. Μακρινή θέα (όλο το σώμα): οστά (σφάλμα 0,5 mm) και μύες (0,1 mm: οι λεπτοί μύες του προσώπου ακουμπούν στο κόκαλο) με απλοποιημένα τρίγωνα, μικρότερο από μισό pixel. Κοντά: τα κανονικά. Όσο γυρίζει η εικόνα, το όριο μπαίνει νωρίτερα (σφάλμα έως περίπου ένα pixel). Σε συσκευή που δεν προλαβαίνει ούτε στη χαμηλότερη ανάλυση, σχεδόν παντού.
    2. Όσο κινείται η εικόνα και η συσκευή δεν προλαβαίνει: λίγο χαμηλότερη ανάλυση· μόλις σταματήσει, ξανά πλήρης. */
 const PR0=renderer.getPixelRatio(), PRL=[1,0.8,0.66]; let prLvl=0, prLvlT=0, prNow=PR0, frT=0, ema=16;
 function prSet(p){ if(Math.abs(p-prNow)<0.01) return; prNow=p; renderer.setPixelRatio(p); }
@@ -4015,6 +4015,12 @@ function lodStart(){ if(LODS.length||typeof Worker==='undefined') return; let w;
   w.postMessage({id:'bone',pos:BN.geo.attributes.position.array,idx:U(BN.geo.index.array),groups:null,err:0.0005,permissive:false});
   w.postMessage({id:'mus',pos:MU.geo.attributes.position.array,idx:IDX0,groups:mg,err:lodErr,permissive:true});
   EX.forEach((rg,k)=>{ const g=rg.userData.lg?rg.userData.lg.groups:[], a=new Uint32Array(g.length*2); g.forEach((q,i)=>{ a[2*i]=q.start; a[2*i+1]=q.count; }); w.postMessage({id:'x'+k,pos:rg.attributes.position.array,idx:U(rg.index.array),groups:a,err:0.0002,permissive:false}); }); }
+// Λιγότερη μνήμη στα κινητά: βάρη και κάθετες σε 16 bit, δείκτες άρθρωσης σε 8 bit. Οι τιμές διαβάζονται όπως πριν (getX/getComponent).
+function packGeo(g){ const A=g.attributes, n=A.position.count, w=A.skinWeight, si=A.skinIndex, nr=A.normal;
+  if(w&&w.array instanceof Float32Array){ const o=new Uint16Array(n*4), a=w.array; for(let i=0;i<n;i++){ let m=0, t=0; for(let k=0;k<4;k++){ const v=Math.round(a[4*i+k]*65535); o[4*i+k]=v; t+=v; if(a[4*i+k]>a[4*i+m]) m=k; } o[4*i+m]+=65535-t; } g.setAttribute('skinWeight',new THREE.BufferAttribute(o,4,true)); }
+  if(si&&si.array instanceof Uint16Array&&BL.length<256) g.setAttribute('skinIndex',new THREE.BufferAttribute(Uint8Array.from(si.array),4));
+  if(nr&&nr.array instanceof Float32Array&&nr.itemSize===3){ const o=new Int16Array(n*4), a=nr.array; for(let i=0;i<n;i++) for(let k=0;k<3;k++) o[4*i+k]=Math.round(Math.max(-1,Math.min(1,a[3*i+k]))*32767); g.setAttribute('normal',new THREE.BufferAttribute(o,4,true)); } }
+[BN.geo,MU.geo,nervGeo,ligMesh&&ligMesh.geometry].forEach(g=>g&&packGeo(g));
 setTimeout(lodStart,1200);
 const TANF=Math.tan(camera.fov*Math.PI/360);
 renderer.setAnimationLoop(()=>{ const now=performance.now();
@@ -4036,7 +4042,7 @@ renderer.setAnimationLoop(()=>{ const now=performance.now();
   if(PLAY) stepPlay(); if(ATTP.length) attSync(); if(NP&&!NP.done) npStep();
   const dist=camera.position.distanceTo(controls.target); staticLabs.visible=dist<1.6&&!clipOn; musLabs.visible=G.mus.visible&&dist<1.1&&!clipOn&&!BV; dynLabs.visible=!BV;
   if(clipOn){ if(++clipTick%30===0) applyClip(); syncCaps(); }
-  controls.update(); { const px=dist*2*TANF/(VH*PR0); lodSet(!clipOn&&px>(moving?(lodOn?0.00045:0.00055):(lodOn?0.0009:0.0011))); } lightsFollow(); headDecorSync(); for(const rg of RGEO) compactGroups(rg); renderer.render(scene,camera); if(G.lab.visible){ labelR.render(scene,camera); if(++declN%(moving?4:2)===0) declutter(); } });
+  controls.update(); { const px=dist*2*TANF/(VH*PR0); lodSet(!clipOn&&px>(moving?(prLvl===PRL.length-1?0.0002:lodOn?0.00045:0.00055):(lodOn?0.0009:0.0011))); } lightsFollow(); headDecorSync(); for(const rg of RGEO) compactGroups(rg); renderer.render(scene,camera); if(G.lab.visible){ labelR.render(scene,camera); if(++declN%(moving?4:2)===0) declutter(); } });
 loadEl.remove();
 /* ================= 13η. Μεγάλο 3D: πάνελ που μαζεύει, πλήρης οθόνη ================= */
 // Πάνελ επιλογής με 3 θέσεις (μικρό, μισό, πλήρες): σύρσιμο ή πάτημα στη λαβή. Πλήρης οθόνη 3D· πάτημα σε κενό σημείο κρύβει/δείχνει τα κουμπιά.
