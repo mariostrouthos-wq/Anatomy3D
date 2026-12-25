@@ -498,7 +498,8 @@ const JD=[['root',null,[0,0.95,-0.03]],['trunk','root',[0,1.067,-0.01]],['neck',
 const FAP=[0.232,1.107,-0.029], FAU=[0.239,0.891,0.013], CLP=[0.018,1.395,0.036], ACP=[0.147,1.43,-0.031], PTP=[0.083,0.443,0.01];
 const IAP=[0.082,1.28,-0.103], SAP=[0.07,1.405,-0.077]; // κάτω και άνω γωνία της ωμοπλάτης: μετακινούνται μαζί της χωρίς να στρέφονται, για τους μύες του έσω χείλους
 [['R',1],['L',-1]].forEach(([s,sg])=>{ const m=p=>[sg*p[0],p[1],p[2]]; JD.push(['cl'+s,'trunk',m(CLP)],['sc'+s,'trunk',m(ACP)],['pt'+s,'kn'+s,m(PTP)],['ia'+s,'trunk',m(IAP)],['sa'+s,'trunk',m(SAP)]); ['el1','el2','el3','elr'].forEach(n=>JD.push([n+s,'el'+s,m(FAP)])); });
-const AUXB=/^(dia|pel|(ta|cl|sc|pt|ia|sa|el[123r])[RL])$/;
+JD.push(['at','neck',[0,1.548,-0.025]]); // άτλαντας: γυρίζει γύρω από τον οδόντα του άξονα (Α1–Α2)
+const AUXB=/^(dia|pel|at|(ta|cl|sc|pt|ia|sa|el[123r])[RL])$/;
 const BONE={}, BL=[];
 JD.forEach(([n,p,w])=>{ const b=new THREE.Bone(); b.name=n; b.userData.w=v3(w); if(p){ BONE[p].add(b); b.position.copy(b.userData.w).sub(BONE[p].userData.w); } else { b.position.copy(b.userData.w); scene.add(b); }
   b.userData.rest=b.position.clone(); BONE[n]=b; BL.push(b); });
@@ -560,7 +561,7 @@ const skeleton=new THREE.Skeleton(BL);
   BN.info.forEach(p=>{ let s=segOf(p.c.x,p.c.y,p.c.z); const sd=p.c.x>=0?'R':'L'; if(/patella/i.test(p.name)) s='kn'+sd; if(/\btalus\b/i.test(p.name)) s='ta'+sd;
     // όλα τα οστά του καρπού κινούνται με το χέρι· οι Θ1–Θ2 μένουν με τα πλευρά τους
     if(/\b(scaphoid|lunate|triquetral|pisiform|trapezium|trapezoid|capitate|hamate)\b/i.test(p.name)) s='wr'+sd;
-    if(/\b(first|second) thoracic vertebra$/i.test(p.name)) s='trunk';
+    if(/\b(first|second) thoracic vertebra$/i.test(p.name)) s='trunk'; if(/^atlas$/i.test(p.name)) s='at'; if(/^axis$/i.test(p.name)) s='neck';
     if(/(left|right) scapula$/i.test(p.name)) s='sc'+sd; if(/(left|right) clavicle$/i.test(p.name)) s='cl'+sd; if(/(left|right) radius$/i.test(p.name)) s='elr'+sd; if(/patella$/i.test(p.name)) s='pt'+sd;
     for(let k=0;k<p.vn;k++) vseg[p.v0+k]=s; });
   weigh(BN.geo,v=>vseg[v]);
@@ -900,11 +901,13 @@ const TEND=new Float32Array(MU.geo.attributes.position.count), TEND_END=new Int8
   const FACE=/digastric|mylohyoid|geniohyoid|pterygoid|χείλους|γωνίας του στόματος|^Γενειακός|γενείου|γλωσσικός|γλώσσας|Σφιγκτήρας του στόματος|Βυκανητής|ρινικού διαφράγματος|ζυγωματικός|Γελαστήριος|πτερυγοειδής/i;
   // άκρη: [κανόνας, κατεύθυνση της άκρης (y), άρθρωση, μήκος μετάβασης]
   const ENDF=[[/ulnar head of (left|right) flexor carpi ulnaris/i,-1,'el',0.05],[/^Επικουρικός υποκνημίδιος/,-1,'an',0.045],[/semispinalis capitis|cervical rotator/i,-1,'trunk',0.04],[/levatores costarum longi|thoracic rotator/i,1,'neck',0.025],[/^Ελάχιστος σκαληνός/,-1,'trunk',0.03],
-    [/rectus capitis (anterior|lateralis)/i,-1,'neck',0.02],[/rectus capitis (anterior|lateralis)/i,1,'head',0.02],[/^Επιτροχλιοαγκωνιαίος/,-1,'el',0.02],[/^Επιτροχλιοαγκωνιαίος/,1,'sh',0.02]];
+    [/rectus capitis (anterior|lateralis)|rectus capitis posterior minor/i,-1,'at',0.02],[/rectus capitis (anterior|lateralis)/i,1,'head',0.02],[/^Επιτροχλιοαγκωνιαίος/,-1,'el',0.02],[/^Επιτροχλιοαγκωνιαίος/,1,'sh',0.02]];
   MU.info.forEach(p=>{ const n=p.name, sd=p.c.x>=0?'R':'L';
     if(FACE.test(n)) for(let v=p.v0;v<p.v0+p.vn;v++){ q.fromBufferAttribute(mp,v); wAdd(v,/^(neck|trunk)$/,'head',hyc?ss(0.012,0.032,q.distanceTo(hyc)):1); }
+    else if(/cervical rotator|interspinales cervicis|cervical intertransversarii|intermediate part of (left|right) longus colli/i.test(n)){ const it=/intertransversarii/i.test(n); // μένουν στους Α2–Α7· μόνο οι ίνες των μεσεγκάρσιων που φτάνουν στον άτλαντα τον ακολουθούν
+      for(let v=p.v0;v<p.v0+p.vn;v++) wAdd(v,/^(at|head)$/,'neck',1); if(it) for(let v=p.v0;v<p.v0+p.vn;v++){ const f=ss(1.528,1.545,mp.getY(v)); if(f>0) wAdd(v,/^neck$/,'at',f); } }
     else if(/περινέου|Κρεμαστήρας|Συμπιεστής της ουρήθρας|Ισχιοσηραγγώδης|Βολβοσηραγγώδης|^Ελάσσων ψοΐτης/.test(n)) for(let v=p.v0;v<p.v0+p.vn;v++) wAdd(v,/^hip/,'root',1);
-    ENDF.filter(e=>e[0].test(n)).forEach(E=>{ let e=p.v0; for(let v=p.v0;v<p.v0+p.vn;v++) if((mp.getY(v)-mp.getY(e))*E[1]>0) e=v; A.fromBufferAttribute(mp,e); const to=/^(trunk|neck|head)$/.test(E[2])?E[2]:E[2]+sd;
+    ENDF.filter(e=>e[0].test(n)).forEach(E=>{ let e=p.v0; for(let v=p.v0;v<p.v0+p.vn;v++) if((mp.getY(v)-mp.getY(e))*E[1]>0) e=v; A.fromBufferAttribute(mp,e); const to=/^(trunk|neck|head|at)$/.test(E[2])?E[2]:E[2]+sd;
       for(let v=p.v0;v<p.v0+p.vn;v++){ q.fromBufferAttribute(mp,v); const f=1-ss(0.012,E[3],q.distanceTo(A)); if(f>0.001) wAdd(v,/./,to,f); } }); });
   // Πήχης: και οι άκρες που δέθηκαν στην κερκίδα μοιράζονται με την απόσταση, αλλιώς ο δικέφαλος θα τυλιγόταν γύρω από τον αγκώνα στη στροφή
   for(let v=0;v<mp.count;v++){ if(mp.getY(v)>1.2||mp.getY(v)<0.8||Math.abs(mp.getX(v))<0.17) continue; const sd=mp.getX(v)>=0?'R':'L'; let w=0; for(let k=0;k<4;k++) if(/^el[123r]/.test(BL[msi.getComponent(v,k)].name)) w+=msw.getComponent(v,k); if(w>0){ wAdd(v,/^el[123r]/,'el'+sd,1); auxW(MU.geo,v,false); } }
@@ -1215,13 +1218,20 @@ function girdle(){ GRD.forEach(({s,sg,P,C,A,ax,ce,n,arm})=>{ const el=BONE['el'+
   ['R','L'].forEach(s=>{ const th=Math.max(0,BONE['kn'+s].rotation.x), b=BONE['pt'+s]; if(!th) return; const i=th/deg/15, k=Math.min(PTAU.length-2,Math.floor(i)), ta=PTAU[k]+(PTAU[k+1]-PTAU[k])*Math.min(1,i-k), r=b.userData.rest, w=BONE['kn'+s].userData.w, cy=0.414-w.y, cz=0.014-w.z, y=r.y-cy, z=r.z-cz, c=Math.cos(ta*deg), q=Math.sin(ta*deg);
     b.position.y=cy+y*c-z*q; b.position.z=cz+y*q+z*c; b.rotation.x=-0.28*th; }); }
 const PTAU=[0,-6,-10,-16,-22,-26,-26,-24,-22,-18];
+// Άνω αυχενική μοίρα: η κίνηση της κεφαλής μοιράζεται ανάμεσα σε Α0–Α1 (κόνδυλοι του ινιακού πάνω στον άτλαντα) και Α1–Α2 (άτλαντας γύρω από τον οδόντα).
+// Μοίρες ανά επίπεδο: Panjabi 1988 (προς τη μία πλευρά για πλάγια κάμψη και στροφή)
+const UCR={flex:[3.5,11.5],ext:[21,10.9],lat:[5.5,6.7],rot:[7.2,38.9]}, ucK=m=>UCR[m][0]/(UCR[m][0]+UCR[m][1]);
+const UCO=new THREE.Vector3(0,1.577,-0.03), _uo=new THREE.Quaternion(), _ua=new THREE.Quaternion(), _ue=new THREE.Euler(), _uv=new THREE.Vector3();
+function ucSplit(){ const h=BONE.head, a=BONE.at, {x,y,z}=h.rotation; if(!x&&!y&&!z) return; const kx=ucK(x>0?'flex':'ext'), ky=ucK('rot'), kz=ucK('lat'), A=a.userData.w;
+  _uo.setFromEuler(_ue.set(x*kx,y*ky,z*kz)); _ua.setFromEuler(_ue.set(x*(1-kx),y*(1-ky),z*(1-kz)));
+  _uv.copy(h.userData.w).sub(UCO).applyQuaternion(_uo).add(UCO).sub(A).applyQuaternion(_ua).add(A).sub(BONE.neck.userData.w); h.position.sub(h.userData.rest).add(_uv); h.quaternion.copy(_ua).multiply(_uo); a.quaternion.copy(_ua); }
 function applyPose(pose,sg){ BL.forEach(b=>{ b.rotation.set(0,0,0); b.position.copy(b.userData.rest); });
   for(const k in pose){ const a=pose[k], b=BONE[AXIAL.includes(k)?k:k+(sg>0?'R':'L')]; if(!b) continue;
     const v=[0,1,2,3,4,5].map(i=>a[i]||0), f=i=>(sg<0&&(i===1||i===2||i===3))?-1:1;
     b.rotation.set(v[0]*deg*f(0),v[1]*deg*f(1),v[2]*deg*f(2)); b.position.x+=v[3]*f(3); b.position.y+=v[4]; b.position.z+=v[5]; }
   // αναστροφή/ανάσπαση: ο άξονας περνά κάτω από τον αστράγαλο, ώστε να μην ανοίγει κενό στον ταρσό
   ['R','L'].forEach(s=>{ const an=BONE['an'+s], z=an.rotation.z; BONE['ta'+s].rotation.x=an.rotation.x; an.position.x-=SUBT*Math.sin(z); an.position.y-=SUBT*(1-Math.cos(z)); });
-  girdle(); }
+  ucSplit(); girdle(); }
 function updateRig(){ BONE.root.updateMatrixWorld(true); BL.forEach(b=>DM[b.name].multiplyMatrices(b.matrixWorld,b.userData.inv));
   RIGID.forEach(r=>{ r.o.matrix.multiplyMatrices(DM[r.seg],r.rest); r.o.matrixWorldNeedsUpdate=true; }); }
 function poseAt(fr,t){ let i=0; while(i<fr.length-2&&t>=fr[i+1][0]) i++;
@@ -1997,7 +2007,7 @@ window.locShow=locShow;
 window.__loc={LOC,vOf:(id,i)=>{ const li=IDS.indexOf(id), L=[]; for(let v=0;v<posA.count;v++) if(LAB[v]===li&&posA.getX(v)>0.001) L.push(v); return L[Math.floor((i||0.5)*L.length)]; },scr:v=>{ const p=new THREE.Vector3(posA.getX(v),posA.getY(v),posA.getZ(v)); skin.updateMatrixWorld(); p.project(camera); const r=renderer.domElement.getBoundingClientRect(); return [r.left+(p.x+1)/2*r.width, r.top+(1-p.y)/2*r.height]; },look:v=>{ const c=new THREE.Vector3(posA.getX(v),posA.getY(v),posA.getZ(v)); flyTo(c,c.clone().add(new THREE.Vector3(0.25,0.05,0.6))); },rank:lzRank,score:lzScore,ex:k=>{ const e=LZ_EX[k]; LOC.m=Object.assign({},e.m); LOC.r=Object.assign({},e.r||{}); LOC.s=Object.assign({},e.s||{}); LOC.pts=[]; return lzRank().map(r=>[r.key,Math.round(r.fit*100)]); },tapV:(v,k)=>{ LOC.pts.push({v:lzMirror(v),k:k||'numb',p:[posA.getX(v),posA.getY(v),posA.getZ(v)]}); lzChanged(); return lzRank().map(r=>[r.key,Math.round(r.fit*100)]); }};
 
 /* ================= 11ζ. Εύρος κίνησης αρθρώσεων: ρυθμιστικό γωνίας και οι μύες που δουλεύουν ================= */
-// Φυσιολογικό εύρος: AAOS (Greene & Heckman 1994). Μύες (κύριοι κινητές): Kendall, Neumann, Moore.
+// Φυσιολογικό εύρος: AAOS (Greene & Heckman 1994). Άνω αυχενική (uc_*): Panjabi 1988, Spine 13(7). Μύες (κύριοι κινητές): Kendall, Neumann, Moore.
 // [κλειδί, άρθρωση, κίνηση, μέγιστη γωνία, στάση(γωνία), όψη, κέντρο, [[κανόνας μυός, από μοίρες]], αξονική;, σημείωση]
 const RX=(a)=>a.map(([r,f])=>[r,f||0]);
 const ROMS=[
@@ -2028,6 +2038,10 @@ const ROMS=[
  ['an_pf','an','pf',50,a=>({an:[a]}),'side',LEG.A,RX([[/^Γαστροκνήμιος/],[/^Υποκνημίδιος/],[/^Πελματικός$/],[/^Οπίσθιος κνημιαίος/],[/^(Μακρός|Βραχύς) περονιαίος/],[/^Μακρός καμπτήρας (των δακτύλων \(ποδιού\)|του μεγάλου)/]]),0,''],
  ['an_inv','an','inv',35,a=>({an:[0,0,-a]}),'front',LEG.A,RX([[/^Οπίσθιος κνημιαίος/],[/^Πρόσθιος κνημιαίος/],[/^Μακρός καμπτήρας (των δακτύλων \(ποδιού\)|του μεγάλου)/]]),0,''],
  ['an_ev','an','ev',15,a=>({an:[0,0,a]}),'front',LEG.A,RX([[/^(Μακρός|Βραχύς|Τρίτος) περονιαίος/],[/^Μακρός εκτείνων τους δακτύλους \(ποδιού\)/]]),0,''],
+ ['uc_flex','uc','flex',15,a=>({head:[a]}),'side',[0,1.55,-0.03],RX([[/^Μακρός κεφαλής/],[/^Πρόσθιος ορθός κεφαλής/],[/^Πλάγιος ορθός κεφαλής/]]),1,''],
+ ['uc_ext','uc','ext',32,a=>({head:[-a]}),'side',[0,1.55,-0.03],RX([[/οπίσθιος ορθός κεφαλής$/],[/^Άνω λοξός κεφαλής/],[/^Ημιακανθώδης κεφαλής/],[/^Σπληνοειδής κεφαλής/],[/^Μακρότατος κεφαλής/]]),1,''],
+ ['uc_lat','uc','lat',12,a=>({head:[0,0,-a]}),'back',[0,1.55,-0.03],RX([[/^Πλάγιος ορθός κεφαλής/],[/^Άνω λοξός κεφαλής/],[/^Σπληνοειδής κεφαλής/],[/^Μακρότατος κεφαλής/],[/^Στερνοκλειδομαστοειδής/]]),1,'latIpsi'],
+ ['uc_rot','uc','rot',46,a=>({head:[0,a]}),'back',[0,1.55,-0.03],RX([[/^Κάτω λοξός κεφαλής/],[/^Μείζων οπίσθιος ορθός κεφαλής/],[/^Σπληνοειδής κεφαλής/],[/^Στερνοκλειδομαστοειδής/]]),1,''],
  ['neck_flex','neck','flex',45,a=>({neck:[a*0.75],head:[a*0.25]}),'side',[0,1.5,-0.02],RX([[/^Στερνοκλειδομαστοειδής/],[/^Μακρός τραχήλου/],[/^Μακρός κεφαλής/],[/^Πρόσθιος (σκαληνός|ορθός κεφαλής)/]]),1,''],
  ['neck_ext','neck','ext',45,a=>({neck:[-a*0.75],head:[-a*0.25]}),'side',[0,1.5,-0.02],RX([[/^Σπληνοειδής/],[/^Ημιακανθώδης (κεφαλής|τραχήλου)/],[/^Μακρότατος (κεφαλής|τραχήλου)/],[/^Τραπεζοειδής – κατιούσα/],[/οπίσθιος ορθός κεφαλής$/],[/^Άνω λοξός κεφαλής/]]),1,''],
  ['neck_lat','neck','lat',45,a=>({neck:[0,0,-a]}),'front',[0,1.5,-0.02],RX([[/σκαληνός$/],[/^Στερνοκλειδομαστοειδής/],[/^Σπληνοειδής/],[/^Ανελκτήρας της ωμοπλάτης/],[/^Τραπεζοειδής – κατιούσα/],[/μεσεγκάρσιοι τραχήλου$/]]),1,'latIpsi'],
@@ -2043,7 +2057,7 @@ const ROMBY={}; ROMS.forEach(r=>{ ROMBY[r[0]]={key:r[0],j:r[1],m:r[2],max:r[3],p
   ph:ROMPH[r[0]]||null, list:r[7].map(([re,from])=>({from,infos:MUSC.filter(i=>re.test(i.name))})).filter(x=>x.infos.length)}; });
 // ανταγωνιστές: οι μύες της αντίθετης κίνησης διατείνονται όσο προχωρά η κίνηση
 const ROMANT={sh_flex:'sh_ext',sh_ext:'sh_flex',sh_hab:'sh_had',sh_had:'sh_hab',sh_er:'sh_ir',sh_ir:'sh_er',el_flex:'el_ext',el_ext:'el_flex',fa_pron:'fa_sup',fa_sup:'fa_pron',wr_flex:'wr_ext',wr_ext:'wr_flex',wr_rd:'wr_ud',wr_ud:'wr_rd',
- hip_flex:'hip_ext',hip_ext:'hip_flex',hip_abd:'hip_add',hip_add:'hip_abd',hip_er:'hip_ir',hip_ir:'hip_er',kn_flex:'kn_ext',kn_ext:'kn_flex',an_df:'an_pf',an_pf:'an_df',an_inv:'an_ev',an_ev:'an_inv',neck_flex:'neck_ext',neck_ext:'neck_flex',tr_flex:'tr_ext',tr_ext:'tr_flex'};
+ hip_flex:'hip_ext',hip_ext:'hip_flex',hip_abd:'hip_add',hip_add:'hip_abd',hip_er:'hip_ir',hip_ir:'hip_er',kn_flex:'kn_ext',kn_ext:'kn_flex',an_df:'an_pf',an_pf:'an_df',an_inv:'an_ev',an_ev:'an_inv',neck_flex:'neck_ext',neck_ext:'neck_flex',uc_flex:'uc_ext',uc_ext:'uc_flex',tr_flex:'tr_ext',tr_ext:'tr_flex'};
 const ROMANTX={sh_abd:/^Μείζων θωρακικός|^Πλατύς ραχιαίος|^Μείζων στρογγύλος|^Κορακοβραχιόνιος/};
 Object.values(ROMBY).forEach(R=>{ const own=new Set(R.list.flatMap(x=>x.infos)); const o=ROMANT[R.key]&&ROMBY[ROMANT[R.key]];
   R.anti=[...new Set(o?o.list.flatMap(x=>x.infos):ROMANTX[R.key]?MUSC.filter(i=>ROMANTX[R.key].test(i.name)):[])].filter(i=>!own.has(i)); });
@@ -2060,6 +2074,8 @@ function romExit(){ romOff(); setHash(window.currentRoot()||''); const c=window.
 // η ετικέτα ακολουθεί τον μυ στην κίνηση: παίρνει την κίνηση της κορυφής του μυός που είναι πιο κοντά στο κέντρο του
 const _lv=new THREE.Vector3(), _lw=new THREE.Vector3();
 function labFollow(l){ const q=l.userData.p, p=q&&MU.info[q.gi]; if(!p||!p.cw) return; _lw.set(0,0,0); p.cw.forEach(([b,w])=>_lw.addScaledVector(_lv.copy(p.c).applyMatrix4(DM[b]),w)); l.position.copy(_lw); }
+// άνω αυχενική: πόσες από τις μοίρες γίνονται σε κάθε επίπεδο
+const ucLv=(R,f)=>{ const k=ucK(R.m), A=LANG==='el'?'Α':'C', n=x=>x.toLocaleString(LANG,{minimumFractionDigits:1,maximumFractionDigits:1})+'°'; return `<span dir="ltr">${A}0–${A}1 <b>${n(f*k)}</b></span><span dir="ltr">${A}1–${A}2 <b>${n(f*(1-k))}</b></span>`; };
 function romSet(a){ if(!ROM) return; const R=ROMBY[ROM.key], f=Math.max(0,Math.min(R.max,a)); a=Math.round(f); ROM.a=a; applyPose(R.pose(f),1); // η στάση με δεκαδικά (ομαλή κίνηση), οι ενδείξεις σε ακέραιες μοίρες
   updateRig(); contrU.value=R.max?f/R.max:0;
   const on=new Set(); R.list.forEach(x=>{ if(a>=x.from||!a&&!x.from) x.infos.forEach(i=>on.add(i)); });
@@ -2070,7 +2086,7 @@ function romSet(a){ if(!ROM) return; const R=ROMBY[ROM.key], f=Math.max(0,Math.m
     if(lab&&(act||st&&ROMMV!=='none')){ const p=info.parts.find(q=>q.sg>0)||info.parts[0]; const l=mkLabel(shortNm(info),'dim mus'+(st?' str':''),p.c); l.userData.p=p; musLabs.add(l); } });
   musLabs.children.forEach(labFollow);
   if(lab){ ROM.sig=sig; ROM.nl=musLabs.children.length; }
-  arthUpd(f); if(typeof ligTension==='function'){ const lt=ROM.raf?Math.round(f/R.max*25)/25:f/R.max; if(lt!==ROM.lt){ ROM.lt=lt; ligTension(ROM.key,lt); } } const el=document.getElementById('romDeg'); if(el) el.textContent=(R.m==='extf'?R.max-a:a)+'°'; // «από πλήρη κάμψη»: οι μοίρες κατεβαίνουν προς το 0
+  arthUpd(f); if(typeof ligTension==='function'){ const lt=ROM.raf?Math.round(f/R.max*25)/25:f/R.max; if(lt!==ROM.lt){ ROM.lt=lt; ligTension(ROM.key,lt); } } const lv=document.getElementById('romLv'); if(lv) lv.innerHTML=ucLv(R,f); const el=document.getElementById('romDeg'); if(el) el.textContent=(R.m==='extf'?R.max-a:a)+'°'; // «από πλήρη κάμψη»: οι μοίρες κατεβαίνουν προς το 0
   const sl=document.getElementById('romSl'); if(sl){ if(+sl.value!==a) sl.value=a; sl.setAttribute('aria-valuetext',el?el.textContent:a+'°'); }
   document.querySelectorAll('#romList li').forEach(li=>li.classList.toggle('on',a>=+li.dataset.from));
   document.querySelectorAll('#romPh li').forEach((li,k,all)=>li.classList.toggle('on',a>=+li.dataset.f&&(a<+li.dataset.t||k===all.length-1&&a>=+li.dataset.t)&&!(a===0&&k>0))); }
@@ -2083,14 +2099,14 @@ function romShow(key){ if(LES) lesOff(); orgUnpick(); clearAttach(); if(PLAY) en
   const rows=li.filter(o=>{ const k=o.i.nm; if(seen.has(k)) return false; seen.add(k); return true; }).map(o=>`<li data-from="${o.from}"><b>${esc(o.i.nm)}</b>${o.from?` <span class="from">${esc(tx('romFrom',o.from))}</span>`:''}<small>${o.i.roots.length?esc(rng(o.i.roots))+' · ':''}${esc(o.i.nerveT)}</small></li>`).join('');
   el.innerHTML=`<div class="les-h"><h3>📐 ${tx('romH')}</h3><button class="nb rom-more" id="romMore" type="button"></button><button class="nb" id="romX" aria-label="${esc(tx('lesExit'))}">✕</button></div>
   <label class="les-sel"><span>${tx('romPick')}</span><select id="romSel">${opts}</select></label>
-  <div class="rom-g"><div class="rom-deg" id="romDeg" data-max="${R.m==='extf'?'→ 0°':'/ '+R.max+'°'}">${R.m==='extf'?R.max:0}°</div><div class="rom-n">${tx('romNorm')}<b>${R.key.endsWith('_ext')&&R.m==='extf'?R.max+'° → 0°':'0–'+R.max+'°'}</b></div></div>
+  <div class="rom-g"><div class="rom-deg" id="romDeg" data-max="${R.m==='extf'?'→ 0°':'/ '+R.max+'°'}">${R.m==='extf'?R.max:0}°</div><div class="rom-n">${R.j==='uc'?tx('romNorm').replace('AAOS','Panjabi 1988'):tx('romNorm')}<b>${R.key.endsWith('_ext')&&R.m==='extf'?R.max+'° → 0°':'0–'+R.max+'°'}</b></div></div>
   <div class="rom-sl"><input type="range" id="romSl" min="0" max="${R.max}" value="0" step="1" aria-label="${esc(tx('romAngle'))}"><button class="vb" id="romPlay" type="button">${tx('romPlay')}</button></div>
-  <div class="rom-mv seg" id="romMv"><span>🦴 ${esc(tx('romMV'))}</span>${['act','none','all'].map(k=>`<button type="button" data-v="${k}" aria-pressed="${ROMMV===k}">${esc(tx('romMVo')[k])}</button>`).join('')}</div>
+  ${R.j==='uc'?`<div class="rom-lv" id="romLv">${ucLv(R,0)}</div>`:''}<div class="rom-mv seg" id="romMv"><span>🦴 ${esc(tx('romMV'))}</span>${['act','none','all'].map(k=>`<button type="button" data-v="${k}" aria-pressed="${ROMMV===k}">${esc(tx('romMVo')[k])}</button>`).join('')}</div>
   ${R.ph?`<div class="lbl" style="margin-top:12px">${tx('romPhH')}</div><ol class="rom-ph" id="romPh">${R.ph.map(([f,t,k])=>`<li data-f="${f}" data-t="${t}"><b>${f}–${t}°</b> ${esc(tx('romPh')[k])}</li>`).join('')}</ol>`:''}
   ${arthHtml(key)}<div class="rom-lg"><span><i class="c"></i>${esc(tx('romLgC'))}</span>${R.anti.length?`<span><i class="s"></i>${esc(tx('romLgS'))}</span>`:''}</div><div class="lbl" style="margin-top:12px">${tx('romMus')}</div><ul class="rom-list" id="romList">${rows}</ul>
   ${R.anti.length?`<div class="lbl" style="margin-top:12px">🔵 ${esc(tx('romAnt'))}</div><ul class="rom-list rom-ant">${[...new Map(R.anti.map(i=>[i.nm.split(' – ')[0],i])).values()].map(i=>`<li><b>${esc(i.nm.split(' – ')[0])}</b><small>${i.roots.length?esc(rng(i.roots))+' · ':''}${esc(i.nerveT)}</small></li>`).join('')}</ul>`:''}
   ${R.note?`<div class="note"><span class="lbl">${tx('lblNote')}</span>${esc(tx('romN')[R.note])}</div>`:''}
-  <p class="sysn rom-src">${esc(tx('romSrc'))}</p>`;
+  <p class="sysn rom-src">${esc(tx(R.j==='uc'?'romSrcUC':'romSrc'))}</p>`;
   el.querySelector('#romX').onclick=romExit; el.querySelector('#romMore').onclick=()=>{ if(window.detFull) window.detFull(false); romMini(!ROMMINI); }; romMini(); el.querySelector('#romSel').onchange=e=>romShow(e.target.value);
   el.querySelector('#romMv').onclick=e=>{ const b=e.target.closest('button'); if(!b||!ROM) return; ROMMV=b.dataset.v; el.querySelectorAll('#romMv button').forEach(x=>x.setAttribute('aria-pressed',x===b)); romSet(ROM.a); };
   arthOn(key);
@@ -2098,12 +2114,12 @@ function romShow(key){ if(LES) lesOff(); orgUnpick(); clearAttach(); if(PLAY) en
   el.querySelector('#romPlay').onclick=()=>{ if(ROM.raf){ cancelAnimationFrame(ROM.raf); ROM.raf=0; romPlayBtn(); return; } const t0=performance.now(), T=Math.max(2.4,R.max/45);
     const st=()=>{ if(!ROM) return; const u=((performance.now()-t0)/1000)/T; if(u>=1){ romSet(0); ROM.raf=0; romPlayBtn(); return; } romSet(R.max*(u<0.5?(1-Math.cos(u*2*Math.PI))/2:(1-Math.cos(u*2*Math.PI))/2)); ROM.raf=requestAnimationFrame(st); };
     ROM.raf=requestAnimationFrame(st); romPlayBtn(); };
-  const dir=v3(R.view==='side'?[1,0.12,0.15]:R.view==='top'?[0.35,1,0.45]:R.view==='fa'?[0.75,0.75,0.8]:[0.25,0.12,1]).normalize(); let c=v3(R.c), dist=R.ax?1.3:(/^(sh|hip)/.test(key)?1.25:0.85);
+  const dir=v3(R.view==='side'?[1,0.12,0.15]:R.view==='top'?[0.35,1,0.45]:R.view==='fa'?[0.75,0.75,0.8]:R.view==='back'?[0.45,0.1,-1]:[0.25,0.12,1]).normalize(); let c=v3(R.c), dist=R.j==='uc'?0.62:R.ax?1.3:(/^(sh|hip)/.test(key)?1.25:0.85);
   if(document.body.classList.contains('mob')) ({c,dist}=romFit(R,c,dir,dist));
   romSet(0); flyTo(c,c.clone().addScaledVector(dir,dist)); }
 // Κινητό: η κάμερα στέκεται εκεί που χωρά όλη η κίνηση, από την αρχή ως το τέλος (άκρα του μέλους σε 5 γωνίες), στο ελεύθερο κομμάτι της οθόνης
-const ROMPT={arm:[['shR',ARM.S],['elR',ARM.E],['wrR',ARM.W],['fiR',[0.262,0.71,0.03]]], leg:[['hipR',LEG.H],['knR',LEG.K],['anR',LEG.A],['anR',[0.09,0.01,0.14]]], neck:[['head',[0,1.74,-0.02]],['trunk',[0.17,1.4,-0.02]],['trunk',[-0.17,1.4,-0.02]]], trunk:[['head',[0,1.74,-0.02]],['root',[0.12,0.85,-0.02]],['root',[-0.12,0.85,-0.02]]]};
-const ROMPJ={sh:['arm',0],el:['arm',0],fa:['arm',1],wr:['arm',2],hip:['leg',0],kn:['leg',0],an:['leg',2],neck:['neck',0],trunk:['trunk',0]};
+const ROMPT={arm:[['shR',ARM.S],['elR',ARM.E],['wrR',ARM.W],['fiR',[0.262,0.71,0.03]]], leg:[['hipR',LEG.H],['knR',LEG.K],['anR',LEG.A],['anR',[0.09,0.01,0.14]]], uc:[['head',[0,1.66,0.08]],['head',[0,1.6,-0.11]],['trunk',[0,1.44,-0.02]]], neck:[['head',[0,1.74,-0.02]],['trunk',[0.17,1.4,-0.02]],['trunk',[-0.17,1.4,-0.02]]], trunk:[['head',[0,1.74,-0.02]],['root',[0.12,0.85,-0.02]],['root',[-0.12,0.85,-0.02]]]};
+const ROMPJ={sh:['arm',0],el:['arm',0],fa:['arm',1],wr:['arm',2],hip:['leg',0],kn:['leg',0],an:['leg',2],neck:['neck',0],uc:['uc',0],trunk:['trunk',0]};
 function romFit(R,c,dir,min){ const [g,n]=ROMPJ[R.j], P=[], q=new THREE.Vector3();
   for(let k=0;k<5;k++){ applyPose(R.pose(R.max*k/4),1); updateRig(); ROMPT[g].slice(n).forEach(([b,p])=>P.push(v3(p).applyMatrix4(DM[b]).sub(c))); }
   if(R.j==='sh') P.push(v3([0.02,1.42,0.05]).sub(c)); // στον ώμο φαίνεται και το στέρνο, όχι μόνο το χέρι
@@ -2112,10 +2128,10 @@ function romFit(R,c,dir,min){ const [g,n]=ROMPJ[R.j], P=[], q=new THREE.Vector3(
   P.forEach((p,i)=>{ d=Math.max(d,p.dot(dir)+Math.max(Math.abs(X[i]-mx)/tx,Math.abs(Y[i]-my)/ty)); });
   return {c:q.copy(c).addScaledVector(rt,mx).addScaledVector(up,my),dist:Math.min(4,d)}; }
 // κινήσεις και μοίρες κάθε μυός (από τον πίνακα εύρους κίνησης)
-function romChips(info){ const J=tx('romJ'), M=tx('romM'), out=[];
+function romChips(info){ const J=tx('romJ'), M=tx('romM'), out=[]; let uc=false;
   ROMS.forEach(r=>{ const R=ROMBY[r[0]]; let from=null; R.list.forEach(x=>{ if(x.infos.includes(info)&&(from==null||x.from<from)) from=x.from; }); if(from==null) return;
-    const rngTxt=R.m==='extf'?R.max+'° → 0°':from+'–'+R.max+'°'; out.push(`<button type="button" class="romc" data-k="${R.key}">${esc(J[R.j]+': '+M[R.m])} <b>${rngTxt}</b></button>`); });
-  return out.length?`<div class="romm"><span class="lbl">📐 ${esc(tx('romMusH'))}</span>${out.join('')}</div>`:''; }
+    if(R.j==='uc') uc=true; const rngTxt=R.m==='extf'?R.max+'° → 0°':from+'–'+R.max+'°'; out.push(`<button type="button" class="romc" data-k="${R.key}">${esc(J[R.j]+': '+M[R.m])} <b>${rngTxt}</b></button>`); });
+  return out.length?`<div class="romm"><span class="lbl">📐 ${esc(uc?tx('romMusH').replace('AAOS','AAOS, Panjabi 1988'):tx('romMusH'))}</span>${out.join('')}</div>`:''; }
 /* ================= 11ζ2. Αρθροκινηματική: κύλιση και ολίσθηση των αρθρικών επιφανειών, θέσεις ανάπαυσης και κλειδώματος, θυλακικό πρότυπο ================= */
 // Πηγές: Neumann (Kinesiology of the Musculoskeletal System), Kaltenborn (κανόνας κυρτού–κοίλου), Magee (θέσεις, θυλακικά πρότυπα).
 // [κινούμενη επιφάνεια, σταθερή, 1 = κινείται η κυρτή (αντίθετες κατευθύνσεις) / 0 = κινείται η κοίλη (ίδια κατεύθυνση), κύλιση, ολίσθηση]
@@ -3344,7 +3360,7 @@ function discCard(I){ if(!window.STX){ stLoad(()=>discCard(I)); return; } const 
 nowTxt.addEventListener('click',e=>{ const b=e.target.closest('[data-dk]'); if(!b) return; e.stopPropagation(); const k=b.dataset.k;
   if(b.dataset.dk==='r'){ clearAttach(); show(k); } else if(b.dataset.dk==='l'){ lesApply('r:'+k); } else if(b.dataset.dk==='t'){ stShow(k); } });
 // Καθαρή άρθρωση: κρύβει μόνο τους μύες που περνούν κοντά στην άρθρωση (με «Αναίρεση» / «Εμφάνιση όλων»), ώστε να φαίνονται τα οστά χωρίς να σβήσεις όλους τους μύες
-const JROM={sho:'sh_abd',elb:'el_flex',wri:'wr_flex',hip:'hip_flex',kne:'kn_flex',pf:'kn_flex',ank:'an_df',ao:'neck_flex',aa:'neck_rot'};
+const JROM={sho:'sh_abd',elb:'el_flex',wri:'wr_flex',hip:'hip_flex',kne:'kn_flex',pf:'kn_flex',ank:'an_df',ao:'uc_flex',aa:'uc_rot'};
 let BNPT=null;
 function jointClear(pt,rad){ if(!pt) return 0; rad=rad||0.1; const a=MU.geo.attributes.position, r2=rad*rad, parts=[];
   MUSC.forEach(info=>info.parts.forEach(q=>{ if(MHID&&MHID.has(q)) return; const g=MU.info[q.gi];
@@ -4169,7 +4185,7 @@ const PR0=renderer.getPixelRatio(), PRL=[1,0.8,0.66]; let prLvl=0, prLvlT=0, prN
 function prSet(p){ if(Math.abs(p-prNow)<0.01) return; prNow=p; renderer.setPixelRatio(p); }
 const LODS=[]; let lodOn=false;
 function lodSet(on){ on=!!on&&LODS.length>0; if(on===lodOn) return; lodOn=on; for(const L of LODS){ L.rg.index=on?L.lod:L.full; L.rg.userData.lodOn=on; } }
-function lodStart(){ if(LODS.length||typeof Worker==='undefined') return; let w; try{ w=new Worker('js/lodw.js?v=127'); }catch(e){ return; }
+function lodStart(){ if(LODS.length||typeof Worker==='undefined') return; let w; try{ w=new Worker('js/lodw.js?v=128'); }catch(e){ return; }
   const f32=a=>a&&a.array instanceof Float32Array&&a.itemSize===3&&!a.isInterleavedBufferAttribute;
   if(!f32(BN.geo.attributes.position)||!f32(MU.geo.attributes.position)) { w.terminate(); return; }
   const U=a=>a instanceof Uint32Array?a:Uint32Array.from(a), mg=new Uint32Array(MU.info.length*2); MU.info.forEach((g,i)=>{ mg[2*i]=g.i0; mg[2*i+1]=g.in; });

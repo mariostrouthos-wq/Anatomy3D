@@ -37,6 +37,7 @@ const BOOKS=[
  [/AAOS/g,'Greene WB, Heckman JD (eds.). The Clinical Measurement of Joint Motion. American Academy of Orthopaedic Surgeons; 1994.',WC('The Clinical Measurement of Joint Motion Greene Heckman')],
  [/StatPearls/g,'StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; updated continuously. NCBI Bookshelf.',SP],
  [/Golanó/g,'Golanó P, Vega J, de Leeuw PAJ, et al. Anatomy of the ankle ligaments: a pictorial essay. Knee Surg Sports Traumatol Arthrosc. 2010;18(5):557-569.',PM('Golano anatomy of the ankle ligaments pictorial essay')],
+ [/Panjabi 1988/g,'Panjabi M, Dvorak J, Duranceau J, et al. Three-dimensional movements of the upper cervical spine. Spine. 1988;13(7):726-730. doi:10.1097/00007632-198807000-00003','https://doi.org/10.1097/00007632-198807000-00003'],
  [/Vleeming/g,'Vleeming A, Schuenke MD, Masi AT, et al. The sacroiliac joint: an overview of its anatomy, function and potential clinical implications. J Anat. 2012;221(6):537-567.',PM('Vleeming sacroiliac joint overview anatomy function potential clinical implications')],
  [/Berger 2001/g,'Berger RA. The anatomy of the ligaments of the wrist and distal radioulnar joints. Clin Orthop Relat Res. 2001;(383):32-40.',PM('Berger anatomy of the ligaments of the wrist and distal radioulnar joints')],
  // μύες που συμπληρώθηκαν με βάση τη διεθνή ονοματολογία (παραλλαγές, μεσεγκάρσιοι θώρακα)
