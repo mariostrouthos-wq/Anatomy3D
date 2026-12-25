@@ -4798,7 +4798,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
     if(b.dataset.px) patOff();
     else if(b.dataset.pv){ if(POS!=='stand') posSet('stand',false); flyTo(v3(VIEWS[b.dataset.pv][0]),v3(VIEWS[b.dataset.pv][1])); }
     else if(b.dataset.pspin){ spinBtn.click(); b.setAttribute('aria-pressed',controls.autoRotate); }
-    else if(b.dataset.psh){ const st=vwGet(), s=patSel(), n=s?s.t:(patRid&&window.RHB_TX&&RHB_TX.p[patRid]?RHB_TX.p[patRid].t:tx('pat').h); if(patRid) st.r=[patRid,RHBS.ph[patRid]||0], st.h='rhb='+patRid; vwShare(vwUrl(st,n,true),n); }
+    else if(b.dataset.psh){ const st=vwGet(), s=patSel(), n=s?s.t:(patRid&&window.RHB_TX&&RHB_TX.p[patRid]?RHB_TX.p[patRid].t:tx('pat').h); if(patRid){ const p=window.RHB_TX&&RHB_TX.p[patRid], k=p?Math.min(RHBS.ph[patRid]||0,p.ph.length-1):0, f=p&&p.ph[k]; st.r=[patRid,k]; st.h='rhb='+patRid; if(f) st.ph=[f[0],f[3],f[5]||'']; /* το κείμενο της φάσης: το θέλει επόμενη έκδοση, όπου ο ασθενής δεν θα έχει τα πρωτόκολλα Pro */ } vwShare(vwUrl(st,n,true),n); }
     else if(b.dataset.pp){ const id=patRid; if(!id) return; const n=RHB_TX.p[id].ph.length; RHBS.ph[id]=Math.max(0,Math.min(n-1,(RHBS.ph[id]||0)+ +b.dataset.pp)); patDraw(); } });
   new MutationObserver(()=>{ if(!PAT) return; clearTimeout(patT); patT=setTimeout(()=>{ if(/^(m|n|lig)=/.test(location.hash.slice(1))){ patRid=null; if(patHiId){ patHiId=null; patHi(null); } } patDraw(); },120); }).observe(nowTxt,{childList:true,subtree:true,characterData:true});
   new ResizeObserver(()=>{ if(PAT) resize(); }).observe(patEl);
