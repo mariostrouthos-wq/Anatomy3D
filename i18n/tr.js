@@ -456,7 +456,7 @@ mhHide:"✂️ Gizle", mhHideT:"Altında ne olduğunu görmek için bu kası giz
  arLeg:"3D’de: turuncu ok = yuvarlanma, mavi ok = kayma. Açı arttıkça büyürler.",
  clxT:"📋 Klinik kart", clxF:["İkincil hareketler", "Sinerjistler", "Postür ve stabilizasyon", "Egzersizde ve günlük yaşamda", "Palpasyon", "Manuel kas testi (MMT)", "Sık görülen işlev bozuklukları ve yaralanmalar", "Kuvvetlendirme ve rehabilitasyon", "Germe ve mobilite", "Kompansasyon paternleri", "Spor ve yaralanmadan korunma"], clxSrc:"Kaynaklar: Kendall; Magee; Neumann; Hislop & Montgomery (Daniels and Worthingham); Brukner & Khan.",
  arRest:"Dinlenme (gevşek) pozisyonu", arCpp:"Kilitli (close-packed) pozisyon", arCap:"Kapsüler patern",
- arSrc:"Kaynaklar: Neumann, Kinesiology of the Musculoskeletal System; Kaltenborn, Manual Mobilization of the Joints; Magee, Orthopedic Physical Assessment.",
+ arSrc:"Kaynaklar: Neumann, Kinesiology of the Musculoskeletal System; Kaltenborn, Manual Mobilization of the Joints; Magee, Orthopedic Physical Assessment; Hidalgo-García 2021 (C0–C1).",
  arS:{hh:"humerus başı",gl:"glenoid fossa",tn:"ulnanın troklear çentiği",tr:"humerus troklea",un:"radiusun ulnar çentiği",uh:"ulna başı",pr:"proksimal karpal sıra",rd:"radius",fh:"femur başı",ac:"asetabulum",tp:"tibia platosu",fc:"femur kondilleri",ta:"talus troklea",mo:"tibiofibular çatal",ca:"kalkaneusun arka eklem yüzü",tl:"talus"},
  arD:{up:"yukarı",down:"aşağı",ant:"öne",post:"arkaya",palm:"palmar yöne",dors:"dorsal yöne",rad:"radiale",uln:"ulnara",lat:"laterale",med:"mediale",postinf:"arkaya ve aşağı"},
  arN:{
@@ -474,7 +474,7 @@ mhHide:"✂️ Gizle", mhHideT:"Altında ne olduğunu görmek için bu kası giz
   an_df:"Talus önde daha geniştir: dorsifleksiyonda çatala sıkışır (stabil), plantar fleksiyonda gevşer. Burkulmaların genellikle ayak plantar fleksiyonda ve inversiyondayken olmasının nedeni budur.",
   an_inv:"Subtalar eklem: kalkaneus talusun altında hareket eder. Transvers tarsal eklemle birlikte ayağın supinasyonunu oluşturur.",
   an_ev:"Subtalar eklem: kalkaneus talusun altında hareket eder. Transvers tarsal eklemle birlikte ayağın pronasyonunu oluşturur.",
-  neck_flex:"C2–C7 faset eklemleri: üst omurun alt fasetleri yukarı ve öne kayar; disk önde sıkışır. Baş sallama (~15°–20°) atlanto-oksipital eklemde olur.",
+  neck_flex:"C2–C7 faset eklemleri: üst omurun alt fasetleri yukarı ve öne kayar; disk önde sıkışır. Baş sallama (~15°) atlanto-oksipital eklemde olur.",
   neck_ext:"Alt fasetler aşağı ve arkaya kayar, intervertebral foramenler daralır (Spurling testinin kökü sıkıştırmasının nedeni).",
   neck_lat:"Eğilme tarafında fasetler aşağı ve arkaya kayar (kapanır), diğer tarafta yukarı ve öne (açılır). Alt servikal omurgada yana eğilme aynı tarafa rotasyonla birliktedir.",
   neck_rot:"Rotasyonun yaklaşık yarısı atlanto-aksiyal eklemde (C1–C2) olur: atlas dens çevresinde döner. Alt servikal omurgada rotasyon aynı tarafa yana eğilmeyle birliktedir.",

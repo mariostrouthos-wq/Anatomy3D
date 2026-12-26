@@ -456,7 +456,7 @@ mhHide:"✂️ Hide", mhHideT:"Hide this muscle to see what lies beneath", mhDig
  arLeg:"In 3D: orange arrow = roll, blue arrow = glide. They grow as the angle increases.",
  clxT:"📋 Clinical card", clxF:["Secondary actions", "Synergists", "Posture and stabilisation", "In exercise and daily life", "Palpation", "Muscle test (MMT)", "Common dysfunctions and injuries", "Strengthening and rehab", "Stretching and mobility", "Compensation patterns", "Sport and injury prevention"], clxSrc:"Sources: Kendall; Magee; Neumann; Hislop & Montgomery (Daniels and Worthingham); Brukner & Khan.",
  arRest:"Resting (loose-packed) position", arCpp:"Close-packed position", arCap:"Capsular pattern",
- arSrc:"Sources: Neumann, Kinesiology of the Musculoskeletal System; Kaltenborn, Manual Mobilization of the Joints; Magee, Orthopedic Physical Assessment.",
+ arSrc:"Sources: Neumann, Kinesiology of the Musculoskeletal System; Kaltenborn, Manual Mobilization of the Joints; Magee, Orthopedic Physical Assessment; Hidalgo-García 2021 (C0–C1).",
  arS:{hh:"humeral head",gl:"glenoid fossa",tn:"trochlear notch of the ulna",tr:"trochlea of the humerus",un:"ulnar notch of the radius",uh:"head of the ulna",pr:"proximal carpal row",rd:"radius",fh:"femoral head",ac:"acetabulum",tp:"tibial plateau",fc:"femoral condyles",ta:"trochlea of the talus",mo:"tibiofibular mortise",ca:"posterior facet of the calcaneus",tl:"talus"},
  arD:{up:"upward",down:"downward",ant:"anteriorly",post:"posteriorly",palm:"palmarly",dors:"dorsally",rad:"radially",uln:"ulnarly",lat:"laterally",med:"medially",postinf:"posteriorly and inferiorly"},
  arN:{
@@ -474,7 +474,7 @@ mhHide:"✂️ Hide", mhHideT:"Hide this muscle to see what lies beneath", mhDig
   an_df:"The talus is wider in front: in dorsiflexion it wedges into the mortise (stable), in plantarflexion it loosens. That is why sprains usually happen with the foot plantarflexed and inverted.",
   an_inv:"Subtalar joint: the calcaneus moves under the talus. Together with the transverse tarsal joint it produces supination of the foot.",
   an_ev:"Subtalar joint: the calcaneus moves under the talus. Together with the transverse tarsal joint it produces pronation of the foot.",
-  neck_flex:"Facet joints C2–C7: the inferior facets of the upper vertebra glide upward and forward; the disc is compressed in front. Nodding (~15°–20°) happens at the atlanto-occipital joint.",
+  neck_flex:"Facet joints C2–C7: the inferior facets of the upper vertebra glide upward and forward; the disc is compressed in front. Nodding (~15°) happens at the atlanto-occipital joint.",
   neck_ext:"The inferior facets glide downward and backward and the intervertebral foramina narrow (which is why Spurling compresses the root).",
   neck_lat:"On the side of the bend the facets glide down and back (close), on the other side up and forward (open). In the lower cervical spine side bending is coupled with rotation to the same side.",
   neck_rot:"About half of rotation happens at the atlanto-axial joint (C1–C2): the atlas turns around the dens. In the lower cervical spine rotation is coupled with side bending to the same side.",

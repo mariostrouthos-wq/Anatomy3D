@@ -456,7 +456,7 @@ mhHide:"✂️ Ocultar", mhHideT:"Oculte este músculo para ver o que há embaix
  arLeg:"No 3D: seta laranja = rolamento, seta azul = deslizamento. Crescem com o ângulo.",
  clxT:"📋 Ficha clínica", clxF:["Ações secundárias", "Sinergistas", "Postura e estabilização", "No exercício e no dia a dia", "Palpação", "Teste muscular (MMT)", "Disfunções e lesões comuns", "Fortalecimento e reabilitação", "Alongamento e mobilidade", "Padrões de compensação", "Esporte e prevenção"], clxSrc:"Fontes: Kendall; Magee; Neumann; Hislop & Montgomery (Daniels and Worthingham); Brukner & Khan.",
  arRest:"Posição de repouso", arCpp:"Posição de travamento (close-packed)", arCap:"Padrão capsular",
- arSrc:"Fontes: Neumann, Kinesiology of the Musculoskeletal System; Kaltenborn, Manual Mobilization of the Joints; Magee, Orthopedic Physical Assessment.",
+ arSrc:"Fontes: Neumann, Kinesiology of the Musculoskeletal System; Kaltenborn, Manual Mobilization of the Joints; Magee, Orthopedic Physical Assessment; Hidalgo-García 2021 (C0–C1).",
  arS:{hh:"cabeça do úmero",gl:"cavidade glenoide",tn:"incisura troclear da ulna",tr:"tróclea do úmero",un:"incisura ulnar do rádio",uh:"cabeça da ulna",pr:"fileira proximal do carpo",rd:"rádio",fh:"cabeça do fêmur",ac:"acetábulo",tp:"platô tibial",fc:"côndilos femorais",ta:"tróclea do tálus",mo:"pinça tibiofibular",ca:"faceta posterior do calcâneo",tl:"tálus"},
  arD:{up:"para cima",down:"para baixo",ant:"para anterior",post:"para posterior",palm:"para palmar",dors:"para dorsal",rad:"para radial",uln:"para ulnar",lat:"para lateral",med:"para medial",postinf:"para posterior e inferior"},
  arN:{
@@ -474,7 +474,7 @@ mhHide:"✂️ Ocultar", mhHideT:"Oculte este músculo para ver o que há embaix
   an_df:"O tálus é mais largo na frente: na dorsiflexão encaixa na pinça (estável), na flexão plantar fica folgado. Por isso as entorses costumam ocorrer com o pé em flexão plantar e inversão.",
   an_inv:"Articulação subtalar: o calcâneo se move sob o tálus. Junto com a transversa do tarso produz a supinação do pé.",
   an_ev:"Articulação subtalar: o calcâneo se move sob o tálus. Junto com a transversa do tarso produz a pronação do pé.",
-  neck_flex:"Facetas C2–C7: os processos articulares inferiores da vértebra de cima deslizam para cima e para frente; o disco é comprimido na frente. O «sim» com a cabeça (~15°–20°) ocorre na atlanto-occipital.",
+  neck_flex:"Facetas C2–C7: os processos articulares inferiores da vértebra de cima deslizam para cima e para frente; o disco é comprimido na frente. O «sim» com a cabeça (~15°) ocorre na atlanto-occipital.",
   neck_ext:"Os processos articulares inferiores deslizam para baixo e para trás e os forames se estreitam (por isso o Spurling comprime a raiz).",
   neck_lat:"Do lado da inclinação as facetas deslizam para baixo e para trás (fecham), do outro lado para cima e para frente (abrem). Na cervical baixa a inclinação vem acoplada à rotação para o mesmo lado.",
   neck_rot:"Cerca de metade da rotação ocorre na atlantoaxial (C1–C2): o atlas gira em torno do dente. Na cervical baixa a rotação vem acoplada à inclinação para o mesmo lado.",
