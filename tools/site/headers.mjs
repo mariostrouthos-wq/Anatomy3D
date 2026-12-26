@@ -23,18 +23,21 @@ const csp = {
   'style-src': ["'self'", "'unsafe-inline'"],
   'img-src': ["'self'", 'data:', 'blob:'],
   'connect-src': ["'self'", 'data:', 'blob:', 'https://anatomy3d-assistant.mariostrouthos.workers.dev', 'https://fitnutriplans-api.mariostrouthos.workers.dev', 'https://api.web3forms.com'],
-  'frame-src': ['https://www.youtube-nocookie.com', 'https://player.vimeo.com'],
+  'frame-src': ["'self'", 'https://www.youtube-nocookie.com', 'https://player.vimeo.com'],
   'worker-src': ["'self'", 'blob:'],
   'object-src': ["'none'"],
   'base-uri': ["'none'"],
   'form-action': ["'self'"],
   'frame-ancestors': ["'self'"],
 };
+const policy = c => '  Content-Security-Policy: ' + Object.entries(c).map(([k, v]) => k + ' ' + v.join(' ')).join('; ');
 const lines = ['/*',
-  '  Content-Security-Policy: ' + Object.entries(csp).map(([k, v]) => k + ' ' + v.join(' ')).join('; '),
+  policy(csp),
   '  X-Frame-Options: SAMEORIGIN',
   '  Strict-Transport-Security: max-age=31536000',
   '  Permissions-Policy: camera=(), geolocation=(), microphone=(self)',
+  // the only page that other websites may show in a frame (no purchase or sign-in there, see js/embed.js)
+  ...['/embed', '/embed.html'].flatMap(p => [p, '  ! Content-Security-Policy', '  ! X-Frame-Options', policy({ ...csp, 'frame-ancestors': ['https:'] })]),
   // these folders carry the version in their name, so the files never change
   '/js/vendor/three-*', '  ! Cache-Control', '  Cache-Control: public, max-age=31536000, immutable',
   '/fonts/*', '  ! Cache-Control', '  Cache-Control: public, max-age=31536000, immutable'];

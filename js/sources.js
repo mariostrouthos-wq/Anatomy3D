@@ -179,7 +179,7 @@ window.srcLinkify=linkify;
 
 // ---- γραμμή «📚 Πηγές» στο τέλος κάθε κάρτας ----
 function footer(el){ if(!el||!el.firstElementChild||el.querySelector(':scope > .src-all')) return; const p=document.createElement('p'); p.className='src-all';
-  p.innerHTML=`<button type="button" class="src-b">📚 ${esc(t('btn'))}</button><span>${esc(t('foot'))}</span>`; el.appendChild(p); }
+  p.innerHTML=`<button type="button" class="src-b">📚 ${esc(t('btn'))}</button>${window.errLabel&&!el.querySelector('.pw,.emb-l')?`<button type="button" class="err-b">⚠️ ${esc(window.errLabel())}</button>`:''}<span>${esc(t('foot'))}</span>`; el.appendChild(p); }
 function scan(){ const d=document.getElementById('detail'); if(d){ linkify(d); footer(d); } const n=document.getElementById('now'); if(n){ linkify(n); const x=document.getElementById('nowTxt'); if(x&&x.querySelector('.clx,.clxs,.st-src,.sysn')) footer(x); } }
 let q=0; const mo=new MutationObserver(()=>{ if(q) return; q=requestAnimationFrame(()=>{ q=0; scan(); }); });
 function start(){ ['detail','now'].forEach(id=>{ const e=document.getElementById(id); if(e) mo.observe(e,{childList:true,subtree:true}); }); scan(); }
