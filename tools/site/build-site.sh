@@ -46,4 +46,10 @@ node tools/site/headers.mjs "$out"
 
 version=$(sed -n "s/^const VERSION = '\(.*\)';.*/\1/p" "$out/sw.js")
 [ -n "$version" ] || { echo "::error::No VERSION in sw.js"; exit 1; }
+# The offline copy needs one number everywhere: VERSION and AV in sw.js, ?v= in index.html.
+av=$(sed -n "s/^const AV = '\(.*\)';.*/\1/p" "$out/sw.js")
+page=$(grep -oE 'js/app\.js\?v=[0-9]+' "$out/index.html" | sed 's/.*=//' | sort -u | tr '\n' ' ' || true)
+if [ "$version" != "anatomy3d-v$av" ] || [ "$page" != "$av " ]; then
+  echo "::error::Version numbers differ: VERSION $version, AV $av (sw.js), js/app.js?v=$page(index.html)"; exit 1
+fi
 echo "$version: $(find "$out" -type f | wc -l) files, $(du -sh "$out" | cut -f1)"
