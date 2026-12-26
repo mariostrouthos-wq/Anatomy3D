@@ -288,7 +288,7 @@ joints:{"sho": "Articulación del hombro (glenohumeral)", "elb": "Articulación 
  pwAutoY:"{0} al año. Se renueva automáticamente; cancela cuando quieras en la tienda.",
  pwAutoM:"{0} al mes. Se renueva automáticamente; cancela cuando quieras en la tienda.",
  pwY:"1 año",
- pwM:"1 mes",
+ pwM:"1 mes", pwL:"Para siempre", pwLs:"un solo pago, sin renovación", pwAutoL:"{0}, un solo pago. No se renueva ni caduca.",
  pwPer:"≈ {0} al mes",
  pwPlan:"Elige un plan",
  pwAll:"Todo lo que abre Pro",

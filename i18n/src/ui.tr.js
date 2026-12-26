@@ -287,7 +287,7 @@ joints:{"sho": "Omuz eklemi (glenohumeral)", "elb": "Dirsek eklemi", "wri": "El 
  pwAutoY:"Yılda {0}. Otomatik yenilenir, mağazadan istediğin zaman iptal edersin.",
  pwAutoM:"Ayda {0}. Otomatik yenilenir, mağazadan istediğin zaman iptal edersin.",
  pwY:"1 yıl",
- pwM:"1 ay",
+ pwM:"1 ay", pwL:"Ömür boyu", pwLs:"tek ödeme, yenileme yok", pwAutoL:"{0}, tek ödeme. Yenilenmez ve süresi dolmaz.",
  pwPer:"≈ ayda {0}",
  pwPlan:"Bir plan seç",
  pwAll:"Pro’nun açtığı her şey",

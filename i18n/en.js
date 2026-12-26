@@ -288,7 +288,7 @@ joints:{"sho": "Shoulder joint (glenohumeral)", "elb": "Elbow joint", "wri": "Wr
  pwAutoY:"{0} per year. Renews automatically, cancel any time in the store.",
  pwAutoM:"{0} per month. Renews automatically, cancel any time in the store.",
  pwY:"1 year",
- pwM:"1 month",
+ pwM:"1 month", pwL:"Lifetime", pwLs:"one payment, no renewal", pwAutoL:"{0}, one payment. It never renews and never expires.",
  pwPer:"≈ {0} per month",
  pwPlan:"Choose a plan",
  pwAll:"Everything Pro opens",

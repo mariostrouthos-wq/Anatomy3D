@@ -288,7 +288,7 @@ joints:{"sho": "Articolazione della spalla (glenomerale)", "elb": "Articolazione
  pwAutoY:"{0} all’anno. Si rinnova automaticamente, annulli quando vuoi nello store.",
  pwAutoM:"{0} al mese. Si rinnova automaticamente, annulli quando vuoi nello store.",
  pwY:"1 anno",
- pwM:"1 mese",
+ pwM:"1 mese", pwL:"Per sempre", pwLs:"un solo pagamento, nessun rinnovo", pwAutoL:"{0}, un solo pagamento. Non si rinnova e non scade.",
  pwPer:"≈ {0} al mese",
  pwPlan:"Scegli un piano",
  pwAll:"Tutto ciò che apre Pro",
