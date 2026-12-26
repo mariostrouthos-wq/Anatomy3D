@@ -286,7 +286,7 @@ joints:{"sho": "Articulation de l’épaule (glénohumérale)", "elb": "Articula
  pwAutoY:"{0} par an. Renouvellement automatique, résiliable à tout moment dans la boutique.",
  pwAutoM:"{0} par mois. Renouvellement automatique, résiliable à tout moment dans la boutique.",
  pwY:"1 an",
- pwM:"1 mois",
+ pwM:"1 mois", pwL:"À vie", pwLs:"un seul paiement, sans renouvellement", pwAutoL:"{0}, un seul paiement. Sans renouvellement ni expiration.",
  pwPer:"≈ {0} par mois",
  pwPlan:"Choisissez une formule",
  pwAll:"Tout ce que Pro ouvre",
