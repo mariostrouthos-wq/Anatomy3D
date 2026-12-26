@@ -270,6 +270,10 @@
 <script>
 /* PWA: offline λειτουργία όπου ο φιλοξενητής το επιτρέπει (σιωπηλά αγνοείται αλλού) */
 if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost') && window.top===window){
+  // Πρώτη επίσκεψη: ό,τι κατέβηκε πριν αναλάβει ο service worker (γλώσσα, γραμματοσειρές) δεν έχει αποθηκευτεί. Το ξαναζητάμε μέσα από αυτόν, για να ανοίγει η εφαρμογή χωρίς σύνδεση.
+  if(!navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange',()=>setTimeout(()=>{
+    for(const u of new Set(performance.getEntriesByType('resource').map(r=>r.name))) if(u.startsWith(location.origin+'/')&&!/\/sw\.js/.test(u)) fetch(u).catch(()=>{});
+  },2000),{once:true});
   addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
