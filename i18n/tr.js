@@ -241,6 +241,7 @@ joints:{"sho": "Omuz eklemi (glenohumeral)", "elb": "Dirsek eklemi", "wri": "El 
  romPick:"Hareket",
  romNorm:"Normal açıklık (AAOS)",
  romMus:"Çalışan kaslar (ana hareket ettiriciler)",
+ romVar:"herkeste bulunmaz",
  romFrom:"{0}°’den itibaren",
  romPlay:"▶ Oynat",
  romStop:"⏸ Durdur",

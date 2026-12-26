@@ -241,6 +241,7 @@ joints:{"sho": "Articulación del hombro (glenohumeral)", "elb": "Articulación 
  romPick:"Movimiento",
  romNorm:"Rango normal (AAOS)",
  romMus:"Músculos que trabajan (motores principales)",
+ romVar:"no está presente en todas las personas",
  romFrom:"desde {0}°",
  romPlay:"▶ Reproducir",
  romStop:"⏸ Parar",

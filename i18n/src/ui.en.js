@@ -240,6 +240,7 @@ joints:{"sho": "Shoulder joint (glenohumeral)", "elb": "Elbow joint", "wri": "Wr
  romPick:"Movement",
  romNorm:"Normal range (AAOS)",
  romMus:"Muscles at work (prime movers)",
+ romVar:"not present in everyone",
  romFrom:"from {0}°",
  romPlay:"▶ Play",
  romStop:"⏸ Stop",
