@@ -139,6 +139,26 @@ workflows:
           pip3 install --quiet pyjwt cryptography
           python3 store/capacitor/asc-status.py
 
+  # Αλλάζει αμέσως την τιμή του εφάπαξ Pro στο App Store. Μόνο με το OK του Mario.
+  # Changes the lifetime price on the App Store at once. Run only with the owner's OK.
+  asc-iap-price:
+    name: App Store → lifetime price
+    instance_type: mac_mini_m2
+    max_build_duration: 10
+    integrations:
+      app_store_connect: anatomy3d
+    environment:
+      vars:
+        BUNDLE_ID: com.mariostrouthos.anatomy3d
+        PRICE_EUR: "199"
+    triggering:
+      events: []
+    scripts:
+      - name: Price
+        script: |
+          pip3 install --quiet pyjwt cryptography
+          python3 store/capacitor/asc-iap-price.py
+
   # ΥΠΟΒΑΛΛΕΙ την έκδοση και τις πρώτες αγορές για έλεγχο από την Apple. Μόνο με το OK του Mario.
   # SUBMITS the version plus first in-app purchases to App Review. Run only with the owner's OK.
   asc-submit:

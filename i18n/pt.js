@@ -288,7 +288,7 @@ joints:{"sho": "Articulação do ombro (glenoumeral)", "elb": "Articulação do 
  pwAutoY:"{0} por ano. Renova automaticamente; cancele quando quiser na loja.",
  pwAutoM:"{0} por mês. Renova automaticamente; cancele quando quiser na loja.",
  pwY:"1 ano",
- pwM:"1 mês",
+ pwM:"1 mês", pwL:"Vitalício", pwLs:"um único pagamento, sem renovação", pwAutoL:"{0}, um único pagamento. Não renova e não expira.",
  pwPer:"≈ {0} por mês",
  pwPlan:"Escolha um plano",
  pwAll:"Tudo o que o Pro abre",
