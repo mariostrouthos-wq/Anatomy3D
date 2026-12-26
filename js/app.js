@@ -1303,9 +1303,9 @@ const xrOn=()=>{ const sv=MU.geo.groups.map(g=>g.materialIndex); MU.geo.groups.f
 const xrOff=sv=>{ if(sv) MU.geo.groups.forEach((g,i)=>{ if(g.materialIndex===8) g.materialIndex=sv[i]===2?0:sv[i]; }); };
 const nowEl=document.getElementById('now'), nowTxt=document.getElementById('nowTxt');
 const sideTxt=sg=>sg>0?' ('+tx('left')+')':sg<0?' ('+tx('right')+')':'';
-function play(info,sg){ if(typeof romOff==='function') romOff(); setHash('m='+mslug(info)); if(MHID) mhUnhide(info);
+function play(info,sg){ const lm=document.getElementById('lyMus'); if(!lm.checked) lm.click(); if(typeof romOff==='function') romOff(); setHash('m='+mslug(info)); if(MHID) mhUnhide(info);
   nowEl.hidden=false; document.getElementById('nowAgain').hidden=false; orgUnpick(); if(typeof nervCur!=='undefined'&&nervCur) nervClear(); nowEl.dataset.idx=MUSC.indexOf(info); nowEl.dataset.sg=sg;
-  nowTxt.innerHTML=`<b>${info.nm}</b>${enSpan(info)}${sideTxt(sg)} · ${info.actT}${info.roots.length?' · '+rng(info.roots):''} · ${info.nerveT}${oiHtml(info)}${bldHtml(info)}${info.sch&&!info.real?` · <i>${tx('schem')}</i>`:''}`; if(playTend) nowTxt.innerHTML=`<b class="tn">${tendName(info,playTend)}</b> · ${tx('belongsL')}: `+nowTxt.innerHTML; nowTxt.insertAdjacentHTML('beforeend',mlayChips(info)+romChips(info)+stChips(stFor('m',info))+clxHtml(info)); clxLate(info); mhNowBtns(info); showAttach(info,sg); if(voiceOn&&!LN) say(playTend?[clean(tendName(info,playTend))+'.',tx('belongsU')+':'].concat(musText(info)):musText(info));
+  nowTxt.innerHTML=`<b>${info.nm}</b>${enSpan(info)}${sideTxt(sg)}<span class="cx-act"> · ${info.actT}</span>${info.roots.length?`<span class="cx-roots"> · ${rng(info.roots)}</span>`:''}<span class="cx-nerve"> · ${info.nerveT}</span><span class="cx-oi">${oiHtml(info)}</span><span class="cx-bld">${bldHtml(info)}</span>${info.sch&&!info.real?` · <i>${tx('schem')}</i>`:''}`; if(playTend) nowTxt.innerHTML=`<b class="tn">${tendName(info,playTend)}</b> · ${tx('belongsL')}: `+nowTxt.innerHTML; nowTxt.insertAdjacentHTML('beforeend',mlayChips(info)+romChips(info)+stChips(stFor('m',info))+clxHtml(info)); clxLate(info); mhNowBtns(info); showAttach(info,sg); if(voiceOn&&!LN) say(playTend?[clean(tendName(info,playTend))+'.',tx('belongsU')+':'].concat(musText(info)):musText(info));
   const fr=ANIM[info.anim];
   if(PLAY) endPlay(); holdClear();
   if(!fr){ nowTxt.innerHTML+=` · <i>${tx('noAnim')}</i>`; return; }
@@ -2231,7 +2231,7 @@ const ROMRK=R=>R.key==='neck_rot'?'G':R.j==='sg'||/^kn_[ie]r$/.test(R.key)?'N':/
 function romChips(info){ const J=tx('romJ'), M=tx('romM'), out=[]; const src=new Set();
   ROMS.forEach(r=>{ const R=ROMBY[r[0]]; let from=null; R.list.forEach(x=>{ if(x.infos.includes(info)&&(from==null||x.from<from)) from=x.from; }); if(from==null) return;
     src.add(ROMREF(R)); const rngTxt=R.m==='extf'?R.max+'° → 0°':from+'–'+R.max+'°'; out.push(`<button type="button" class="romc" data-k="${R.key}">${esc(J[R.j]+': '+M[R.m])} <b>${rngTxt}</b></button>`); });
-  return out.length?`<div class="romm"><span class="lbl">📐 ${esc(tx('romMusH').replace('AAOS',[...src].join(', ')))}</span>${out.join('')}</div>`:''; }
+  return out.length?`<div class="romm cx-rom"><span class="lbl">📐 ${esc(tx('romMusH').replace('AAOS',[...src].join(', ')))}</span>${out.join('')}</div>`:''; }
 /* ================= 11ζ2. Αρθροκινηματική: κύλιση και ολίσθηση των αρθρικών επιφανειών, θέσεις ανάπαυσης και κλειδώματος, θυλακικό πρότυπο ================= */
 // Πηγές: Neumann (Kinesiology of the Musculoskeletal System), Kaltenborn (κανόνας κυρτού–κοίλου), Magee (θέσεις, θυλακικά πρότυπα).
 // [κινούμενη επιφάνεια, σταθερή, 1 = κινείται η κυρτή (αντίθετες κατευθύνσεις) / 0 = κινείται η κοίλη (ίδια κατεύθυνση), κύλιση, ολίσθηση]
@@ -3882,7 +3882,7 @@ document.getElementById('mhAll').onclick=mhClear;
 const layerOf=info=>computeLayers().info.get(info)||1;
 const sideParts=(info,sg)=>info.parts.filter(p=>!sg||p.sg===sg||p.sg===0);
 function mlayChips(info){ const l=layerOf(info), c=compOf(info);
-  return ` · <span class="mlay">${tx('mhLay')}: ${tx('mhL'+l)}</span>`+(c?`<button type="button" class="cmpc" data-c="${c}">${tx('cmpL')}: ${esc(tx('comp')[c][0])}</button>`:''); }
+  return `<span class="cx-lay"> · <span class="mlay">${tx('mhLay')}: ${tx('mhL'+l)}</span>`+(c?`<button type="button" class="cmpc" data-c="${c}">${tx('cmpL')}: ${esc(tx('comp')[c][0])}</button>`:'')+'</span>'; }
 function mhNowBtns(info){ nowHide.hidden=false; nowDig.hidden=layerOf(info)<2&&!info.parts.some(p=>MHID.has(p)); }
 new MutationObserver(()=>{ if(+nowEl.dataset.idx<0||nowEl.hidden){ nowHide.hidden=true; nowDig.hidden=true; } }).observe(nowEl,{attributes:true,attributeFilter:['data-idx','hidden']});
 // ποιοι μύες σκεπάζουν έναν μυ: ακτίνες από τις κορυφές του προς τα έξω (κατά την κάθετο), ως 10 cm
@@ -4285,7 +4285,7 @@ const PR0=renderer.getPixelRatio(), PRL=[1,0.8,0.66]; let prLvl=0, prLvlT=0, prN
 function prSet(p){ if(Math.abs(p-prNow)<0.01) return; prNow=p; renderer.setPixelRatio(p); }
 const LODS=[]; let lodOn=false;
 function lodSet(on){ on=!!on&&LODS.length>0; if(on===lodOn) return; lodOn=on; for(const L of LODS){ L.rg.index=on?L.lod:L.full; L.rg.userData.lodOn=on; } }
-function lodStart(){ if(LODS.length||typeof Worker==='undefined') return; let w; try{ w=new Worker('js/lodw.js?v=143'); }catch(e){ return; }
+function lodStart(){ if(LODS.length||typeof Worker==='undefined') return; let w; try{ w=new Worker('js/lodw.js?v=145'); }catch(e){ return; }
   const f32=a=>a&&a.array instanceof Float32Array&&a.itemSize===3&&!a.isInterleavedBufferAttribute;
   if(!f32(BN.geo.attributes.position)||!f32(MU.geo.attributes.position)) { w.terminate(); return; }
   const U=a=>a instanceof Uint32Array?a:Uint32Array.from(a), mg=new Uint32Array(MU.info.length*2); MU.info.forEach((g,i)=>{ mg[2*i]=g.i0; mg[2*i+1]=g.in; });
@@ -4840,14 +4840,48 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
     if(!tall) dNo=''; if(tall&&!dFull&&dNo!==hk()){ dh(true); dAuto=true; } else if(!tall&&dAuto){ dAuto=false; if(!/^#sheet/.test(location.hash)) dh(false); }
     ancGo(); }).observe(det,{childList:true});
 
+  // ---- «Η εφαρμογή μου»: τι φαίνεται και με ποια σειρά (v3dMy, μένει στη συσκευή) ----
+  // h: κρυμμένα κλειδιά · x: όσα είναι κλειστά από την αρχή και τα άνοιξε ο χρήστης · f: τα πρώτα εργαλεία της Αρχικής ανά ρόλο
+  // t: τα κουμπιά της κάτω μπάρας · ly: στρώματα στο ξεκίνημα · p: «Απλή», ώσπου να αλλάξει κάτι με το χέρι
+  // Κρύβονται μόνο οι δρόμοι προς ένα εργαλείο: η αναζήτηση, τα «Περισσότερα», οι πηγές, οι προειδοποιήσεις και το Pro μένουν πάντα.
+  const TABDEF=['maps','prac','rhb'], TABMAX=3, FMAX=8;
+  const TOOLG=[['learn',['root','mus','bones','rom','maps','ref','lib','listen']],['prac',['prac','mcase','osce']],['clin',['prob','test','rhb','sheet','appr','loc','ask']],['view',['fav','lay','sec','vw','pat']]];
+  const TOOLS=TOOLG.flatMap(g=>g[1]), TOOLX=['case','les'], ANYT=new Set([...TOOLS,...TOOLX]);   // case, les: μόνο για την Αρχική και την κάτω μπάρα
+  const PARTS={ rail:'#pkRail',rBone:'#pkRail>[data-pkm=bone]',rNerve:'#pkRail>[data-pkm=nerve]',rLig:'#pkRail>[data-pkm=lig]',rMore:'#pkMore',
+    views:'.vbs [data-view]',voice:'#voiceBtn',spin:'#spinBtn',sex:'#sexBtn',det:'#detBtn',ob:'#obBtn',fb:'#fbBtn',hint:'.viewer>.hint',intro:'.top p,.top .legend',secs:'.wrap>.sec',
+    nBone:'#nowBone',nHide:'#nowHide,#nowDig',nAgain:'#nowAgain',nLink:'#nowLink',
+    cEn:'#nowTxt .en',cAct:'#nowTxt .cx-act',cRoots:'#nowTxt .cx-roots',cNerve:'#nowTxt .cx-nerve',cOi:'#nowTxt .cx-oi',cBld:'#nowTxt .cx-bld',cLay:'#nowTxt .cx-lay',cRom:'#nowTxt .cx-rom',cSt:'#nowTxt .st-c',cClx:'#nowTxt .clx',
+    root:'#rootBtn',rom:'#romBtn',prac:'#lesBtn',maps:'#prnBtn',rhb:'#rhbBtn',ref:'#refBtn',ask:'#askBtn',fav:'#favBtn',lay:'#layers:not([open])',listen:'#listen:not([open])',hDay:'',hCont:'',hFav:'' };
+  const MYOFF=new Set(['hFav']), MYLY=['lySkin','lyMus','lyTend','lyBone','lyLig','lyNerve','lyPN','lyPath','lyLab'];
+  const myRead=t=>{ let o={}; try{ o=JSON.parse(t||'{}'); }catch(e){} o=o&&typeof o==='object'&&!Array.isArray(o)?o:{}; const A=(v,ok)=>[...new Set(Array.isArray(v)?v:[])].filter(ok), O=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{}, key=k=>k in PARTS||ANYT.has(k);
+    const f={}, ly={}; Object.entries(O(o.f)).forEach(([r,l])=>{ if(Array.isArray(l)) f[r]=A(l,k=>ANYT.has(k)).slice(0,FMAX); }); Object.entries(O(o.ly)).forEach(([k,v])=>{ if(MYLY.includes(k)) ly[k]=v?1:0; });
+    return {h:A(o.h,key),x:A(o.x,k=>MYOFF.has(k)),f,t:Array.isArray(o.t)?A(o.t,k=>ANYT.has(k)).slice(0,TABMAX):null,ly,p:o.p==='simple'?'simple':''}; };
+  let MY=myRead(LS.get('v3dMy'));
+  const shown=k=>MYOFF.has(k)?MY.x.includes(k):!MY.h.includes(k);
+  const myTabs=()=>MY.t||TABDEF;
+  const myCss=document.createElement('style'); myCss.id='myCss'; document.head.appendChild(myCss);
+  function myPaint(){ const L=MY.h.map(k=>PARTS[k]).filter(Boolean); myCss.textContent=L.length?L.join(',')+'{display:none!important}':'';
+    if(!shown('rail')&&PKF!==PKDEF||{bone:'rBone',nerve:'rNerve',lig:'rLig'}[PKF]&&!shown({bone:'rBone',nerve:'rNerve',lig:'rLig'}[PKF])||PKMORE.includes(PKF)&&!shown('rMore')) pkMode(PKDEF,true); setTimeout(resize,40); }
+  const myDirty=()=>!!(MY.h.length||MY.x.length||MY.t||Object.keys(MY.f).length||Object.keys(MY.ly).length);
+  const mySave=()=>{ LS.set('v3dMy',myDirty()?JSON.stringify(MY):''); myPaint(); tabDraw(); };
+  myPaint();
+  // τα στρώματα που διάλεξε ο χρήστης, όταν δεν ανοίγει σύνδεσμος που δείχνει κάτι συγκεκριμένο
+  const myLayers=()=>MYLY.forEach(id=>{ const el=$(id), v=MY.ly[id]!=null?!!MY.ly[id]:el.defaultChecked; if(el.checked!==v) el.click(); });
+  if(Object.keys(MY.ly).length&&(!window.__deep||byId[window.__deep.slice(1)])&&!/[?&](pat|shot)=/.test(location.search)) myLayers();
+
   // ---- μπάρα κάτω ----
-  const exitAll=keep=>{ if(window.refOff&&keep!=='ref') window.refOff(); if(window.clnOff) window.clnOff(); if(PRN&&keep!=='maps') prnExit(); if(LES&&keep!=='prac') lesExit(); if(RHB&&keep!=='rhb') rhbExit(); if(ROM&&keep!=='rom') romExit(); };
-  const TABS=[['view','🧍'],['maps','🗺️'],['prac','🩺'],['rhb','🏋️'],['more','☰']];
+  let tabLast=''; const exitAll=keep=>{ tabLast=''; if(window.refOff&&keep!=='ref') window.refOff(); if(window.clnOff) window.clnOff(); if(PRN&&keep!=='maps') prnExit(); if(LES&&keep!=='prac') lesExit(); if(RHB&&keep!=='rhb') rhbExit(); if(ROM&&keep!=='rom') romExit(); };
   const tabBar=$('tabBar');
-  tabBar.innerHTML=TABS.map(([k,i])=>`<button type="button" id="tb${k[0].toUpperCase()+k.slice(1)}" data-k="${k}"><span class="ti" aria-hidden="true">${i}</span><span class="tl">${esc(tx('tb_'+k))}</span></button>`).join('');
+const TABI={view:'🧍',maps:'🗺️',prac:'🩺',rhb:'🏋️',more:'☰'};
+  // στενά κουμπιά: τα δικά της ονόματα η μπάρα, σύντομα ονόματα (my.s) για όσα βάζει ο χρήστης
+  const shortNmT=k=>TABI[k]?tx('tb_'+k):k==='ask'?$('askBtn').textContent.replace(/^[^\p{L}]+/u,'').trim():((tx('my')||{}).sn||{})[k]||k;
+  function tabDraw(){ const L=['view',...myTabs(),'more']; tabBar.style.gridTemplateColumns=`repeat(${L.length},minmax(0,1fr))`;
+    tabBar.innerHTML=L.map(k=>`<button type="button" id="tb${k[0].toUpperCase()+k.slice(1)}" data-k="${k}"><span class="ti" aria-hidden="true">${TABI[k]||toolInfo(k)[0]}</span><span class="tl">${esc(shortNmT(k))}</span></button>`).join(''); tabSync(); requestAnimationFrame(tabFit); }
   function tabGo(k){ document.querySelectorAll('dialog[open]').forEach(d=>d.close()); ['layers','listen'].forEach(id=>{ const d=$(id); if(d.open) d.open=false; });
     if(k==='more'){ moreOpen(); return; }
     if(k==='view'){ if(detOn()) detSet(false); else { exitAll(); detSet(false); } tabSync(); return; }
+    if(!TABI[k]){ if(tabLast===k&&detOn()){ detSet(false); tabSync(); return; } homeDo(k); tabLast=k; tabSync(); return; }
+    if(tabLast) exitAll(); // άλλο εργαλείο της μπάρας είναι ανοιχτό: κλείσε το πρώτα
     const on=k==='maps'?PRN:k==='prac'?LES:RHB;
     if(on){ detSet(!detOn()); tabSync(); return; }
     exitAll(k); (k==='maps'?prnBtn:k==='prac'?lesBtn:rhbBtn).click(); detSet(true); tabSync(); }
@@ -4855,7 +4889,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   // μεγάλες λέξεις (π.χ. «Αποκατάσταση») μικραίνουν όσο χρειάζεται για να χωρέσουν ολόκληρες
   const tabFit=()=>{ if(!mob()) return; tabBar.querySelectorAll('.tl').forEach(t=>{ t.style.fontSize=''; const w=t.clientWidth, sw=t.scrollWidth; if(sw>w){ const f=parseFloat(getComputedStyle(t).fontSize); t.style.fontSize=Math.max(8,Math.floor(f*w/sw*0.96*10)/10)+'px'; } }); };
   addEventListener('resize',()=>requestAnimationFrame(tabFit)); setTimeout(tabFit,0); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(tabFit);
-  function tabSync(){ const k=$('moreDlg').open?'more':PRN?'maps':LES?'prac':RHB?'rhb':'view'; tabBar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.k===k)); }
+  function tabSync(){ const has=k=>myTabs().includes(k), k=$('moreDlg').open?'more':tabLast&&has(tabLast)&&(detOn()||body.classList.contains('mdet'))?tabLast:PRN&&has('maps')?'maps':LES&&has('prac')?'prac':RHB&&has('rhb')?'rhb':'view'; tabBar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.k===k)); }
   [lesBtn,prnBtn,rhbBtn].forEach(b=>new MutationObserver(tabSync).observe(b,{attributes:true,attributeFilter:['aria-pressed']}));
   window.tabSync=tabSync;
 
@@ -4872,7 +4906,12 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   const clnT=()=>window.clnUi&&window.clnUi('tl');
   // «Είμαι»: η ίδια επιλογή ρόλου στην Αρχική και πάνω πάνω στα «Περισσότερα»
   const roleBar=()=>{ const CU=window.clnUi, RL=CU&&CU('roles'), role=LS.get('v3dRole'); return RL?`<div class="hmr" role="group" aria-label="${esc(CU('role'))}"><span>${esc(CU('role'))}:</span>${Object.keys(HROLE).map(k=>`<button type="button" data-role="${k}" aria-pressed="${role===k}">${esc(RL[k])}</button>`).join('')}</div>`:''; };
-  const roleSet=k=>LS.set('v3dRole',LS.get('v3dRole')===k?'':k);
+  const roleSet=k=>{ LS.set('v3dRole',LS.get('v3dRole')===k?'':k); if(MY.p==='simple'){ MY=mySimple(); mySave(); } };
+  // κάθε εργαλείο: [εικονίδιο, όνομα, μία γραμμή]
+  function toolInfo(k){ const F=tx('obF')||{}, X={ref:['📖',window.refLabel?window.refLabel():tx('my').sn.ref],lib:['📚',tx('mrLib')],listen:['🎧',tx('mrListen')],fav:['⭐',tx('mrFav')],lay:['🧱',tx('mrLay')],sec:['✂️',tx('secTile')],vw:['📸',tx('vwH')],pat:['👤',tx('pat').h],case:F.case,les:F.les};
+    return X[k]||homeTx()[k]||[{prob:'🩹',sheet:'📄',mcase:'📋',osce:'⏱',appr:window.icoScalpel||'🔪',test:'🧪'}[k]||'•',shortNmT(k),'']; }
+  // τα πρώτα εργαλεία: όσα έβαλε ο χρήστης, αλλιώς του ρόλου του
+  const myRole=()=>LS.get('v3dRole')||'any', myOwn=()=>MY.f[myRole()], myFirst=()=>(myOwn()||HROLE[LS.get('v3dRole')]||[]).filter(k=>shown(k));
   const CLNK=['prob','sheet','mcase','osce','appr'];
   // γραμμή Pro στην Αρχική και στα «Περισσότερα»: τι ανοίγει, ή ότι λήγει / έληξε (ιστοσελίδα, χωρίς αυτόματη ανανέωση)
   const proRow=()=>{ const x=WEB&&WEB.exp(); if(isPro()&&!(x&&x.soon)) return ''; const t=x?tx(x.end?'pxEnd':'pxSoon',x.d):'';
@@ -4883,14 +4922,14 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   function moreOpen(){ const v=[...document.querySelectorAll('.vbs [data-view]')], th=LS.get('v3dTheme')||'auto', fs=LS.get('v3dFs')||'m';
     if(!clnT()&&window.clnLoad) window.clnLoad().then(()=>{ if(moreDlg.open) moreOpen(); }).catch(()=>{});
     // με ρόλο: πρώτα τα δικά του εργαλεία, και στην «κλινική» μόνο όσα δεν φάνηκαν ήδη
-    const mine=clnT()&&HROLE[LS.get('v3dRole')]||[], HM=mine.length?homeTx():{}, rest=CLNK.filter(k=>!mine.includes(k));
+    const mine=clnT()?myFirst():[], rest=CLNK.filter(k=>!mine.includes(k)&&shown(k)), T=(k,...a)=>shown(k)&&!mine.includes(k)?tile(k,...a):'', my=tx('my');
     moreW.innerHTML=`<h2 id="moreT" tabindex="-1" autofocus>${esc(tx('tb_more'))}</h2>${roleBar()}${proRow()}
-    <div class="mrg">${tile('home','🏠',tx('mrHome'))}${tile('fav','⭐',tx('mrFav'))}</div>
-    ${mine.length?`<h3>${esc(window.clnUi('forYou'))}</h3><div class="mrg">${mine.map(k=>tile('r:'+k,HM[k][0],HM[k][1])).join('')}</div>`:''}
+    <div class="mrg">${tile('home','🏠',tx('mrHome'))}${T('fav','⭐',tx('mrFav'))}${tile('my','🎛️',my.t)}</div>
+    ${mine.length?`<h3>${esc(window.clnUi('forYou'))}</h3><div class="mrg">${mine.map(k=>tile('r:'+k,toolInfo(k)[0],toolInfo(k)[1])).join('')}</div>`:''}
     ${clnT()&&rest.length?`<h3>${esc((tx('hmG')||{}).clin||'')}</h3><div class="mrg">${rest.map(k=>tile(k,clnT()[k][0],clnT()[k][1])).join('')}</div>`:''}
-    <h3>${esc((tx('hmG')||{}).learn||tx('mrTools'))}</h3><div class="mrg">${tile('bones','🦴',tx('mrBones'))}${mine.includes('rom')?'':tile('rom','📐',tx('mrRom'),!!ROM)}${tile('ref','📖',window.refLabel?window.refLabel():'📖')}${tile('lib','📚',tx('mrLib'))}${tile('ask','🤖',tx('askT'))}${tile('listen','🎧',tx('mrListen'))}${window.progShow?tile('prog','💪',window.progLabel?window.progLabel():'💪'):''}${tile('src','📑',window.srcLabel?window.srcLabel():'Sources')}</div>
+    <h3>${esc((tx('hmG')||{}).learn||tx('mrTools'))}</h3><div class="mrg">${T('bones','🦴',tx('mrBones'))}${T('rom','📐',tx('mrRom'),!!ROM)}${T('ref','📖',window.refLabel?window.refLabel():'📖')}${T('lib','📚',tx('mrLib'))}${T('ask','🤖',tx('askT'))}${T('listen','🎧',tx('mrListen'))}${window.progShow?tile('prog','💪',window.progLabel?window.progLabel():'💪'):''}${tile('src','📑',window.srcLabel?window.srcLabel():'Sources')}</div>
     <h3>${esc(tx('mrView'))}</h3><div class="mrc">${v.map((b,i)=>`<button type="button" data-v="${i}">${esc(b.textContent)}</button>`).join('')}</div>${posSeg('mrpos')}
-    <div class="mrg">${tile('lay','🧱',tx('mrLay'))}${tile('sec','✂️',tx('secTile'),secMode.value!=='off')}${tile('vw','📸',tx('vwH'))}${tile('pat','👤',tx('pat').h)}${tile('spin','🔄',$('spinBtn').textContent,$('spinBtn').getAttribute('aria-pressed')==='true')}${tile('sex','🚻',$('sexBtn').textContent)}${tile('voice','🔊',$('voiceBtn').textContent.replace(/^\S+\s/,''),$('voiceBtn').getAttribute('aria-pressed')==='true')}${tile('ui','👁',tx('uiHide'))}${mob()?'':tile('fs','⛶',tx('fsOn'))}</div>
+    <div class="mrg">${T('lay','🧱',tx('mrLay'))}${T('sec','✂️',tx('secTile'),secMode.value!=='off')}${T('vw','📸',tx('vwH'))}${T('pat','👤',tx('pat').h)}${tile('spin','🔄',$('spinBtn').textContent,$('spinBtn').getAttribute('aria-pressed')==='true')}${tile('sex','🚻',$('sexBtn').textContent)}${tile('voice','🔊',$('voiceBtn').textContent.replace(/^\S+\s/,''),$('voiceBtn').getAttribute('aria-pressed')==='true')}${tile('ui','👁',tx('uiHide'))}${mob()?'':tile('fs','⛶',tx('fsOn'))}</div>
     <h3>${esc(tx('mrSet'))}</h3>
     <div class="seg mrl"><span>🌐 ${esc(tx('mrLang'))}</span><select id="mrLang">${$('langSel').innerHTML}</select></div>
     <div class="seg" id="mrTh"><span>🌓 ${esc(tx('mrTheme'))}</span>${['auto','light','dark'].map(k=>`<button type="button" data-th="${k}" aria-pressed="${th===k}">${esc(tx('th_'+k))}</button>`).join('')}</div>
@@ -4898,6 +4937,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
     <div class="mrg">${isPro()?tile('pro','💎',tx('mrPro')):''}${tile('share','📣',tx('shApp'))}${tile('guide','❓',tx('obT'))}${tile('tour','▶',tx('obTour'))}${tile('fb','💬',tx('mrFb'))}</div>
     ${!NATIVE&&PRO_CFG.ios?`<a class="iosapp" href="${esc(PRO_CFG.ios)}" target="_blank" rel="noopener">📱 ${esc(iosGet())} · App Store ↗</a>`:''}
     ${FIT_APP.url?`<a class="fitapp" href="${esc(FIT_APP.url)}" target="_blank" rel="noopener">🏃 ${esc(tx('fitApp'))}${FIT_APP.name?` <b>${esc(FIT_APP.name)}</b>`:''} ↗</a>`:''}
+    ${MY.h.length?`<button type="button" class="myn" data-m="my">🎛️ ${esc(tx('my').n.replace('{0}',MY.h.length))} ›</button>`:''}
     <div class="fbbtns"><button type="button" class="vb" data-m="close">${esc(tx('mrClose'))}</button></div>`;
     moreW.querySelector('#mrLang').value=$('langSel').value;
     dlgOpen(moreDlg); tabSync(); }
@@ -4911,11 +4951,12 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
     if(b.dataset.fs){ fsSet(b.dataset.fs); moreW.querySelectorAll('[data-fs]').forEach(x=>x.setAttribute('aria-pressed',x===b)); return; }
     const m=b.dataset.m; if(!m) return; moreDlg.close();
     if(m.startsWith('r:')||CLNK.includes(m)){ homeDo(m.replace('r:','')); return; }
-    ({ vw:()=>{ favOpen(); setTimeout(()=>{ const i=$('vwName'); if(i&&!COARSE) i.focus(); },50); }, pat:()=>patOn(), sec:()=>{ if(secMode.value!=='off') secSet('off'); else { detSet(false); secSet('ax'); const lb=$('lyBone'); if(!lb.checked) lb.click(); } },
+    MOREDO[m](); });
+  const MOREDO={ my:()=>myOpen(), vw:()=>{ favOpen(); setTimeout(()=>{ const i=$('vwName'); if(i&&!COARSE) i.focus(); },50); }, pat:()=>patOn(), sec:()=>{ if(secMode.value!=='off') secSet('off'); else { detSet(false); secSet('ax'); const lb=$('lyBone'); if(!lb.checked) lb.click(); } },
       rom:()=>{ exitAll('rom'); if(ROM) romExit(); else { romShow(romLast); detSet(true); } }, bones:()=>{ exitAll(); bonesMode(); }, ask:()=>$('askBtn').click(), ref:()=>{ exitAll(); window.refShow&&window.refShow(null); }, prog:()=>{ exitAll(); window.progShow&&window.progShow(); detSet(true); }, src:()=>window.srcShow&&window.srcShow(), lib:libOpen, fav:favOpen,
        lay:()=>{ detSet(false); $('layers').open=true; }, pro:()=>paywall(''), share:shareApp, listen:()=>{ detSet(false); $('listen').open=true; }, home:homeOpen,
        spin:()=>$('spinBtn').click(), sex:()=>$('sexBtn').click(), voice:()=>$('voiceBtn').click(), ui:()=>{ detSet(false); f3dUi(false); }, fs:()=>fsBtn.click(),
-       guide:()=>$('obBtn').click(), tour:()=>window.obTour&&window.obTour(), fb:()=>$('fbBtn').click(), close:()=>{} })[m](); });
+       guide:()=>$('obBtn').click(), tour:()=>window.obTour&&window.obTour(), fb:()=>$('fbBtn').click(), close:()=>{} };
 
   // ---- Βιβλιοθήκη: οι κανόνες και οι πίνακες που ζούσαν κάτω από το 3D ----
   const libDlg=$('libDlg'), libB=$('libB'), libToc=$('libToc');
@@ -4983,22 +5024,24 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   const obT=role=>{ const F=role==='neuro'&&tx('obF'); return F?{case:F.case,root:F.root,les:F.les}:{}; };
   const homeTx=()=>Object.assign({},tx('hm')||{},clnT()||{},obT(LS.get('v3dRole')));
   // Περιστατικό της ημέρας: ένα από τα μυοσκελετικά περιστατικά, δωρεάν για όλους (js/clinic.js)
-  const dayRow=()=>{ const d=window.clnDay&&window.clnDay(); if(!d) return ''; return `<button type="button" class="hmd${d.done?' ok':''}" data-day="${esc(d.id)}"><span class="oi" aria-hidden="true">${d.done?'✅':'📅'}</span><span><small>${esc(tx('dyT'))}</small><b>${esc(d.t)}</b><small>${esc([d.done?tx('dyDone'):isPro()?'':tx('dyS'),d.n>1?'🔥 '+tx('dyRow',d.n):''].filter(Boolean).join(' · '))}</small></span></button>`; };
+  const dayRow=()=>{ if(!shown('hDay')||!shown('mcase')) return ''; const d=window.clnDay&&window.clnDay(); if(!d) return ''; return `<button type="button" class="hmd${d.done?' ok':''}" data-day="${esc(d.id)}"><span class="oi" aria-hidden="true">${d.done?'✅':'📅'}</span><span><small>${esc(tx('dyT'))}</small><b>${esc(d.t)}</b><small>${esc([d.done?tx('dyDone'):isPro()?'':tx('dyS'),d.n>1?'🔥 '+tx('dyRow',d.n):''].filter(Boolean).join(' · '))}</small></span></button>`; };
   function homeOpen(){ homeW.classList.remove('w1'); const HM=homeTx(), CU=k=>window.clnUi&&window.clnUi(k), last=REC.find(x=>x.h!==location.hash.slice(1))||REC[0];
     if(!clnT()&&window.clnLoad) window.clnLoad().then(()=>{ if(homeDlg.open) homeOpen(); }).catch(()=>{});
-    const role=LS.get('v3dRole'), RL=CU('roles'), t=k=>`<button type="button" class="hmt" data-a="${k}"><span class="oi" aria-hidden="true">${HM[k][0]}</span><b>${esc(HM[k][1])}</b><span>${esc(HM[k][2])}</span></button>`;
-    const grid=ks=>`<div class="hmg">${ks.filter(k=>HM[k]).map(t).join('')}</div>`, mine=RL&&HROLE[role], top=HTOP[role]||'prob', TP=top==='prob'?['🩹',...(CU('hmProb')||[])]:HM[top];
-    const all=HMG.map(([g,ks])=>`<h3 class="hmh">${esc((tx('hmG')||{})[g]||g)}</h3>${grid(ks)}`).join('');
+    const role=LS.get('v3dRole'), RL=CU('roles'), t=k=>{ const I=toolInfo(k); return `<button type="button" class="hmt" data-a="${k}"><span class="oi" aria-hidden="true">${I[0]}</span><b>${esc(I[1])}</b><span>${esc(I[2]||'')}</span></button>`; };
+    const grid=ks=>`<div class="hmg">${ks.filter(k=>(HM[k]||own&&own.includes(k))&&shown(k)).map(t).join('')}</div>`, own=myOwn(), mine=RL&&(own||HROLE[role])&&myFirst(), top=own?mine&&mine[0]:shown(HTOP[role]||'prob')?HTOP[role]||'prob':'', TP=top==='prob'?['🩹',...(CU('hmProb')||[])]:top&&toolInfo(top);
+    const all=HMG.filter(([g,ks])=>ks.some(k=>HM[k]&&shown(k))).map(([g,ks])=>`<h3 class="hmh">${esc((tx('hmG')||{})[g]||g)}</h3>${grid(ks)}`).join('');
     homeW.innerHTML=`<h2 id="homeT" tabindex="-1" autofocus>${esc(tx('hmT'))}</h2>${RL?roleBar():`<p class="fbi">${esc(tx('hmSub'))}</p>`}
-    ${last?`<button type="button" class="hmc" data-h="${esc(last.h)}">↩ ${esc(tx('hmCont',last.l))}</button>`:''}
+    ${last&&shown('hCont')?`<button type="button" class="hmc" data-h="${esc(last.h)}">↩ ${esc(tx('hmCont',last.l))}</button>`:''}
     ${(x=>x&&WEB&&WEB.exp()?x:'')(proRow())}${dayRow()}
-    ${RL?`<button type="button" class="hmp" data-a="${top}"><span class="oi" aria-hidden="true">${TP[0]}</span><span><b>${esc(TP[1])}</b><small>${esc(TP[2])}</small></span></button>`:''}
-    ${mine?`<h3 class="hmh">${esc(CU('forYou'))}</h3>${grid(mine.filter(k=>k!==top))}<details class="hma"><summary>${esc(CU('everything'))}</summary>${all}</details>`:all}
+    ${RL&&top?`<button type="button" class="hmp" data-a="${top}"><span class="oi" aria-hidden="true">${TP[0]}</span><span><b>${esc(TP[1])}</b><small>${esc(TP[2])}</small></span></button>`:''}
+    ${shown('hFav')&&(FAV.length||VWS.length)?`<h3 class="hmh">${esc(tx('my').hFav)}</h3><div class="fvl">${FAV.slice(0,6).map(x=>row(x,0)).join('')}${VWS.slice(0,3).map((x,i)=>`<div class="fvi"><button type="button" class="go" data-vw="${i}">📸 ${esc(x.n)}</button></div>`).join('')}</div>`:''}
+    ${mine?`${mine.some(k=>k!==top)?`<h3 class="hmh">${esc(CU('forYou'))}</h3>${grid(mine.filter(k=>k!==top))}`:''}<details class="hma"><summary>${esc(CU('everything'))}</summary>${all}</details>`:all}
     ${WEB&&WEB.exp()?'':proRow()}
+    <button type="button" class="myn" data-my="1">🎛️ <b>${esc(tx('my').t)}</b><small>${esc(tx('my').hs)}</small><i aria-hidden="true">›</i></button>
     <label class="hmf"><input type="checkbox" id="hmShow"${LS.get('v3dHome')==='0'?'':' checked'}> ${esc(tx('hmShow'))}</label>
     <div class="fbbtns"><button type="button" class="vb" data-x="1">${esc(tx('mrClose'))}</button></div>`; dlgOpen(homeDlg); }
   homeW.addEventListener('change',e=>{ if(e.target.id==='hmShow') LS.set('v3dHome',e.target.checked?'1':'0'); });
-  homeW.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.x){ homeDlg.close(); return; } if(b.dataset.h){ go(b.dataset.h); return; }
+  homeW.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.x){ homeDlg.close(); return; } if(b.dataset.my){ myOpen(); return; } if(b.dataset.vw!=null){ vwClick(b); homeDlg.close(); return; } if(b.dataset.h){ go(b.dataset.h); return; }
     if(b.dataset.px){ paywall(''); return; } if(b.dataset.day){ go('mcase='+b.dataset.day); return; }
     if(b.dataset.w1!=null){ firstAct(b.dataset.w1); return; }
     if(b.dataset.role){ roleSet(b.dataset.role); homeOpen(); return; }
@@ -5006,9 +5049,65 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   // ανοίγει ένα εργαλείο της Αρχικής
   function homeDo(a){
     if(CLNK.includes(a)){ exitAll(); window.clnShow(a,null); detSet(true); return; }
-    ({ test:()=>{ exitAll('prac'); stShow(); detSet(true); }, root:()=>$('rootBtn').click(), mus:()=>setTimeout(()=>{ srIn.focus(); },80), bones:()=>{ exitAll(); bonesMode(); }, rom:()=>{ exitAll('rom'); romShow(romLast); detSet(true); },
-       case:()=>{ exitAll('prac'); caseShow(); detSet(true); }, les:()=>{ exitAll('prac'); lesApply(lesLast); detSet(true); }, prac:()=>tabGo('prac'), loc:()=>{ exitAll('prac'); locShow(); detSet(true); }, maps:()=>tabGo('maps'), rhb:()=>tabGo('rhb'), ask:()=>$('askBtn').click() })[a](); }
+    const HOMEDO={ test:()=>{ exitAll('prac'); stShow(); detSet(true); }, root:()=>$('rootBtn').click(), mus:()=>setTimeout(()=>{ srIn.focus(); },80), bones:()=>{ exitAll(); bonesMode(); }, rom:()=>{ exitAll('rom'); romShow(romLast); detSet(true); },
+       case:()=>{ exitAll('prac'); caseShow(); detSet(true); }, les:()=>{ exitAll('prac'); lesApply(lesLast); detSet(true); }, prac:()=>tabGo('prac'), loc:()=>{ exitAll('prac'); locShow(); detSet(true); }, maps:()=>tabGo('maps'), rhb:()=>tabGo('rhb'), ask:()=>$('askBtn').click() }; (HOMEDO[a]||MOREDO[a])(); }
   window.homeOpen=homeOpen;
+  // ---- Οθόνη «Η εφαρμογή μου» ----
+  const myDlg=document.createElement('dialog'), myW=document.createElement('div'); myDlg.id='myDlg'; myDlg.className='fbd mored myd'; myDlg.setAttribute('aria-labelledby','myT'); myW.className='mw'; myDlg.appendChild(myW); body.appendChild(myDlg);
+  myDlg.addEventListener('click',e=>{ if(e.target===myDlg) myDlg.close(); });
+  let myUndo='', myOpenS=null;
+  const txtOf=id=>$(id).textContent.replace(/^[^\p{L}]+/u,'').trim();
+  function myDraw(){ const M=tx('my'), first=myOwn()||HROLE[LS.get('v3dRole')]||[], P=k=>pkT(k);
+    if(!myOpenS) myOpenS=new Set([mob()?'t':'f']);
+    const sw=(k,i,t)=>`<label class="mys"><span aria-hidden="true">${i}</span><span>${esc(t)}</span><input type="checkbox" role="switch" data-sw="${k}"${shown(k)?' checked':''}></label>`;
+    const sec=(id,i,t,s,h)=>`<details class="myx" data-s="${id}"${myOpenS.has(id)?' open':''}><summary><span aria-hidden="true">${i}</span><b>${esc(t)}</b></summary>${s?`<p class="fbi">${esc(s)}</p>`:''}${h}</details>`;
+    // λίστα με σειρά: πιο πάνω, βγάλε, πρόσθεσε
+    const pick=(id,L,max)=>`<ol class="myl">${L.map((k,i)=>{ const I=toolInfo(k); return `<li><span class="oi" aria-hidden="true">${I[0]}</span><span>${esc(I[1])}</span><button type="button" class="vb ico" data-up="${id}:${k}"${i?'':' disabled'} aria-label="${esc(M.up+': '+I[1])}" title="${esc(M.up)}">↑</button><button type="button" class="vb ico" data-rm="${id}:${k}" aria-label="${esc(M.rm+': '+I[1])}" title="${esc(M.rm)}">✕</button></li>`; }).join('')}</ol>`
+      +(L.length<max?`<p class="myh">${esc(M.add)}</p><div class="myc">${[...ANYT].filter(k=>!L.includes(k)).map(k=>`<button type="button" data-add="${id}:${k}">${toolInfo(k)[0]} ${esc(id==='t'?shortNmT(k):toolInfo(k)[1])}</button>`).join('')}</div>`:'');
+    const tools=TOOLG.map(([g,ks])=>`<h3 class="hmh">${esc(g==='view'?tx('mrView'):(tx('hmG')||{})[g])}</h3>${ks.map(k=>sw(k,toolInfo(k)[0],toolInfo(k)[1])).join('')}`).join('');
+    const lay=MYLY.map(id=>`<label class="mys"><span aria-hidden="true"></span><span>${esc($(id).parentElement.textContent.trim())}</span><input type="checkbox" role="switch" data-ly="${id}"${(MY.ly[id]!=null?MY.ly[id]:$(id).defaultChecked)?' checked':''}></label>`).join('');
+    const rail=sw('rail','👆',P('h'))+(shown('rail')?[['rBone','bone'],['rNerve','nerve'],['rLig','lig']].map(([k,p])=>sw(k,PKI[p],P('h')+': '+P(p))).join('')+sw('rMore','➕',P('h')+': '+P('more')):'');
+    const scr=rail+(mob()?'':sw('views','🧍',M.views)+sw('voice','🔊',M.voice)+sw('spin','🔄',txtOf('spinBtn'))+sw('sex','🚻',M.sex)+sw('det','📋',M.det)+sw('ob','❓',tx('obT'))+sw('fb','💬',tx('mrFb'))+sw('intro','📝',M.intro)+sw('hint','🖱️',M.hint)+sw('secs','📚',M.secs));
+    const card=[['cEn','🔤',M.en],['cAct','🏃',M.act],['cRoots','🧬',M.roots],['cNerve','⚡',M.nerve],['cOi','📍',tx('origin')+', '+tx('insertion')],['cBld','🩸',tx('bldL')],['cLay','🧱',M.lay],['cRom','📐',M.rom],['cSt','🧪',tx('stRel')],['cClx','🩺',tx('clxT').replace(/^[^\p{L}]+/u,'')],['nBone','🦴',M.nBone],['nHide','✂️',M.nHide],['nAgain','🔁',txtOf('nowAgain')],['nLink','🔗',tx('linkTip')]].map(a=>sw(...a)).join('');
+    const home=sw('hDay','📅',tx('dyT'))+sw('hCont','↩',M.hCont)+sw('hFav','⭐',M.hFav);
+    const st=myW.scrollTop, st2=myDlg.scrollTop, plain=!myDirty();
+    myW.innerHTML=`<h2 id="myT" tabindex="-1" autofocus>🎛️ ${esc(M.t)}</h2><p class="fbi">${esc(M.s)}</p>
+    <div class="myq"><button type="button" data-q="simple" aria-pressed="${MY.p==='simple'}"><b>${esc(M.simple)}</b><small>${esc(M.simpleS)}</small></button><button type="button" data-q="all" aria-pressed="${plain}"><b>${esc(M.all)}</b><small>${esc(M.allS)}</small></button></div>
+    ${myUndo?`<button type="button" class="vb" data-q="undo">↶ ${esc(M.undo)}</button>`:''}
+    ${roleBar()}
+    ${mob()?sec('t','📱',M.tabs,M.tabsS.replace('{0}',TABMAX),pick('t',myTabs(),TABMAX)):''}
+    ${sec('f','🏠',M.first,M.firstS,pick('f',first,FMAX)+home)}
+    ${sec('o','🧰',M.tools,M.toolsS,tools)}
+    ${sec('l','🧍',M.d3,M.d3S,lay)}
+    ${sec('b','🔘',M.btns,'',scr)}
+    ${sec('c','💪',M.card,'',card)}
+    <p class="fbi">${esc(M.dev)}</p>
+    <div class="fbbtns"><button type="button" class="vb fbgo" data-q="done">${esc(M.done)}</button></div>`;
+    myW.scrollTop=st; myDlg.scrollTop=st2; }
+  function myOpen(){ if(!clnT()&&window.clnLoad) window.clnLoad().then(()=>{ if(myDlg.open) myDraw(); }).catch(()=>{}); if(!myDlg.open){ myUndo=''; myOpenS=null; } myDraw(); dlgOpen(myDlg); myDlg.scrollTop=myW.scrollTop=0; }
+  // «Απλή»: τα τέσσερα πρώτα εργαλεία του ρόλου και τα βασικά, χωρίς τις λεπτομέρειες
+  function mySimple(){ const r=(HROLE[LS.get('v3dRole')]||['mus','root','bones','rhb']).slice(0,4), keep=new Set([...r,'mus','bones','ask','fav','lay']);
+    const t=[...TABDEF,...r,'mus'].filter((k,i,a)=>keep.has(k)&&a.indexOf(k)===i).slice(0,TABMAX);
+    return myRead(JSON.stringify({p:'simple',h:[...TOOLS.filter(k=>!keep.has(k)),'rMore','spin','sex','voice','fb','intro','hint','secs','cEn','cBld','cLay','cRom'],f:{[myRole()]:r},t})); }
+  // σβήσιμο ή άναμμα εργαλείου: ό,τι κρύβεται φεύγει και από την κάτω μπάρα και από τα πρώτα, ό,τι μπαίνει εκεί ξαναφαίνεται
+  function mySet(k,on){ if(MYOFF.has(k)){ MY.x=MY.x.filter(x=>x!==k); if(on) MY.x.push(k); return; } MY.h=MY.h.filter(x=>x!==k); if(on) return; MY.h.push(k);
+    if(ANYT.has(k)){ if(myTabs().includes(k)) MY.t=myTabs().filter(x=>x!==k); Object.keys(MY.f).forEach(r=>{ MY.f[r]=MY.f[r].filter(x=>x!==k); }); } }
+  const myList=(id,fn)=>{ if(id==='t') MY.t=fn([...myTabs()]); else MY.f[myRole()]=fn([...(myOwn()||HROLE[LS.get('v3dRole')]||[])]); };
+  myW.addEventListener('toggle',e=>{ const s=e.target.dataset&&e.target.dataset.s; if(s) myOpenS[e.target.open?'add':'delete'](s); },true);
+  myW.addEventListener('change',e=>{ const i=e.target, k=i.dataset.sw, l=i.dataset.ly; if(!k&&!l) return; MY.p=''; myUndo='';
+    if(l){ if(i.checked===$(l).defaultChecked) delete MY.ly[l]; else MY.ly[l]=i.checked?1:0; if($(l).checked!==i.checked) $(l).click(); } else mySet(k,i.checked);
+    mySave(); myDraw(); const n=myW.querySelector(k?`[data-sw=${k}]`:`[data-ly=${l}]`); if(n) n.focus({preventScroll:true}); });
+  myW.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const D=b.dataset;
+    if(D.q==='done'){ myDlg.close(); return; }
+    if(D.role){ roleSet(D.role); myDraw(); myW.querySelector(`[data-role=${D.role}]`).focus({preventScroll:true}); return; }
+    if(D.q){ const was=JSON.stringify(MY); if(D.q==='undo'){ MY=myRead(myUndo); myUndo=''; } else { MY=D.q==='simple'?mySimple():myRead(''); myUndo=was; } mySave(); myLayers(); myDraw(); myW.querySelector('[data-q=simple]').focus({preventScroll:true}); return; }
+    const a=D.up||D.rm||D.add; if(!a) return; const [id,k]=a.split(':'); MY.p=''; myUndo='';
+    myList(id,L=>{ const i=L.indexOf(k); if(D.add) L.push(k); else if(D.rm) L.splice(i,1); else if(i>0) L.splice(i-1,2,k,L[i-1]); return L; }); if(D.add) mySet(k,true);
+    mySave(); myDraw(); const n=myW.querySelector(D.rm?`[data-add="${a}"]`:`[data-up="${a}"]:not([disabled]),[data-rm="${a}"]`); if(n) n.focus({preventScroll:true}); });
+  window.myOpen=myOpen;
+  tabDraw();
+  if(myTabs().includes('appr')) addEventListener('load',()=>tabDraw()); // το νυστέρι ζωγραφίζεται στο js/clinic.js
+
   // ---- Πρώτο άνοιγμα: ρόλος και μετά τρία πράγματα για άμεση δοκιμή, όλα δωρεάν ----
   const W1={ortho:['sh','dp','lach'],physio:['sh','neck','abd'],neuro:['loc','rad','maps'],stud:['quiz','mus','day'],any:['mus','abd','bones']};
   const W1GO={sh:'prob=sh',neck:'rhb=neckpain',abd:'rom=sh_abd',dp:'appr=dp',lach:'test=lach',rad:'les=n:rad',maps:'maps=derm',quiz:'quiz'};
@@ -5090,7 +5189,8 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
       Object.keys(T).filter(k=>k!=='test').forEach(k=>add('cln',T[k][0],T[k][1],T[k][2],go2(k,null)));
       C.R.forEach(r=>{ add('cln','🩹',window.clnLabel('prob',r),G('prob'),go2('prob',r),'','prob:'+r); add('cln','⏱',window.clnLabel('osce',r),G('osce'),go2('osce',r)); });
       C.A.forEach(x=>add('cln',window.icoScalpel,window.clnLabel('appr',x[0]),G('appr'),go2('appr',x[0]),'approach')); }
-    add('tool','📚',tx('mrLib'),K('tool'),libOpen); add('tool','⭐',tx('mrFav'),K('tool'),favOpen);
+    ['root','bones','rom','maps','rhb','ref','lib','fav','sec','vw','pat','prac','ask'].forEach(k=>{ const I=toolInfo(k); add('tool',I[0],I[1],K('tool'),()=>homeDo(k),shortNmT(k)); });
+    add('tool','🎛️',tx('my').t,K('tool'),myOpen,tx('my').alt);
     if(LANG==='el') out.forEach(it=>it.p=pf(it.f));
     return out; }
   const ORDK=['cln','root','mus','nerve','bone','joint','lig','rom','test','les','rhb','map','tend','comp','tool'];
