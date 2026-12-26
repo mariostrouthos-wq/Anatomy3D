@@ -24,7 +24,7 @@
 <link rel="modulepreload" href="./js/vendor/three-0.170.0/addons/environments/RoomEnvironment.js">
 <link rel="modulepreload" href="./js/vendor/three-0.170.0/addons/libs/meshopt_decoder.module.js">
 <link rel="modulepreload" href="./js/vendor/three-mesh-bvh-0.8.3/index.module.js">
-<link rel="modulepreload" href="js/app.js?v=141">
+<link rel="modulepreload" href="js/app.js?v=144">
 <script>
 /* Γλώσσες. Τα ελληνικά είναι η πηγή· κάθε άλλη γλώσσα φορτώνεται από το i18n/<κωδικός>.js (δημιουργείται από το i18n/build.py).
    Σειρά επιλογής: ?lang=xx στη διεύθυνση, μετά η αποθηκευμένη επιλογή, μετά η γλώσσα της συσκευής, αλλιώς αγγλικά. */
@@ -44,10 +44,10 @@
   if(L!=='el') document.write('<script src="i18n/'+L+'.js?v=72"><\/script>');
 })();
 </script>
-<script src="js/ui-el.js?v=141"></script>
+<script src="js/ui-el.js?v=144"></script>
 <link rel="stylesheet" href="css/fonts.css?v=1">
-<link rel="stylesheet" href="css/app.css?v=141">
-<link rel="stylesheet" href="css/sheet.css?v=141">
+<link rel="stylesheet" href="css/app.css?v=144">
+<link rel="stylesheet" href="css/sheet.css?v=144">
 </head>
 <body>
 <script>try{ if(localStorage.getItem('v3dOb')) document.body.classList.add('ret'); }catch(e){}</script>
@@ -240,7 +240,7 @@
   <div class="fbbtns"><button type="button" class="vb" id="rootClose">Κλείσιμο</button></div>
 </form></dialog>
 <dialog id="askDlg" class="fbd askd" aria-labelledby="askT"><div class="askw">
-  <div class="ask-h"><div><h2 id="askT">Ρώτα τον βοηθό</h2><p class="fbi" id="askSub"></p></div><button type="button" class="vb ico" id="askX">✕</button></div>
+  <div class="ask-h"><span class="hip-m" id="askRod"></span><div><h2 id="askT">Ιπποκράτης</h2><p class="fbi" id="askSub"></p></div><button type="button" class="vb ico" id="askX">✕</button></div>
   <div class="ask-log" id="askLog" aria-live="polite"></div>
   <div class="ask-ex" id="askEx"></div>
   <form class="ask-f" id="askForm" autocomplete="off"><button type="button" class="vb ask-mic" id="askMic" aria-pressed="false">🎤</button><input id="askIn" type="text" enterkeyhint="send" maxlength="500"><button type="submit" class="vb fbgo" id="askGo">➤</button></form>
@@ -258,14 +258,14 @@
 <dialog id="libDlg" class="fbd libd" aria-labelledby="libT"><div class="libh"><div class="ttl"><h2 id="libT">Βιβλιοθήκη</h2><button type="button" class="vb ico" id="libX">✕</button></div><div class="libtoc" id="libToc"></div></div><div class="libb" id="libB"></div></dialog>
 <nav class="tabbar" id="tabBar"></nav>
 <div class="toast" id="toast" hidden role="status"></div>
-<script src="js/regions.js?v=141"></script>
-<script src="js/muscles.js?v=141"></script>
-<script src="js/blood.js?v=141"></script>
-<script type="module" src="js/app.js?v=141"></script>
-<script defer src="js/ref.js?v=141"></script>
-<script defer src="js/sources.js?v=141"></script>
-<script defer src="js/sheet.js?v=141"></script>
-<script defer src="js/clinic.js?v=141"></script>
+<script src="js/regions.js?v=144"></script>
+<script src="js/muscles.js?v=144"></script>
+<script src="js/blood.js?v=144"></script>
+<script type="module" src="js/app.js?v=144"></script>
+<script defer src="js/ref.js?v=144"></script>
+<script defer src="js/sources.js?v=144"></script>
+<script defer src="js/sheet.js?v=144"></script>
+<script defer src="js/clinic.js?v=144"></script>
 <!-- Πρόγραμμα προπόνησης: αφαιρέθηκε στο v98 (θα είναι ξεχωριστή εφαρμογή). Για επαναφορά: κουμπί progBtn + <script defer src="js/program.js?v=AV"></script> + sw.js -->
 <script>
 /* PWA: offline λειτουργία όπου ο φιλοξενητής το επιτρέπει (σιωπηλά αγνοείται αλλού) */
