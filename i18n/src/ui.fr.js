@@ -454,7 +454,7 @@ mhHide:"✂️ Masquer", mhHideT:"Masquer ce muscle pour voir ce qu’il y a des
  arLeg:"En 3D : flèche orange = roulement, flèche bleue = glissement. Elles grandissent avec l'angle.",
  clxT:"📋 Fiche clinique", clxF:["Actions secondaires", "Synergistes", "Posture et stabilisation", "À l'effort et au quotidien", "Palpation", "Testing musculaire (MMT)", "Dysfonctions et lésions fréquentes", "Renforcement et rééducation", "Étirement et mobilité", "Compensations", "Sport et prévention"], clxSrc:"Sources : Kendall ; Magee ; Neumann ; Hislop & Montgomery (Daniels and Worthingham) ; Brukner & Khan.",
  arRest:"Position de repos", arCpp:"Position verrouillée (close-packed)", arCap:"Schéma capsulaire",
- arSrc:"Sources : Neumann, Kinesiology of the Musculoskeletal System ; Kaltenborn, Manual Mobilization of the Joints ; Magee, Orthopedic Physical Assessment.",
+ arSrc:"Sources : Neumann, Kinesiology of the Musculoskeletal System ; Kaltenborn, Manual Mobilization of the Joints ; Magee, Orthopedic Physical Assessment ; Hidalgo-García 2021 (C0–C1).",
  arS:{hh:"tête humérale",gl:"cavité glénoïde",tn:"incisure trochléaire de l'ulna",tr:"trochlée humérale",un:"incisure ulnaire du radius",uh:"tête de l'ulna",pr:"rangée proximale du carpe",rd:"radius",fh:"tête fémorale",ac:"acétabulum",tp:"plateau tibial",fc:"condyles fémoraux",ta:"trochlée du talus",mo:"mortaise tibio-fibulaire",ca:"surface articulaire postérieure du calcanéus",tl:"talus"},
  arD:{up:"vers le haut",down:"vers le bas",ant:"vers l'avant",post:"vers l'arrière",palm:"vers la paume",dors:"vers le dos de la main",rad:"vers le radius",uln:"vers l'ulna",lat:"en dehors",med:"en dedans",postinf:"vers l'arrière et le bas"},
  arN:{
@@ -472,7 +472,7 @@ mhHide:"✂️ Masquer", mhHideT:"Masquer ce muscle pour voir ce qu’il y a des
   an_df:"Le talus est plus large en avant : en flexion dorsale il se coince dans la mortaise (stable), en flexion plantaire il a du jeu. C'est pourquoi les entorses surviennent surtout pied en flexion plantaire et inversion.",
   an_inv:"Articulation subtalaire : le calcanéus bouge sous le talus. Avec l'articulation transverse du tarse, elle donne la supination du pied.",
   an_ev:"Articulation subtalaire : le calcanéus bouge sous le talus. Avec l'articulation transverse du tarse, elle donne la pronation du pied.",
-  neck_flex:"Zygapophysaires C2–C7 : les processus articulaires inférieurs de la vertèbre du dessus glissent vers le haut et l'avant ; le disque est comprimé en avant. Le « oui » (~15°–20°) se fait à l'atlanto-occipitale.",
+  neck_flex:"Zygapophysaires C2–C7 : les processus articulaires inférieurs de la vertèbre du dessus glissent vers le haut et l'avant ; le disque est comprimé en avant. Le « oui » (~15°) se fait à l'atlanto-occipitale.",
   neck_ext:"Les processus articulaires inférieurs glissent vers le bas et l'arrière et les foramens se rétrécissent (d'où la compression de la racine au Spurling).",
   neck_lat:"Du côté de l'inclinaison, les facettes glissent en bas et en arrière (fermeture), de l'autre côté en haut et en avant (ouverture). Au rachis cervical bas, l'inclinaison est couplée à une rotation du même côté.",
   neck_rot:"Environ la moitié de la rotation se fait à l'atlanto-axoïdienne (C1–C2) : l'atlas tourne autour de la dent. Au rachis cervical bas, la rotation est couplée à une inclinaison du même côté.",
