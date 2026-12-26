@@ -4,7 +4,7 @@
    Σε κάθε πεδίο οι γραμμές χωρίζονται με « | ». Γραμμή που αρχίζει με 💡 = κλινική υπόθεση / περιορισμένα δεδομένα· οι άλλες = τεκμηριωμένη γνώση.
    Σύνδεσμοι δομής: m:<ελληνικό όνομα μυός> b:<αγγλικό όνομα οστού> l:<σύνδεσμος> n:<νεύρο> o:<όργανο/αγγείο> r:<ρίζα> t:<τεστ> h:<πρωτόκολλο> j:<εύρος κίνησης> e:<άλλη κάρτα> */
 (function(){
-const REF_V=20, LANGS=['el','en','es','fr','de','it','pt','ru','tr','ar','zh'];
+const REF_V=21, LANGS=['el','en','es','fr','de','it','pt','ru','tr','ar','zh'];
 const BTN={el:'📖 Κλινική ανατομία',en:'📖 Clinical anatomy',es:'📖 Anatomía clínica',fr:'📖 Anatomie clinique',de:'📖 Klinische Anatomie',it:'📖 Anatomia clinica',pt:'📖 Anatomia clínica',ru:'📖 Клиническая анатомия',tr:'📖 Klinik anatomi',ar:'📖 التشريح السريري',zh:'📖 临床解剖'};
 const LANG=String((typeof window.LANG==='string'&&window.LANG)||(typeof LANG_G!=='undefined'&&LANG_G)||document.documentElement.lang||'el').slice(0,2);
 window.refLabel=()=>(BTN[LANG]||BTN.en).replace(/^\S+\s/,'');
@@ -20,7 +20,7 @@ function load(){ if(loading) return loading; loading=(async()=>{
   const want=LANGS.includes(LANG)?LANG:'en', chain=want==='el'?['el','en']:[...new Set([want,'en'])], got=[];
   for(const l of chain){ window.REF_TX=null; try{ await add('ref/'+l+'.js?v='+REF_V); if(window.REF_TX) got.push(window.REF_TX); }catch(e){} }
   const T={ui:{},R:{},A:{},E:{}}; got.reverse().forEach(t=>{ Object.assign(T.ui,t.ui||{}); Object.assign(T.R,t.R||{}); Object.assign(T.A,t.A||{}); Object.entries(t.E||{}).forEach(([k,v])=>{ T.E[k]=v; }); });
-  window.REF_TX=T; })().catch(e=>{ loading=null; throw e; }); return loading; }
+  window.REF_TX=T; await new Promise(ok=>PROC.then(ok)); })().catch(e=>{ loading=null; throw e; }); return loading; }
 const U=k=>(window.REF_TX&&REF_TX.ui[k])||k;
 const M=()=>window.REF_META;
 const BY=()=>{ const m=M(); if(!m.BY) m.BY=Object.fromEntries(m.E.map(e=>[e[0],e])); return m.BY; };
@@ -91,7 +91,9 @@ function list(el){ const m=M(), T=REF_TX;
   draw();
   // η επιλεγμένη περιοχή/κατηγορία φαίνεται στη γραμμή που κυλά οριζόντια
   el.querySelectorAll('.rhb-f [aria-pressed=true]').forEach(b=>{ const p=b.parentElement; p.scrollLeft=Math.max(0,b.offsetLeft-p.offsetLeft-12); }); }
-function card(el,id){ const m=M(), e=BY()[id], t=REF_TX.E[id]||[], F=U('f'), r=R();
+function card(el,id){
+  if(PROC.stub(REF_TX.E[id])){ el.innerHTML=`<div class="ref">${head()}<button type="button" class="rhb-back" id="refBack">${esc(U('back'))}</button><div class="ref-t"><h4>${esc(nameOf(id))}</h4></div><div id="refW"></div></div>`; el.querySelector('#refBack').onclick=()=>show(null); PROC.need(el.querySelector('#refW'),()=>show(id)); return; }
+  const m=M(), e=BY()[id], t=REF_TX.E[id]||[], F=U('f'), r=R();
   const links=e[5]||[], src=[...(e[6]||[]),...((m.R[e[1]]&&m.R[e[1]].src)||[])].filter((k,i,a)=>a.indexOf(k)===i).map(k=>m.S[k]).filter(Boolean).map(([s,u])=>[s,u==='p'?'https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(s.replace(/\.\s.*$/,'').slice(0,200)):u]), three=links.filter(is3d);
   const names=[nameOf(id),LANG==='el'?e[4]:LANG==='en'?e[3]:e[4]];
   const grp=(lbl,arr)=>arr.length?`<span class="lbl" style="display:block;margin-top:12px">${esc(U(lbl))}</span><div class="rhb-m">${arr.map(l=>`<button type="button" data-l="${esc(l)}">${esc(linkLabel(l))}</button>`).join('')}</div>`:'';

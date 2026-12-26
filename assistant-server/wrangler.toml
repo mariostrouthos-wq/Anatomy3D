@@ -26,7 +26,21 @@ new_sqlite_classes = ["Limits"]
 binding = "PAY"
 service = "fitnutriplans-api"
 
+# Τα κείμενα Pro (POST /pro). Φτιάχνονται από τα αρχεία του αποθετηρίου σε κάθε δημοσίευση, στον φάκελο .pro (δεν μπαίνει στο git).
+# run_worker_first: κάθε διεύθυνση περνά πρώτα από τον κώδικα, αλλιώς τα αρχεία θα ήταν ανοιχτά σε όλους. Μην το βγάλεις.
+[build]
+command = "node ../tools/site/split-pro.mjs packs .pro"
+
+[assets]
+directory = ".pro"
+binding = "PACKS"
+run_worker_first = true
+html_handling = "none"
+not_found_handling = "none"
+
 [vars]
+PACK_DAILY = "40"              # λήψεις του περιεχομένου Pro την ημέρα ανά συνδρομή (μία ανά συσκευή και γλώσσα)
+PACK_IP_DAILY = "200"          # αιτήματα την ημέρα ανά σύνδεση (σχολή ή κλινική με κοινό ίντερνετ)
 PAY_HOST = "fitnutriplans-api.mariostrouthos.workers.dev"
 SITE = "https://anatomy3d-ultimate.pages.dev"
 # Δημόσια κλειδιά του RevenueCat, τα ίδια που έχει μέσα της η εφαρμογή (js/app.js, PRO_CFG)

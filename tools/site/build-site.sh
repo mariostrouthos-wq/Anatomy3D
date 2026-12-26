@@ -29,7 +29,8 @@ if [ ${#unknown[@]} -gt 0 ]; then
   exit 1
 fi
 
-git ls-files -z -- "${public[@]}" | xargs -0 cp --parents -t "$out"
+# Not the source texts (ref/src, i18n/src) and scripts: the app does not load them, and ref/src holds all the Pro texts
+git ls-files -z -- "${public[@]}" ':!:ref/src' ':!:i18n/src' ':!:*.py' | xargs -0 cp --parents -t "$out"
 
 for f in index.html sw.js manifest.webmanifest js/app.js css/app.css anatomy2.bin anatomy2.json; do
   [ -s "$out/$f" ] || { echo "::error::Missing or empty: $f"; exit 1; }
@@ -37,6 +38,9 @@ done
 # Cloudflare Pages refuses files over 25 MiB.
 big=$(find "$out" -type f -size +25600k)
 [ -z "$big" ] || { echo "::error::Over 25 MiB: $big"; exit 1; }
+
+# The Pro texts leave the public files; subscribers get them from the server (assistant-server, POST /pro)
+node tools/site/split-pro.mjs public "$out"
 
 node tools/site/headers.mjs "$out"
 

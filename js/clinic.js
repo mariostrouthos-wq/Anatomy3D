@@ -3,7 +3,7 @@
    Δεδομένα: clinic/meta.js (δομές, σύνδεσμοι, πηγές) και clinic/<γλώσσα>.js (κείμενα· ό,τι λείπει έρχεται από τα αγγλικά).
    Το 3D το χειρίζεται η γέφυρα window.__ref του js/app.js. Δεν ζητούνται ούτε αποθηκεύονται στοιχεία ασθενών. */
 (function(){
-const V=6, HAVE=['el','en','es','fr','de','it','pt','ru','tr','ar','zh'];
+const V=7, HAVE=['el','en','es','fr','de','it','pt','ru','tr','ar','zh'];
 const LANG=String(window.LANG||document.documentElement.lang||'el').slice(0,2);
 const R=()=>window.__ref, D=()=>document.getElementById('detail');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -22,6 +22,7 @@ function load(){ if(loading) return loading; loading=(async()=>{
   if(!window.CLN_META) await add('clinic/meta.js?v='+V);
   const l=HAVE.includes(LANG)?LANG:'en', chain=l==='el'||l==='en'?[l]:['en',l]; let T={};
   for(const x of chain){ window.CLN_TX=null; try{ await add('clinic/'+x+'.js?v='+V); }catch(e){ if(x==='en'||x==='el') throw e; } if(window.CLN_TX) T=merge(T,window.CLN_TX); }
+  PROC.cln=T; await new Promise(ok=>PROC.then(ok));
   M=window.CLN_META; TX=T; if(TX.ui&&TX.ui.tl&&TX.ui.tl.appr) TX.ui.tl.appr=[SCALPEL,...TX.ui.tl.appr.slice(1)]; })().catch(e=>{ loading=null; throw e; }); return loading; }
 // βίντεο άσκησης στις σελίδες των πρωτοκόλλων (js/app.js)
 const shT=k=>U('sh')[k]||k;
@@ -66,6 +67,8 @@ const lock=(k,id)=>locked(k,id)?' 🔒':'';
 const free1=(k,L,id)=>[...L].sort((a,b)=>!!locked(k,id(a))-!!locked(k,id(b)));
 const regBar=(cur,onlyWith)=>`<div class="rhb-f" role="group">${['',...M.R].filter(r=>!r||!onlyWith||onlyWith(r)).map(r=>`<button type="button" data-reg="${r}" aria-pressed="${cur===r}">${esc(r?U('reg')[r]:U('all'))}</button>`).join('')}</div>`;
 const VIEW={};
+// Pro χωρίς το κείμενο στη συσκευή ακόμη: στη θέση της κάρτας κατεβαίνει το πακέτο (js/pro.js)
+const wait=(el,k,id,ic,t,v)=>{ if(!PROC.stub(v)) return false; el.innerHTML=`<div class="cln">${head(ic,t)}${back(k)}<div class="cl-w"></div></div>`; PROC.need(el.querySelector('.cl-w'),()=>show(k,id)); return true; };
 function show(k,id){ const r=R(); if(!r){ setTimeout(()=>show(k,id),300); return; }
   stopT(); const same=ON&&ON.k===k&&ON.id===id; r.prep(); ON={k,id:id||null}; r.setHash(k+(id?'='+id:'')); const el=D(); if(!el) return;
   if(!TX){ el.innerHTML='<div class="cln"><p class="sysn">…</p></div>'; load().then(()=>{ if(ON&&ON.k===k) show(k,id); }).catch(()=>{ el.innerHTML='<div class="cln"><p class="sysn">⚠️</p></div>'; }); return; }
@@ -87,6 +90,7 @@ VIEW.prob=(el,id)=>{ if(!M.P[id]) id=null;
   if(!id){ el.innerHTML=`<div class="cln" data-tall>${head('🩹',U('h'))}<p class="cl-i">${esc(U('probI'))}</p>
     <div class="cl-regs">${free1('prob',M.R,r=>r).map(r=>`<button type="button" class="rhb-it" data-go="prob" data-id="${r}"><span>${esc(U('pain')[r])}<small>${esc(Object.values(TX.P[r].c).slice(0,3).map(c=>c[0].split(' (')[0]).join(' · '))}…</small></span><span class="rhb-k cons">${lock('prob',r)||'›'}</span></button>`).join('')}</div>
     <p class="rhb-d">${esc(U('disc'))}</p></div>`; return; }
+  if(!locked('prob',id)&&wait(el,'prob',id,'🩹',U('pain')[id],TX.P[id])) return;
   const P=M.P[id], T=TX.P[id], lk=locked('prob',id), n=(i,t)=>`<h4 class="cl-n"><i>${i}</i>${esc(t)}</h4>`;
   const rh=[...new Set(P.c.flatMap(c=>c[3]))];
   el.innerHTML=`<div class="cln">${head('🩹',U('pain')[id])}${back('prob')}
@@ -127,6 +131,7 @@ function stopT(){ if(OS.t){ clearInterval(OS.t); OS.t=null; } OS.run=0; }
 VIEW.osce=(el,id)=>{ if(!M.O[id]) id=null;
   if(!id){ el.innerHTML=`<div class="cln" data-tall>${head('⏱',U('osce'))}<p class="cl-i">${esc(U('osceI'))}</p><div class="rhb-l">${free1('osce',M.R,r=>r).map(r=>`<button type="button" class="rhb-it" data-go="osce" data-id="${r}"><span>${esc(U('osceT')[r])}<small>${PRG.o[r]!=null?esc(U('best'))+': '+PRG.o[r]+'%':TX.O[r].g.reduce((s,g)=>s+g[1].length,6)+' ✓'}</small></span><span class="rhb-k cons">${lock('osce',r)||'›'}</span></button>`).join('')}</div><p class="rhb-d">${esc(U('osceN'))}</p></div>`; return; }
   if(locked('osce',id)){ R().paywall('osce',{t:U('osceT')[id],s:TX.O[id].task,h:'osce='+id,from:'osce'}); return; }
+  if(wait(el,'osce',id,'⏱',U('osceT')[id],TX.O[id])) return;
   const O=M.O[id], T=TX.O[id], G=[[U('oI'),U('oIi')],...T.g,[U('oE'),U('oEi')]], N=G.reduce((s,g)=>s+g[1].length,0);
   if(OS.id!==id){ OS.id=id; OS.sc={}; OS.left=OS.min*60; OS.hide=false; }
   const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`; let x=0;
@@ -155,6 +160,7 @@ VIEW.appr=(el,id)=>{ if(id&&id.startsWith('reg:')){ AP.reg=id.slice(4); id=null;
   if(!a){ el.innerHTML=`<div class="cln" data-tall>${head(SCALPEL,U('appr'))}<p class="cl-i">${esc(U('apprI'))}</p>${regBar(AP.reg,r=>M.A.some(x=>x[1]===r))}<div class="rhb-l">${M.A.filter(x=>!AP.reg||x[1]===AP.reg).map(x=>`<button type="button" class="rhb-it" data-go="appr" data-id="${x[0]}"><span>${esc(TX.A[x[0]].t)}<small>${esc(U('reg')[x[1]])} · ${esc(TX.A[x[0]].use)}</small></span><span class="rhb-k cons">${lock('appr',x[0])||'›'}</span></button>`).join('')}</div><p class="rhb-d">${esc(U('apprD'))}</p></div>`;
     el.querySelectorAll('[data-reg]').forEach(b=>b.onclick=()=>{ AP.reg=b.dataset.reg; VIEW.appr(el,null); }); return; }
   if(locked('appr',id)){ R().paywall('appr',{t:TX.A[id].t,h:'appr='+id,from:'appr'}); return; }
+  if(wait(el,'appr',id,SCALPEL,TX.A[id].t,TX.A[id])) return;
   const T=TX.A[id], n=a[2].length; let k=Math.min(AP.st[id]||0,n-1);
   const row=(l,t)=>`<p class="cl-r"><b>${esc(U(l))}</b> ${esc(t)}</p>`;
   el.innerHTML=`<div class="cln">${head(SCALPEL,T.t)}${back('appr')}${row('use',T.use)}${row('pos',T.pos)}${row('inc',T.inc)}${row('int',T.int)}
@@ -191,6 +197,7 @@ const vk=(k,j)=>isMy(j)?'my.'+j:SH.rid+'.'+k+'.'+j;
 VIEW.sheet=el=>{ const r=R(), P=window.RHB_TX&&RHB_TX.p[SH.rid];
   if(!P){ SH.rid=null; el.innerHTML=`<div class="cln" data-tall>${head('📄',U('sheet'))}<p class="cl-i">${esc(U('fromP'))}</p>${regBar(SH.reg)}<div class="rhb-l">${window.RHB_TX?(SH.reg?[SH.reg]:M.R).flatMap(x=>window.rhbFor(x)).map(p=>`<button type="button" class="rhb-it" data-p="${p.id}"><span>${esc(p.name)}</span><span class="rhb-k cons">${window.__rhbLock&&window.__rhbLock(p.id)?'🔒':'›'}</span></button>`).join(''):'<p class="sysn">…</p>'}</div></div>`;
     el.querySelectorAll('[data-reg]').forEach(b=>b.onclick=()=>{ SH.reg=b.dataset.reg; VIEW.sheet(el); }); el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ if(window.__rhbLock&&window.__rhbLock(b.dataset.p)){ r.paywall('rhb',{id:b.dataset.p,h:'rhb='+b.dataset.p,from:'sheet'}); return; } window.clnSheet(b.dataset.p,0); el.scrollTop=0; }); return; }
+  if(PROC.stub(P)){ if(window.__rhbLock&&window.__rhbLock(SH.rid)){ SH.rid=null; r.paywall('rhb'); return; } wait(el,'sheet',null,'📄',U('sheetB'),P); return; }
   const n=P.ph.length, k=SH.k=Math.min(SH.k,n-1), f=P.ph[k], F=U('f'), find=j=>SH.it.find(x=>x.j===j&&(isMy(j)||x.k===k));
   const inp=(x,fld,lab,ph,type)=>`<label>${esc(lab)}<input data-f="${fld}" value="${esc(x[fld]||'')}" maxlength="${fld==='n'?120:24}"${type?` inputmode="${type}"`:''} placeholder="${esc(ph||'')}"></label>`;
   const S=U('sh'), keys=j=>vkeys(SH.rid,k,j), picks=j=>PICKS.get(keys(j));
@@ -250,7 +257,7 @@ VIEW.sheet=el=>{ const r=R(), P=window.RHB_TX&&RHB_TX.p[SH.rid];
   el.querySelector('#shS').onclick=async()=>{ const m=await make(); if(m) share(m.d); }; };
 // κείμενα άλλης γλώσσας χωρίς να αλλάξει η γλώσσα της εφαρμογής
 const OTH={};
-async function other(l){ if(OTH[l]) return OTH[l]; const a=window.RHB_TX, c=window.CLN_TX; try{ await add('rehab/'+l+'.js?v=17'); const p=window.RHB_TX.p; window.CLN_TX=null; await add('clinic/'+l+'.js?v='+V); return OTH[l]={p,ui:window.CLN_TX.ui}; } finally { window.RHB_TX=a; window.CLN_TX=c; } }
+async function other(l){ if(OTH[l]) return OTH[l]; const a=window.RHB_TX, c=window.CLN_TX; try{ await add('rehab/'+l+'.js?v=18'); const p=window.RHB_TX.p; if(PROC.stub(p[SH.rid])) Object.assign(p,(await PROC.get(l)).rhb); window.CLN_TX=null; await add('clinic/'+l+'.js?v='+V); return OTH[l]={p,ui:window.CLN_TX.ui}; } finally { window.RHB_TX=a; window.CLN_TX=c; } }
 async function share(d){ const u=await SHT.url(d,SH.lang||LANG), t=U('shT')+': '+d.t; if(navigator.share&&matchMedia('(pointer:coarse)').matches){ try{ await navigator.share({title:t,url:u}); return; }catch(e){ if(e&&e.name==='AbortError') return; } }
   try{ await navigator.clipboard.writeText(u); window.toast&&window.toast(U('sent')); }catch(e){ prompt(U('send'),u); } }
 async function qrOpen(d){ let s; try{ const u=await SHT.url(d,SH.lang||LANG); if(u.length>1800) throw 0; s=await SHT.qr(u); }catch(e){ window.toast&&window.toast(U('sh').qrBig); return; }
