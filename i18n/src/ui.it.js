@@ -454,7 +454,7 @@ mhHide:"✂️ Nascondi", mhHideT:"Nascondi questo muscolo per vedere cosa c’�
  arLeg:"Nel 3D: freccia arancione = rotolamento, freccia blu = scivolamento. Crescono con l'angolo.",
  clxT:"📋 Scheda clinica", clxF:["Azioni secondarie", "Sinergici", "Postura e stabilizzazione", "Nell'esercizio e nella vita quotidiana", "Palpazione", "Test muscolare (MMT)", "Disfunzioni e lesioni frequenti", "Rinforzo e riabilitazione", "Allungamento e mobilità", "Compensi", "Sport e prevenzione"], clxSrc:"Fonti: Kendall; Magee; Neumann; Hislop & Montgomery (Daniels and Worthingham); Brukner & Khan.",
  arRest:"Posizione di riposo", arCpp:"Posizione di massima congruenza (close-packed)", arCap:"Pattern capsulare",
- arSrc:"Fonti: Neumann, Kinesiology of the Musculoskeletal System; Kaltenborn, Manual Mobilization of the Joints; Magee, Orthopedic Physical Assessment.",
+ arSrc:"Fonti: Neumann, Kinesiology of the Musculoskeletal System; Kaltenborn, Manual Mobilization of the Joints; Magee, Orthopedic Physical Assessment; Hidalgo-García 2021 (C0–C1).",
  arS:{hh:"testa omerale",gl:"cavità glenoidea",tn:"incisura trocleare dell'ulna",tr:"troclea omerale",un:"incisura ulnare del radio",uh:"testa dell'ulna",pr:"fila prossimale del carpo",rd:"radio",fh:"testa del femore",ac:"acetabolo",tp:"piatto tibiale",fc:"condili femorali",ta:"troclea dell'astragalo",mo:"mortaio tibioperoneale",ca:"faccetta posteriore del calcagno",tl:"astragalo"},
  arD:{up:"verso l'alto",down:"verso il basso",ant:"in avanti",post:"indietro",palm:"verso il palmo",dors:"verso il dorso",rad:"verso il radio",uln:"verso l'ulna",lat:"lateralmente",med:"medialmente",postinf:"indietro e in basso"},
  arN:{
@@ -472,7 +472,7 @@ mhHide:"✂️ Nascondi", mhHideT:"Nascondi questo muscolo per vedere cosa c’�
   an_df:"L'astragalo è più largo davanti: in flessione dorsale si incastra nel mortaio (stabile), in flessione plantare ha gioco. Per questo le distorsioni avvengono di solito con il piede in flessione plantare e inversione.",
   an_inv:"Articolazione sottoastragalica: il calcagno si muove sotto l'astragalo. Insieme alla mediotarsica dà la supinazione del piede.",
   an_ev:"Articolazione sottoastragalica: il calcagno si muove sotto l'astragalo. Insieme alla mediotarsica dà la pronazione del piede.",
-  neck_flex:"Faccette C2–C7: i processi articolari inferiori della vertebra sopra scivolano in alto e in avanti; il disco è compresso davanti. Il «sì» con la testa (~15°–20°) avviene nell'atlanto-occipitale.",
+  neck_flex:"Faccette C2–C7: i processi articolari inferiori della vertebra sopra scivolano in alto e in avanti; il disco è compresso davanti. Il «sì» con la testa (~15°) avviene nell'atlanto-occipitale.",
   neck_ext:"I processi articolari inferiori scivolano in basso e indietro e i forami si restringono (per questo lo Spurling comprime la radice).",
   neck_lat:"Dal lato dell'inclinazione le faccette scivolano in basso e indietro (si chiudono), dal lato opposto in alto e avanti (si aprono). Nel rachide cervicale basso l'inclinazione è accoppiata alla rotazione dallo stesso lato.",
   neck_rot:"Circa metà della rotazione avviene nell'atlanto-assiale (C1–C2): l'atlante ruota intorno al dente. Nel cervicale basso la rotazione è accoppiata all'inclinazione dallo stesso lato.",

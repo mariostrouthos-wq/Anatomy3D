@@ -67,6 +67,7 @@ const BOOKS=[
  [/Kaltenborn(?:, Manual Mobilization of the Joints)?/g,'Kaltenborn FM. Manual Mobilization of the Joints: The Kaltenborn Method of Joint Examination and Treatment. Vol. I–II. Norli.',WC('Manual Mobilization of the Joints Kaltenborn')],
  [/Bogduk(?:, Clinical and Radiological Anatomy of the Lumbar Spine)?/g,'Bogduk N. Clinical and Radiological Anatomy of the Lumbar Spine. 5th ed. Churchill Livingstone; 2012.',WC('Clinical and Radiological Anatomy of the Lumbar Spine Bogduk')],
  [/Sarrafian(?:, Anatomy of the Foot and Ankle)?/g,'Kelikian AS, Sarrafian SK. Sarrafian’s Anatomy of the Foot and Ankle. 3rd ed. Lippincott Williams & Wilkins; 2011.',WC("Sarrafian's Anatomy of the Foot and Ankle")],
+ [/Hidalgo-García 2021/g,'Hidalgo-García C, Lorente AI, López-de-Celis C, et al. Effects of occipital-atlas stabilization in the upper cervical spine kinematics: an in vitro study. Sci Rep. 2021;11:10853.','https://pmc.ncbi.nlm.nih.gov/articles/PMC8149863'],
  [/AAOS/g,'Greene WB, Heckman JD (eds.). The Clinical Measurement of Joint Motion. American Academy of Orthopaedic Surgeons; 1994.',WC('The Clinical Measurement of Joint Motion Greene Heckman')],
  [/StatPearls/g,'StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; updated continuously. NCBI Bookshelf.',SP],
  [/Golanó/g,'Golanó P, Vega J, de Leeuw PAJ, et al. Anatomy of the ankle ligaments: a pictorial essay. Knee Surg Sports Traumatol Arthrosc. 2010;18(5):557-569.',PM('Golano anatomy of the ankle ligaments pictorial essay')],

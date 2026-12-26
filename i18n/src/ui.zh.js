@@ -454,7 +454,7 @@ mhHide:"✂️ 隐藏", mhHideT:"隐藏这块肌肉，看看下面是什么", mh
  arLeg:"3D 中：橙色箭头 = 滚动，蓝色箭头 = 滑动。角度越大，箭头越长。",
  clxT:"📋 临床卡片", clxF:["次要作用", "协同肌", "姿势与稳定", "运动与日常生活中", "触诊", "徒手肌力检查 (MMT)", "常见功能障碍与损伤", "强化与康复", "牵伸与灵活性", "代偿模式", "运动与损伤预防"], clxSrc:"来源：Kendall；Magee；Neumann；Hislop & Montgomery（Daniels and Worthingham）；Brukner & Khan。",
  arRest:"休息位（松弛位）", arCpp:"紧锁位", arCap:"关节囊模式",
- arSrc:"来源：Neumann, Kinesiology of the Musculoskeletal System；Kaltenborn, Manual Mobilization of the Joints；Magee, Orthopedic Physical Assessment。",
+ arSrc:"来源：Neumann, Kinesiology of the Musculoskeletal System；Kaltenborn, Manual Mobilization of the Joints；Magee, Orthopedic Physical Assessment；Hidalgo-García 2021 (C0–C1)。",
  arS:{hh:"肱骨头",gl:"关节盂",tn:"尺骨滑车切迹",tr:"肱骨滑车",un:"桡骨尺切迹",uh:"尺骨头",pr:"近排腕骨",rd:"桡骨",fh:"股骨头",ac:"髋臼",tp:"胫骨平台",fc:"股骨髁",ta:"距骨滑车",mo:"踝穴",ca:"跟骨后关节面",tl:"距骨"},
  arD:{up:"上",down:"下",ant:"前",post:"后",palm:"掌侧",dors:"背侧",rad:"桡侧",uln:"尺侧",lat:"外侧",med:"内侧",postinf:"后下"},
  arN:{
@@ -472,7 +472,7 @@ mhHide:"✂️ 隐藏", mhHideT:"隐藏这块肌肉，看看下面是什么", mh
   an_df:"距骨前宽后窄：背屈时楔入踝穴（稳定），跖屈时松动。因此扭伤多发生在足跖屈加内翻时。",
   an_inv:"距下关节：跟骨在距骨下方运动。与跗横关节一起形成足的旋后。",
   an_ev:"距下关节：跟骨在距骨下方运动。与跗横关节一起形成足的旋前。",
-  neck_flex:"C2–C7 关节突关节：上位椎骨的下关节突向上向前滑动；椎间盘前部受压。点头（约 15°–20°）发生在寰枕关节。",
+  neck_flex:"C2–C7 关节突关节：上位椎骨的下关节突向上向前滑动；椎间盘前部受压。点头（约 15°）发生在寰枕关节。",
   neck_ext:"下关节突向下向后滑动，椎间孔变窄（这就是 Spurling 试验压迫神经根的原因）。",
   neck_lat:"侧屈侧的关节突向下向后滑动（闭合），对侧向上向前（张开）。下颈段侧屈与同侧旋转耦合。",
   neck_rot:"约一半旋转发生在寰枢关节（C1–C2）：寰椎绕齿突旋转。下颈段旋转与同侧侧屈耦合。",

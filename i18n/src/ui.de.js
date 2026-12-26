@@ -454,7 +454,7 @@ mhHide:"✂️ Ausblenden", mhHideT:"Diesen Muskel ausblenden, um zu sehen, was 
  arLeg:"Im 3D: oranger Pfeil = Rollen, blauer Pfeil = Gleiten. Sie wachsen mit dem Winkel.",
  clxT:"📋 Klinische Karte", clxF:["Nebenfunktionen", "Synergisten", "Haltung und Stabilisierung", "Bei Training und Alltag", "Palpation", "Muskelfunktionstest (MMT)", "Häufige Störungen und Verletzungen", "Kräftigung und Rehabilitation", "Dehnung und Mobilität", "Ausweichbewegungen", "Sport und Prävention"], clxSrc:"Quellen: Kendall; Magee; Neumann; Hislop & Montgomery (Daniels and Worthingham); Brukner & Khan.",
  arRest:"Ruhestellung (loose-packed)", arCpp:"Verriegelte Stellung (close-packed)", arCap:"Kapselmuster",
- arSrc:"Quellen: Neumann, Kinesiology of the Musculoskeletal System; Kaltenborn, Manuelle Mobilisation der Gelenke; Magee, Orthopedic Physical Assessment.",
+ arSrc:"Quellen: Neumann, Kinesiology of the Musculoskeletal System; Kaltenborn, Manuelle Mobilisation der Gelenke; Magee, Orthopedic Physical Assessment; Hidalgo-García 2021 (C0–C1).",
  arS:{hh:"Humeruskopf",gl:"Cavitas glenoidalis",tn:"Incisura trochlearis der Ulna",tr:"Trochlea humeri",un:"Incisura ulnaris des Radius",uh:"Caput ulnae",pr:"proximale Handwurzelreihe",rd:"Radius",fh:"Femurkopf",ac:"Acetabulum",tp:"Tibiaplateau",fc:"Femurkondylen",ta:"Trochlea tali",mo:"Malleolengabel",ca:"hintere Gelenkfläche des Calcaneus",tl:"Talus"},
  arD:{up:"nach oben",down:"nach unten",ant:"nach ventral",post:"nach dorsal",palm:"nach palmar",dors:"nach dorsal",rad:"nach radial",uln:"nach ulnar",lat:"nach lateral",med:"nach medial",postinf:"nach dorsal-kaudal"},
  arN:{
@@ -472,7 +472,7 @@ mhHide:"✂️ Ausblenden", mhHideT:"Diesen Muskel ausblenden, um zu sehen, was 
   an_df:"Der Talus ist vorne breiter: in Dorsalextension verkeilt er sich in der Malleolengabel (stabil), in Plantarflexion hat er Spiel. Deshalb passieren Distorsionen meist in Plantarflexion und Inversion.",
   an_inv:"Unteres Sprunggelenk: Der Calcaneus bewegt sich unter dem Talus. Zusammen mit dem Chopart-Gelenk ergibt das die Supination des Fußes.",
   an_ev:"Unteres Sprunggelenk: Der Calcaneus bewegt sich unter dem Talus. Zusammen mit dem Chopart-Gelenk ergibt das die Pronation des Fußes.",
-  neck_flex:"Facettengelenke C2–C7: Die unteren Gelenkfortsätze des oberen Wirbels gleiten nach kranial und ventral; die Bandscheibe wird vorne komprimiert. Das Nicken (~15°–20°) findet im Atlantookzipitalgelenk statt.",
+  neck_flex:"Facettengelenke C2–C7: Die unteren Gelenkfortsätze des oberen Wirbels gleiten nach kranial und ventral; die Bandscheibe wird vorne komprimiert. Das Nicken (~15°) findet im Atlantookzipitalgelenk statt.",
   neck_ext:"Die unteren Gelenkfortsätze gleiten nach kaudal und dorsal, die Foramina werden enger (deshalb komprimiert der Spurling-Test die Wurzel).",
   neck_lat:"Auf der Seite der Neigung gleiten die Facetten nach kaudal-dorsal (schließen), auf der Gegenseite nach kranial-ventral (öffnen). In der unteren HWS ist die Seitneigung mit gleichsinniger Rotation gekoppelt.",
   neck_rot:"Etwa die Hälfte der Rotation findet im Atlantoaxialgelenk (C1–C2) statt: Der Atlas dreht sich um den Dens. In der unteren HWS ist die Rotation mit gleichsinniger Seitneigung gekoppelt.",

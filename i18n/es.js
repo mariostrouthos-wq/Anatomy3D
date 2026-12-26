@@ -455,7 +455,7 @@ mhHide:"✂️ Ocultar", mhHideT:"Oculta este músculo para ver lo que hay debaj
  arLeg:"En 3D: flecha naranja = rodamiento, flecha azul = deslizamiento. Crecen al aumentar el ángulo.",
  clxT:"📋 Ficha clínica", clxF:["Acciones secundarias", "Sinergistas", "Postura y estabilización", "En el ejercicio y la vida diaria", "Palpación", "Prueba muscular (MMT)", "Disfunciones y lesiones frecuentes", "Fortalecimiento y rehabilitación", "Estiramiento y movilidad", "Patrones de compensación", "Deporte y prevención"], clxSrc:"Fuentes: Kendall; Magee; Neumann; Hislop & Montgomery (Daniels and Worthingham); Brukner & Khan.",
  arRest:"Posición de reposo", arCpp:"Posición de bloqueo (close-packed)", arCap:"Patrón capsular",
- arSrc:"Fuentes: Neumann, Kinesiology of the Musculoskeletal System; Kaltenborn, Manual Mobilization of the Joints; Magee, Orthopedic Physical Assessment.",
+ arSrc:"Fuentes: Neumann, Kinesiology of the Musculoskeletal System; Kaltenborn, Manual Mobilization of the Joints; Magee, Orthopedic Physical Assessment; Hidalgo-García 2021 (C0–C1).",
  arS:{hh:"cabeza humeral",gl:"cavidad glenoidea",tn:"escotadura troclear del cúbito",tr:"tróclea humeral",un:"escotadura cubital del radio",uh:"cabeza del cúbito",pr:"fila proximal del carpo",rd:"radio",fh:"cabeza femoral",ac:"acetábulo",tp:"meseta tibial",fc:"cóndilos femorales",ta:"tróclea del astrágalo",mo:"mortaja tibioperonea",ca:"carilla posterior del calcáneo",tl:"astrágalo"},
  arD:{up:"hacia arriba",down:"hacia abajo",ant:"hacia anterior",post:"hacia posterior",palm:"hacia palmar",dors:"hacia dorsal",rad:"hacia radial",uln:"hacia cubital",lat:"hacia lateral",med:"hacia medial",postinf:"hacia posterior e inferior"},
  arN:{
@@ -473,7 +473,7 @@ mhHide:"✂️ Ocultar", mhHideT:"Oculta este músculo para ver lo que hay debaj
   an_df:"El astrágalo es más ancho por delante: en flexión dorsal se encaja en la mortaja (estable), en flexión plantar queda holgado. Por eso los esguinces suelen ocurrir con el pie en flexión plantar e inversión.",
   an_inv:"Articulación subastragalina: el calcáneo se mueve bajo el astrágalo. Junto con la mediotarsiana produce la supinación del pie.",
   an_ev:"Articulación subastragalina: el calcáneo se mueve bajo el astrágalo. Junto con la mediotarsiana produce la pronación del pie.",
-  neck_flex:"Facetas C2–C7: las apófisis articulares inferiores de la vértebra superior se deslizan hacia arriba y adelante; el disco se comprime por delante. El «asentir» (~15°–20°) ocurre en la atlantooccipital.",
+  neck_flex:"Facetas C2–C7: las apófisis articulares inferiores de la vértebra superior se deslizan hacia arriba y adelante; el disco se comprime por delante. El «asentir» (~15°) ocurre en la atlantooccipital.",
   neck_ext:"Las apófisis articulares inferiores se deslizan hacia abajo y atrás y los agujeros de conjunción se estrechan (por eso el Spurling comprime la raíz).",
   neck_lat:"En el lado de la inclinación las facetas se deslizan hacia abajo y atrás (se cierran); en el contrario, hacia arriba y adelante (se abren). En la columna cervical baja la inclinación se acopla con rotación al mismo lado.",
   neck_rot:"Cerca de la mitad de la rotación ocurre en la atlantoaxial (C1–C2): el atlas gira alrededor de la apófisis odontoides. En la cervical baja la rotación se acopla con inclinación al mismo lado.",
