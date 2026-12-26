@@ -4285,7 +4285,7 @@ const PR0=renderer.getPixelRatio(), PRL=[1,0.8,0.66]; let prLvl=0, prLvlT=0, prN
 function prSet(p){ if(Math.abs(p-prNow)<0.01) return; prNow=p; renderer.setPixelRatio(p); }
 const LODS=[]; let lodOn=false;
 function lodSet(on){ on=!!on&&LODS.length>0; if(on===lodOn) return; lodOn=on; for(const L of LODS){ L.rg.index=on?L.lod:L.full; L.rg.userData.lodOn=on; } }
-function lodStart(){ if(LODS.length||typeof Worker==='undefined') return; let w; try{ w=new Worker('js/lodw.js?v=147'); }catch(e){ return; }
+function lodStart(){ if(LODS.length||typeof Worker==='undefined') return; let w; try{ w=new Worker('js/lodw.js?v=148'); }catch(e){ return; }
   const f32=a=>a&&a.array instanceof Float32Array&&a.itemSize===3&&!a.isInterleavedBufferAttribute;
   if(!f32(BN.geo.attributes.position)||!f32(MU.geo.attributes.position)) { w.terminate(); return; }
   const U=a=>a instanceof Uint32Array?a:Uint32Array.from(a), mg=new Uint32Array(MU.info.length*2); MU.info.forEach((g,i)=>{ mg[2*i]=g.i0; mg[2*i+1]=g.in; });
@@ -4620,7 +4620,7 @@ const iosGet=()=>IOS_GET[window.LANG]||IOS_GET.en;
 const FIT_APP={ name:'Fit&NutriPlans', url:'https://fitnutriplans.pages.dev' };
 const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
 // Το ραβδί του Ασκληπιού (ένα φίδι), σύμβολο του Ιπποκράτη σε όλη την εφαρμογή
-const HIP_V=2, HIP_LANGS=['el','en','es','fr','de','it','pt','ru','tr','ar','zh'];
+const HIP_V=3, HIP_LANGS=['el','en','es','fr','de','it','pt','ru','tr','ar','zh'];
 const ROD='<svg class="ico rod" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5v25" stroke="#c9962f" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="3.6" r="2.3" fill="#e0b04a"/><path d="M10.2 8.6C12 5.6 23.4 6.4 23.4 11.2c0 5-14.2 3.6-14.2 8.4 0 4.4 11.4 3 11.4 6.6 0 2.4-3.6 2.8-5.8 2.6" fill="none" stroke="#17a08c" stroke-width="2.7" stroke-linecap="round"/><path d="M11.4 7.2c-1.8-.9-4.2-.2-5 1.4 1.2 1.3 3.6 1.7 5.2.7z" fill="#17a08c"/><circle cx="9" cy="8.1" r=".6" fill="#fff"/></svg>';
 if((tx('hm')||{}).ask) tx('hm').ask[0]=ROD; tx('proPts').forEach(x=>{ if(x[0]==='⚕️') x[0]=ROD; });
 { const f=id=>document.getElementById(id), dlg=f('askDlg'), log=f('askLog'), inp=f('askIn'), micB=f('askMic'), readC=f('askRead');
@@ -4689,18 +4689,41 @@ if((tx('hm')||{}).ask) tx('hm').ask[0]=ROD; tx('proPts').forEach(x=>{ if(x[0]===
       if(sc.some(x=>x[2])) sc=sc.filter(x=>x[2]); /* ακριβής λέξη πρώτα (Schulterabduktion ≠ Schulter…) */
       if(sc.length){ const ms=sc.slice(0,12).map(x=>x[0]); return {h:`<p class="ask-e">${esc(tx('askMus'))} (${sc.length})</p><ul class="ask-ml">${ms.map(i=>`<li><b>${esc(shortNm(i))}</b> · ${esc(i.actT)}</li>`).join('')}</ul>`,acts:ms.slice(0,6).map(mAct),say:[tx('askMus')+': '+mList(ms)+'.']}; } } }
     return null; }
-  // Βιβλιοθήκη ερευνών. HIP_META.q[id]=[περιοχή, βαθμός τεκμηρίωσης 0–2, κουμπιά, πηγές, δωρεάν], HIP_TX.q[id]=[ερώτηση, λέξεις, σύντομη απάντηση, σημεία, στην πράξη].
-  // Λέξεις: ομάδες με «|», μέσα σε κάθε ομάδα αρχές λέξεων με κενό (το «+» ενώνει δύο λέξεις που πρέπει να υπάρχουν μαζί). Η πρώτη ομάδα είναι η πάθηση. Αρχές έως 3 γράμματα πιάνουν μόνο σύντομες λέξεις (ωμ: ώμο, ώμου).
-  let hipP=null, HK=null;
+  // Βιβλιοθήκη ερευνών (clinic/hip/). Στο άνοιγμα φορτώνουν μόνο η δομή και οι ερωτήσεις της γλώσσας· οι απαντήσεις και οι πηγές κάθε περιοχής όταν χρειαστούν.
+  // HIP_META.q[id]=[περιοχή, βαθμός τεκμηρίωσης 0–2, κουμπιά, πηγές, δωρεάν, βασική ερώτηση], HIP_TX.q[id]=ερώτηση, HIP_TX.a[id]=[σύντομη απάντηση, σημεία, στην πράξη].
+  let hipP=null, HX=null; const hipB={};
+  const hipAdd=n=>new Promise((ok,no)=>{ const s=document.createElement('script'); s.src='clinic/hip/'+n+'.js?v='+HIP_V; s.onload=ok; s.onerror=no; document.head.appendChild(s); });
   function hipLoad(){ if(window.HIP_TX&&window.HIP_META) return Promise.resolve(true); if(!HIP_LANGS.includes(LANG)) return Promise.resolve(false);
-    const add=u=>new Promise((ok,no)=>{ const s=document.createElement('script'); s.src=u+'?v='+HIP_V; s.onload=ok; s.onerror=no; document.head.appendChild(s); });
-    return hipP||(hipP=Promise.all([add('clinic/hip-meta.js'),add('clinic/hip-'+LANG+'.js')]).then(()=>true).catch(()=>{ hipP=null; return false; })); }
-  function hipFind(q){ if(!window.HIP_TX||!window.HIP_META) return {hit:null,near:[]};
-    if(!HK) HK=Object.keys(HIP_META.q).filter(id=>HIP_TX.q[id]).map(id=>({id,q:norm(HIP_TX.q[id][0]).replace(/\s+/g,' ').trim(),g:HIP_TX.q[id][1].split('|').map(g=>g.trim().split(/\s+/).map(w=>w.split('+').map(x=>norm(x).trim()).filter(Boolean)).filter(w=>w.length))}));
-    const n=norm(q).replace(/\s+/g,' ').trim(), W=n.split(' ').flatMap(w=>{ const m=LANG==='ar'&&(w.match(/^[وفبك]?(?:ال|لل)(.{2,})$/)||w.match(/^[وفبكل](.{3,})$/)); return m?[w,m[1]]:[w]; }), has=x=>LANG==='zh'?n.includes(x):W.some(w=>w.startsWith(x)&&(x.length>3||w.length<=x.length+(/[a-z]/.test(x)?0:2))||LANG==='de'&&x.length>4&&w.includes(x)), ok=g=>Math.max(0,...g.map(w=>w.every(has)?w.join('').length:0));
-    const R=HK.map(k=>{ const m=k.g.map(ok); return {id:k.id,all:m.length>1&&m.every(Boolean),top:m[0],n:m.reduce((a,x)=>a+x,0),same:k.q===n}; }); // n: πόσα γράμματα ταίριαξαν, ώστε να κερδίζει η πιο συγκεκριμένη πάθηση
-    const full=R.filter(x=>x.same||x.all).sort((a,b)=>b.same-a.same||b.n-a.n), near=R.filter(x=>x.top&&!full.includes(x)).sort((a,b)=>b.n-a.n);
-    return {hit:full[0]&&full[0].id, near:[...full.slice(1),...near].map(x=>x.id)}; }
+    return hipP||(hipP=Promise.all([hipAdd('meta'),hipAdd(LANG)]).then(()=>true).catch(()=>{ hipP=null; return false; })); }
+  function hipBody(id){ const r=HIP_META.q[id][0]; return hipB[r]||(hipB[r]=Promise.all([hipAdd('src-'+r),hipAdd(LANG+'-'+r)]).then(()=>true).catch(()=>{ hipB[r]=null; return false; })); }
+  // Μετά το πρώτο άνοιγμα κατεβαίνουν σιγά σιγά και οι υπόλοιπες περιοχές, ώστε η βιβλιοθήκη να δουλεύει χωρίς ίντερνετ.
+  let hipR=false;
+  async function hipRest(){ if(hipR||!(isPro()||HIP_PRE)||!navigator.onLine||(navigator.connection||{}).saveData) return; hipR=true; await new Promise(r=>setTimeout(r,4000)); const seen=new Set(); for(const id in HIP_META.q){ const r=HIP_META.q[id][0]; if(HIP_TX.q[id]&&!seen.has(r)){ seen.add(r); if(!await hipBody(id)){ hipR=false; return; } } } }
+  // Αναζήτηση: κάθε ερώτηση γίνεται έννοιες (HIP_TX.c, συνώνυμα: μέση = οσφυαλγία) και υπόλοιπες λέξεις. Οι σπάνιες λέξεις μετράνε περισσότερο.
+  function hipIndex(){ const C=Object.entries(HIP_TX.c||{}), Z=(HIP_TX.c&&HIP_TX.c.z||'').split(/\s+/).filter(Boolean).map(norm);
+    // «α+β»: και οι δύο λέξεις· «α+»: ολόκληρη λέξη· αλλιώς αρχή λέξης
+    const K=C.filter(c=>c[0]!=='z').map(([k,v])=>[k,v.split(/\s+/).filter(Boolean).map(a=>{ const p=a.split('+'), x=p.length===2&&!p[1]; return {x,p:p.filter(Boolean).map(w=>norm(w).trim())}; })]);
+    const zh=LANG==='zh', isZ=w=>Z.some(z=>z.length<5?w===z:w.startsWith(z));
+    const feat=q=>{ let n=norm(q).replace(/\s+/g,' ').trim(); const W=n.split(' ').flatMap(w=>{ const m=LANG==='ar'&&(w.match(/^[وفبك]?(?:ال|لل)(.{2,})$/)||w.match(/^[وفبكل](.{3,})$/)); return m?[m[1]]:[w]; }), c=new Set(), used=new Set();
+      K.forEach(([k,A])=>A.forEach(a=>{ const m=a.p.map(p=>zh?(n.includes(p)?[p]:[]):W.filter(w=>a.x?w===p:w.startsWith(p)||LANG==='de'&&p.length>4&&w.includes(p))); if(m.every(x=>x.length)){ c.add(k); m.flat().forEach(x=>used.add(x)); } }));
+      if(zh){ [...used,...Z].sort((a,b)=>b.length-a.length).forEach(u=>{ n=n.split(u).join(' '); }); return {c,w:[...new Set(tok(n))]}; }
+      return {c,w:[...new Set(W.filter(w=>w.length>1&&!used.has(w)&&!isZ(w)&&!STOPA.has(w)))]}; };
+    const D=Object.keys(HIP_META.q).filter(id=>HIP_TX.q[id]).map(id=>({id,q:norm(HIP_TX.q[id]).replace(/\s+/g,' ').trim(),...feat(HIP_TX.q[id])}));
+    const N=D.length, idf=n=>Math.log(1+N/(1+n)), dc={}, dw={}, key=w=>zh?w:w.slice(0,6);
+    D.forEach(d=>{ d.c.forEach(k=>{ dc[k]=(dc[k]||0)+1; }); new Set(d.w.map(key)).forEach(k=>{ dw[k]=(dw[k]||0)+1; }); });
+    D.forEach(d=>{ d.t=[...d.c].reduce((a,k)=>a+idf(dc[k]),0)+d.w.reduce((a,w)=>a+idf(dw[key(w)]),0)||1; });
+    return {D,feat,idf,dc,dw,key}; }
+  function hipFind(q){ if(!window.HIP_TX||!window.HIP_META) return {hit:null,near:[]}; if(!HX) HX=hipIndex();
+    // Ζητά δοκιμασίες, ασκήσεις ή αποκατάσταση και η ερώτηση της βιβλιοθήκης δεν τις έχει (miss): απαντά η εφαρμογή με τα δικά της τεστ και πρωτόκολλα, η βιβλιοθήκη μόνο προτείνει.
+    const {D,feat,idf,dc,dw,key}=HX, n=norm(q).replace(/\s+/g,' ').trim(), F=feat(q), T={};
+    let tot=0; F.c.forEach(k=>{ T[k]=idf(dc[k]||0); tot+=T[k]; });
+    const S=new Map(D.map(d=>[d,{a:0,b:0}])); F.c.forEach(k=>D.forEach(d=>{ if(d.c.has(k)){ const s=S.get(d); s.a+=T[k]; s.b+=T[k]; } }));
+    F.w.forEach(w=>{ const M=D.map(d=>[d,d.w.find(x=>hit(x,w))]).filter(x=>x[1]), t=idf(Math.max(M.length,8)); tot+=t; M.forEach(([d,x])=>{ const s=S.get(d); s.a+=t; s.b+=idf(dw[key(x)]); }); });
+    // a: πόσο από την ερώτηση του χρήστη καλύπτεται, b: πόσο από την ερώτηση της βιβλιοθήκης
+    const R=[...S].map(([d,s])=>({id:d.id,same:d.q===n,miss:['test','rehab','ex'].some(k=>F.c.has(k)&&!d.c.has(k)),a:tot?s.a/tot:0,b:Math.min(1,s.b/d.t)})).map(x=>({...x,s:x.same?2:0.6*x.a+0.4*x.b+(HIP_META.q[x.id][5]?0.1:0)})).filter(x=>x.same||x.a>=0.4).sort((a,b)=>b.s-a.s);
+    const top=R[0], core=top&&HIP_META.q[top.id][5], n1=F.c.size+F.w.length===1, gap=top?top.s-(R[1]?R[1].s:0):0;
+    const ok=top&&(top.same||!top.miss&&(n1?core&&top.b>=0.9:top.a>=0.75&&top.b>=0.4||core&&top.a>=0.6&&top.b>=0.45&&gap>=0.07));
+    return {hit:ok?top.id:null, near:R.slice(ok?1:0).filter(x=>x.s>=(top.same?0:top.s*0.6)).slice(0,8).map(x=>x.id)}; }
   // Στις δοκιμαστικές διευθύνσεις (πίσω από το Cloudflare Access) ανοίγει όλη η βιβλιοθήκη, για να ελεγχθεί πριν από τη δημοσίευση.
   const HIP_PRE=!FREEDEMO&&/^v\d+-[0-9a-f]{7,}\.anatomy3d-ultimate\.pages\.dev$/.test(location.hostname);
   const hipFree=id=>isPro()||HIP_PRE||!!HIP_META.q[id][4];
@@ -4708,18 +4731,22 @@ if((tx('hm')||{}).ask) tx('hm').ask[0]=ROD; tx('proPts').forEach(x=>{ if(x[0]===
     if(t==='r'&&window.RHB_TX&&RHB_TX.p[id]) return {l:'🏋️ '+tx('askOpen')+' · '+RHB_TX.p[id].t.split(' (')[0],f:()=>applyHash('rhb='+id)};
     if(t==='t'&&window.STX&&STX.t[id]) return {l:'🧪 '+tx('askOpen')+' · '+STX.t[id][0],f:()=>applyHash('test='+id)};
     return null; }
-  function hipShow(id,near){ const M=HIP_META.q[id], T=HIP_TX.q[id];
-    if(!hipFree(id)){ answer({kind:'lib',badge:'📚 '+tx('hipLib'),h:`<p class="ask-e">${esc(T[0])}</p><p>🔒 ${esc(tx('hipLock'))}</p>`,near,pro:true}); return; }
-    const rev=new Date(HIP_META.rev+'T12:00:00').toLocaleDateString(LANG,{month:'long',year:'numeric'});
-    answer({kind:'lib',badge:'📚 '+tx('hipLib'),h:`<p class="ask-e">${esc(T[0])}</p><span class="hip-ev e${M[1]}"><i aria-hidden="true"></i>${esc(tx('hipEv')[M[1]])}</span><p class="hip-a">${esc(T[2])}</p><ul class="ask-ml">${T[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="hip-p"><b>${esc(tx('hipPr'))}:</b> ${esc(T[4])}</p>`,
-      sources:M[3].map(k=>({title:HIP_META.s[k][0],url:HIP_META.s[k][1]})), foot:tx('hipRev',rev)+'. '+tx('hipDisc'), acts:M[2].map(hipAct).filter(Boolean), near, more:T[0], say:[T[2],...T[3],tx('hipPr')+'. '+T[4]]}); }
-  function hipList(r){ const B=f('hipLib'); if(!B) return; const ok=!!(window.HIP_TX&&window.HIP_META); B.hidden=!ok; if(!ok) return;
+  async function hipShow(id,near){ const M=HIP_META.q[id], q=HIP_TX.q[id];
+    if(!hipFree(id)){ answer({kind:'lib',badge:'📚 '+tx('hipLib'),h:`<p class="ask-e">${esc(q)}</p><p>🔒 ${esc(tx('hipLock'))}</p>`,near,pro:true}); return; }
+    if(!await hipBody(id)){ answer({kind:'err',badge:'📡',h:`<p>${esc(tx('askNoReach'))}</p>`}); return; }
+    const T=HIP_TX.a[id], rev=new Date(HIP_META.rev+'T12:00:00').toLocaleDateString(LANG,{month:'long',year:'numeric'});
+    answer({kind:'lib',badge:'📚 '+tx('hipLib'),h:`<p class="ask-e">${esc(q)}</p><span class="hip-ev e${M[1]}"><i aria-hidden="true"></i>${esc(tx('hipEv')[M[1]])}</span><p class="hip-a">${esc(T[0])}</p><ul class="ask-ml">${T[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="hip-p"><b>${esc(tx('hipPr'))}:</b> ${esc(T[2])}</p>`,
+      sources:M[3].map(k=>({title:HIP_META.s[k],url:'https://pubmed.ncbi.nlm.nih.gov/'+k+'/'})), foot:tx('hipRev',rev)+'. '+tx('hipDisc'), acts:M[2].map(hipAct).filter(Boolean), near, more:q, say:[T[0],...T[1],tx('hipPr')+'. '+T[2]]}); }
+  const HIP_N=12; // πόσες ερωτήσεις μιας περιοχής φαίνονται πριν από το «+»
+  function hipList(r,all){ const B=f('hipLib'); if(!B) return; const ok=!!(window.HIP_TX&&window.HIP_META); B.hidden=!ok; if(!ok) return;
     const ids=Object.keys(HIP_META.q).filter(id=>HIP_TX.q[id]), RG=Object.keys(HIP_TX.r).filter(k=>ids.some(id=>HIP_META.q[id][0]===k)); r=r||B.dataset.r||RG[0]; B.dataset.r=r;
-    const x=(B.querySelector('.hip-r')||{}).scrollLeft||0;
-    B.innerHTML=`<h3>📚 ${esc(tx('hipLib'))} <small>${ids.length}</small></h3><div class="hip-r">${RG.map(k=>`<button type="button" class="vb" data-r="${k}" aria-pressed="${k===r}">${esc(HIP_TX.r[k])}</button>`).join('')}</div><div class="hip-q">${ids.filter(id=>HIP_META.q[id][0]===r).map(qBtn).join('')}</div>`;
+    const x=(B.querySelector('.hip-r')||{}).scrollLeft||0, L=ids.filter(id=>HIP_META.q[id][0]===r).sort((a,b)=>HIP_META.q[b][4]-HIP_META.q[a][4]), V=all?L:L.slice(0,HIP_N);
+    B.innerHTML=`<h3>📚 ${esc(tx('hipLib'))} <small>${ids.length.toLocaleString(LANG)}</small></h3><div class="hip-r">${RG.map(k=>`<button type="button" class="vb" data-r="${k}" aria-pressed="${k===r}">${esc(HIP_TX.r[k])}</button>`).join('')}</div><div class="hip-q">${V.map(qBtn).join('')}${V.length<L.length?`<button type="button" class="vb hip-m2" data-all="${r}">${esc(tx('hipMore',L.length-V.length))}</button>`:''}</div>`;
     B.querySelector('.hip-r').scrollLeft=x; }
-  const qBtn=id=>`<button type="button" class="vb" data-h="${id}">${hipFree(id)?'':'🔒 '}${esc(HIP_TX.q[id][0])}</button>`;
-  function hipPick(id){ bubble('me',esc(HIP_TX.q[id][0])); hipShow(id,hipFind(HIP_TX.q[id][0]).near.filter(x=>x!==id)); }
+  const qBtn=id=>`<button type="button" class="vb" data-h="${id}">${hipFree(id)?'':'🔒 '}${esc(HIP_TX.q[id])}</button>`;
+  function hipPick(id){ sugg(''); bubble('me',esc(HIP_TX.q[id])); hipShow(id,hipFind(HIP_TX.q[id]).near.filter(x=>x!==id)); }
+  // Προτάσεις όσο γράφει ο χρήστης
+  function sugg(v){ const S=f('hipSug'); let ids=[]; if(v.trim().length>2&&window.HIP_TX&&window.HIP_META){ const h=hipFind(v); ids=[h.hit,...h.near].filter(Boolean).slice(0,3); } S.innerHTML=ids.map(qBtn).join(''); S.hidden=!ids.length; }
   // Αποθηκευμένες απαντήσεις: εγκεκριμένες (για όλους) και όσες ρώτησε αυτή η συσκευή
   const J=k=>{ try{ return JSON.parse(LS.get(k)||'null'); }catch(e){ return null; } };
   let APR=J('v3dAskA')||{t:0,a:[]}, MINE=J('v3dAskC')||{};
@@ -4763,10 +4790,10 @@ if((tx('hm')||{}).ask) tx('hm').ask[0]=ROD; tx('proPts').forEach(x=>{ if(x[0]===
     if(j.limit!=null&&j.left!=null){ f('askQuota').textContent=tx('askLeft',j.left,j.limit); }
     answer(fromItem(j,'ai')); }
   let chain=Promise.resolve();
-  function ask(q){ q=String(q||'').trim(); if(!q) return; inp.value=''; chain=chain.then(()=>askNow(q)).catch(e=>{ console.error('ask',e); answer({kind:'err',badge:'⚠️',h:'<p>'+esc(tx('askErr'))+'</p>'}); }); }
+  function ask(q){ q=String(q||'').trim(); if(!q) return; inp.value=''; sugg(''); chain=chain.then(()=>askNow(q)).catch(e=>{ console.error('ask',e); answer({kind:'err',badge:'⚠️',h:'<p>'+esc(tx('askErr'))+'</p>'}); }); }
   async function askNow(q){ bubble('me',esc(q));
     if(!window.STX||!window.RHB_TX) await new Promise(res=>{ let n=0; const done=()=>{ if(++n===2) res(); }; stLoad(done); rhbLoad(done); setTimeout(res,2500); });
-    await hipLoad(); const lib=hipFind(q); if(lib.hit){ hipShow(lib.hit,lib.near); return; }
+    await hipLoad(); const lib=hipFind(q); if(lib.hit){ await hipShow(lib.hit,lib.near); return; }
     const ap=similar(q,APR.a); if(ap){ answer(fromItem(ap,'ok')); return; }
     const o=local(q); if(o){ answer({kind:'off',badge:tx('askOff'),...o,near:lib.near,more:q}); return; }
     const mine=MINE[qkey(q)]; if(mine){ answer(fromItem(mine,'ai')); return; }
@@ -4790,13 +4817,15 @@ if((tx('hm')||{}).ask) tx('hm').ask[0]=ROD; tx('proPts').forEach(x=>{ if(x[0]===
   f('askRod').innerHTML=ROD;
   const ex=f('askEx'); ex.innerHTML=`<ol class="hip-how">${tx('hipHow').map(x=>`<li><span aria-hidden="true">${x[0]}</span><div><b>${esc(x[1])}</b><p>${esc(x[2])}</p></div></li>`).join('')}</ol><p class="hip-d">${esc(tx('hipDisc'))}</p><section id="hipLib" hidden></section><p>${esc(tx('askTry'))}</p>`+tx('askEx').map(q=>`<button type="button" class="vb">${esc(q)}</button>`).join('')+`<button type="button" class="vb" data-ln="1">${esc(tx('askVoiceQ'))}</button>`;
   log.addEventListener('click',e=>{ const b=e.target.closest('[data-h]'); if(b) hipPick(b.dataset.h); });
-  ex.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.r){ hipList(b.dataset.r); return; } if(b.dataset.h){ hipPick(b.dataset.h); return; } if(b.dataset.ln){ dlg.close(); if(document.body.classList.contains('mob')) detSet(false); const l=f('listen'); l.open=true; const m=f('lnMode'); m.value='quiz'; l.scrollIntoView({block:'nearest',behavior:'smooth'}); return; } ask(b.textContent); });
+  f('hipSug').addEventListener('click',e=>{ const b=e.target.closest('[data-h]'); if(b){ inp.value=''; hipPick(b.dataset.h); } });
+  inp.addEventListener('input',()=>sugg(inp.value));
+  ex.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.r){ hipList(b.dataset.r); return; } if(b.dataset.all){ hipList(b.dataset.all,true); return; } if(b.dataset.h){ hipPick(b.dataset.h); return; } if(b.dataset.ln){ dlg.close(); if(document.body.classList.contains('mob')) detSet(false); const l=f('listen'); l.open=true; const m=f('lnMode'); m.value='quiz'; l.scrollIntoView({block:'nearest',behavior:'smooth'}); return; } ask(b.textContent); });
   readC.checked=LS.get('v3dAskRead')!=null?LS.get('v3dAskRead')==='1':voiceOn; readC.addEventListener('change',()=>{ LS.set('v3dAskRead',readC.checked?'1':'0'); if(!readC.checked) hush(); });
   if(!SS) f('askReadW').hidden=true;
   f('askForm').addEventListener('submit',e=>{ e.preventDefault(); micStop(); ask(inp.value); });
   f('askX').addEventListener('click',()=>dlg.close()); dlg.addEventListener('close',()=>{ micStop(); hush(); });
   f('askClr').addEventListener('click',()=>{ log.innerHTML=''; ex.hidden=false; hipList(); ex.scrollTop=0; });
-  btn.addEventListener('click',()=>{ if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open',''); stLoad(()=>{}); rhbLoad(()=>{}); hipLoad().then(()=>hipList()); if(window.refLoad) window.refLoad().catch(()=>{}); syncApproved(); if(!matchMedia('(max-width:700px)').matches) setTimeout(()=>inp.focus(),50); });
+  btn.addEventListener('click',()=>{ if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open',''); stLoad(()=>{}); rhbLoad(()=>{}); hipLoad().then(ok=>{ hipList(); if(ok) hipRest(); }); if(window.refLoad) window.refLoad().catch(()=>{}); syncApproved(); if(!matchMedia('(max-width:700px)').matches) setTimeout(()=>inp.focus(),50); });
   window.askOpen=q=>{ btn.click(); if(q) ask(q); };
   window.__hip={find:hipFind,load:hipLoad}; // για τους ελέγχους
   setTimeout(syncApproved,8000); }

@@ -400,7 +400,7 @@ mhHide:"✂️ Ausblenden", mhHideT:"Diesen Muskel ausblenden, um zu sehen, was 
  askBtn:"Hippokrates",
  askT:"Hippokrates",
  askSub:"Klinische Antworten mit Reviews und Quellen",
- hipHow:[["📖", "Aus der App", "Muskeln, Nerven, Tests, Protokolle und der Leitfaden. Auch offline."], ["📚", "Studienbibliothek", "Fertige Antworten aus Leitlinien und Reviews, mit Links."], ["🌐", "Neue KI-Suche", "Nur wenn es keine fertige Antwort gibt. Bis zu 30 Fragen im Monat."]], hipDisc:"Lernmaterial. Die Antworten werden mit KI aus den angezeigten Quellen verfasst und ersetzen keine klinische Untersuchung.", hipLib:"Studienbibliothek", hipNear:"Passende fertige Antworten:", hipEv:["Starke Evidenz", "Mäßige Evidenz", "Begrenzte Evidenz"], hipPr:"In der Praxis", hipRev:"Quellen geprüft: {0}", hipLock:"Die Antwort mit ihren Quellen gehört zu Pro. Fragen ohne 🔒 sind kostenlos.",
+ hipMore:v=>`${v} weitere Fragen`, hipHow:[["📖", "Aus der App", "Muskeln, Nerven, Tests, Protokolle und der Leitfaden. Auch offline."], ["📚", "Studienbibliothek", "Fertige Antworten aus Leitlinien und Reviews, mit Links."], ["🌐", "Neue KI-Suche", "Nur wenn es keine fertige Antwort gibt. Bis zu 30 Fragen im Monat."]], hipDisc:"Lernmaterial. Die Antworten werden mit KI aus den angezeigten Quellen verfasst und ersetzen keine klinische Untersuchung.", hipLib:"Studienbibliothek", hipNear:"Passende fertige Antworten:", hipEv:["Starke Evidenz", "Mäßige Evidenz", "Begrenzte Evidenz"], hipPr:"In der Praxis", hipRev:"Quellen geprüft: {0}", hipLock:"Die Antwort mit ihren Quellen gehört zu Pro. Fragen ohne 🔒 sind kostenlos.",
  askPh:"Schreib deine Frage…",
  askSend:"Senden",
  askMic:"Per Sprache fragen",

@@ -1,0 +1,2 @@
+Object.assign(HIP_TX.a,{
+ falls:["Ejercicios de equilibrio y funcionales. Reducen las caídas más o menos en una cuarta parte.",["Cochrane 2019 (108 estudios, 23.407 personas): 23% menos caídas y 15% menos personas que se caen (certeza alta).","La combinación de equilibrio, ejercicios funcionales y resistencia probablemente también reduce las caídas. El Tai Chi quizá ayuda.","De la resistencia sola, el baile o caminar no sabemos si reducen las caídas."],"Da un programa que ponga a prueba de verdad el equilibrio y mantenlo a largo plazo. No te conformes con caminar."]});

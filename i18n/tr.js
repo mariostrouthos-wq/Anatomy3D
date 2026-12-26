@@ -400,7 +400,7 @@ mhHide:"✂️ Gizle", mhHideT:"Altında ne olduğunu görmek için bu kası giz
  askBtn:"Hipokrat",
  askT:"Hipokrat",
  askSub:"Derlemeler ve kaynaklarla klinik yanıtlar",
- hipHow:[["📖", "Uygulamadan", "Kaslar, sinirler, testler, protokoller ve Rehber. İnternetsiz de çalışır."], ["📚", "Araştırma kütüphanesi", "Kılavuz ve derlemelerden hazır yanıtlar, bağlantılarıyla."], ["🌐", "Yapay zekâ ile yeni arama", "Yalnızca hazır yanıt yoksa. Ayda en fazla 30 soru."]], hipDisc:"Eğitim içeriğidir. Yanıtlar, gösterilen kaynaklardan yapay zekâ ile yazılır ve klinik muayenenin yerini tutmaz.", hipLib:"Araştırma kütüphanesi", hipNear:"İlgili hazır yanıtlar:", hipEv:["Güçlü kanıt", "Orta düzey kanıt", "Sınırlı kanıt"], hipPr:"Uygulamada", hipRev:"Kaynak kontrolü: {0}", hipLock:"Yanıt ve kaynakları Pro’da. 🔒 olmayan sorular ücretsiz.",
+ hipMore:v=>`${v} soru daha`, hipHow:[["📖", "Uygulamadan", "Kaslar, sinirler, testler, protokoller ve Rehber. İnternetsiz de çalışır."], ["📚", "Araştırma kütüphanesi", "Kılavuz ve derlemelerden hazır yanıtlar, bağlantılarıyla."], ["🌐", "Yapay zekâ ile yeni arama", "Yalnızca hazır yanıt yoksa. Ayda en fazla 30 soru."]], hipDisc:"Eğitim içeriğidir. Yanıtlar, gösterilen kaynaklardan yapay zekâ ile yazılır ve klinik muayenenin yerini tutmaz.", hipLib:"Araştırma kütüphanesi", hipNear:"İlgili hazır yanıtlar:", hipEv:["Güçlü kanıt", "Orta düzey kanıt", "Sınırlı kanıt"], hipPr:"Uygulamada", hipRev:"Kaynak kontrolü: {0}", hipLock:"Yanıt ve kaynakları Pro’da. 🔒 olmayan sorular ücretsiz.",
  askPh:"Sorunu yaz…",
  askSend:"Gönder",
  askMic:"Sesle sor",

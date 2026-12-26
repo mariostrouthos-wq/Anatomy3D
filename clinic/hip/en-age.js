@@ -1,0 +1,2 @@
+Object.assign(HIP_TX.a,{
+ falls:["Balance and functional exercises. They reduce falls by about a quarter.",["Cochrane 2019 (108 studies, 23,407 people): 23% fewer falls and 15% fewer people who fall (high certainty).","Combining balance, functional exercises and resistance probably also reduces falls. Tai Chi may help.","For resistance alone, dance or walking we do not know whether they reduce falls."],"Give a programme that really challenges balance and continue it long term. Do not settle for walking."]});

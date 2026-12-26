@@ -1,7 +1,7 @@
 /* Service worker: η εφαρμογή δουλεύει χωρίς ίντερνετ μετά την πρώτη φόρτωση. */
-const VERSION = 'anatomy3d-v147';
+const VERSION = 'anatomy3d-v148';
 // Τα αρχεία κώδικα έχουν ?v=… στο index.html· άλλαξέ το και εδώ (AV) σε κάθε έκδοση.
-const AV = '147';
+const AV = '148';
 const CORE = ['./', './index.html', './manifest.webmanifest',
   ...['js/ui-el.js', 'js/regions.js', 'js/muscles.js', 'js/blood.js', 'js/app.js', 'js/ref.js', 'js/sources.js', 'js/clinic.js', 'js/sheet.js', 'js/lodw.js', 'css/app.css', 'css/sheet.css'].map(f => './' + f + '?v=' + AV),
   './css/fonts.css?v=1', ...['three.module.js', 'addons/controls/OrbitControls.js', 'addons/renderers/CSS2DRenderer.js', 'addons/environments/RoomEnvironment.js', 'addons/libs/meshopt_decoder.module.js'].map(f => './js/vendor/three-0.170.0/' + f), './js/vendor/three-mesh-bvh-0.8.3/index.module.js',
@@ -9,7 +9,7 @@ const CORE = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 // Τα αρχεία γλώσσας (i18n/*.js) αποθηκεύονται όταν ζητηθούν (cache-first παρακάτω).
 // Τα όργανα κατεβαίνουν όταν τα ανοίξει ο χρήστης· τα κρατάμε στο παρασκήνιο για offline.
-const LATER = ['./s.html', './js/vendor/fflate.js?v=1', './js/vendor/qrcode.js?v=1', './rehab/vid.js?v=1', './rehab/vidmap.js?v=1', './clinic/hip-meta.js?v=2', './clinic/hip-el.js?v=2', './ao2.bin', './organs.json', './organs.bin', './extra.json', './extra.bin'];
+const LATER = ['./s.html', './js/vendor/fflate.js?v=1', './js/vendor/qrcode.js?v=1', './rehab/vid.js?v=1', './rehab/vidmap.js?v=1', './ao2.bin', './organs.json', './organs.bin', './extra.json', './extra.bin'];
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const c = await caches.open(VERSION);

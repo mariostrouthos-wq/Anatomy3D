@@ -1,0 +1,18 @@
+Object.assign(HIP_META.s,{
+"24785484":"Slobodyanyuk K et al. Clinical improvement through nonoperative treatment of adult spinal deformity: who is likely to benefit?. Neurosurg Focus 2014;36(5):E2.",
+"26615791":"Newman M et al. Spinal Orthoses for Vertebral Osteoporosis and Osteoporotic Vertebral Fracture: A Systematic Review. Arch Phys Med Rehabil 2016;97(6):1013-25.",
+"28507887":"Teles AR et al. Effectiveness of Operative and Nonoperative Care for Adult Spinal Deformity: Systematic Review of the Literature. Global Spine J 2017;7(2):170-178.",
+"28694598":"Etemadifar MR et al. Successful brace treatment of Scheuermann's kyphosis with different angles. J Craniovertebr Junction Spine 2017;8(2):136-143.",
+"30399208":"Buchbinder R et al. Percutaneous vertebroplasty for osteoporotic vertebral compression fracture. Cochrane Database Syst Rev 2018;11(11):CD006349.",
+"30470688":"Battle C et al. Comparison of the use of lung ultrasound and chest radiography in the diagnosis of rib fractures: a systematic review. Emerg Med J 2019;36(3):185-190.",
+"31273764":"Gibbs JC et al. Exercise for improving outcomes after osteoporotic vertebral fracture. Cochrane Database Syst Rev 2019;7(7):CD008618.",
+"32785775":"Kemmler W et al. Effects of Different Types of Exercise on Bone Mineral Density in Postmenopausal Women: A Systematic Review and Meta-analysis. Calcif Tissue Int 2020;107(5):409-439.",
+"34375856":"Jenkins HJ et al. Decreasing thoracic hyperkyphosis - Which treatments are most effective? A systematic literature review and meta-analysis. Musculoskelet Sci Pract 2021;56:102438.",
+"36730672":"Mukherjee K et al. Non-surgical management and analgesia strategies for older adults with multiple rib fractures: A systematic review, meta-analysis, and joint practice management guideline from the Eastern Association for the Surgery of Trauma and the Chest Wall Injury Society. J Trauma Acute Care Surg 2023;94(3):398-407.",
+"36749350":"Mohebbi R et al. Exercise training and bone mineral density in postmenopausal women: an updated systematic review and meta-analysis of intervention studies with emphasis on potential moderators. Osteoporos Int 2023;34(7):1145-1178.",
+"36840787":"Peckett KH et al. Bracing and taping interventions for individuals with vertebral fragility fractures: a systematic review of randomized controlled trials with GRADE assessment. Arch Osteoporos 2023;18(1):36.",
+"38415871":"Romano M et al. Therapeutic exercises for idiopathic scoliosis in adolescents. Cochrane Database Syst Rev 2024;2(2):CD007837.",
+"38531472":"Chen J et al. The Superiority of Schroth Exercise Combined Brace Treatment for Mild-to-Moderate Adolescent Idiopathic Scoliosis: A Systematic Review and Network Meta-Analysis. World Neurosurg 2024;186:184-196.e9.",
+"39488357":"Expert Panel on Neurological Imaging et al. ACR Appropriateness Criteria® Thoracic Back Pain. J Am Coll Radiol 2024;21(11S):S504-S517.",
+"39910551":"Zhao P et al. Clinical outcome analysis for surgical fixation versus conservative treatment on rib fractures: a systematic evaluation and meta-analysis. World J Emerg Surg 2025;20(1):10.",
+"40656945":"Zhu Y et al. Effectiveness of Schroth exercises for adolescent idiopathic scoliosis: a meta-analysis. PeerJ 2025;13:e19639."});

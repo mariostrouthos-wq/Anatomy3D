@@ -400,7 +400,7 @@ mhHide:"✂️ Nascondi", mhHideT:"Nascondi questo muscolo per vedere cosa c’�
  askBtn:"Ippocrate",
  askT:"Ippocrate",
  askSub:"Risposte cliniche con revisioni e fonti",
- hipHow:[["📖", "Dall’app", "Muscoli, nervi, test, protocolli e la Guida. Funziona anche offline."], ["📚", "Biblioteca di studi", "Risposte pronte da linee guida e revisioni, con i link."], ["🌐", "Nuova ricerca con IA", "Solo quando non c’è una risposta pronta. Fino a 30 domande al mese."]], hipDisc:"Materiale didattico. Le risposte sono scritte con l’IA a partire dalle fonti mostrate e non sostituiscono l’esame clinico.", hipLib:"Biblioteca di studi", hipNear:"Risposte pronte correlate:", hipEv:["Prove solide", "Prove moderate", "Prove limitate"], hipPr:"In pratica", hipRev:"Fonti verificate: {0}", hipLock:"La risposta con le sue fonti è in Pro. Le domande senza 🔒 sono gratuite.",
+ hipMore:v=>`Altre ${v} domande`, hipHow:[["📖", "Dall’app", "Muscoli, nervi, test, protocolli e la Guida. Funziona anche offline."], ["📚", "Biblioteca di studi", "Risposte pronte da linee guida e revisioni, con i link."], ["🌐", "Nuova ricerca con IA", "Solo quando non c’è una risposta pronta. Fino a 30 domande al mese."]], hipDisc:"Materiale didattico. Le risposte sono scritte con l’IA a partire dalle fonti mostrate e non sostituiscono l’esame clinico.", hipLib:"Biblioteca di studi", hipNear:"Risposte pronte correlate:", hipEv:["Prove solide", "Prove moderate", "Prove limitate"], hipPr:"In pratica", hipRev:"Fonti verificate: {0}", hipLock:"La risposta con le sue fonti è in Pro. Le domande senza 🔒 sono gratuite.",
  askPh:"Scrivi la tua domanda…",
  askSend:"Invia",
  askMic:"Chiedi a voce",

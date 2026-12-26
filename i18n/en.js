@@ -400,7 +400,7 @@ mhHide:"✂️ Hide", mhHideT:"Hide this muscle to see what lies beneath", mhDig
  askBtn:"Hippocrates",
  askT:"Hippocrates",
  askSub:"Clinical answers with reviews and sources",
- hipHow:[["📖", "From the app", "Muscles, nerves, tests, protocols and the Guide. Works offline."], ["📚", "Research library", "Prepared answers from guidelines and reviews, with links."], ["🌐", "New AI search", "Only when there is no prepared answer. Up to 30 questions a month."]], hipDisc:"Educational content. Answers are written with AI from the sources shown and do not replace a clinical examination.", hipLib:"Research library", hipNear:"Related prepared answers:", hipEv:["Strong evidence", "Moderate evidence", "Limited evidence"], hipPr:"In practice", hipRev:"Sources checked: {0}", hipLock:"The answer with its sources is part of Pro. Questions without 🔒 are free.",
+ hipMore:v=>`${v} more questions`, hipHow:[["📖", "From the app", "Muscles, nerves, tests, protocols and the Guide. Works offline."], ["📚", "Research library", "Prepared answers from guidelines and reviews, with links."], ["🌐", "New AI search", "Only when there is no prepared answer. Up to 30 questions a month."]], hipDisc:"Educational content. Answers are written with AI from the sources shown and do not replace a clinical examination.", hipLib:"Research library", hipNear:"Related prepared answers:", hipEv:["Strong evidence", "Moderate evidence", "Limited evidence"], hipPr:"In practice", hipRev:"Sources checked: {0}", hipLock:"The answer with its sources is part of Pro. Questions without 🔒 are free.",
  askPh:"Type your question…",
  askSend:"Send",
  askMic:"Ask by voice",

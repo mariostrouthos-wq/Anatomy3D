@@ -1,0 +1,2 @@
+Object.assign(HIP_TX.a,{
+ falls:["Esercizi di equilibrio e funzionali. Riducono le cadute di circa un quarto.",["Cochrane 2019 (108 studi, 23.407 persone): 23% di cadute in meno e 15% di persone che cadono in meno (certezza alta).","La combinazione di equilibrio, esercizi funzionali e resistenza probabilmente riduce anch’essa le cadute. Il Tai Chi forse aiuta.","Per la sola resistenza, la danza o il cammino non sappiamo se riducano le cadute."],"Dai un programma che metta davvero alla prova l’equilibrio e continualo a lungo termine. Non accontentarti del cammino."]});

@@ -1,0 +1,2 @@
+Object.assign(HIP_TX.a,{
+ falls:["Denge egzersizleri ve işlevsel egzersizler. Düşmeleri yaklaşık dörtte bir azaltır.",["Cochrane 2019 (108 çalışma, 23.407 kişi): %23 daha az düşme ve %15 daha az düşen kişi (yüksek kesinlik).","Denge, işlevsel egzersiz ve direncin birleşimi de muhtemelen düşmeleri azaltır. Tai Chi belki yardımcı olur.","Yalnız direnç, dans veya yürüyüşün düşmeleri azaltıp azaltmadığını bilmiyoruz."],"Dengeyi gerçekten zorlayan bir program ver ve uzun süre sürdür. Yalnız yürüyüşle yetinme."]});

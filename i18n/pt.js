@@ -400,7 +400,7 @@ mhHide:"✂️ Ocultar", mhHideT:"Oculte este músculo para ver o que há embaix
  askBtn:"Hipócrates",
  askT:"Hipócrates",
  askSub:"Respostas clínicas com revisões e fontes",
- hipHow:[["📖", "Do app", "Músculos, nervos, testes, protocolos e o Guia. Funciona sem internet."], ["📚", "Biblioteca de estudos", "Respostas prontas a partir de diretrizes e revisões, com links."], ["🌐", "Nova busca com IA", "Só quando não há uma resposta pronta. Até 30 perguntas por mês."]], hipDisc:"Conteúdo educativo. As respostas são escritas com IA a partir das fontes exibidas e não substituem o exame clínico.", hipLib:"Biblioteca de estudos", hipNear:"Respostas prontas relacionadas:", hipEv:["Evidência forte", "Evidência moderada", "Evidência limitada"], hipPr:"Na prática", hipRev:"Fontes verificadas: {0}", hipLock:"A resposta com as fontes está no Pro. As perguntas sem 🔒 são grátis.",
+ hipMore:v=>`Mais ${v} perguntas`, hipHow:[["📖", "Do app", "Músculos, nervos, testes, protocolos e o Guia. Funciona sem internet."], ["📚", "Biblioteca de estudos", "Respostas prontas a partir de diretrizes e revisões, com links."], ["🌐", "Nova busca com IA", "Só quando não há uma resposta pronta. Até 30 perguntas por mês."]], hipDisc:"Conteúdo educativo. As respostas são escritas com IA a partir das fontes exibidas e não substituem o exame clínico.", hipLib:"Biblioteca de estudos", hipNear:"Respostas prontas relacionadas:", hipEv:["Evidência forte", "Evidência moderada", "Evidência limitada"], hipPr:"Na prática", hipRev:"Fontes verificadas: {0}", hipLock:"A resposta com as fontes está no Pro. As perguntas sem 🔒 são grátis.",
  askPh:"Digite sua pergunta…",
  askSend:"Enviar",
  askMic:"Perguntar por voz",
