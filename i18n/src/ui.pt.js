@@ -239,6 +239,7 @@ joints:{"sho": "Articulação do ombro (glenoumeral)", "elb": "Articulação do 
  romPick:"Movimento",
  romNorm:"Amplitude normal (AAOS)",
  romMus:"Músculos em ação (motores principais)",
+ romVar:"não está presente em todas as pessoas",
  romFrom:"a partir de {0}°",
  romPlay:"▶ Reproduzir",
  romStop:"⏸ Parar",

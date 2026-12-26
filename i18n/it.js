@@ -240,6 +240,7 @@ joints:{"sho": "Articolazione della spalla (glenomerale)", "elb": "Articolazione
  romPick:"Movimento",
  romNorm:"Escursione normale (AAOS)",
  romMus:"Muscoli al lavoro (motori principali)",
+ romVar:"non presente in tutti",
  romFrom:"da {0}°",
  romPlay:"▶ Avvia",
  romStop:"⏸ Ferma",

@@ -240,6 +240,7 @@ joints:{"sho": "Articulation de l’épaule (glénohumérale)", "elb": "Articula
  romPick:"Mouvement",
  romNorm:"Amplitude normale (AAOS)",
  romMus:"Muscles actifs (moteurs principaux)",
+ romVar:"absent chez certaines personnes",
  romFrom:"à partir de {0}°",
  romPlay:"▶ Lancer",
  romStop:"⏸ Arrêter",

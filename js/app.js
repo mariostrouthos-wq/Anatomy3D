@@ -2117,7 +2117,7 @@ const ROMS=[
  ['mtp_ext','mtp','ext',70,a=>({hip:[-90],kn:[90],dg:{mtp:-a}}),'toe',[0.1,0.46,0.47],RX([[/^(Μακρός|Βραχύς) εκτείνων τον μεγάλο δάκτυλο/]]),0,''],
  ['neck_flex','neck','flex',45,a=>({neck:[a*0.75],head:[a*0.25]}),'side',[0,1.5,-0.02],RX([[/^Στερνοκλειδομαστοειδής/],[/^Μακρός τραχήλου/],[/^Μακρός κεφαλής/],[/^Πρόσθιος (σκαληνός|ορθός κεφαλής)/]]),1,''],
  ['neck_ext','neck','ext',45,a=>({neck:[-a*0.75],head:[-a*0.25]}),'side',[0,1.5,-0.02],RX([[/^Σπληνοειδής/],[/^Ημιακανθώδης (κεφαλής|τραχήλου)/],[/^Μακρότατος (κεφαλής|τραχήλου)/],[/^Τραπεζοειδής – κατιούσα/],[/οπίσθιος ορθός κεφαλής$/],[/^Άνω λοξός κεφαλής/]]),1,''],
- ['neck_lat','neck','lat',45,a=>({neck:[0,0,-a]}),'front',[0,1.5,-0.02],RX([[/σκαληνός$/],[/^Στερνοκλειδομαστοειδής/],[/^Σπληνοειδής/],[/^Ανελκτήρας της ωμοπλάτης/],[/^Τραπεζοειδής – κατιούσα/],[/μεσεγκάρσιοι τραχήλου$/]]),1,'latIpsi'],
+ ['neck_lat','neck','lat',45,a=>({neck:[0,0,-a]}),'front',[0,1.5,-0.02],RX([[/^Πρόσθιος σκαληνός$/],[/^Μέσος σκαληνός$/],[/^Οπίσθιος σκαληνός$/],[/^Στερνοκλειδομαστοειδής/],[/^Σπληνοειδής/],[/^Ανελκτήρας της ωμοπλάτης/],[/^Τραπεζοειδής – κατιούσα/],[/μεσεγκάρσιοι τραχήλου$/],[/^Ελάχιστος σκαληνός$/]]),1,'latIpsi'],
  ['neck_rot','neck','rot',90,a=>({neck:[0,a*0.5],head:[0,a*0.5]}),'front',[0,1.5,-0.02],RX([[/^Στερνοκλειδομαστοειδής/],[/^Σπληνοειδής/],[/^Κάτω λοξός κεφαλής/],[/^Μείζων οπίσθιος ορθός κεφαλής/]]),1,'neckRot'],
  ['td_flex','tho','flex',35,a=>({tho:[a]}),'side',[0,1.25,-0.02],RX([[/^Ορθός κοιλιακός/],[/^(Έξω|Έσω) λοξός κοιλιακός/]]),1,''],
  ['td_ext','tho','ext',25,a=>({tho:[-a]}),'side',[0,1.25,-0.02],RX([[/^Λαγονοπλευρικός θώρακα/],[/^Μακρότατος θώρακα/],[/^Ακανθώδης θώρακα/],[/^Ημιακανθώδης θώρακα/],[/^Πολυσχιδής/]]),1,''],
@@ -2179,7 +2179,7 @@ function romShow(key){ if(LES) lesOff(); orgUnpick(); clearAttach(); if(PLAY) en
   const J=tx('romJ'), M=tx('romM'), el=document.getElementById('detail');
   const opts=[...new Set(ROMS.map(r=>r[1]))].map(j=>`<optgroup label="${esc(J[j])}">${ROMS.filter(r=>r[1]===j).map(r=>`<option value="${r[0]}"${r[0]===key?' selected':''}>${esc(J[j]+': '+M[r[2]])}</option>`).join('')}</optgroup>`).join('');
   const li=[]; R.list.forEach(x=>x.infos.forEach(i=>li.push({i,from:x.from}))); const seen=new Set();
-  const rows=li.filter(o=>{ const k=o.i.nm; if(seen.has(k)) return false; seen.add(k); return true; }).map(o=>`<li data-from="${o.from}"><b>${esc(o.i.nm)}</b>${o.from?` <span class="from">${esc(tx('romFrom',o.from))}</span>`:''}<small>${o.i.roots.length?esc(rng(o.i.roots))+' · ':''}${esc(o.i.nerveT)}</small></li>`).join('');
+  const rows=li.filter(o=>{ const k=o.i.nm; if(seen.has(k)) return false; seen.add(k); return true; }).map(o=>`<li data-from="${o.from}"><b>${esc(o.i.nm)}</b>${o.from?` <span class="from">${esc(tx('romFrom',o.from))}</span>`:''}${ROMVAR.test(o.i.name)?` <span class="from">${esc(tx('romVar'))}</span>`:''}<small>${o.i.roots.length?esc(rng(o.i.roots))+' · ':''}${esc(o.i.nerveT)}</small></li>`).join('');
   el.innerHTML=`<div class="les-h"><h3>📐 ${tx('romH')}</h3><button class="nb rom-more" id="romMore" type="button"></button><button class="nb" id="romX" aria-label="${esc(tx('lesExit'))}">✕</button></div>
   <label class="les-sel"><span>${tx('romPick')}</span><select id="romSel">${opts}</select></label>
   <div class="rom-g"><div class="rom-deg" id="romDeg" data-max="${R.m==='extf'?'→ 0°':'/ '+(ROMBAND[R.key]?ROMBAND[R.key]+'–':'')+R.max+'°'}">${R.m==='extf'?R.max:0}°</div><div class="rom-n">${tx('romNorm').replace('AAOS',ROMREF(R))}<b>${ROMNR[R.key]?ROMNR[R.key]:R.key.endsWith('_ext')&&R.m==='extf'?R.max+'° → 0°':'0–'+R.max+'°'}</b></div></div>
@@ -2218,6 +2218,8 @@ function romFit(R,c,dir,min){ const [g,n]=ROMPJ[R.j], P=[], q=new THREE.Vector3(
 const ROMNR={sg_el:'≈ 45°',sg_dep:'≈ 10°',sg_pro:'15–30°',sg_ret:'15–30°',neck_rot:'75–90°'};
 // κινήσεις με εύρος αντί για μία τιμή: από πόσες μοίρες αρχίζει το φυσιολογικό τέλος (χρωματιστή ζώνη στο ρυθμιστικό)
 const ROMBAND={neck_rot:75};
+// μύες που δεν υπάρχουν σε όλους τους ανθρώπους: τελευταίοι στη λίστα, με σημείωση (StatPearls: 30–71%)
+const ROMVAR=/^Ελάχιστος σκαληνός$/;
 // [σύντομη, πλήρης] πηγή των μοιρών κάθε κίνησης
 const ROMRF={A:['AAOS','AAOS (Greene & Heckman, 1994)'],N:['Neumann','Neumann, Kinesiology of the Musculoskeletal System'],M:['Muscolino','Muscolino, Manual Therapy for the Low Back and Pelvis, 2015'],G:['Magee, Neumann','Magee, Sueki & Chepeha 2011 · Neumann']};
 // πηγές για τους μύες: κάθε λίστα ελέγχθηκε στη σελίδα που αναφέρεται (βλ. BOOKS στο js/sources.js)
@@ -2225,7 +2227,7 @@ const ROMMS=[[/^sh_abd$/,'Neumann (Shoulder Complex) · Bagg & Forrest 1986 · S
  [/^(mcp|pip|dip)_/,'OpenStax (Upper Limb) · StatPearls (Hand Flexors) · WSU (Hand)'],[/^(cmc|tmc|tip)_/,'WSU (Hand) · OpenStax (Upper Limb) · Thompson (Thumb)'],[/^mtp_/,'StatPearls (Foot Muscles)'],[/^(td|tr|lb)_(ext|lat|rot)$/,'StatPearls (Back) · Kenhub (Back Muscles) · Kenhub (Trunk) · OpenStax (Trunk)'],[/^(td|tr|lb)_flex$/,'Kenhub (Trunk)'],
  [/^sh_/,'StatPearls (Shoulder) · StatPearls (Scapula) · Brookbush (Shoulder)'],[/^el_flex$/,'OpenStax (Upper Limb) · Radiopaedia (Pronator Teres)'],[/^(el|fa)_/,'OpenStax (Upper Limb)'],[/^wr_(flex|ext)$/,'OpenStax (Upper Limb) · Thompson (Hand)'],[/^wr_ud$/,'Neumann (Wrist) · OpenStax (Upper Limb)'],
  [/^hip_(ext|abd|add)$/,'Neumann (Hip)'],[/^hip_er$/,'Neumann (Hip) · OpenStax (Lower Limb)'],[/^kn_/,'Kinetic Anatomy · OpenStax (Lower Limb)'],[/^an_(inv|ev)$/,'Kenhub (Leg) · WSU (Ankle) · Brookbush (Ankle)'],[/^an_/,'Kenhub (Leg) · WSU (Ankle)'],
- [/^neck_flex$/,'Kenhub (Neck)'],[/^neck_ext$/,'Kenhub (Back Muscles) · Kenhub (Semispinalis) · Kenhub (Suboccipital) · Kenhub (Trapezius)'],[/^neck_lat$/,'Kenhub (Neck) · Kenhub (Back Muscles) · Kenhub (Levator) · Kenhub (Trapezius)'],[/^neck_rot$/,'Kenhub (Neck) · Kenhub (Back Muscles) · Kenhub (Suboccipital)']];
+ [/^neck_flex$/,'Kenhub (Neck)'],[/^neck_ext$/,'Kenhub (Back Muscles) · Kenhub (Semispinalis) · Kenhub (Suboccipital) · Kenhub (Trapezius)'],[/^neck_lat$/,'StatPearls (Scalenus) · Kenhub (Neck) · Kenhub (Back Muscles) · Kenhub (Levator) · Kenhub (Trapezius)'],[/^neck_rot$/,'Kenhub (Neck) · Kenhub (Back Muscles) · Kenhub (Suboccipital)']];
 const romMS=k=>(ROMMS.find(e=>e[0].test(k))||[])[1]||'', romNoMus=(k,t)=>romMS(k)?(t.match(/[^.。]+[.。]?/g)||[t]).filter(x=>!/Kendall/.test(x)).join('').trim():t;
 const ROMRK=R=>R.key==='neck_rot'?'G':R.j==='sg'||/^kn_[ie]r$/.test(R.key)?'N':/^(tho|lum|trunk)$/.test(R.j)?'M':'A', ROMREF=R=>ROMRF[ROMRK(R)][0];
 function romChips(info){ const J=tx('romJ'), M=tx('romM'), out=[]; const src=new Set();
@@ -4285,7 +4287,7 @@ const PR0=renderer.getPixelRatio(), PRL=[1,0.8,0.66]; let prLvl=0, prLvlT=0, prN
 function prSet(p){ if(Math.abs(p-prNow)<0.01) return; prNow=p; renderer.setPixelRatio(p); }
 const LODS=[]; let lodOn=false;
 function lodSet(on){ on=!!on&&LODS.length>0; if(on===lodOn) return; lodOn=on; for(const L of LODS){ L.rg.index=on?L.lod:L.full; L.rg.userData.lodOn=on; } }
-function lodStart(){ if(LODS.length||typeof Worker==='undefined') return; let w; try{ w=new Worker('js/lodw.js?v=139'); }catch(e){ return; }
+function lodStart(){ if(LODS.length||typeof Worker==='undefined') return; let w; try{ w=new Worker('js/lodw.js?v=140'); }catch(e){ return; }
   const f32=a=>a&&a.array instanceof Float32Array&&a.itemSize===3&&!a.isInterleavedBufferAttribute;
   if(!f32(BN.geo.attributes.position)||!f32(MU.geo.attributes.position)) { w.terminate(); return; }
   const U=a=>a instanceof Uint32Array?a:Uint32Array.from(a), mg=new Uint32Array(MU.info.length*2); MU.info.forEach((g,i)=>{ mg[2*i]=g.i0; mg[2*i+1]=g.in; });

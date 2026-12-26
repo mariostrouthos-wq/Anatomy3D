@@ -33,6 +33,7 @@ const BOOKS=[
  [/StatPearls \(Scapula\)/g,"Cowan PT, Mudreac A, Varacallo M. Anatomy, Back, Scapula. StatPearls Publishing.","https://www.ncbi.nlm.nih.gov/books/NBK531475/"],
  [/StatPearls \(Hand Flexors\)/g,"Nguyen JD, Duong H. Anatomy, Shoulder and Upper Limb, Hand Long Flexor Tendons and Sheaths. StatPearls Publishing.","https://www.ncbi.nlm.nih.gov/books/NBK546607/"],
  [/StatPearls \(Foot Muscles\)/g,"Card RK, Bordoni B. Anatomy, Bony Pelvis and Lower Limb, Foot Muscles. StatPearls Publishing.","https://www.ncbi.nlm.nih.gov/books/NBK539705/"],
+ [/StatPearls \(Scalenus\)/g,"Bordoni B, Varacallo M. Anatomy, Head and Neck, Scalenus Muscle. StatPearls Publishing.","https://www.statpearls.com/point-of-care/36139"],
  [/StatPearls \(Back\)/g,"Anatomy, Back. StatPearls Publishing.","https://www.statpearls.com/point-of-care/18088"],
  [/Kinetic Anatomy/g,"Behnke RS, Koldenhoven RM. Kinetic Anatomy. 5th ed. Human Kinetics.","https://us.humankinetics.com/blogs/excerpt/muscles-of-the-knee-and-lower-leg"],
  [/OpenStax \(Upper Limb\)/g,"OpenStax. Anatomy and Physiology, 11.5 Muscles of the Pectoral Girdle and Upper Limbs.","https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs"],

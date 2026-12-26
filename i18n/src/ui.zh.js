@@ -239,6 +239,7 @@ joints:{"sho": "肩关节 (盂肱关节)", "elb": "肘关节", "wri": "腕关节
  romPick:"动作",
  romNorm:"正常活动度 (AAOS)",
  romMus:"参与的肌肉 (主动肌)",
+ romVar:"并非人人都有",
  romFrom:"从 {0}° 起",
  romPlay:"▶ 播放",
  romStop:"⏸ 停止",
