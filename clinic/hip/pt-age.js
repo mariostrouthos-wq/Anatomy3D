@@ -1,0 +1,2 @@
+Object.assign(HIP_TX.a,{
+ falls:["Exercícios de equilíbrio e funcionais. Reduzem as quedas em cerca de um quarto.",["Cochrane 2019 (108 estudos, 23.407 pessoas): 23% menos quedas e 15% menos pessoas que caem (certeza alta).","Combinar equilíbrio, exercícios funcionais e resistência provavelmente também reduz as quedas. O Tai Chi talvez ajude.","Para resistência sozinha, dança ou caminhada não sabemos se reduzem as quedas."],"Dê um programa que desafie de verdade o equilíbrio e continue a longo prazo. Não se contente com a caminhada."]});
