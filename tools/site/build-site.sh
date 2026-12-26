@@ -38,6 +38,7 @@ done
 big=$(find "$out" -type f -size +25600k)
 [ -z "$big" ] || { echo "::error::Over 25 MiB: $big"; exit 1; }
 
+node tools/site/embed.mjs "$out"
 node tools/site/headers.mjs "$out"
 
 version=$(sed -n "s/^const VERSION = '\(.*\)';.*/\1/p" "$out/sw.js")

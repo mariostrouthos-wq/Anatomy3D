@@ -1,9 +1,9 @@
 /* Service worker: η εφαρμογή δουλεύει χωρίς ίντερνετ μετά την πρώτη φόρτωση. */
-const VERSION = 'anatomy3d-v146';
+const VERSION = 'anatomy3d-v149';
 // Τα αρχεία κώδικα έχουν ?v=… στο index.html· άλλαξέ το και εδώ (AV) σε κάθε έκδοση.
-const AV = '146';
+const AV = '149';
 const CORE = ['./', './index.html', './manifest.webmanifest',
-  ...['js/ui-el.js', 'js/regions.js', 'js/muscles.js', 'js/blood.js', 'js/app.js', 'js/ref.js', 'js/sources.js', 'js/clinic.js', 'js/sheet.js', 'js/lodw.js', 'css/app.css', 'css/sheet.css'].map(f => './' + f + '?v=' + AV),
+  ...['js/ui-el.js', 'js/regions.js', 'js/muscles.js', 'js/blood.js', 'js/app.js', 'js/ref.js', 'js/sources.js', 'js/review.js', 'js/clinic.js', 'js/sheet.js', 'js/lodw.js', 'css/app.css', 'css/sheet.css'].map(f => './' + f + '?v=' + AV),
   './css/fonts.css?v=1', ...['three.module.js', 'addons/controls/OrbitControls.js', 'addons/renderers/CSS2DRenderer.js', 'addons/environments/RoomEnvironment.js', 'addons/libs/meshopt_decoder.module.js'].map(f => './js/vendor/three-0.170.0/' + f), './js/vendor/three-mesh-bvh-0.8.3/index.module.js',
   './anatomy2.json', './anatomy2.bin', './js/vendor/meshopt_simplifier.js?v=1',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
@@ -35,6 +35,8 @@ self.addEventListener('fetch', e => {
 
   // Η σελίδα: πρώτα δίκτυο (για ενημερώσεις), αλλιώς η αποθηκευμένη.
   if (req.mode === 'navigate') {
+    // οι σελίδες ενσωμάτωσης ζητούνται πάντα από το δίκτυο
+    if (/\/embed(-code)?(\.html)?$/.test(url.pathname)) return;
     // το φύλλο του ασθενή (s.html) είναι άλλη σελίδα: δεν αποθηκεύεται στη θέση του index.html
     const page = /\/s(\.html)?$/.test(url.pathname) ? './s.html' : './index.html';
     e.respondWith(fetch(req).then(r => { const cp = r.clone(); caches.open(VERSION).then(c => c.put(page, cp)); return r; })

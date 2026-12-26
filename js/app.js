@@ -1855,7 +1855,7 @@ function stRender(){ const el=document.getElementById('detail'); if(LMODE!=='tes
    <div class="move st-pos"><div class="lbl">${esc(tx('stPos'))}</div><div class="txt">${esc(T[3])}</div></div>
    <div class="st-ev"><div class="lbl">${esc(tx('stEvH'))}</div>${stEv(t)}</div>
    ${T[4]?`<div class="note"><span class="lbl">${tx('lblNote')}</span>${esc(T[4])}</div>`:''}${stLinks(t)}${stRhb(t)}
-   <p class="st-n">${esc(tx('stDisc'))}</p></div>`;
+   ${window.revMark?window.revMark('test:'+ST.id):''}<p class="st-n">${esc(tx('stDisc'))}</p></div>`;
   lesWire(el);
   el.querySelector('#stReg').onchange=e=>{ ST.reg=e.target.value; stRender(); };
   const q=el.querySelector('#stQ'); q.oninput=()=>{ ST.q=q.value; const p=q.selectionStart; stRender(); const n=document.getElementById('stQ'); if(n){ n.focus(); try{ n.setSelectionRange(p,p); }catch(e){} } };
@@ -3193,7 +3193,8 @@ const rhbMusAll=nm=>RHB_GRP[nm]?MUSC.filter(i=>RHB_GRP[nm].test(i.name)).sort((a
 const rhbTestName=id=>{ try{ const t=window.STX&&STX.t&&STX.t[id]; if(t) return Array.isArray(t)?t[0]:t; }catch(e){} return null; };
 // rhbFor(περιοχή, τεστ;): με id τεστ δίνει μόνο τα πρωτόκολλα που το χρησιμοποιούν (αν υπάρχουν), αλλιώς όλη την περιοχή
 window.rhbFor=(reg,test)=>{ let L=RHB_META.filter(m=>m[1]===reg); if(test){ const T=L.filter(m=>m[5].includes(test)); if(T.length) L=T; }
-  if(!window.RHB_TX) rhbLoad(()=>{}); return L.map(m=>({id:m[0],name:window.RHB_TX?RHB_TX.p[m[0]].t:m[0]})); };
+  // μέχρι να φορτωθούν τα κείμενα τα κουμπιά δείχνουν τον κωδικό· μετά παίρνουν το όνομα
+  if(!window.RHB_TX) rhbLoad(()=>{ if(window.RHB_TX) document.querySelectorAll('.st-r').forEach(b=>{ const p=RHB_TX.p[b.dataset.r]; if(p) b.textContent=p.t; }); }); return L.map(m=>({id:m[0],name:window.RHB_TX?RHB_TX.p[m[0]].t:m[0]})); };
 // το κείμενο φορτώνεται στο παρασκήνιο, ώστε τα ονόματα να είναι έτοιμα όταν τα ζητήσει η κάρτα τεστ
 setTimeout(()=>{ if(!window.RHB_TX) rhbLoad(()=>{}); },5000);
 window.rhbShow=id=>rhbShow(id||null);
@@ -4285,7 +4286,7 @@ const PR0=renderer.getPixelRatio(), PRL=[1,0.8,0.66]; let prLvl=0, prLvlT=0, prN
 function prSet(p){ if(Math.abs(p-prNow)<0.01) return; prNow=p; renderer.setPixelRatio(p); }
 const LODS=[]; let lodOn=false;
 function lodSet(on){ on=!!on&&LODS.length>0; if(on===lodOn) return; lodOn=on; for(const L of LODS){ L.rg.index=on?L.lod:L.full; L.rg.userData.lodOn=on; } }
-function lodStart(){ if(LODS.length||typeof Worker==='undefined') return; let w; try{ w=new Worker('js/lodw.js?v=146'); }catch(e){ return; }
+function lodStart(){ if(LODS.length||typeof Worker==='undefined') return; let w; try{ w=new Worker('js/lodw.js?v=149'); }catch(e){ return; }
   const f32=a=>a&&a.array instanceof Float32Array&&a.itemSize===3&&!a.isInterleavedBufferAttribute;
   if(!f32(BN.geo.attributes.position)||!f32(MU.geo.attributes.position)) { w.terminate(); return; }
   const U=a=>a instanceof Uint32Array?a:Uint32Array.from(a), mg=new Uint32Array(MU.info.length*2); MU.info.forEach((g,i)=>{ mg[2*i]=g.i0; mg[2*i+1]=g.in; });
@@ -4523,6 +4524,7 @@ function pwFrom(h,why){ if(['case','quiz'].includes(why)) return ''; let v; try{
 function paywall(why,c){ c=c||{}; const from=c.from!=null?c.from:pwFrom(location.hash.slice(1),why); PWH=c.h||'';
   if(ROM) romExit(); if(LES) lesExit(); if(typeof rhbOff==='function') rhbOff(); if(PRN){ PRN=false; prnBtn.setAttribute('aria-pressed','false'); }
   document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+  if(window.EMBED){ nowEl.hidden=true; if(typeof detOn==='function'&&!detOn()) detSet(true); window.embLock(document.getElementById('detail'),PWH,()=>{ if(from) goHash(from); else { const r=window.currentRoot(); if(r) select(r); } }); return; }
   const el=document.getElementById('detail'), have=isPro(), pkgs=!!(PKG.month||PKG.year||PKG.life);
   const store=[PRO_CFG.ios&&`<a class="pw-st" href="${esc(PRO_CFG.ios)}" target="_blank" rel="noopener"> App Store</a>`,PRO_CFG.play&&`<a class="pw-st" href="${esc(PRO_CFG.play)}" target="_blank" rel="noopener">▶ Google Play</a>`].filter(Boolean).join('');
   const legal=`<p class="pw-lg"><a href="${esc(PRO_CFG.terms)}" target="_blank" rel="noopener">${esc(tx('proTermsL'))}</a> · <a href="${esc(PRO_CFG.privacy)}" target="_blank" rel="noopener">${esc(tx('proPrivL'))}</a></p>`;
@@ -4589,7 +4591,8 @@ const APP_VER='0.9.0-beta', FB_CFG={ beta:true, web3:'a32adc73-8623-44e0-9a32-4f
   const C=tx('fbCats'); f('fbCat').innerHTML=Object.keys(C).map(k=>`<option value="${k}">${esc(C[k])}</option>`).join('');
   f('fbBtn').innerHTML='💬<span class="fbl"> '+esc(tx('fbBtn'))+'</span>'; f('fbBtn').title=tx('fbT'); f('fbBtn').setAttribute('aria-label',tx('fbT')); f('fbT').textContent=tx('fbT'); f('fbIntro').textContent=tx('fbIntro'); f('fbCatL').textContent=tx('fbCat'); f('fbMsgL').textContent=tx('fbMsg');
   f('fbMsg').placeholder=tx('fbPh'); f('fbMailL').textContent=tx('fbMail'); f('fbCtxL').textContent=tx('fbCtx'); f('fbCancel').textContent=tx('fbCancel'); f('fbSend').textContent=tx('fbSend');
-  const ctx=()=>{ const sel=(nowEl.hidden?'':(nowTxt.querySelector('b')||{}).textContent)||''; return { ver:APP_VER, lang:LANG, view:location.hash.slice(1)||'-', selected:sel, root:window.currentRoot()||'-',
+  const cardT=()=>{ const h=document.querySelector('#detail .st-card h4')||document.querySelector('#detail h2, #detail h3'); return h?h.textContent.trim().slice(0,120):'-'; };
+  const ctx=()=>{ const sel=(nowEl.hidden?'':(nowTxt.querySelector('b')||{}).textContent)||''; return { ver:APP_VER, lang:LANG, view:location.hash.slice(1)||'-', card:cardT(), ...(window.EMBED?{embed:document.referrer||'yes'}:{}), selected:sel, root:window.currentRoot()||'-',
     screen:innerWidth+'x'+innerHeight+'@'+(devicePixelRatio||1), app:NATIVE?window.Capacitor.getPlatform():'web', pro:isPro(), ua:navigator.userAgent.slice(0,160), time:new Date().toISOString() }; };
   const queue=()=>{ try{ return JSON.parse(LS.get('v3dFbQ')||'[]'); }catch(e){ return []; } };
   async function post(m){ const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
@@ -4597,7 +4600,8 @@ const APP_VER='0.9.0-beta', FB_CFG={ beta:true, web3:'a32adc73-8623-44e0-9a32-4f
     const j=await r.json().catch(()=>({})); if(!r.ok||j.success===false) throw new Error('fb '+r.status); }
   async function flush(){ if(!FB_CFG.web3||!navigator.onLine) return; let Q=queue(); while(Q.length){ try{ await post(Q[0]); Q.shift(); LS.set('v3dFbQ',JSON.stringify(Q)); }catch(e){ break; } } }
   addEventListener('online',flush); setTimeout(flush,4000);
-  f('fbBtn').addEventListener('click',()=>{ stat(''); f('fbSend').disabled=false; if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open',''); setTimeout(()=>f('fbMsg').focus(),50); });
+  const open=cat=>{ f('fbCat').value=cat||Object.keys(C)[0]; if(cat) f('fbCtx').checked=true; stat(''); f('fbSend').disabled=false; if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open',''); setTimeout(()=>f('fbMsg').focus(),50); };
+  f('fbBtn').addEventListener('click',()=>open()); window.fbOpen=open; // «Βρήκα λάθος» στις κάρτες (js/review.js)
   f('fbCancel').addEventListener('click',()=>dlg.close());
   f('fbForm').addEventListener('submit',async e=>{ e.preventDefault(); const msg=f('fbMsg').value.trim(); if(!msg){ stat(tx('fbEmpty')); f('fbMsg').focus(); return; }
     const m={cat:f('fbCat').selectedOptions[0].text, msg, mail:f('fbMail').value.trim(), ctx:f('fbCtx').checked?ctx():null}; f('fbSend').disabled=true;
@@ -4805,7 +4809,7 @@ const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
   const first=()=>{ const ok=()=>!LS.get('v3dOb')&&!document.querySelector('dialog[open]')&&!document.getElementById('obTour'); if(!ok()) return;
     if(window.firstRun&&window.clnLoad) window.clnLoad().then(()=>{ if(ok()) window.firstRun(); }).catch(()=>{ if(ok()) welcome(); }); else welcome(); };
   window.obTour=tourStart; window.obGuide=()=>btn.click();
-  if(!LS.get('v3dOb')&&!window.__deep&&!/[?&](notour|shot)=/.test(location.search)) setTimeout(first,900);
+  if(!LS.get('v3dOb')&&!window.__deep&&!window.EMBED&&!/[?&](notour|shot)=/.test(location.search)) setTimeout(first,900);
 }
 
 /* ================= 13μ. Κινητό και ευκολία: μπάρα κάτω, πάνελ από κάτω, Περισσότερα, αναζήτηση για όλα, Βιβλιοθήκη, αρχική, αγαπημένα, θέμα και γράμματα ================= */
@@ -5128,7 +5132,7 @@ const TABI={view:'🧍',maps:'🗺️',prac:'🩺',rhb:'🏋️',more:'☰'};
     else if(k==='loc'){ go('loc'); setTimeout(()=>{ const e=document.querySelector('#detail .lz-e'); if(e) e.click(); },400); } }
   homeDlg.addEventListener('close',()=>{ if(homeW.classList.contains('w1')) LS.set('v3dOb','1'); });
   window.firstRun=firstRun;
-  if(LS.get('v3dOb')&&LS.get('v3dHome')!=='0'&&!window.__deep&&!/[?&](notour|shot|nohome)=/.test(location.search)) setTimeout(()=>{ if(!document.querySelector('dialog[open]')&&!document.getElementById('obTour')) homeOpen(); },1400);
+  if(LS.get('v3dOb')&&LS.get('v3dHome')!=='0'&&!window.__deep&&!window.EMBED&&!/[?&](notour|shot|nohome)=/.test(location.search)) setTimeout(()=>{ if(!document.querySelector('dialog[open]')&&!document.getElementById('obTour')) homeOpen(); },1400);
 
   // ---- Αναζήτηση για όλα: ρίζες, μύες, νεύρα, τένοντες, διαμερίσματα, οστά, αρθρώσεις, κινήσεις, τεστ, αποκατάσταση, χάρτες, εργαλεία ----
   const srIn=$('musSearch'), srRes=$('srRes'); srIn.placeholder=tx('srPh'); srIn.setAttribute('aria-label',tx('srPh')); srIn.removeAttribute('list');
