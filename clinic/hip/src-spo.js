@@ -40,7 +40,6 @@ Object.assign(HIP_META.s,{
 "34170576":"Pallarés JG et al. Effects of range of motion on resistance training adaptations: A systematic review and meta-analysis. Scand J Med Sci Sports 2021;31(10):1866-1881.",
 "34636405":"Wang Y et al. Effect of cold and heat therapies on pain relief in patients with delayed onset muscle soreness: A network meta-analysis. J Rehabil Med 2022;54:jrm00258.",
 "34757594":"Schumann M et al. Compatibility of Concurrent Aerobic and Strength Training for Skeletal Muscle Size and Function: An Updated Systematic Review and Meta-Analysis. Sports Med 2022;52(3):601-612.",
-"35279020":"Cuyul-Vásquez I et al. Effectiveness of Unilateral Training of the Uninjured Limb on Muscle Strength and Knee Function of Patients With Anterior Cruciate Ligament Reconstruction: A Systematic Review and Meta-Analysis of Cross-Education. J Sport Rehabil 2022;31(5):605-616.",
 "35476184":"Lundberg TR et al. The Effects of Concurrent Aerobic and Strength Training on Muscle Fiber Hypertrophy: A Systematic Review and Meta-Analysis. Sports Med 2022;52(10):2391-2403.",
 "35657492":"Lazarczuk SL et al. Mechanical, Material and Morphological Adaptations of Healthy Lower Limb Tendons to Mechanical Loading: A Systematic Review and Meta-Analysis. Sports Med 2022;52(10):2405-2429.",
 "35915476":"Larsson R et al. To tape or not to tape: annular ligament (pulley) injuries in rock climbers-a systematic review. BMC Sports Sci Med Rehabil 2022;14(1):148.",

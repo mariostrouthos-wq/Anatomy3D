@@ -4285,7 +4285,7 @@ const PR0=renderer.getPixelRatio(), PRL=[1,0.8,0.66]; let prLvl=0, prLvlT=0, prN
 function prSet(p){ if(Math.abs(p-prNow)<0.01) return; prNow=p; renderer.setPixelRatio(p); }
 const LODS=[]; let lodOn=false;
 function lodSet(on){ on=!!on&&LODS.length>0; if(on===lodOn) return; lodOn=on; for(const L of LODS){ L.rg.index=on?L.lod:L.full; L.rg.userData.lodOn=on; } }
-function lodStart(){ if(LODS.length||typeof Worker==='undefined') return; let w; try{ w=new Worker('js/lodw.js?v=148'); }catch(e){ return; }
+function lodStart(){ if(LODS.length||typeof Worker==='undefined') return; let w; try{ w=new Worker('js/lodw.js?v=149'); }catch(e){ return; }
   const f32=a=>a&&a.array instanceof Float32Array&&a.itemSize===3&&!a.isInterleavedBufferAttribute;
   if(!f32(BN.geo.attributes.position)||!f32(MU.geo.attributes.position)) { w.terminate(); return; }
   const U=a=>a instanceof Uint32Array?a:Uint32Array.from(a), mg=new Uint32Array(MU.info.length*2); MU.info.forEach((g,i)=>{ mg[2*i]=g.i0; mg[2*i+1]=g.in; });
@@ -4620,7 +4620,7 @@ const iosGet=()=>IOS_GET[window.LANG]||IOS_GET.en;
 const FIT_APP={ name:'Fit&NutriPlans', url:'https://fitnutriplans.pages.dev' };
 const ASK_CFG={ url:'https://anatomy3d-assistant.mariostrouthos.workers.dev' };
 // Το ραβδί του Ασκληπιού (ένα φίδι), σύμβολο του Ιπποκράτη σε όλη την εφαρμογή
-const HIP_V=3, HIP_LANGS=['el','en','es','fr','de','it','pt','ru','tr','ar','zh'];
+const HIP_V=4, HIP_LANGS=['el','en','es','fr','de','it','pt','ru','tr','ar','zh'];
 const ROD='<svg class="ico rod" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5v25" stroke="#c9962f" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="3.6" r="2.3" fill="#e0b04a"/><path d="M10.2 8.6C12 5.6 23.4 6.4 23.4 11.2c0 5-14.2 3.6-14.2 8.4 0 4.4 11.4 3 11.4 6.6 0 2.4-3.6 2.8-5.8 2.6" fill="none" stroke="#17a08c" stroke-width="2.7" stroke-linecap="round"/><path d="M11.4 7.2c-1.8-.9-4.2-.2-5 1.4 1.2 1.3 3.6 1.7 5.2.7z" fill="#17a08c"/><circle cx="9" cy="8.1" r=".6" fill="#fff"/></svg>';
 if((tx('hm')||{}).ask) tx('hm').ask[0]=ROD; tx('proPts').forEach(x=>{ if(x[0]==='⚕️') x[0]=ROD; });
 { const f=id=>document.getElementById(id), dlg=f('askDlg'), log=f('askLog'), inp=f('askIn'), micB=f('askMic'), readC=f('askRead');
